@@ -61,7 +61,12 @@ test('he reads a book, and his life is saved', () => world(async (file) => {
 test('inventions get built over several visits', () => world(async (file) => {
   const reply = { location: 'workbench', thought: 'x', invention: { name: 'Sock Warmer', parts: [{ shape: 'box' }] }, work: 60 };
   const net = fakeNet({ reply });
-  for (let i = 0; i < 3; i += 1) await tick({ file, env, now: NOON, log: quiet, fetchImpl: net });
+  for (let i = 0; i < 3; i += 1) {
+    await tick({ file, env, now: NOON, log: quiet, fetchImpl: net });
+    const saved = JSON.parse(await readFile(file, 'utf8'));
+    saved.journal = []; // forget the visit so restlessness does not apply in this test
+    await writeFile(file, JSON.stringify(saved));
+  }
   const saved = JSON.parse(await readFile(file, 'utf8'));
   assert.equal(saved.inventions.length, 1);
   assert.equal(saved.inventions[0].progress, 100);
