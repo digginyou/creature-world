@@ -20,6 +20,8 @@ After that he runs by himself every 30 minutes. Because GitHub's own cron can be
 4. Asks Gemini what he does, thinks and says.
 5. Saves it to `site/state/world.json` and redeploys the site.
 
+He explores outside every day and brings things home; once three or more of his finds spark an idea, he builds an invention from them at the workbench (he can't build without them). On bright days he's outside from 10 to 3, hot or cold. When the weather keeps him in, he can read or build for hours, but never all day.
+
 His world grows from that: books on his own shelf, inventions built over several visits, treasures, windowsill pots and garden plants.
 
 If Gemini is unreachable he carries on with a small built-in "instinct", and the site says so. The reason is in the workflow log. To pick a specific model, add an Actions *variable* called `GEMINI_MODEL`.

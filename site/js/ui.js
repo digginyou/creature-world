@@ -54,7 +54,7 @@ export function makeUI({ onView, onPreview, onPoke }) {
     const rows = {
       journal: () => [...world.journal].reverse().slice(0, 60).map((j) => entry(j.text, '', `${when(j.at)} · ${j.location} · ${j.weather}`)),
       books: () => [...world.books].reverse().map((b) => entry(b.topic, [b.learned, b.joke].filter(Boolean).join(' — '), when(b.at), b.url)),
-      made: () => [...world.inventions].reverse().map((i) => entry(i.name, i.description, i.progress >= 100 ? `finished · in the ${i.zone}` : `${i.progress}% built`)),
+      made: () => [...world.inventions].reverse().map((i) => entry(i.name, i.inspiredBy?.length ? `${i.description} Made from: ${i.inspiredBy.join(', ')}.` : i.description, i.progress >= 100 ? `finished · in the ${i.zone}` : `${i.progress}% built`)),
       found: () => [
         ...[...world.finds].reverse().map((f) => entry(f.name, f.note, `treasure · ${when(f.at)}`)),
         ...[...world.plants].reverse().map((p) => entry(p.name, `${Math.round(p.growth)}% grown`, p.place === 'pot' ? 'windowsill' : 'garden bed')),

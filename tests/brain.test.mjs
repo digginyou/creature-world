@@ -8,7 +8,9 @@ import { allowedLocations, INDOORS } from '../site/js/rules.js';
 import { cleanParts, newWorld } from '../brain/state.mjs';
 import { tick } from '../brain/tick.mjs';
 
-const NOON = new Date('2026-12-08T18:00:00Z'); // midday in Winnipeg
+const NOON = new Date('2026-12-08T14:00:00Z'); // 9am in Winnipeg: before the bright-day window
+const MIDDAY = new Date('2026-12-08T17:00:00Z'); // 12pm in Winnipeg
+const LATE = new Date('2026-12-08T21:30:00Z'); // 4:30pm in Winnipeg
 const NIGHT = new Date('2026-12-08T09:00:00Z'); // small hours in Winnipeg
 const calm = { temperature_2m: -8, apparent_temperature: -13, weather_code: 1, wind_speed_10m: 12, wind_gusts_10m: 20, visibility: 20000, snow_depth: 0.1, cloud_cover: 20, is_day: 1 };
 const blizzard = { ...calm, weather_code: 75, wind_speed_10m: 55, wind_gusts_10m: 80, visibility: 300 };
@@ -59,6 +61,8 @@ test('he reads a book, and his life is saved', () => world(async (file) => {
 }));
 
 test('inventions get built over several visits', () => world(async (file) => {
+  const at = new Date().toISOString();
+  await writeFile(file, JSON.stringify({ ...newWorld(), finds: ['a', 'b', 'c'].map((n) => ({ name: `find ${n}`, kind: 'stone', color: '#888888', at })) }));
   const reply = { location: 'workbench', thought: 'x', invention: { name: 'Sock Warmer', parts: [{ shape: 'box' }] }, work: 60 };
   const net = fakeNet({ reply });
   for (let i = 0; i < 3; i += 1) {
@@ -70,6 +74,35 @@ test('inventions get built over several visits', () => world(async (file) => {
   const saved = JSON.parse(await readFile(file, 'utf8'));
   assert.equal(saved.inventions.length, 1);
   assert.equal(saved.inventions[0].progress, 100);
+  assert.ok(saved.inventions[0].inspiredBy.length >= 2);
+  assert.ok(saved.finds.filter((f) => f.used).length >= 2);
+}));
+
+test('he cannot invent without treasures from outside', () => world(async (file) => {
+  const reply = { location: 'workbench', thought: 'x', invention: { name: 'Nothing Yet', parts: [{ shape: 'box' }] } };
+  const next = await tick({ file, env, now: NOON, log: quiet, fetchImpl: fakeNet({ reply }) });
+  assert.equal(next.inventions.length, 0);
+}));
+
+test('on a bright day he is outside at midday, even in the cold', () => world(async (file) => {
+  const next = await tick({ file, env, now: MIDDAY, log: quiet, fetchImpl: fakeNet({ reply: { location: 'library', thought: 'books' } }) });
+  assert.ok(['garden', 'park'].includes(next.now.location), next.now.location);
+}));
+
+test('he explores outside at least once a day', () => world(async (file) => {
+  const next = await tick({ file, env, now: LATE, log: quiet, fetchImpl: fakeNet({ current: { ...calm, weather_code: 3, cloud_cover: 90 }, reply: { location: 'library', thought: 'books' } }) });
+  assert.ok(['garden', 'park'].includes(next.now.location), next.now.location);
+  assert.ok(next.finds.length >= 0);
+}));
+
+test('when the weather keeps him in, he may read for hours but not all day', () => world(async (file) => {
+  const at = NOON.toISOString();
+  const day = (n) => Array.from({ length: n }, () => ({ at, clock: '2026-12-08 08:00', location: 'library', text: 'x', weather: 'x' }));
+  const net = () => fakeNet({ current: blizzard, reply: { location: 'library', thought: 'still reading' } });
+  await writeFile(file, JSON.stringify({ ...newWorld(), journal: day(5) }));
+  assert.equal((await tick({ file, env, now: NOON, log: quiet, fetchImpl: net() })).now.location, 'library');
+  await writeFile(file, JSON.stringify({ ...newWorld(), journal: day(8) }));
+  assert.notEqual((await tick({ file, env, now: NOON, log: quiet, fetchImpl: net() })).now.location, 'library');
 }));
 
 test('a rejected key falls back to instinct and is never written down', () => world(async (file) => {

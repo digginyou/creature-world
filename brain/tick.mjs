@@ -6,7 +6,7 @@ import { lookUp } from './library.mjs';
 import { think, redact } from './gemini.mjs';
 import { instinct } from './instinct.mjs';
 import { newWorld } from './state.mjs';
-import { SYSTEM, buildPrompt, applyDecision, allowedLocations, MAX_STAY, currentStay } from './mind.mjs';
+import { SYSTEM, buildPrompt, applyDecision, allowedLocations, maxStay, currentStay, shapeDay } from './mind.mjs';
 
 export const STATE_FILE = fileURLToPath(new URL('../site/state/world.json', import.meta.url));
 
@@ -41,11 +41,13 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
 
   const base = allowedLocations(weather, time, state.energy);
   const { reason } = base;
-  let { allowed } = base;
+  const canGoOut = base.allowed.some((l) => l === 'garden' || l === 'park');
+  const shaped = shapeDay({ base, state, weather, time });
+  let { allowed } = shaped;
   const asleep = reason === 'bedtime' || reason === 'exhausted';
   // restlessness: after two half hours in a row in one place he must go somewhere else
   const stay = currentStay(state.journal);
-  const stuck = !asleep && stay.place && stay.halfHours >= (MAX_STAY[stay.place] ?? 2) && allowed.length > 1 ? stay.place : null;
+  const stuck = !asleep && stay.place && stay.halfHours >= maxStay(stay.place, canGoOut) && allowed.length > 1 ? stay.place : null;
   if (stuck) allowed = allowed.filter((l) => l !== stuck);
   const book = !asleep && allowed.includes('library') ? await lookUp(state.nextCuriosity, fetchImpl) : null;
 
@@ -56,7 +58,7 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     try {
       const result = await think({
         key: env.GEMINI_API_KEY?.trim(), model: env.GEMINI_MODEL?.trim(), system: SYSTEM,
-        prompt: buildPrompt({ state, weather, time, allowed, reason, book, stuck, stay }), fetchImpl,
+        prompt: buildPrompt({ state, weather, time, allowed, reason, book, stuck, stay, dayNote: shaped.note }), fetchImpl,
       });
       decision = result.reply;
       source = 'gemini';

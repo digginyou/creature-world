@@ -27,6 +27,15 @@ const MOMENTS = {
 
 const TOPICS = ['Northern lights', 'Prairie crocus', 'Clockwork', 'Red River of the North', 'Snowflake', 'Octopus', 'Candle', 'Honey bee', 'Moon', 'Cheese', 'Wind chill', 'Gear', 'Mycorrhiza', 'Black-capped chickadee', 'Origami'];
 
+const FINDS = [
+  ['a very serious acorn', 'acorn', '#8a5a2c', 'It looked at me like it knew things.'],
+  ['a leaf shaped like a shrug', 'leaf', '#b0813a', 'Relatable.'],
+  ['a smooth grey stone', 'stone', '#8a8a86', 'Warm from sitting in the sun, or thinking.'],
+  ['a tiny orange mushroom', 'mushroom', '#c8602c', 'Not tasting it. For science.'],
+  ['a long feather', 'feather', '#d8d0c0', 'Someone left in a hurry.'],
+  ['a perfect stick', 'stick', '#6a4a2c', 'It is exactly stick-shaped.'],
+];
+
 export function instinct({ state, allowed, reason, weather, rand = Math.random }) {
   const asleep = reason === 'bedtime' || reason === 'exhausted';
   if (asleep) {
@@ -43,5 +52,10 @@ export function instinct({ state, allowed, reason, weather, rand = Math.random }
     thought = `A ${weather.alerts[0]} out there. I have reviewed the options and chosen "inside".`;
     say = 'Nope. Absolutely not. My ears would leave without me.';
   }
-  return { location, activity, thought, say, mood: 'curious', nextCuriosity: pickFrom(TOPICS, rand) };
+  const out = { location, activity, thought, say, mood: 'curious', nextCuriosity: pickFrom(TOPICS, rand) };
+  if (location === 'park' || location === 'garden') {
+    const [name, kind, color, note] = pickFrom(FINDS, rand);
+    out.find = { name, kind, color, note };
+  }
+  return out;
 }
