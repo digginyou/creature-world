@@ -103,6 +103,14 @@ test('an overlapping run is skipped', () => world(async (file) => {
   assert.equal(again.ticks, 1);
 }));
 
+test('he cannot sit in the library three times in a row', () => world(async (file) => {
+  const net = fakeNet({ reply: { location: 'library', thought: 'more books' } });
+  const places = [];
+  for (let i = 0; i < 4; i += 1) places.push((await tick({ file, env, now: new Date(NOON.getTime() + i * 1800e3), log: quiet, fetchImpl: net })).now.location);
+  assert.ok(!(places[0] === places[1] && places[1] === places[2]), places.join());
+  assert.ok(new Set(places).size > 1);
+}));
+
 test('wild invention parts are clamped', () => {
   const [p] = cleanParts([{ shape: 'nuke', size: [99, -1, 'a'], color: 'javascript:1', pos: [50, -3, 0] }]);
   assert.equal(p.shape, 'box');

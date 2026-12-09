@@ -39,8 +39,14 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     weather = state.weather && age < 3 * 3600e3 ? { ...state.weather, stale: true } : null;
   }
 
-  const { allowed, reason } = allowedLocations(weather, time, state.energy);
+  const base = allowedLocations(weather, time, state.energy);
+  const { reason } = base;
+  let { allowed } = base;
   const asleep = reason === 'bedtime' || reason === 'exhausted';
+  // restlessness: after two half hours in a row in one place he must go somewhere else
+  const lastTwo = state.journal.slice(-2).map((j) => j.location);
+  const stuck = !asleep && lastTwo.length === 2 && lastTwo[0] === lastTwo[1] && allowed.length > 1 ? lastTwo[1] : null;
+  if (stuck) allowed = allowed.filter((l) => l !== stuck);
   const book = !asleep && allowed.includes('library') ? await lookUp(state.nextCuriosity, fetchImpl) : null;
 
   let decision;
@@ -50,7 +56,7 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     try {
       const result = await think({
         key: env.GEMINI_API_KEY?.trim(), model: env.GEMINI_MODEL?.trim(), system: SYSTEM,
-        prompt: buildPrompt({ state, weather, time, allowed, reason, book }), fetchImpl,
+        prompt: buildPrompt({ state, weather, time, allowed, reason, book, stuck }), fetchImpl,
       });
       decision = result.reply;
       source = 'gemini';
