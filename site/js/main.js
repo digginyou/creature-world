@@ -37,12 +37,12 @@ Object.assign(controls, { enableDamping: true, dampingFactor: 0.07, minDistance:
 
 // camera framings modelled on the reference stills
 const VIEWS = {
-  world: { eye: [7, 14, 28], look: [3, 1.4, -3.5] },
+  world: { eye: [11, 14.5, 29], look: [8, 1.2, -4] },
   home: { eye: [-4.6, 3.1, 2.4], look: [-6.7, 1.25, -5.6] },
   library: { eye: [-10.4, 2.7, 1.5], look: [-11.0, 1.7, -4.8] },
-  workbench: { eye: [-3.9, 2.9, -0.6], look: [-2.45, 1.7, -6.3] },
-  garden: { eye: [9.6, 3.0, 3.9], look: [2.9, 1.15, -2.9] },
-  park: { eye: [15.4, 2.3, 5.4], look: [16.3, 1.3, -2.8] },
+  workbench: { eye: [-6.4, 2.4, -0.9], look: [-3.0, 1.15, -5.9] },
+  garden: { eye: [7.4, 2.7, 6.2], look: [5.6, 0.95, -3.4] },
+  park: { eye: [24.8, 3.7, 4.6], look: [16.2, 0.8, -4.8] },
 };
 // how each place is lit: indoors stays moody and warm, outdoors follows the sky
 const MOOD = {

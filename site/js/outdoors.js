@@ -1,5 +1,5 @@
 // Ground, the vegetable garden, the nature park and the forest around it all.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, rng, between, choose } from './kit.js';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose } from './kit.js';
 
 const R = rng(49);
 const r = (a, b) => between(a, b, R);
@@ -9,6 +9,14 @@ export const PATH = [[1.2, -2.25], [2.8, -1.2], [4.0, 1.2], [6.5, 2.9], [10, 3.0
 const pathCurve = new THREE.CatmullRomCurve3(PATH.map(([x, z]) => new THREE.Vector3(x, 0, z)));
 const pathSamples = pathCurve.getPoints(160);
 export const nearPath = (x, z, d = 1.1) => pathSamples.some((p) => (p.x - x) ** 2 + (p.z - z) ** 2 < d * d);
+
+// A stream wanders out of the back forest, under a little bridge, into a pond by his bench.
+const STREAM = [[30, -28], [26.5, -22.5], [23.5, -16.5], [21.2, -11.6], [18.3, -8.0], [15.8, -6.4], [14.4, -5.2]];
+export const POND = [13.6, -4.6, 1.9];
+const streamCurve = new THREE.CatmullRomCurve3(STREAM.map(([x, z]) => new THREE.Vector3(x, 0, z)));
+const streamSamples = streamCurve.getPoints(140);
+export const nearStream = (x, z, d = 1.5) =>
+  streamSamples.some((p) => (p.x - x) ** 2 + (p.z - z) ** 2 < d * d) || (x - POND[0]) ** 2 + (z - POND[1]) ** 2 < (POND[2] + d) ** 2;
 
 const inHouse = (x, z) => x > -15 && x < 1.8 && z > -9 && z < 1;
 const inBed = (x, z) => x > 3.4 && x < 9.2 && z > -3.8 && z < 0.9;
@@ -141,7 +149,7 @@ function greenery(scene, uniforms, quality, snowables) {
     guard += 1;
     const x = r(-22, 34);
     const z = r(-22, 14);
-    if (inHouse(x, z) || inBed(x, z) || nearPath(x, z, 0.85)) continue;
+    if (inHouse(x, z) || inBed(x, z) || nearPath(x, z, 0.85) || nearStream(x, z, 1.3)) continue;
     const cx = r(0.7, 1.35);
     for (let k = 0; k < 3; k += 1) tufts.push({ p: [x + r(-0.09, 0.09), -0.02, z + r(-0.09, 0.09)], r: [r(-0.35, 0.35), r(0, 6), r(-0.35, 0.35)], s: [1, cx * r(0.5, 1.1), 1], c: choose([0x7f9a4a, 0x9db35c, 0x67823b, 0xaebd68], R) });
   }
@@ -153,7 +161,7 @@ function greenery(scene, uniforms, quality, snowables) {
   for (let i = 0; i < (quality === 'low' ? 70 : 150); i += 1) {
     const x = r(11, 31);
     const z = r(-17, 9);
-    if (nearPath(x, z, 1.4) || (Math.abs(x - 16.6) < 1.6 && Math.abs(z + 2.4) < 1.6)) continue;
+    if (nearPath(x, z, 1.4) || nearStream(x, z, 1.2) || (Math.abs(x - 16.6) < 1.6 && Math.abs(z + 2.4) < 1.6)) continue;
     const s = r(0.55, 1.15);
     const tint = choose([0x4d6b32, 0x5f7f3a, 0x3f592a, 0x728a40], R);
     for (let k = 0; k < 8; k += 1) fronds.push({ p: [x, 0.05, z], r: [0, (k / 8) * Math.PI * 2 + r(-0.3, 0.3), r(-0.15, 0.35)], s, c: tint });
@@ -166,6 +174,7 @@ function greenery(scene, uniforms, quality, snowables) {
   for (let i = 0; i < 900; i += 1) {
     const x = r(11, 27);
     const z = r(-11, 8);
+    if (nearStream(x, z, 1.2)) continue;
     litter.push({ p: [x, 0.03 + R() * 0.015, z], r: [-Math.PI / 2 + r(-0.25, 0.25), 0, r(0, 6)], s: r(0.09, 0.19), c: choose([0x9a6a30, 0x7d5a2c, 0xb0813a, 0x6a4a26], R) });
   }
   const leaves = instances(scene, leafGeometry(), std(0xffffff, { rough: 0.9, side: THREE.DoubleSide }), litter, { shadow: false });
@@ -179,6 +188,7 @@ function trees(scene, uniforms, quality, snowables) {
   const big = [[12.3, -3.6, 0.85], [13.4, -9.4, 0.7], [23.0, -4.4, 0.95], [21.8, -10.8, 0.75], [24.8, 2.4, 0.7], [15.2, -13.5, 0.6], [22.0, 6.2, 0.45]];
 
   for (const [x, z, thick] of big) {
+    if (nearStream(x, z, 2.6)) continue;
     const g = group(scene, [x, 0, z]);
     const height = r(7.5, 10);
     const geo = new THREE.CylinderGeometry(thick * 0.6, thick, height, 22, 12);
@@ -208,6 +218,7 @@ function trees(scene, uniforms, quality, snowables) {
 
   // the surrounding forest and a couple of garden trees
   const addTree = (x, z, s) => {
+    if (nearStream(x, z, 2.2)) return;
     const ground = Math.max(0, Math.abs(x - 5) - 26, -z - 20, z - 16) * 0.11;
     if (R() < 0.42) {
       spruce.push([x, ground, z, s]);
@@ -228,7 +239,7 @@ function trees(scene, uniforms, quality, snowables) {
   for (let i = 0; i < 34; i += 1) {
     const x = r(9, 30);
     const z = r(-19, -11);
-    if (!nearPath(x, z, 1.8)) {
+    if (!nearPath(x, z, 1.8) && !nearStream(x, z, 2.2)) {
       trunks.push({ p: [x, 2.2, z], s: [0.9, 1.4, 0.9], r: [0, r(0, 6), r(-0.06, 0.06)] });
       for (let k = 0; k < 3; k += 1) crowns.push([x + r(-1, 1), r(2.2, 6), z + r(-1, 1), r(1.1, 1.8)]);
     }
@@ -384,10 +395,156 @@ function meadow(scene, uniforms, snowables) {
   snowables.hide.push({ mesh: flowers, depth: 0.01, cold: true });
 }
 
+function ribbonGeo(curve, n, half, y, uvScale) {
+  const verts = [];
+  const uvs = [];
+  const idx = [];
+  curve.getPoints(n).forEach((pt, i) => {
+    const t = curve.getTangent(i / n);
+    const side = new THREE.Vector3(-t.z, 0, t.x).normalize();
+    const w = half(i);
+    for (const s of [-1, 1]) verts.push(pt.x + side.x * w * s, y, pt.z + side.z * w * s);
+    uvs.push(0, i * uvScale, 1, i * uvScale);
+    if (i) idx.push(i * 2 - 2, i * 2, i * 2 - 1, i * 2 - 1, i * 2, i * 2 + 1);
+  });
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function waterMaterial() {
+  const map = canvasTexture(256, 512, (g, w, h) => {
+    g.fillStyle = '#3b6a6e';
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i += 1) {
+      g.strokeStyle = choose(['#9fd0d0', '#7ab4ba', '#d7f0ec', '#285458'], R);
+      g.globalAlpha = between(0.12, 0.5, R);
+      g.lineWidth = between(1, 3.5, R);
+      const x = R() * w;
+      const y = R() * h;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.bezierCurveTo(x + r(-12, 12), y + 14, x + r(-12, 12), y + 30, x + r(-6, 6), y + r(40, 80));
+      g.stroke();
+    }
+  });
+  return new THREE.MeshPhysicalMaterial({ map, color: 0xffffff, roughness: 0.06, metalness: 0.05, transparent: true, opacity: 0.86, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.6, side: THREE.DoubleSide });
+}
+
+function bridge(scene) {
+  // find where the trail meets the stream and span it
+  let best = [1e9, 0];
+  pathSamples.forEach((p, i) => streamSamples.forEach((s) => {
+    const d = (p.x - s.x) ** 2 + (p.z - s.z) ** 2;
+    if (d < best[0]) best = [d, i];
+  }));
+  const at = pathSamples[best[1]];
+  const tan = pathCurve.getTangent(best[1] / (pathSamples.length - 1));
+  const g = group(scene, [at.x, 0, at.z], Math.atan2(tan.x, tan.z));
+  const lift = (z) => 0.2 + 0.2 * (1 - (z / 1.9) ** 2);
+  for (let k = 0; k <= 12; k += 1) {
+    const z = -1.8 + k * 0.3;
+    rbox(g, 1.5, 0.07, 0.27, k % 2 ? MAT.wood : MAT.darkWood, [0, lift(z), z], [Math.sin(z * 0.9) * 0.18, 0, 0], 0.02);
+  }
+  for (const x of [-0.62, 0.62]) {
+    for (let k = 0; k < 12; k += 1) {
+      const z0 = -1.8 + k * 0.3;
+      rbox(g, 0.1, 0.1, 0.34, MAT.darkWood, [x, lift(z0 + 0.15) - 0.07, z0 + 0.15], [Math.atan2(lift(z0 + 0.3) - lift(z0), 0.3) * -1, 0, 0], 0.02);
+    }
+    for (const z of [-1.7, -0.6, 0.6, 1.7]) rbox(g, 0.1, 0.62, 0.1, MAT.darkWood, [x * 1.08, lift(z) + 0.28, z], [0, 0, 0], 0.03);
+    for (let k = 0; k < 6; k += 1) {
+      const z0 = -1.7 + k * 0.567;
+      rbox(g, 0.07, 0.07, 0.62, MAT.wood, [x * 1.08, lift(z0 + 0.28) + 0.5, z0 + 0.28], [-Math.atan2(lift(z0 + 0.567) - lift(z0), 0.567), 0, 0], 0.02);
+    }
+  }
+  for (const z of [-2.0, 2.0]) rbox(g, 2.0, 0.34, 0.7, MAT.stone, [0, 0.1, z], [0, 0, 0], 0.08);
+}
+
+function stream(scene, uniforms, snowables, anim) {
+  const g = group(scene);
+  const water = waterMaterial();
+  const bank = std(0x3a2a1c, { map: TEX.soil, rough: 1, side: THREE.DoubleSide });
+  const n = 150;
+  const wide = (i) => 0.78 + Math.sin(i * 0.21) * 0.16 + (i > n - 28 ? (i - (n - 28)) * 0.012 : 0);
+  add(g, ribbonGeo(streamCurve, n, (i) => wide(i) + 0.55 + Math.sin(i * 0.5) * 0.12, 0.012, 0.1), bank, [0, 0, 0], [0, 0, 0], false);
+  add(g, ribbonGeo(streamCurve, n, wide, 0.034, 0.16), water, [0, 0, 0], [0, 0, 0], false);
+
+  // the pond
+  const pondGeo = new THREE.CircleGeometry(1, 40);
+  pondGeo.rotateX(-Math.PI / 2);
+  const pp = pondGeo.attributes.position;
+  for (let i = 1; i < pp.count; i += 1) {
+    const a = Math.atan2(pp.getZ(i), pp.getX(i));
+    const k = 1 + Math.sin(a * 3) * 0.13 + Math.sin(a * 5 + 1) * 0.07;
+    pp.setX(i, pp.getX(i) * k);
+    pp.setZ(i, pp.getZ(i) * k);
+  }
+  const mud = add(g, pondGeo.clone(), bank, [POND[0], 0.013, POND[1]], [0, 0, 0], false);
+  mud.scale.set(POND[2] + 0.7, 1, POND[2] + 0.55);
+  const pond = add(g, pondGeo.clone(), water, [POND[0], 0.036, POND[1]], [0, 0, 0], false);
+  pond.scale.set(POND[2], 1, POND[2] * 0.9);
+
+  // bank stones, reeds and cattails
+  const stones = [];
+  const reeds = [];
+  const lilies = [];
+  const blooms = [];
+  const pts = streamCurve.getPoints(n);
+  pts.forEach((pt, i) => {
+    const t = streamCurve.getTangent(i / n);
+    const side = new THREE.Vector3(-t.z, 0, t.x).normalize();
+    for (const s of [-1, 1]) {
+      if (R() < 0.7) {
+        const d = wide(i) + r(0.05, 0.5);
+        stones.push({ p: [pt.x + side.x * d * s, 0.03, pt.z + side.z * d * s], s: [r(0.1, 0.34), r(0.07, 0.2), r(0.1, 0.34)], r: [r(0, 3), r(0, 6), 0], c: choose([0x9a917f, 0x7d7566, 0xb0a78f], R) });
+      }
+      if (R() < 0.5) {
+        const d = wide(i) + r(0.3, 0.9);
+        for (let k = 0; k < 5; k += 1) reeds.push({ p: [pt.x + side.x * d * s + r(-0.12, 0.12), 0, pt.z + side.z * d * s + r(-0.12, 0.12)], s: [1, r(0.4, 0.85), 1], r: [r(-0.15, 0.15), r(0, 6), r(-0.15, 0.15)], c: choose([0x6c8a3c, 0x829a48, 0x58742e], R) });
+      }
+    }
+  });
+  for (let i = 0; i < 26; i += 1) {
+    const a = (i / 26) * Math.PI * 2;
+    const d = POND[2] * r(1.0, 1.35);
+    const x = POND[0] + Math.cos(a) * d;
+    const z = POND[1] + Math.sin(a) * d * 0.92;
+    stones.push({ p: [x, 0.04, z], s: [r(0.14, 0.4), r(0.1, 0.24), r(0.14, 0.4)], r: [0, r(0, 6), 0], c: choose([0x9a917f, 0x7d7566, 0xb0a78f], R) });
+    if (i % 2 === 0) for (let k = 0; k < 5; k += 1) reeds.push({ p: [x + r(-0.2, 0.2), 0, z + r(-0.2, 0.2)], s: [1, r(0.45, 0.9), 1], r: [r(-0.15, 0.15), r(0, 6), r(-0.15, 0.15)], c: choose([0x6c8a3c, 0x829a48], R) });
+  }
+  for (let i = 0; i < 9; i += 1) {
+    const a = r(0, 6.3);
+    const d = r(0.2, 1.4);
+    const x = POND[0] + Math.cos(a) * d;
+    const z = POND[1] + Math.sin(a) * d * 0.85;
+    lilies.push({ p: [x, 0.05, z], r: [-Math.PI / 2, 0, r(0, 6)], s: r(0.18, 0.3), c: choose([0x4f8a3c, 0x62a047], R) });
+    if (i % 3 === 0) blooms.push({ p: [x, 0.09, z], s: 0.07, c: 0xf0b8c8 });
+  }
+  instances(g, new THREE.DodecahedronGeometry(1, 1), MAT.rock, stones);
+  const blade = new THREE.ConeGeometry(0.022, 1, 4, 3);
+  blade.translate(0, 0.5, 0);
+  const reedMesh = instances(g, blade, swayMaterial(std(0xffffff, { rough: 0.8, side: THREE.DoubleSide }), uniforms, 0.1), reeds, { shadow: false });
+  instances(g, new THREE.CircleGeometry(1, 14), std(0xffffff, { rough: 0.6, side: THREE.DoubleSide }), lilies, { shadow: false });
+  const flowerMesh = instances(g, new THREE.DodecahedronGeometry(1, 0), std(0xffffff, { rough: 0.5 }), blooms, { shadow: false });
+  snowables.hide.push({ mesh: reedMesh, depth: 0.05 }, { mesh: flowerMesh, depth: 0.01, cold: true });
+  bridge(scene);
+
+  // flowing water; it stills and whitens when it is properly cold
+  anim.updates.push((t, dt, weather) => {
+    const frozen = (weather?.temp ?? 10) < -3;
+    water.color.set(frozen ? 0xe4eef4 : 0xffffff);
+    water.opacity = frozen ? 0.97 : 0.86;
+    if (!frozen) water.map.offset.y -= dt * 0.22 * (1 + (weather?.sky === 'rain' || weather?.sky === 'storm' ? 0.8 : 0));
+  });
+}
+
 function park(scene, snowables) {
   const g = group(scene);
   // the little bench
-  const bench = group(g, [16.6, 0, -2.4], -0.35);
+  const bench = group(g, [16.6, 0, -2.4], -2.39);
   rbox(bench, 1.9, 0.12, 0.66, MAT.wood, [0, 0.56, 0]);
   rbox(bench, 1.9, 0.03, 0.04, MAT.darkWood, [0, 0.625, 0]);
   for (const x of [-0.74, 0.74]) for (const z of [-0.2, 0.2]) rbox(bench, 0.12, 0.56, 0.12, MAT.darkWood, [x, 0.27, z], [z * 0.35, 0, x * -0.12]);
@@ -396,7 +553,7 @@ function park(scene, snowables) {
   for (let i = 0; i < 38; i += 1) {
     const x = r(11, 27);
     const z = r(-12, 8);
-    if (nearPath(x, z, 1.2)) continue;
+    if (nearPath(x, z, 1.2) || nearStream(x, z, 1.4)) continue;
     const s = r(0.14, 0.55);
     const rock = add(g, new THREE.DodecahedronGeometry(s, 1), MAT.rock, [x, s * 0.35, z], [r(0, 3), r(0, 3), 0]);
     rock.scale.y = 0.65;
@@ -425,6 +582,7 @@ export function buildOutdoors(scene, { quality, uniforms, snowables, anim }) {
   garden(scene, uniforms, snowables);
   park(scene, snowables);
   meadow(scene, uniforms, snowables);
+  stream(scene, uniforms, snowables, anim);
 
   // fireflies on warm evenings, drifting motes by day
   const n = 140;

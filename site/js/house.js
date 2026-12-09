@@ -309,14 +309,14 @@ function workshop(house, anim) {
   const bulb = ball(lamp, 0.12, new THREE.MeshBasicMaterial({ color: new THREE.Color(4.5, 3, 1.4) }), [0, -0.13, 0], [1, 1.2, 1]);
   bulb.castShadow = false;
   glow(lamp, 1.5, [0, -0.15, 0], 0xffb866, 0.5);
-  const light = new THREE.SpotLight(0xffb45e, 38, 9, 0.95, 0.65, 1.6);
+  const light = new THREE.SpotLight(0xffb45e, 13, 9, 0.8, 0.8, 1.6);
   light.position.set(0, -0.2, 0);
   light.target.position.set(0, -3, -0.3);
   light.castShadow = true;
   light.shadow.mapSize.set(1024, 1024);
   light.shadow.bias = -0.0004;
   lamp.add(light, light.target);
-  anim.lamps.push({ light, base: 38 });
+  anim.lamps.push({ light, base: 13 });
 
   // stool, side shelving and a crate of scrap
   const stool = group(g, [-2.2, 0, -5.35]);
