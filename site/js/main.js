@@ -42,7 +42,7 @@ const VIEWS = {
   library: { eye: [-10.4, 2.7, 1.5], look: [-11.0, 1.7, -4.8] },
   workbench: { eye: [-6.4, 2.4, -0.9], look: [-3.0, 1.15, -5.9] },
   garden: { eye: [7.4, 2.7, 6.2], look: [5.6, 0.95, -3.4] },
-  park: { eye: [24.8, 3.7, 4.6], look: [16.2, 0.8, -4.8] },
+  park: { eye: [22.2, 3.4, 4.8], look: [16.0, 0.8, -4.6] },
 };
 // how each place is lit: indoors stays moody and warm, outdoors follows the sky
 const MOOD = {
@@ -55,7 +55,7 @@ const MOOD = {
 };
 
 const anim = { flames: [], lamps: [], night: [], panes: [], updates: [] };
-const snowables = { ground: [], paths: [], canopy: [], foliage: [], pines: [], hide: [], mounds: [], roofs: [], caps: [] };
+const snowables = { seasonal: [], ground: [], paths: [], canopy: [], foliage: [], pines: [], hide: [], mounds: [], roofs: [], caps: [] };
 const uniforms = { uTime: { value: 0 }, uWind: { value: 0.1 } };
 
 buildHouse(scene, anim, snowables);
@@ -136,11 +136,14 @@ function flyTo(name, instant = false) {
 controls.addEventListener('start', () => { flight = null; });
 
 const PREVIEWS = {
-  blizzard: { weather: { sky: 'blizzard', temp: -22, wind: 62, cloud: 100, snowDepth: 0.4, alerts: ['blizzard'] }, clock: { month: 1, hour: 13, minute: 0 } },
-  winter: { weather: { sky: 'clear', temp: -12, wind: 10, cloud: 10, snowDepth: 0.25, alerts: [] }, clock: { month: 1, hour: 14, minute: 0 } },
-  summer: { weather: { sky: 'clear', temp: 24, wind: 9, cloud: 15, snowDepth: 0, alerts: [] }, clock: { month: 7, hour: 14, minute: 0 } },
-  storm: { weather: { sky: 'storm', temp: 19, wind: 38, cloud: 100, snowDepth: 0, alerts: ['thunderstorm'] }, clock: { month: 7, hour: 17, minute: 0 } },
-  night: { weather: { sky: 'clear', temp: 14, wind: 6, cloud: 5, snowDepth: 0, alerts: [] }, clock: { month: 7, hour: 1, minute: 0 } },
+  blizzard: { weather: { sky: 'blizzard', temp: -22, wind: 62, cloud: 100, snowDepth: 0.4, alerts: ['blizzard'] }, clock: { month: 1, day: 15, hour: 13, minute: 0 } },
+  winter: { weather: { sky: 'clear', temp: -12, wind: 10, cloud: 10, snowDepth: 0.25, alerts: [] }, clock: { month: 1, day: 15, hour: 14, minute: 0 } },
+  summer: { weather: { sky: 'clear', temp: 24, wind: 9, cloud: 15, snowDepth: 0, alerts: [] }, clock: { month: 7, day: 15, hour: 14, minute: 0 } },
+  storm: { weather: { sky: 'storm', temp: 19, wind: 38, cloud: 100, snowDepth: 0, alerts: ['thunderstorm'] }, clock: { month: 7, day: 15, hour: 17, minute: 0 } },
+  buds: { weather: { sky: 'clear', temp: 9, wind: 12, cloud: 25, snowDepth: 0, alerts: [] }, clock: { month: 4, day: 28, hour: 14, minute: 0 } },
+  spring: { weather: { sky: 'clear', temp: 17, wind: 12, cloud: 25, snowDepth: 0, alerts: [] }, clock: { month: 5, day: 28, hour: 14, minute: 0 } },
+  autumn: { weather: { sky: 'clear', temp: 10, wind: 14, cloud: 25, snowDepth: 0, alerts: [] }, clock: { month: 10, day: 6, hour: 14, minute: 0 } },
+  night: { weather: { sky: 'clear', temp: 14, wind: 6, cloud: 5, snowDepth: 0, alerts: [] }, clock: { month: 7, day: 15, hour: 1, minute: 0 } },
 };
 
 function wantedSpot() {

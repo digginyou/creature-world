@@ -1,4 +1,5 @@
 // Ground, the vegetable garden, the nature park and the forest around it all.
+import { growTree } from './trees.js';
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose } from './kit.js';
 
 const R = rng(49);
@@ -23,12 +24,24 @@ const inBed = (x, z) => x > 3.4 && x < 9.2 && z > -3.8 && z < 0.9;
 
 // Meshes that sway in the wind.
 function swayMaterial(material, uniforms, amount) {
+  const season = { uLeaf: { value: 1 }, uTint: { value: new THREE.Color(0xffffff) }, uTintAmt: { value: 0 } };
+  material.userData.season = season;
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = uniforms.uTime;
     shader.uniforms.uWind = uniforms.uWind;
-    shader.vertexShader = `uniform float uTime;\nuniform float uWind;\n${shader.vertexShader}`.replace(
+    shader.uniforms.uLeaf = season.uLeaf;
+    shader.uniforms.uTint = season.uTint;
+    shader.uniforms.uTintAmt = season.uTintAmt;
+    shader.fragmentShader = `uniform vec3 uTint;\nuniform float uTintAmt;\n${shader.fragmentShader}`.replace(
+      '#include <color_fragment>',
+      `#include <color_fragment>
+      float sl = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11));
+      diffuseColor.rgb = mix(diffuseColor.rgb, uTint * (0.55 + sl * 1.6), uTintAmt);`,
+    );
+    shader.vertexShader = `uniform float uTime;\nuniform float uWind;\nuniform float uLeaf;\n${shader.vertexShader}`.replace(
       '#include <begin_vertex>',
       `#include <begin_vertex>
+      transformed *= uLeaf;
       #ifdef USE_INSTANCING
         float phase = instanceMatrix[3].x * 0.9 + instanceMatrix[3].z * 0.7;
       #else
@@ -155,6 +168,7 @@ function greenery(scene, uniforms, quality, snowables) {
   }
   const grass = instances(scene, blade, swayMaterial(std(0xffffff, { rough: 0.95 }), uniforms, 0.22), tufts, { shadow: false });
   snowables.hide.push({ mesh: grass, depth: 0.12 });
+  snowables.seasonal.push({ mesh: grass, kind: 'grass' });
 
   // ferns through the park
   const fronds = [];
@@ -168,6 +182,7 @@ function greenery(scene, uniforms, quality, snowables) {
   }
   const ferns = instances(scene, frondGeometry(), swayMaterial(std(0xffffff, { rough: 0.85, side: THREE.DoubleSide }), uniforms, 0.05), fronds);
   snowables.foliage.push(ferns.material);
+  snowables.seasonal.push({ mesh: ferns, kind: 'fern' });
 
   // fallen leaves
   const litter = [];
@@ -178,56 +193,56 @@ function greenery(scene, uniforms, quality, snowables) {
     litter.push({ p: [x, 0.03 + R() * 0.015, z], r: [-Math.PI / 2 + r(-0.25, 0.25), 0, r(0, 6)], s: r(0.09, 0.19), c: choose([0x9a6a30, 0x7d5a2c, 0xb0813a, 0x6a4a26], R) });
   }
   const leaves = instances(scene, leafGeometry(), std(0xffffff, { rough: 0.9, side: THREE.DoubleSide }), litter, { shadow: false });
-  snowables.hide.push({ mesh: leaves, depth: 0.05 });
+  snowables.hide.push({ mesh: leaves, depth: 0.05, season: 'litter' });
 }
 
 function trees(scene, uniforms, quality, snowables) {
-  const trunks = [];
-  const crowns = [];
+  const low = quality === 'low';
+  const near = [0, 1, 2, 3].map((i) => growTree({ seed: 100 + i, levels: low ? 3 : 4, sides: 7 }));
+  const far = [0, 1, 2, 3].map((i) => growTree({ seed: 200 + i, levels: 3, sides: 5 }));
+  const placed = Array.from({ length: 8 }, () => []);
+  const leaves = [];
   const spruce = [];
-  const big = [[12.3, -3.6, 0.85], [13.4, -9.4, 0.7], [23.0, -4.4, 0.95], [21.8, -10.8, 0.75], [24.8, 2.4, 0.7], [15.2, -13.5, 0.6], [22.0, 6.2, 0.45]];
-
-  for (const [x, z, thick] of big) {
-    if (nearStream(x, z, 2.6)) continue;
-    const g = group(scene, [x, 0, z]);
-    const height = r(7.5, 10);
-    const geo = new THREE.CylinderGeometry(thick * 0.6, thick, height, 22, 12);
-    const p = geo.attributes.position;
-    for (let i = 0; i < p.count; i += 1) {
-      const y = p.getY(i) / height + 0.5;
-      const a = Math.atan2(p.getZ(i), p.getX(i));
-      const k = 1 + Math.sin(a * 7 + y * 5) * 0.07 + Math.pow(1 - y, 6) * (0.55 + Math.sin(a * 4) * 0.3);
-      p.setX(i, p.getX(i) * k);
-      p.setZ(i, p.getZ(i) * k);
+  const palette = [0x55742f, 0x6d8c3a, 0x3f5c27, 0x8aa047, 0x4a6a30];
+  const hang = (x, y, z, count, size, scale) => {
+    for (let k = 0; k < count; k += 1) {
+      leaves.push({ p: [x + r(-0.3, 0.3) * scale, y + r(-0.25, 0.25) * scale, z + r(-0.3, 0.3) * scale], r: [r(-1.4, 0.2), r(0, 6), r(-0.6, 0.6)], s: size * r(0.7, 1.25), c: choose(palette, R) });
     }
-    geo.computeVertexNormals();
-    add(g, geo, MAT.bark, [0, height / 2, 0]);
+  };
+
+  // seven old giants near the trail, each with its own branching crown
+  const big = [[12.3, -3.6, 0.85], [13.4, -9.4, 0.7], [23.0, -4.4, 0.95], [21.8, -10.8, 0.75], [29.0, 2.8, 0.7], [15.2, -13.5, 0.6], [28.0, 8.5, 0.5]];
+  big.forEach(([x, z, thick], n) => {
+    if (nearStream(x, z, 2.6)) return;
+    const g = group(scene, [x, 0, z]);
+    const tree = growTree({ seed: 300 + n, height: r(8, 10), trunk: thick * 0.75, levels: low ? 4 : 5, sides: 10 });
+    add(g, tree.geometry, MAT.bark);
     for (let i = 0; i < 6; i += 1) {
       const a = (i / 6) * Math.PI * 2 + r(-0.4, 0.4);
-      tube(g, [[Math.cos(a) * thick * 0.7, thick * 0.9, Math.sin(a) * thick * 0.7], [Math.cos(a) * thick * 1.5, 0.22, Math.sin(a) * thick * 1.5], [Math.cos(a + 0.2) * thick * 2.4, -0.06, Math.sin(a + 0.2) * thick * 2.4]], thick * 0.16, MAT.bark, 12);
+      tube(g, [[Math.cos(a) * thick * 0.5, thick * 0.9, Math.sin(a) * thick * 0.5], [Math.cos(a) * thick * 1.4, 0.22, Math.sin(a) * thick * 1.4], [Math.cos(a + 0.2) * thick * 2.4, -0.06, Math.sin(a + 0.2) * thick * 2.4]], thick * 0.16, MAT.bark, 12);
     }
-    for (let i = 0; i < 6; i += 1) {
-      const a = (i / 6) * Math.PI * 2 + r(-0.5, 0.5);
-      const y = r(height * 0.55, height * 0.88);
-      const end = [Math.cos(a) * r(2, 3.4), y + r(0.9, 2), Math.sin(a) * r(2, 3.4)];
-      tube(g, [[0, y, 0], [end[0] * 0.5, y + 0.7, end[2] * 0.5], end], thick * 0.17, MAT.bark, 12);
-      crowns.push([x + end[0], end[1], z + end[2], r(1.1, 1.8)]);
-    }
-    crowns.push([x, height + 0.5, z, r(1.8, 2.4)]);
-  }
+    for (const t of tree.tips) hang(x + t.x, t.y, z + t.z, low ? 3 : 5, 0.4, 1.2);
+  });
 
-  // the surrounding forest and a couple of garden trees
+  const plant = (x, ground, z, s) => {
+    const isNear = x > 8 && z > -14;
+    const idx = Math.floor(R() * 4);
+    const tree = (isNear ? near : far)[idx];
+    const rot = r(0, 6.28);
+    placed[(isNear ? 0 : 4) + idx].push({ p: [x, ground, z], r: [0, rot, 0], s });
+    const cos = Math.cos(rot);
+    const sin = Math.sin(rot);
+    const per = isNear ? (low ? 4 : 6) : low ? 2 : 3;
+    const size = (isNear ? 0.36 : 0.6) * Math.max(0.85, s * 0.9);
+    for (const t of tree.tips) hang(x + (t.x * cos + t.z * sin) * s, ground + t.y * s, z + (-t.x * sin + t.z * cos) * s, per, size, s);
+  };
   const addTree = (x, z, s) => {
     if (nearStream(x, z, 2.2)) return;
     const ground = Math.max(0, Math.abs(x - 5) - 26, -z - 20, z - 16) * 0.11;
-    if (R() < 0.42) {
-      spruce.push([x, ground, z, s]);
-      return;
-    }
-    trunks.push({ p: [x, ground + 1.6 * s, z], s: [s, s, s], r: [r(-0.05, 0.05), r(0, 6), r(-0.05, 0.05)] });
-    for (let k = 0; k < 3; k += 1) crowns.push([x + r(-0.9, 0.9) * s, ground + (3.3 + r(0, 1.3)) * s, z + r(-0.9, 0.9) * s, r(0.8, 1.25) * s]);
+    if (R() < 0.42) spruce.push([x, ground, z, s]);
+    else plant(x, ground, z, s);
   };
-  for (let i = 0; i < (quality === 'low' ? 110 : 220); i += 1) {
+  for (let i = 0; i < (low ? 110 : 220); i += 1) {
     const x = r(-40, 52);
     const z = r(-44, -10.5);
     if (nearPath(x, z, 2)) continue;
@@ -239,30 +254,16 @@ function trees(scene, uniforms, quality, snowables) {
   for (let i = 0; i < 34; i += 1) {
     const x = r(9, 30);
     const z = r(-19, -11);
-    if (!nearPath(x, z, 1.8) && !nearStream(x, z, 2.2)) {
-      trunks.push({ p: [x, 2.2, z], s: [0.9, 1.4, 0.9], r: [0, r(0, 6), r(-0.06, 0.06)] });
-      for (let k = 0; k < 3; k += 1) crowns.push([x + r(-1, 1), r(2.2, 6), z + r(-1, 1), r(1.1, 1.8)]);
-    }
+    if (!nearPath(x, z, 1.8) && !nearStream(x, z, 2.2)) plant(x, 0, z, r(1.0, 1.4));
   }
+  [...near, ...far].forEach((tree, i) => { if (placed[i].length) instances(scene, tree.geometry, MAT.bark, placed[i]); });
 
-  instances(scene, new THREE.CylinderGeometry(0.17, 0.3, 3.2, 9), MAT.bark, trunks);
-
-  const leaves = [];
-  const perCrown = quality === 'low' ? 70 : 150;
-  for (const [x, y, z, s] of crowns) {
-    const near = x > 8 && z > -14;
-    const n = near ? perCrown * 2 : perCrown * 0.6;
-    const size = near ? 0.34 : 0.62;
-    for (let i = 0; i < n; i += 1) {
-      const u = R() * Math.PI * 2;
-      const v = Math.acos(2 * R() - 1);
-      const rad = s * Math.cbrt(r(0.25, 1));
-      leaves.push({ p: [x + Math.sin(v) * Math.cos(u) * rad, y + Math.cos(v) * rad * 0.7, z + Math.sin(v) * Math.sin(u) * rad], r: [r(-1.4, 0.2), r(0, 6), r(-0.6, 0.6)], s: size * r(0.7, 1.25), c: choose([0x55742f, 0x6d8c3a, 0x3f5c27, 0x8aa047, 0x4a6a30], R) });
-    }
-  }
   const canopy = instances(scene, leafGeometry(), swayMaterial(std(0xffffff, { rough: 0.8, side: THREE.DoubleSide }), uniforms, 0.09), leaves);
+  canopy.userData.total = leaves.length;
   snowables.canopy.push(canopy);
+  snowables.seasonal.push({ mesh: canopy, kind: 'canopy' });
 
+  // evergreens stay green all year
   const tiers = [];
   for (const [x, y, z, s] of spruce) {
     for (let k = 0; k < 4; k += 1) tiers.push({ p: [x, y + (1.1 + k * 0.95) * s, z], s: [s * (1.45 - k * 0.28), s * 1.1, s * (1.45 - k * 0.28)], r: [0, r(0, 6), 0], c: choose([0x2f4a32, 0x39563a, 0x28402c], R) });
@@ -369,7 +370,8 @@ function garden(scene, uniforms, snowables) {
   const bushes = instances(g, leafGeometry(), swayMaterial(std(0xffffff, { rough: 0.8, side: THREE.DoubleSide }), uniforms, 0.05), flowers);
   const blooms = instances(g, new THREE.DodecahedronGeometry(1, 1), std(0xffffff, { rough: 0.65, flatShading: true }), bloomList);
   snowables.foliage.push(bushes.material);
-  snowables.hide.push({ mesh: blooms, depth: 0.01, cold: true });
+  snowables.seasonal.push({ mesh: bushes, kind: 'shrub' });
+  snowables.hide.push({ mesh: blooms, depth: 0.01, cold: true, season: 'bloom' });
   // picket fence
   const pickets = [];
   for (let x = 2.2; x <= 11.4; x += 0.36) pickets.push({ p: [x, 0.48, -9.6], s: [0.15, 0.95 + r(-0.05, 0.05), 0.07] });
@@ -392,7 +394,8 @@ function meadow(scene, uniforms, snowables) {
   const shrubs = instances(scene, leafGeometry(), swayMaterial(std(0xffffff, { rough: 0.8, side: THREE.DoubleSide }), uniforms, 0.05), leaves);
   const flowers = instances(scene, new THREE.DodecahedronGeometry(1, 0), std(0xffffff, { rough: 0.7 }), blooms, { shadow: false });
   snowables.foliage.push(shrubs.material);
-  snowables.hide.push({ mesh: flowers, depth: 0.01, cold: true });
+  snowables.seasonal.push({ mesh: shrubs, kind: 'shrub' });
+  snowables.hide.push({ mesh: flowers, depth: 0.01, cold: true, season: 'bloom' });
 }
 
 function ribbonGeo(curve, n, half, y, uvScale) {
@@ -529,7 +532,8 @@ function stream(scene, uniforms, snowables, anim) {
   const reedMesh = instances(g, blade, swayMaterial(std(0xffffff, { rough: 0.8, side: THREE.DoubleSide }), uniforms, 0.1), reeds, { shadow: false });
   instances(g, new THREE.CircleGeometry(1, 14), std(0xffffff, { rough: 0.6, side: THREE.DoubleSide }), lilies, { shadow: false });
   const flowerMesh = instances(g, new THREE.DodecahedronGeometry(1, 0), std(0xffffff, { rough: 0.5 }), blooms, { shadow: false });
-  snowables.hide.push({ mesh: reedMesh, depth: 0.05 }, { mesh: flowerMesh, depth: 0.01, cold: true });
+  snowables.hide.push({ mesh: reedMesh, depth: 0.05 }, { mesh: flowerMesh, depth: 0.01, cold: true, season: 'bloom' });
+  snowables.seasonal.push({ mesh: reedMesh, kind: 'grass' });
   bridge(scene);
 
   // flowing water; it stills and whitens when it is properly cold

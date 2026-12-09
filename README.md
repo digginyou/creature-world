@@ -26,6 +26,10 @@ His world grows from that: books on his own shelf, inventions built over several
 
 If Gemini is unreachable he carries on with a small built-in "instinct", and the site says so. The reason is in the workflow log. To pick a specific model, add an Actions *variable* called `GEMINI_MODEL`.
 
+## The seasons
+
+The world follows Winnipeg's calendar. Deciduous trees stand as bare branches from November, grow tiny buds in mid April, leaf out by mid June, turn gold and red in late September and drop their leaves by early November. Evergreens stay green all year. The ground, grass, ferns, shrubs, flowers and fallen leaves change with them, and real snow depth covers everything in winter.
+
 ## Visiting
 
 Drag to look around, pinch or scroll to zoom. Tap him for a remark, or tap his books, inventions, treasures and plants. The **Sky** menu previews other weather without changing his real life.

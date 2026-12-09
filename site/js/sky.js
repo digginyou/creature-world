@@ -1,5 +1,6 @@
 // Winnipeg's sky: sun position by clock, clouds, snow, rain, lightning, smoke and snow cover.
 import { THREE, glow, between } from './kit.js';
+import { seasonOf } from './season.js';
 
 const C = (hex) => new THREE.Color(hex);
 const mix = (a, b, t) => C(a).lerp(C(b), t);
@@ -7,9 +8,9 @@ const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
 // Winnipeg stays on UTC-5, but let the browser's own time zone data decide.
 export function winnipegNow(date = new Date()) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winnipeg', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winnipeg', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
     .formatToParts(date).map((p) => [p.type, p.value]));
-  return { month: Number(parts.month), hour: Number(parts.hour), minute: Number(parts.minute) };
+  return { month: Number(parts.month), day: Number(parts.day), hour: Number(parts.hour), minute: Number(parts.minute) };
 }
 
 function daylight({ month, hour, minute }) {
@@ -145,23 +146,32 @@ export function makeSky(scene, renderer, snowables, quality) {
 
     // snow cover builds with real snow depth; leaves drop in the cold months
     const cover = clamp01((w.snowDepth ?? 0) / 0.08);
+    const season = seasonOf(clock);
     for (const m of snowables.ground) {
-      const map = cover > 0.5 ? null : originals.get(m)?.map ?? m.map;
-      tint(m, cover * 0.96);
+      tint(m, 0); // remember the original map
+      const saved = originals.get(m);
+      saved.color.copy(season.ground);
+      const map = cover > 0.5 ? null : saved.map;
+      tint(m, cover * 0.96, C(0x9ea9ba));
       if (m.map !== map) { m.map = map; m.needsUpdate = true; }
     }
-    for (const m of snowables.paths) tint(m, cover * 0.7);
-    const bare = clock.month <= 4 || clock.month >= 11;
-    const autumn = clock.month === 9 || clock.month === 10;
-    for (const mesh of snowables.canopy) {
-      mesh.visible = true;
-      // a sparse frosted canopy in winter, so the park still reads as a forest
-      mesh.count = bare ? Math.floor(mesh.instanceMatrix.count * 0.14) : mesh.instanceMatrix.count;
-      mesh.material.color.set(bare ? (cover > 0.1 ? 0xdfe6f2 : 0xc9a06a) : autumn ? 0xffc070 : 0xffffff);
-      mesh.material.emissive.set(bare && cover > 0.1 ? 0x303640 : 0x000000);
+    for (const m of snowables.paths) tint(m, cover * 0.7, C(0x9ea9ba));
+    // leaves, buds, autumn colour and dormant plants follow the calendar
+    for (const { mesh, kind } of snowables.seasonal) {
+      const look = season[kind];
+      const u = mesh.material.userData.season;
+      mesh.userData.total ??= mesh.count;
+      mesh.count = Math.floor(mesh.userData.total * look.amount);
+      u.uLeaf.value = look.size;
+      u.uTint.value.copy(look.color);
+      u.uTintAmt.value = look.tint;
+      if (kind === 'canopy' || kind === 'shrub') mesh.material.color.set(0xffffff).lerp(C(0xeef2fa), cover * 0.55);
     }
     for (const m of [...snowables.foliage, ...snowables.pines]) tint(m, cover * (snowables.pines.includes(m) ? 0.4 : 0.65), C(0xdfe8ff).multiplyScalar(1.7));
-    for (const item of snowables.hide) item.mesh.visible = cover < Math.min(1, item.depth * 8) && !(item.cold && w.temp < -2);
+    for (const item of snowables.hide) {
+      const inSeason = item.season === 'bloom' ? season.blooms : item.season === 'litter' ? season.litter : true;
+      item.mesh.visible = inSeason && cover < Math.min(1, item.depth * 8) && !(item.cold && w.temp < -2);
+    }
     for (const cap of snowables.caps) cap.visible = cover > 0.25;
 
     state = { weather: w, night };
