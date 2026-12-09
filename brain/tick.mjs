@@ -1,0 +1,69 @@
+// Run once every 30 minutes by GitHub Actions: `node brain/tick.mjs`
+import { readFile, writeFile, rename } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { fetchWeather, localTime } from './weather.mjs';
+import { lookUp } from './library.mjs';
+import { think, redact } from './gemini.mjs';
+import { instinct } from './instinct.mjs';
+import { newWorld } from './state.mjs';
+import { SYSTEM, buildPrompt, applyDecision, allowedLocations } from './mind.mjs';
+
+export const STATE_FILE = fileURLToPath(new URL('../site/state/world.json', import.meta.url));
+
+export async function loadState(file) {
+  try {
+    return { ...newWorld(), ...JSON.parse(await readFile(file, 'utf8')) };
+  } catch (error) {
+    if (error.code === 'ENOENT') return newWorld();
+    throw error; // never overwrite a life we failed to read
+  }
+}
+
+export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = fetch, now = new Date(), log = console.log } = {}) {
+  const state = await loadState(file);
+  const time = localTime(now);
+
+  let weather;
+  try {
+    weather = await fetchWeather(fetchImpl);
+  } catch (error) {
+    log(`::warning::Weather unavailable (${error.message}); using the last report.`);
+    const age = state.weather?.fetchedAt ? now - new Date(state.weather.fetchedAt) : Infinity;
+    // An old storm report should not keep him indoors forever.
+    weather = state.weather && age < 3 * 3600e3 ? { ...state.weather, stale: true } : null;
+  }
+
+  const { allowed, reason } = allowedLocations(weather, time, state.energy);
+  const asleep = reason === 'bedtime' || reason === 'exhausted';
+  const book = !asleep && allowed.includes('library') ? await lookUp(state.nextCuriosity, fetchImpl) : null;
+
+  let decision;
+  let source = 'instinct';
+  let problem = null;
+  if (!asleep) { // no API call needed to snore
+    try {
+      const result = await think({
+        key: env.GEMINI_API_KEY?.trim(), model: env.GEMINI_MODEL?.trim(), system: SYSTEM,
+        prompt: buildPrompt({ state, weather, time, allowed, reason, book }), fetchImpl,
+      });
+      decision = result.reply;
+      source = 'gemini';
+      log(`Mind: ${result.model}`);
+    } catch (error) {
+      problem = redact(error.message, env.GEMINI_API_KEY?.trim());
+      log(`::warning::Gemini unavailable, running on instinct: ${problem}`);
+    }
+  }
+  decision ??= instinct({ state, allowed, reason, weather });
+
+  const next = applyDecision({ state, decision, weather, time, allowed, reason, book, source, now });
+  if (!asleep) next.mindProblem = problem;
+  await writeFile(`${file}.tmp`, `${JSON.stringify(next, null, 1)}\n`);
+  await rename(`${file}.tmp`, file);
+  log(`${time.clock} ${next.now.location}: ${next.now.thought}`);
+  return next;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await tick();
+}

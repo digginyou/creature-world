@@ -1,0 +1,117 @@
+// The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
+const $ = (id) => document.getElementById(id);
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+const safeLink = (url) => typeof url === 'string' && url.startsWith('https://en.wikipedia.org/');
+const when = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winnipeg', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
+
+export function makeUI({ onView, onPreview, onPoke }) {
+  let bubbleUntil = 0;
+  let tab = 'journal';
+  let world = null;
+
+  for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => onView(button.dataset.view));
+  $('preview').addEventListener('change', (e) => onPreview(e.target.value || null));
+  $('poke').addEventListener('click', onPoke);
+  $('openDiary').addEventListener('click', () => {
+    const open = $('diary').classList.toggle('open');
+    $('openDiary').setAttribute('aria-expanded', String(open));
+    $('card').hidden = true;
+  });
+  $('closeDiary').addEventListener('click', () => $('openDiary').click());
+  $('closeCard').addEventListener('click', () => { $('card').hidden = true; });
+  for (const button of document.querySelectorAll('[data-tab]')) {
+    button.addEventListener('click', () => {
+      tab = button.dataset.tab;
+      for (const other of document.querySelectorAll('[data-tab]')) other.setAttribute('aria-selected', String(other === button));
+      list();
+    });
+  }
+
+  function entry(title, body, meta, url) {
+    const li = el('li');
+    if (meta) li.append(el('small', '', meta));
+    li.append(el('strong', '', title));
+    if (body) li.append(el('p', '', body));
+    if (safeLink(url)) {
+      const a = el('a', '', 'Read the source');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      li.append(a);
+    }
+    return li;
+  }
+
+  function list() {
+    if (!world) return;
+    const rows = {
+      journal: () => [...world.journal].reverse().slice(0, 60).map((j) => entry(j.text, '', `${when(j.at)} · ${j.location} · ${j.weather}`)),
+      books: () => [...world.books].reverse().map((b) => entry(b.topic, [b.learned, b.joke].filter(Boolean).join(' — '), when(b.at), b.url)),
+      made: () => [...world.inventions].reverse().map((i) => entry(i.name, i.description, i.progress >= 100 ? `finished · in the ${i.zone}` : `${i.progress}% built`)),
+      found: () => [
+        ...[...world.finds].reverse().map((f) => entry(f.name, f.note, `treasure · ${when(f.at)}`)),
+        ...[...world.plants].reverse().map((p) => entry(p.name, `${Math.round(p.growth)}% grown`, p.place === 'pot' ? 'windowsill' : 'garden bed')),
+      ],
+    }[tab]();
+    const empty = { journal: 'Nothing written yet. His first half hour is coming.', books: 'No books finished yet.', made: 'The workbench has not produced anything yet.', found: 'No treasures or plants yet.' }[tab];
+    $('entries').replaceChildren(...(rows.length ? rows : [el('li', 'empty', empty)]));
+  }
+
+  return {
+    render(next, { preview, weather }) {
+      if (!next) return;
+      world = next;
+      $('name').textContent = next.name ?? 'The little one';
+      $('doing').textContent = `${next.now.activity} · ${next.now.location} · feeling ${next.now.mood}`;
+      $('thought').textContent = next.now.thought;
+      const w = next.weather;
+      $('weather').textContent = preview
+        ? `Preview only: ${preview}`
+        : w ? `Winnipeg: ${w.summary ?? w.sky}${w.stale ? ' (last report)' : ''}` : 'Winnipeg weather: waiting for the first report';
+      const alerts = (weather?.alerts ?? []).join(', ');
+      $('alert').hidden = !alerts;
+      $('alert').textContent = alerts ? `Weather warning: ${alerts}` : '';
+      $('energy').value = next.energy;
+      const mind = next.now.source === 'gemini' ? 'Gemini' : next.mindProblem ? 'instinct (Gemini unreachable)' : 'instinct';
+      $('updated').textContent = next.ticks ? `Last lived ${when(next.updatedAt)} · mind: ${mind}` : 'Waiting for his first half hour';
+      $('updated').title = next.mindProblem ?? '';
+      list();
+    },
+    say(text, seconds) {
+      if (!text) return;
+      $('bubble').textContent = text;
+      bubbleUntil = performance.now() + seconds * 1000;
+    },
+    placeBubble(x, y, onScreen) {
+      const b = $('bubble');
+      const show = onScreen && performance.now() < bubbleUntil;
+      b.classList.toggle('show', show);
+      if (!show) return;
+      const half = b.offsetWidth / 2 + 8;
+      b.style.left = `${Math.max(half, Math.min(innerWidth - half, x))}px`;
+      b.style.top = `${Math.max(b.offsetHeight + 8, Math.min(innerHeight - 90, y))}px`;
+    },
+    card(info) {
+      $('cardKind').textContent = info.kind;
+      $('cardTitle').textContent = info.title;
+      $('cardBody').textContent = info.body ?? '';
+      $('cardExtra').textContent = info.extra ?? '';
+      $('cardLink').hidden = !safeLink(info.url);
+      if (safeLink(info.url)) $('cardLink').href = info.url;
+      $('card').hidden = false;
+    },
+    setView(name) {
+      for (const button of document.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed', String(button.dataset.view === name));
+    },
+    problem(message) {
+      $('updated').textContent = message;
+    },
+  };
+}

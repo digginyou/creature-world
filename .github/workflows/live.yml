@@ -1,0 +1,55 @@
+name: Live a half hour
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'   # every 30 minutes, off the busy top of the hour
+  workflow_dispatch:          # the "Run workflow" button
+  push:
+    branches: [main]          # redeploy when the code changes
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: life
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check the brain
+        if: github.event_name == 'push'
+        run: npm test
+      - name: Live
+        if: github.event_name != 'push'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: node brain/tick.mjs
+      - name: Remember
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/state/world.json
+          git commit -m "A half hour passes" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

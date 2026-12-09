@@ -1,1 +1,39 @@
-# creature-world
+# Creature World
+
+A small, curious, very funny creature living on his own. He has a home, a library, a garden, a nature park and a workbench, and he lives in Winnipeg's real weather.
+
+**Visit him:** https://digginyou.github.io/creature-world/
+
+## Set up (once)
+
+1. **Add his mind.** Settings → Secrets and variables → Actions → New repository secret. Name `GEMINI_API_KEY`, value: your Gemini key. Never put the key in a file.
+2. **Turn on the website.** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+3. **Wake him.** Actions → *Live a half hour* → Run workflow.
+
+After that he runs by himself every 30 minutes. GitHub's scheduler can run late when it is busy.
+
+## What he does each half hour
+
+1. Checks Winnipeg's weather and air quality.
+2. Obeys survival rules written in code: he stays in during blizzards, extreme cold, thunderstorms, freezing rain, violent wind and wildfire smoke, and sleeps at night.
+3. Opens a Wikipedia page about whatever he got curious about.
+4. Asks Gemini what he does, thinks and says.
+5. Saves it to `site/state/world.json` and redeploys the site.
+
+His world grows from that: books on his own shelf, inventions built over several visits, treasures, windowsill pots and garden plants.
+
+If Gemini is unreachable he carries on with a small built-in "instinct", and the site says so. The reason is in the workflow log. To pick a specific model, add an Actions *variable* called `GEMINI_MODEL`.
+
+## Visiting
+
+Drag to look around, pinch or scroll to zoom. Tap him for a remark, or tap his books, inventions, treasures and plants. The **Sky** menu previews other weather without changing his real life.
+
+## Working on it
+
+```
+npm test        # brain and rules
+npm run serve   # view at http://localhost:8080
+npm run tick    # live one half hour (needs GEMINI_API_KEY in the environment)
+```
+
+Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, free for non-commercial use). Library text from [Wikipedia](https://en.wikipedia.org/) (CC BY-SA). 3D by [three.js](https://threejs.org/).

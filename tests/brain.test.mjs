@@ -1,0 +1,106 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { interpret, localTime } from '../brain/weather.mjs';
+import { allowedLocations, INDOORS } from '../site/js/rules.js';
+import { cleanParts, newWorld } from '../brain/state.mjs';
+import { tick } from '../brain/tick.mjs';
+
+const NOON = new Date('2026-12-08T18:00:00Z'); // midday in Winnipeg
+const NIGHT = new Date('2026-12-08T09:00:00Z'); // small hours in Winnipeg
+const calm = { temperature_2m: -8, apparent_temperature: -13, weather_code: 1, wind_speed_10m: 12, wind_gusts_10m: 20, visibility: 20000, snow_depth: 0.1, cloud_cover: 20, is_day: 1 };
+const blizzard = { ...calm, weather_code: 75, wind_speed_10m: 55, wind_gusts_10m: 80, visibility: 300 };
+
+const json = (body, status = 200) => ({ ok: status < 400, status, json: async () => body });
+function fakeNet({ current = calm, reply, geminiStatus = 200, weatherDown = false, calls = [] }) {
+  return async (url, options) => {
+    calls.push({ url, options });
+    if (url.includes('air-quality')) return json({ current: { us_aqi: 20 } });
+    if (url.includes('api.open-meteo')) return weatherDown ? json({}, 500) : json({ current });
+    if (url.includes('list=search')) return json({ query: { search: [{ title: 'Winnipeg' }] } });
+    if (url.includes('page/summary')) return json({ title: 'Winnipeg', extract: 'Winnipeg is the capital of Manitoba.' });
+    if (geminiStatus !== 200) return json({ error: { message: `bad key SECRET123` } }, geminiStatus);
+    return json({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] });
+  };
+}
+async function world(fn) {
+  const dir = await mkdtemp(path.join(tmpdir(), 'cw-'));
+  try { await fn(path.join(dir, 'world.json')); } finally { await rm(dir, { recursive: true }); }
+}
+const quiet = () => {};
+const env = { GEMINI_API_KEY: 'SECRET123' };
+
+test('Winnipeg time, including daylight saving', () => {
+  assert.equal(localTime(new Date('2026-01-15T18:00:00Z')).clock, '12:00');
+  assert.equal(localTime(new Date('2026-07-01T18:00:00Z')).clock, '13:00');
+});
+
+test('weather is read as blizzard or calm', () => {
+  assert.ok(interpret(blizzard).alerts.includes('blizzard'));
+  assert.deepEqual(interpret(calm).alerts, []);
+  assert.deepEqual(allowedLocations(interpret(blizzard), localTime(NOON), 80).allowed, INDOORS);
+});
+
+test('he stays in during a blizzard even if the AI says go out', () => world(async (file) => {
+  const next = await tick({ file, env, now: NOON, log: quiet, fetchImpl: fakeNet({ current: blizzard, reply: { location: 'park', thought: 'picnic!' } }) });
+  assert.ok(INDOORS.includes(next.now.location));
+  assert.notEqual(next.now.thought, 'picnic!');
+}));
+
+test('he reads a book, and his life is saved', () => world(async (file) => {
+  const reply = { location: 'library', name: 'Biscuit', activity: 'reading', thought: 'Manitoba has a capital!', say: 'Fancy.', book: { learned: 'It is the capital.', joke: 'No capital for me.' } };
+  await tick({ file, env, now: NOON, log: quiet, fetchImpl: fakeNet({ reply }) });
+  const saved = JSON.parse(await readFile(file, 'utf8'));
+  assert.equal(saved.name, 'Biscuit');
+  assert.equal(saved.books[0].topic, 'Winnipeg');
+  assert.equal(saved.now.source, 'gemini');
+}));
+
+test('inventions get built over several visits', () => world(async (file) => {
+  const reply = { location: 'workbench', thought: 'x', invention: { name: 'Sock Warmer', parts: [{ shape: 'box' }] }, work: 60 };
+  const net = fakeNet({ reply });
+  for (let i = 0; i < 3; i += 1) await tick({ file, env, now: NOON, log: quiet, fetchImpl: net });
+  const saved = JSON.parse(await readFile(file, 'utf8'));
+  assert.equal(saved.inventions.length, 1);
+  assert.equal(saved.inventions[0].progress, 100);
+}));
+
+test('a rejected key falls back to instinct and is never written down', () => world(async (file) => {
+  const logs = [];
+  await tick({ file, env, now: NOON, log: (m) => logs.push(m), fetchImpl: fakeNet({ geminiStatus: 401 }) });
+  const saved = await readFile(file, 'utf8');
+  assert.equal(JSON.parse(saved).now.source, 'instinct');
+  assert.ok(!saved.includes('SECRET123'));
+  assert.ok(!logs.join().includes('SECRET123'));
+}));
+
+test('at 3am he sleeps and no AI call is made', () => world(async (file) => {
+  await writeFile(file, JSON.stringify({ ...newWorld(), energy: 50 }));
+  const calls = [];
+  const next = await tick({ file, env, now: NIGHT, log: quiet, fetchImpl: fakeNet({ calls }) });
+  assert.equal(next.now.activity, 'sleeping');
+  assert.ok(next.energy > 50);
+  assert.ok(!calls.some((c) => c.url.includes('generativelanguage')));
+}));
+
+test('weather outage does not stop him', () => world(async (file) => {
+  const next = await tick({ file, env: {}, now: NOON, log: quiet, fetchImpl: fakeNet({ weatherDown: true }) });
+  assert.equal(next.weather, null);
+  assert.equal(next.ticks, 1);
+}));
+
+test('a damaged save file is not overwritten', () => world(async (file) => {
+  await writeFile(file, '{oops');
+  await assert.rejects(tick({ file, env, now: NOON, log: quiet, fetchImpl: fakeNet({}) }));
+  assert.equal(await readFile(file, 'utf8'), '{oops');
+}));
+
+test('wild invention parts are clamped', () => {
+  const [p] = cleanParts([{ shape: 'nuke', size: [99, -1, 'a'], color: 'javascript:1', pos: [50, -3, 0] }]);
+  assert.equal(p.shape, 'box');
+  assert.deepEqual(p.size, [1.2, 0.03, 0.2]);
+  assert.deepEqual(p.pos, [0.8, 0, 0]);
+  assert.equal(p.color, '#8a6a45');
+});

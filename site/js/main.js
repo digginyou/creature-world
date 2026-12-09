@@ -1,0 +1,317 @@
+// Puts the world on screen and keeps it in step with the brain's latest save.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { buildHouse } from './house.js';
+import { buildOutdoors } from './outdoors.js';
+import { makeSky, winnipegNow } from './sky.js';
+import { makeCreature } from './creature.js';
+import { makeBelongings } from './belongings.js';
+import { makeWalker, SPOTS } from './nav.js';
+import { dangerOutside, INDOORS } from './rules.js';
+import { makeUI } from './ui.js';
+
+const canvas = document.getElementById('scene');
+const params = new URLSearchParams(location.search);
+const quality = params.get('quality') ?? (matchMedia('(pointer: coarse)').matches ? 'low' : 'high');
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, quality === 'low' ? 1.5 : 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 300);
+const controls = new OrbitControls(camera, canvas);
+Object.assign(controls, { enableDamping: true, dampingFactor: 0.07, minDistance: 2, maxDistance: 52, maxPolarAngle: Math.PI * 0.495, screenSpacePanning: true });
+
+// camera framings modelled on the reference stills
+const VIEWS = {
+  world: { eye: [7, 14, 28], look: [3, 1.4, -3.5] },
+  home: { eye: [-4.6, 3.1, 2.4], look: [-6.7, 1.25, -5.6] },
+  library: { eye: [-10.4, 2.7, 1.5], look: [-11.0, 1.7, -4.8] },
+  workbench: { eye: [-3.9, 2.9, -0.6], look: [-2.45, 1.7, -6.3] },
+  garden: { eye: [9.6, 3.0, 3.9], look: [2.9, 1.15, -2.9] },
+  park: { eye: [15.4, 2.3, 5.4], look: [16.3, 1.3, -2.8] },
+};
+// how each place is lit: indoors stays moody and warm, outdoors follows the sky
+const MOOD = {
+  world: { exposure: 0.95, sun: 1, env: 0.18, fill: 1 },
+  home: { exposure: 0.95, sun: 0.16, env: 0.1, fill: 0.37 },
+  library: { exposure: 0.95, sun: 0.14, env: 0.09, fill: 0.35 },
+  workbench: { exposure: 0.95, sun: 0.12, env: 0.08, fill: 0.34 },
+  garden: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
+  park: { exposure: 0.92, sun: 1.35, env: 0.07, fill: 0.45 },
+};
+
+const anim = { flames: [], lamps: [], night: [], panes: [], updates: [] };
+const snowables = { ground: [], paths: [], canopy: [], foliage: [], pines: [], hide: [], mounds: [], roofs: [], caps: [] };
+const uniforms = { uTime: { value: 0 }, uWind: { value: 0.1 } };
+
+buildHouse(scene, anim, snowables);
+buildOutdoors(scene, { quality, uniforms, snowables, anim });
+const sky = makeSky(scene, renderer, snowables, quality);
+const creature = makeCreature();
+scene.add(creature.root);
+const walker = makeWalker(creature);
+const belongings = makeBelongings(scene);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 0.95);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, vignette: { value: 0.5 }, warmth: { value: 0.3 }, time: { value: 0 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float vignette; uniform float warmth; uniform float time; varying vec2 vUv;
+    void main(){
+      vec3 c = texture2D(tDiffuse, vUv).rgb;
+      float l = dot(c, vec3(0.299, 0.587, 0.114));
+      c = mix(c, vec3(l) * vec3(1.14, 0.98, 0.76), warmth * 0.35);
+      c *= 1.0 - vignette * smoothstep(0.32, 0.92, distance(vUv, vec2(0.5)));
+      c += (fract(sin(dot(vUv * (time + 1.0), vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.018;
+      gl_FragColor = vec4(c, 1.0);
+    }`,
+});
+composer.addPass(grade);
+
+let world = null;
+let preview = null; // visitor's "what would it look like" mode; changes nothing real
+let view = 'world';
+let following = true;
+let flight = null;
+let sky_state = { night: 0, weather: null };
+const mood = { ...MOOD.world };
+let waveUntil = 0;
+let strollAt = 25;
+let windowTrip = false;
+
+const ui = makeUI({
+  onView: (name) => {
+    following = name === 'follow';
+    flyTo(following ? spotView() : name);
+  },
+  onPreview: (name) => {
+    preview = name;
+    refresh();
+  },
+  onPoke: () => poke(),
+});
+
+function spotView() {
+  const target = walker.target;
+  if (!target) return 'world';
+  if (target === 'sleep' || target === 'homeWindow') return 'home';
+  return target;
+}
+
+function flyTo(name, instant = false) {
+  view = name;
+  ui.setView(following ? 'follow' : name);
+  const { eye, look } = VIEWS[name];
+  const to = new THREE.Vector3(...look);
+  const from = new THREE.Vector3(...eye);
+  // pull back on tall phone screens so the whole room still fits
+  const narrow = Math.max(1, Math.min(2.1, 1.35 / camera.aspect));
+  from.sub(to).multiplyScalar(narrow).add(to);
+  if (instant) {
+    flight = null;
+    camera.position.copy(from);
+    controls.target.copy(to);
+    return;
+  }
+  flight = { t: 0, fromEye: camera.position.clone(), fromLook: controls.target.clone(), eye: from, look: to };
+}
+controls.addEventListener('start', () => { flight = null; });
+
+const PREVIEWS = {
+  blizzard: { weather: { sky: 'blizzard', temp: -22, wind: 62, cloud: 100, snowDepth: 0.4, alerts: ['blizzard'] }, clock: { month: 1, hour: 13, minute: 0 } },
+  winter: { weather: { sky: 'clear', temp: -12, wind: 10, cloud: 10, snowDepth: 0.25, alerts: [] }, clock: { month: 1, hour: 14, minute: 0 } },
+  summer: { weather: { sky: 'clear', temp: 24, wind: 9, cloud: 15, snowDepth: 0, alerts: [] }, clock: { month: 7, hour: 14, minute: 0 } },
+  storm: { weather: { sky: 'storm', temp: 19, wind: 38, cloud: 100, snowDepth: 0, alerts: ['thunderstorm'] }, clock: { month: 7, hour: 17, minute: 0 } },
+  night: { weather: { sky: 'clear', temp: 14, wind: 6, cloud: 5, snowDepth: 0, alerts: [] }, clock: { month: 7, hour: 1, minute: 0 } },
+};
+
+function wantedSpot() {
+  if (!world) return 'library';
+  const danger = dangerOutside(preview ? PREVIEWS[preview].weather : world.weather);
+  let location = world.now.location;
+  if (preview === 'night') return 'sleep';
+  if (danger.length && !INDOORS.includes(location)) location = 'home';
+  if (location === 'home' && world.now.activity === 'sleeping' && !preview) return 'sleep';
+  if (location === 'home' && (windowTrip || /window/i.test(world.now.activity))) return 'homeWindow';
+  return location;
+}
+
+function refresh() {
+  const scenario = preview ? PREVIEWS[preview] : null;
+  sky_state = sky.apply(scenario?.weather ?? world?.weather, scenario?.clock ?? winnipegNow());
+  uniforms.uWind.value = Math.min(1, (sky_state.weather.wind ?? 8) / 55);
+  const spot = wantedSpot();
+  if (spot !== walker.target) {
+    walker.go(spot);
+    if (following) flyTo(spotView());
+  }
+  ui.render(world, { preview, weather: sky_state.weather });
+}
+
+async function load() {
+  try {
+    const res = await fetch(`state/world.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`${res.status}`);
+    const next = await res.json();
+    const fresh = !world || next.ticks !== world.ticks;
+    world = next;
+    if (fresh) {
+      windowTrip = false;
+      belongings.set(world);
+      refresh();
+      ui.say(world.now.say, 9);
+    }
+  } catch (error) {
+    ui.problem(`Can't reach his world right now (${error.message}). Trying again shortly.`);
+  }
+}
+
+function poke() {
+  if (!world) return;
+  const asleep = walker.target === 'sleep';
+  const line = asleep ? 'mmf... I am a closed book...' : world.quips[Math.floor(Math.random() * world.quips.length)] ?? 'Hm!';
+  ui.say(line, 6);
+  if (!asleep && !walker.walking) waveUntil = clock + 2.2;
+}
+
+// click or tap: him, or one of his things
+const ray = new THREE.Raycaster();
+let downAt = null;
+canvas.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', (e) => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 7) return;
+  ray.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera);
+  if (ray.intersectObject(creature.root, true).length) { poke(); return; }
+  let hit = ray.intersectObjects(belongings.clickable, true)[0]?.object;
+  while (hit && !hit.userData.info) hit = hit.parent;
+  if (hit) ui.card(hit.userData.info);
+});
+
+function resize() {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+}
+addEventListener('resize', resize);
+
+let clock = 0;
+let last = performance.now();
+const head = new THREE.Vector3();
+
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  clock += dt;
+  uniforms.uTime.value = clock;
+
+  const walking = walker.update(dt);
+  const spot = SPOTS[walker.target] ?? SPOTS.library;
+  const cold = !walking && ['garden', 'park'].includes(walker.target) && (sky_state.weather?.temp ?? 10) < -18;
+  const pose = walking ? 'walk' : clock < waveUntil ? 'wave' : walker.target === 'sleep' ? 'sleep' : cold ? 'shiver' : spot.pose ?? 'idle';
+  creature.update(dt, clock, pose, { seated: !walking && spot.seated });
+
+  // between brain ticks he still fidgets about the room
+  strollAt -= dt;
+  if (strollAt < 0) {
+    strollAt = 25 + Math.random() * 30;
+    if (world && !preview && world.now.location === 'home' && world.now.activity !== 'sleeping') {
+      windowTrip = !windowTrip;
+      walker.go(wantedSpot());
+    } else if (world && Math.random() < 0.6 && walker.target !== 'sleep') {
+      ui.say(world.quips[Math.floor(Math.random() * world.quips.length)], 5);
+    }
+  }
+
+  if (flight) {
+    flight.t = Math.min(1, flight.t + dt / 1.7);
+    const k = flight.t * flight.t * (3 - 2 * flight.t);
+    camera.position.lerpVectors(flight.fromEye, flight.eye, k);
+    controls.target.lerpVectors(flight.fromLook, flight.look, k);
+    if (flight.t >= 1) flight = null;
+  }
+  controls.update();
+
+  const goal = MOOD[view];
+  const k = 1 - Math.exp(-dt * 2.5);
+  for (const key of Object.keys(mood)) mood[key] += (goal[key] - mood[key]) * k;
+  renderer.toneMappingExposure = mood.exposure + (renderer.flash ?? 0) * 0.6;
+  scene.environmentIntensity = mood.env * (1 - sky_state.night * 0.75);
+
+  sky.update(clock, dt);
+  // sky.apply sets the true intensities; the mood only dims them while we look indoors
+  sky.sun.userData.base ??= sky.sun.intensity;
+  sky.hemi.userData.base ??= sky.hemi.intensity;
+  sky.sun.intensity = sky.sun.userData.base * mood.sun;
+  sky.hemi.intensity = sky.hemi.userData.base * mood.fill;
+
+  anim.flames.forEach((f, i) => {
+    const flick = 1 + Math.sin(clock * 11 + i * 3) * 0.07 + Math.sin(clock * 23 + i) * 0.05;
+    f.light.intensity = 4.2 * flick;
+    f.flame.scale.set(0.8, 1.9 * flick, 0.8);
+    f.halo.material.opacity = 0.36 * flick;
+  });
+  for (const lamp of anim.night) {
+    lamp.light.intensity = lamp.base * sky_state.night;
+    lamp.mesh.visible = sky_state.night > 0.25;
+  }
+  for (const pane of anim.panes) pane.emissiveIntensity = 0.12 + sky_state.night * 1.2;
+  // lamps go low when he sleeps
+  for (const lamp of anim.lamps) lamp.light.intensity += (lamp.base * (walker.target === 'sleep' ? 0.35 : 1) - lamp.light.intensity) * k;
+  for (const update of anim.updates) update(clock, dt, sky_state.weather);
+  belongings.update(clock, dt);
+
+  grade.uniforms.time.value = clock % 10;
+  grade.uniforms.warmth.value = view === 'garden' || view === 'world' ? 0.08 : view === 'park' ? 0.55 : 0.4;
+  grade.uniforms.vignette.value = view === 'garden' || view === 'world' ? 0.3 : 0.62;
+  composer.render();
+
+  creature.head.getWorldPosition(head);
+  head.y += 0.72;
+  head.project(camera);
+  ui.placeBubble(((head.x + 1) / 2) * innerWidth, ((1 - head.y) / 2) * innerHeight, head.z < 1);
+  requestAnimationFrame(frame);
+}
+
+// sky.apply resets light levels, so forget the remembered ones whenever it runs
+const apply = sky.apply;
+sky.apply = (...args) => {
+  const result = apply(...args);
+  delete sky.sun.userData.base;
+  delete sky.hemi.userData.base;
+  return result;
+};
+
+walker.teleport('library');
+flyTo('world', true);
+refresh();
+await load();
+if (walker.target) {
+  walker.teleport(wantedSpot());
+  flyTo(params.get('view') && VIEWS[params.get('view')] ? params.get('view') : spotView(), true);
+  following = !params.get('view');
+}
+if (PREVIEWS[params.get('preview')]) { preview = params.get('preview'); refresh(); walker.teleport(wantedSpot()); }
+setInterval(load, 60_000);
+setInterval(refresh, 5 * 60_000);
+requestAnimationFrame(frame);
+document.body.classList.add('ready');
+window.__world = { flyTo: (v) => { following = false; flyTo(v, true); }, walker };

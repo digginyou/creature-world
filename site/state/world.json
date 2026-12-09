@@ -1,0 +1,27 @@
+{
+ "born": "2026-12-09T00:10:57.933Z",
+ "updatedAt": "2026-12-09T00:10:57.933Z",
+ "ticks": 0,
+ "name": null,
+ "energy": 80,
+ "weather": null,
+ "now": {
+  "location": "library",
+  "activity": "reading",
+  "thought": "Where am I? Oh. Books. Good start.",
+  "say": "Hello? ...I live here now, apparently.",
+  "mood": "curious",
+  "source": "instinct"
+ },
+ "nextCuriosity": "Winnipeg",
+ "books": [],
+ "inventions": [],
+ "finds": [],
+ "plants": [],
+ "journal": [],
+ "quips": [
+  "I poked it. For science.",
+  "My hands are very long. Nobody warned the shelves.",
+  "I am not drooling. I am watering the pillow."
+ ]
+}
