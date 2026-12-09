@@ -8,6 +8,7 @@ on:
     branches: [main]          # redeploy when the code changes
 
 permissions:
+  actions: write
   contents: write
   pages: write
   id-token: write
@@ -37,6 +38,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          MIN_GAP_MINUTES: ${{ github.event_name == 'schedule' && '20' || '0' }}
         run: node brain/tick.mjs
       - name: Remember
         if: github.event_name != 'push'
@@ -53,3 +55,15 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v5
+      # GitHub's cron can be late or skipped, so each run starts the next one itself.
+      - name: Wait for the next half hour, then wake him again
+        if: github.event_name != 'push' && always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(date +%s)
+          step=1800
+          offset=420   # :07 and :37 past the hour
+          next=$(( (now - offset) / step * step + step + offset ))
+          sleep $(( next - now ))
+          gh workflow run live.yml --ref main

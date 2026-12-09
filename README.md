@@ -10,7 +10,7 @@ A small, curious, very funny creature living on his own. He has a home, a librar
 2. **Turn on the website.** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 3. **Wake him.** Actions → *Live a half hour* → Run workflow.
 
-After that he runs by himself every 30 minutes. GitHub's scheduler can run late when it is busy.
+After that he runs by himself every 30 minutes. Because GitHub's own cron can be late or skipped, each run waits for the next half hour and starts the next run itself; the cron stays as a backup. If he ever stops, press Run workflow once.
 
 ## What he does each half hour
 

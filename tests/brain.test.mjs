@@ -97,6 +97,12 @@ test('a damaged save file is not overwritten', () => world(async (file) => {
   assert.equal(await readFile(file, 'utf8'), '{oops');
 }));
 
+test('an overlapping run is skipped', () => world(async (file) => {
+  await tick({ file, env, now: NOON, log: quiet, fetchImpl: fakeNet({ reply: { location: 'library', thought: 'a' } }) });
+  const again = await tick({ file, env: { ...env, MIN_GAP_MINUTES: '20' }, now: new Date(NOON.getTime() + 5 * 60000), log: quiet, fetchImpl: fakeNet({ reply: { location: 'library', thought: 'b' } }) });
+  assert.equal(again.ticks, 1);
+}));
+
 test('wild invention parts are clamped', () => {
   const [p] = cleanParts([{ shape: 'nuke', size: [99, -1, 'a'], color: 'javascript:1', pos: [50, -3, 0] }]);
   assert.equal(p.shape, 'box');

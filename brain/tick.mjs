@@ -21,6 +21,12 @@ export async function loadState(file) {
 
 export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = fetch, now = new Date(), log = console.log } = {}) {
   const state = await loadState(file);
+  // the backup cron may overlap the self-started chain; never live twice in one half hour
+  const gap = Number(env.MIN_GAP_MINUTES) || 0;
+  if (gap && state.updatedAt && now - new Date(state.updatedAt) < gap * 60000) {
+    log(`He already lived within the last ${gap} minutes; skipping.`);
+    return state;
+  }
   const time = localTime(now);
 
   let weather;
