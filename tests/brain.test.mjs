@@ -108,7 +108,7 @@ test('an overlapping run is skipped', () => world(async (file) => {
   assert.equal(again.ticks, 1);
 }));
 
-test('he cannot sit in the library three times in a row', () => world(async (file) => {
+test('he cannot read for more than a couple of half hours in a row', () => world(async (file) => {
   const net = fakeNet({ reply: { location: 'library', thought: 'more books' } });
   const places = [];
   for (let i = 0; i < 4; i += 1) places.push((await tick({ file, env, now: new Date(NOON.getTime() + i * 1800e3), log: quiet, fetchImpl: net })).now.location);

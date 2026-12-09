@@ -6,7 +6,7 @@ import { lookUp } from './library.mjs';
 import { think, redact } from './gemini.mjs';
 import { instinct } from './instinct.mjs';
 import { newWorld } from './state.mjs';
-import { SYSTEM, buildPrompt, applyDecision, allowedLocations } from './mind.mjs';
+import { SYSTEM, buildPrompt, applyDecision, allowedLocations, MAX_STAY, currentStay } from './mind.mjs';
 
 export const STATE_FILE = fileURLToPath(new URL('../site/state/world.json', import.meta.url));
 
@@ -44,8 +44,8 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
   let { allowed } = base;
   const asleep = reason === 'bedtime' || reason === 'exhausted';
   // restlessness: after two half hours in a row in one place he must go somewhere else
-  const lastTwo = state.journal.slice(-2).map((j) => j.location);
-  const stuck = !asleep && lastTwo.length === 2 && lastTwo[0] === lastTwo[1] && allowed.length > 1 ? lastTwo[1] : null;
+  const stay = currentStay(state.journal);
+  const stuck = !asleep && stay.place && stay.halfHours >= (MAX_STAY[stay.place] ?? 2) && allowed.length > 1 ? stay.place : null;
   if (stuck) allowed = allowed.filter((l) => l !== stuck);
   const book = !asleep && allowed.includes('library') ? await lookUp(state.nextCuriosity, fetchImpl) : null;
 
@@ -56,7 +56,7 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     try {
       const result = await think({
         key: env.GEMINI_API_KEY?.trim(), model: env.GEMINI_MODEL?.trim(), system: SYSTEM,
-        prompt: buildPrompt({ state, weather, time, allowed, reason, book, stuck }), fetchImpl,
+        prompt: buildPrompt({ state, weather, time, allowed, reason, book, stuck, stay }), fetchImpl,
       });
       decision = result.reply;
       source = 'gemini';
