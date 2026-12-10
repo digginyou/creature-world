@@ -1,15 +1,15 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-10T21:07:20.819Z",
- "ticks": 55,
+ "updatedAt": "2026-12-10T21:37:15.525Z",
+ "ticks": 56,
  "name": "Button",
- "energy": 37,
+ "energy": 34,
  "weather": {
-  "temp": 0.4,
-  "feels": -3.9,
-  "wind": 10.2,
-  "gust": 14.4,
-  "visibility": 23100,
+  "temp": -0.2,
+  "feels": -4.5,
+  "wind": 10.1,
+  "gust": 15.5,
+  "visibility": 19900,
   "snowDepth": 0,
   "code": 3,
   "aqi": 24,
@@ -18,18 +18,18 @@
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, 0°C (feels -4°C), wind 10 km/h",
-  "fetchedAt": "2026-12-10T21:07:21.986Z",
+  "fetchedAt": "2026-12-10T21:37:16.305Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
-  "activity": "finish parliamentary coup-preventer",
-  "thought": "I finished the Parliamentary Coup-Preventer. The very serious acorn is currently spinning in an electromagnetic loop, endlessly debating the merits of a brass gear. Democracy has never looked so dizzy.",
-  "say": "Stop shouting at the copper washer, you're a nut.",
-  "mood": "triumphant",
+  "activity": "building a game theorist",
+  "thought": "After successfully squashing the acorn's political career, my remaining spare junk—a rusty washer, frozen twig, and a nap-taking pebble—have formed a coalition. I am building them a rational-agent simulator so they can argue mathematically.",
+  "say": "Rational agents do not get to mutiny in my pockets without a spreadsheet.",
+  "mood": "conspiratorial",
   "source": "gemini"
  },
- "nextCuriosity": "game theory",
+ "nextCuriosity": "Nash equilibrium",
  "books": [
   {
    "id": "book-2",
@@ -475,6 +475,87 @@
     "a leaf shaped like a shrug"
    ],
    "zone": "workshop"
+  },
+  {
+   "id": "invention-57",
+   "at": "2026-12-10T21:37:15.525Z",
+   "progress": 25,
+   "parts": [
+    {
+     "shape": "torus",
+     "size": [
+      0.4,
+      0.4,
+      0.1
+     ],
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "material": "iron",
+     "color": "#8b5a2b",
+     "spin": true,
+     "glow": false
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.08,
+      0.5,
+      0.08
+     ],
+     "pos": [
+      0,
+      0.35,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      15
+     ],
+     "material": "wood",
+     "color": "#a0522d",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "pos": [
+      0.15,
+      0.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "bone",
+     "color": "#dcdcdc",
+     "spin": false,
+     "glow": true
+    }
+   ],
+   "name": "The Rational-Agent Pocket-Revolt Subjugator",
+   "description": "A miniature device using a rusty washer, frozen twig, and a sleepy pebble to mathematically model and neutralize pocket insurrections.",
+   "inspiredBy": [
+    "rusty washer",
+    "frozen twig",
+    "a pebble with a nap"
+   ],
+   "zone": "workshop"
   }
  ],
  "finds": [
@@ -619,7 +700,8 @@
    "name": "rusty washer",
    "kind": "button",
    "color": "#8b4513",
-   "note": "A tiny metal doughnut that has given up on pastries."
+   "note": "A tiny metal doughnut that has given up on pastries.",
+   "used": true
   },
   {
    "id": "find-50",
@@ -627,7 +709,8 @@
    "name": "frozen twig",
    "kind": "stick",
    "color": "#8b5a2b",
-   "note": "Snapped off a branch with an attitude."
+   "note": "Snapped off a branch with an attitude.",
+   "used": true
   },
   {
    "id": "find-51",
@@ -643,7 +726,8 @@
    "name": "a pebble with a nap",
    "kind": "stone",
    "color": "#7a7570",
-   "note": "It looks sleepy."
+   "note": "It looks sleepy.",
+   "used": true
   }
  ],
  "plants": [],
@@ -1087,12 +1171,17 @@
    "text": "I finished the Parliamentary Coup-Preventer. The very serious acorn is currently spinning in an electromagnetic loop, endlessly debating the merits of a brass gear. Democracy has never looked so dizzy.",
    "weather": "cloudy, 0°C (feels -4°C), wind 10 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-10T21:37:15.525Z",
+   "clock": "2026-12-10 16:37",
+   "location": "workbench",
+   "text": "After successfully squashing the acorn's political career, my remaining spare junk—a rusty washer, frozen twig, and a nap-taking pebble—have formed a coalition. I am building them a rational-agent simulator so they can argue mathematically.",
+   "weather": "cloudy, 0°C (feels -4°C), wind 10 km/h",
+   "source": "gemini"
   }
  ],
  "quips": [
-  "Do not perceive my elbows.",
-  "Porcelain feels no frost.",
-  "My long fingers do not negotiate with acorns.",
   "The frost is conspiring with my doorknob.",
   "My vest is insulted by this temperature.",
   "My long fingers do not negotiate with forest floor insurgents.",
@@ -1103,7 +1192,10 @@
   "The washer accepts your terms.",
   "My fingers are far too long for representative democracy.",
   "Do not cite bylaws to me, I have a soldering iron.",
-  "The magnetic field says aye."
+  "The magnetic field says aye.",
+  "My pockets are strictly a limited-liability corporation.",
+  "The nap-taking pebble is currently abstaining from all votes.",
+  "Game theory is just arguing with math."
  ],
  "mindProblem": null
 }
