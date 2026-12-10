@@ -1,24 +1,24 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-10T05:37:15.112Z",
- "ticks": 24,
+ "updatedAt": "2026-12-10T06:07:16.298Z",
+ "ticks": 25,
  "name": "Button",
- "energy": 56,
+ "energy": 65,
  "weather": {
-  "temp": -1.1,
-  "feels": -5,
-  "wind": 8.8,
-  "gust": 18.4,
-  "visibility": 18600,
+  "temp": -1.6,
+  "feels": -5.8,
+  "wind": 9.7,
+  "gust": 19.8,
+  "visibility": 17800,
   "snowDepth": 0,
   "code": 0,
   "aqi": 31,
-  "cloud": 0,
+  "cloud": 5,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -1°C (feels -5°C), wind 9 km/h",
-  "fetchedAt": "2026-12-10T05:37:15.914Z",
+  "summary": "clear, -2°C (feels -6°C), wind 10 km/h",
+  "fetchedAt": "2026-12-10T06:07:16.930Z",
   "stale": false
  },
  "now": {
@@ -484,6 +484,14 @@
    "location": "home",
    "text": "zzz... five more winters...",
    "weather": "clear, -1°C (feels -5°C), wind 9 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-10T06:07:16.298Z",
+   "clock": "2026-12-10 01:07",
+   "location": "home",
+   "text": "zzz... five more winters...",
+   "weather": "clear, -2°C (feels -6°C), wind 10 km/h",
    "source": "instinct"
   }
  ],
