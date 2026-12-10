@@ -148,12 +148,9 @@ export function makeSky(scene, renderer, snowables, quality) {
     const cover = clamp01((w.snowDepth ?? 0) / 0.08);
     const season = seasonOf(clock);
     for (const m of snowables.ground) {
-      tint(m, 0); // remember the original map
-      const saved = originals.get(m);
-      saved.color.copy(season.ground);
-      const map = cover > 0.5 ? null : saved.map;
-      tint(m, cover * 0.96, C(0x9ea9ba));
-      if (m.map !== map) { m.map = map; m.needsUpdate = true; }
+      m.color.copy(season.ground);
+      m.userData.dormant.uDormant.value = season.dormant;
+      m.userData.dormant.uSnow.value = cover * 0.96;
     }
     for (const m of snowables.paths) tint(m, cover * 0.7, C(0x9ea9ba));
     // leaves, buds, autumn colour and dormant plants follow the calendar

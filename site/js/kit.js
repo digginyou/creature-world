@@ -156,6 +156,24 @@ export function buildTextures() {
     speckle(g, w, h, 2200, ['#8fa655', '#51662c', '#7d7a3e'], [6, 28], 0.28);
     speckle(g, w, h, 9000, ['#a9bf66', '#3d5020', '#938a4c'], [1, 3], 0.45);
   }, { repeat: [14, 14] });
+  const groundDry = canvasTexture(1024, 1024, (g, w, h) => {
+    g.fillStyle = '#8c7852';
+    g.fillRect(0, 0, w, h);
+    speckle(g, w, h, 2200, ['#a38e63', '#6f5d3c', '#8f7a4a'], [6, 28], 0.3);
+    speckle(g, w, h, 9000, ['#b9a577', '#5a4a2e', '#9a8556'], [1, 3], 0.45);
+    g.globalAlpha = 0.35;
+    for (let i = 0; i < 2600; i += 1) {
+      g.strokeStyle = choose(['#c2ae80', '#6a5836', '#a08c5c']);
+      g.lineWidth = 1;
+      const x = rand() * w;
+      const y = rand() * h;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x + between(-6, 6), y + between(-9, 9));
+      g.stroke();
+    }
+    g.globalAlpha = 1;
+  }, { repeat: [14, 14] });
   const weave = canvasTexture(256, 256, (g, w, h) => {
     g.fillStyle = '#d8d0c4';
     g.fillRect(0, 0, w, h);
@@ -257,7 +275,7 @@ export function buildTextures() {
     g.globalAlpha = 0.65;
     g.fillRect(14, 62, 36, 40);
   });
-  return { wood, planks, clapboard, bark, plaster, stone, shingles, soil, dirt, ground, weave, patchwork, poster, page, spine };
+  return { wood, planks, clapboard, bark, plaster, stone, shingles, soil, dirt, ground, groundDry, weave, patchwork, poster, page, spine };
 }
 
 export const TEX = buildTextures();

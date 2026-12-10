@@ -117,6 +117,19 @@ function groundPlane(scene, snowables) {
   }
   geo.computeVertexNormals();
   const material = std(0xffffff, { map: TEX.ground, rough: 1 });
+  const blend = { uDormant: { value: 0 }, uSnow: { value: 0 } };
+  material.userData.dormant = blend;
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uDry = { value: TEX.groundDry };
+    shader.uniforms.uDormant = blend.uDormant;
+    shader.uniforms.uSnow = blend.uSnow;
+    shader.fragmentShader = `uniform sampler2D uDry;\nuniform float uDormant;\nuniform float uSnow;\n${shader.fragmentShader}`.replace(
+      '#include <map_fragment>',
+      `#include <map_fragment>
+      diffuseColor.rgb = mix(diffuseColor.rgb, texture2D(uDry, vMapUv).rgb * diffuse, uDormant);
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.64, 0.68, 0.76), uSnow);`,
+    );
+  };
   add(scene, geo, material, [0, 0, 0], [0, 0, 0], false);
   snowables.ground.push(material);
 

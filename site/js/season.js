@@ -53,17 +53,19 @@ export function seasonOf(clock) {
     color: dormant ? C(0x8a6e44) : C(0xc89a3c),
     tint: dormant ? 0.85 : ramp(d, 262, 296) * 0.8,
   };
+  const dorm = d < 100 || d > 305 ? 1 : d < 135 ? 1 - ramp(d, 100, 135) : d <= 270 ? 0 : ramp(d, 270, 305);
   const grass = {
-    amount: 1,
+    amount: 1 - 0.75 * dorm,
     size: 1,
-    color: d > 140 && d < 262 ? C(0xa8d060) : d > 262 ? C(0xd8b050) : d < 120 ? C(0xb8a46a) : C(0xa8d060),
+    color: d > 140 && d < 262 ? C(0xa8d060) : d > 262 ? C(0xb89a5a) : d < 120 ? C(0x8c7852) : C(0xa8d060),
     tint: d < 100 ? 0.9 : d < 140 ? 0.55 * (1 - ramp(d, 100, 140)) + 0.0 : d < 262 ? 0 : d < 300 ? 0.7 * ramp(d, 262, 300) : 0.9,
   };
   return {
     day: d,
     canopy, shrub, fern, grass,
     // multiplies the green ground texture
-    ground: keyframes(d, [[0, 0xcdb88a], [95, 0xcdb88a], [125, 0xe2f5a8], [165, 0xffffff], [255, 0xffffff], [290, 0xf2d488], [325, 0xcdb88a], [366, 0xcdb88a]]),
+    ground: keyframes(d, [[0, 0xffffff], [95, 0xffffff], [125, 0xe2f5a8], [165, 0xffffff], [255, 0xffffff], [290, 0xf2d488], [325, 0xffffff], [366, 0xffffff]]),
+    dormant: dorm,
     blooms: d >= 122 && d <= 278,
     litter: d < 150 || d > 265,
   };
