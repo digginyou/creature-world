@@ -6,7 +6,7 @@ import { lookUp } from './library.mjs';
 import { think, redact } from './gemini.mjs';
 import { instinct } from './instinct.mjs';
 import { newWorld } from './state.mjs';
-import { SYSTEM, buildPrompt, applyDecision, allowedLocations, maxStay, currentStay, shapeDay } from './mind.mjs';
+import { SYSTEM, buildPrompt, applyDecision, allowedLocations, maxStay, currentStay, shapeDay, echo } from './mind.mjs';
 
 export const STATE_FILE = fileURLToPath(new URL('../site/state/world.json', import.meta.url));
 
@@ -56,10 +56,16 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
   let problem = null;
   if (!asleep) { // no API call needed to snore
     try {
-      const result = await think({
+      const ask = (echoNote = '') => think({
         key: env.GEMINI_API_KEY?.trim(), model: env.GEMINI_MODEL?.trim(), system: SYSTEM,
-        prompt: buildPrompt({ state, weather, time, allowed, reason, book, stuck, stay, dayNote: shaped.note }), fetchImpl,
+        prompt: buildPrompt({ state, weather, time, allowed, reason, book, stuck, stay, dayNote: shaped.note, echoNote }), fetchImpl,
       });
+      let result = await ask();
+      if (echo(result.reply?.thought, state.journal) >= 0.4) {
+        log('Entry echoed his recent journal; asking once more for something fresh');
+        const again = await ask(`Your draft entry was too close to what you already wrote: "${String(result.reply?.thought).slice(0, 160)}". Write a completely different entry about a different subject.`).catch(() => null);
+        if (again && echo(again.reply?.thought, state.journal) < echo(result.reply?.thought, state.journal)) result = again;
+      }
       decision = result.reply;
       source = 'gemini';
       log(`Mind: ${result.model}`);

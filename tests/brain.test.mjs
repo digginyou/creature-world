@@ -156,3 +156,18 @@ test('wild invention parts are clamped', () => {
   assert.deepEqual(p.pos, [0.8, 0, 0]);
   assert.equal(p.color, '#8a6a45');
 });
+
+test('repetition guard: tired words are found, echoes are scored, prompt bans them', async () => {
+  const { tiredWords, echo, buildPrompt } = await import('../brain/mind.mjs');
+  const journal = [
+    'The acorn is staging a coup in my pocket.', 'The acorn unionized my washer.', 'My acorn demands a tribunal.', 'Snow is quiet today.',
+  ].map((text, i) => ({ clock: `2026-01-05 0${i}:00`, location: 'park', text }));
+  assert.ok(tiredWords(journal).includes('acorn'));
+  assert.ok(echo('The acorn is staging another coup', journal) >= 0.4);
+  assert.ok(echo('A squirrel looks at my arms with suspicion', journal) < 0.2);
+  const world = newWorld(new Date('2026-01-05T15:00:00Z'));
+  world.journal = journal;
+  const prompt = buildPrompt({ state: world, weather: { summary: 'clear' }, time: { weekday: 'Mon', date: '2026-01-05', clock: '09:00', season: 'winter' }, allowed: ['park'], reason: null });
+  assert.match(prompt, /must NOT use[^\n]*acorn/);
+  assert.match(prompt, /Comedy angle/);
+});
