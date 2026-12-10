@@ -1,35 +1,35 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-10T19:37:13.766Z",
- "ticks": 52,
+ "updatedAt": "2026-12-10T20:07:14.519Z",
+ "ticks": 53,
  "name": "Button",
- "energy": 46,
+ "energy": 43,
  "weather": {
-  "temp": 0.3,
-  "feels": -4,
-  "wind": 10,
-  "gust": 14.4,
-  "visibility": 22500,
+  "temp": 0.5,
+  "feels": -3.6,
+  "wind": 9.2,
+  "gust": 12.2,
+  "visibility": 22000,
   "snowDepth": 0,
-  "code": 0,
-  "aqi": 22,
-  "cloud": 16,
+  "code": 1,
+  "aqi": 23,
+  "cloud": 49,
   "isDay": true,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, 0°C (feels -4°C), wind 10 km/h",
-  "fetchedAt": "2026-12-10T19:37:14.322Z",
+  "summary": "clear, 1°C (feels -4°C), wind 9 km/h",
+  "fetchedAt": "2026-12-10T20:07:15.317Z",
   "stale": false
  },
  "now": {
-  "location": "garden",
-  "activity": "inspecting the snowdrifts",
-  "thought": "I fled the park before my pockets staged a full communist revolution. The very serious acorn was distributing pamphlets. Here, the snow is admirably quiet and illiterate.",
-  "say": "Attention, snow! Nobody is drafting a constitution in my mittens.",
-  "mood": "suspicious",
+  "location": "workbench",
+  "activity": "building acorn coup deterrent",
+  "thought": "I have dragged my mutinous pocket treasures to the workbench. The very serious acorn is now bolted firmly into a bureaucratic tribunal. Let it try to overthrow an iron washer here.",
+  "say": "Order in the pocket! Sit down, Mr. Acorn.",
+  "mood": "industrious",
   "source": "gemini"
  },
- "nextCuriosity": "Thermodynamics of political coups",
+ "nextCuriosity": "Thermodynamics of political uprisings",
  "books": [
   {
    "id": "book-2",
@@ -394,6 +394,87 @@
     "pinecone"
    ],
    "zone": "workshop"
+  },
+  {
+   "id": "invention-54",
+   "at": "2026-12-10T20:07:14.519Z",
+   "progress": 25,
+   "parts": [
+    {
+     "shape": "sphere",
+     "size": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "iron",
+     "color": "#705335",
+     "spin": true,
+     "glow": false
+    },
+    {
+     "shape": "torus",
+     "size": [
+      0.3,
+      0.05,
+      0.3
+     ],
+     "pos": [
+      0,
+      0.25,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "brass",
+     "color": "#b58d3d",
+     "spin": false,
+     "glow": true
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.05,
+      0.4,
+      0.05
+     ],
+     "pos": [
+      0.2,
+      0.2,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      45
+     ],
+     "material": "wood",
+     "color": "#a8532a",
+     "spin": false,
+     "glow": false
+    }
+   ],
+   "name": "The Parliamentary Coup-Preventer",
+   "description": "A miniature brass and iron tribunal that traps tiny politicians in magnetic debate loops.",
+   "inspiredBy": [
+    "a very serious acorn",
+    "bent copper wire",
+    "a leaf shaped like a shrug"
+   ],
+   "zone": "workshop"
   }
  ],
  "finds": [
@@ -511,7 +592,8 @@
    "name": "a very serious acorn",
    "kind": "acorn",
    "color": "#8a5a2c",
-   "note": "It looked at me like it knew things."
+   "note": "It looked at me like it knew things.",
+   "used": true
   },
   {
    "id": "find-45",
@@ -519,7 +601,8 @@
    "name": "bent copper wire",
    "kind": "stick",
    "color": "#b87333",
-   "note": "A suspiciously conductive loop of metal."
+   "note": "A suspiciously conductive loop of metal.",
+   "used": true
   },
   {
    "id": "find-47",
@@ -527,7 +610,8 @@
    "name": "a leaf shaped like a shrug",
    "kind": "leaf",
    "color": "#b0813a",
-   "note": "Relatable."
+   "note": "Relatable.",
+   "used": true
   },
   {
    "id": "find-49",
@@ -979,12 +1063,17 @@
    "text": "I fled the park before my pockets staged a full communist revolution. The very serious acorn was distributing pamphlets. Here, the snow is admirably quiet and illiterate.",
    "weather": "clear, 0°C (feels -4°C), wind 10 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-10T20:07:14.519Z",
+   "clock": "2026-12-10 15:07",
+   "location": "workbench",
+   "text": "I have dragged my mutinous pocket treasures to the workbench. The very serious acorn is now bolted firmly into a bureaucratic tribunal. Let it try to overthrow an iron washer here.",
+   "weather": "clear, 1°C (feels -4°C), wind 9 km/h",
+   "source": "gemini"
   }
  ],
  "quips": [
-  "My vest has trust issues.",
-  "Stop looking at my forehead.",
-  "I am ninety percent long dark fingers.",
   "Do not perceive my porcelain forehead.",
   "My vest has deep philosophical depth.",
   "I am legally a walking junk drawer.",
@@ -995,7 +1084,10 @@
   "Porcelain feels no frost.",
   "My long fingers do not negotiate with acorns.",
   "The frost is conspiring with my doorknob.",
-  "My vest is insulted by this temperature."
+  "My vest is insulted by this temperature.",
+  "My long fingers do not negotiate with forest floor insurgents.",
+  "Brass washers make terrible cabinet ministers.",
+  "This workbench has a strict no-revolution policy."
  ],
  "mindProblem": null
 }
