@@ -1,35 +1,35 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-10T16:07:13.130Z",
- "ticks": 45,
+ "updatedAt": "2026-12-10T16:37:28.361Z",
+ "ticks": 46,
  "name": "Button",
- "energy": 67,
+ "energy": 64,
  "weather": {
-  "temp": -5.2,
-  "feels": -8.4,
-  "wind": 2.9,
-  "gust": 3.6,
-  "visibility": 12200,
+  "temp": -4.5,
+  "feels": -7.8,
+  "wind": 3.1,
+  "gust": 9.7,
+  "visibility": 300,
   "snowDepth": 0,
-  "code": 3,
+  "code": 45,
   "aqi": 23,
-  "cloud": 100,
+  "cloud": 78,
   "isDay": true,
-  "sky": "cloudy",
+  "sky": "fog",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -8°C), wind 3 km/h",
-  "fetchedAt": "2026-12-10T16:07:13.751Z",
+  "summary": "foggy, -4°C (feels -8°C), wind 3 km/h",
+  "fetchedAt": "2026-12-10T16:37:30.838Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "sorting gears",
-  "thought": "Sorted by size, then by personality.",
-  "say": "This gear is clearly a troublemaker.",
+  "location": "garden",
+  "activity": "inspecting the garden",
+  "thought": "I asked the plants how they are. They are playing it cool.",
+  "say": "Grow. Please. I said please.",
   "mood": "curious",
   "source": "instinct"
  },
- "nextCuriosity": "Wind chill",
+ "nextCuriosity": "Mycorrhiza",
  "books": [
   {
    "id": "book-2",
@@ -520,6 +520,14 @@
    "kind": "stick",
    "color": "#b87333",
    "note": "A suspiciously conductive loop of metal."
+  },
+  {
+   "id": "find-47",
+   "at": "2026-12-10T16:37:28.361Z",
+   "name": "a leaf shaped like a shrug",
+   "kind": "leaf",
+   "color": "#b0813a",
+   "note": "Relatable."
   }
  ],
  "plants": [],
@@ -882,6 +890,14 @@
    "location": "workbench",
    "text": "Sorted by size, then by personality.",
    "weather": "cloudy, -5°C (feels -8°C), wind 3 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-10T16:37:28.361Z",
+   "clock": "2026-12-10 11:37",
+   "location": "garden",
+   "text": "I asked the plants how they are. They are playing it cool.",
+   "weather": "foggy, -4°C (feels -8°C), wind 3 km/h",
    "source": "instinct"
   }
  ],
