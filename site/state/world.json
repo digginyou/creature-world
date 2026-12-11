@@ -1,35 +1,35 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-10T23:37:14.188Z",
- "ticks": 60,
+ "updatedAt": "2026-12-11T00:07:16.387Z",
+ "ticks": 61,
  "name": "Button",
- "energy": 22,
+ "energy": 19,
  "weather": {
   "temp": -4,
-  "feels": -8.2,
-  "wind": 9.4,
-  "gust": 19.8,
-  "visibility": 14500,
+  "feels": -8.4,
+  "wind": 10.2,
+  "gust": 24.1,
+  "visibility": 14800,
   "snowDepth": 0,
   "code": 3,
-  "aqi": 24,
-  "cloud": 83,
+  "aqi": 25,
+  "cloud": 100,
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -8°C), wind 9 km/h",
-  "fetchedAt": "2026-12-10T23:37:14.929Z",
+  "summary": "cloudy, -4°C (feels -8°C), wind 10 km/h",
+  "fetchedAt": "2026-12-11T00:07:17.360Z",
   "stale": false
  },
  "now": {
-  "location": "park",
-  "activity": "walk the trail",
-  "thought": "The pine needle insists I invest in snow-futures. My lint is embezzling my pocket lint. I need more honest rocks before I freeze.",
-  "say": "I am not buying futures in frozen slush, Mr. Needle!",
-  "mood": "suspicious",
+  "location": "library",
+  "activity": "drafting offshore treaties",
+  "thought": "I will incorporate my ceramic saucer as an autonomous Caribbean island. Once my crumbs achieve non-domiciled status, the December frost has zero maritime jurisdiction to chill my knuckles. The paperwork is foolproof.",
+  "say": "The kitchen sink is now legally the Cayman Islands. Do not look at my asset portfolio.",
+  "mood": "scheming",
   "source": "gemini"
  },
- "nextCuriosity": "Austrian tax havens",
+ "nextCuriosity": "Flags of convenience",
  "books": [
   {
    "id": "book-2",
@@ -46,6 +46,14 @@
    "at": "2026-12-09T19:25:59.652Z",
    "learned": "Computational physics uses numerical analysis to solve physics problems.",
    "joke": "Finally, a computer science term that doesn't involve losing my car keys."
+  },
+  {
+   "id": "book-62",
+   "topic": "Tax haven",
+   "url": "https://en.wikipedia.org/wiki/Tax_haven",
+   "at": "2026-12-11T00:07:16.387Z",
+   "learned": "A tax haven offers ultra-low tax rates to foreign entities that do not reside there permanently.",
+   "joke": "This means a walnut can preserve all its caloric reserves provided it never officially unpacks its shell."
   }
  ],
  "inventions": [
@@ -1235,12 +1243,17 @@
    "text": "The pine needle insists I invest in snow-futures. My lint is embezzling my pocket lint. I need more honest rocks before I freeze.",
    "weather": "cloudy, -4°C (feels -8°C), wind 9 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-11T00:07:16.387Z",
+   "clock": "2026-12-10 19:07",
+   "location": "library",
+   "text": "I will incorporate my ceramic saucer as an autonomous Caribbean island. Once my crumbs achieve non-domiciled status, the December frost has zero maritime jurisdiction to chill my knuckles. The paperwork is foolproof.",
+   "weather": "cloudy, -4°C (feels -8°C), wind 10 km/h",
+   "source": "gemini"
   }
  ],
  "quips": [
-  "The nap-taking pebble is currently abstaining from all votes.",
-  "Game theory is just arguing with math.",
-  "My fingers are far too long for delicate electronics.",
   "The acorn has appealed its tribunal sentence to the Supreme Court of My Vest.",
   "Equilibrium is just a polite word for a standoff.",
   "I am legally a pedestrian, not a polling station.",
@@ -1251,7 +1264,10 @@
   "Trees have terrible posture.",
   "My pockets are a hostile takeover waiting to happen.",
   "Stop whispering fiscal policy into my lapel.",
-  "That twig is auditing my winter coat."
+  "That twig is auditing my winter coat.",
+  "My tea leaves are sheltered from inland revenue.",
+  "You cannot tax a crumb that does not recognize your dry land.",
+  "Technically, my toes reside under a flag of convenience."
  ],
  "mindProblem": null
 }
