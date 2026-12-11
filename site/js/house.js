@@ -189,10 +189,7 @@ function bedroom(house, anim) {
     const ring = add(g, new THREE.TorusGeometry(0.16 + i * 0.13, 0.07, 6, 48), std(i % 2 ? 0x6d3a30 : 0x8a7350, { map: TEX.weave, rough: 1 }), [-6.8, 0.02, -3.4], [Math.PI / 2, 0, 0], false);
     ring.scale.set(1.3, 1, 0.28);
   }
-  for (const [x, y, w, h] of [[-8.35, 2.9, 0.8, 1], [-7.2, 3.3, 0.7, 0.55], [-5.0, 2.75, 0.55, 0.7]]) {
-    rbox(g, w + 0.12, h + 0.12, 0.08, frame, [x, y, -7.88]);
-    parchment(g, [x, y, -7.83], w, h);
-  }
+  // (the back wall above the bed is the collector's cabinet, see collection.js)
 
   // the windowsill where indoor pots live
   rbox(g, 2.0, 0.09, 0.5, MAT.wood, [-6.5, 1.72, -7.72]);

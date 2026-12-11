@@ -41,6 +41,7 @@ const VIEWS = {
   home: { eye: [-4.6, 3.1, 2.4], look: [-6.7, 1.25, -5.6] },
   library: { eye: [-10.4, 2.7, 1.5], look: [-11.0, 1.7, -4.8] },
   workbench: { eye: [-6.4, 2.4, -0.9], look: [-3.0, 1.15, -5.9] },
+  shelves: { eye: [-6.7, 3.55, -2.3], look: [-6.7, 3.65, -7.5] },
   garden: { eye: [7.4, 2.7, 6.2], look: [5.6, 0.95, -3.4] },
   park: { eye: [22.2, 3.4, 4.8], look: [16.0, 0.8, -4.6] },
 };
@@ -50,6 +51,7 @@ const MOOD = {
   home: { exposure: 0.95, sun: 0.16, env: 0.1, fill: 0.37 },
   library: { exposure: 0.95, sun: 0.14, env: 0.09, fill: 0.35 },
   workbench: { exposure: 0.95, sun: 0.12, env: 0.08, fill: 0.34 },
+  shelves: { exposure: 0.95, sun: 0.12, env: 0.09, fill: 0.36 },
   garden: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
   park: { exposure: 0.92, sun: 1.35, env: 0.07, fill: 0.45 },
 };

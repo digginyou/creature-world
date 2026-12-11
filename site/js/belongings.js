@@ -2,6 +2,7 @@
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng } from './kit.js';
 import { BOOK_COLORS } from './house.js';
 import { pot } from './outdoors.js';
+import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js';
 
 const SLOTS = {
   workshop: [[-4.05, 0, -2.9], [-0.9, 0, -3.9], [-4.1, 0, -1.2], [-0.95, 0, -6.0 + 3.6]],
@@ -9,27 +10,13 @@ const SLOTS = {
   park: [[13.6, 0, 5.4], [20.8, 0, -4.9], [12.0, 0, -0.6], [23.4, 0, 3.4]],
 };
 
-const MATERIAL = {
-  wood: { map: TEX.wood, rough: 0.7 }, brass: { rough: 0.32, metal: 0.9 }, iron: { rough: 0.45, metal: 0.8 },
-  cloth: { map: TEX.weave, rough: 1 }, glass: { rough: 0.06, transparent: true, opacity: 0.45 },
-  bone: { rough: 0.7 }, snow: { rough: 0.9 }, paint: { rough: 0.45 },
-};
-
-function partGeometry({ shape, size: [x, y, z] }) {
-  if (shape === 'sphere') return new THREE.SphereGeometry(0.5, 20, 14).scale(x, y, z);
-  if (shape === 'cylinder') return new THREE.CylinderGeometry(0.5, 0.5, 1, 20).scale(x, y, z);
-  if (shape === 'cone') return new THREE.ConeGeometry(0.5, 1, 20).scale(x, y, z);
-  if (shape === 'torus') return new THREE.TorusGeometry(0.4, 0.09, 10, 28).scale(x, y, z);
-  return new THREE.BoxGeometry(x, y, z);
-}
-
 function dispose(root) {
   root.traverse((o) => {
     // geometries here are made per object; shared materials are left alone
     if (o.isMesh || o.isInstancedMesh) {
       o.geometry.dispose();
       if (o.userData.ownMaterial) o.material.dispose();
-    }
+    } else if (o.isSprite) o.material.dispose();
   });
   root.clear();
 }
@@ -39,6 +26,7 @@ export function makeBelongings(scene) {
   const inventions = group(scene);
   const finds = group(scene);
   const plants = group(scene);
+  buildCabinet(scene);
   let spinners = [];
   let clickable = [];
   const tag = (object, info) => {
@@ -70,49 +58,54 @@ export function makeBelongings(scene) {
   function setInventions(list) {
     dispose(inventions);
     spinners = [];
+    const info = (item) => ({ kind: item.progress >= 100 ? 'Invention' : `Invention, ${item.progress}% built`, title: item.name, body: item.description, extra: item.inspiredBy?.length ? `Made from: ${item.inspiredBy.join(', ')}` : undefined });
+    // full-size pieces stand where he built them
     const used = { workshop: [], garden: [], park: [] };
     for (const item of list) used[item.zone]?.push(item);
     for (const [zone, items] of Object.entries(used)) {
       items.slice(-SLOTS[zone].length).forEach((item, n) => {
-        const g = group(inventions, SLOTS[zone][n]);
-        cyl(g, 0.55, 0.62, 0.16, MAT.darkWood, [0, 0.08, 0]);
-        const shown = Math.max(1, Math.ceil((item.parts.length * item.progress) / 100));
-        item.parts.forEach((part, i) => {
-          const done = i < shown;
-          const material = std(part.color, { ...MATERIAL[part.material] });
-          if (part.glow) { material.emissive.set(part.color); material.emissiveIntensity = 1.6; }
-          // unbuilt pieces show as a faint blueprint
-          if (!done) Object.assign(material, { transparent: true, opacity: 0.14, depthWrite: false, wireframe: true });
-          const mesh = add(g, partGeometry(part), material, [part.pos[0], part.pos[1] + 0.18, part.pos[2]], part.rot.map((d) => (d * Math.PI) / 180));
-          mesh.userData.ownMaterial = true;
-          mesh.castShadow = done;
-          if (part.spin && item.progress >= 100) spinners.push(mesh);
-        });
-        const plaque = box(g, 0.34, 0.12, 0.04, MAT.brass, [0, 0.12, 0.6]);
-        plaque.geometry = plaque.geometry.clone();
-        tag(g, { kind: item.progress >= 100 ? 'Invention' : `Invention, ${item.progress}% built`, title: item.name, body: item.description });
+        const built = buildInvention(inventions, item, { pos: SLOTS[zone][n] });
+        spinners.push(...built.spinners);
+        tag(built.root, info(item));
       });
     }
+    // every one of them also has a small maquette in the collector's cabinet
+    const shelved = list.slice(-12).reverse(); // newest first, at eye level
+    shelved.forEach((item, i) => {
+      const tier = i < 6 ? 1 : 2;
+      const col = i % 6;
+      const built = buildInvention(inventions, item, { scale: 0.64, pos: [CABINET.x - 1.75 + col * 0.7, SHELF_Y[tier], CABINET.z + 0.02] });
+      spinners.push(...built.spinners);
+      tag(built.root, info(item));
+    });
+    if (shelved.length <= 6) shelfDecor(inventions);
+  }
+
+  // until the top shelf fills with his work: a few old books and a brass hourglass
+  function shelfDecor(parent) {
+    const y = SHELF_Y[2];
+    const g = group(parent, [CABINET.x, y, CABINET.z + 0.02]);
+    [[-1.7, 0.2, 0.3, 0.05], [-1.7, 0.14, 0.27, 0.2], [-1.68, 0.11, 0.25, -0.1]].forEach(([x, h, w, ry], i) => {
+      rbox(g, w, h, 0.2, std([0x6d3326, 0x38432f, 0x5b2430][i], { map: TEX.spine, rough: 0.7 }), [x, 0.06 + [0, 0.2, 0.34][i] + h / 2 - 0.05, 0], [0, ry, 0], 0.015);
+    });
+    const brass = MAT.brass;
+    const hg = group(g, [1.65, 0, 0]);
+    for (const yy of [0.02, 0.5]) cyl(hg, 0.12, 0.12, 0.04, brass, [0, yy, 0]);
+    for (const a of [0, 2.1, 4.2]) cyl(hg, 0.012, 0.012, 0.48, brass, [Math.cos(a) * 0.1, 0.26, Math.sin(a) * 0.1], undefined, 6);
+    cyl(hg, 0.09, 0.012, 0.2, std(0xd8ecf0, { rough: 0.05, opacity: 0.4, transparent: true }), [0, 0.38, 0]);
+    cyl(hg, 0.012, 0.09, 0.2, std(0xd8ecf0, { rough: 0.05, opacity: 0.4, transparent: true }), [0, 0.14, 0]);
+    cyl(hg, 0.07, 0.01, 0.12, std(0xe0c080, { rough: 0.9 }), [0, 0.13, 0]);
   }
 
   function setFinds(list) {
     dispose(finds);
-    // treasures line up on a plank in the bedroom corner
-    const plank = group(finds, [-8.45, 0, -4.6], Math.PI / 2);
-    rbox(plank, 2.3, 0.08, 0.5, MAT.wood.clone(), [0, 0.7, 0]);
-    for (const x of [-1.05, 1.05]) rbox(plank, 0.08, 0.7, 0.45, MAT.darkWood.clone(), [x, 0.35, 0]);
-    list.slice(-12).forEach((find, i) => {
-      const g = group(plank, [-0.95 + (i % 6) * 0.38, 0.75, i < 6 ? 0.1 : -0.12]);
-      const m = std(find.color, { rough: find.kind === 'crystal' ? 0.1 : 0.7, emissive: find.color, emissiveIntensity: find.kind === 'crystal' ? 0.5 : 0.06, flatShading: true });
-      const own = (mesh) => { mesh.userData.ownMaterial = true; return mesh; };
-      if (find.kind === 'leaf') own(ball(g, 0.11, m, [0, 0.03, 0], [0.7, 0.12, 1.2], 10));
-      else if (find.kind === 'feather') own(ball(g, 0.12, m, [0, 0.04, 0], [0.28, 0.12, 1.3], 10));
-      else if (find.kind === 'acorn') { own(ball(g, 0.07, m, [0, 0.07, 0], [1, 1.25, 1])); ball(g, 0.075, MAT.darkWood.clone(), [0, 0.13, 0], [1, 0.55, 1]); }
-      else if (find.kind === 'mushroom') { cyl(g, 0.025, 0.035, 0.1, MAT.bone.clone(), [0, 0.05, 0]); own(ball(g, 0.08, m, [0, 0.11, 0], [1, 0.55, 1])); }
-      else if (find.kind === 'button') own(cyl(g, 0.08, 0.08, 0.03, m, [0, 0.02, 0]));
-      else if (find.kind === 'crystal') own(add(g, new THREE.OctahedronGeometry(0.09), m, [0, 0.11, 0])).scale.y = 1.5;
-      else if (find.kind === 'stick') own(cyl(g, 0.018, 0.026, 0.3, m, [0, 0.03, 0], [Math.PI / 2, 0.4, 0]));
-      else own(add(g, new THREE.DodecahedronGeometry(0.085, 0), m, [0, 0.06, 0]));
+    // treasures sit in specimen dishes along the bottom shelf of the cabinet, newest at the front
+    list.slice(-16).reverse().forEach((find, i) => {
+      const front = i < 8;
+      const col = i % 8;
+      const x = CABINET.x - 1.75 + col * 0.5 + (front ? 0 : 0.25);
+      const g = makeFind(finds, find, [x, SHELF_Y[0] + (front ? 0 : 0.1), CABINET.z + (front ? 0.1 : -0.12)], i + 1);
+      g.scale.setScalar(0.85);
       tag(g, { kind: 'Treasure', title: find.name, body: find.note });
     });
   }
