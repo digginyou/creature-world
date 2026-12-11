@@ -1,15 +1,15 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-11T09:07:19.338Z",
- "ticks": 79,
+ "updatedAt": "2026-12-11T09:37:16.963Z",
+ "ticks": 80,
  "name": "Button",
  "energy": 100,
  "weather": {
-  "temp": -2.5,
-  "feels": -7.6,
-  "wind": 17.2,
-  "gust": 29.2,
-  "visibility": 14400,
+  "temp": -2.1,
+  "feels": -7.4,
+  "wind": 18.4,
+  "gust": 35.6,
+  "visibility": 15300,
   "snowDepth": 0,
   "code": 3,
   "aqi": 28,
@@ -17,8 +17,8 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -2°C (feels -8°C), wind 17 km/h",
-  "fetchedAt": "2026-12-11T09:07:20.551Z",
+  "summary": "cloudy, -2°C (feels -7°C), wind 18 km/h",
+  "fetchedAt": "2026-12-11T09:37:18.647Z",
   "stale": false
  },
  "now": {
@@ -1592,6 +1592,14 @@
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
    "weather": "cloudy, -2°C (feels -8°C), wind 17 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-11T09:37:16.963Z",
+   "clock": "2026-12-11 04:37",
+   "location": "home",
+   "text": "zzz... no, YOU are a small potato...",
+   "weather": "cloudy, -2°C (feels -7°C), wind 18 km/h",
    "source": "instinct"
   }
  ],
