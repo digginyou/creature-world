@@ -1,15 +1,15 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-11T21:07:22.086Z",
- "ticks": 103,
+ "updatedAt": "2026-12-11T21:37:15.780Z",
+ "ticks": 104,
  "name": "Button",
- "energy": 37,
+ "energy": 34,
  "weather": {
-  "temp": 3.3,
-  "feels": -1.9,
-  "wind": 20.9,
-  "gust": 49.7,
-  "visibility": 18200,
+  "temp": 3.4,
+  "feels": -1.6,
+  "wind": 19.7,
+  "gust": 50.8,
+  "visibility": 18400,
   "snowDepth": 0,
   "code": 3,
   "aqi": 34,
@@ -17,19 +17,19 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, 3°C (feels -2°C), wind 21 km/h",
-  "fetchedAt": "2026-12-11T21:07:23.405Z",
+  "summary": "cloudy, 3°C (feels -2°C), wind 20 km/h",
+  "fetchedAt": "2026-12-11T21:37:16.716Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
-  "activity": "riveting the pressure dial",
-  "thought": "Why do glass jars always look so deeply suspicious whenever I try to store ambient air inside them? They just sit there judging my lid-tightening technique.",
-  "say": "Hold still, tiny air molecule, or I shall write a strongly worded memo.",
-  "mood": "focused",
+  "activity": "inventing pneumatic shadow carrier",
+  "thought": "This subject requires immediate mechanical translation. I am forging a cylinder out of pure stubborn relics to mail complaints directly to the horizon.",
+  "say": "Attention, atmosphere: your delivery of wind is returning postage-due.",
+  "mood": "fascinated",
   "source": "gemini"
  },
- "nextCuriosity": "Pneumatic tubes",
+ "nextCuriosity": "Pneumatic post",
  "books": [
   {
    "id": "book-2",
@@ -1075,6 +1075,110 @@
     "hollow seed pod"
    ],
    "zone": "workshop"
+  },
+  {
+   "id": "invention-105",
+   "at": "2026-12-11T21:37:15.780Z",
+   "progress": 25,
+   "parts": [
+    {
+     "shape": "cylinder",
+     "size": [
+      0.3,
+      0.8,
+      0.3
+     ],
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "brass",
+     "color": "#b5854b",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "glass",
+     "color": "#a2c4c9",
+     "spin": true,
+     "glow": true
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.25,
+      0.3,
+      0.25
+     ],
+     "pos": [
+      0,
+      0.15,
+      0
+     ],
+     "rot": [
+      180,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#5c5346",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.1,
+      0.4,
+      0.1
+     ],
+     "pos": [
+      0.2,
+      0.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      -15
+     ],
+     "material": "iron",
+     "color": "#333333",
+     "spin": false,
+     "glow": false
+    }
+   ],
+   "name": "The Sub-Zero Shadow Tube",
+   "description": "A brass and glass courier for disgruntled weather fragments.",
+   "inspiredBy": [
+    "a pinecone with opinions",
+    "calcified raindrop",
+    "a fossilized shadow",
+    "sunken pebble"
+   ],
+   "zone": "workshop"
   }
  ],
  "finds": [
@@ -1318,7 +1422,8 @@
    "name": "a pinecone with opinions",
    "kind": "acorn",
    "color": "#5c4033",
-   "note": "It leans noticeably to the political left."
+   "note": "It leans noticeably to the political left.",
+   "used": true
   },
   {
    "id": "find-92",
@@ -1344,7 +1449,8 @@
    "name": "calcified raindrop",
    "kind": "stone",
    "color": "#e0ffff",
-   "note": "It is surprisingly heavy and seems to be judging my walking gait."
+   "note": "It is surprisingly heavy and seems to be judging my walking gait.",
+   "used": true
   },
   {
    "id": "find-96",
@@ -1361,7 +1467,8 @@
    "name": "a fossilized shadow",
    "kind": "stone",
    "color": "#2c3e50",
-   "note": "It is surprisingly heavy for something that doesn't exist when the sun goes behind a cloud."
+   "note": "It is surprisingly heavy for something that doesn't exist when the sun goes behind a cloud.",
+   "used": true
   },
   {
    "id": "find-98",
@@ -1369,7 +1476,8 @@
    "name": "sunken pebble",
    "kind": "stone",
    "color": "#7a7d85",
-   "note": "A grey pebble that seems to remember being a mountain."
+   "note": "A grey pebble that seems to remember being a mountain.",
+   "used": true
   }
  ],
  "plants": [],
@@ -2197,12 +2305,17 @@
    "text": "Why do glass jars always look so deeply suspicious whenever I try to store ambient air inside them? They just sit there judging my lid-tightening technique.",
    "weather": "cloudy, 3°C (feels -2°C), wind 21 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-11T21:37:15.780Z",
+   "clock": "2026-12-11 16:37",
+   "location": "workbench",
+   "text": "This subject requires immediate mechanical translation. I am forging a cylinder out of pure stubborn relics to mail complaints directly to the horizon.",
+   "weather": "cloudy, 3°C (feels -2°C), wind 20 km/h",
+   "source": "gemini"
   }
  ],
  "quips": [
-  "Bonjour, chalk.",
-  "Stop looking at me like I owe you a skull.",
-  "Careful, my elbow is highly sensitive to existential dread.",
   "Do not disturb the scientist while he is being bullied by a raindrop.",
   "I am currently vibrating at a frequency of utter betrayal.",
   "Do not touch my structural symmetry!",
@@ -2213,7 +2326,10 @@
   "I am seventy percent arm by volume.",
   "Ouch!",
   "That is terribly rude.",
-  "My fingers are not ladders!"
+  "My fingers are not ladders!",
+  "My fingers are practically toothpicks.",
+  "Do not touch my brass levers.",
+  "The shadows are heavy today."
  ],
  "mindProblem": null
 }
