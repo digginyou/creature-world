@@ -1,35 +1,35 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-11T18:37:14.984Z",
- "ticks": 98,
+ "updatedAt": "2026-12-11T19:07:15.906Z",
+ "ticks": 99,
  "name": "Button",
- "energy": 52,
+ "energy": 49,
  "weather": {
-  "temp": 2.8,
-  "feels": -2.4,
-  "wind": 19.7,
-  "gust": 37.8,
-  "visibility": 19400,
+  "temp": 3.2,
+  "feels": -1.9,
+  "wind": 19.1,
+  "gust": 40.7,
+  "visibility": 20300,
   "snowDepth": 0,
-  "code": 2,
+  "code": 3,
   "aqi": 34,
-  "cloud": 68,
+  "cloud": 100,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, 3°C (feels -2°C), wind 20 km/h",
-  "fetchedAt": "2026-12-11T18:37:15.577Z",
+  "summary": "cloudy, 3°C (feels -2°C), wind 19 km/h",
+  "fetchedAt": "2026-12-11T19:07:16.784Z",
   "stale": false
  },
  "now": {
   "location": "library",
-  "activity": "reading about 1994 paleontology",
-  "thought": "I learned that coprolites are just ancient petrified turds, which means dinosaurs invented permanent pottery before anyone else.",
-  "say": "Dinosaurs were basically leaving pottery everywhere they went.",
+  "activity": "reading mosasaurus history",
+  "thought": "I am locked in a silent staring contest with a 1794 French army division over a lizard skull, and my long porcelain fingers refuse to blink first.",
+  "say": "You took my chalk quarry, Napoleon. I want reparations in limestone.",
   "mood": "fascinated",
   "source": "gemini"
  },
- "nextCuriosity": "coprolite sculpting techniques",
+ "nextCuriosity": "History of Maastricht limestone",
  "books": [
   {
    "id": "book-2",
@@ -70,6 +70,14 @@
    "at": "2026-12-11T18:37:14.984Z",
    "learned": "Paleontologists study prehistoric life through various remains, including fossilized feces known as coprolites.",
    "joke": "It is nice to know that prehistoric animals also practiced the art of leaving heavily weighted paperweights behind."
+  },
+  {
+   "id": "book-100",
+   "topic": "Research history of Mosasaurus",
+   "url": "https://en.wikipedia.org/wiki/Research_history_of_Mosasaurus",
+   "at": "2026-12-11T19:07:15.906Z",
+   "learned": "The first major Mosasaurus skull was captured by the French army during the siege of Maastricht in 1794.",
+   "joke": "Imagine surrendering a fortified city just because the enemy really wanted a giant prehistoric dental appointment."
   }
  ],
  "inventions": [
@@ -2021,12 +2029,17 @@
    "text": "I learned that coprolites are just ancient petrified turds, which means dinosaurs invented permanent pottery before anyone else.",
    "weather": "cloudy, 3°C (feels -2°C), wind 20 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-11T19:07:15.906Z",
+   "clock": "2026-12-11 14:07",
+   "location": "library",
+   "text": "I am locked in a silent staring contest with a 1794 French army division over a lizard skull, and my long porcelain fingers refuse to blink first.",
+   "weather": "cloudy, 3°C (feels -2°C), wind 19 km/h",
+   "source": "gemini"
   }
  ],
  "quips": [
-  "My arm is currently in the next zip code, please don't trip over it.",
-  "Do you mind? I'm trying to calculate how much string it takes to wrap around a silence.",
-  "I am mostly porcelain and very long questions.",
   "Please do not interrupt my mathematical panic.",
   "My hands are long enough to hold two thoughts at once.",
   "Do not poke the porcelain, it lacks a snooze button.",
@@ -2037,7 +2050,10 @@
   "That shadow was definitely not paying rent.",
   "My ears are ringing with history.",
   "Do not touch my fossil book.",
-  "Porcelain absorbs no knowledge."
+  "Porcelain absorbs no knowledge.",
+  "That is a lot of fuss for a giant scaled swimming lizard.",
+  "Bonjour, chalk.",
+  "Stop looking at me like I owe you a skull."
  ],
  "mindProblem": null
 }
