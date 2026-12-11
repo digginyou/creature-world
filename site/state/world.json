@@ -1,33 +1,33 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-11T01:07:14.734Z",
- "ticks": 63,
+ "updatedAt": "2026-12-11T01:37:17.985Z",
+ "ticks": 64,
  "name": "Button",
- "energy": 13,
+ "energy": 22,
  "weather": {
-  "temp": -4,
-  "feels": -8.7,
-  "wind": 12.2,
-  "gust": 24.5,
-  "visibility": 15500,
+  "temp": -4.5,
+  "feels": -9.1,
+  "wind": 11.8,
+  "gust": 27,
+  "visibility": 14500,
   "snowDepth": 0,
-  "code": 3,
+  "code": 2,
   "aqi": 25,
-  "cloud": 100,
+  "cloud": 66,
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -4°C (feels -9°C), wind 12 km/h",
-  "fetchedAt": "2026-12-11T01:07:15.546Z",
+  "fetchedAt": "2026-12-11T01:37:19.211Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "assemble pocket revolt subjugator",
-  "thought": "Why do loops always tie themselves clockwise while shoelaces conspire counter-clockwise? My fingers are extremely long for this tiny machine.",
-  "say": "Cease your fiscal insurrection, miniature stone.",
-  "mood": "determined",
-  "source": "gemini"
+  "location": "home",
+  "activity": "sleeping",
+  "thought": "zzz... the gears are made of cheese...",
+  "say": "mmnh... library is closed...",
+  "mood": "sleepy",
+  "source": "instinct"
  },
  "nextCuriosity": "Topological knot theory",
  "books": [
@@ -1275,6 +1275,14 @@
    "text": "Why do loops always tie themselves clockwise while shoelaces conspire counter-clockwise? My fingers are extremely long for this tiny machine.",
    "weather": "cloudy, -4°C (feels -9°C), wind 12 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-11T01:37:17.985Z",
+   "clock": "2026-12-10 20:37",
+   "location": "home",
+   "text": "zzz... the gears are made of cheese...",
+   "weather": "cloudy, -4°C (feels -9°C), wind 12 km/h",
+   "source": "instinct"
   }
  ],
  "quips": [
