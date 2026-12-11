@@ -1,9 +1,9 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-11T14:37:16.888Z",
- "ticks": 90,
+ "updatedAt": "2026-12-11T15:07:24.218Z",
+ "ticks": 91,
  "name": "Button",
- "energy": 76,
+ "energy": 73,
  "weather": {
   "temp": -1.4,
   "feels": -6.5,
@@ -19,17 +19,17 @@
   "alerts": [],
   "summary": "cloudy, -1°C (feels -6°C), wind 17 km/h",
   "fetchedAt": "2026-12-11T14:37:17.702Z",
-  "stale": false
+  "stale": true
  },
  "now": {
   "location": "park",
   "activity": "walk trail and find",
-  "thought": "I just learned that astrophysics is the study of how stars are born, live, and pay taxes. Wait, no, that last part might be my own paperwork leaking into space.",
-  "say": "Attention, wandering moss! Do you have a license for that shade of green?",
-  "mood": "inquisitive",
+  "thought": "The wind at seventeen kilometres per hour is personally targeting my left stitched ear. I am currently locked in a silent, high-stakes staring contest with a very smug snowdrift.",
+  "say": "I see you, snowdrift. You are melting under my gaze.",
+  "mood": "vindictive",
   "source": "gemini"
  },
- "nextCuriosity": "Stellar tax brackets",
+ "nextCuriosity": "Wind resistance of felt",
  "books": [
   {
    "id": "book-2",
@@ -1178,6 +1178,14 @@
    "kind": "acorn",
    "color": "#5c4033",
    "note": "It leans noticeably to the political left."
+  },
+  {
+   "id": "find-92",
+   "at": "2026-12-11T15:07:24.218Z",
+   "name": "defiant icicle",
+   "kind": "crystal",
+   "color": "#cceeff",
+   "note": "Pointed straight at my face with malice"
   }
  ],
  "plants": [],
@@ -1901,12 +1909,17 @@
    "text": "I just learned that astrophysics is the study of how stars are born, live, and pay taxes. Wait, no, that last part might be my own paperwork leaking into space.",
    "weather": "cloudy, -1°C (feels -6°C), wind 17 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-11T15:07:24.218Z",
+   "clock": "2026-12-11 10:07",
+   "location": "park",
+   "text": "The wind at seventeen kilometres per hour is personally targeting my left stitched ear. I am currently locked in a silent, high-stakes staring contest with a very smug snowdrift.",
+   "weather": "cloudy, -1°C (feels -6°C), wind 17 km/h",
+   "source": "gemini"
   }
  ],
  "quips": [
-  "Do not touch my long fingers.",
-  "The clouds started it.",
-  "My long fingers do not bend that way.",
   "The solder is judging my technique.",
   "Too much logic, add more brass.",
   "I object to your lack of brass.",
@@ -1917,7 +1930,10 @@
   "I am currently non-transferable.",
   "My fingers are practically toothpicks.",
   "The wind has no respect for my vest.",
-  "Pebbles are just very slow clouds."
+  "Pebbles are just very slow clouds.",
+  "Quit shouting at my vest!",
+  "My ears are purely decorative.",
+  "Do not test my patience."
  ],
  "mindProblem": null
 }
