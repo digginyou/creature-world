@@ -1,15 +1,15 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-11T00:07:16.387Z",
- "ticks": 61,
+ "updatedAt": "2026-12-11T00:37:14.959Z",
+ "ticks": 62,
  "name": "Button",
- "energy": 19,
+ "energy": 16,
  "weather": {
   "temp": -4,
-  "feels": -8.4,
-  "wind": 10.2,
-  "gust": 24.1,
-  "visibility": 14800,
+  "feels": -8.6,
+  "wind": 12,
+  "gust": 23.4,
+  "visibility": 14700,
   "snowDepth": 0,
   "code": 3,
   "aqi": 25,
@@ -17,19 +17,19 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -8°C), wind 10 km/h",
-  "fetchedAt": "2026-12-11T00:07:17.360Z",
+  "summary": "cloudy, -4°C (feels -9°C), wind 12 km/h",
+  "fetchedAt": "2026-12-11T00:37:15.622Z",
   "stale": false
  },
  "now": {
   "location": "library",
-  "activity": "drafting offshore treaties",
-  "thought": "I will incorporate my ceramic saucer as an autonomous Caribbean island. Once my crumbs achieve non-domiciled status, the December frost has zero maritime jurisdiction to chill my knuckles. The paperwork is foolproof.",
-  "say": "The kitchen sink is now legally the Cayman Islands. Do not look at my asset portfolio.",
-  "mood": "scheming",
+  "activity": "drafting maritime flags",
+  "thought": "My porcelain brow is so smooth it lacks the aerodynamic drag of forehead wrinkles. If I register my left stitched ear as a tanker, I can sail across the tea table tax-free.",
+  "say": "My ear is officially a container ship.",
+  "mood": "studious",
   "source": "gemini"
  },
- "nextCuriosity": "Flags of convenience",
+ "nextCuriosity": "Maritime law for porcelain beings",
  "books": [
   {
    "id": "book-2",
@@ -54,6 +54,14 @@
    "at": "2026-12-11T00:07:16.387Z",
    "learned": "A tax haven offers ultra-low tax rates to foreign entities that do not reside there permanently.",
    "joke": "This means a walnut can preserve all its caloric reserves provided it never officially unpacks its shell."
+  },
+  {
+   "id": "book-63",
+   "topic": "Flag of convenience",
+   "url": "https://en.wikipedia.org/wiki/Flag_of_convenience",
+   "at": "2026-12-11T00:37:14.959Z",
+   "learned": "Ships can register in countries where they do not actually live to dodge local rules.",
+   "joke": "I plan to register my head in Switzerland so my thoughts require a passport."
   }
  ],
  "inventions": [
@@ -1251,12 +1259,17 @@
    "text": "I will incorporate my ceramic saucer as an autonomous Caribbean island. Once my crumbs achieve non-domiciled status, the December frost has zero maritime jurisdiction to chill my knuckles. The paperwork is foolproof.",
    "weather": "cloudy, -4°C (feels -8°C), wind 10 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-11T00:37:14.959Z",
+   "clock": "2026-12-10 19:37",
+   "location": "library",
+   "text": "My porcelain brow is so smooth it lacks the aerodynamic drag of forehead wrinkles. If I register my left stitched ear as a tanker, I can sail across the tea table tax-free.",
+   "weather": "cloudy, -4°C (feels -9°C), wind 12 km/h",
+   "source": "gemini"
   }
  ],
  "quips": [
-  "The acorn has appealed its tribunal sentence to the Supreme Court of My Vest.",
-  "Equilibrium is just a polite word for a standoff.",
-  "I am legally a pedestrian, not a polling station.",
   "Do not look at my left pocket, it is plotting taxes.",
   "The snow is plotting against my shoelaces.",
   "My pockets are strictly non-partisan now.",
@@ -1267,7 +1280,10 @@
   "That twig is auditing my winter coat.",
   "My tea leaves are sheltered from inland revenue.",
   "You cannot tax a crumb that does not recognize your dry land.",
-  "Technically, my toes reside under a flag of convenience."
+  "Technically, my toes reside under a flag of convenience.",
+  "Please do not smudge my gloss.",
+  "My ears are purely decorative rudders.",
+  "I am ninety percent appendage."
  ],
  "mindProblem": null
 }
