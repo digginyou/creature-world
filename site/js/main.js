@@ -8,6 +8,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildHouse } from './house.js';
+import { buildPublicLibrary } from './publicLibrary.js';
 import { buildOutdoors } from './outdoors.js';
 import { makeSky, winnipegNow } from './sky.js';
 import { makeCreature } from './creature.js';
@@ -46,7 +47,7 @@ Object.assign(controls, { enableDamping: true, dampingFactor: 0.07, minDistance:
 const VIEWS = {
   world: { eye: [11, 14.5, 29], look: [8, 1.2, -4] },
   home: { eye: [-4.6, 3.1, 2.4], look: [-6.7, 1.25, -5.6] },
-  library: { eye: [-10.4, 2.7, 1.5], look: [-11.0, 1.7, -4.8] },
+  library: { eye: [26.2, 2.6, 0.9], look: [28.2, 1.0, 3.5] },
   workbench: { eye: [-6.4, 2.4, -0.9], look: [-3.0, 1.15, -5.9] },
   shelves: { eye: [-6.7, 3.55, -2.3], look: [-6.7, 3.65, -7.5] },
   garden: { eye: [7.4, 2.7, 6.2], look: [5.6, 0.95, -3.4] },
@@ -55,7 +56,7 @@ const VIEWS = {
 const MOOD = {
   world: { exposure: 0.95, sun: 1, env: 0.18, fill: 1 },
   home: { exposure: 0.95, sun: 0.16, env: 0.1, fill: 0.37 },
-  library: { exposure: 0.95, sun: 0.14, env: 0.09, fill: 0.35 },
+  library: { exposure: 0.95, sun: 0.16, env: 0.2, fill: 0.55 },
   workbench: { exposure: 0.95, sun: 0.12, env: 0.08, fill: 0.34 },
   shelves: { exposure: 0.95, sun: 0.12, env: 0.09, fill: 0.36 },
   garden: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
@@ -67,6 +68,7 @@ const snowables = { seasonal: [], ground: [], paths: [], canopy: [], foliage: []
 const uniforms = { uTime: { value: 0 }, uWind: { value: 0.1 } };
 
 buildHouse(scene, anim, snowables);
+buildPublicLibrary(scene, anim, snowables);
 buildOutdoors(scene, { quality, uniforms, snowables, anim });
 const sky = makeSky(scene, renderer, snowables, quality);
 const creature = makeCreature();
@@ -381,6 +383,11 @@ setInterval(load, 60_000);
 setInterval(refresh, 5 * 60_000);
 requestAnimationFrame(frame);
 document.body.classList.add('ready');
+if (params.has('debug')) {
+  window.__scene = scene;
+  window.__camera = camera;
+  window.__THREE = THREE;
+}
 window.__world = {
   flyTo: (v) => { following = false; flyTo(v, true); },
   walker,
