@@ -228,11 +228,48 @@ let lastInput = performance.now();
 for (const type of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart']) addEventListener(type, () => { lastInput = performance.now(); }, { passive: true });
 let frameNo = 0;
 
+// No single setting suits every machine, so the page measures itself and sheds
+// detail until it keeps up. Steps are one way only, so it never oscillates.
+const STEPS = [
+  { scale: 1, bloom: true },
+  { scale: 0.82, bloom: true },
+  { scale: 0.7, bloom: false },
+  { scale: 0.58, bloom: false },
+];
+const detail = { step: 0, samples: [], checks: 0 };
+function applyDetail() {
+  const step = STEPS[detail.step];
+  pixelRatio = Math.max(0.5, Math.min(devicePixelRatio, (quality === 'low' ? 0.85 : 1) * step.scale));
+  renderer.setPixelRatio(pixelRatio);
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setPixelRatio(pixelRatio);
+  composer.setSize(innerWidth, innerHeight);
+  bloom.enabled = step.bloom;
+}
+function watchFrame(seconds) {
+  if (detail.checks >= 5) return;
+  // a hidden tab throttles to about one frame a second; that is not slow hardware
+  if (seconds > 0.2) { detail.samples.length = 0; return; }
+  detail.samples.push(seconds);
+  if (detail.samples.length < 45) return;
+  const sorted = [...detail.samples].sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)];
+  detail.samples.length = 0;
+  detail.checks += 1;
+  if (median > 0.042 && detail.step < STEPS.length - 1) {
+    detail.step += 1;
+    applyDetail();
+  } else if (median < 0.03) {
+    detail.checks = 5;
+  }
+}
+
 function frame(now) {
   const busy = flight || now - lastInput < 2500;
-  if (now - last < (busy ? 12 : 31)) { requestAnimationFrame(frame); return; }
+  if (now - last < (busy ? 12 : 20)) { requestAnimationFrame(frame); return; }
   frameNo += 1;
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const rawDt = (now - last) / 1000;
+  const dt = Math.min(0.05, rawDt);
   last = now;
   clock += dt;
   uniforms.uTime.value = clock;
@@ -293,8 +330,9 @@ function frame(now) {
   grade.uniforms.time.value = clock % 10;
   grade.uniforms.warmth.value = view === 'garden' || view === 'world' ? 0.08 : view === 'park' ? 0.55 : 0.4;
   grade.uniforms.vignette.value = view === 'garden' || view === 'world' ? 0.3 : 0.62;
-  if (frameNo % 30 === 0) renderer.shadowMap.needsUpdate = true;
+  if (frameNo % 60 === 0) renderer.shadowMap.needsUpdate = true;
   composer.render();
+  watchFrame(rawDt);
 
   creature.head.getWorldPosition(head);
   head.y += 0.72;
@@ -325,4 +363,43 @@ setInterval(load, 60_000);
 setInterval(refresh, 5 * 60_000);
 requestAnimationFrame(frame);
 document.body.classList.add('ready');
-window.__world = { flyTo: (v) => { following = false; flyTo(v, true); }, walker };
+window.__world = {
+  flyTo: (v) => { following = false; flyTo(v, true); },
+  walker,
+  // what the frame actually costs: draw calls, triangles, lights, programs
+  stats: () => {
+    const lights = {};
+    let shadowing = 0;
+    scene.traverse((o) => {
+      if (!o.isLight) return;
+      lights[o.type] = (lights[o.type] || 0) + 1;
+      if (o.castShadow) shadowing += 1;
+    });
+    // renderer.info resets on every pass, so count a whole frame in one go
+    renderer.info.autoReset = false;
+    renderer.info.reset();
+    const started = performance.now();
+    composer.render();
+    const spent = performance.now() - started;
+    const whole = { ...renderer.info.render };
+    renderer.info.autoReset = true;
+    const r = renderer.info;
+    return {
+      frame: whole,
+      renderMs: Math.round(spent * 10) / 10,
+      calls: r.render.calls,
+      triangles: r.render.triangles,
+      points: r.render.points,
+      lines: r.render.lines,
+      programs: r.programs ? r.programs.length : null,
+      geometries: r.memory.geometries,
+      textures: r.memory.textures,
+      lights,
+      shadowingLights: shadowing,
+      quality,
+      pixelRatio,
+      drawingBuffer: [renderer.domElement.width, renderer.domElement.height],
+      passes: composer.passes.map((p) => p.constructor.name),
+    };
+  },
+};
