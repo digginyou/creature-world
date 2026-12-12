@@ -202,3 +202,17 @@ test('on instinct he starts a long-term project, works on it, and finishes it in
   assert.ok(done.projects[0].doneAt);
   assert.match(done.milestones.at(-1).text, /Finished building/);
 }));
+
+test('if Gemini never proposes a project, he starts one anyway after a few half hours', async () => {
+  const { applyDecision } = await import('../brain/mind.mjs');
+  const time = { date: '2026-01-05', clock: '10:00', weekday: 'Mon', season: 'winter', hour: 10 };
+  const decision = { location: 'garden', thought: 'Hm.' };
+  let state = newWorld(new Date('2026-01-05T15:00:00Z'));
+  for (let i = 0; i < 3; i += 1) {
+    state = applyDecision({ state, decision, weather: null, time, allowed: ['garden', 'park'], reason: null, source: 'gemini' });
+    assert.equal(state.projects.length, 0);
+  }
+  state = applyDecision({ state, decision, weather: null, time, allowed: ['garden', 'park'], reason: null, source: 'gemini' });
+  assert.equal(state.projects.length, 1);
+  assert.equal((await import('../site/js/growth.js')).STRUCTURES[state.projects[0].builds].zone, 'garden');
+});

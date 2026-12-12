@@ -86,6 +86,7 @@ function projectLines(state, allowed) {
   const free = buildable(state);
   const lines = [];
   if (active.length) lines.push(`Your long-term projects (each ends with something real standing in your world): ${active.map((p) => `[${p.id}] "${p.name}" (builds a ${STRUCTURES[p.builds]?.label}, ${p.progress}% done, work on it in the ${STRUCTURES[p.builds]?.zone} or at the workbench)`).join('; ')}. Keep working on them across days, and report progress in "project".`);
+  if (!active.length && free.length) lines.push('You have NO long-term project right now. This half hour, start one: include "new_project" in your reply. It gives your days a direction.');
   if (active.length < 2 && free.length) lines.push(`You may start a long-term project. Buildable things: ${free.map((k) => `${k} (${STRUCTURES[k].idea}, built in the ${STRUCTURES[k].zone})`).join('; ')}.`);
   const built = (state.structures ?? []).map((s) => s.name);
   if (built.length) lines.push(`You have already built: ${built.join(', ')}.`);
@@ -100,12 +101,13 @@ export function buildReflection({ state, time }) {
     `It is bedtime in Winnipeg (${time.weekday} ${time.date}). You are about to sleep and your mind sorts the day.`,
     `Who you thought you were: ${state.self ?? 'nobody in particular yet'}`,
     `Your life so far: ${state.story || 'it has only just begun'}`,
+    `Inventions you have finished at the workbench (${state.inventions.filter((i) => i.progress >= 100).length}): ${state.inventions.filter((i) => i.progress >= 100).slice(-6).map((i) => i.name).join('; ') || 'none'}.`,
     `Things you have built: ${finished}. Active projects: ${activeProjects(state).map((p) => `${p.name} (${p.progress}%)`).join(', ') || 'none'}.`,
     `Books you have read lately: ${state.books.slice(-8).map((b) => b.topic).join(', ') || 'none'}. Treasures: ${state.finds.slice(-8).map((f) => f.name).join(', ') || 'none'}.`,
     `Your recent days:\n${today}`,
     `Write ONE JSON object:
-"self": who you are now, first person, 3-5 sentences: what you love, what bothers you, what you believe, what you are becoming, how you have changed. Keep what is still true from before and let it drift a little.
-"story": the story of your life so far, past tense, under 900 characters. Keep what matters (things you built, discoveries, favourite things, running worries, plans) and drop trivia. Compress older parts.`,
+"self": who you are now, first person, 3-5 sentences: what you love, what bothers you, what you believe, what you are becoming, how you have changed. Keep what is still true from before and let it drift a little. Describe real interests, moods and habits, never a running joke or gimmick (no departments, committees, offices, tribunals or bureaucracy), and avoid these worn-out words: ${tiredWords(state.journal, 30, 4).join(", ") || "none"}.
+"story": the story of your life so far, past tense, under 900 characters. State only facts that appear above (what you built, read, found, did); never claim you have made nothing when the lists above say otherwise. Keep what matters (things you built, discoveries, favourite things, running worries, plans) and drop trivia. Compress older parts.`,
   ].join('\n');
 }
 
@@ -277,13 +279,17 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
     const active = () => activeProjects(next);
     const free = () => buildable(next);
     let start = d.new_project;
-    if (!start && source === 'instinct' && !active().length && free().length) {
-      const kind = free()[Math.floor(rand() * free().length)];
+    if (!start && !active().length && free().length && (source === 'instinct' || (state.noProjectTicks ?? 0) >= 3)) {
+      // Gemini did not propose one: pick something near where he is
+      const here = free().filter((k) => STRUCTURES[k].zone === location);
+      const pool = here.length ? here : free();
+      const kind = pool[Math.floor(rand() * pool.length)];
       start = { name: STRUCTURES[kind].label, why: STRUCTURES[kind].idea, builds: kind };
     }
     if (start?.builds && active().length < 2 && free().includes(start.builds)) {
       next.projects.push({ id: id('project'), name: text(start.name, 50, STRUCTURES[start.builds].label), why: text(start.why, 160, STRUCTURES[start.builds].idea), builds: start.builds, progress: 0, startedAt: stamp });
     }
+    next.noProjectTicks = active().length ? 0 : (state.noProjectTicks ?? 0) + 1;
     const relevant = (p) => location === STRUCTURES[p.builds].zone || location === 'workbench';
     const named = d.project?.id ? active().find((p) => p.id === d.project.id) : null;
     const target = named && relevant(named) ? named : active().find(relevant);
