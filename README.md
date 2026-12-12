@@ -1,6 +1,6 @@
 # Creature World
 
-A small, curious, very funny creature living on his own. He has a home, a library, a garden, a nature park and a workbench, and he lives in Winnipeg's real weather.
+A small, curious, funny creature living on his own. He has a home, a library, a garden, a nature park and a workbench, and he lives in Winnipeg's real weather.
 
 **Visit him:** https://digginyou.github.io/creature-world/
 
