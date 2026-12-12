@@ -13,8 +13,9 @@ permissions:
   pages: write
   id-token: write
 
+# a code change deploys in its own queue: a scheduled wake up must never cancel it
 concurrency:
-  group: life
+  group: ${{ github.event_name == 'push' && 'life-deploy' || 'life' }}
   cancel-in-progress: false
 
 jobs:
