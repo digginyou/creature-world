@@ -265,20 +265,20 @@ function applyDetail() {
 }
 function watchFrame(seconds) {
   // only the middle setting tunes itself; Max and Low stay where they were put
-  if (tier !== 'optimal' || detail.checks >= 6) return;
+  if (tier !== 'optimal' || detail.checks >= 9) return;
   // a hidden tab throttles to about one frame a second; that is not slow hardware
-  if (seconds > 0.2) { detail.samples.length = 0; return; }
+  if (document.hidden || seconds > 0.5) return;
   detail.samples.push(seconds);
   if (detail.samples.length < 45) return;
   const sorted = [...detail.samples].sort((a, b) => a - b);
   const median = sorted[Math.floor(sorted.length / 2)];
   detail.samples.length = 0;
   detail.checks += 1;
-  if (median > 0.042 && detail.step < STEPS.length - 1) {
+  if (median > 0.034 && detail.step < STEPS.length - 1) {
     detail.step += 1;
     applyDetail();
-  } else if (median < 0.03) {
-    detail.checks = 6;
+  } else if (median < 0.026) {
+    detail.checks = 9;
   }
 }
 
