@@ -115,7 +115,7 @@ test('a rejected key falls back to instinct and is never written down', () => wo
 }));
 
 test('at 3am he sleeps and no AI call is made', () => world(async (file) => {
-  await writeFile(file, JSON.stringify({ ...newWorld(), energy: 50 }));
+  await writeFile(file, JSON.stringify({ ...newWorld(), energy: 50, reflectedAt: NIGHT.toISOString() }));
   const calls = [];
   const next = await tick({ file, env, now: NIGHT, log: quiet, fetchImpl: fakeNet({ calls }) });
   assert.equal(next.now.activity, 'sleeping');
@@ -171,3 +171,34 @@ test('repetition guard: tired words are found, echoes are scored, prompt bans th
   assert.match(prompt, /must NOT use[^\n]*acorn/);
   assert.match(prompt, /Comedy angle/);
 });
+
+test('at bedtime he reflects once, rewriting who he is and what he remembers', () => world(async (file) => {
+  const calls = [];
+  const reply = { self: 'I am a creature who loves acorns and fears stairs.', story: 'I arrived. I read. I fell in love with the library.' };
+  const first = await tick({ file, env, now: NIGHT, log: quiet, fetchImpl: fakeNet({ reply, calls }) });
+  assert.match(first.self, /acorns/);
+  assert.match(first.story, /library/);
+  assert.ok(first.reflectedAt);
+  const geminiCalls = calls.filter((c) => c.url.includes('generativelanguage')).length;
+  assert.equal(geminiCalls, 1);
+  // a second sleeping tick the same night does not reflect again
+  await tick({ file, env, now: new Date(NIGHT.getTime() + 1800e3), log: quiet, fetchImpl: fakeNet({ reply, calls }) });
+  assert.equal(calls.filter((c) => c.url.includes('generativelanguage')).length, 1);
+  assert.ok(!JSON.stringify(first).includes('SECRET123'));
+}));
+
+test('on instinct he starts a long-term project, works on it, and finishes it into the world', () => world(async (file) => {
+  const first = await tick({ file, env: {}, now: NOON, log: quiet, fetchImpl: fakeNet({}) });
+  assert.equal(first.projects.length, 1);
+  const kind = first.projects[0].builds;
+  // nearly done, in the right place
+  const state = { ...first, projects: [{ ...first.projects[0], progress: 97, startedAt: '2020-01-01T00:00:00Z' }] };
+  const zone = (await import('../site/js/growth.js')).STRUCTURES[kind].zone;
+  await writeFile(file, JSON.stringify(state));
+  const reply = { location: zone, thought: 'Working on it.', project: { id: first.projects[0].id, advance: 5, note: 'Hammered.' } };
+  const done = await tick({ file, env, now: new Date(NOON.getTime() + 1800e3), log: quiet, fetchImpl: fakeNet({ reply }) });
+  assert.equal(done.structures.length, 1);
+  assert.equal(done.structures[0].kind, kind);
+  assert.ok(done.projects[0].doneAt);
+  assert.match(done.milestones.at(-1).text, /Finished building/);
+}));

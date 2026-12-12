@@ -44,6 +44,13 @@ npm run tick    # live one half hour (needs GEMINI_API_KEY in the environment)
 
 Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, free for non-commercial use). Library text from [Wikipedia](https://en.wikipedia.org/) (CC BY-SA). 3D by [three.js](https://threejs.org/).
 
+## He grows
+
+- **Long-term projects.** He picks up to two projects at a time (a scarecrow, a birdhouse, a signpost, a fire ring...). Each moves forward only when he is in the right place or at the workbench, and takes days. When one finishes, the thing is really standing in his world, at its own fixed spot (`site/js/growth.js`).
+- **Nightly reflection.** At bedtime he makes one extra Gemini call and rewrites `self` (who he is now) and `story` (a compressed memory of his life). Both go into every later decision. The diary's **Him** tab shows them.
+- **Always something to build.** Without Gemini he still starts, works on and finishes projects on instinct.
+- To add a new buildable thing: add an entry to `STRUCTURES` in `site/js/growth.js` and a builder with the same key in `site/js/structures.js`.
+
 ## Ideas for later
 
 - **Sell his inventions.** If he ever gets a social media account and a following, offer his inventions as buyable items, for example 3D printed. First step would be a "download for printing" export (his inventions are built from simple shapes). Not started on purpose.

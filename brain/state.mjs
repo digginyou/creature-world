@@ -1,5 +1,5 @@
 // The shape of his life, plus strict cleaning of anything an AI proposes.
-export const LIMITS = { books: 240, inventions: 40, finds: 60, plants: 14, journal: 400, quips: 14, parts: 16 };
+export const LIMITS = { books: 240, inventions: 40, finds: 60, plants: 14, journal: 400, quips: 14, parts: 16, projects: 30, milestones: 60 };
 export const SHAPES = ['box', 'cylinder', 'sphere', 'cone', 'torus'];
 export const MATERIALS = ['wood', 'brass', 'iron', 'cloth', 'glass', 'bone', 'snow', 'paint'];
 export const FIND_KINDS = ['leaf', 'stone', 'feather', 'acorn', 'mushroom', 'button', 'crystal', 'stick'];
@@ -12,6 +12,8 @@ export function newWorld(now = new Date()) {
     now: { location: 'library', activity: 'reading', thought: 'Where am I? Oh. Books. Good start.', say: 'Hello? ...I live here now, apparently.', mood: 'curious', source: 'instinct' },
     nextCuriosity: 'Winnipeg',
     books: [], inventions: [], finds: [], plants: [], journal: [],
+    // who he is becoming, what he remembers, what he is working toward, and what he has built
+    self: null, story: '', reflectedAt: null, projects: [], structures: [], milestones: [],
     quips: [
       'I poked it. For science.',
       'My hands are very long. Nobody warned the shelves.',

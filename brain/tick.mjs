@@ -6,7 +6,7 @@ import { lookUp } from './library.mjs';
 import { think, redact } from './gemini.mjs';
 import { instinct } from './instinct.mjs';
 import { newWorld } from './state.mjs';
-import { SYSTEM, buildPrompt, applyDecision, allowedLocations, maxStay, currentStay, shapeDay, echo } from './mind.mjs';
+import { SYSTEM, buildPrompt, buildReflection, applyReflection, needsReflection, applyDecision, allowedLocations, maxStay, currentStay, shapeDay, echo } from './mind.mjs';
 
 export const STATE_FILE = fileURLToPath(new URL('../site/state/world.json', import.meta.url));
 
@@ -76,7 +76,19 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
   }
   decision ??= instinct({ state, allowed, reason, weather });
 
-  const next = applyDecision({ state, decision, weather, time, allowed, reason, book, source, now });
+  // once a night, before sleeping: he reflects on the day and rewrites who he is
+  let remembered = state;
+  if (reason === 'bedtime' && needsReflection(state, now) && env.GEMINI_API_KEY?.trim()) {
+    try {
+      const result = await think({ key: env.GEMINI_API_KEY.trim(), model: env.GEMINI_MODEL?.trim(), system: SYSTEM, prompt: buildReflection({ state, time }), fetchImpl });
+      remembered = applyReflection(state, result.reply, now);
+      log('He reflected on the day.');
+    } catch (error) {
+      log(`::warning::No reflection tonight: ${redact(error.message, env.GEMINI_API_KEY?.trim())}`);
+    }
+  }
+
+  const next = applyDecision({ state: remembered, decision, weather, time, allowed, reason, book, source, now });
   if (!asleep) next.mindProblem = problem;
   await writeFile(`${file}.tmp`, `${JSON.stringify(next, null, 1)}\n`);
   await rename(`${file}.tmp`, file);

@@ -53,6 +53,16 @@ export function makeUI({ onView, onPreview, onPoke }) {
     if (!world) return;
     const rows = {
       journal: () => [...world.journal].reverse().slice(0, 60).map((j) => entry(j.text, '', `${when(j.at)} · ${j.location} · ${j.weather}`)),
+      him: () => {
+        const active = (world.projects ?? []).filter((p) => !p.doneAt);
+        const built = [...(world.structures ?? [])].reverse();
+        return [
+          world.self ? entry('Who he is now', world.self, 'rewritten each night while he sleeps') : null,
+          world.story ? entry('His story so far', world.story, 'what he remembers') : null,
+          ...active.map((p) => entry(p.name, `${p.why}${p.note ? ` Latest: ${p.note}` : ''}`, `project · ${p.progress}% done`)),
+          ...built.map((s) => entry(s.name, s.why, `built · ${when(s.at)}`)),
+        ].filter(Boolean);
+      },
       books: () => [...world.books].reverse().map((b) => entry(b.topic, [b.learned, b.joke].filter(Boolean).join(' — '), when(b.at), b.url)),
       made: () => [...world.inventions].reverse().map((i) => entry(i.name, i.inspiredBy?.length ? `${i.description} Made from: ${i.inspiredBy.join(', ')}.` : i.description, i.progress >= 100 ? `finished · in the ${i.zone}` : `${i.progress}% built`)),
       found: () => [
@@ -60,7 +70,7 @@ export function makeUI({ onView, onPreview, onPoke }) {
         ...[...world.plants].reverse().map((p) => entry(p.name, `${Math.round(p.growth)}% grown`, p.place === 'pot' ? 'windowsill' : 'garden bed')),
       ],
     }[tab]();
-    const empty = { journal: 'Nothing written yet. His first half hour is coming.', books: 'No books finished yet.', made: 'The workbench has not produced anything yet.', found: 'No treasures or plants yet.' }[tab];
+    const empty = { him: 'He is still working out who he is. Ask again after his first night.', journal: 'Nothing written yet. His first half hour is coming.', books: 'No books finished yet.', made: 'The workbench has not produced anything yet.', found: 'No treasures or plants yet.' }[tab];
     $('entries').replaceChildren(...(rows.length ? rows : [el('li', 'empty', empty)]));
   }
 

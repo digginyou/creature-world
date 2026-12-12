@@ -2,6 +2,7 @@
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng } from './kit.js';
 import { BOOK_COLORS } from './house.js';
 import { pot } from './outdoors.js';
+import { buildStructure } from './structures.js';
 import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js';
 
 const SLOTS = {
@@ -26,6 +27,8 @@ export function makeBelongings(scene) {
   const inventions = group(scene);
   const finds = group(scene);
   const plants = group(scene);
+  const built = group(scene);
+  let hubs = [];
   buildCabinet(scene);
   let spinners = [];
   let clickable = [];
@@ -147,8 +150,20 @@ export function makeBelongings(scene) {
     });
   }
 
+  function setStructures(list) {
+    dispose(built);
+    hubs = [];
+    for (const item of list) {
+      const g = buildStructure(built, item);
+      if (!g) continue;
+      hubs.push(...(g.userData.spinners ?? []));
+      tag(g, { kind: 'Built by him', title: item.name, body: item.why, extra: `Finished ${new Date(item.at).toLocaleDateString()}` });
+    }
+  }
+
   function set(world) {
     clickable = [];
+    setStructures(world.structures ?? []);
     setBooks(world.books ?? []);
     setInventions(world.inventions ?? []);
     setFinds(world.finds ?? []);
@@ -157,6 +172,7 @@ export function makeBelongings(scene) {
 
   function update(t, dt) {
     for (const mesh of spinners) mesh.rotation.y += dt * 1.4;
+    for (const hub of hubs) hub.rotation.z -= dt * (1.1 + Math.sin(t * 0.7) * 0.6);
   }
 
   return { set, update, get clickable() { return clickable; } };
