@@ -43,3 +43,7 @@ npm run tick    # live one half hour (needs GEMINI_API_KEY in the environment)
 ```
 
 Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, free for non-commercial use). Library text from [Wikipedia](https://en.wikipedia.org/) (CC BY-SA). 3D by [three.js](https://threejs.org/).
+
+## Ideas for later
+
+- **Sell his inventions.** If he ever gets a social media account and a following, offer his inventions as buyable items, for example 3D printed. First step would be a "download for printing" export (his inventions are built from simple shapes). Not started on purpose.

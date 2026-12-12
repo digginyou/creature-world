@@ -49,7 +49,7 @@ export function makeSky(scene, renderer, snowables, quality) {
   const hemi = new THREE.HemisphereLight(0xcfe0ff, 0x4a3a26, 1);
   const sun = new THREE.DirectionalLight(0xfff0d8, 2.5);
   sun.castShadow = true;
-  const size = quality === 'low' ? 1536 : 3072;
+  const size = quality === 'low' ? 1024 : 2048;
   sun.shadow.mapSize.set(size, size);
   Object.assign(sun.shadow.camera, { left: -28, right: 28, top: 22, bottom: -22, near: 5, far: 90 });
   sun.shadow.bias = -0.0003;

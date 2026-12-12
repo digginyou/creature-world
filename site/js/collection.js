@@ -19,11 +19,11 @@ function partMaterial(part, done) {
   const base = new THREE.Color(part.color);
   let m;
   if (part.material === 'glass') {
-    m = new THREE.MeshPhysicalMaterial({ color: base, roughness: 0.04, transparent: true, opacity: 0.5, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 5 });
+    m = new THREE.MeshStandardMaterial({ color: base, roughness: 0.04, transparent: true, opacity: 0.5, envMapIntensity: 5 });
   } else if (METAL[part.material]) {
     m = new THREE.MeshStandardMaterial({ color: base, roughness: METAL[part.material].rough, metalness: METAL[part.material].metal, envMapIntensity: 7 });
   } else if (part.material === 'paint') {
-    m = new THREE.MeshPhysicalMaterial({ color: base, roughness: 0.4, clearcoat: 0.8, clearcoatRoughness: 0.18, envMapIntensity: 3 });
+    m = new THREE.MeshStandardMaterial({ color: base, roughness: 0.4, envMapIntensity: 3 });
   } else if (part.material === 'wood') {
     m = new THREE.MeshStandardMaterial({ color: base, map: TEX.wood, roughness: 0.62, bumpMap: TEX.wood, bumpScale: 0.6, envMapIntensity: 2 });
   } else if (part.material === 'cloth') {
@@ -33,7 +33,7 @@ function partMaterial(part, done) {
   }
   // the room is dim: let every piece keep a little of its own colour so it never goes black
   if (part.glow) { m.emissive = base.clone(); m.emissiveIntensity = 1.5; }
-  else { m.emissive = base.clone().multiplyScalar(0.16); m.emissiveIntensity = 1; }
+  else { m.emissive = base.clone().multiplyScalar(0.3); m.emissiveIntensity = 1; }
   if (!done) Object.assign(m, { transparent: true, opacity: 0.16, depthWrite: false, wireframe: true });
   return m;
 }
@@ -115,7 +115,7 @@ function stoneGeometry(seed) {
 export function makeFind(parent, find, pos, seed = 1) {
   const g = group(parent, pos);
   const c = new THREE.Color(find.color);
-  const mat = (opts = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, emissive: c.clone().multiplyScalar(0.14), ...opts });
+  const mat = (opts = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, emissive: c.clone().multiplyScalar(0.28), ...opts });
   // dish
   own(cyl(g, 0.2, 0.17, 0.035, MAT.darkWood.clone(), [0, 0.018, 0], undefined, 36));
   own(torus(g, 0.19, 0.012, brassMat(), [0, 0.036, 0], [Math.PI / 2, 0, 0]));
@@ -173,7 +173,7 @@ export function makeFind(parent, find, pos, seed = 1) {
       break;
     }
     case 'crystal': {
-      const gem = new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.05, transparent: true, opacity: 0.82, clearcoat: 1, emissive: c, emissiveIntensity: 0.55, envMapIntensity: 6 });
+      const gem = new THREE.MeshStandardMaterial({ color: c, roughness: 0.05, transparent: true, opacity: 0.82, emissive: c, emissiveIntensity: 0.55, envMapIntensity: 6 });
       [[0, 0, 0.17, 0, 0], [-0.06, 0.03, 0.11, 0.35, 0.2], [0.06, -0.02, 0.12, -0.4, -0.1], [0.025, 0.07, 0.085, 0.15, -0.5], [-0.045, -0.06, 0.07, -0.25, 0.4]].forEach(([x, z, h, rz, rx]) => {
         const s = group(t, [x, 0, z]);
         s.rotation.set(rx, 0, rz);
@@ -224,7 +224,7 @@ export function buildCabinet(scene) {
   rbox(g, W - 0.24, H - 0.12, 0.02, std(0x3a1a20, { map: TEX.weave, rough: 1 }), [0, bottom + H / 2, -0.2], undefined, 0.005);
 
   // shelves, each lit by a thin warm strip hidden under the one above
-  const strip = new THREE.MeshStandardMaterial({ color: 0xffd9a0, emissive: 0xffc27a, emissiveIntensity: 1.1 });
+  const strip = new THREE.MeshStandardMaterial({ color: 0xffd9a0, emissive: 0xffc27a, emissiveIntensity: 1.6 });
   SHELF_Y.forEach((y, i) => {
     rbox(g, W - 0.2, 0.06, 0.5, wood, [0, y - 0.03, 0], undefined, 0.015);
     rbox(g, W - 0.2, 0.012, 0.04, brass, [0, y + 0.003, 0.25], undefined, 0.004);
@@ -251,11 +251,5 @@ export function buildCabinet(scene) {
   });
   add(g, new THREE.PlaneGeometry(1.5, 0.28), new THREE.MeshStandardMaterial({ map: plateTex, roughness: 0.5, metalness: 0.4, emissive: 0xffffff, emissiveMap: plateTex, emissiveIntensity: 0.35 }), [0, top + 0.07, 0.335], undefined, false);
 
-  // small warm lamps inside, so the things are properly lit from any view
-  for (const [lx, ly] of [[-1.5, 3.55], [1.5, 3.55], [0, 2.95], [0, 4.3]]) {
-    const l = new THREE.PointLight(0xffc888, 0.9, 3.4, 1.8);
-    l.position.set(lx, ly, 0.35);
-    g.add(l);
-  }
   return g;
 }

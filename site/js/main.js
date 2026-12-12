@@ -20,11 +20,16 @@ const canvas = document.getElementById('scene');
 const params = new URLSearchParams(location.search);
 const quality = params.get('quality') ?? (matchMedia('(pointer: coarse)').matches ? 'low' : 'high');
 
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, quality === 'low' ? 1.5 : 2));
+// antialias is off on purpose: the post-processing chain ignores it, so it only costs memory.
+// The composer below does its own light multisampling instead.
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+let pixelRatio = Math.min(devicePixelRatio, quality === 'low' ? 1 : 1.25);
+renderer.setPixelRatio(pixelRatio);
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false; // redrawn a few times a second, see frame()
+renderer.shadowMap.needsUpdate = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
 const scene = new THREE.Scene();
@@ -68,9 +73,13 @@ scene.add(creature.root);
 const walker = makeWalker(creature);
 const belongings = makeBelongings(scene);
 
-const composer = new EffectComposer(renderer);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * pixelRatio, innerHeight * pixelRatio, { type: THREE.HalfFloatType, samples: quality === 'low' ? 0 : 2 }));
+composer.setPixelRatio(pixelRatio);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 0.95);
+// the glow is soft anyway: compute it at half resolution
+const bloomSize = bloom.setSize.bind(bloom);
+bloom.setSize = (w, h) => bloomSize(Math.max(1, w >> 1), Math.max(1, h >> 1));
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 const grade = new ShaderPass({
@@ -222,7 +231,31 @@ let clock = 0;
 let last = performance.now();
 const head = new THREE.Vector3();
 
+// Gentle on the machine: full speed only while he moves the camera, about 30 fps otherwise,
+// and if a frame costs too much the resolution steps down by itself.
+let lastInput = performance.now();
+for (const type of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart']) addEventListener(type, () => { lastInput = performance.now(); }, { passive: true });
+let frameNo = 0;
+let slow = 0;
+function adaptQuality(now) {
+  const gl = renderer.getContext();
+  const t0 = performance.now();
+  gl.finish();
+  const cost = performance.now() - t0;
+  slow = cost > 22 ? slow + 1 : Math.max(0, slow - 1);
+  if (slow >= 3 && pixelRatio > 0.6) {
+    pixelRatio = Math.max(0.6, pixelRatio * 0.8);
+    renderer.setPixelRatio(pixelRatio);
+    composer.setPixelRatio(pixelRatio);
+    composer.setSize(innerWidth, innerHeight);
+    slow = 0;
+  }
+}
+
 function frame(now) {
+  const busy = flight || now - lastInput < 2500;
+  if (now - last < (busy ? 12 : 31)) { requestAnimationFrame(frame); return; }
+  frameNo += 1;
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   clock += dt;
@@ -287,7 +320,9 @@ function frame(now) {
   grade.uniforms.time.value = clock % 10;
   grade.uniforms.warmth.value = view === 'garden' || view === 'world' ? 0.08 : view === 'park' ? 0.55 : 0.4;
   grade.uniforms.vignette.value = view === 'garden' || view === 'world' ? 0.3 : 0.62;
+  if (frameNo % 3 === 0) renderer.shadowMap.needsUpdate = true;
   composer.render();
+  if (frameNo % 40 === 0) adaptQuality(now);
 
   creature.head.getWorldPosition(head);
   head.y += 0.72;
