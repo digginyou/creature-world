@@ -334,6 +334,41 @@ function workshop(house, anim) {
   return g;
 }
 
+// Walls between the rooms, cut with doorways so he can still walk through.
+function partitions(house) {
+  const g = group(house);
+  const H = 3.2;
+  const T = 0.14;
+  const plans = [
+    { x: -9.35, runs: [[-7.2, -2.4], [-1.4, -0.9]], doors: [[-2.4, -1.4]], niches: [] },
+    { x: -4.65, runs: [[-8.1, -6.75], [-5.95, -2.9], [-1.5, -0.9]], doors: [[-2.9, -1.5]], niches: [[-6.75, -5.95, 1.35]] },
+  ];
+  for (const plan of plans) {
+    const capRail = (z0, z1) => rbox(g, T + 0.08, 0.1, z1 - z0, MAT.darkWood, [plan.x, H + 0.02, (z0 + z1) / 2]);
+    const skin = (y0, y1, z0, z1) => box(g, T, y1 - y0, z1 - z0, MAT.wallPlanks, [plan.x, (y0 + y1) / 2, (z0 + z1) / 2]);
+    for (const [z0, z1] of plan.runs) {
+      skin(0, H, z0, z1);
+      rbox(g, T + 0.06, 0.22, z1 - z0, MAT.darkWood, [plan.x, 0.11, (z0 + z1) / 2]);
+      capRail(z0, z1);
+    }
+    for (const [z0, z1] of plan.doors) {
+      const mid = (z0 + z1) / 2;
+      skin(2.3, H, z0, z1);
+      capRail(z0, z1);
+      rbox(g, T + 0.1, 0.12, z1 - z0 + 0.24, MAT.darkWood, [plan.x, 2.28, mid]);
+      for (const z of [z0, z1]) rbox(g, T + 0.1, 2.34, 0.12, MAT.darkWood, [plan.x, 1.17, z]);
+      box(g, T + 0.03, 0.1, z1 - z0, MAT.stone, [plan.x, 0.05, mid]);
+    }
+    for (const [z0, z1, base] of plan.niches) {
+      skin(base, H, z0, z1);
+      capRail(z0, z1);
+      rbox(g, T + 0.1, 0.1, z1 - z0 + 0.2, MAT.darkWood, [plan.x, base - 0.04, (z0 + z1) / 2]);
+    }
+  }
+  g.name = 'housePartitions';
+  return g;
+}
+
 function flowerBox(parent, pos, ry) {
   const g = group(parent, pos, ry);
   rbox(g, 1.7, 0.3, 0.34, MAT.clapboard, [0, 0, 0]);
@@ -445,6 +480,7 @@ export function buildHouse(scene, anim, snowables) {
   library(house, anim);
   bedroom(house, anim);
   workshop(house, anim);
+  partitions(house);
   // soft fill so the corners are never pure black
   for (const [x, color, power] of [[-11.5, 0xffb870, 7], [-7, 0xd9a878, 5], [-2.4, 0xffb060, 4]]) {
     const light = new THREE.PointLight(color, power, 8.5, 1.7);
