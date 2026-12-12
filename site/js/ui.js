@@ -13,6 +13,7 @@ const when = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winn
 
 export function makeUI({ onView, onPreview, onPoke }) {
   let bubbleUntil = 0;
+  let bubbleBox = null; // measured once per line of speech, not once per frame
   let tab = 'journal';
   let world = null;
 
@@ -97,6 +98,7 @@ export function makeUI({ onView, onPreview, onPoke }) {
     say(text, seconds) {
       if (!text) return;
       $('bubble').textContent = text;
+      bubbleBox = null;
       bubbleUntil = performance.now() + seconds * 1000;
     },
     placeBubble(x, y, onScreen) {
@@ -104,9 +106,11 @@ export function makeUI({ onView, onPreview, onPoke }) {
       const show = onScreen && performance.now() < bubbleUntil;
       b.classList.toggle('show', show);
       if (!show) return;
-      const half = b.offsetWidth / 2 + 8;
+      // reading offsetWidth every frame forces a layout; measure only when the line changes
+      if (!bubbleBox) bubbleBox = { w: b.offsetWidth, h: b.offsetHeight };
+      const half = bubbleBox.w / 2 + 8;
       b.style.left = `${Math.max(half, Math.min(innerWidth - half, x))}px`;
-      b.style.top = `${Math.max(b.offsetHeight + 8, Math.min(innerHeight - 90, y))}px`;
+      b.style.top = `${Math.max(bubbleBox.h + 8, Math.min(innerHeight - 90, y))}px`;
     },
     card(info) {
       $('cardKind').textContent = info.kind;

@@ -18,7 +18,9 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid
 button[aria-pressed="true"], button[aria-selected="true"] { background: var(--flame); color: #241606; border-color: var(--flame); }
 a { color: var(--flame); }
 
-#status { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 12px; width: min(340px, calc(100% - 24px)); padding: 12px 16px; background: var(--panel); border: 1px solid var(--edge); border-radius: 14px; backdrop-filter: blur(8px); }
+/* no backdrop-filter here: blurring the live 3D canvas behind this panel is re-done
+   every frame and costs far more than it looks like */
+#status { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 12px; width: min(340px, calc(100% - 24px)); padding: 12px 16px; background: rgba(24, 17, 11, 0.93); border: 1px solid var(--edge); border-radius: 14px; }
 #status h1 { margin: 0; font-size: 22px; font-weight: 600; }
 #status p { margin: 3px 0 0; }
 #doing { color: var(--flame); font-size: 13px; }
