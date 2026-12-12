@@ -1,30 +1,30 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-12T08:07:13.936Z",
- "ticks": 125,
+ "updatedAt": "2026-12-12T08:37:13.231Z",
+ "ticks": 126,
  "name": "Button",
  "energy": 100,
  "weather": {
-  "temp": 2.2,
-  "feels": -3.7,
-  "wind": 20.9,
+  "temp": 1,
+  "feels": -4.8,
+  "wind": 19.6,
   "gust": 40.7,
-  "visibility": 34000,
+  "visibility": 30600,
   "snowDepth": 0,
-  "code": 3,
+  "code": 0,
   "aqi": 31,
-  "cloud": 100,
+  "cloud": 3,
   "isDay": false,
-  "sky": "cloudy",
+  "sky": "clear",
   "alerts": [],
-  "summary": "cloudy, 2°C (feels -4°C), wind 21 km/h",
-  "fetchedAt": "2026-12-12T08:07:14.582Z",
+  "summary": "clear, 1°C (feels -5°C), wind 20 km/h",
+  "fetchedAt": "2026-12-12T08:37:13.919Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... five more winters...",
+  "thought": "zzz... the gears are made of cheese...",
   "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
@@ -2714,6 +2714,14 @@
    "location": "home",
    "text": "zzz... five more winters...",
    "weather": "cloudy, 2°C (feels -4°C), wind 21 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-12T08:37:13.231Z",
+   "clock": "2026-12-12 03:37",
+   "location": "home",
+   "text": "zzz... the gears are made of cheese...",
+   "weather": "clear, 1°C (feels -5°C), wind 20 km/h",
    "source": "instinct"
   }
  ],
