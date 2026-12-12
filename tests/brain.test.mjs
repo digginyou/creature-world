@@ -32,7 +32,9 @@ async function world(fn) {
   try { await fn(path.join(dir, 'world.json')); } finally { await rm(dir, { recursive: true }); }
 }
 const quiet = () => {};
-const env = { GEMINI_API_KEY: 'SECRET123' };
+// DECIDE_EVERY_MINUTES 0 turns off the quiet-wake gate: these tests are each one decision
+const env = { GEMINI_API_KEY: 'SECRET123', DECIDE_EVERY_MINUTES: '0' };
+const live = { GEMINI_API_KEY: 'SECRET123' };
 
 test('Winnipeg time, including daylight saving', () => {
   assert.equal(localTime(new Date('2026-01-15T18:00:00Z')).clock, '12:00');
@@ -216,3 +218,46 @@ test('if Gemini never proposes a project, he starts one anyway after a few half 
   assert.equal(state.projects.length, 1);
   assert.equal((await import('../site/js/growth.js')).STRUCTURES[state.projects[0].builds].zone, 'garden');
 });
+
+test('between decisions he wakes up without changing what he is doing', () => world(async (file) => {
+  const first = await tick({ file, env: live, now: NOON, log: quiet, fetchImpl: fakeNet({ reply: { location: 'library', thought: 'books' } }) });
+  assert.equal(first.ticks, 1);
+  assert.ok(first.lastDecisionAt);
+  const calls = [];
+  const later = await tick({ file, env: live, now: new Date(NOON.getTime() + 5 * 60000), log: quiet, fetchImpl: fakeNet({ calls }) });
+  assert.equal(later.ticks, 1);
+  assert.equal(later.now.thought, first.now.thought);
+  assert.equal(later.now.activity, first.now.activity);
+  assert.equal(later.journal.length, first.journal.length);
+  assert.ok(!calls.some((c) => c.url.includes('generativelanguage')));
+}));
+
+test('the weather still moves while he is absorbed in something', () => world(async (file) => {
+  const first = await tick({ file, env: live, now: NOON, log: quiet, fetchImpl: fakeNet({ reply: { location: 'library', thought: 'books' } }) });
+  const windier = { ...calm, temperature_2m: 2, weather_code: 3, cloud_cover: 95 };
+  const later = await tick({ file, env: live, now: new Date(NOON.getTime() + 5 * 60000), log: quiet, fetchImpl: fakeNet({ current: windier, reply: { location: 'library', thought: 'more' } }) });
+  assert.equal(later.ticks, 1);
+  assert.equal(later.journal.length, first.journal.length);
+  assert.notEqual(later.weather.summary, first.weather.summary);
+  assert.equal(later.updatedAt, first.updatedAt); // the weather moved, not his life
+}));
+
+test('once the stretch is over he chooses again', () => world(async (file) => {
+  await tick({ file, env: live, now: NOON, log: quiet, fetchImpl: fakeNet({ reply: { location: 'library', thought: 'books' } }) });
+  const calls = [];
+  const later = await tick({ file, env: live, now: new Date(NOON.getTime() + 46 * 60000), log: quiet, fetchImpl: fakeNet({ calls, reply: { location: 'home', thought: 'tea' } }) });
+  assert.equal(later.ticks, 2);
+  assert.equal(later.now.thought, 'tea');
+  assert.ok(calls.some((c) => c.url.includes('generativelanguage')));
+}));
+
+test('a storm brings him in before his stretch is over', () => world(async (file) => {
+  const at = NOON.toISOString();
+  await tick({ file, env: live, now: NOON, log: quiet, fetchImpl: fakeNet({ current: calm, reply: { location: 'park', thought: 'a walk' } }) });
+  const saved = JSON.parse(await readFile(file, 'utf8'));
+  assert.equal(saved.now.location, 'park');
+  const next = await tick({ file, env: live, now: new Date(NOON.getTime() + 5 * 60000), log: quiet, fetchImpl: fakeNet({ current: blizzard, reply: { location: 'park', thought: 'still walking' } }) });
+  assert.ok(INDOORS.includes(next.now.location), next.now.location);
+  assert.ok(!next.now.thought.includes('still walking'));
+  assert.ok(next.journal.at(-1).at > at);
+}));

@@ -161,7 +161,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
   ].filter(Boolean);
   if (book) lines.push(`The library book you have open, about "${book.title}":\n<book>\n${book.extract}\n</book>`);
   lines.push(`
-Choose what you do for the next 30 minutes. JSON fields:
+Choose what you do for the next stretch of time. JSON fields:
 "location": one of ${JSON.stringify(allowed)}
 "activity": 2-5 words
 "mood": one word
@@ -196,6 +196,8 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
 
   next.ticks += 1;
   next.updatedAt = stamp;
+  // keeps the next few wake ups quiet until this stretch has run its course
+  next.lastDecisionAt = stamp;
   next.weather = weather;
   next.energy = nextEnergy(state.energy, asleep);
   if (!next.name && d.name) next.name = text(d.name, 24) || null;

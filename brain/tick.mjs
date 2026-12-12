@@ -1,4 +1,6 @@
-// Run once every 30 minutes by GitHub Actions: `node brain/tick.mjs`
+// Run every few minutes by GitHub Actions: `node brain/tick.mjs`.
+// He wakes often, but only chooses a new activity once his current stretch is over,
+// so a five minute wake does not turn into a five minute attention span.
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { fetchWeather, localTime } from './weather.mjs';
@@ -17,6 +19,33 @@ export async function loadState(file) {
     if (error.code === 'ENOENT') return newWorld();
     throw error; // never overwrite a life we failed to read
   }
+}
+
+// How long one decision lasts. Wakes inside that window are quiet: no new journal
+// entry, no AI call, just the weather outside moving. 0 disables the gate entirely.
+export const decideEveryMinutes = (env = {}) => {
+  const minutes = Number(env.DECIDE_EVERY_MINUTES ?? 45);
+  return Number.isFinite(minutes) && minutes > 0 ? minutes : 0;
+};
+
+// When he last chose what to do. A state saved before this field existed falls back
+// to his last journal entry, and a world that has never lived at all returns null.
+export function lastDecisionAt(state) {
+  const stamp = state.lastDecisionAt ?? state.journal?.at(-1)?.at ?? null;
+  const at = stamp ? new Date(stamp) : null;
+  return at && !Number.isNaN(at.getTime()) ? at : null;
+}
+
+// Would a visitor notice? Only the words in the sidebar and the sky over the world.
+export function weatherChanged(was, is) {
+  if (!was || !is) return Boolean(was) !== Boolean(is);
+  return was.summary !== is.summary || was.sky !== is.sky
+    || (was.alerts ?? []).join() !== (is.alerts ?? []).join();
+}
+
+async function save(file, state) {
+  await writeFile(`${file}.tmp`, `${JSON.stringify(state, null, 1)}\n`);
+  await rename(`${file}.tmp`, file);
 }
 
 export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = fetch, now = new Date(), log = console.log } = {}) {
@@ -41,6 +70,26 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
 
   const base = allowedLocations(weather, time, state.energy);
   const { reason } = base;
+
+  // He picks a new activity only when the last one has run its course. A closed door,
+  // bedtime or a storm overrules that: those need him to move right now.
+  const gate = decideEveryMinutes(env);
+  const lastChose = lastDecisionAt(state);
+  const displaced = !base.allowed.includes(state.now.location);
+  const waiting = gate > 0 && lastChose && !displaced
+    && now.getTime() - lastChose.getTime() < gate * 60000;
+  if (waiting) {
+    const minutes = Math.round((now.getTime() - lastChose.getTime()) / 60000);
+    // the only thing that moves while he is absorbed is the weather outside
+    if (weather && !weather.stale && weatherChanged(state.weather, weather)) {
+      const drifted = { ...state, weather };
+      await save(file, drifted);
+      log(`${time.clock} ${drifted.now.location}: still ${drifted.now.activity}; outside it turned ${weather.summary}.`);
+      return drifted;
+    }
+    log(`${time.clock} ${state.now.location}: still ${state.now.activity}; ${minutes} of ${gate} minutes into this stretch, so nothing changes.`);
+    return state;
+  }
   const canGoOut = base.allowed.some((l) => l === 'garden' || l === 'park');
   const shaped = shapeDay({ base, state, weather, time });
   let { allowed } = shaped;
@@ -90,8 +139,7 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
 
   const next = applyDecision({ state: remembered, decision, weather, time, allowed, reason, book, source, now });
   if (!asleep) next.mindProblem = problem;
-  await writeFile(`${file}.tmp`, `${JSON.stringify(next, null, 1)}\n`);
-  await rename(`${file}.tmp`, file);
+  await save(file, next);
   log(`${time.clock} ${next.now.location}: ${next.now.thought}`);
   return next;
 }

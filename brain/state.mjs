@@ -6,7 +6,7 @@ export const FIND_KINDS = ['leaf', 'stone', 'feather', 'acorn', 'mushroom', 'but
 
 export function newWorld(now = new Date()) {
   return {
-    born: now.toISOString(), updatedAt: now.toISOString(), ticks: 0,
+    born: now.toISOString(), updatedAt: now.toISOString(), lastDecisionAt: null, ticks: 0,
     name: null, energy: 80,
     weather: null,
     now: { location: 'library', activity: 'reading', thought: 'Where am I? Oh. Books. Good start.', say: 'Hello? ...I live here now, apparently.', mood: 'curious', source: 'instinct' },

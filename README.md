@@ -8,17 +8,21 @@ A small, curious, funny creature living on his own. He has a home, a library, a 
 
 1. **Add his mind.** Settings → Secrets and variables → Actions → New repository secret. Name `GEMINI_API_KEY`, value: your Gemini key. Never put the key in a file.
 2. **Turn on the website.** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-3. **Wake him.** Actions → *Live a half hour* → Run workflow.
+3. **Wake him.** Actions → *Live* → Run workflow.
 
-After that he runs by himself every 30 minutes. Because GitHub's own cron can be late or skipped, each run waits for the next half hour and starts the next run itself; the cron stays as a backup. If he ever stops, press Run workflow once.
+After that he wakes by himself every five minutes. Most of those wake ups are quiet: he keeps doing whatever he is doing and only the weather outside moves. He chooses a new activity every 45 minutes (set an Actions *variable* called `DECIDE_EVERY_MINUTES` to change that; `0` makes him decide on every wake up). GitHub's cron can be a few minutes late, which is harmless at this cadence. If he ever stops, press Run workflow once.
 
-## What he does each half hour
+## What he does when he decides
 
 1. Checks Winnipeg's weather and air quality.
-2. Obeys survival rules written in code: he stays in during blizzards, extreme cold, thunderstorms, freezing rain, violent wind and wildfire smoke, and sleeps at night.
+2. Obeys survival rules written in code: he stays in during blizzards, extreme cold, thunderstorms, freezing rain, violent wind and wildfire smoke, and sleeps at night. Those rules also interrupt a stretch early: a blizzard cuts a walk in the park short.
 3. Opens a Wikipedia page about whatever he got curious about.
 4. Asks Gemini what he does, thinks and says.
 5. Saves it to `site/state/world.json` and redeploys the site.
+
+## The quiet wake ups
+
+Every five minutes he checks the weather and nothing else. No AI call, no new journal entry, no change to what he is doing. If the weather actually turned (the words in the sidebar or the sky would change) he saves that, and the page picks it up; otherwise he writes nothing at all, so the repository does not fill up with empty commits.
 
 He explores outside every day and brings things home; once three or more of his finds spark an idea, he builds an invention from them at the workbench (he can't build without them). On bright days he's outside from 10 to 3, hot or cold. When the weather keeps him in, he can read or build for hours, but never all day.
 
