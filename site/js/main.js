@@ -235,6 +235,7 @@ const STEPS = [
   { scale: 0.82, bloom: true },
   { scale: 0.7, bloom: false },
   { scale: 0.58, bloom: false },
+  { scale: 0.5, bloom: false, shadows: false },
 ];
 const detail = { step: 0, samples: [], checks: 0 };
 function applyDetail() {
@@ -245,9 +246,11 @@ function applyDetail() {
   composer.setPixelRatio(pixelRatio);
   composer.setSize(innerWidth, innerHeight);
   bloom.enabled = step.bloom;
+  // shadows are the last thing to go, since losing them changes the look most
+  renderer.shadowMap.enabled = step.shadows !== false;
 }
 function watchFrame(seconds) {
-  if (detail.checks >= 5) return;
+  if (detail.checks >= 6) return;
   // a hidden tab throttles to about one frame a second; that is not slow hardware
   if (seconds > 0.2) { detail.samples.length = 0; return; }
   detail.samples.push(seconds);
@@ -260,7 +263,7 @@ function watchFrame(seconds) {
     detail.step += 1;
     applyDetail();
   } else if (median < 0.03) {
-    detail.checks = 5;
+    detail.checks = 6;
   }
 }
 
