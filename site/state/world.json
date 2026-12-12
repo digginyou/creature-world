@@ -1,15 +1,15 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-12T01:07:26.972Z",
- "ticks": 111,
+ "updatedAt": "2026-12-12T01:37:27.242Z",
+ "ticks": 112,
  "name": "Button",
- "energy": 13,
+ "energy": 22,
  "weather": {
-  "temp": 2.8,
-  "feels": -1.7,
-  "wind": 15.8,
-  "gust": 28.8,
-  "visibility": 17800,
+  "temp": 2.6,
+  "feels": -2.2,
+  "wind": 17.5,
+  "gust": 31,
+  "visibility": 17100,
   "snowDepth": 0,
   "code": 3,
   "aqi": 32,
@@ -17,17 +17,17 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, 3°C (feels -2°C), wind 16 km/h",
-  "fetchedAt": "2026-12-12T01:07:28.558Z",
+  "summary": "cloudy, 3°C (feels -2°C), wind 18 km/h",
+  "fetchedAt": "2026-12-12T01:37:28.738Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "rivet the shadow tube",
-  "thought": "Why do brass tubes insist on rolling away the exact second you look at them with mild suspicion? Is there an underground academy for cylindrical disobedience?",
-  "say": "Stay still, you cooperative piece of metal.",
-  "mood": "perplexed",
-  "source": "gemini"
+  "location": "home",
+  "activity": "sleeping",
+  "thought": "zzz... the gears are made of cheese...",
+  "say": "mmnh... library is closed...",
+  "mood": "sleepy",
+  "source": "instinct"
  },
  "nextCuriosity": "History of the London underground",
  "books": [
@@ -2393,6 +2393,14 @@
    "text": "Why do brass tubes insist on rolling away the exact second you look at them with mild suspicion? Is there an underground academy for cylindrical disobedience?",
    "weather": "cloudy, 3°C (feels -2°C), wind 16 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-12T01:37:27.242Z",
+   "clock": "2026-12-11 20:37",
+   "location": "home",
+   "text": "zzz... the gears are made of cheese...",
+   "weather": "cloudy, 3°C (feels -2°C), wind 18 km/h",
+   "source": "instinct"
   }
  ],
  "quips": [
