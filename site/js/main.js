@@ -20,15 +20,13 @@ const canvas = document.getElementById('scene');
 const params = new URLSearchParams(location.search);
 const quality = params.get('quality') ?? (matchMedia('(pointer: coarse)').matches ? 'low' : 'high');
 
-// antialias is off on purpose: the post-processing chain ignores it, so it only costs memory.
-// The composer below does its own light multisampling instead.
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-let pixelRatio = Math.min(devicePixelRatio, quality === 'low' ? 1 : 1.25);
+let pixelRatio = Math.min(devicePixelRatio, quality === 'low' ? 0.85 : 1);
 renderer.setPixelRatio(pixelRatio);
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
-renderer.shadowMap.autoUpdate = false; // redrawn a few times a second, see frame()
+renderer.shadowMap.autoUpdate = false;
 renderer.shadowMap.needsUpdate = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
@@ -40,7 +38,6 @@ const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 30
 const controls = new OrbitControls(camera, canvas);
 Object.assign(controls, { enableDamping: true, dampingFactor: 0.07, minDistance: 2, maxDistance: 52, maxPolarAngle: Math.PI * 0.495, screenSpacePanning: true });
 
-// camera framings modelled on the reference stills
 const VIEWS = {
   world: { eye: [11, 14.5, 29], look: [8, 1.2, -4] },
   home: { eye: [-4.6, 3.1, 2.4], look: [-6.7, 1.25, -5.6] },
@@ -50,7 +47,6 @@ const VIEWS = {
   garden: { eye: [7.4, 2.7, 6.2], look: [5.6, 0.95, -3.4] },
   park: { eye: [22.2, 3.4, 4.8], look: [16.0, 0.8, -4.6] },
 };
-// how each place is lit: indoors stays moody and warm, outdoors follows the sky
 const MOOD = {
   world: { exposure: 0.95, sun: 1, env: 0.18, fill: 1 },
   home: { exposure: 0.95, sun: 0.16, env: 0.1, fill: 0.37 },
@@ -73,13 +69,12 @@ scene.add(creature.root);
 const walker = makeWalker(creature);
 const belongings = makeBelongings(scene);
 
-const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * pixelRatio, innerHeight * pixelRatio, { type: THREE.HalfFloatType, samples: quality === 'low' ? 0 : 2 }));
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * pixelRatio, innerHeight * pixelRatio, { type: THREE.HalfFloatType, samples: 0 }));
 composer.setPixelRatio(pixelRatio);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 0.95);
-// the glow is soft anyway: compute it at half resolution
 const bloomSize = bloom.setSize.bind(bloom);
-bloom.setSize = (w, h) => bloomSize(Math.max(1, w >> 1), Math.max(1, h >> 1));
+bloom.setSize = (w, h) => bloomSize(Math.max(1, w >> (quality === 'low' ? 2 : 1)), Math.max(1, h >> (quality === 'low' ? 2 : 1)));
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 const grade = new ShaderPass({
@@ -98,7 +93,7 @@ const grade = new ShaderPass({
 composer.addPass(grade);
 
 let world = null;
-let preview = null; // visitor's "what would it look like" mode; changes nothing real
+let preview = null;
 let view = 'world';
 let following = true;
 let flight = null;
@@ -133,7 +128,6 @@ function flyTo(name, instant = false) {
   const { eye, look } = VIEWS[name];
   const to = new THREE.Vector3(...look);
   const from = new THREE.Vector3(...eye);
-  // pull back on tall phone screens so the whole room still fits
   const narrow = Math.max(1, Math.min(2.1, 1.35 / camera.aspect));
   from.sub(to).multiplyScalar(narrow).add(to);
   if (instant) {
@@ -206,7 +200,6 @@ function poke() {
   if (!asleep && !walker.walking) waveUntil = clock + 2.2;
 }
 
-// click or tap: him, or one of his things
 const ray = new THREE.Raycaster();
 let downAt = null;
 canvas.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; });
@@ -231,26 +224,9 @@ let clock = 0;
 let last = performance.now();
 const head = new THREE.Vector3();
 
-// Gentle on the machine: full speed only while he moves the camera, about 30 fps otherwise,
-// and if a frame costs too much the resolution steps down by itself.
 let lastInput = performance.now();
 for (const type of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart']) addEventListener(type, () => { lastInput = performance.now(); }, { passive: true });
 let frameNo = 0;
-let slow = 0;
-function adaptQuality(now) {
-  const gl = renderer.getContext();
-  const t0 = performance.now();
-  gl.finish();
-  const cost = performance.now() - t0;
-  slow = cost > 22 ? slow + 1 : Math.max(0, slow - 1);
-  if (slow >= 3 && pixelRatio > 0.6) {
-    pixelRatio = Math.max(0.6, pixelRatio * 0.8);
-    renderer.setPixelRatio(pixelRatio);
-    composer.setPixelRatio(pixelRatio);
-    composer.setSize(innerWidth, innerHeight);
-    slow = 0;
-  }
-}
 
 function frame(now) {
   const busy = flight || now - lastInput < 2500;
@@ -267,7 +243,6 @@ function frame(now) {
   const pose = walking ? 'walk' : clock < waveUntil ? 'wave' : walker.target === 'sleep' ? 'sleep' : cold ? 'shiver' : spot.pose ?? 'idle';
   creature.update(dt, clock, pose, { seated: !walking && spot.seated });
 
-  // between brain ticks he still fidgets about the room
   strollAt -= dt;
   if (strollAt < 0) {
     strollAt = 25 + Math.random() * 30;
@@ -295,7 +270,6 @@ function frame(now) {
   scene.environmentIntensity = mood.env * (1 - sky_state.night * 0.75);
 
   sky.update(clock, dt);
-  // sky.apply sets the true intensities; the mood only dims them while we look indoors
   sky.sun.userData.base ??= sky.sun.intensity;
   sky.hemi.userData.base ??= sky.hemi.intensity;
   sky.sun.intensity = sky.sun.userData.base * mood.sun;
@@ -312,7 +286,6 @@ function frame(now) {
     lamp.mesh.visible = sky_state.night > 0.25;
   }
   for (const pane of anim.panes) pane.emissiveIntensity = 0.12 + sky_state.night * 1.2;
-  // lamps go low when he sleeps
   for (const lamp of anim.lamps) lamp.light.intensity += (lamp.base * (walker.target === 'sleep' ? 0.35 : 1) - lamp.light.intensity) * k;
   for (const update of anim.updates) update(clock, dt, sky_state.weather);
   belongings.update(clock, dt);
@@ -320,9 +293,8 @@ function frame(now) {
   grade.uniforms.time.value = clock % 10;
   grade.uniforms.warmth.value = view === 'garden' || view === 'world' ? 0.08 : view === 'park' ? 0.55 : 0.4;
   grade.uniforms.vignette.value = view === 'garden' || view === 'world' ? 0.3 : 0.62;
-  if (frameNo % 3 === 0) renderer.shadowMap.needsUpdate = true;
+  if (frameNo % 20 === 0) renderer.shadowMap.needsUpdate = true;
   composer.render();
-  if (frameNo % 40 === 0) adaptQuality(now);
 
   creature.head.getWorldPosition(head);
   head.y += 0.72;
@@ -331,7 +303,6 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-// sky.apply resets light levels, so forget the remembered ones whenever it runs
 const apply = sky.apply;
 sky.apply = (...args) => {
   const result = apply(...args);
