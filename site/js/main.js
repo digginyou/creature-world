@@ -15,16 +15,21 @@ import { makeBelongings } from './belongings.js';
 import { makeWalker, SPOTS } from './nav.js';
 import { dangerOutside, INDOORS } from './rules.js';
 import { makeUI } from './ui.js';
+import { resolveTier, rememberTier } from './quality.js';
 
 const canvas = document.getElementById('scene');
 const params = new URLSearchParams(location.search);
-const quality = params.get('quality') ?? (matchMedia('(pointer: coarse)').matches ? 'low' : 'high');
+const tier = resolveTier(params.get('quality'));
+// how much of the world gets built at all: phones and the Low setting get less
+const quality = tier === 'max' ? 'high' : tier === 'low' ? 'low' : matchMedia('(pointer: coarse)').matches ? 'low' : 'high';
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-let pixelRatio = Math.min(devicePixelRatio, quality === 'low' ? 0.85 : 1);
+// the sharpness each setting starts from, before the tuner moves it
+const BASE_RATIO = tier === 'max' ? Math.min(devicePixelRatio, 2) : tier === 'low' ? Math.min(devicePixelRatio, 1) * 0.75 : Math.min(devicePixelRatio, 1.5);
+let pixelRatio = BASE_RATIO;
 renderer.setPixelRatio(pixelRatio);
 renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = tier !== 'low';
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.shadowMap.autoUpdate = false;
 renderer.shadowMap.needsUpdate = true;
@@ -75,6 +80,7 @@ composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 0.95);
 const bloomSize = bloom.setSize.bind(bloom);
 bloom.setSize = (w, h) => bloomSize(Math.max(1, w >> 2), Math.max(1, h >> 2));
+bloom.enabled = tier !== 'low';
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 const grade = new ShaderPass({
@@ -113,7 +119,15 @@ const ui = makeUI({
     refresh();
   },
   onPoke: () => poke(),
+  onQuality: (chosen) => {
+    rememberTier(chosen);
+    // the amount of world built depends on the setting, so start the page again
+    const next = new URL(location.href);
+    next.searchParams.set('quality', chosen);
+    location.replace(next.toString());
+  },
 });
+document.getElementById('quality').value = tier;
 
 function spotView() {
   const target = walker.target;
@@ -240,7 +254,7 @@ const STEPS = [
 const detail = { step: 0, samples: [], checks: 0 };
 function applyDetail() {
   const step = STEPS[detail.step];
-  pixelRatio = Math.max(0.5, Math.min(devicePixelRatio, (quality === 'low' ? 0.85 : 1) * step.scale));
+  pixelRatio = Math.max(0.5, BASE_RATIO * step.scale);
   renderer.setPixelRatio(pixelRatio);
   renderer.setSize(innerWidth, innerHeight);
   composer.setPixelRatio(pixelRatio);
@@ -250,7 +264,8 @@ function applyDetail() {
   renderer.shadowMap.enabled = step.shadows !== false;
 }
 function watchFrame(seconds) {
-  if (detail.checks >= 6) return;
+  // only the middle setting tunes itself; Max and Low stay where they were put
+  if (tier !== 'optimal' || detail.checks >= 6) return;
   // a hidden tab throttles to about one frame a second; that is not slow hardware
   if (seconds > 0.2) { detail.samples.length = 0; return; }
   detail.samples.push(seconds);
@@ -403,6 +418,9 @@ window.__world = {
       pixelRatio,
       drawingBuffer: [renderer.domElement.width, renderer.domElement.height],
       passes: composer.passes.map((p) => p.constructor.name),
+      bloom: bloom.enabled,
+      shadows: renderer.shadowMap.enabled,
+      tier,
     };
   },
 };

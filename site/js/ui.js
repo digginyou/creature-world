@@ -11,7 +11,7 @@ function el(tag, className, text) {
 const safeLink = (url) => typeof url === 'string' && url.startsWith('https://en.wikipedia.org/');
 const when = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winnipeg', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
 
-export function makeUI({ onView, onPreview, onPoke }) {
+export function makeUI({ onView, onPreview, onPoke, onQuality }) {
   let bubbleUntil = 0;
   let bubbleBox = null; // measured once per line of speech, not once per frame
   let tab = 'journal';
@@ -19,6 +19,7 @@ export function makeUI({ onView, onPreview, onPoke }) {
 
   for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => onView(button.dataset.view));
   $('preview').addEventListener('change', (e) => onPreview(e.target.value || null));
+  $('quality').addEventListener('change', (e) => onQuality(e.target.value));
   $('poke').addEventListener('click', onPoke);
   $('openDiary').addEventListener('click', () => {
     const open = $('diary').classList.toggle('open');
