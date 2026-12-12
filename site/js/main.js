@@ -74,7 +74,7 @@ composer.setPixelRatio(pixelRatio);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 0.95);
 const bloomSize = bloom.setSize.bind(bloom);
-bloom.setSize = (w, h) => bloomSize(Math.max(1, w >> (quality === 'low' ? 2 : 1)), Math.max(1, h >> (quality === 'low' ? 2 : 1)));
+bloom.setSize = (w, h) => bloomSize(Math.max(1, w >> 2), Math.max(1, h >> 2));
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 const grade = new ShaderPass({
@@ -293,7 +293,7 @@ function frame(now) {
   grade.uniforms.time.value = clock % 10;
   grade.uniforms.warmth.value = view === 'garden' || view === 'world' ? 0.08 : view === 'park' ? 0.55 : 0.4;
   grade.uniforms.vignette.value = view === 'garden' || view === 'world' ? 0.3 : 0.62;
-  if (frameNo % 20 === 0) renderer.shadowMap.needsUpdate = true;
+  if (frameNo % 30 === 0) renderer.shadowMap.needsUpdate = true;
   composer.render();
 
   creature.head.getWorldPosition(head);

@@ -310,7 +310,7 @@ function workshop(house, anim) {
   light.position.set(0, -0.2, 0);
   light.target.position.set(0, -3, -0.3);
   light.castShadow = true;
-  light.shadow.mapSize.set(1024, 1024);
+  light.shadow.mapSize.set(512, 512);
   light.shadow.bias = -0.0004;
   lamp.add(light, light.target);
   anim.lamps.push({ light, base: 13 });

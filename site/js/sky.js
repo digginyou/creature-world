@@ -49,7 +49,7 @@ export function makeSky(scene, renderer, snowables, quality) {
   const hemi = new THREE.HemisphereLight(0xcfe0ff, 0x4a3a26, 1);
   const sun = new THREE.DirectionalLight(0xfff0d8, 2.5);
   sun.castShadow = true;
-  const size = quality === 'low' ? 1024 : 2048;
+  const size = quality === 'low' ? 768 : 1024;
   sun.shadow.mapSize.set(size, size);
   Object.assign(sun.shadow.camera, { left: -28, right: 28, top: 22, bottom: -22, near: 5, far: 90 });
   sun.shadow.bias = -0.0003;
@@ -59,11 +59,17 @@ export function makeSky(scene, renderer, snowables, quality) {
   scene.fog = new THREE.FogExp2(0xdfe5df, 0.008);
 
   // falling snow and rain: points recycled inside a box, never inside the house
+  // snow drifts in a vertex shader (snowOnGpu, set up below) so the CPU never touches it
   const makePrecip = (count, size3, color, opacity) => {
     const data = new Float32Array(count * 3);
-    for (let i = 0; i < count; i += 1) data.set([between(-26, 36, Math.random), between(0, 16, Math.random), between(-24, 18, Math.random)], i * 3);
+    const seeds = new Float32Array(count);
+    for (let i = 0; i < count; i += 1) {
+      data.set([between(-26, 36, Math.random), between(0, 16, Math.random), between(-24, 18, Math.random)], i * 3);
+      seeds[i] = Math.random();
+    }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(data, 3));
+    geo.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 1));
     const dot = document.createElement('canvas');
     dot.width = dot.height = 32;
     const g = dot.getContext('2d');
@@ -78,7 +84,33 @@ export function makeSky(scene, renderer, snowables, quality) {
     scene.add(points);
     return points;
   };
-  const snow = makePrecip(quality === 'low' ? 5000 : 12000, 0.13, 0xffffff, 0.92);
+  const snow = makePrecip(quality === 'low' ? 5000 : 8000, 0.13, 0xffffff, 0.92);
+
+  // The snow motion lives in the shader: falling, drifting and wrapping happen on the
+  // GPU, so a blizzard costs no JavaScript at all. If a future three.js moves the
+  // shader chunks, this quietly falls back to moving the points on the CPU.
+  const snowUniforms = { uSnowTime: { value: 0 }, uSnowFall: { value: 1.1 }, uSnowDrift: { value: 0.3 } };
+  let snowOnGpu = false;
+  snow.material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, snowUniforms);
+    const motion = `
+      {
+        float phase = aSeed * 6.2831853;
+        float speed = uSnowFall * (0.75 + mod(aSeed * 7.0, 1.0) * 0.75);
+        float sy = mod(position.y - uSnowTime * speed, 16.0);
+        float sx = position.x + uSnowDrift * uSnowTime + sin(uSnowTime * 1.5 + phase) * 0.55;
+        sx = mod(sx + 26.0, 62.0) - 26.0;
+        bool inside = sx > -14.6 && sx < 0.4 && position.z > -8.6 && position.z < 0.4 && sy < 7.5;
+        transformed = inside ? vec3(0.0, -90.0, 0.0) : vec3(sx, sy, position.z);
+      }`;
+    if (!shader.vertexShader.includes('#include <begin_vertex>')) return;
+    shader.vertexShader = `uniform float uSnowTime;
+      uniform float uSnowFall;
+      uniform float uSnowDrift;
+      attribute float aSeed;
+      ${shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>${motion}`)}`;
+    snowOnGpu = true;
+  };
   const rainGeo = new THREE.BufferGeometry();
   const drops = quality === 'low' ? 1800 : 3500;
   const rainData = new Float32Array(drops * 6);
@@ -178,7 +210,13 @@ export function makeSky(scene, renderer, snowables, quality) {
   function update(t, dt) {
     const w = state.weather;
     if (!w) return;
-    if (snow.visible) {
+    if (snow.visible && snowOnGpu) {
+      snowUniforms.uSnowTime.value = t;
+      const storm = w.sky === 'blizzard';
+      snowUniforms.uSnowDrift.value = (w.wind / 3.6) * (storm ? 0.75 : 0.25);
+      snowUniforms.uSnowFall.value = storm ? 2.6 : 1.1;
+    }
+    if (snow.visible && !snowOnGpu) {
       const p = snow.geometry.attributes.position;
       const storm = w.sky === 'blizzard';
       const drift = (w.wind / 3.6) * (storm ? 0.75 : 0.25);
