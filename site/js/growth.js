@@ -26,16 +26,14 @@ export function buildable(state) {
 // The big project: turning one big room into a library, a bedroom and a workshop, and then
 // adding a kitchen and a bathroom on the left, over about a month. Stage 0 is today's blueprints.
 export const RENO = [
-  { label: 'Drawing the blueprints for a bigger house', detail: 'graph paper, a ruler he keeps losing, a plan for five rooms: library, bedroom, workshop, kitchen and bathroom' },
-  { label: 'Marking out the new walls and laying the bottom plates', detail: 'chalk lines, a tape measure he does not trust, lumber carried in, plates screwed to the floor' },
-  { label: 'Framing the wall between the library and the bedroom', detail: 'studs every so often, a doorway with a header, a level that says "ish"' },
-  { label: 'Framing the wall between the bedroom and the workshop', detail: 'more studs, another doorway, measuring twice and then once more' },
-  { label: 'Laying the foundation and floor of the new kitchen and bathroom', detail: 'stone piers on the left side of the house, floor beams, floorboards' },
-  { label: 'Framing the walls of the kitchen and bathroom', detail: 'an outer wall, a back wall and a wall between the kitchen and the bathroom, with a window or two' },
-  { label: 'Putting the roof and outside walls on the extension', detail: 'rafters, roof boards, shingles, siding' },
-  { label: 'Hanging drywall on all the new walls', detail: 'big flat panels, screws, a lot of dust' },
-  { label: 'Hanging doors, windows and trim, and knocking through to the kitchen', detail: 'door frames, hinges, window glass, casing, a doorway through the old library wall' },
-  { label: 'Fitting out the kitchen and bathroom', detail: 'fridge, stove, sink and counter, a table, a bathtub, a toilet and a basin with a mirror' },
-  { label: 'Painting and finishing the five rooms', detail: 'green for the library, cream for the bedroom, grey-blue for the workshop, yellow for the kitchen, white tile-blue for the bathroom, baseboards, name plates' },
+  { label: 'Drawing the blueprints for a bigger house', detail: 'graph paper, a ruler he keeps losing, a plan that adds a kitchen and a bathroom on the left of the cottage' },
+  { label: 'Laying the foundation and floor of the new kitchen and bathroom', detail: 'stone piers on the left side of the house, floor beams, floorboards, a tape measure he does not trust' },
+  { label: 'Framing the outer walls', detail: 'bottom plates screwed down, studs every so often, a window opening or two, a level that says "ish"' },
+  { label: 'Framing the wall between the kitchen and the bathroom', detail: 'more studs, a doorway with a header, measuring twice and then once more' },
+  { label: 'Putting the roof on the extension', detail: 'rafters, roof boards, shingles, a lot of ladder work' },
+  { label: 'Siding and windows', detail: 'clapboard on the outside, window glass, casing, caulk in places that did not need it' },
+  { label: 'Hanging drywall and knocking through the old wall', detail: 'big flat panels, screws, dust everywhere, a doorway cut through the cottage wall into the kitchen' },
+  { label: 'Fitting out the kitchen and bathroom', detail: 'fridge, stove, sink and counter, a table with stools, a bathtub, a toilet and a basin with a mirror' },
+  { label: 'Painting and finishing the new rooms', detail: 'yellow for the kitchen, sea-blue for the bathroom, baseboards, a name plate or two' },
 ];
 export const RENO_STAGES = RENO.length - 1;

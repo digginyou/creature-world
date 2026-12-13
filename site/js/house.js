@@ -389,7 +389,11 @@ function shell(house, anim, snowables) {
   floorMap.repeat.set(3, 3);
   floorMap.needsUpdate = true;
   box(g, 14.4, 5.2, 0.24, MAT.wallPlanks, [-7, 2.6, -8.1]);
-  box(g, 0.24, 5.2, 8.2, MAT.wallPlanks, [-14.1, 2.6, -4]);
+  // the west wall, with room for the doorway he will cut through to the new kitchen
+  box(g, 0.24, 5.2, 4.9, MAT.wallPlanks, [-14.1, 2.6, -5.65]);
+  // (the opening is 1.4 wide, boarded over by the renovation until he knocks through)
+  box(g, 0.24, 5.2, 2.0, MAT.wallPlanks, [-14.1, 2.6, -0.9]);
+  box(g, 0.24, 2.0, 1.4, MAT.wallPlanks, [-14.1, 4.2, -2.6]);
   box(g, 14.4, 1.0, 0.1, MAT.stone, [-7, 0.5, -8.27]);
   // posts and beams
   for (const x of [-14, -9.35, -4.65, 0]) rbox(g, 0.24, 5.2, 0.3, MAT.darkWood, [x, 2.6, -7.9]);

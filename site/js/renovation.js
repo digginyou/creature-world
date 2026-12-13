@@ -1,4 +1,4 @@
-// The house he builds himself: blueprints, new walls, doors, and a kitchen and bathroom extension.
+// The extension he builds himself: blueprints, then a kitchen and a bathroom on the cottage's west side.
 // Everything is drawn from `reno = { stage, progress, doneAt }`, so the house changes as he works.
 import { THREE, MAT, TEX, std, add, rbox, cyl, ball, torus, group, canvasTexture } from './kit.js';
 import { RENO_STAGES } from './growth.js';
@@ -7,7 +7,7 @@ const clamp = (v) => Math.max(0, Math.min(1, v));
 const range = (f, i, n) => clamp(f * n - i); // the i-th of n equal slices of f
 
 // ---------------------------------------------------------------- materials
-const pine = () => std(0xffe0a8, { map: TEX.planks, rough: 0.9 });
+const pine = () => std(0xffe8bc, { map: TEX.planks, rough: 0.9, emissive: 0x4a3418, emissiveIntensity: 0.9 });
 const MATS = {};
 const cached = (key, make) => (MATS[key] ??= make());
 const lumber = () => cached('lumber', pine);
@@ -18,16 +18,12 @@ const white = () => cached('white', () => new THREE.MeshStandardMaterial({ color
 const chrome = () => cached('chrome', () => new THREE.MeshStandardMaterial({ color: 0xcfd4d8, roughness: 0.25, metalness: 1, envMapIntensity: 6 }));
 const glassMat = () => cached('glass', () => new THREE.MeshStandardMaterial({ color: 0x8fb4c4, roughness: 0.05, transparent: true, opacity: 0.3, envMapIntensity: 4, side: THREE.DoubleSide, depthWrite: false }));
 
-const ROOMS = {
-  library: 0x35503f, bedroom: 0xd9c3a3, workshop: 0x5f6d78, kitchen: 0xe3c566, bathroom: 0x9cc3c9,
-};
+const ROOMS = { kitchen: 0xe3c566, bathroom: 0x9cc3c9 };
 const T = 0.2; // wall thickness
 const SP = 0.62; // stud spacing
 
 // A wall, built in its own frame: x is across the wall, z runs along it (u).
 const WALLS = [
-  { id: 'w1', origin: [-9.12, 0], rot: 0, u0: -7.96, u1: -0.3, H: 5.0, A: 'bedroom', B: 'library', ops: [{ u0: -2.41, u1: -1.11, y0: 0, y1: 3.2, kind: 'door', swing: 1, sign: ['Bedroom', 'Library'] }] },
-  { id: 'w2', origin: [-4.45, 0], rot: 0, u0: -7.96, u1: -0.3, H: 5.0, A: 'workshop', B: 'bedroom', ops: [{ u0: -2.57, u1: -1.27, y0: 0, y1: 3.2, kind: 'door', swing: -1, sign: ['Workshop', 'Bedroom'] }] },
   { id: 'div', origin: [-17.4, 0], rot: 0, u0: -7.96, u1: -0.3, H: 4.6, A: 'kitchen', B: 'bathroom', ops: [{ u0: -3.25, u1: -1.95, y0: 0, y1: 3.1, kind: 'door', swing: 1, sign: ['Kitchen', 'Bathroom'] }] },
   { id: 'end', origin: [-20.1, 0], rot: 0, u0: -7.96, u1: -0.3, H: 4.6, A: 'bathroom', B: null, outside: 'B', ops: [{ u0: -6.7, u1: -5.4, y0: 1.7, y1: 3.4, kind: 'window' }] },
   { id: 'back', origin: [-20.1, -8.1], rot: Math.PI / 2, u0: 0.1, u1: 6.0, H: 4.6, A: null, B: 'inside', outside: 'A', ops: [{ u0: 3.95, u1: 5.35, y0: 1.55, y1: 3.3, kind: 'window' }] },
@@ -106,7 +102,7 @@ function buildWall(parent, w, lv) {
     const nPainted = Math.ceil(range(lv.paint, fi, faces.length) * chunks.length - 1e-9);
     chunks.slice(0, nShown).forEach(([a, b], ci) => {
       const painted = ci < nPainted;
-      const mat = painted ? paintOf(room === 'inside' ? ROOMS.kitchen : ROOMS[room]) : raw();
+      const mat = painted ? paintOf(room === 'inside' ? ROOMS.bathroom : ROOMS[room]) : raw();
       const x = dir * (T / 2 + 0.016);
       // pieces of this chunk, minus the openings
       const pieces = [];
@@ -305,7 +301,7 @@ function blueprintTexture(p) {
     c.font = '26px Georgia, serif';
     c.textAlign = 'center';
     // five rooms: bathroom | kitchen | library | bedroom | workshop, scaled from the real plan
-    const rooms = [['Bathroom', 0, 2.7], ['Kitchen', 2.7, 6.0], ['Library', 6.0, 11.0], ['Bedroom', 11.0, 15.5], ['Workshop', 15.5, 20.2]];
+    const rooms = [['Bathroom', 0, 2.7], ['Kitchen', 2.7, 6.0], ['Library', 6.0, 10.75], ['Bedroom', 10.75, 15.45], ['Workshop', 15.45, 20.2]];
     const k = 960 / 20.2;
     const top = 110, bottom = 430;
     const shown = Math.ceil(clamp((p - 0.1) / 0.8) * rooms.length - 1e-9);
@@ -348,7 +344,7 @@ function planTable(parent, p) {
 // ------------------------------------------------------------- site props
 function props(parent, stage) {
   const g = group(parent);
-  if (stage >= 1 && stage <= 9) {
+  if (stage >= 1 && stage <= 7) {
     // a lumber stack and a sawhorse in the front of the bedroom
     const stack = group(g, [-8.0, 0, -0.75], 0.1);
     for (let i = 0; i < 6; i += 1) part(stack, 2.0, 0.1, 0.22, lumber(), [0, 0.06 + i * 0.1, (i % 2) * 0.12 - 0.06]);
@@ -365,7 +361,7 @@ function props(parent, stage) {
       g.add(m);
     }
   }
-  if (stage === 10) {
+  if (stage === 8) {
     for (const [x, z, c] of [[-7.3, -0.8, 0x3b6e4f], [-6.8, -0.6, 0xe3c566]]) {
       cyl(g, 0.17, 0.17, 0.3, std(0xc9c9c9, { rough: 0.4, metal: 0.6 }), [x, 0.15, z], undefined, 14);
       cyl(g, 0.16, 0.16, 0.02, std(c, { rough: 0.5 }), [x, 0.31, z], undefined, 14);
@@ -384,7 +380,7 @@ export function makeRenovation(scene) {
     const stage = reno.doneAt ? RENO_STAGES + 1 : reno.stage;
     const f = reno.doneAt ? 1 : clamp(reno.progress / 100);
     const fr = (n) => (stage > n ? 1 : stage === n ? f : 0);
-    return { stage: reno.doneAt ? 10 : stage, f, fr };
+    return { stage, f, fr };
   }
 
   function set(reno) {
@@ -393,39 +389,35 @@ export function makeRenovation(scene) {
     shown = key;
     dispose(root);
     const L = levelsFor(reno);
+    // the doorway in the old wall stays boarded over until he knocks through
+    if (!L || clamp((L.fr(6) - 0.5) / 0.5) <= 0) part(root, 0.26, OLD_ARCH.y1, OLD_ARCH.u1 - OLD_ARCH.u0, MAT.wallPlanks, [-14.1, OLD_ARCH.y1 / 2, (OLD_ARCH.u0 + OLD_ARCH.u1) / 2]);
     if (!L) return;
     const { fr } = L;
     planTable(root, L.stage === 0 ? L.f : 1);
     if (L.stage >= 1) {
-      const drySlice = (i, n) => range(fr(7), i, n);
+      const dry = (i) => range(clamp(fr(6) * 2), i, 3);
+      const paint = (i) => range(fr(8), i, 3);
       const lvl = {
-        w1: { plates: fr(1), studs: fr(2), dry: drySlice(0, 5), door: range(fr(8), 0, 6), paint: range(fr(10), 0, 5), siding: 0 },
-        w2: { plates: fr(1), studs: fr(3), dry: drySlice(1, 5), door: range(fr(8), 1, 6), paint: range(fr(10), 1, 5), siding: 0 },
-        div: { plates: fr(5) > 0 ? 1 : clamp((fr(4) - 0.7) / 0.3), studs: range(fr(5), 2, 3), dry: drySlice(2, 5), door: range(fr(8), 2, 6), paint: range(fr(10), 2, 5), siding: 0 },
-        end: { plates: fr(5) > 0 ? 1 : clamp((fr(4) - 0.7) / 0.3), studs: range(fr(5), 0, 3), dry: drySlice(3, 5), door: range(fr(8), 4, 6), paint: range(fr(10), 3, 5), siding: clamp((fr(6) - 0.5) / 0.5) },
-        back: { plates: fr(5) > 0 ? 1 : clamp((fr(4) - 0.7) / 0.3), studs: range(fr(5), 1, 3), dry: drySlice(4, 5), door: range(fr(8), 5, 6), paint: range(fr(10), 4, 5), siding: clamp((fr(6) - 0.5) / 0.5) },
+        div: { plates: clamp(fr(3) * 4), studs: clamp((fr(3) - 0.2) / 0.8), dry: dry(0), door: fr(7), paint: paint(0), siding: 0 },
+        end: { plates: clamp(fr(2) * 3), studs: clamp((fr(2) - 0.2) / 0.8), dry: dry(1), door: fr(5), paint: paint(1), siding: fr(5) },
+        back: { plates: clamp(fr(2) * 3), studs: clamp((fr(2) - 0.2) / 0.8), dry: dry(2), door: fr(5), paint: paint(2), siding: fr(5) },
       };
       for (const w of WALLS) buildWall(root, w, lvl[w.id]);
-      extension(root, { floor: fr(4), roof: fr(6) });
-      // the doorway knocked through the old library wall
-      if (fr(8) > 0) {
+      extension(root, { floor: fr(1), roof: fr(4) });
+      // the doorway knocked through the old west wall of the cottage
+      const knock = clamp((fr(6) - 0.5) / 0.5);
+      if (knock > 0) {
         const a = OLD_ARCH;
-        const f = range(fr(8), 3, 6);
         const g = group(root, [-14.1, 0, 0]);
-        if (f > 0.1) part(g, 0.3, a.y1, 0.1, trim(), [0, a.y1 / 2, a.u0 - 0.04]);
-        if (f > 0.4) part(g, 0.3, a.y1, 0.1, trim(), [0, a.y1 / 2, a.u1 + 0.04]);
-        if (f > 0.7) part(g, 0.3, 0.12, a.u1 - a.u0 + 0.2, trim(), [0, a.y1 + 0.04, (a.u0 + a.u1) / 2]);
-        if (f > 0.5) part(g, 0.3, 0.14, a.u1 - a.u0, MAT.stone, [0, 0.07, (a.u0 + a.u1) / 2]);
-      } else {
-        // until then the doorway site is boarded over, looking like the old wall
-        part(root, 0.26, OLD_ARCH.y1, OLD_ARCH.u1 - OLD_ARCH.u0, MAT.wallPlanks, [-14.1, OLD_ARCH.y1 / 2, (OLD_ARCH.u0 + OLD_ARCH.u1) / 2]);
+        part(g, 0.3, a.y1, 0.1, trim(), [0, a.y1 / 2, a.u0 - 0.04]);
+        part(g, 0.3, a.y1, 0.1, trim(), [0, a.y1 / 2, a.u1 + 0.04]);
+        part(g, 0.3, 0.12, a.u1 - a.u0 + 0.2, trim(), [0, a.y1 + 0.04, (a.u0 + a.u1) / 2]);
+        part(g, 0.3, 0.14, a.u1 - a.u0, MAT.stone, [0, 0.07, (a.u0 + a.u1) / 2]);
       }
-      if (fr(9) > 0) fixtures(root, fr(9));
+      if (fr(7) > 0) fixtures(root, fr(7));
     }
     props(root, L.stage);
-    root.traverse((o) => { if (o.isMesh && o.material && !MATS_HAS(o.material)) o.userData.ownMaterial = o.userData.ownMaterial ?? false; });
   }
   return { set };
 }
 
-function MATS_HAS(material) { return Object.values(MATS).includes(material); }

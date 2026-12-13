@@ -261,3 +261,33 @@ test('a storm brings him in before his stretch is over', () => world(async (file
   assert.ok(!next.now.thought.includes('still walking'));
   assert.ok(next.journal.at(-1).at > at);
 }));
+
+test('the renovation: a planning day, then building from the next day, and it finishes', async () => {
+  const { applyDecision } = await import('../brain/mind.mjs');
+  const { RENO_STAGES } = await import('../site/js/growth.js');
+  const day1 = { date: '2026-01-05', clock: '10:00', weekday: 'Mon', season: 'winter', hour: 10 };
+  const day2 = { ...day1, date: '2026-01-06', weekday: 'Tue' };
+  const go = (state, time, at = 'home', n = 1) => {
+    for (let i = 0; i < n; i += 1) {
+      state = applyDecision({ state, decision: { location: at, thought: 'Hm.' }, weather: null, time, allowed: ['home', 'workbench', 'garden', 'park', 'library'], reason: null, source: 'gemini', now: new Date(Date.parse('2026-01-05T16:00:00Z') + (state.ticks ?? 0) * 60000 + i), rand: () => 0.5 });
+    }
+    return state;
+  };
+  let state = go(newWorld(new Date('2026-01-05T15:00:00Z')), day1);
+  assert.equal(state.reno.stage, 0);
+  assert.equal(state.reno.planDate, '2026-01-05');
+  state = go(state, day1, 'home', 3);
+  assert.equal(state.reno.stage, 0, 'blueprints stay blueprints all day');
+  assert.ok(state.reno.progress > 0);
+  const away = state.reno.progress;
+  state = go(state, day1, 'park');
+  assert.equal(state.reno.progress, away, 'no building outdoors');
+  state = go(state, day2);
+  assert.equal(state.reno.stage, 1, 'framing starts the next day');
+  assert.match(state.milestones.at(-1).text, /blueprints/);
+  state.reno.stage = RENO_STAGES;
+  state.reno.progress = 99;
+  state = go(state, day2, 'workbench', 2);
+  assert.ok(state.reno.doneAt);
+  assert.match(state.milestones.at(-1).text, /five rooms/);
+});

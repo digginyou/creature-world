@@ -55,6 +55,14 @@ Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, free for non-c
 - **Always something to build.** Without Gemini he still starts, works on and finishes projects on instinct.
 - To add a new buildable thing: add an entry to `STRUCTURES` in `site/js/growth.js` and a builder with the same key in `site/js/structures.js`.
 
+### The extension
+
+On his first awake day he draws blueprints; from the next day he builds a kitchen and a
+bathroom on the west side of the cottage by himself, in nine stages (floor, outer walls,
+inner wall, roof, siding and windows, drywall and a doorway through the old wall, fixtures,
+paint), roughly three days each, only while he is at home or at the workbench. The 3D model
+follows `reno` in `world.json`. Preview any stage with `?view=build&reno=3:60` or `?reno=done`.
+
 ## Ideas for later
 
 - **Sell his inventions.** If he ever gets a social media account and a following, offer his inventions as buyable items, for example 3D printed. First step would be a "download for printing" export (his inventions are built from simple shapes). Not started on purpose.

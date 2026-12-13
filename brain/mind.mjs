@@ -299,7 +299,7 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
       r.stage = 1;
       r.progress = 0;
     } else if (!r.doneAt && (location === 'home' || location === 'workbench' || (r.stage === 0 && location === 'library')) && r.startedAt !== stamp) {
-      const gain = r.stage === 0 ? 4 + Math.floor(rand() * 4) : 2 + Math.floor(rand() * 5);
+      const gain = r.stage === 0 ? 4 + Math.floor(rand() * 4) : 1 + Math.floor(rand() * 3); // about three days a stage
       r.progress = Math.min(100, r.progress + gain);
       if (d.reno?.note) r.note = text(d.reno.note, 140);
       if (r.progress >= 100 && r.stage > 0) {

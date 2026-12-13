@@ -9,6 +9,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildHouse } from './house.js';
 import { buildPublicLibrary } from './publicLibrary.js';
+import { makeRenovation } from './renovation.js';
 import { buildOutdoors } from './outdoors.js';
 import { makeSky, winnipegNow } from './sky.js';
 import { makeCreature } from './creature.js';
@@ -48,6 +49,7 @@ const VIEWS = {
   world: { eye: [11, 14.5, 29], look: [8, 1.2, -4] },
   home: { eye: [-4.6, 3.1, 2.4], look: [-6.7, 1.25, -5.6] },
   library: { eye: [-29.6, 3.3, 8.6], look: [-30.9, 1.6, -4.2] },
+  build: { eye: [-16.4, 3.6, 8.2], look: [-17.0, 1.7, -4.0] },
   woods: { eye: [-25.5, 4.2, 15], look: [-36.5, 2.2, -3.5] },
   overview: { eye: [-4, 31, 60], look: [-4, 0, -5] },
   workbench: { eye: [-6.4, 2.4, -0.9], look: [-3.0, 1.15, -5.9] },
@@ -59,6 +61,7 @@ const MOOD = {
   world: { exposure: 0.95, sun: 1, env: 0.18, fill: 1 },
   home: { exposure: 0.95, sun: 0.16, env: 0.1, fill: 0.37 },
   library: { exposure: 0.95, sun: 0.45, env: 0.2, fill: 0.6 },
+  build: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
   woods: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
   overview: { exposure: 0.95, sun: 1, env: 0.18, fill: 1 },
   workbench: { exposure: 0.95, sun: 0.12, env: 0.08, fill: 0.34 },
@@ -79,6 +82,7 @@ const creature = makeCreature();
 scene.add(creature.root);
 const walker = makeWalker(creature);
 const belongings = makeBelongings(scene);
+const renovation = makeRenovation(scene);
 
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * pixelRatio, innerHeight * pixelRatio, { type: THREE.HalfFloatType, samples: 0 }));
 composer.setPixelRatio(pixelRatio);
@@ -204,6 +208,10 @@ async function load() {
     if (fresh) {
       windowTrip = false;
       belongings.set(world);
+      // ?reno=3:60 shows stage 3 at 60%, ?reno=done the finished extension (for looking only)
+      const peek = params.get('reno');
+      const [pStage, pProgress] = peek ? peek.split(':') : [];
+      renovation.set(peek === 'done' ? { stage: 8, progress: 100, doneAt: 'preview' } : peek ? { stage: Number(pStage), progress: Number(pProgress ?? 50) } : world.reno);
       refresh();
       ui.say(world.now.say, 9);
     }
