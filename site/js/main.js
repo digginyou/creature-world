@@ -124,8 +124,14 @@ let flight = null;
 let sky_state = { night: 0, weather: null };
 const mood = { ...MOOD.world };
 let waveUntil = 0;
-let strollAt = 25;
-let windowTrip = false;
+let hopUntil = 0;
+let stretchUntil = 0;
+let currentPose = 'idle';
+let prevPose = 'idle';
+let potterUntil = 14;
+let thoughtAt = 6;
+let thoughtIndex = 0;
+let thoughtLines = [];
 
 const ui = makeUI({
   onView: (name) => {
@@ -148,10 +154,9 @@ const ui = makeUI({
 document.getElementById('quality').value = tier;
 
 function spotView() {
-  const target = walker.target;
-  if (!target) return 'world';
-  if (target === 'sleep' || target === 'homeWindow') return 'home';
-  return target;
+  const spot = SPOTS[walker.target];
+  if (!spot) return 'world';
+  return spot.view ?? spot.group ?? 'world';
 }
 
 function flyTo(name, instant = false) {
@@ -190,17 +195,62 @@ function wantedSpot() {
   if (preview === 'night') return 'sleep';
   if (danger.length && !INDOORS.includes(location)) location = 'home';
   if (location === 'home' && world.now.activity === 'sleeping' && !preview) return 'sleep';
-  if (location === 'home' && (windowTrip || /window/i.test(world.now.activity))) return 'homeWindow';
+  if (location === 'home' && /window/i.test(world.now.activity)) return 'homeWindow';
   return location;
+}
+
+// what his current activity looks like, read from the words his brain chose
+function activityPose() {
+  const a = (world?.now.activity ?? '').toLowerCase();
+  if (/sleep/.test(a)) return 'sleep';
+  if (/read|book|study|learn|chapter|page/.test(a)) return 'read';
+  if (/draft|writ|sketch|draw|plan|blueprint|design|note/.test(a)) return 'write';
+  if (/examin|investigat|inspect|gear|peer/.test(a)) return 'examine';
+  if (/build|fix|repair|tinker|craft|assemble|hammer|saw|construct/.test(a)) return 'tinker';
+  if (/plant|water|garden|weed|seed|dig|harvest/.test(a)) return 'garden';
+  if (/browse|shelf|search|hunt for|look for/.test(a)) return 'browse';
+  if (/think|ponder|wonder|decide|remember|dream/.test(a)) return 'think';
+  if (/watch|look|gaze|stargaz|bird/.test(a)) return 'look';
+  return null;
+}
+
+// the spot his activity belongs at; pottering takes him to the neighbours between tasks
+function mainSpot() {
+  const base = wantedSpot();
+  const pose = activityPose();
+  if (base === 'library') return pose === 'browse' ? 'libShelf' : pose === 'think' ? 'libFire' : 'library';
+  if (base === 'home') return pose === 'write' || pose === 'read' ? 'homeTable' : pose === 'browse' ? 'homeShelf' : 'home';
+  if (base === 'workbench') return pose === 'think' ? 'benchPace' : 'workbench';
+  return base;
+}
+
+const GROUPS = {
+  library: ['library', 'libTable', 'libShelf', 'libFire', 'libWindow'],
+  home: ['home', 'homeTable', 'homeShelf', 'homeWindow'],
+  workbench: ['workbench', 'benchPace'],
+  garden: ['garden', 'gardenMid', 'gardenFront'],
+  park: ['park', 'parkGate', 'parkPath'],
+};
+
+function buildThoughts() {
+  if (!world) return [];
+  const sentences = (world.now.thought ?? '').split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => s.length > 3);
+  const book = world.books?.at(-1);
+  if (currentPose === 'sleep') return ['z z z'];
+  if (currentPose === 'read' && book) {
+    return [`${book.topic}...`, book.learned, book.joke, ...sentences, `one more page of ${book.topic}...`].filter(Boolean);
+  }
+  return sentences;
 }
 
 function refresh() {
   const scenario = preview ? PREVIEWS[preview] : null;
   sky_state = sky.apply(scenario?.weather ?? world?.weather, scenario?.clock ?? winnipegNow());
   uniforms.uWind.value = Math.min(1, (sky_state.weather.wind ?? 8) / 55);
-  const spot = wantedSpot();
-  if (spot !== walker.target) {
-    walker.go(spot);
+  const main = mainSpot();
+  // a new room means a walk; a new corner of the same room is the potter's business
+  if (!walker.target || SPOTS[walker.target]?.group !== SPOTS[main]?.group) {
+    walker.go(main);
     if (following) flyTo(spotView());
   }
   ui.render(world, { preview, weather: sky_state.weather });
@@ -211,10 +261,21 @@ async function load() {
     const res = await fetch(`state/world.json?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`${res.status}`);
     const next = await res.json();
-    const fresh = !world || next.ticks !== world.ticks;
+    const prev = world;
+    // a weather drift between decisions is still news: new sky, new snow, same tick count
+    const fresh = !prev || next.ticks !== prev.ticks || next.updatedAt !== prev.updatedAt
+      || next.weather?.fetchedAt !== prev.weather?.fetchedAt
+      || Math.round((next.weather?.snowDepth ?? 0) * 50) !== Math.round((prev.weather?.snowDepth ?? 0) * 50)
+      || next.now?.activity !== prev.now?.activity || next.now?.location !== prev.now?.location;
     world = next;
     if (fresh) {
-      windowTrip = false;
+      thoughtLines = [];
+      thoughtIndex = 0;
+      thoughtAt = Math.min(thoughtAt, 3);
+      potterUntil = Math.min(potterUntil, 6);
+      const finished = (w) => (w?.inventions ?? []).filter((i) => i.progress >= 100).length;
+      const grew = prev && (next.books.length > prev.books.length || next.structures.length > prev.structures.length || finished(next) > finished(prev));
+      if (grew) hopUntil = clock + 2.6;
       // ?finds=demo shows one of every kind of treasure (for looking only)
       if (params.get('finds') === 'demo') {
         const kinds = ['leaf', 'stone', 'feather', 'acorn', 'mushroom', 'button', 'crystal', 'stick', 'pinecone', 'bolt', 'shell', 'coin'];
@@ -246,7 +307,7 @@ function poke() {
   const asleep = walker.target === 'sleep';
   const line = asleep ? 'mmf... I am a closed book...' : world.quips[Math.floor(Math.random() * world.quips.length)] ?? 'Hm!';
   ui.say(line, 6);
-  if (!asleep && !walker.walking) waveUntil = clock + 2.2;
+  if (!asleep && !walker.walking) { hopUntil = clock + 1.3; waveUntil = clock + 2.4; }
 }
 
 const ray = new THREE.Raycaster();
@@ -330,17 +391,45 @@ function frame(now) {
   const walking = walker.update(dt);
   const spot = SPOTS[walker.target] ?? SPOTS.library;
   const cold = !walking && ['garden', 'park'].includes(walker.target) && (sky_state.weather?.temp ?? 10) < -18;
-  const pose = walking ? 'walk' : clock < waveUntil ? 'wave' : walker.target === 'sleep' ? 'sleep' : cold ? 'shiver' : spot.pose ?? 'idle';
-  creature.update(dt, clock, pose, { seated: !walking && spot.seated });
+  const main = mainSpot();
+  const actPose = activityPose();
+  // at his task spot he does the task; at a potter spot he does whatever that corner is for
+  const taskPose = walker.target === main ? (actPose ?? spot.pose) : spot.pose;
+  const pose = walking ? 'walk' : clock < hopUntil ? 'hop' : clock < stretchUntil ? 'stretch' : clock < waveUntil ? 'wave' : walker.target === 'sleep' ? 'sleep' : cold ? 'shiver' : taskPose ?? 'idle';
+  if (prevPose === 'sleep' && pose !== 'sleep') stretchUntil = clock + 2.2;
+  prevPose = pose;
+  currentPose = pose;
+  creature.update(dt, clock, pose, { seated: !walking && spot.seated && pose !== 'hop' && pose !== 'stretch' });
 
-  strollAt -= dt;
-  if (strollAt < 0) {
-    strollAt = 25 + Math.random() * 30;
-    if (world && !preview && world.now.location === 'home' && world.now.activity !== 'sleeping') {
-      windowTrip = !windowTrip;
-      walker.go(wantedSpot());
-    } else if (world && Math.random() < 0.6 && walker.target !== 'sleep') {
-      ui.say(world.quips[Math.floor(Math.random() * world.quips.length)], 5);
+  // pottering: nobody sits in one chair for three quarters of an hour, not even him
+  potterUntil -= dt;
+  if (world && !preview && walker.target !== 'sleep' && !walking && potterUntil <= 0) {
+    const group = GROUPS[spot.group] ?? [];
+    if (walker.target !== main && Math.random() < 0.65) {
+      walker.go(main);
+      potterUntil = 18 + Math.random() * 22;
+    } else {
+      const others = group.filter((s) => s !== walker.target);
+      if (others.length) {
+        walker.go(others[Math.floor(Math.random() * others.length)]);
+        potterUntil = 12 + Math.random() * 18;
+        if (Math.random() < 0.25) stretchUntil = clock + 1.8;
+      } else {
+        potterUntil = 20;
+      }
+    }
+    if (following && spotView() !== view) flyTo(spotView());
+  }
+
+  // his thoughts drift up where visitors can read them, quieter than speech
+  thoughtAt -= dt;
+  if (thoughtAt <= 0) {
+    thoughtAt = currentPose === 'read' ? 8 : 13;
+    if (world && !preview && !ui.speaking()) {
+      if (thoughtIndex >= thoughtLines.length) { thoughtLines = buildThoughts(); thoughtIndex = 0; }
+      const line = thoughtLines[thoughtIndex];
+      thoughtIndex += 1;
+      if (line) ui.think(line, currentPose === 'read' ? 7 : 6);
     }
   }
 
@@ -390,7 +479,10 @@ function frame(now) {
   creature.head.getWorldPosition(head);
   head.y += 0.72;
   head.project(camera);
-  ui.placeBubble(((head.x + 1) / 2) * innerWidth, ((1 - head.y) / 2) * innerHeight, head.z < 1);
+  const bubbleX = ((head.x + 1) / 2) * innerWidth;
+  const bubbleY = ((1 - head.y) / 2) * innerHeight;
+  ui.placeBubble(bubbleX, bubbleY, head.z < 1);
+  ui.placeThought(bubbleX, bubbleY - 86, head.z < 1);
   requestAnimationFrame(frame);
 }
 
@@ -407,12 +499,13 @@ flyTo('world', true);
 refresh();
 await load();
 if (walker.target) {
-  walker.teleport(wantedSpot());
+  walker.teleport(mainSpot());
   flyTo(params.get('view') && VIEWS[params.get('view')] ? params.get('view') : spotView(), true);
   following = !params.get('view');
 }
-if (PREVIEWS[params.get('preview')]) { preview = params.get('preview'); refresh(); walker.teleport(wantedSpot()); }
-setInterval(load, 60_000);
+if (PREVIEWS[params.get('preview')]) { preview = params.get('preview'); refresh(); walker.teleport(mainSpot()); }
+setInterval(load, 20_000);
+addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(refresh, 5 * 60_000);
 requestAnimationFrame(frame);
 document.body.classList.add('ready');
@@ -424,6 +517,7 @@ if (params.has('debug')) {
 window.__world = {
   flyTo: (v) => { following = false; flyTo(v, true); },
   walker,
+  snapshot: () => ({ ticks: world?.ticks, updatedAt: world?.updatedAt, fetchedAt: world?.weather?.fetchedAt, snowDepth: world?.weather?.snowDepth, target: walker.target, walking: walker.walking, pose: currentPose, activity: world?.now.activity }),
   // what the frame actually costs: draw calls, triangles, lights, programs
   stats: () => {
     const lights = {};
