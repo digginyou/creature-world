@@ -1,26 +1,41 @@
 // Where he goes and how he walks there, indoors and out.
 export const SPOTS = {
   // where his root sits for each activity, and which way he faces (radians, 0 = toward the viewer)
-  sleep: { pos: [-6.45, 0.86, -6.08], face: 0, node: 'bedside' },
-  home: { pos: [-6.6, 0, -3.5], face: 0.25, node: 'bedside', pose: 'idle' },
-  homeWindow: { pos: [-6.4, 0, -6.4], face: Math.PI, node: 'bedside', pose: 'idle', via: 'window' },
-  library: { pos: [-28.0, 0.24, -2.95], face: 1.27, node: 'libChair', pose: 'read', seated: true },
-  workbench: { pos: [-2.2, 0.52, -5.38], face: Math.PI + 0.62, node: 'benchFloor', pose: 'tinker', seated: true },
-  garden: { pos: [6.6, -0.02, -4.25], face: 0.12, node: 'gardenBack', pose: 'garden' },
-  park: { pos: [16.45, 0.3, -2.32], face: -2.39, node: 'parkBench', pose: 'sit', seated: true },
+  sleep: { pos: [-6.45, 0.86, -6.08], face: 0, node: 'bedside', group: 'home', view: 'home' },
+  home: { pos: [-6.6, 0, -3.5], face: 0.25, node: 'bedside', pose: 'idle', group: 'home' },
+  homeWindow: { pos: [-6.4, 0, -6.4], face: Math.PI, node: 'bedside', pose: 'look', group: 'home', view: 'home', via: 'window' },
+  homeTable: { pos: [-11.25, 0, -3.3], face: Math.PI, node: 'homeTableN', pose: 'write', group: 'home', view: 'home' },
+  homeShelf: { pos: [-5.6, 0, -6.6], face: Math.PI + 0.4, node: 'bedside', pose: 'browse', group: 'home', view: 'shelves' },
+  library: { pos: [-28.0, 0.24, -2.95], face: 1.27, node: 'libChair', pose: 'read', seated: true, group: 'library' },
+  libTable: { pos: [-31.0, 0.5, -2.4], face: Math.PI, node: 'libTableN', pose: 'read', seated: true, group: 'library' },
+  libShelf: { pos: [-30.7, 0, -6.7], face: Math.PI, node: 'libShelfN', pose: 'browse', group: 'library' },
+  libFire: { pos: [-28.0, 0.5, -5.45], face: 1.35, node: 'libFireN', pose: 'think', seated: true, group: 'library' },
+  libWindow: { pos: [-35.4, 0.62, -4.6], face: -Math.PI / 2, node: 'libWindowN', pose: 'look', seated: true, group: 'library' },
+  workbench: { pos: [-2.2, 0.52, -5.38], face: Math.PI + 0.62, node: 'benchFloor', pose: 'tinker', seated: true, group: 'workbench' },
+  benchPace: { pos: [-3.4, 0, -3.1], face: -0.5, node: 'benchFloor', pose: 'think', group: 'workbench' },
+  garden: { pos: [6.6, -0.02, -4.25], face: 0.12, node: 'gardenBack', pose: 'garden', group: 'garden' },
+  gardenMid: { pos: [5.2, 0, -2.6], face: 0.6, node: 'gardenMid', pose: 'look', group: 'garden' },
+  gardenFront: { pos: [4.6, 0, -1.6], face: -0.3, node: 'gardenGate', pose: 'garden', group: 'garden' },
+  park: { pos: [16.45, 0.3, -2.32], face: -2.39, node: 'parkBench', pose: 'sit', seated: true, group: 'park' },
+  parkGate: { pos: [15.5, 0, 1.0], face: -1.2, node: 'parkEntry', pose: 'look', group: 'park' },
+  parkPath: { pos: [11.5, 0, 2.8], face: 1.4, node: 'pathC', pose: 'look', group: 'park' },
 };
 
 const NODES = {
-  libraryFloor: [-10.4, -2.4], hallW: [-9.0, -1.7], bedside: [-6.7, -3.4], hallM: [-5.2, -1.8],
+  libraryFloor: [-10.4, -2.4], hallW: [-9.0, -1.7], bedside: [-6.7, -3.4], hallM: [-5.2, -1.8], homeTableN: [-11.2, -3.0],
   benchFloor: [-2.5, -3.9], hallE: [-2.2, -2.25], door: [0.2, -2.25], porch: [1.7, -2.2],
-  gardenGate: [2.7, -0.8], gardenBack: [3.0, -4.35], pathA: [4.0, 1.4], pathB: [7, 3.0], pathC: [11.5, 2.8], parkEntry: [15.5, 1.0], parkBench: [16.8, -1.1],
+  gardenGate: [2.7, -0.8], gardenMid: [5.2, -2.6], gardenBack: [3.0, -4.35], pathA: [4.0, 1.4], pathB: [7, 3.0], pathC: [11.5, 2.8], parkEntry: [15.5, 1.0], parkBench: [16.8, -1.1],
   wA: [2.4, 2.6], wB: [-1, 5.0], wC: [-8, 4.8], wD: [-16, 4.7], wE: [-24, 3.8], libDoor: [-29.0, 2.2], libFloor: [-29.4, -0.8], libChair: [-27.0, -1.7],
+  libTableN: [-31.0, -1.9], libShelfN: [-30.7, -6.2], libFireN: [-28.6, -5.2], libWindowN: [-34.6, -4.6],
 };
 const EDGES = [
   ['libraryFloor', 'hallW'], ['hallW', 'bedside'], ['hallW', 'hallM'], ['bedside', 'hallM'], ['hallM', 'hallE'], ['hallM', 'benchFloor'],
+  ['libraryFloor', 'homeTableN'],
   ['benchFloor', 'hallE'], ['hallE', 'door'], ['door', 'porch'], ['porch', 'gardenGate'], ['gardenGate', 'gardenBack'], ['gardenGate', 'pathA'], ['porch', 'pathA'],
+  ['gardenGate', 'gardenMid'], ['gardenMid', 'gardenBack'],
   ['pathA', 'pathB'], ['pathB', 'pathC'], ['pathC', 'parkEntry'], ['parkEntry', 'parkBench'],
   ['gardenGate', 'wA'], ['wA', 'wB'], ['wB', 'wC'], ['wC', 'wD'], ['wD', 'wE'], ['wE', 'libDoor'], ['libDoor', 'libFloor'], ['libFloor', 'libChair'],
+  ['libFloor', 'libTableN'], ['libTableN', 'libShelfN'], ['libChair', 'libFireN'], ['libFireN', 'libTableN'], ['libTableN', 'libWindowN'], ['libWindowN', 'libShelfN'],
 ];
 
 export function route(from, to) {
