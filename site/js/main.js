@@ -49,6 +49,8 @@ Object.assign(controls, { enableDamping: true, dampingFactor: 0.07, minDistance:
 const VIEWS = {
   world: { eye: [11, 14.5, 29], look: [8, 1.2, -4] },
   home: { eye: [-4.6, 3.1, 2.4], look: [-6.7, 1.25, -5.6] },
+  examine: { eye: [-7.6, 3.75, -5.9], look: [-7.5, 3.6, -7.6] },
+  examineLow: { eye: [-6.2, 3.0, -6.1], look: [-6.4, 2.6, -7.6] },
   grove: { eye: [11, 5.5, -24], look: [-3, 1.5, -12.5] },
   library: { eye: [-29.6, 3.3, 8.6], look: [-30.9, 1.6, -4.2] },
   build: { eye: [-16.4, 3.6, 8.2], look: [-17.0, 1.7, -4.0] },
@@ -62,6 +64,8 @@ const VIEWS = {
 const MOOD = {
   world: { exposure: 0.95, sun: 1, env: 0.18, fill: 1 },
   home: { exposure: 0.95, sun: 0.16, env: 0.1, fill: 0.37 },
+  examine: { exposure: 0.98, sun: 0.2, env: 0.25, fill: 0.7 },
+  examineLow: { exposure: 0.98, sun: 0.2, env: 0.25, fill: 0.7 },
   grove: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
   library: { exposure: 0.95, sun: 0.45, env: 0.2, fill: 0.6 },
   build: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
@@ -211,6 +215,12 @@ async function load() {
     world = next;
     if (fresh) {
       windowTrip = false;
+      // ?finds=demo shows one of every kind of treasure (for looking only)
+      if (params.get('finds') === 'demo') {
+        const kinds = ['leaf', 'stone', 'feather', 'acorn', 'mushroom', 'button', 'crystal', 'stick', 'pinecone', 'bolt', 'shell', 'coin'];
+        const colors = ['#c76a2b', '#8c8a82', '#d8d2c0', '#6b4a2a', '#c23a2e', '#c9a455', '#7ac7e8', '#5c4033', '#6a4a2c', '#8b4513', '#e8c8b0', '#c9a455'];
+        world = { ...world, finds: kinds.map((kind, i) => ({ id: `d${i}`, at: new Date().toISOString(), name: `${kind} (demo)`, kind, color: colors[i], note: 'demo' })) };
+      }
       belongings.set(world);
       // ?grove=demo shows trees felled 0, 3, 12 and 40 days ago (for looking only)
       if (params.get('grove') === 'demo') {
