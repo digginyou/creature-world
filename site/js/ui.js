@@ -15,6 +15,8 @@ const when = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winn
 export function makeUI({ onView, onPreview, onPoke, onQuality }) {
   let bubbleUntil = 0;
   let bubbleBox = null; // measured once per line of speech, not once per frame
+  let thoughtUntil = 0;
+  let thoughtBox = null;
   let tab = 'journal';
   let world = null;
 
@@ -104,6 +106,27 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
       $('bubble').textContent = text;
       bubbleBox = null;
       bubbleUntil = performance.now() + seconds * 1000;
+    },
+    speaking() {
+      return performance.now() < bubbleUntil;
+    },
+    // a quieter cloud for the thoughts he does not say out loud
+    think(text, seconds) {
+      if (!text) return;
+      const box = $('thoughtBubble');
+      box.textContent = text;
+      thoughtBox = null;
+      thoughtUntil = performance.now() + seconds * 1000;
+    },
+    placeThought(x, y, onScreen) {
+      const b = $('thoughtBubble');
+      const show = onScreen && performance.now() < thoughtUntil;
+      b.classList.toggle('show', show);
+      if (!show) return;
+      if (!thoughtBox) thoughtBox = { w: b.offsetWidth, h: b.offsetHeight };
+      const half = thoughtBox.w / 2 + 8;
+      b.style.left = `${Math.max(half, Math.min(innerWidth - half, x))}px`;
+      b.style.top = `${Math.max(thoughtBox.h + 8, Math.min(innerHeight - 90, y))}px`;
     },
     placeBubble(x, y, onScreen) {
       const b = $('bubble');
