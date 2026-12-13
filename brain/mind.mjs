@@ -1,7 +1,7 @@
 // One half hour of his life: decide, apply the rules, remember.
 import { allowedLocations, nextEnergy, outdoorPlanting, dangerOutside } from '../site/js/rules.js';
 import { LIMITS, FIND_KINDS, text, color, cleanParts } from './state.mjs';
-import { STRUCTURES, buildable, activeProjects, RENO, RENO_STAGES } from '../site/js/growth.js';
+import { STRUCTURES, buildable, activeProjects, RENO, RENO_STAGES, GROVE, WOOD_PER_TREE, WOOD_PER_POINT, groveSize } from '../site/js/growth.js';
 import { instinct } from './instinct.mjs';
 
 const OUTDOORS = ['garden', 'park'];
@@ -94,6 +94,14 @@ function projectLines(state, allowed) {
 }
 
 // The big one: he is turning his one big room into five rooms, by himself, over about a month.
+function woodLine(state) {
+  const r = state.reno;
+  if (!r || r.doneAt || r.stage < 1 || r.stage > 6) return '';
+  const wood = Math.round(state.wood ?? 0);
+  const need = wood < 20 ? ' You are low: go to the garden or the park and fell a tree in the grove behind the house.' : '';
+  return `LUMBER: you have ${wood} planks for the building. Every tree you fell behind the house gives about ${WOOD_PER_TREE} planks and you always plant a seedling in its place, so the forest stays. Trees felled so far: ${state.forest?.felled ?? 0}.${need}`;
+}
+
 function renoLine(state) {
   const r = state.reno;
   if (!r) return 'You have decided your one big room is silly. You will plan a bigger house and build it yourself: a library, a bedroom and a workshop, with walls and doors, plus a kitchen and a bathroom on a new extension on the left. It will take about a month of your free time. Today you draw the blueprints; tomorrow the building starts. You begin now.';
@@ -152,6 +160,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     state.story ? `Your life so far: ${state.story}` : '',
     projectLines(state, allowed),
     renoLine(state),
+    woodLine(state),
     `Books read: ${state.books.slice(-12).map((b) => b.topic).join(', ') || 'none'}.`,
     `Inventions: ${state.inventions.slice(-8).map((i) => `${i.name} (${i.progress}%)`).join(', ') || 'none'}.`,
     project ? `Unfinished project: "${project.name}": ${project.description}` : 'No unfinished project.',
@@ -299,7 +308,14 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
       r.stage = 1;
       r.progress = 0;
     } else if (!r.doneAt && (location === 'home' || location === 'workbench' || (r.stage === 0 && location === 'library')) && r.startedAt !== stamp) {
-      const gain = r.stage === 0 ? 4 + Math.floor(rand() * 4) : 1 + Math.floor(rand() * 3); // about three days a stage
+      let gain = r.stage === 0 ? 4 + Math.floor(rand() * 4) : 1 + Math.floor(rand() * 3); // about three days a stage
+      if (r.stage >= 1 && r.stage <= 6) {
+        // building takes lumber: with none left he only potters
+        next.wood = next.wood ?? 0;
+        const cost = gain * WOOD_PER_POINT;
+        if (next.wood >= cost) next.wood -= cost;
+        else { gain = 1; next.wood = Math.max(0, next.wood - WOOD_PER_POINT); }
+      }
       r.progress = Math.min(100, r.progress + gain);
       if (d.reno?.note) r.note = text(d.reno.note, 140);
       if (r.progress >= 100 && r.stage > 0) {
@@ -307,6 +323,22 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
         r.progress = 0;
         r.stage += 1;
         if (r.stage > RENO_STAGES) { r.stage = RENO_STAGES; r.progress = 100; r.doneAt = stamp; milestone('The house now has five rooms'); }
+      }
+    }
+  }
+
+  // lumber: when the building needs wood he fells a tree in the grove behind the house and plants a seedling in its place
+  if (!asleep && next.reno && !next.reno.doneAt && next.reno.stage >= 1 && next.reno.stage <= 6 && (location === 'garden' || location === 'park')) {
+    next.wood = next.wood ?? 0;
+    next.forest = next.forest ?? { slots: {}, felled: 0 };
+    if (next.wood < 20) {
+      const standing = GROVE.map((_, i) => i).filter((i) => groveSize(next.forest, i, now.getTime()) >= 1);
+      if (standing.length) {
+        const i = standing[Math.floor(rand() * standing.length)];
+        next.forest.slots[i] = { felledAt: stamp, plantedAt: stamp };
+        next.forest.felled += 1;
+        next.wood += WOOD_PER_TREE;
+        next.milestones.push({ at: stamp, clock: `${time.date} ${time.clock}`, text: `Felled a spruce for lumber and planted a seedling in its place (${next.forest.felled} so far)` });
       }
     }
   }

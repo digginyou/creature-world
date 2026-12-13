@@ -13,7 +13,7 @@ export function newWorld(now = new Date()) {
     nextCuriosity: 'Winnipeg',
     books: [], inventions: [], finds: [], plants: [], journal: [],
     // who he is becoming, what he remembers, what he is working toward, and what he has built
-    self: null, story: '', reflectedAt: null, reno: null, projects: [], structures: [], milestones: [],
+    self: null, story: '', reflectedAt: null, reno: null, wood: 0, forest: { slots: {}, felled: 0 }, projects: [], structures: [], milestones: [],
     quips: [
       'I poked it. For science.',
       'My hands are very long. Nobody warned the shelves.',

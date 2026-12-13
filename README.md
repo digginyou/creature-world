@@ -63,6 +63,14 @@ inner wall, roof, siding and windows, drywall and a doorway through the old wall
 paint), roughly three days each, only while he is at home or at the workbench. The 3D model
 follows `reno` in `world.json`. Preview any stage with `?view=build&reno=3:60` or `?reno=done`.
 
+### Lumber and the grove
+
+The extension needs lumber (about half a plank per point of progress). When he is low he fells
+one of twelve spruces in the grove behind the cottage, gets about 30 planks, and plants a
+seedling on the same spot; it is a full tree again after about 30 days. `wood` and `forest`
+in `world.json` hold the stock and the felled spots, `site/js/grove.js` draws them, and
+`?grove=demo` previews stumps and seedlings.
+
 ## Ideas for later
 
 - **Sell his inventions.** If he ever gets a social media account and a following, offer his inventions as buyable items, for example 3D printed. First step would be a "download for printing" export (his inventions are built from simple shapes). Not started on purpose.

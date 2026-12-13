@@ -1,5 +1,6 @@
 // Ground, the vegetable garden, the nature park and the forest around it all.
 import { growTree } from './trees.js';
+import { GROVE } from './growth.js';
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose } from './kit.js';
 
 let R = rng(49);
@@ -34,6 +35,8 @@ export const nearStream = (x, z, d = 1.5) =>
   streamSamples.some((p) => (p.x - x) ** 2 + (p.z - z) ** 2 < d * d) || (x - POND[0]) ** 2 + (z - POND[1]) ** 2 < (POND[2] + d) ** 2;
 
 // the cottage and the rooms he will add on its west side
+// the twelve grove spruces behind the cottage are managed by grove.js
+const nearGrove = (x, z, d = 3) => GROVE.some(([gx, gz]) => (gx - x) ** 2 + (gz - z) ** 2 < d * d);
 const inHouse = (x, z) => x > -22.5 && x < 1.8 && z > -9 && z < 1;
 const inBed = (x, z) => x > 3.4 && x < 9.2 && z > -3.8 && z < 0.9;
 // the library to the west, its front yard and the hammock clearing, kept clear of anything wild
@@ -125,11 +128,11 @@ function boughGeometry() {
 const hillOut = (x, z) => Math.max(0, x - 33, -52 - x, -z - 22, z - 18);
 
 function groundPlane(scene, snowables) {
-  const geo = new THREE.PlaneGeometry(260, 170, 216, 142);
+  const geo = new THREE.PlaneGeometry(300, 240, 250, 200);
   geo.rotateX(-Math.PI / 2);
-  geo.translate(-22, 0, 0);
+  geo.translate(-22, 0, -38);
   const uv = geo.attributes.uv;
-  for (let i = 0; i < uv.count; i += 1) uv.setXY(i, uv.getX(i) * 1.45, uv.getY(i) * 1.13);
+  for (let i = 0; i < uv.count; i += 1) uv.setXY(i, uv.getX(i) * 1.67, uv.getY(i) * 1.6);
   const p = geo.attributes.position;
   for (let i = 0; i < p.count; i += 1) {
     const x = p.getX(i);
@@ -275,21 +278,24 @@ function trees(scene, uniforms, quality, snowables) {
     placed[(isNear ? 0 : 4) + idx].push({ p: [x, ground, z], r: [0, rot, 0], s });
     const cos = Math.cos(rot);
     const sin = Math.sin(rot);
-    const per = isNear ? (low ? 4 : 6) : low ? 2 : 3;
-    const size = (isNear ? 0.36 : 0.6) * Math.max(0.85, s * 0.9);
+    // deep in the forest, in the haze, a few bigger leaves do the job of many small ones
+    const deep = z < -32;
+    const per = isNear ? (low ? 4 : 6) : deep ? 1 : low ? 2 : 3;
+    const size = (isNear ? 0.36 : deep ? 1.0 : 0.6) * Math.max(0.85, s * 0.9);
     for (const t of tree.tips) hang(x + (t.x * cos + t.z * sin) * s, ground + t.y * s, z + (-t.x * sin + t.z * cos) * s, per, size, s);
   };
   const addTree = (x, z, s) => {
-    if (nearStream(x, z, 2.2) || inHouse(x, z) || inLibraryGrounds(x, z) || nearLibraryPath(x, z, 2.2)) return;
+    if (nearStream(x, z, 2.2) || inHouse(x, z) || nearGrove(x, z, 3.2) || inLibraryGrounds(x, z) || nearLibraryPath(x, z, 2.2)) return;
     const ground = hillOut(x, z) * 0.11;
     if (R() < 0.42) spruce.push([x, ground, z, s]);
     else plant(x, ground, z, s);
   };
-  for (let i = 0; i < (low ? 110 : 220); i += 1) {
-    const x = r(-40, 52);
-    const z = r(-44, -10.5);
+  // the great forest behind the cottage: far deeper and wider than the old fringe, densest close to the house
+  for (let i = 0; i < (low ? 200 : 440); i += 1) {
+    const x = r(-70, 80);
+    const z = -10.5 - Math.pow(R(), 1.6) * 80;
     if (nearPath(x, z, 2)) continue;
-    addTree(x, z, r(0.8, 1.6));
+    addTree(x, z, r(0.8, 1.7));
   }
   for (let i = 0; i < 46; i += 1) addTree(r(29, 44), r(-10, 15), r(0.9, 1.5));
   for (let i = 0; i < 30; i += 1) { const x = r(-23, -17); const z = r(-12, 14); if (!inHouse(x, z) && z > -9) addTree(x, z, r(0.9, 1.5)); }
@@ -325,7 +331,7 @@ function trees(scene, uniforms, quality, snowables) {
   // evergreens stay green all year
   const tiers = [];
   for (const [x, y, z, s] of spruce) {
-    for (let k = 0; k < 4; k += 1) tiers.push({ p: [x, y + (1.1 + k * 0.95) * s, z], s: [s * (1.45 - k * 0.28), s * 1.1, s * (1.45 - k * 0.28)], r: [0, r(0, 6), 0], c: choose([0x2f4a32, 0x39563a, 0x28402c], R) });
+    for (let k = 0; k < (z < -32 ? 3 : 4); k += 1) tiers.push({ p: [x, y + (1.1 + k * 0.95) * s, z], s: [s * (1.45 - k * 0.28), s * 1.1, s * (1.45 - k * 0.28)], r: [0, r(0, 6), 0], c: choose([0x2f4a32, 0x39563a, 0x28402c], R) });
   }
   const pines = instances(scene, boughGeometry(), std(0xffffff, { rough: 0.95, flatShading: true, side: THREE.DoubleSide }), tiers);
   snowables.pines.push(pines.material);

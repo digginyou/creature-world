@@ -37,3 +37,16 @@ export const RENO = [
   { label: 'Painting and finishing the new rooms', detail: 'yellow for the kitchen, sea-blue for the bathroom, baseboards, a name plate or two' },
 ];
 export const RENO_STAGES = RENO.length - 1;
+
+// The grove behind the cottage: spruces he fells for lumber, each replaced by a seedling on the spot.
+export const GROVE = [[-12, -12.2], [-9.6, -13.2], [-7, -12.0], [-4.3, -13.4], [-1.8, -12.2], [0.8, -13.6], [3.2, -12.0], [5.5, -13.0], [7.6, -11.8], [9.4, -12.2], [-10.8, -10.9], [-2.8, -10.8]];
+export const WOOD_PER_TREE = 30; // planks from one tree
+export const WOOD_PER_POINT = 0.5; // planks used per point of building progress
+export const GROW_DAYS = 30; // a seedling is a full tree again after about a month
+// 1 for a standing tree, otherwise how far the seedling has grown
+export function groveSize(forest, i, now = Date.now()) {
+  const slot = forest?.slots?.[i];
+  if (!slot) return 1;
+  const age = (now - Date.parse(slot.plantedAt || slot.felledAt)) / 86400000;
+  return Math.min(1, 0.1 + 0.9 * Math.max(0, age) / GROW_DAYS);
+}

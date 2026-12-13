@@ -291,3 +291,32 @@ test('the renovation: a planning day, then building from the next day, and it fi
   assert.ok(state.reno.doneAt);
   assert.match(state.milestones.at(-1).text, /five rooms/);
 });
+
+test('building needs lumber: he fells a grove tree, replants it, and the wood gets used', async () => {
+  const { applyDecision } = await import('../brain/mind.mjs');
+  const { GROVE, WOOD_PER_TREE, groveSize } = await import('../site/js/growth.js');
+  const time = { date: '2026-01-06', clock: '10:00', weekday: 'Tue', season: 'winter', hour: 10 };
+  const base = newWorld(new Date('2026-01-05T15:00:00Z'));
+  base.reno = { stage: 2, progress: 10, startedAt: '2020-01-01T00:00:00Z', planDate: '2026-01-05', note: '' };
+  const at = new Date('2026-01-06T16:00:00Z');
+  const go = (state, location, n = 1) => {
+    for (let i = 0; i < n; i += 1) state = applyDecision({ state, decision: { location, thought: 'Hm.' }, weather: null, time, allowed: ['home', 'workbench', 'garden', 'park'], reason: null, source: 'gemini', now: new Date(at.getTime() + i * 1000), rand: () => 0.3 });
+    return state;
+  };
+  let state = go(base, 'home');
+  assert.equal(state.forest.felled, 0, 'no felling indoors');
+  state = go(state, 'garden');
+  assert.equal(state.forest.felled, 1);
+  assert.ok(state.wood > 0);
+  const slot = Number(Object.keys(state.forest.slots)[0]);
+  assert.ok(slot >= 0 && slot < GROVE.length);
+  assert.ok(groveSize(state.forest, slot, at.getTime() + 1000) < 0.3, 'a seedling stands where the tree was');
+  assert.equal(groveSize(state.forest, slot, at.getTime() + 40 * 86400000), 1, 'full grown again after a month');
+  assert.match(state.milestones.at(-1).text, /seedling/);
+  const before = state.wood;
+  state = go(state, 'home', 3);
+  assert.ok(state.wood < before, 'building uses lumber');
+  state = go(state, 'garden', 1);
+  assert.equal(state.forest.felled, 1, 'enough lumber: no second tree yet');
+  assert.ok(WOOD_PER_TREE >= 20);
+});

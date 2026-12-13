@@ -10,6 +10,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildHouse } from './house.js';
 import { buildPublicLibrary } from './publicLibrary.js';
 import { makeRenovation } from './renovation.js';
+import { makeGrove } from './grove.js';
 import { buildOutdoors } from './outdoors.js';
 import { makeSky, winnipegNow } from './sky.js';
 import { makeCreature } from './creature.js';
@@ -48,6 +49,7 @@ Object.assign(controls, { enableDamping: true, dampingFactor: 0.07, minDistance:
 const VIEWS = {
   world: { eye: [11, 14.5, 29], look: [8, 1.2, -4] },
   home: { eye: [-4.6, 3.1, 2.4], look: [-6.7, 1.25, -5.6] },
+  grove: { eye: [11, 5.5, -24], look: [-3, 1.5, -12.5] },
   library: { eye: [-29.6, 3.3, 8.6], look: [-30.9, 1.6, -4.2] },
   build: { eye: [-16.4, 3.6, 8.2], look: [-17.0, 1.7, -4.0] },
   woods: { eye: [-25.5, 4.2, 15], look: [-36.5, 2.2, -3.5] },
@@ -60,6 +62,7 @@ const VIEWS = {
 const MOOD = {
   world: { exposure: 0.95, sun: 1, env: 0.18, fill: 1 },
   home: { exposure: 0.95, sun: 0.16, env: 0.1, fill: 0.37 },
+  grove: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
   library: { exposure: 0.95, sun: 0.45, env: 0.2, fill: 0.6 },
   build: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
   woods: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
@@ -83,6 +86,7 @@ scene.add(creature.root);
 const walker = makeWalker(creature);
 const belongings = makeBelongings(scene);
 const renovation = makeRenovation(scene);
+const grove = makeGrove(scene);
 
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * pixelRatio, innerHeight * pixelRatio, { type: THREE.HalfFloatType, samples: 0 }));
 composer.setPixelRatio(pixelRatio);
@@ -208,6 +212,13 @@ async function load() {
     if (fresh) {
       windowTrip = false;
       belongings.set(world);
+      // ?grove=demo shows trees felled 0, 3, 12 and 40 days ago (for looking only)
+      if (params.get('grove') === 'demo') {
+        const ago = (d) => new Date(Date.now() - d * 86400000).toISOString();
+        const slots = { 0: { felledAt: ago(0), plantedAt: ago(0) }, 1: { felledAt: ago(3), plantedAt: ago(3) }, 2: { felledAt: ago(12), plantedAt: ago(12) }, 3: { felledAt: ago(40), plantedAt: ago(40) }, 4: { felledAt: ago(20), plantedAt: ago(20) } };
+        world = { ...world, forest: { slots, felled: 5 }, wood: 42 };
+      }
+      grove.set(world);
       // ?reno=3:60 shows stage 3 at 60%, ?reno=done the finished extension (for looking only)
       const peek = params.get('reno');
       const [pStage, pProgress] = peek ? peek.split(':') : [];
