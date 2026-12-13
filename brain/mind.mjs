@@ -1,5 +1,6 @@
 // One half hour of his life: decide, apply the rules, remember.
 import { allowedLocations, nextEnergy, outdoorPlanting, dangerOutside } from '../site/js/rules.js';
+import { snowpackAfter } from './weather.mjs';
 import { LIMITS, FIND_KINDS, text, color, cleanParts } from './state.mjs';
 import { STRUCTURES, buildable, activeProjects, RENO, RENO_STAGES, GROVE, WOOD_PER_TREE, WOOD_PER_POINT, groveSize } from '../site/js/growth.js';
 import { instinct } from './instinct.mjs';
@@ -222,6 +223,14 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
   // keeps the next few wake ups quiet until this stretch has run its course
   next.lastDecisionAt = stamp;
   next.weather = weather;
+  if (weather) {
+    // the ground remembers snow even when the model's instant depth reads zero;
+    // accumulate from the last weather save, so quiet-wake drift is never counted twice
+    const since = state.weather?.fetchedAt ? (now - new Date(state.weather.fetchedAt)) / 3600e3 : 0.75;
+    const pack = snowpackAfter(state.snowpack ?? weather.seedSnowpack ?? weather.snowDepth ?? 0, weather, since);
+    next.snowpack = pack;
+    next.weather = { ...weather, snowDepth: Math.max(weather.snowDepth ?? 0, pack) };
+  }
   next.energy = nextEnergy(state.energy, asleep);
   if (!next.name && d.name) next.name = text(d.name, 24) || null;
   next.now = {
