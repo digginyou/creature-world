@@ -2,7 +2,7 @@ name: Live
 
 on:
   schedule:
-    - cron: '*/5 * * * *'      # he wakes every five minutes
+    - cron: '7,22,37,52 * * * *'   # a backup only: GitHub drops most frequent crons
   workflow_dispatch:           # the "Run workflow" button
   push:
     branches: [main]           # redeploy when the code changes
@@ -70,3 +70,14 @@ jobs:
       - id: deploy
         if: github.event_name == 'push' || steps.remember.outputs.changed == 'true'
         uses: actions/deploy-pages@v5
+      # GitHub's cron is late or skipped when it is frequent, so each wake up
+      # starts the next one itself, on the next five minute mark.
+      - name: Wait for the next five minutes, then wake him again
+        if: github.event_name != 'push' && always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(date +%s)
+          next=$(( now / 300 * 300 + 300 ))
+          sleep $(( next - now ))
+          gh workflow run live.yml --ref main
