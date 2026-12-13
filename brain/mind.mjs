@@ -206,10 +206,12 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
   const next = structuredClone(state);
   const asleep = reason === 'bedtime' || reason === 'exhausted';
   let d = decision && typeof decision === 'object' ? decision : {};
+  let effectiveSource = source;
   // The rules win: a choice outside the allowed places is replaced entirely.
   if (!allowed.includes(d.location) || asleep) {
     const safe = instinct({ state, allowed, reason, weather, rand });
     d = asleep ? safe : { ...safe, quips: d.quips, nextCuriosity: d.nextCuriosity };
+    effectiveSource = 'instinct'; // the entry below is instinct's, even when Gemini answered
   }
   const location = d.location;
   const stamp = now.toISOString();
@@ -228,7 +230,7 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
     thought: text(d.thought, 260, 'Hm.'),
     say: text(d.say, 100, 'Hm!'),
     mood: text(d.mood, 20, 'curious'),
-    source,
+    source: effectiveSource,
   };
 
   if (Array.isArray(d.quips)) {
@@ -348,7 +350,7 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
     const active = () => activeProjects(next);
     const free = () => buildable(next);
     let start = d.new_project;
-    if (!start && !active().length && free().length && (source === 'instinct' || (state.noProjectTicks ?? 0) >= 3)) {
+    if (!start && !active().length && free().length && (effectiveSource === 'instinct' || (state.noProjectTicks ?? 0) >= 3)) {
       // Gemini did not propose one: pick something near where he is
       const here = free().filter((k) => STRUCTURES[k].zone === location);
       const pool = here.length ? here : free();
@@ -375,7 +377,7 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
     }
   }
 
-  next.journal.push({ at: stamp, clock: `${time.date} ${time.clock}`, location, text: next.now.thought, weather: weather?.summary ?? 'unknown', source });
+  next.journal.push({ at: stamp, clock: `${time.date} ${time.clock}`, location, text: next.now.thought, weather: weather?.summary ?? 'unknown', source: effectiveSource });
   for (const key of ['books', 'inventions', 'finds', 'journal', 'projects', 'milestones']) next[key] = next[key].slice(-LIMITS[key]);
   return next;
 }
