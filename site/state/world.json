@@ -5,7 +5,23 @@
  "ticks": 150,
  "name": "Button",
  "energy": 52,
- "weather": null,
+ "weather": {
+  "temp": -9.4,
+  "feels": -16.1,
+  "wind": 21.3,
+  "gust": 45,
+  "visibility": 25000,
+  "snowDepth": 0.01,
+  "code": 3,
+  "aqi": 32,
+  "cloud": 100,
+  "isDay": true,
+  "sky": "cloudy",
+  "alerts": [],
+  "summary": "cloudy, -9°C (feels -16°C), wind 21 km/h",
+  "fetchedAt": "2026-12-13T15:40:15.850Z",
+  "stale": false
+ },
  "now": {
   "location": "home",
   "activity": "stretching my long arms",
@@ -3113,6 +3129,7 @@
  "self": "I am a round white-glazed creature with exceptionally long, thin dark arms and big brown eyes, currently evolving into a deeply suspicious archivist of cold weather. I love the stubborn geometry of brass tubes and the silent drama of frozen puddles, though I am profoundly bothered by translucent ice that lies about its true color. I believe that nature is aggressively disorderly and that my elbows belong in the hallway while my fingers work on delicate inventions. I am becoming someone who builds tiny wooden shelters and signposts to handle the grievances of the winter horizon.",
  "story": "My life began in my tiny Winnipeg home, where I spend my days bouncing between the library, workbench, garden, and park. I have spent my recent hours dodging falling pine needles, staring down smug snowbanks, and questioning why ice is white when it is actually transparent. I have finished eleven grand inventions at the workbench, including The Needle-Frost Timekeeper and The Thermal-Anxiety Soother, and I have active projects building a signpost and a birdhouse. I have gathered treasures like a stubbon ice shard, an ice-crusted seed pod, and a smooth grey pebble. I have read about Winnipeg, computational physics, spun rock fibres, and snowflake formation, always following my own curiosity.",
  "reflectedAt": "2026-12-13T07:54:44.158Z",
+ "reno": null,
  "projects": [
   {
    "id": "project-141",
