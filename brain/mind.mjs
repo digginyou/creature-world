@@ -1,7 +1,7 @@
 // One half hour of his life: decide, apply the rules, remember.
 import { allowedLocations, nextEnergy, outdoorPlanting, dangerOutside } from '../site/js/rules.js';
 import { LIMITS, FIND_KINDS, text, color, cleanParts } from './state.mjs';
-import { STRUCTURES, buildable, activeProjects } from '../site/js/growth.js';
+import { STRUCTURES, buildable, activeProjects, RENO, RENO_STAGES } from '../site/js/growth.js';
 import { instinct } from './instinct.mjs';
 
 const OUTDOORS = ['garden', 'park'];
@@ -93,6 +93,16 @@ function projectLines(state, allowed) {
   return lines.join('\n');
 }
 
+// The big one: he is turning his one big room into five rooms, by himself, over about a month.
+function renoLine(state) {
+  const r = state.reno;
+  if (!r) return 'You have decided your one big room is silly. You will plan a bigger house and build it yourself: a library, a bedroom and a workshop, with walls and doors, plus a kitchen and a bathroom on a new extension on the left. It will take about a month of your free time. Today you draw the blueprints; tomorrow the building starts. You begin now.';
+  if (r.doneAt) return 'You built the walls, doors and extension of your house yourself. It now has a library, a bedroom, a workshop, a kitchen and a bathroom. You are proud of this and may mention it.';
+  const stage = RENO[r.stage];
+  const today = r.stage === 0 ? ' This is your planning day: you sit at your drafting table in the library corner and draw. Tomorrow you start building.' : '';
+  return `HOUSE RENOVATION (you are doing it all yourself, a month-long job): stage ${r.stage} of ${RENO_STAGES}, "${stage.label}", ${r.progress}% done (${stage.detail}).${today} Whenever you are at home or at the workbench you work on it, so describe the real work in that moment: specific tools, materials, mistakes and small triumphs.${r.note ? ` Last time: ${r.note}` : ''} Optionally add "reno": {"note": what you did, short}.`;
+}
+
 // Nightly reflection: he rewrites who he is and compresses what happened into a story.
 export function buildReflection({ state, time }) {
   const today = state.journal.slice(-30).map((j) => `- ${j.clock.slice(11)} ${j.location}: ${j.text}`).join('\n');
@@ -141,6 +151,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     state.self ? `Who you are now (you wrote this about yourself while asleep): ${state.self}` : 'You are still working out who you are. Notice what you like and dislike.',
     state.story ? `Your life so far: ${state.story}` : '',
     projectLines(state, allowed),
+    renoLine(state),
     `Books read: ${state.books.slice(-12).map((b) => b.topic).join(', ') || 'none'}.`,
     `Inventions: ${state.inventions.slice(-8).map((i) => `${i.name} (${i.progress}%)`).join(', ') || 'none'}.`,
     project ? `Unfinished project: "${project.name}": ${project.description}` : 'No unfinished project.',
@@ -176,6 +187,7 @@ Optional, only when it fits where you are:
 "find": (park or garden) {"name","kind": one of ${JSON.stringify(FIND_KINDS)},"color":"#rrggbb","note"}
 "plant": (garden in the growing season, or home for an indoor pot) {"name","color":"#rrggbb"}
 "water": true (garden or home)
+"reno": (at home or the workbench, while renovating) {"note": what you did this half hour, short}
 "project": (when you did something toward one of your long-term projects) {"id": the project id, "advance": 2-8, "note": what you did}
 "new_project": (only when you have fewer than 2 active projects) {"name": a short name, "why": one sentence, "builds": one of the buildable things listed above}`);
   return lines.join('\n');
@@ -275,6 +287,29 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
     plant.growth = Math.min(100, Math.round((plant.growth + growth) * 10) / 10);
   }
 
+
+  // the house renovation: starts on its own with a planning day, then moves along whenever he is at home or the workbench
+  if (!asleep) {
+    if (!next.reno) next.reno = { stage: 0, progress: 0, startedAt: stamp, planDate: time.date, note: '' };
+    const r = next.reno;
+    const milestone = (t) => next.milestones.push({ at: stamp, clock: `${time.date} ${time.clock}`, text: t });
+    if (!r.doneAt && r.stage === 0 && r.planDate !== time.date) {
+      // a new day: the blueprints are done and the building begins
+      milestone('Renovation: finished the blueprints');
+      r.stage = 1;
+      r.progress = 0;
+    } else if (!r.doneAt && (location === 'home' || location === 'workbench' || (r.stage === 0 && location === 'library')) && r.startedAt !== stamp) {
+      const gain = r.stage === 0 ? 4 + Math.floor(rand() * 4) : 2 + Math.floor(rand() * 5);
+      r.progress = Math.min(100, r.progress + gain);
+      if (d.reno?.note) r.note = text(d.reno.note, 140);
+      if (r.progress >= 100 && r.stage > 0) {
+        milestone(`Renovation: finished "${RENO[r.stage].label}"`);
+        r.progress = 0;
+        r.stage += 1;
+        if (r.stage > RENO_STAGES) { r.stage = RENO_STAGES; r.progress = 100; r.doneAt = stamp; milestone('The house now has five rooms'); }
+      }
+    }
+  }
 
   // long-term projects: started by him, advanced where they belong, finished into the world
   if (!asleep) {

@@ -1,3 +1,4 @@
+import { RENO, RENO_STAGES } from './growth.js';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -61,6 +62,7 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
         return [
           world.self ? entry('Who he is now', world.self, 'rewritten each night while he sleeps') : null,
           world.story ? entry('His story so far', world.story, 'what he remembers') : null,
+          world.reno ? entry(world.reno.doneAt ? 'The house has five rooms' : 'Renovating the house', world.reno.doneAt ? 'Library, bedroom, workshop, kitchen and bathroom, built by his own long arms.' : `${RENO[world.reno.stage].label}.${world.reno.note ? ` Latest: ${world.reno.note}` : ''}`, world.reno.doneAt ? `done · ${when(world.reno.doneAt)}` : `renovation · stage ${world.reno.stage} of ${RENO_STAGES} · ${world.reno.progress}%`) : null,
           ...active.map((p) => entry(p.name, `${p.why}${p.note ? ` Latest: ${p.note}` : ''}`, `project · ${p.progress}% done`)),
           ...built.map((s) => entry(s.name, s.why, `built · ${when(s.at)}`)),
         ].filter(Boolean);
