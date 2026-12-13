@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { interpret, localTime } from '../brain/weather.mjs';
+import { interpret, localTime, snowpackAfter, seedSnowpack } from '../brain/weather.mjs';
 import { allowedLocations, INDOORS } from '../site/js/rules.js';
 import { cleanParts, newWorld } from '../brain/state.mjs';
 import { tick } from '../brain/tick.mjs';
@@ -46,6 +46,28 @@ test('weather is read as blizzard or calm', () => {
   assert.deepEqual(interpret(calm).alerts, []);
   assert.deepEqual(allowedLocations(interpret(blizzard), localTime(NOON), 80).allowed, INDOORS);
 });
+
+test('light snow the weather code misses still snows', () => {
+  const w = interpret({ ...calm, weather_code: 3, snowfall: 0.4, snow_depth: 0 });
+  assert.equal(w.sky, 'snow');
+  assert.match(w.summary, /^snowing/);
+});
+
+test('the snowpack accumulates, melts, and seeds from the past week', () => {
+  assert.ok(snowpackAfter(0, { snowfall: 2, temp: -8 }, 1) >= 0.019);
+  assert.ok(snowpackAfter(0.1, { snowfall: 0, temp: 5 }, 2) < 0.1);
+  assert.equal(snowpackAfter(0, { snowfall: 0, temp: -8 }, 1), 0);
+  assert.equal(seedSnowpack({ snowfall: [1, 2, 0.5], temperature_2m: [-5, -2, 3] }), 0.021);
+});
+
+test('snow that fell stays on his ground after the sky clears', () => world(async (file) => {
+  const snowy = { ...calm, weather_code: 3, snowfall: 2, snow_depth: 0 };
+  const first = await tick({ file, env, now: NOON, log: quiet, fetchImpl: fakeNet({ current: snowy, reply: { location: 'park', thought: 'snow!' } }) });
+  assert.ok(first.snowpack > 0, `snowpack ${first.snowpack}`);
+  assert.equal(first.weather.snowDepth, first.snowpack); // the model said 0; his ground disagrees
+  const later = await tick({ file, env, now: new Date(NOON.getTime() + 45 * 60000), log: quiet, fetchImpl: fakeNet({ current: { ...calm, snow_depth: 0 }, reply: { location: 'park', thought: 'still white out' } }) });
+  assert.ok(later.weather.snowDepth > 0.01, `depth ${later.weather.snowDepth}`);
+}));
 
 test('he stays in during a blizzard even if the AI says go out', () => world(async (file) => {
   const next = await tick({ file, env, now: NOON, log: quiet, fetchImpl: fakeNet({ current: blizzard, reply: { location: 'park', thought: 'picnic!' } }) });
