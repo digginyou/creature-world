@@ -5,7 +5,7 @@ export const SPOTS = {
   home: { pos: [-6.6, 0, -3.5], face: 0.25, node: 'bedside', pose: 'idle', group: 'home' },
   homeWindow: { pos: [-6.4, 0, -6.4], face: Math.PI, node: 'bedside', pose: 'look', group: 'home', view: 'home', via: 'window' },
   homeTable: { pos: [-11.25, 0, -3.3], face: Math.PI, node: 'homeTableN', pose: 'write', group: 'home', view: 'home' },
-  homeShelf: { pos: [-5.6, 0, -6.6], face: Math.PI + 0.4, node: 'bedside', pose: 'browse', group: 'home', view: 'shelves' },
+  homeShelf: { pos: [-7.8, 0, -6.0], face: Math.PI - 0.3, node: 'bedside', pose: 'browse', group: 'home', view: 'shelves' },
   library: { pos: [-28.0, 0.24, -2.95], face: 1.27, node: 'libChair', pose: 'read', seated: true, group: 'library' },
   libTable: { pos: [-31.0, 0.5, -2.4], face: Math.PI, node: 'libTableN', pose: 'read', seated: true, group: 'library' },
   libShelf: { pos: [-30.7, 0, -6.7], face: Math.PI, node: 'libShelfN', pose: 'browse', group: 'library' },
