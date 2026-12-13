@@ -51,6 +51,9 @@ test('he stays in during a blizzard even if the AI says go out', () => world(asy
   const next = await tick({ file, env, now: NOON, log: quiet, fetchImpl: fakeNet({ current: blizzard, reply: { location: 'park', thought: 'picnic!' } }) });
   assert.ok(INDOORS.includes(next.now.location));
   assert.notEqual(next.now.thought, 'picnic!');
+  // the substituted entry is instinct's, and it must say so
+  assert.equal(next.now.source, 'instinct');
+  assert.equal(next.journal.at(-1).source, 'instinct');
 }));
 
 test('he reads a book, and his life is saved', () => world(async (file) => {
