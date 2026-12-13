@@ -14,6 +14,7 @@ export function newWorld(now = new Date()) {
     books: [], inventions: [], finds: [], plants: [], journal: [],
     // who he is becoming, what he remembers, what he is working toward, and what he has built
     self: null, story: '', reflectedAt: null, reno: null, wood: 0, forest: { slots: {}, felled: 0 }, projects: [], structures: [], milestones: [],
+    snowpack: null, // metres of snow he remembers on the ground; null until the weather seeds it
     quips: [
       'I poked it. For science.',
       'My hands are very long. Nobody warned the shelves.',
