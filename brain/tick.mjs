@@ -3,7 +3,7 @@
 // so a five minute wake does not turn into a five minute attention span.
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { fetchWeather, localTime } from './weather.mjs';
+import { fetchWeather, localTime, snowpackAfter } from './weather.mjs';
 import { lookUp } from './library.mjs';
 import { think, redact } from './gemini.mjs';
 import { instinct } from './instinct.mjs';
@@ -40,7 +40,8 @@ export function lastDecisionAt(state) {
 export function weatherChanged(was, is) {
   if (!was || !is) return Boolean(was) !== Boolean(is);
   return was.summary !== is.summary || was.sky !== is.sky
-    || (was.alerts ?? []).join() !== (is.alerts ?? []).join();
+    || (was.alerts ?? []).join() !== (is.alerts ?? []).join()
+    || Math.round((was.snowDepth ?? 0) * 50) !== Math.round((is.snowDepth ?? 0) * 50);
 }
 
 async function save(file, state) {
@@ -80,12 +81,17 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     && now.getTime() - lastChose.getTime() < gate * 60000;
   if (waiting) {
     const minutes = Math.round((now.getTime() - lastChose.getTime()) / 60000);
-    // the only thing that moves while he is absorbed is the weather outside
-    if (weather && !weather.stale && weatherChanged(state.weather, weather)) {
-      const drifted = { ...state, weather };
-      await save(file, drifted);
-      log(`${time.clock} ${drifted.now.location}: still ${drifted.now.activity}; outside it turned ${weather.summary}.`);
-      return drifted;
+    // the only things that move while he is absorbed are the weather outside and the snow under it
+    if (weather && !weather.stale) {
+      const since = state.weather?.fetchedAt ? (now - new Date(state.weather.fetchedAt)) / 3600e3 : 0;
+      const pack = snowpackAfter(state.snowpack ?? weather.seedSnowpack ?? weather.snowDepth ?? 0, weather, since);
+      const effective = { ...weather, snowDepth: Math.max(weather.snowDepth ?? 0, pack) };
+      if (weatherChanged(state.weather, effective)) {
+        const drifted = { ...state, weather: effective, snowpack: pack };
+        await save(file, drifted);
+        log(`${time.clock} ${drifted.now.location}: still ${drifted.now.activity}; outside it turned ${effective.summary}.`);
+        return drifted;
+      }
     }
     log(`${time.clock} ${state.now.location}: still ${state.now.activity}; ${minutes} of ${gate} minutes into this stretch, so nothing changes.`);
     return state;
