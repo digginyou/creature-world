@@ -2,7 +2,10 @@
 import { growTree } from './trees.js';
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose } from './kit.js';
 
-const R = rng(49);
+let R = rng(49);
+// a separate stream for the western additions, so adding them never reshuffles the rest
+const RW = rng(8801);
+const withWest = (fn) => { const keep = R; R = RW; try { fn(); } finally { R = keep; } };
 const r = (a, b) => between(a, b, R);
 
 // Dirt path from the porch, past the garden, into the park.
@@ -11,16 +14,17 @@ const pathCurve = new THREE.CatmullRomCurve3(PATH.map(([x, z]) => new THREE.Vect
 const pathSamples = pathCurve.getPoints(160);
 export const nearPath = (x, z, d = 1.1) => pathSamples.some((p) => (p.x - x) ** 2 + (p.z - z) ** 2 < d * d);
 
-// A spur off the trail climbs to the door of the public library.
-export const LIBRARY_PATH = [[18.4, -2.0], [20.0, -0.4], [21.5, 1.3], [22.9, 2.9]];
+// A path leaves the garden gate, runs along the front of the house and the
+// meadow, and ends at the open front of the library to the west.
+export const LIBRARY_PATH = [[3.3, 0.6], [2.4, 2.6], [1.2, 4.6], [-1, 5.0], [-6, 4.8], [-14, 4.8], [-21, 4.4], [-26, 3.2], [-30.6, 1.8]];
 const libraryCurve = new THREE.CatmullRomCurve3(LIBRARY_PATH.map(([x, z]) => new THREE.Vector3(x, 0, z)));
-const librarySamples = libraryCurve.getPoints(60);
+const librarySamples = libraryCurve.getPoints(160);
 export const nearLibraryPath = (x, z, d = 1) => librarySamples.some((p) => (p.x - x) ** 2 + (p.z - z) ** 2 < d * d);
 
 // A long stream comes down out of the western woods, runs the whole way behind
 // the house, and empties into the pond by his bench.
 const STREAM = [
-  [-19, -18.5], [-13, -17.2], [-7, -16.4], [-1, -16.8], [5, -15.6], [10, -14.2],
+  [-52, -19.6], [-40, -19.2], [-29, -18.9], [-19, -18.5], [-13, -17.2], [-7, -16.4], [-1, -16.8], [5, -15.6], [10, -14.2],
   [14.5, -12.4], [18.2, -10.2], [20.4, -8.4], [19.2, -6.9], [16.6, -6.1], [14.4, -5.2],
 ];
 export const POND = [13.6, -4.6, 1.9];
@@ -29,10 +33,11 @@ const streamSamples = streamCurve.getPoints(220);
 export const nearStream = (x, z, d = 1.5) =>
   streamSamples.some((p) => (p.x - x) ** 2 + (p.z - z) ** 2 < d * d) || (x - POND[0]) ** 2 + (z - POND[1]) ** 2 < (POND[2] + d) ** 2;
 
-const inHouse = (x, z) => x > -15 && x < 1.8 && z > -9 && z < 1;
+// the cottage and the rooms he will add on its west side
+const inHouse = (x, z) => x > -22.5 && x < 1.8 && z > -9 && z < 1;
 const inBed = (x, z) => x > 3.4 && x < 9.2 && z > -3.8 && z < 0.9;
-// the public library and the ground in front of it, kept clear of anything wild
-export const inLibraryGrounds = (x, z) => x > 23.2 && x < 32.8 && z > -1.2 && z < 7.2;
+// the library to the west, its front yard and the hammock clearing, kept clear of anything wild
+export const inLibraryGrounds = (x, z) => x > -43.5 && x < -23.5 && z > -10 && z < 5;
 
 // Meshes that sway in the wind.
 function swayMaterial(material, uniforms, amount) {
@@ -116,15 +121,21 @@ function boughGeometry() {
   return geo;
 }
 
+// flat where he lives and builds, rolling hills further out
+const hillOut = (x, z) => Math.max(0, x - 33, -52 - x, -z - 22, z - 18);
+
 function groundPlane(scene, snowables) {
-  const geo = new THREE.PlaneGeometry(180, 150, 150, 125);
+  const geo = new THREE.PlaneGeometry(260, 170, 216, 142);
   geo.rotateX(-Math.PI / 2);
+  geo.translate(-22, 0, 0);
+  const uv = geo.attributes.uv;
+  for (let i = 0; i < uv.count; i += 1) uv.setXY(i, uv.getX(i) * 1.45, uv.getY(i) * 1.13);
   const p = geo.attributes.position;
   for (let i = 0; i < p.count; i += 1) {
     const x = p.getX(i);
     const z = p.getZ(i);
     // flat where he lives, rolling hills further out
-    const out = Math.max(0, Math.abs(x - 5) - 26, -z - 20, z - 16);
+    const out = hillOut(x, z);
     p.setY(i, out * (0.12 + 0.07 * Math.sin(x * 0.11) * Math.cos(z * 0.13)) - 0.02);
   }
   geo.computeVertexNormals();
@@ -175,10 +186,10 @@ function groundPlane(scene, snowables) {
   }
   instances(scene, new THREE.DodecahedronGeometry(1, 0), std(0xffffff, { rough: 0.95 }), pebbles, { shadow: false });
 
-  // the spur up to the public library door
+  // the path to the library door
   const spur = MAT.dirt.clone();
   spur.side = THREE.DoubleSide;
-  add(scene, ribbonGeo(libraryCurve, 60, () => 0.66, 0.014, 0.14), spur, [0, 0, 0], [0, 0, 0], false);
+  add(scene, ribbonGeo(libraryCurve, 160, () => 0.66, 0.014, 0.14), spur, [0, 0, 0], [0, 0, 0], false);
   snowables.paths.push(spur);
 }
 
@@ -187,11 +198,11 @@ function greenery(scene, uniforms, quality, snowables) {
   const blade = new THREE.ConeGeometry(0.018, 0.3, 3, 2);
   blade.translate(0, 0.15, 0);
   const tufts = [];
-  const want = quality === 'low' ? 2600 : 7000;
+  const want = quality === 'low' ? 3400 : 9500;
   let guard = 0;
   while (tufts.length < want && guard < want * 6) {
     guard += 1;
-    const x = r(-22, 34);
+    const x = r(-50, 34);
     const z = r(-22, 14);
     if (inHouse(x, z) || inBed(x, z) || inLibraryGrounds(x, z) || nearPath(x, z, 0.85) || nearLibraryPath(x, z, 0.85) || nearStream(x, z, 1.3)) continue;
     const cx = r(0.7, 1.35);
@@ -243,7 +254,7 @@ function trees(scene, uniforms, quality, snowables) {
 
   // seven old giants near the trail, each with its own branching crown
   const big = [[12.3, -3.6, 0.85], [13.4, -9.4, 0.7], [23.0, -4.4, 0.95], [21.8, -10.8, 0.75], [34.0, -1.6, 0.7], [15.2, -13.5, 0.6], [32.4, 10.8, 0.5]];
-  big.forEach(([x, z, thick], n) => {
+  const giant = ([x, z, thick], n) => {
     if (nearStream(x, z, 2.6)) return;
     const g = group(scene, [x, 0, z]);
     const tree = growTree({ seed: 300 + n, height: r(8, 10), trunk: thick * 0.75, levels: low ? 4 : 5, sides: 10 });
@@ -253,7 +264,8 @@ function trees(scene, uniforms, quality, snowables) {
       tube(g, [[Math.cos(a) * thick * 0.5, thick * 0.9, Math.sin(a) * thick * 0.5], [Math.cos(a) * thick * 1.4, 0.22, Math.sin(a) * thick * 1.4], [Math.cos(a + 0.2) * thick * 2.4, -0.06, Math.sin(a + 0.2) * thick * 2.4]], thick * 0.16, MAT.bark, 12);
     }
     for (const t of tree.tips) hang(x + t.x, t.y, z + t.z, low ? 3 : 5, 0.4, 1.2);
-  });
+  };
+  big.forEach(giant);
 
   const plant = (x, ground, z, s) => {
     const isNear = x > 8 && z > -14;
@@ -268,8 +280,8 @@ function trees(scene, uniforms, quality, snowables) {
     for (const t of tree.tips) hang(x + (t.x * cos + t.z * sin) * s, ground + t.y * s, z + (-t.x * sin + t.z * cos) * s, per, size, s);
   };
   const addTree = (x, z, s) => {
-    if (nearStream(x, z, 2.2) || inLibraryGrounds(x, z) || nearLibraryPath(x, z, 2.2)) return;
-    const ground = Math.max(0, Math.abs(x - 5) - 26, -z - 20, z - 16) * 0.11;
+    if (nearStream(x, z, 2.2) || inHouse(x, z) || inLibraryGrounds(x, z) || nearLibraryPath(x, z, 2.2)) return;
+    const ground = hillOut(x, z) * 0.11;
     if (R() < 0.42) spruce.push([x, ground, z, s]);
     else plant(x, ground, z, s);
   };
@@ -280,13 +292,29 @@ function trees(scene, uniforms, quality, snowables) {
     addTree(x, z, r(0.8, 1.6));
   }
   for (let i = 0; i < 46; i += 1) addTree(r(29, 44), r(-10, 15), r(0.9, 1.5));
-  for (let i = 0; i < 30; i += 1) addTree(r(-34, -17), r(-12, 14), r(0.9, 1.5));
+  for (let i = 0; i < 30; i += 1) { const x = r(-23, -17); const z = r(-12, 14); if (!inHouse(x, z) && z > -9) addTree(x, z, r(0.9, 1.5)); }
   addTree(10.2, -8.2, 1.15);
   for (let i = 0; i < 34; i += 1) {
     const x = r(9, 30);
     const z = r(-19, -11);
     if (!nearPath(x, z, 1.8) && !nearStream(x, z, 2.2)) plant(x, 0, z, r(1.0, 1.4));
   }
+  // the wider western woods, and the two old trees at the library's left end
+  // that a hammock will hang between
+  withWest(() => {
+    for (let i = 0; i < (low ? 40 : 90); i += 1) {
+      const x = r(-70, -44);
+      const z = r(-30, 16);
+      if (!nearStream(x, z, 2.2)) addTree(x, z, r(0.9, 1.6));
+    }
+    for (let i = 0; i < (low ? 26 : 60); i += 1) {
+      const x = r(-60, -21);
+      const z = r(-30, -11);
+      if (!nearStream(x, z, 2.2)) addTree(x, z, r(0.9, 1.6));
+    }
+    giant([-39.6, -6.3, 1.05], 20);
+    giant([-39.3, -1.5, 1.0], 21);
+  });
   [...near, ...far].forEach((tree, i) => { if (placed[i].length) instances(scene, tree.geometry, MAT.bark, placed[i]); });
 
   const canopy = instances(scene, leafGeometry(), swayMaterial(std(0xffffff, { rough: 0.8, side: THREE.DoubleSide }), uniforms, 0.09), leaves);
@@ -413,7 +441,7 @@ function garden(scene, uniforms, snowables) {
 function meadow(scene, uniforms, snowables) {
   const leaves = [];
   const blooms = [];
-  for (const [x, z, s] of [[-15.5, 2, 0.9], [-13, 5.5, 0.7], [-9, 7.5, 0.55], [-2.5, 6.8, 0.6], [0.6, 4.6, 0.75], [-0.8, 8.8, 0.5], [9.5, 6.6, 0.65], [12.8, 7.4, 0.9], [19.5, 7.8, 0.8], [-16.5, -3, 1.1], [2.9, 8.2, 0.45]]) {
+  for (const [x, z, s] of [[-17.5, 7.2, 0.9], [-13, 5.5, 0.7], [-9, 7.5, 0.55], [-2.5, 6.8, 0.6], [0.6, 4.6, 0.75], [-0.8, 8.8, 0.5], [9.5, 6.6, 0.65], [12.8, 7.4, 0.9], [19.5, 7.8, 0.8], [-22.5, 8.6, 1.1], [2.9, 8.2, 0.45]]) {
     bush(leaves, blooms, x, z, s, [0xf2e6d8, 0xe9c14e, 0xc78adf, 0xe8746a]);
   }
   for (let i = 0; i < 420; i += 1) {
