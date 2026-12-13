@@ -3,7 +3,8 @@ export const WINNIPEG = { lat: 49.8951, lon: -97.1384, tz: 'America/Winnipeg' };
 
 const FORECAST = `https://api.open-meteo.com/v1/forecast?latitude=${WINNIPEG.lat}&longitude=${WINNIPEG.lon}` +
   '&current=temperature_2m,apparent_temperature,precipitation,snowfall,weather_code,cloud_cover,' +
-  'wind_speed_10m,wind_gusts_10m,visibility,is_day,snow_depth&timezone=America%2FWinnipeg';
+  'wind_speed_10m,wind_gusts_10m,visibility,is_day,snow_depth' +
+  '&hourly=snowfall,temperature_2m&past_days=7&timezone=America%2FWinnipeg';
 const AIR = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${WINNIPEG.lat}&longitude=${WINNIPEG.lon}&current=us_aqi`;
 
 export function localTime(date = new Date()) {
@@ -33,7 +34,8 @@ export function interpret(current, aqi = null) {
   const gust = num(current.wind_gusts_10m, wind);
   const visibility = num(current.visibility, 20000);
   const snowDepth = num(current.snow_depth);
-  const snowing = SNOW_CODES.includes(code);
+  const snowfall = num(current.snowfall); // cm in the last hour; the code alone misses light snow
+  const snowing = SNOW_CODES.includes(code) || snowfall > 0;
   const raining = RAIN_CODES.includes(code);
   const storm = code >= 95;
   const freezingRain = [56, 57, 66, 67].includes(code);
@@ -62,11 +64,35 @@ export function interpret(current, aqi = null) {
 
   const words = { blizzard: 'blizzard', storm: 'thunderstorm', snow: 'snowing', rain: freezingRain ? 'freezing rain' : 'raining', fog: 'foggy', cloudy: 'cloudy', clear: 'clear' };
   return {
-    temp, feels, wind, gust, visibility, snowDepth, code, aqi,
+    temp, feels, wind, gust, visibility, snowDepth, snowfall, code, aqi,
     cloud: num(current.cloud_cover), isDay: current.is_day !== 0,
     sky, alerts,
     summary: `${words[sky]}, ${Math.round(temp)}°C (feels ${Math.round(feels)}°C), wind ${Math.round(wind)} km/h`,
   };
+}
+
+// His snowpack has a memory: the model's instant snow_depth reads 0 for Winnipeg
+// even in December, so the ground keeps what actually fell and melts it back slowly.
+export function snowpackAfter(pack, weather, hours) {
+  const span = Math.max(0, Math.min(6, Number(hours) || 0));
+  let next = Math.max(0, Number(pack) || 0);
+  next += ((weather?.snowfall ?? 0) / 100) * span; // cm/h -> m
+  if ((weather?.temp ?? 0) > 0) next -= weather.temp * 0.0005 * span;
+  next *= 1 - 0.002 * span; // gentle settling
+  return Math.round(Math.max(0, Math.min(1.5, next)) * 10000) / 10000;
+}
+
+// A first guess at the pack already on the ground: the last week of hourly snowfall,
+// compacted. Only seeds a world that has no pack of its own yet.
+export function seedSnowpack(hourly) {
+  const falls = hourly?.snowfall ?? [];
+  const temps = hourly?.temperature_2m ?? [];
+  let cm = 0;
+  for (let i = 0; i < falls.length; i += 1) {
+    const fall = num(falls[i]);
+    if (fall > 0 && num(temps[i], -1) <= 1) cm += fall;
+  }
+  return Math.round(Math.min(0.4, (cm / 100) * 0.7) * 10000) / 10000;
 }
 
 export async function fetchWeather(fetchImpl = fetch) {
@@ -79,5 +105,5 @@ export async function fetchWeather(fetchImpl = fetch) {
   if (!forecast?.current) throw new Error('weather service sent no current conditions');
   let aqi = null;
   try { aqi = (await get(AIR))?.current?.us_aqi ?? null; } catch { /* air quality is optional */ }
-  return { ...interpret(forecast.current, aqi), fetchedAt: new Date().toISOString(), stale: false };
+  return { ...interpret(forecast.current, aqi), seedSnowpack: seedSnowpack(forecast.hourly), fetchedAt: new Date().toISOString(), stale: false };
 }
