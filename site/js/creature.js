@@ -222,6 +222,7 @@ export function makeCreature() {
   }
 
   // pose: 'idle' | 'walk' | 'sleep' | 'read' | 'tinker' | 'garden' | 'sit' | 'wave' | 'shiver'
+  //       | 'browse' | 'write' | 'think' | 'examine' | 'look' | 'hop' | 'stretch'
   function update(dt, t, pose, { seated = false } = {}) {
     const ease = 1 - Math.exp(-dt * 8);
     let lean = 0;
@@ -230,6 +231,7 @@ export function makeCreature() {
     let headZ = Math.sin(t * 0.53) * 0.04;
     let lids = 0;
     let bob = Math.sin(t * 2) * 0.006;
+    let glanceY = 0; // where the eyes drift while the head stays put
     let legSwing = [0, 0];
     arm(0, [-0.46, -0.16, 0.14], [-0.52, 0.1, -0.02]);
     arm(1, [0.46, -0.16, 0.14], [0.52, 0.1, -0.02]);
@@ -244,11 +246,74 @@ export function makeCreature() {
       arm(0, [-0.45, -0.14, 0.1 - s * 0.28], [-0.52, 0.1, -s * 0.12]);
       arm(1, [0.45, -0.14, 0.1 + s * 0.28], [0.52, 0.1, s * 0.12]);
     } else if (pose === 'read') {
-      headX = 0.3 + Math.sin(t * 0.8) * 0.02;
-      headY = Math.sin(t * 0.9) * 0.1;
+      // eyes travel the lines, a page turns every few seconds, and now and then something lands
+      const turn = Math.pow(Math.max(0, Math.sin(t * 0.7)), 14);
+      const aha = Math.pow(Math.max(0, Math.sin(t * 0.23 + 2)), 8);
+      headX = 0.3 + Math.sin(t * 0.8) * 0.02 - aha * 0.2 + turn * 0.04;
+      headY = Math.sin(t * 1.15) * 0.13;
       lids = 0.14;
+      glanceY = 0.08;
       arm(0, [-0.3, 0.1, 0.5], [-0.52, 0.06, 0.18]);
-      arm(1, [0.3, 0.1 + Math.max(0, Math.sin(t * 0.5) - 0.9) * 1.6, 0.5], [0.52, 0.06, 0.18]);
+      arm(1, [0.3 - turn * 0.48, 0.1 + turn * 0.2, 0.5 + turn * 0.1], [0.52, 0.06, 0.18]);
+    } else if (pose === 'browse') {
+      // scanning spines: head up and sweeping, one long arm reaching for the high shelf
+      const reach = Math.pow(Math.max(0, Math.sin(t * 0.45 + 1)), 6);
+      headX = -0.18 + Math.sin(t * 0.6) * 0.06;
+      headY = Math.sin(t * 0.5) * 0.5;
+      headZ = Math.sin(t * 0.8) * 0.08;
+      arm(0, [-0.34, -0.05, 0.42], [-0.54, 0.08, 0.14]);
+      arm(1, [0.34 + Math.sin(t * 0.5) * 0.1, 0.12 + reach * 0.5, 0.4 + reach * 0.12], [0.56, 0.18, 0.12]);
+    } else if (pose === 'write') {
+      // scribble, scribble, then up comes the head while the next line arrives
+      const thinking = (t % 7) > 5.4;
+      lean = thinking ? 0.08 : 0.26;
+      headX = thinking ? -0.05 : 0.34;
+      headY = thinking ? Math.sin(t * 0.6) * 0.2 : Math.sin(t * 0.75) * 0.16;
+      glanceY = thinking ? -0.12 : 0.08;
+      if (thinking) {
+        arm(1, [0.14, 0.3, 0.32], [0.5, 0.06, 0.18]);
+      } else {
+        arm(1, [0.18 + Math.sin(t * 7.3) * 0.035, 0.03, 0.56 + Math.cos(t * 5.1) * 0.025], [0.5, 0.12, 0.22]);
+      }
+      arm(0, [-0.26, 0.04, 0.55], [-0.52, 0.1, 0.2]);
+    } else if (pose === 'think') {
+      headX = 0.08;
+      headY = Math.sin(t * 0.3) * 0.2;
+      headZ = 0.16 + Math.sin(t * 0.4) * 0.04;
+      glanceY = -0.14;
+      bob = Math.sin(t * 0.8) * 0.01;
+      arm(1, [0.12, 0.3, 0.3], [0.5, 0.04, 0.18]);
+      arm(0, [-0.04, 0.04, 0.36], [-0.48, 0.06, 0.2]);
+    } else if (pose === 'examine') {
+      lean = 0.3;
+      headX = 0.26;
+      headY = Math.sin(t * 0.5) * 0.22;
+      headZ = Math.sin(t * 0.65) * 0.16;
+      bob = -0.03 + Math.sin(t * 1.4) * 0.008;
+      arm(0, [-0.2, 0.14 + Math.sin(t * 0.9) * 0.02, 0.56], [-0.52, 0.12, 0.22]);
+      arm(1, [0.26, 0.3 + Math.sin(t * 1.7) * 0.03, 0.44], [0.54, 0.16, 0.2]);
+    } else if (pose === 'look') {
+      headX = Math.sin(t * 0.23) * 0.12 - 0.04;
+      headY = Math.sin(t * 0.42) * 0.62;
+      headZ = Math.sin(t * 0.31) * 0.05;
+      arm(0, [-0.44, -0.14, 0.16], [-0.52, 0.1, 0.0]);
+      arm(1, [0.44, -0.14, 0.16], [0.52, 0.1, 0.0]);
+    } else if (pose === 'hop') {
+      const air = Math.abs(Math.sin(t * 6.2));
+      bob = air * 0.17;
+      legSwing = [0.45 * air, 0.45 * air];
+      headZ = Math.sin(t * 6.2) * 0.1;
+      headX = -0.12;
+      arm(0, [-0.68, 0.55 + air * 0.15, 0.2], [-0.6, 0.3, 0.08]);
+      arm(1, [0.68, 0.55 + air * 0.15, 0.2], [0.6, 0.3, 0.08]);
+    } else if (pose === 'stretch') {
+      lean = -0.09;
+      headX = -0.24;
+      headZ = Math.sin(t * 2) * 0.05;
+      bob = 0.03 + Math.sin(t * 2) * 0.012;
+      lids = 0.5;
+      arm(0, [-0.4, 0.95, 0.05], [-0.42, 0.55, 0.02]);
+      arm(1, [0.4, 0.95, 0.05], [0.42, 0.55, 0.02]);
     } else if (pose === 'tinker') {
       lean = 0.2;
       headX = 0.28;
@@ -311,12 +376,12 @@ export function makeCreature() {
       eye.upper.rotation.x += ((lids >= 1 ? Math.PI * 0.5 : -0.75 + lids * 1.6) - eye.upper.rotation.x) * Math.min(1, dt * 28);
       eye.lower.rotation.x += ((lids >= 1 ? Math.PI * 0.62 : Math.PI + 0.62) - eye.lower.rotation.x) * Math.min(1, dt * 28);
       eye.eyeball.rotation.y += (clock.gx - eye.eyeball.rotation.y) * ease;
-      eye.eyeball.rotation.x += (clock.gy - eye.eyeball.rotation.x) * ease;
+      eye.eyeball.rotation.x += ((clock.gy + glanceY) - eye.eyeball.rotation.x) * ease;
       eye.spark.visible = lids < 0.9;
     }
     drool.visible = pose === 'sleep';
     drool.scale.y = 0.8 + (Math.sin(t * 1.1) + 1) * 0.3;
-    const open = pose === 'sleep' ? 1 + Math.max(0, Math.sin(t * 1.1)) * 0.8 : pose === 'wave' ? 1.8 + Math.sin(t * 14) * 0.6 : 0.4;
+    const open = pose === 'sleep' ? 1 + Math.max(0, Math.sin(t * 1.1)) * 0.8 : pose === 'wave' || pose === 'hop' ? 1.8 + Math.sin(t * 14) * 0.6 : pose === 'stretch' ? 1.4 : 0.4;
     mouth.scale.y += (open - mouth.scale.y) * ease;
 
     for (const a of arms) {
@@ -335,7 +400,7 @@ export function makeCreature() {
         f.tip.rotation.x = -curl;
       });
     }
-    heldBook.visible = pose === 'read';
+    heldBook.visible = pose === 'read' || pose === 'browse';
     tool.visible = pose === 'tinker';
     if (tool.visible) tool.position.copy(arms[1].wrist).add(new THREE.Vector3(-0.02, -0.08, 0.05));
   }
