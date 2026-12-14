@@ -4,6 +4,13 @@ import { BOOK_COLORS } from './house.js';
 import { pot } from './outdoors.js';
 import { buildStructure } from './structures.js';
 import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js';
+import { buildGift } from './gifts.js';
+
+// where visitors' gifts live: his rug, his table, the library, the bench, the garden, the park
+const GIFT_SPOTS = [
+  [-5.9, 0, -2.5], [-11.0, 0.98, -4.35], [-28.0, 0.56, -4.2], [-30.4, 0.9, -3.15],
+  [-2.7, 0, -2.95], [5.4, 0, -1.9], [16.9, 0.6, -2.45], [-6.9, 0, -1.5],
+];
 
 const SLOTS = {
   workshop: [[-4.05, 0, -2.9], [-0.9, 0, -3.9], [-4.1, 0, -1.2], [-0.95, 0, -6.0 + 3.6]],
@@ -28,6 +35,8 @@ export function makeBelongings(scene) {
   const finds = group(scene);
   const plants = group(scene);
   const built = group(scene);
+  const gifts = group(scene);
+  let swayers = [];
   let hubs = [];
   buildCabinet(scene);
   let spinners = [];
@@ -161,6 +170,20 @@ export function makeBelongings(scene) {
     }
   }
 
+  function setGifts(list) {
+    dispose(gifts);
+    swayers = [];
+    list.slice(-12).forEach((gift, i) => {
+      const spot = GIFT_SPOTS[i % GIFT_SPOTS.length];
+      const round = Math.floor(i / GIFT_SPOTS.length);
+      const g = buildGift(gifts, gift, i + 11);
+      g.position.set(spot[0] + round * 0.45, spot[1], spot[2] + round * 0.3);
+      g.rotation.y = (i * 0.7) % (Math.PI * 2);
+      if (gift.kind === 'teddy' || gift.kind === 'critter') swayers.push(g);
+      tag(g, { kind: 'Gift', title: gift.name, body: `Left by ${gift.from}`, extra: gift.note });
+    });
+  }
+
   function set(world) {
     clickable = [];
     setStructures(world.structures ?? []);
@@ -168,11 +191,13 @@ export function makeBelongings(scene) {
     setInventions(world.inventions ?? []);
     setFinds(world.finds ?? []);
     setPlants(world.plants ?? []);
+    setGifts(world.gifts ?? []);
   }
 
   function update(t, dt) {
     for (const mesh of spinners) mesh.rotation.y += dt * 1.4;
     for (const hub of hubs) hub.rotation.z -= dt * (1.1 + Math.sin(t * 0.7) * 0.6);
+    swayers.forEach((g, i) => { g.rotation.z = Math.sin(t * 0.9 + i * 1.7) * 0.035; });
   }
 
   return { set, update, get clickable() { return clickable; } };
