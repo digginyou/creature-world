@@ -30,11 +30,19 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
     $('openDiary').setAttribute('aria-expanded', String(open));
     $('card').hidden = true;
   });
+  const closeGuestForm = () => {
+    $('guestForm').hidden = true;
+    $('openGuests').setAttribute('aria-expanded', 'false');
+  };
   $('openGuests').addEventListener('click', () => {
     const form = $('guestForm');
     form.hidden = !form.hidden;
     $('openGuests').setAttribute('aria-expanded', String(!form.hidden));
     if (!form.hidden) $('guestName').focus();
+  });
+  $('closeGuests').addEventListener('click', () => {
+    closeGuestForm();
+    $('openGuests').focus();
   });
   $('sendGuest').addEventListener('click', async () => {
     const name = $('guestName').value.trim() || 'a visitor';
@@ -78,8 +86,7 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
     if (event.key !== 'Escape') return;
     $('diary').classList.remove('open');
     $('openDiary').setAttribute('aria-expanded', 'false');
-    $('guestForm').hidden = true;
-    $('openGuests').setAttribute('aria-expanded', 'false');
+    closeGuestForm();
   });
   $('closeCard').addEventListener('click', () => { $('card').hidden = true; });
   for (const button of document.querySelectorAll('[data-tab]')) {
