@@ -30,6 +30,26 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
     $('openDiary').setAttribute('aria-expanded', String(open));
     $('card').hidden = true;
   });
+  $('openGuests').addEventListener('click', () => {
+    const form = $('guestForm');
+    form.hidden = !form.hidden;
+    $('openGuests').setAttribute('aria-expanded', String(!form.hidden));
+    if (!form.hidden) $('guestName').focus();
+  });
+  $('sendGuest').addEventListener('click', () => {
+    const name = $('guestName').value.trim() || 'a visitor';
+    const item = $('guestItem').value.trim();
+    const message = $('guestMessage').value.trim();
+    if (!item && !message) {
+      $('guestHint').textContent = 'Write him a message, or name a small gift — he cannot read blank paper. He has tried.';
+      return;
+    }
+    const title = `For Button: ${item || 'a note'}`;
+    const body = `Name: ${name}\nItem: ${item}\nMessage: ${message}\n\n<!-- Delivered by the Creature World guest book. Button reads his mail every few minutes and replies on his page. -->`;
+    const url = `https://github.com/digginyou/creature-world/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+    window.open(url, '_blank', 'noopener');
+    $('guestHint').textContent = 'GitHub will ask you to confirm the delivery. Then come back here — Button checks his mailbox every few minutes, and his reply lands in the Guests tab of his diary.';
+  });
   $('closeDiary').addEventListener('click', () => $('openDiary').click());
   $('closeCard').addEventListener('click', () => { $('card').hidden = true; });
   for (const button of document.querySelectorAll('[data-tab]')) {
@@ -77,8 +97,13 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
         ...[...world.finds].reverse().map((f) => entry(f.name, f.note, `treasure · ${when(f.at)}`)),
         ...[...world.plants].reverse().map((p) => entry(p.name, `${Math.round(p.growth)}% grown`, p.place === 'pot' ? 'windowsill' : 'garden bed')),
       ],
+      guests: () => [...(world.guestbook ?? [])].reverse().map((g) => entry(
+        g.item ? `${g.name} brought ${g.item}` : `${g.name} wrote`,
+        [g.message ? `"${g.message}"` : '', `Button: "${g.reply}"`].filter(Boolean).join(' — '),
+        when(g.at),
+      )),
     }[tab]();
-    const empty = { him: 'He is still working out who he is. Ask again after his first night.', journal: 'Nothing written yet. His first half hour is coming.', books: 'No books finished yet.', made: 'The workbench has not produced anything yet.', found: 'No treasures or plants yet.' }[tab];
+    const empty = { him: 'He is still working out who he is. Ask again after his first night.', journal: 'Nothing written yet. His first half hour is coming.', books: 'No books finished yet.', made: 'The workbench has not produced anything yet.', found: 'No treasures or plants yet.', guests: 'No visitors yet. Be the first — the gift button is up top, and he replies to everyone.' }[tab];
     $('entries').replaceChildren(...(rows.length ? rows : [el('li', 'empty', empty)]));
   }
 
