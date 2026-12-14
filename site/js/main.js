@@ -240,6 +240,8 @@ function buildThoughts() {
   if (currentPose === 'read' && book) {
     return [`${book.topic}...`, book.learned, book.joke, ...sentences, `one more page of ${book.topic}...`].filter(Boolean);
   }
+  const gift = world.gifts?.at(-1);
+  if (gift) sentences.push(gift.note, `${gift.name}... ${gift.from} has excellent taste.`);
   return sentences;
 }
 
@@ -276,6 +278,8 @@ async function load() {
       const finished = (w) => (w?.inventions ?? []).filter((i) => i.progress >= 100).length;
       const grew = prev && (next.books.length > prev.books.length || next.structures.length > prev.structures.length || finished(next) > finished(prev));
       if (grew) hopUntil = clock + 2.6;
+      const newGuest = prev && (next.guestbook?.length ?? 0) > (prev.guestbook?.length ?? 0) ? next.guestbook.at(-1) : null;
+      if (newGuest && !newGuest.declined) hopUntil = clock + 2.6;
       // ?finds=demo shows one of every kind of treasure (for looking only)
       if (params.get('finds') === 'demo') {
         const kinds = ['leaf', 'stone', 'feather', 'acorn', 'mushroom', 'button', 'crystal', 'stick', 'pinecone', 'bolt', 'shell', 'coin'];
@@ -295,7 +299,7 @@ async function load() {
       const [pStage, pProgress] = peek ? peek.split(':') : [];
       renovation.set(peek === 'done' ? { stage: 8, progress: 100, doneAt: 'preview' } : peek ? { stage: Number(pStage), progress: Number(pProgress ?? 50) } : world.reno);
       refresh();
-      ui.say(world.now.say, 9);
+      ui.say(newGuest ? newGuest.reply : world.now.say, 9);
     }
   } catch (error) {
     ui.problem(`Can't reach his world right now (${error.message}). Trying again shortly.`);
