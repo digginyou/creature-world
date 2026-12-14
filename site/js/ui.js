@@ -36,12 +36,35 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
     $('openGuests').setAttribute('aria-expanded', String(!form.hidden));
     if (!form.hidden) $('guestName').focus();
   });
-  $('sendGuest').addEventListener('click', () => {
+  $('sendGuest').addEventListener('click', async () => {
     const name = $('guestName').value.trim() || 'a visitor';
     const item = $('guestItem').value.trim();
     const message = $('guestMessage').value.trim();
     if (!item && !message) {
       $('guestHint').textContent = 'Write him a message, or name a small gift — he cannot read blank paper. He has tried.';
+      return;
+    }
+    // once the no-login mailbox proxy is deployed, delivery is one quiet POST
+    const GUEST_ENDPOINT = '';
+    if (GUEST_ENDPOINT) {
+      $('sendGuest').disabled = true;
+      $('guestHint').textContent = 'Delivering…';
+      try {
+        const res = await fetch(GUEST_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, item, message, website: $('guestWebsite').value }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'delivery failed');
+        $('guestHint').textContent = 'Delivered! Button checks his mailbox every few minutes — his reply will land in the Guests tab of his diary, and any gift will appear in his world.';
+        $('guestItem').value = '';
+        $('guestMessage').value = '';
+      } catch (error) {
+        $('guestHint').textContent = `That did not go through (${error.message}). Try again in a moment.`;
+      } finally {
+        $('sendGuest').disabled = false;
+      }
       return;
     }
     const title = `For Button: ${item || 'a note'}`;
