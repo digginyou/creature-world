@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-14T07:10:17.993Z",
- "lastDecisionAt": "2026-12-14T07:10:17.993Z",
- "ticks": 171,
+ "updatedAt": "2026-12-14T07:55:27.240Z",
+ "lastDecisionAt": "2026-12-14T07:55:27.240Z",
+ "ticks": 172,
  "name": "Button",
- "energy": 61,
+ "energy": 70,
  "weather": {
   "temp": -10.5,
   "feels": -16.1,
@@ -21,7 +21,7 @@
   "alerts": [],
   "summary": "clear, -10°C (feels -16°C), wind 13 km/h",
   "seedSnowpack": 0.0201,
-  "fetchedAt": "2026-12-14T07:45:18.798Z",
+  "fetchedAt": "2026-12-14T07:55:28.704Z",
   "stale": false
  },
  "now": {
@@ -3643,6 +3643,14 @@
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
    "weather": "clear, -11°C (feels -16°C), wind 13 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-14T07:55:27.240Z",
+   "clock": "2026-12-14 02:55",
+   "location": "home",
+   "text": "zzz... the gears are made of cheese...",
+   "weather": "clear, -10°C (feels -16°C), wind 13 km/h",
    "source": "instinct"
   }
  ],
