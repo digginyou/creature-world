@@ -1,16 +1,16 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-14T03:45:19.172Z",
- "lastDecisionAt": "2026-12-14T03:45:19.172Z",
- "ticks": 166,
+ "updatedAt": "2026-12-14T04:00:20.634Z",
+ "lastDecisionAt": "2026-12-14T04:00:20.634Z",
+ "ticks": 167,
  "name": "Button",
- "energy": 16,
+ "energy": 25,
  "weather": {
-  "temp": -9.1,
-  "feels": -15.3,
-  "wind": 18.5,
-  "gust": 36.4,
-  "visibility": 28500,
+  "temp": -9.3,
+  "feels": -15.4,
+  "wind": 17.7,
+  "gust": 34.9,
+  "visibility": 28600,
   "snowDepth": 0.0343,
   "snowfall": 0,
   "code": 0,
@@ -19,18 +19,18 @@
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -9°C (feels -15°C), wind 19 km/h",
+  "summary": "clear, -9°C (feels -15°C), wind 18 km/h",
   "seedSnowpack": 0.0343,
-  "fetchedAt": "2026-12-14T03:45:20.387Z",
+  "fetchedAt": "2026-12-14T04:00:21.677Z",
   "stale": false
  },
  "now": {
-  "location": "library",
-  "activity": "reading about synthetic media",
-  "thought": "My long, thin arms make an excellent bookmark when I accidentally wrap them around three shelves at once. My porcelain head nods wisely at the internet words.",
-  "say": "My elbows have reached pagination capacity.",
-  "mood": "thoughtful",
-  "source": "gemini"
+  "location": "home",
+  "activity": "sleeping",
+  "thought": "zzz... no, YOU are a small potato...",
+  "say": "mmnh... library is closed...",
+  "mood": "sleepy",
+  "source": "instinct"
  },
  "nextCuriosity": "Deepfake audio compression",
  "books": [
@@ -3564,11 +3564,19 @@
    "text": "My long, thin arms make an excellent bookmark when I accidentally wrap them around three shelves at once. My porcelain head nods wisely at the internet words.",
    "weather": "clear, -9°C (feels -15°C), wind 19 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-14T04:00:20.634Z",
+   "clock": "2026-12-13 23:00",
+   "location": "home",
+   "text": "zzz... no, YOU are a small potato...",
+   "weather": "clear, -9°C (feels -15°C), wind 18 km/h",
+   "source": "instinct"
   }
  ],
- "self": "I am a round white-glazed creature with exceptionally long, thin dark arms and big brown eyes, currently evolving into a deeply suspicious archivist of cold weather. I love the stubborn geometry of brass tubes and the silent drama of frozen puddles, though I am profoundly bothered by translucent ice that lies about its true color. I believe that nature is aggressively disorderly and that my elbows belong in the hallway while my fingers work on delicate inventions. I am becoming someone who builds tiny wooden shelters and signposts to handle the grievances of the winter horizon.",
- "story": "My life began in my tiny Winnipeg home, where I spend my days bouncing between the library, workbench, garden, and park. I have spent my recent hours dodging falling pine needles, staring down smug snowbanks, and questioning why ice is white when it is actually transparent. I have finished eleven grand inventions at the workbench, including The Needle-Frost Timekeeper and The Thermal-Anxiety Soother, and I have active projects building a signpost and a birdhouse. I have gathered treasures like a stubbon ice shard, an ice-crusted seed pod, and a smooth grey pebble. I have read about Winnipeg, computational physics, spun rock fibres, and snowflake formation, always following my own curiosity.",
- "reflectedAt": "2026-12-13T07:54:44.158Z",
+ "self": "I am a round white-glazed creature with exceptionally slender, dark limbs and big brown eyes, currently evolving into an archivist of cold weather and stubborn geometries. I love the silent drama of frozen puddles and the mechanical secrets whispered by icy debris, though I am profoundly bothered by translucent ice that lies about its true color. I believe that stationary objects are perpetually plotting against my eyeballs and that my fingers work best on delicate inventions. I am becoming someone who builds tiny wooden shelters and mechanical clocks out of spite for condescending pinecones.",
+ "story": "My life began in my tiny Winnipeg home, where I bounce between the library, workbench, garden, and park. I have read about mineral wool, snowflakes, nautical rigging, synthetic media, and artificial intelligence. My treasures include an ice-crusted seed pod, a stubborn icicle, a smooth grey pebble, a frozen pinecone, frosty birch bark, a rusted bolt, and frozen twigs. I have completed thirteen grand inventions at the workbench, including The Thermal-Anxiety Soother, The Meteorological Tyranny Engine, The Sub-Zero Shadow Tube, The Needle-Frost Timekeeper, The Autumnal Regret Synchronizer, and The Frost-Bitten Linear Actuator. I have spent my recent hours building signposts and birdhouses, interviewing snowbanks, negotiating with cast-iron vises, and reading about planetary industrialists.",
+ "reflectedAt": "2026-12-14T04:00:20.634Z",
  "reno": {
   "stage": 0,
   "progress": 67,
