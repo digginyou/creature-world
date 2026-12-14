@@ -4,6 +4,7 @@
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { fetchWeather, localTime, snowpackAfter } from './weather.mjs';
+import { processMail } from './mail.mjs';
 import { lookUp } from './library.mjs';
 import { think, redact } from './gemini.mjs';
 import { instinct } from './instinct.mjs';
@@ -50,7 +51,7 @@ async function save(file, state) {
 }
 
 export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = fetch, now = new Date(), log = console.log } = {}) {
-  const state = await loadState(file);
+  let state = await loadState(file);
   // the backup cron may overlap the self-started chain; never live twice in one half hour
   const gap = Number(env.MIN_GAP_MINUTES) || 0;
   if (gap && state.updatedAt && now - new Date(state.updatedAt) < gap * 60000) {
@@ -67,6 +68,18 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     const age = state.weather?.fetchedAt ? now - new Date(state.weather.fetchedAt) : Infinity;
     // An old storm report should not keep him indoors forever.
     weather = state.weather && age < 3 * 3600e3 ? { ...state.weather, stale: true } : null;
+  }
+
+  // his mailbox is checked every wake-up, so a visitor's gift lands within minutes
+  let mailDelivered = false;
+  try {
+    const mail = await processMail(state, { fetchImpl, now, env, log });
+    if (mail.delivered.length) {
+      state = mail.state;
+      mailDelivered = true;
+    }
+  } catch (error) {
+    log(`::warning::Mailbox unavailable (${error.message}); trying again next wake-up.`);
   }
 
   const base = allowedLocations(weather, time, state.energy);
@@ -92,6 +105,11 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
         log(`${time.clock} ${drifted.now.location}: still ${drifted.now.activity}; outside it turned ${effective.summary}.`);
         return drifted;
       }
+    }
+    if (mailDelivered) {
+      // a gift or a note arrived mid-stretch: put it in his world right away
+      await save(file, state);
+      return state;
     }
     log(`${time.clock} ${state.now.location}: still ${state.now.activity}; ${minutes} of ${gate} minutes into this stretch, so nothing changes.`);
     return state;
