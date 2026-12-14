@@ -4,6 +4,7 @@ import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { interpret, localTime, snowpackAfter, seedSnowpack } from '../brain/weather.mjs';
+import { parseIssue, sanitize, giftKind, giftColor, processMail } from '../brain/mail.mjs';
 import { allowedLocations, INDOORS } from '../site/js/rules.js';
 import { cleanParts, newWorld } from '../brain/state.mjs';
 import { tick } from '../brain/tick.mjs';
@@ -67,6 +68,60 @@ test('snow that fell stays on his ground after the sky clears', () => world(asyn
   assert.equal(first.weather.snowDepth, first.snowpack); // the model said 0; his ground disagrees
   const later = await tick({ file, env, now: new Date(NOON.getTime() + 45 * 60000), log: quiet, fetchImpl: fakeNet({ current: { ...calm, snow_depth: 0 }, reply: { location: 'park', thought: 'still white out' } }) });
   assert.ok(later.weather.snowDepth > 0.01, `depth ${later.weather.snowDepth}`);
+}));
+
+const mailIssue = (number, body, title = 'For Button: a small teddy bear') => ({ number, title, body, user: { login: 'maya' } });
+const mailFetch = (issues) => async (url) => {
+  if (String(url).includes('api.github.com')) return { ok: true, status: 200, json: async () => issues };
+  return { ok: true, status: 200, json: async () => ({}) };
+};
+
+test('visitor mail is parsed, cleaned, and turned into the right gift', () => {
+  const parsed = parseIssue(mailIssue(7, 'Name: Maya\nItem: a small teddy bear\nMessage: For Button, from a friend.'));
+  assert.deepEqual([parsed.name, parsed.item, parsed.message], ['Maya', 'a small teddy bear', 'For Button, from a friend.']);
+  assert.equal(parseIssue({ number: 8, title: 'Bug report', body: 'x' }), null);
+  assert.equal(sanitize('see https://spam.example now', 50), 'see now');
+  assert.equal(giftKind('a small teddy bear'), 'teddy');
+  assert.equal(giftKind('a red mug'), 'mug');
+  assert.equal(giftKind('something mysterious'), 'gift');
+  assert.equal(giftColor('a red mug', 'Maya'), '#b03a2e');
+  assert.equal(giftColor('a mug', 'Maya'), giftColor('a mug', 'Maya'));
+});
+
+test('he answers his mail, keeps the gift, and remembers the visitor', async () => {
+  const state = newWorld();
+  state.now = { location: 'home', activity: 'tidying', mood: 'calm', thought: '', say: '', source: 'instinct' };
+  const issues = [mailIssue(7, 'Name: Maya\nItem: a small teddy bear\nMessage: For Button, from a friend.')];
+  const first = await processMail(state, { fetchImpl: mailFetch(issues), now: NOON, env: {} });
+  assert.equal(first.delivered.length, 1);
+  assert.equal(first.state.gifts[0].kind, 'teddy');
+  assert.equal(first.state.gifts[0].from, 'Maya');
+  assert.match(first.state.guestbook[0].reply, /Maya/);
+  assert.equal(first.state.visitors[0].visits, 1);
+  assert.equal(first.state.journal.at(-1).source, 'mail');
+  const again = await processMail(first.state, { fetchImpl: mailFetch(issues), now: NOON, env: {} });
+  assert.equal(again.delivered.length, 0); // the same letter is never answered twice
+  const back = await processMail(first.state, { fetchImpl: mailFetch([mailIssue(9, 'Name: Maya\nItem:\nMessage: Me again!')]), now: NOON, env: {} });
+  assert.equal(back.state.visitors[0].visits, 2);
+});
+
+test('link spam gets a funny decline and no gift', async () => {
+  const state = newWorld();
+  const issues = [mailIssue(11, 'Name: Deals\nItem: a free car\nMessage: visit https://spam.example now')];
+  const result = await processMail(state, { fetchImpl: mailFetch(issues), now: NOON, env: {} });
+  assert.equal(result.state.gifts.length, 0);
+  assert.equal(result.state.guestbook[0].declined, true);
+});
+
+test('a gift arriving mid-stretch still lands in his world', () => world(async (file) => {
+  const base = fakeNet({ current: calm, reply: { location: 'home', thought: 'mail day' } });
+  const fetchImpl = async (url, options) => (String(url).includes('api.github.com')
+    ? { ok: true, status: 200, json: async () => [mailIssue(21, 'Name: Maya\nItem: a small teddy bear\nMessage: For Button.')] }
+    : base(url, options));
+  const saved = await tick({ file, env, now: NOON, log: quiet, fetchImpl });
+  assert.equal(saved.gifts.length, 1);
+  assert.equal(saved.gifts[0].kind, 'teddy');
+  assert.match(saved.guestbook[0].reply, /Maya/);
 }));
 
 test('he stays in during a blizzard even if the AI says go out', () => world(async (file) => {
