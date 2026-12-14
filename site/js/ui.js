@@ -17,6 +17,7 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
   let bubbleBox = null; // measured once per line of speech, not once per frame
   let thoughtUntil = 0;
   let thoughtBox = null;
+  let thoughtShownAt = 0;
   let tab = 'journal';
   let world = null;
 
@@ -116,6 +117,7 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
       const box = $('thoughtBubble');
       box.textContent = text;
       thoughtBox = null;
+      thoughtShownAt = performance.now();
       thoughtUntil = performance.now() + seconds * 1000;
     },
     placeThought(x, y, onScreen) {
@@ -123,10 +125,11 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
       const show = onScreen && performance.now() < thoughtUntil;
       b.classList.toggle('show', show);
       if (!show) return;
-      if (!thoughtBox) thoughtBox = { w: b.offsetWidth, h: b.offsetHeight };
-      const half = thoughtBox.w / 2 + 8;
+      // measure again while the bubble settles, so a late font swap cannot clip it
+      if (!thoughtBox || performance.now() - thoughtShownAt < 500) thoughtBox = { w: b.offsetWidth, h: b.offsetHeight };
+      const half = thoughtBox.w / 2 + 12;
       b.style.left = `${Math.max(half, Math.min(innerWidth - half, x))}px`;
-      b.style.top = `${Math.max(thoughtBox.h + 8, Math.min(innerHeight - 90, y))}px`;
+      b.style.top = `${Math.max(thoughtBox.h + 12, Math.min(innerHeight - 90, y))}px`;
     },
     placeBubble(x, y, onScreen) {
       const b = $('bubble');
