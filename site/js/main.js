@@ -439,6 +439,13 @@ function frame(now) {
     camera.position.lerpVectors(flight.fromEye, flight.eye, k);
     controls.target.lerpVectors(flight.fromLook, flight.look, k);
     if (flight.t >= 1) flight = null;
+  } else if (following && now - lastInput > 2500) {
+    // following means following: keep him framed while he walks, not just where he started
+    creature.root.getWorldPosition(head);
+    head.y += 0.85;
+    const shift = head.sub(controls.target).multiplyScalar(1 - Math.exp(-dt * 3.2));
+    camera.position.add(shift);
+    controls.target.add(shift);
   }
   controls.update();
 
