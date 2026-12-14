@@ -74,6 +74,13 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
     $('guestHint').textContent = 'GitHub will ask you to confirm the delivery. Then come back here — Button checks his mailbox every few minutes, and his reply lands in the Guests tab of his diary.';
   });
   $('closeDiary').addEventListener('click', () => $('openDiary').click());
+  addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    $('diary').classList.remove('open');
+    $('openDiary').setAttribute('aria-expanded', 'false');
+    $('guestForm').hidden = true;
+    $('openGuests').setAttribute('aria-expanded', 'false');
+  });
   $('closeCard').addEventListener('click', () => { $('card').hidden = true; });
   for (const button of document.querySelectorAll('[data-tab]')) {
     button.addEventListener('click', () => {
