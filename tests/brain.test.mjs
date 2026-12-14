@@ -79,6 +79,8 @@ const mailFetch = (issues) => async (url) => {
 test('visitor mail is parsed, cleaned, and turned into the right gift', () => {
   const parsed = parseIssue(mailIssue(7, 'Name: Maya\nItem: a small teddy bear\nMessage: For Button, from a friend.'));
   assert.deepEqual([parsed.name, parsed.item, parsed.message], ['Maya', 'a small teddy bear', 'For Button, from a friend.']);
+  const noteOnly = parseIssue(mailIssue(12, 'Name: Orion\nItem:\nMessage: Just a note, no gift.', 'For Button: a note'));
+  assert.deepEqual([noteOnly.item, noteOnly.message], ['', 'Just a note, no gift.']);
   assert.equal(parseIssue({ number: 8, title: 'Bug report', body: 'x' }), null);
   assert.equal(sanitize('see https://spam.example now', 50), 'see now');
   assert.equal(
@@ -106,8 +108,10 @@ test('he answers his mail, keeps the gift, and remembers the visitor', async () 
   assert.equal(first.state.journal.at(-1).source, 'mail');
   const again = await processMail(first.state, { fetchImpl: mailFetch(issues), now: NOON, env: {} });
   assert.equal(again.delivered.length, 0); // the same letter is never answered twice
-  const back = await processMail(first.state, { fetchImpl: mailFetch([mailIssue(9, 'Name: Maya\nItem:\nMessage: Me again!')]), now: NOON, env: {} });
+  const back = await processMail(first.state, { fetchImpl: mailFetch([mailIssue(9, 'Name: Maya\nItem:\nMessage: Me again!', 'For Button: a note')]), now: NOON, env: {} });
   assert.equal(back.state.visitors[0].visits, 2);
+  assert.equal(back.state.gifts.length, 1); // a note with no gift must not invent one from the Message line
+  assert.equal(back.state.guestbook.at(-1).item, null);
 });
 
 test('link spam gets a funny decline and no gift', async () => {

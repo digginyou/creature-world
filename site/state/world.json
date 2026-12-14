@@ -6,22 +6,22 @@
  "name": "Button",
  "energy": 16,
  "weather": {
-  "temp": -9.6,
-  "feels": -15,
-  "wind": 12.5,
-  "gust": 24.5,
-  "visibility": 28500,
+  "temp": -9.4,
+  "feels": -14.7,
+  "wind": 11.8,
+  "gust": 23.4,
+  "visibility": 27600,
   "snowDepth": 0.0343,
   "snowfall": 0,
-  "code": 1,
+  "code": 3,
   "aqi": 34,
-  "cloud": 28,
+  "cloud": 82,
   "isDay": false,
-  "sky": "clear",
+  "sky": "cloudy",
   "alerts": [],
-  "summary": "clear, -10°C (feels -15°C), wind 13 km/h",
+  "summary": "cloudy, -9°C (feels -15°C), wind 12 km/h",
   "seedSnowpack": 0.0343,
-  "fetchedAt": "2026-12-14T01:45:12.627Z",
+  "fetchedAt": "2026-12-14T01:20:18.685Z",
   "stale": false
  },
  "now": {
@@ -3465,8 +3465,7 @@
    "visits": 3,
    "items": [
     "a small brass key",
-    "a tiny paper crane",
-    "Message: Post-rotation mailbox check - confirming the new ke"
+    "a tiny paper crane"
    ]
   }
  ],
@@ -3498,7 +3497,7 @@
   {
    "name": "Orion",
    "message": "Post-rotation mailbox check - confirming the new key still opens the mailbox.",
-   "item": "Message: Post-rotation mailbox check - confirming the new ke",
+   "item": null,
    "reply": "Welcome back, Orion! I am delighted to report that your key turned the mailbox cylinder with such smooth authority that I briefly suspected it was summoning the postal fairy.",
    "at": "2026-12-14T01:20:17.867Z",
    "issue": 4
@@ -3531,15 +3530,6 @@
    "from": "Orion",
    "at": "2026-12-14T01:15:21.564Z",
    "note": "Cleared for takeoff by porcelain decree."
-  },
-  {
-   "id": "gift-4",
-   "name": "Message: Post-rotation mailbox check - confirming the new ke",
-   "kind": "gift",
-   "color": "#d97b2f",
-   "from": "Orion",
-   "at": "2026-12-14T01:20:17.867Z",
-   "note": "Tested, trusted, and definitely not used for the biscuit tin."
   }
  ],
  "processedMail": [

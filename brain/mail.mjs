@@ -84,7 +84,8 @@ export function parseIssue(issue) {
   if (!title.startsWith(MAIL_PREFIX)) return null;
   const body = String(issue.body ?? '');
   const field = (label) => {
-    const match = body.match(new RegExp(`^${label}:\\s*(.+)$`, 'im'));
+    // Same-line whitespace only: an empty "Item:" must stay empty, not swallow the Message line.
+    const match = body.match(new RegExp(`^${label}:[^\\S\\n]*(.*)$`, 'im'));
     return match ? match[1].trim() : '';
   };
   const fromTitle = title.slice(MAIL_PREFIX.length).trim();
