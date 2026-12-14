@@ -45,7 +45,7 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
       return;
     }
     // once the no-login mailbox proxy is deployed, delivery is one quiet POST
-    const GUEST_ENDPOINT = '';
+    const GUEST_ENDPOINT = 'https://creature-world-guestbook.boosttor.workers.dev';
     if (GUEST_ENDPOINT) {
       $('sendGuest').disabled = true;
       $('guestHint').textContent = 'Delivering…';
