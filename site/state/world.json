@@ -6,11 +6,11 @@
  "name": "Button",
  "energy": 19,
  "weather": {
-  "temp": -9.8,
-  "feels": -16,
-  "wind": 18.4,
-  "gust": 32.8,
-  "visibility": 26400,
+  "temp": -8.9,
+  "feels": -15.1,
+  "wind": 18.5,
+  "gust": 33.1,
+  "visibility": 29100,
   "snowDepth": 0.0343,
   "snowfall": 0,
   "code": 0,
@@ -19,9 +19,9 @@
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -10°C (feels -16°C), wind 18 km/h",
+  "summary": "clear, -9°C (feels -15°C), wind 19 km/h",
   "seedSnowpack": 0.0343,
-  "fetchedAt": "2026-12-14T03:30:14.282Z",
+  "fetchedAt": "2026-12-14T03:35:22.929Z",
   "stale": false
  },
  "now": {
