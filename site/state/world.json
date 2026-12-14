@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-14T05:35:16.599Z",
- "lastDecisionAt": "2026-12-14T05:35:16.599Z",
- "ticks": 169,
+ "updatedAt": "2026-12-14T06:25:12.557Z",
+ "lastDecisionAt": "2026-12-14T06:25:12.557Z",
+ "ticks": 170,
  "name": "Button",
- "energy": 43,
+ "energy": 52,
  "weather": {
   "temp": -10.6,
   "feels": -16.2,
@@ -21,13 +21,13 @@
   "alerts": [],
   "summary": "clear, -11°C (feels -16°C), wind 14 km/h",
   "seedSnowpack": 0.0201,
-  "fetchedAt": "2026-12-14T06:15:22.297Z",
+  "fetchedAt": "2026-12-14T06:25:13.175Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... the gears are made of cheese...",
+  "thought": "zzz... no, YOU are a small potato...",
   "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
@@ -3588,6 +3588,24 @@
    "text": "zzz... the gears are made of cheese...",
    "weather": "clear, -10°C (feels -16°C), wind 15 km/h",
    "source": "instinct"
+  },
+  {
+   "at": "2026-12-14T06:25:12.557Z",
+   "clock": "2026-12-14 01:25",
+   "location": "home",
+   "activity": "Reading his mail",
+   "thought": "A visitor asked for my greatest desire today, which caused me to contemplate the ergonomics of my mantelpiece for an hour.",
+   "text": "A visitor asked for my greatest desire today, which caused me to contemplate the ergonomics of my mantelpiece for an hour.",
+   "source": "mail",
+   "weather": "clear, -11°C (feels -16°C), wind 14 km/h"
+  },
+  {
+   "at": "2026-12-14T06:25:12.557Z",
+   "clock": "2026-12-14 01:25",
+   "location": "home",
+   "text": "zzz... no, YOU are a small potato...",
+   "weather": "clear, -11°C (feels -16°C), wind 14 km/h",
+   "source": "instinct"
   }
  ],
  "self": "I am a round white-glazed creature with exceptionally slender, dark limbs and big brown eyes, currently evolving into an archivist of cold weather and stubborn geometries. I love the silent drama of frozen puddles and the mechanical secrets whispered by icy debris, though I am profoundly bothered by translucent ice that lies about its true color. I believe that stationary objects are perpetually plotting against my eyeballs and that my fingers work best on delicate inventions. I am becoming someone who builds tiny wooden shelters and mechanical clocks out of spite for condescending pinecones.",
@@ -3647,6 +3665,13 @@
     "a small brass key",
     "a tiny paper crane"
    ]
+  },
+  {
+   "name": "a visitor",
+   "firstAt": "2026-12-14T06:25:12.557Z",
+   "lastAt": "2026-12-14T06:25:12.557Z",
+   "visits": 1,
+   "items": []
   }
  ],
  "guestbook": [
@@ -3681,6 +3706,14 @@
    "reply": "Welcome back, Orion! I am delighted to report that your key turned the mailbox cylinder with such smooth authority that I briefly suspected it was summoning the postal fairy.",
    "at": "2026-12-14T01:20:17.867Z",
    "issue": 4
+  },
+  {
+   "name": "a visitor",
+   "message": "What do you desire most?",
+   "item": null,
+   "reply": "Thank you kindly, a visitor; as a porcelain creature who is mostly torso and opinions, I mostly desire a tiny ottoman for my left heel, but your question is almost as lovely as an uncracked saltine.",
+   "at": "2026-12-14T06:25:12.557Z",
+   "issue": 5
   }
  ],
  "gifts": [
@@ -3716,7 +3749,8 @@
   1,
   2,
   3,
-  4
+  4,
+  5
  ],
  "quips": [
   "The eraser is missing again.",
