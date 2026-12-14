@@ -54,13 +54,28 @@ export function giftColor(text, seedText = '') {
   return PALETTE[hash % PALETTE.length];
 }
 
-export function sanitize(text, max) {
+function cleanText(text) {
   return String(text ?? '')
     .replace(/https?:\/\/\S+/gi, '')
     .replace(/[\u0000-\u001f\u007f]/g, ' ')
     .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, max);
+    .trim();
+}
+
+export function sanitize(text, max) {
+  return cleanText(text).slice(0, max);
+}
+
+// Generated replies should end like sentences, not like a door closing mid-word.
+export function trimToFit(text, max) {
+  const clean = cleanText(text);
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const sentenceEnd = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  if (sentenceEnd >= 80) return cut.slice(0, sentenceEnd + 1);
+  const wordEnd = cut.lastIndexOf(' ');
+  const trimmed = wordEnd > 40 ? cut.slice(0, wordEnd) : cut;
+  return `${trimmed.replace(/[,;:]+$/, '')}…`;
 }
 
 export function parseIssue(issue) {
@@ -126,9 +141,9 @@ Reply with ONLY a JSON object:
  "note": ${item ? '"one short funny line for the gift\'s display card"' : '""'}}`;
   const { reply } = await think({ key, system: MAIL_SYSTEM, prompt, fetchImpl });
   const clean = {
-    reply: sanitize(reply?.reply, 260),
-    journal: sanitize(reply?.journal, 320),
-    note: sanitize(reply?.note, 140),
+    reply: trimToFit(reply?.reply, 340),
+    journal: trimToFit(reply?.journal, 420),
+    note: trimToFit(reply?.note, 160),
   };
   if (!clean.reply || !clean.journal) throw new Error('mail reply came back empty');
   return clean;

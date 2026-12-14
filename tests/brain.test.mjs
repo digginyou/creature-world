@@ -4,7 +4,7 @@ import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { interpret, localTime, snowpackAfter, seedSnowpack } from '../brain/weather.mjs';
-import { parseIssue, sanitize, giftKind, giftColor, processMail } from '../brain/mail.mjs';
+import { parseIssue, sanitize, trimToFit, giftKind, giftColor, processMail } from '../brain/mail.mjs';
 import { allowedLocations, INDOORS } from '../site/js/rules.js';
 import { cleanParts, newWorld } from '../brain/state.mjs';
 import { tick } from '../brain/tick.mjs';
@@ -81,6 +81,11 @@ test('visitor mail is parsed, cleaned, and turned into the right gift', () => {
   assert.deepEqual([parsed.name, parsed.item, parsed.message], ['Maya', 'a small teddy bear', 'For Button, from a friend.']);
   assert.equal(parseIssue({ number: 8, title: 'Bug report', body: 'x' }), null);
   assert.equal(sanitize('see https://spam.example now', 50), 'see now');
+  assert.equal(
+    trimToFit('Thank you, Orion, for the brass key and for reaching me without requiring a single hub or git anywhere. This small brass key does not turn the lock on the biscuit tin, but I have polished it until it looks like an accessory for a very small parade.', 120),
+    'Thank you, Orion, for the brass key and for reaching me without requiring a single hub or git anywhere.',
+  );
+  assert.ok(!trimToFit('A very long sentence with no full stop keeps going and going and going and going', 40).endsWith('goin'));
   assert.equal(giftKind('a small teddy bear'), 'teddy');
   assert.equal(giftKind('a red mug'), 'mug');
   assert.equal(giftKind('something mysterious'), 'gift');
