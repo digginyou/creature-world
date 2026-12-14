@@ -32,6 +32,7 @@
 
   <div id="tools">
     <button id="openDiary" aria-expanded="false">His diary</button>
+    <button id="openGuests" aria-expanded="false">Leave him a gift</button>
     <button id="poke">Poke him</button>
     <label>Quality
       <select id="quality">
@@ -69,6 +70,16 @@
     <button data-view="park">Park</button>
   </nav>
 
+  <section id="guestForm" aria-label="Leave Button a note or a small gift" hidden>
+    <h2>Leave Button a note or a small gift</h2>
+    <p>He checks his mailbox every few minutes, puts gifts in his world, and replies. Your name and note will be public on this page.</p>
+    <label>Your name <input id="guestName" type="text" maxlength="28" autocomplete="name" placeholder="e.g. Maya"></label>
+    <label>A small gift (optional) <input id="guestItem" type="text" maxlength="60" placeholder="e.g. a small teddy bear"></label>
+    <label>Your message <textarea id="guestMessage" rows="3" maxlength="280" placeholder="Say hello. He reads everything."></textarea></label>
+    <button id="sendGuest" type="button">Deliver it to Button</button>
+    <p id="guestHint">Delivery opens GitHub to confirm (free account needed). Then watch this page — his reply lands in the Guests tab.</p>
+  </section>
+
   <aside id="diary" aria-label="His diary">
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="journal" aria-selected="true">Journal</button>
@@ -76,6 +87,7 @@
       <button role="tab" data-tab="books" aria-selected="false">Learned</button>
       <button role="tab" data-tab="made" aria-selected="false">Made</button>
       <button role="tab" data-tab="found" aria-selected="false">Found</button>
+      <button role="tab" data-tab="guests" aria-selected="false">Guests</button>
       <button id="closeDiary" aria-label="Close diary">✕</button>
     </div>
     <ul id="entries"></ul>
