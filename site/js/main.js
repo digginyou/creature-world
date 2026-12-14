@@ -520,6 +520,7 @@ addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(refresh, 5 * 60_000);
 requestAnimationFrame(frame);
 document.body.classList.add('ready');
+setTimeout(() => document.getElementById('loading')?.remove(), 900); // the candles are lit; the sign can go
 if (params.has('debug')) {
   window.__scene = scene;
   window.__camera = camera;
