@@ -12,6 +12,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write   # his mailbox: authenticated reads, and he closes letters he has answered
 
 # a code change deploys in its own queue: a scheduled wake up must never cancel it
 concurrency:
@@ -21,9 +22,8 @@ concurrency:
 jobs:
   live:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      changed: ${{ steps.remember.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -39,6 +39,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GITHUB_TOKEN: ${{ github.token }}
           # a late or doubled wake up must never make him live twice in a row
           MIN_GAP_MINUTES: '4'
           # he wakes every five minutes but only chooses a new activity this often
@@ -60,16 +61,14 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
-      # the page only needs republishing when something in it actually changed
-      - if: github.event_name == 'push' || steps.remember.outputs.changed == 'true'
+      # the page only needs republishing when something in it actually changed;
+      # a scheduled wake up republishes anyway, so a failed deploy never leaves the site stale for long
+      - if: github.event_name == 'push' || github.event_name == 'schedule' || steps.remember.outputs.changed == 'true'
         uses: actions/configure-pages@v6
-      - if: github.event_name == 'push' || steps.remember.outputs.changed == 'true'
+      - if: github.event_name == 'push' || github.event_name == 'schedule' || steps.remember.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: site
-      - id: deploy
-        if: github.event_name == 'push' || steps.remember.outputs.changed == 'true'
-        uses: actions/deploy-pages@v5
       # GitHub's cron is late or skipped when it is frequent, so each wake up
       # starts the next one itself, on the next five minute mark.
       - name: Wait for the next five minutes, then wake him again
@@ -81,3 +80,26 @@ jobs:
           next=$(( now / 300 * 300 + 300 ))
           sleep $(( next - now ))
           gh workflow run live.yml --ref main
+
+  deploy:
+    needs: live
+    if: github.event_name == 'push' || github.event_name == 'schedule' || needs.live.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    # Pages takes one deployment at a time: every deploy queues here, whichever queue the wake up came from
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy-retry.outputs.page_url }}
+    steps:
+      - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      # "Deployment failed, try again later" is a Pages hiccup, not a broken site: wait and try once more
+      - name: Wait before retrying the deploy
+        if: always() && steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: deploy-retry
+        if: always() && steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
