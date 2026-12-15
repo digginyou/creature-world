@@ -74,7 +74,7 @@ export function makeBelongings(scene) {
   function setInventions(list) {
     dispose(inventions);
     spinners = [];
-    const info = (item) => ({ kind: item.progress >= 100 ? 'Invention' : `Invention, ${item.progress}% built`, title: item.name, body: item.description, extra: item.inspiredBy?.length ? `Made from: ${item.inspiredBy.join(', ')}` : undefined });
+    const info = (item) => ({ kind: item.progress >= 100 ? 'Creation' : `Creation, ${item.progress}% built`, title: item.name, body: item.description, extra: item.inspiredBy?.length ? `Made from: ${item.inspiredBy.join(', ')}` : undefined });
     // full-size pieces stand where he built them
     const used = { workshop: [], garden: [], park: [] };
     for (const item of list) used[item.zone]?.push(item);
@@ -202,8 +202,8 @@ export function makeBelongings(scene) {
       // the contact sits on the front-top of the piece, facing him and the
       // bench camera, so the tool's landing spot is never hidden behind it
       contact = new THREE.Vector3(BENCH_POS[0] + 0.06, BENCH_POS[1] + Math.max(builtInv.top, 0.12) * 0.8, BENCH_POS[2] + 0.16);
-      tool = toolForProgress(invention.progress, 'invention');
-      tag(holder, { kind: `Invention, ${invention.progress}% built`, title: invention.name, body: invention.description });
+      tool = toolForProgress(invention.progress, invention.kind ?? 'creation');
+      tag(holder, { kind: `Creation, ${invention.progress}% built`, title: invention.name, body: invention.description });
     } else if (project) {
       buildStructurePartial(holder, { kind: project.builds, name: project.name }, (project.progress ?? 0) / 100, { pos: [0, 0, 0], ry: 0, scale: 0.2 });
       contact = new THREE.Vector3(BENCH_POS[0] + 0.05, BENCH_POS[1] + 0.24, BENCH_POS[2] + 0.15);

@@ -44,8 +44,11 @@ test('the tool matches the stage of work', () => {
   assert.equal(toolForProgress(77), 'saw');
   assert.equal(toolForProgress(78), 'brush');
   assert.equal(toolForProgress(100), 'brush');
-  assert.equal(toolForProgress(30, 'invention'), 'driver');
-  assert.equal(toolForProgress(70, 'invention'), 'brush');
+  assert.equal(toolForProgress(30, 'stool'), 'saw');
+  assert.equal(toolForProgress(60, 'stool'), 'hammer');
+  assert.equal(toolForProgress(90, 'stool'), 'brush');
+  assert.equal(toolForProgress(30, 'clock'), 'driver');
+  assert.equal(toolForProgress(80, 'clock'), 'brush');
 });
 
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);

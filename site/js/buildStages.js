@@ -41,7 +41,10 @@ export function birdhouseStage(f) {
 // brush the finish. Inventions are clockwork: driver, then a soft brush.
 export function toolForProgress(progress, kind = 'project') {
   const p = Math.min(100, Math.max(0, Number(progress) || 0));
-  if (kind === 'invention') return p < 55 ? 'driver' : 'brush';
+  // creations are carpentry and craft: saw to cut, hammer to join, brush to
+  // finish; a clock keeps the driver for its small screws
+  if (kind === 'clock') return p < 75 ? 'driver' : 'brush';
+  if (kind !== 'project') return p < 40 ? 'saw' : p < 78 ? 'hammer' : 'brush';
   if (p < 40) return 'hammer';
   if (p < 78) return 'saw';
   return 'brush';

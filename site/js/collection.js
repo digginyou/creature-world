@@ -78,20 +78,48 @@ let brassHardware;
 const hardwareMaterial = () => (brassHardware ??= new THREE.MeshStandardMaterial({ color: 0xc9a455, roughness: 0.28, metalness: 1, envMapIntensity: 7, emissive: 0x2a1c08 }));
 
 // ---------------------------------------------------------------- identity
-// What the machine is, read from its name: boots get soles and laces, a
-// timekeeper gets a face with hands, an indicator gets a dial with a needle.
-// Keyed on name words, laid over the existing parts so every invention reads
-// as the thing it claims to be. Unknown names fall back to a crafted machine:
-// dial, pipe and gear (the parts hardware already adds a lever).
+// What the thing is, read from its kind and name: a stool gets legs and a
+// stretcher ring, a teapot gets a spout and a handle, a lamp gets a shade
+// and a lit bulb. Keyed on the creation kind the brain recorded, then on
+// name words, laid over the existing parts so every creation reads as the
+// thing it claims to be. The odd-era families below stay harmless: nothing
+// matches them since the wipe. Unknown crafts fall back to honest trim:
+// a base, peg joints and brass screws.
+
+// realistic kinds the brain now makes (mirrors CREATION_KINDS in brain/state.mjs)
+const REALISTIC_KINDS = new Set(['stool', 'chair', 'table', 'lamp', 'teapot', 'mug', 'planter', 'basket', 'shelf', 'toolbox', 'storage box', 'vase', 'clock', 'bird feeder', 'carved figure', 'framed picture', 'plant stand', 'candle holder', 'bookend', 'hook rail']);
+
+const REALISTIC_FAMILIES = [
+  ['stool', /\bstool\b/],
+  ['chair', /\bchair\b/],
+  ['plant stand', /\bplant stand\b/],
+  ['table', /\btable\b/],
+  ['teapot', /\bteapot\b/],
+  ['mug', /\bmug|cup\b/],
+  ['planter', /\bplanter|flowerpot|plant pot\b/],
+  ['basket', /\bbasket\b/],
+  ['shelf', /\bshelf|shelves\b/],
+  ['toolbox', /\btoolbox\b/],
+  ['storage box', /\bstorage box|keepsake box|trinket box|\bbox\b/],
+  ['vase', /\bvase\b/],
+  ['bird feeder', /\bbird ?feeder\b/],
+  ['carved figure', /\bcarved|figure|statue|carving\b/],
+  ['framed picture', /\bframed picture|picture frame|painting\b/],
+  ['candle holder', /\bcandle ?holder|candlestick\b/],
+  ['bookend', /\bbookend\b/],
+  ['hook rail', /\bhook rail|coat hook\b/],
+  ['lamp', /\blamp|lantern\b/],
+  ['clock', /\bclock\b/],
+];
 
 const IDENTITY_FAMILIES = [
   ['footwear', /boot|slipper|shoe|sandal/],
-  ['clock', /timekeeper|clock|chronometer|watch/],
+  ['clock', /timekeeper|chronometer|watch/],
   ['gauge', /indicator|meter|gauge|barometer|thermometer/],
   ['engine', /engine|motor|turbine/],
   ['anchor', /anchor/],
   ['gavel', /magistrate|judge|court|verdict|gavel/],
-  ['lamp', /soother|lamp|lantern|warmer|heater/],
+  ['lamp', /soother|warmer|heater/],
   ['telescope', /tube|scope|telescope|spyglass/],
   ['actuator', /actuator|piston|ram|press/],
   ['trapper', /trapper|trap|cage|net|snare/],
@@ -100,10 +128,12 @@ const IDENTITY_FAMILIES = [
   ['lock', /subjugator|lock|chain|warden|jailer/],
 ];
 
-function identityFor(name) {
-  const n = String(name ?? '').toLowerCase();
+function identityFor(item) {
+  if (item?.kind && REALISTIC_KINDS.has(item.kind)) return item.kind;
+  const n = String(item?.name ?? '').toLowerCase();
+  for (const [family, re] of REALISTIC_FAMILIES) if (re.test(n)) return family;
   for (const [family, re] of IDENTITY_FAMILIES) if (re.test(n)) return family;
-  return 'machine';
+  return 'craft';
 }
 
 const dialFaces = {};
@@ -182,8 +212,250 @@ function addPipe(parent, pts, r, material) {
   return own(add(parent, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 24, r, 8), material, [0, 0, 0]));
 }
 
+// the material his parts mostly chose, so the identity details match his build
+function craftMaterial(item) {
+  const parts = (item.parts ?? []).filter(Boolean);
+  const counts = {};
+  for (const p of parts) counts[p.material] = (counts[p.material] ?? 0) + 1;
+  const main = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'wood';
+  const c = new THREE.Color(parts.find((p) => p.material === main)?.color ?? '#8a6a45');
+  if (main === 'wood') return std(c, { map: TEX.wood, rough: 0.55, bump: 1.2 });
+  if (main === 'cloth') return std(c, { map: TEX.weave, rough: 1, bump: 1.5 });
+  if (main === 'brass') return brassMat();
+  if (main === 'iron') return MAT.iron;
+  if (main === 'glass') return new THREE.MeshStandardMaterial({ color: c.clone().lerp(new THREE.Color(0xffffff), 0.3), roughness: 0.08, transparent: true, opacity: 0.55, envMapIntensity: 8 });
+  if (main === 'paint') return std(c, { rough: 0.35 });
+  return std(c, { rough: 0.6 });
+}
+
+// Real things he can use or display, built to read at a glance: the seat and
+// legs of a stool, the spout and handle of a teapot, the shade of a lamp.
+function addRealisticIdentity(id, family, item, b) {
+  const { top, centerX } = b;
+  const name = String(item.name ?? '').toLowerCase();
+  const W = Math.min(Math.max(b.width, 0.26), 0.8);
+  const H = Math.max(top, 0.16);
+  const mat = craftMaterial(item);
+  const wood = std(0x9a6a38, { map: TEX.wood, rough: 0.55, bump: 1.2 });
+  const green = std(0x4a7c43, { rough: 0.8 });
+  const legs = (n, r, seatY, spread, legMat = mat) => {
+    for (let i = 0; i < n; i += 1) {
+      const a = (i / n) * Math.PI * 2 + Math.PI / 4;
+      const x = centerX + Math.cos(a) * spread;
+      const z = Math.sin(a) * spread;
+      const leg = own(cyl(id, r, r * 1.15, seatY, legMat, [x, seatY / 2, z], undefined, 10));
+      leg.rotation.set(Math.sin(a) * 0.1, 0, -Math.cos(a) * 0.1);
+    }
+  };
+
+  if (family === 'stool' || family === 'plant stand') {
+    const three = /three|3/.test(name) || family === 'plant stand';
+    const seatR = family === 'plant stand' ? W * 0.36 : W * 0.5;
+    own(cyl(id, seatR, seatR * 0.94, 0.035, mat, [centerX, H - 0.018, 0], undefined, 24));
+    own(torus(id, seatR * 0.98, 0.008, wood, [centerX, H - 0.035, 0], [Math.PI / 2, 0, 0]));
+    legs(three ? 3 : 4, 0.016, H - 0.03, seatR * 0.72);
+    own(torus(id, seatR * 0.78, 0.007, wood, [centerX, H * (family === 'plant stand' ? 0.5 : 0.35), 0], [Math.PI / 2, 0, 0]));
+    if (family === 'plant stand') own(cyl(id, seatR * 0.5, seatR * 0.38, 0.07, MAT.terracotta, [centerX, H + 0.035, 0], undefined, 14));
+    return;
+  }
+  if (family === 'chair') {
+    const seatY = H * 0.52;
+    own(add(id, new RoundedBoxGeometry(W * 0.92, 0.035, W * 0.8, 2, 0.012), mat, [centerX, seatY, 0]));
+    legs(4, 0.015, seatY, W * 0.36);
+    for (const s of [-1, 1]) own(cyl(id, 0.014, 0.016, H - seatY, mat, [centerX + s * W * 0.38, (H + seatY) / 2, -W * 0.36], undefined, 10));
+    own(add(id, new THREE.BoxGeometry(W * 0.84, 0.05, 0.02), mat, [centerX, H - 0.03, -W * 0.36]));
+    own(add(id, new THREE.BoxGeometry(W * 0.84, 0.035, 0.018), mat, [centerX, seatY + (H - seatY) * 0.45, -W * 0.36]));
+    own(add(id, new RoundedBoxGeometry(W * 0.7, 0.03, W * 0.6, 2, 0.012), std(0x7a4a5a, { map: TEX.weave, rough: 1 }), [centerX, seatY + 0.032, 0]));
+    return;
+  }
+  if (family === 'table') {
+    own(add(id, new RoundedBoxGeometry(W, 0.035, W * 0.72, 2, 0.012), mat, [centerX, H - 0.018, 0]));
+    legs(4, 0.017, H - 0.03, W * 0.4);
+    own(add(id, new THREE.BoxGeometry(W * 0.8, 0.02, W * 0.55), wood, [centerX, H * 0.24, 0]));
+    own(add(id, new RoundedBoxGeometry(0.09, 0.025, 0.065, 2, 0.006), std(0x38432f, { map: TEX.spine, rough: 0.7 }), [centerX - W * 0.2, H + 0.012, 0], [0, 0.3, 0]));
+    return;
+  }
+  if (family === 'lamp') {
+    own(cyl(id, W * 0.3, W * 0.34, 0.025, brassMat(), [centerX, 0.013, 0], undefined, 20));
+    own(cyl(id, 0.013, 0.016, H * 0.68, brassMat(), [centerX, H * 0.36, 0], undefined, 10));
+    const shade = own(add(id, new THREE.CylinderGeometry(W * 0.3, W * 0.44, H * 0.34, 20, 1, true), std(0xf0e2c4, { map: TEX.weave, rough: 0.9, side: THREE.DoubleSide, emissive: 0xffc070, emissiveIntensity: 0.35 }), [centerX, H * 0.84, 0]));
+    shade.castShadow = false;
+    const bulb = own(ball(id, 0.032, new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 2.4, 1.2) }), [centerX, H * 0.78, 0], undefined, 12));
+    bulb.castShadow = false;
+    glow(id, 0.6, [centerX, H * 0.8, 0], 0xffc070, 0.5);
+    return;
+  }
+  if (family === 'teapot') {
+    const r = W * 0.42;
+    const body = own(ball(id, r, mat, [centerX, H * 0.44, 0], [1, 0.82, 1], 24));
+    body.castShadow = true;
+    own(cyl(id, r * 0.55, r * 0.62, 0.02, mat, [centerX, 0.012, 0], undefined, 20));
+    const spout = own(add(id, new THREE.ConeGeometry(r * 0.3, r * 1.1, 12), mat, [centerX + r * 1.05, H * 0.55, 0], [0, 0, -0.8]));
+    spout.castShadow = true;
+    own(torus(id, r * 0.52, r * 0.11, mat, [centerX - r * 1.05, H * 0.5, 0], [0, 0, 0.2]));
+    own(cyl(id, r * 0.5, r * 0.58, 0.025, mat, [centerX, H * 0.44 + r * 0.82, 0], undefined, 18));
+    own(ball(id, r * 0.16, wood, [centerX, H * 0.44 + r * 0.98, 0], undefined, 12));
+    return;
+  }
+  if (family === 'mug') {
+    const r = W * 0.3;
+    own(cyl(id, r * 1.5, r * 1.5, 0.014, std(0xe8e2d4, { rough: 0.4 }), [centerX, 0.007, 0], undefined, 22));
+    own(cyl(id, r, r * 0.88, H * 0.72, mat, [centerX, H * 0.38, 0], undefined, 22));
+    own(cyl(id, r * 0.88, r * 0.88, 0.012, std(0x3a2415, { rough: 0.25 }), [centerX, H * 0.72, 0], undefined, 22));
+    own(torus(id, r * 0.55, r * 0.13, mat, [centerX + r * 1.1, H * 0.4, 0]));
+    return;
+  }
+  if (family === 'planter') {
+    const potH = H * 0.5;
+    own(cyl(id, W * 0.42, W * 0.3, potH, MAT.terracotta, [centerX, potH / 2, 0], undefined, 20));
+    own(torus(id, W * 0.42, 0.014, MAT.terracotta, [centerX, potH, 0], [Math.PI / 2, 0, 0]));
+    own(cyl(id, W * 0.38, W * 0.38, 0.015, MAT.soil, [centerX, potH - 0.005, 0], undefined, 20));
+    for (let i = 0; i < 7; i += 1) {
+      const a = (i / 7) * Math.PI * 2;
+      const leaf = own(ball(id, 0.055 + (i % 3) * 0.012, green, [centerX + Math.cos(a) * W * 0.2, potH + 0.07 + (i % 3) * 0.04, Math.sin(a) * W * 0.2], [1.3, 0.4, 0.7], 10));
+      leaf.rotation.set(0.3, -a, 0.4);
+    }
+    own(ball(id, 0.06, green, [centerX, potH + 0.13, 0], [1, 0.8, 1], 12));
+    return;
+  }
+  if (family === 'basket') {
+    const bh = H * 0.55;
+    own(cyl(id, W * 0.46, W * 0.33, bh, std(0xb89a62, { map: TEX.weave, rough: 1, bump: 2 }), [centerX, bh / 2, 0], undefined, 20));
+    own(torus(id, W * 0.46, 0.013, wood, [centerX, bh, 0], [Math.PI / 2, 0, 0]));
+    own(torus(id, W * 0.4, 0.011, wood, [centerX, bh + W * 0.16, 0], [0, 0, 0]));
+    own(ball(id, 0.05, std(0xb03a2e, { rough: 0.5 }), [centerX - 0.06, bh + 0.02, 0.03], undefined, 12));
+    own(ball(id, 0.045, std(0xd97b2f, { rough: 0.5 }), [centerX + 0.05, bh + 0.015, -0.02], undefined, 12));
+    own(ball(id, 0.04, std(0xe3b83c, { rough: 0.5 }), [centerX + 0.01, bh + 0.03, 0.07], undefined, 12));
+    return;
+  }
+  if (family === 'shelf') {
+    for (const s of [-1, 1]) own(add(id, new THREE.BoxGeometry(0.025, H, W * 0.5), mat, [centerX + s * W * 0.46, H / 2, 0]));
+    for (let i = 0; i < 3; i += 1) {
+      const y = 0.03 + (i / 2) * (H - 0.06);
+      own(add(id, new THREE.BoxGeometry(W * 0.92, 0.022, W * 0.5), mat, [centerX, y, 0]));
+    }
+    const bookCols = [0x6d3326, 0x38432f, 0x3f6a9a];
+    bookCols.forEach((c, i) => own(add(id, new RoundedBoxGeometry(0.035, 0.11, 0.09, 2, 0.005), std(c, { map: TEX.spine, rough: 0.7 }), [centerX - W * 0.3 + i * 0.045, H * 0.52 + 0.065, 0], [0, 0, i === 2 ? 0.18 : 0])));
+    own(cyl(id, 0.035, 0.028, 0.07, MAT.terracotta, [centerX + W * 0.28, H - 0.0 + 0.0, 0], undefined, 12));
+    return;
+  }
+  if (family === 'toolbox' || family === 'storage box') {
+    const bh = H * 0.52;
+    own(add(id, new RoundedBoxGeometry(W, bh, W * 0.58, 2, 0.015), mat, [centerX, bh / 2, 0]));
+    own(add(id, new RoundedBoxGeometry(W * 1.04, 0.045, W * 0.62, 2, 0.015), mat, [centerX, bh + 0.022, 0]));
+    if (family === 'toolbox') {
+      own(torus(id, W * 0.22, 0.012, wood, [centerX, bh + 0.09, 0]));
+      for (const s of [-1, 1]) own(cyl(id, 0.01, 0.01, 0.05, wood, [centerX + s * W * 0.22, bh + 0.05, 0], undefined, 8));
+    } else {
+      for (const s of [-1, 1]) own(torus(id, 0.035, 0.008, brassMat(), [centerX + s * (W / 2 + 0.01), bh * 0.6, 0], [0, Math.PI / 2, 0]));
+    }
+    own(add(id, new THREE.BoxGeometry(0.05, 0.06, 0.012), brassMat(), [centerX, bh - 0.01, W * 0.3]));
+    own(ball(id, 0.011, MAT.iron, [centerX, bh - 0.01, W * 0.31], undefined, 8));
+    return;
+  }
+  if (family === 'vase') {
+    const profile = [[0, 0], [0.3, 0], [0.44, 0.08], [0.5, 0.3], [0.42, 0.55], [0.24, 0.78], [0.2, 0.9], [0.27, 1]].map(([x, y]) => [x * W, y * H]);
+    own(add(id, lathe(profile, 28), mat, [centerX, 0, 0]));
+    for (let i = 0; i < 3; i += 1) {
+      const a = i * 2.2;
+      own(cyl(id, 0.004, 0.005, 0.16, green, [centerX + Math.cos(a) * 0.03, H + 0.06, Math.sin(a) * 0.03], [Math.sin(a) * 0.25, 0, -Math.cos(a) * 0.25], 6));
+      own(ball(id, 0.028, std([0xd98aa6, 0xe3b83c, 0xb03a2e][i], { rough: 0.55 }), [centerX + Math.cos(a) * 0.07, H + 0.15, Math.sin(a) * 0.07], [1, 0.8, 1], 10));
+    }
+    return;
+  }
+  if (family === 'bird feeder') {
+    own(cyl(id, 0.02, 0.025, H * 0.4, wood, [centerX, H * 0.2, 0], undefined, 10));
+    own(add(id, new RoundedBoxGeometry(W * 0.62, H * 0.42, W * 0.5, 2, 0.015), mat, [centerX, H * 0.62, 0]));
+    for (const s of [-1, 1]) own(add(id, new THREE.BoxGeometry(W * 0.44, 0.02, W * 0.6), wood, [centerX + s * W * 0.19, H * 0.9, 0], [0, 0, s * -0.55]));
+    own(add(id, new THREE.BoxGeometry(W * 0.7, 0.02, W * 0.34), wood, [centerX, H * 0.42, W * 0.3]));
+    own(cyl(id, 0.008, 0.008, W * 0.5, wood, [centerX, H * 0.5, W * 0.38], [0, 0, Math.PI / 2], 8));
+    own(cyl(id, 0.045, 0.045, 0.012, std(0x14100a, { rough: 0.9 }), [centerX, H * 0.66, W * 0.26], [Math.PI / 2, 0, 0], 14));
+    for (let i = 0; i < 5; i += 1) own(ball(id, 0.008, std(0xe3b83c, { rough: 0.8 }), [centerX - 0.06 + i * 0.03, H * 0.435, W * 0.3], undefined, 6));
+    return;
+  }
+  if (family === 'carved figure') {
+    own(cyl(id, W * 0.42, W * 0.46, 0.025, wood, [centerX, 0.013, 0], undefined, 20));
+    own(ball(id, W * 0.34, mat, [centerX, H * 0.42, 0], [1, 1.15, 0.9], 20));
+    own(ball(id, W * 0.24, mat, [centerX, H * 0.82, 0.02], [1, 0.95, 0.95], 18));
+    const bird = /bird|owl|duck|penguin/.test(name);
+    for (const s of [-1, 1]) {
+      if (bird) own(ball(id, 0.012, std(0x17100a, { rough: 0.3 }), [centerX + s * W * 0.09, H * 0.86, W * 0.2], undefined, 8));
+      else own(add(id, new THREE.ConeGeometry(0.02, 0.05, 8), mat, [centerX + s * W * 0.14, H * 1.02, 0], [0, 0, s * -0.25]));
+    }
+    if (bird) own(add(id, new THREE.ConeGeometry(0.016, 0.045, 8), std(0xd98a2f, { rough: 0.5 }), [centerX, H * 0.8, W * 0.24], [Math.PI / 2, 0, 0]));
+    else own(ball(id, 0.016, std(0x2e2118, { rough: 0.4 }), [centerX, H * 0.8, W * 0.22], [1.2, 0.8, 0.6], 10));
+    own(add(id, new THREE.ConeGeometry(0.025, 0.08, 8), mat, [centerX, H * 0.35, -W * 0.3], [-0.7, 0, 0]));
+    return;
+  }
+  if (family === 'framed picture') {
+    const fw = W * 0.9;
+    const fh = H * 0.82;
+    const cy = fh / 2 + 0.02;
+    const frame = group(id, [centerX, cy, 0]);
+    frame.rotation.x = -0.1;
+    for (const [x, y, w, h] of [[0, fh / 2, fw, 0.035], [0, -fh / 2, fw, 0.035], [-fw / 2, 0, 0.035, fh], [fw / 2, 0, 0.035, fh]]) {
+      own(add(frame, new THREE.BoxGeometry(w, h, 0.025), wood, [x, y, 0]));
+    }
+    const art = canvasTexture(160, 120, (cx, w, h) => {
+      const sky = cx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#a8c8e0'); sky.addColorStop(0.6, '#e8d9b0'); sky.addColorStop(1, '#7a9a5a');
+      cx.fillStyle = sky; cx.fillRect(0, 0, w, h);
+      cx.fillStyle = '#f4e2a0'; cx.beginPath(); cx.arc(w * 0.74, h * 0.28, 12, 0, Math.PI * 2); cx.fill();
+      cx.fillStyle = '#5a7c43'; cx.beginPath(); cx.moveTo(0, h); cx.lineTo(w * 0.42, h * 0.55); cx.lineTo(w * 0.72, h); cx.fill();
+      cx.fillStyle = '#8a5a33'; cx.fillRect(w * 0.56, h * 0.62, 18, 13);
+    });
+    const pic = own(add(frame, new THREE.PlaneGeometry(fw - 0.05, fh - 0.05), std(0xffffff, { map: art, rough: 0.6 }), [0, 0, 0.014], undefined, false));
+    pic.castShadow = false;
+    own(add(id, new THREE.BoxGeometry(0.02, fh * 0.7, 0.015), wood, [centerX, fh * 0.3, -0.09], [0.5, 0, 0]));
+    return;
+  }
+  if (family === 'candle holder') {
+    own(cyl(id, W * 0.36, W * 0.42, 0.022, brassMat(), [centerX, 0.011, 0], undefined, 20));
+    own(cyl(id, 0.012, 0.018, H * 0.4, brassMat(), [centerX, H * 0.22, 0], undefined, 10));
+    own(cyl(id, W * 0.2, W * 0.16, 0.035, brassMat(), [centerX, H * 0.44, 0], undefined, 16));
+    own(cyl(id, W * 0.15, W * 0.15, H * 0.42, std(0xf0e6d0, { rough: 0.6 }), [centerX, H * 0.66, 0], undefined, 16));
+    const flame = own(ball(id, 0.016, new THREE.MeshBasicMaterial({ color: new THREE.Color(3.4, 2.2, 0.9) }), [centerX, H * 0.92, 0], [0.7, 1.5, 0.7], 10));
+    flame.castShadow = false;
+    glow(id, 0.45, [centerX, H * 0.92, 0], 0xffb85a, 0.45);
+    return;
+  }
+  if (family === 'bookend') {
+    own(add(id, new THREE.BoxGeometry(W * 0.75, 0.02, W * 0.55), mat, [centerX, 0.01, 0]));
+    own(add(id, new THREE.BoxGeometry(0.022, H * 0.85, W * 0.55), mat, [centerX - W * 0.36, H * 0.44, 0]));
+    own(ball(id, 0.03, brassMat(), [centerX - W * 0.36, H * 0.55, 0], [0.5, 1, 1], 10));
+    const cols = [0x6d3326, 0x3f6a9a, 0x38432f];
+    cols.forEach((c, i) => own(add(id, new RoundedBoxGeometry(0.04, H * 0.7, W * 0.42, 2, 0.006), std(c, { map: TEX.spine, rough: 0.7 }), [centerX - W * 0.28 + i * 0.05, H * 0.37, 0], [0, 0, i === 2 ? -0.16 : 0])));
+    return;
+  }
+  if (family === 'hook rail') {
+    for (const s of [-1, 1]) own(add(id, new THREE.BoxGeometry(0.03, H * 0.62, 0.03), wood, [centerX + s * W * 0.42, H * 0.31, -0.03]));
+    own(add(id, new RoundedBoxGeometry(W, H * 0.3, 0.03, 2, 0.01), mat, [centerX, H * 0.66, 0]));
+    for (let i = -1; i <= 1; i += 1) {
+      own(torus(id, 0.028, 0.007, brassMat(), [centerX + i * W * 0.3, H * 0.52, 0.03], [0.4, 0, 0]));
+      own(ball(id, 0.011, brassMat(), [centerX + i * W * 0.3, H * 0.55, 0.055], undefined, 8));
+    }
+    return;
+  }
+  if (family === 'clock') {
+    const r = Math.min(W * 0.42, H * 0.42);
+    const cy = H * 0.62;
+    own(add(id, new THREE.BoxGeometry(r * 2.2, H * 0.9, 0.05), mat, [centerX, H * 0.45, -0.03]));
+    addDial(id, r, [centerX, cy, 0.01], 'clock');
+    own(cyl(id, 0.006, 0.006, H * 0.3, brassMat(), [centerX, H * 0.3, 0.005], undefined, 8));
+    own(cyl(id, 0.03, 0.03, 0.01, brassMat(), [centerX, H * 0.15, 0.005], [Math.PI / 2, 0, 0], 16));
+    own(add(id, new THREE.BoxGeometry(r * 2.4, 0.025, 0.09), mat, [centerX, 0.013, 0]));
+    return;
+  }
+  // craft: honest trim for a handmade thing — a base, peg joints, brass screws
+  own(cyl(id, W * 0.48, W * 0.52, 0.022, wood, [centerX, 0.011, 0], undefined, 22));
+  for (const [x, z] of [[-0.32, 0.2], [0.32, 0.2], [-0.32, -0.2], [0.32, -0.2]]) {
+    own(cyl(id, 0.009, 0.009, 0.05, wood, [centerX + x * W, 0.045, z * W], undefined, 8));
+  }
+  for (const s of [-1, 1]) own(cyl(id, 0.008, 0.008, 0.006, brassMat(), [centerX + s * W * 0.3, H * 0.5, b.frontZ + 0.02], [Math.PI / 2, 0, 0], 10));
+}
+
 function addIdentity(body, item, b, spinners, shownCount) {
-  const family = identityFor(item.name);
+  const family = identityFor(item);
   const name = String(item.name ?? '').toLowerCase();
   const id = group(body);
   id.userData.identity = family;
@@ -194,9 +466,21 @@ function addIdentity(body, item, b, spinners, shownCount) {
   const strut = (x, y, z0, z1) => own(add(id, new THREE.BoxGeometry(0.028, 0.028, Math.max(z1 - z0, 0.02)), MAT.iron, [x, y, (z0 + z1) / 2]));
 
   if (shownCount <= 1) {
+    if (REALISTIC_KINDS.has(family) || family === 'craft') {
+      // barely started: the materials are ready, boards leaning, nails waiting
+      own(add(id, new THREE.BoxGeometry(0.3, 0.018, 0.09), MAT.wood, [centerX - 0.04, 0.045, front - 0.06], [0, 0.3, 0.45]));
+      own(add(id, new THREE.BoxGeometry(0.26, 0.018, 0.08), MAT.wood, [centerX + 0.05, 0.03, front - 0.04], [0, -0.2, 0.35]));
+      for (let i = 0; i < 3; i += 1) own(cyl(id, 0.003, 0.003, 0.035, MAT.iron, [centerX + 0.1 + i * 0.02, 0.012, front + 0.02], [Math.PI / 2, 0, i * 0.4], 6));
+      return;
+    }
     // barely started: one gear and a dial stub on the single part, promise of a machine
     addGear(id, 0.05, [centerX + 0.05, top + 0.01, 0.02], brassMat(), [0.4, 0, 0.3]);
     addDial(id, 0.045, [centerX - 0.04, top * 0.6, front], 'gauge', -0.9);
+    return;
+  }
+
+  if (REALISTIC_KINDS.has(family) || family === 'craft') {
+    addRealisticIdentity(id, family, item, b);
     return;
   }
 
@@ -450,12 +734,8 @@ function addIdentity(body, item, b, spinners, shownCount) {
     return;
   }
 
-  // machine: the honest generic — a dial that means something, a pipe, a gear
-  const cy = Math.min(top * 0.6, top - dialR * 0.3);
-  strut(centerX, cy, 0, front);
-  addDial(id, dialR, [centerX, cy, front + dialR * 0.1], 'gauge', -0.4);
-  addGear(id, 0.06, [centerX + width * 0.32, Math.max(height * 0.35, 0.07), front - 0.01], brassMat());
-  addPipe(id, [[centerX - width * 0.3, top - 0.03, 0], [centerX - width * 0.42, top + 0.04, -0.02], [centerX - width * 0.4, 0.04, -0.05]], 0.01, MAT.copper);
+  // anything unrecognised gets the honest craft trim
+  addRealisticIdentity(id, 'craft', item, b);
 }
 
 // One invention on a velvet plinth. Returns { root, spinners, height }.
