@@ -79,7 +79,7 @@ jobs:
           now=$(date +%s)
           next=$(( now / 300 * 300 + 300 ))
           sleep $(( next - now ))
-      # one failed dispatch must not break the wake chain: retry before giving up
+         # one failed dispatch must not break the wake chain: retry before giving up
           for attempt in 1 2 3; do
             if gh workflow run live.yml --ref main; then
               echo "Next wake dispatched on attempt $attempt."
