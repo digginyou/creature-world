@@ -79,11 +79,22 @@ jobs:
           now=$(date +%s)
           next=$(( now / 300 * 300 + 300 ))
           sleep $(( next - now ))
-          gh workflow run live.yml --ref main
+# one failed dispatch must not break the wake chain: retry before giving up
+          for attempt in 1 2 3; do
+            if gh workflow run live.yml --ref main; then
+              echo "Next wake dispatched on attempt $attempt."
+              exit 0
+            fi
+            echo "Dispatch attempt $attempt failed; retrying in 20s."
+            sleep 20
+          done
+          echo "All dispatch attempts failed; the cron backup will have to restart him."
+          exit 1
 
   deploy:
     needs: live
-    if: github.event_name == 'push' || github.event_name == 'schedule' || needs.live.outputs.changed == 'true'
+    # always(): a failed wake-dispatch step must not strand an already-committed state undeployed
+    if: always() && (github.event_name == 'push' || github.event_name == 'schedule' || needs.live.outputs.changed == 'true')
     runs-on: ubuntu-latest
     # Pages takes one deployment at a time: every deploy queues here, whichever queue the wake up came from
     concurrency:
