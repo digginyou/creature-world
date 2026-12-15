@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-15T08:00:15.608Z",
- "lastDecisionAt": "2026-12-15T08:00:15.608Z",
- "ticks": 202,
+ "updatedAt": "2026-12-15T08:50:27.398Z",
+ "lastDecisionAt": "2026-12-15T08:50:27.398Z",
+ "ticks": 203,
  "name": "Button",
- "energy": 88,
+ "energy": 97,
  "weather": {
   "temp": -11.6,
   "feels": -16.2,
@@ -21,7 +21,7 @@
   "alerts": [],
   "summary": "clear, -12°C (feels -16°C), wind 7 km/h",
   "seedSnowpack": 0.024,
-  "fetchedAt": "2026-12-15T08:45:15.168Z",
+  "fetchedAt": "2026-12-15T08:50:28.544Z",
   "stale": false
  },
  "now": {
@@ -4185,6 +4185,14 @@
    "location": "home",
    "text": "zzz... five more winters...",
    "weather": "clear, -12°C (feels -16°C), wind 6 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-15T08:50:27.398Z",
+   "clock": "2026-12-15 03:50",
+   "location": "home",
+   "text": "zzz... five more winters...",
+   "weather": "clear, -12°C (feels -16°C), wind 7 km/h",
    "source": "instinct"
   }
  ],
