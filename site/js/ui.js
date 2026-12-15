@@ -1,4 +1,5 @@
 import { RENO, RENO_STAGES } from './growth.js';
+import { placeBubbleBox } from './bubblePlace.js';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -20,6 +21,14 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
   let thoughtShownAt = 0;
   let tab = 'journal';
   let world = null;
+  // the status card's rendered bounds, so bubbles can keep clear of it;
+  // refreshed when its text changes and on resize, not every frame
+  let cardRect = null;
+  const measureCard = () => {
+    const r = $('status').getBoundingClientRect();
+    cardRect = r.height > 0 ? { left: r.left, right: r.right, bottom: r.bottom } : null;
+  };
+  addEventListener('resize', measureCard);
 
   for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => onView(button.dataset.view));
   $('preview').addEventListener('change', (e) => onPreview(e.target.value || null));
@@ -162,6 +171,7 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
       const mind = next.now.source === 'gemini' ? 'Gemini' : next.mindProblem ? 'instinct (Gemini unreachable)' : 'instinct';
       $('updated').textContent = next.ticks ? `Last lived ${when(next.updatedAt)} · mind: ${mind}` : 'Waiting for his first half hour';
       $('updated').title = next.mindProblem ?? '';
+      measureCard();
       list();
     },
     say(text, seconds) {
@@ -184,25 +194,34 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
     },
     placeThought(x, y, onScreen) {
       const b = $('thoughtBubble');
-      const show = onScreen && performance.now() < thoughtUntil;
-      b.classList.toggle('show', show);
-      if (!show) return;
+      let show = onScreen && performance.now() < thoughtUntil;
+      if (!show) { b.classList.toggle('show', false); return; }
       // measure again while the bubble settles, so a late font swap cannot clip it
       if (!thoughtBox || performance.now() - thoughtShownAt < 500) thoughtBox = { w: b.offsetWidth, h: b.offsetHeight };
-      const half = thoughtBox.w / 2 + 12;
-      b.style.left = `${Math.max(half, Math.min(innerWidth - half, x))}px`;
-      b.style.top = `${Math.max(thoughtBox.h + 12, Math.min(innerHeight - 90, y))}px`;
+      if (!cardRect) measureCard();
+      const placed = placeBubbleBox({ x, y, w: thoughtBox.w, h: thoughtBox.h, viewW: innerWidth, viewH: innerHeight, card: cardRect, margin: 12 });
+      // no room below the status card: the card already shows the thought
+      show = placed.show;
+      b.classList.toggle('show', show);
+      if (!show) return;
+      b.style.left = `${placed.left}px`;
+      b.style.top = `${placed.top}px`;
+      b.style.setProperty('--tail-x', `${placed.tailShift}px`);
     },
     placeBubble(x, y, onScreen) {
       const b = $('bubble');
-      const show = onScreen && performance.now() < bubbleUntil;
-      b.classList.toggle('show', show);
-      if (!show) return;
+      let show = onScreen && performance.now() < bubbleUntil;
+      if (!show) { b.classList.toggle('show', false); return; }
       // reading offsetWidth every frame forces a layout; measure only when the line changes
       if (!bubbleBox) bubbleBox = { w: b.offsetWidth, h: b.offsetHeight };
-      const half = bubbleBox.w / 2 + 8;
-      b.style.left = `${Math.max(half, Math.min(innerWidth - half, x))}px`;
-      b.style.top = `${Math.max(bubbleBox.h + 8, Math.min(innerHeight - 90, y))}px`;
+      if (!cardRect) measureCard();
+      const placed = placeBubbleBox({ x, y, w: bubbleBox.w, h: bubbleBox.h, viewW: innerWidth, viewH: innerHeight, card: cardRect, margin: 8 });
+      show = placed.show;
+      b.classList.toggle('show', show);
+      if (!show) return;
+      b.style.left = `${placed.left}px`;
+      b.style.top = `${placed.top}px`;
+      b.style.setProperty('--tail-x', `${placed.tailShift}px`);
     },
     card(info) {
       $('cardKind').textContent = info.kind;
