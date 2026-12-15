@@ -1,5 +1,6 @@
 // Him. Porcelain head, big brown eyes, stitched round ears, dark vest, very long dark hands.
 import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js';
+import { workGrip } from './buildStages.js';
 
 const porcelain = new THREE.MeshPhysicalMaterial({ color: 0xdcd8d0, roughness: 0.36, clearcoat: 0.55, clearcoatRoughness: 0.35, sheen: 0.2 });
 const felt = std(0xb7ab98, { map: TEX.weave, rough: 1, bump: 2 });
@@ -231,6 +232,7 @@ export function makeCreature() {
     ball(brush, 0.009, std(0x9a3b34, { rough: 0.5 }), [0, 0, 0.185], [1, 0.7, 1], 8);
     tools.brush = brush;
   }
+  tool.scale.setScalar(1.3); // big enough to read from the bench camera
   tool.visible = false;
 
   root.traverse((o) => { if (o.isMesh && o !== mouth) o.castShadow = true; });
@@ -239,6 +241,7 @@ export function makeCreature() {
   const clock = { blink: 2, glance: 0, gx: 0, gy: 0 };
   const target = [new THREE.Vector3(), new THREE.Vector3()];
   const bend = [new THREE.Vector3(), new THREE.Vector3()];
+  let gripState = null; // this frame's workGrip result, for placing the tool
 
   function arm(i, wrist, elbow) {
     target[i].set(...wrist);
@@ -342,25 +345,29 @@ export function makeCreature() {
       lean = 0.2;
       headX = 0.28;
       headY = Math.sin(t * 1.3) * 0.16;
+      gripState = null;
       if (work?.contact) {
-        // hands go to the workpiece: one holds it, the other works the tool
+        // hands go to the workpiece: one holds it, the other works the tool.
+        // workGrip places the wrist so the tool's tip lands on the contact
+        // point and neither hand drops below the benchtop.
         hips.updateWorldMatrix(true, false);
         const c = hips.worldToLocal(work.contact.clone());
-        c.x = Math.min(0.45, Math.max(-0.45, c.x));
-        c.y = Math.min(0.5, Math.max(-0.25, c.y));
-        c.z = Math.min(0.85, Math.max(0.25, c.z));
+        const benchLocalY = hips.worldToLocal(new THREE.Vector3(work.contact.x, work.benchY ?? work.contact.y - 0.25, work.contact.z)).y;
+        c.x = Math.min(0.5, Math.max(-0.5, c.x));
+        c.y = Math.min(0.8, Math.max(-0.1, c.y));
+        c.z = Math.min(0.95, Math.max(0.3, c.z));
+        const g = workGrip([c.x, c.y, c.z], work.tool, t, benchLocalY);
+        gripState = g;
         headY = Math.min(0.3, Math.max(-0.3, c.x * 0.55));
-        headX = 0.32;
-        const lift = Math.max(0, Math.sin(t * 9)) ** 2 * 0.07;
-        const grip = work.tool === 'hammer' ? [0.03, 0.1 + lift, -0.16]
-          : work.tool === 'saw' ? [0.02, 0.07, -0.18 + Math.sin(t * 7) * 0.055]
-            : work.tool === 'brush' ? [0.04 + Math.sin(t * 3.5) * 0.06, 0.05, -0.14]
-              : [0.02, 0.07 + Math.sin(t * 11) * 0.012, -0.15];
-        arm(1, [c.x + grip[0], c.y + grip[1], c.z + grip[2]], [0.5, 0.1, 0.2]);
-        arm(0, [c.x - 0.17, c.y + 0.01, c.z - 0.05], [-0.5, 0.12, 0.22]);
+        headX = 0.3 + g.cycle.strike * 0.04 - (1 - g.cycle.env) * 0.12;
+        headZ = (1 - g.cycle.env) * 0.07; // the inspecting tilt, between bursts
+        arm(1, g.wrist, [0.5, 0.12, 0.2]);
+        arm(0, g.hold, [-0.5, 0.14, 0.22]);
       } else {
-        arm(0, [-0.22 + Math.sin(t * 3.1) * 0.06, 0.07 + Math.sin(t * 6) * 0.025, 0.62], [-0.5, 0.14, 0.24]);
-        arm(1, [0.2 + Math.cos(t * 4.3) * 0.07, 0.11 + Math.sin(t * 9) * 0.035, 0.6], [0.5, 0.14, 0.24]);
+        // no workpiece handed over: still work at benchtop height, on the
+        // bench's own clockwork, never down by his knees
+        arm(0, [-0.24, 0.46, 0.56], [-0.5, 0.2, 0.24]);
+        arm(1, [0.22 + Math.cos(t * 4.3) * 0.05, 0.48 + Math.sin(t * 9) * 0.02, 0.55], [0.5, 0.2, 0.24]);
       }
     } else if (pose === 'garden') {
       lean = 0.34;
@@ -435,9 +442,12 @@ export function makeCreature() {
       place(a.lower, a.elbow, a.wrist);
       a.elbowBall.position.copy(a.elbow);
       a.hand.position.copy(a.wrist);
-      a.hand.rotation.x = pose === 'read' || pose === 'tinker' || pose === 'garden' ? -0.9 : pose === 'wave' ? Math.PI : -0.1;
+      a.hand.rotation.x = pose === 'tinker' && work ? (i === 1 ? -1.05 : -0.95) : pose === 'read' || pose === 'tinker' || pose === 'garden' ? -0.9 : pose === 'wave' ? Math.PI : -0.1;
       a.fingers.forEach((f, n) => {
-        const curl = 0.35 + Math.sin(t * (pose === 'tinker' ? 7 : 1.2) + n * 1.1 + i) * (pose === 'tinker' ? 0.28 : 0.07);
+        // at the bench the fingers close on the handle and on the workpiece
+        const curl = pose === 'tinker' && work
+          ? (i === 1 ? 0.62 : 0.55) + Math.sin(t * 2 + n) * 0.04
+          : 0.35 + Math.sin(t * (pose === 'tinker' ? 7 : 1.2) + n * 1.1 + i) * (pose === 'tinker' ? 0.28 : 0.07);
         f.root.rotation.x = -curl * 0.5;
         f.tip.rotation.x = -curl;
       });
@@ -447,15 +457,20 @@ export function makeCreature() {
     if (tool.visible) {
       const kind = work?.tool ?? 'driver';
       for (const [name, gTool] of Object.entries(tools)) gTool.visible = name === kind;
-      tool.position.copy(arms[1].wrist).add(new THREE.Vector3(-0.02, -0.08, 0.05));
-      // the tool answers the hand: hammer taps, saw strokes, brush sweeps
-      if (work) {
-        if (kind === 'hammer') tool.rotation.set(-0.35 + Math.max(0, Math.sin(t * 9)) ** 2 * 0.55, 0, 0);
-        else if (kind === 'saw') tool.rotation.set(-0.12, 0, 0);
-        else if (kind === 'brush') tool.rotation.set(-0.2, 0, Math.sin(t * 3.5) * 0.18);
-        else tool.rotation.set(-0.25 + Math.sin(t * 11) * 0.06, 0, Math.sin(t * 5.5) * 0.1);
+      if (work && gripState) {
+        // gripped in the working hand, aimed down the work direction so the
+        // tip meets the contact point; the cycle swings it from there
+        const dir = new THREE.Vector3(...gripState.dir);
+        tool.position.copy(arms[1].wrist).addScaledVector(dir, 0.005).add(new THREE.Vector3(0, -0.01, 0));
+        tool.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+        const cyc = gripState.cycle;
+        if (kind === 'hammer') tool.rotateX(-cyc.lift * 0.5);
+        else if (kind === 'saw') tool.rotateX(-0.05);
+        else if (kind === 'brush') { tool.rotateX(-0.12); tool.rotateZ(cyc.sweep * 2); }
+        else tool.rotateZ(cyc.twist);
       } else {
-        tool.rotation.set(0, 0, 0);
+        tool.position.copy(arms[1].wrist).add(new THREE.Vector3(-0.02, -0.03, 0.03));
+        tool.rotation.set(-0.3 + Math.sin(t * 9) * 0.08, 0, 0);
       }
     }
   }

@@ -57,7 +57,7 @@ const VIEWS = {
   woods: { eye: [-25.5, 4.2, 15], look: [-36.5, 2.2, -3.5] },
   overview: { eye: [-4, 31, 60], look: [-4, 0, -5] },
   workbench: { eye: [-6.4, 2.4, -0.9], look: [-3.0, 1.15, -5.9] },
-  shelves: { eye: [-6.7, 3.55, -2.3], look: [-6.7, 3.65, -7.5] },
+  shelves: { eye: [-6.7, 3.55, -2.3], look: [-6.7, 3.65, -7.5], fit: [2.45, 1.5] },
   garden: { eye: [7.4, 2.7, 6.2], look: [5.6, 0.95, -3.4] },
   park: { eye: [22.2, 3.4, 4.8], look: [16.0, 0.8, -4.6] },
 };
@@ -162,10 +162,17 @@ function spotView() {
 function flyTo(name, instant = false) {
   view = name;
   ui.setView(following ? 'follow' : name);
-  const { eye, look } = VIEWS[name];
+  const { eye, look, fit } = VIEWS[name];
   const to = new THREE.Vector3(...look);
   const from = new THREE.Vector3(...eye);
-  const narrow = Math.max(1, Math.min(2.1, 1.35 / camera.aspect));
+  let narrow = Math.max(1, Math.min(2.1, 1.35 / camera.aspect));
+  if (fit) {
+    // pull back far enough that the whole subject fits, even in portrait:
+    // the cabinet is wider than a phone's horizontal field of view up close
+    const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+    const need = Math.max(fit[0] / (tanV * camera.aspect), fit[1] / tanV);
+    narrow = Math.max(1, Math.min(4.5, need / from.distanceTo(to)));
+  }
   from.sub(to).multiplyScalar(narrow).add(to);
   if (instant) {
     flight = null;
@@ -203,10 +210,11 @@ function wantedSpot() {
 function activityPose() {
   const a = (world?.now.activity ?? '').toLowerCase();
   if (/sleep/.test(a)) return 'sleep';
+  // hands-on work first: "calibrating draft trap" is bench work, not writing
+  if (/build|fix|repair|tinker|craft|assemble|hammer|saw|construct|calibrat|adjust|tune|fit|install|polish|sand|carve|whittle|paint|glue|nail|screw|tighten|loosen|oil|wind|sharpen|mend|measure|test|gear|clockwork|mechanism|trap|engine|device|machine|invention|workpiece|bench/.test(a)) return 'tinker';
   if (/read|book|study|learn|chapter|page/.test(a)) return 'read';
   if (/draft|writ|sketch|draw|plan|blueprint|design|note/.test(a)) return 'write';
-  if (/examin|investigat|inspect|gear|peer/.test(a)) return 'examine';
-  if (/build|fix|repair|tinker|craft|assemble|hammer|saw|construct/.test(a)) return 'tinker';
+  if (/examin|investigat|inspect|peer/.test(a)) return 'examine';
   if (/plant|water|garden|weed|seed|dig|harvest/.test(a)) return 'garden';
   if (/browse|shelf|search|hunt for|look for/.test(a)) return 'browse';
   if (/think|ponder|wonder|decide|remember|dream/.test(a)) return 'think';
@@ -399,12 +407,16 @@ function frame(now) {
   const actPose = activityPose();
   // at his task spot he does the task; at a potter spot he does whatever that corner is for
   const taskPose = walker.target === main ? (actPose ?? spot.pose) : spot.pose;
-  const pose = walking ? 'walk' : clock < hopUntil ? 'hop' : clock < stretchUntil ? 'stretch' : clock < waveUntil ? 'wave' : walker.target === 'sleep' ? 'sleep' : cold ? 'shiver' : taskPose ?? 'idle';
+  let pose = walking ? 'walk' : clock < hopUntil ? 'hop' : clock < stretchUntil ? 'stretch' : clock < waveUntil ? 'wave' : walker.target === 'sleep' ? 'sleep' : cold ? 'shiver' : taskPose ?? 'idle';
+  // seated at the bench with a workpiece waiting, he works on it — whatever
+  // the activity wording, his hands belong on the work, not in his lap
+  const benchInfo = !walking && walker.target === 'workbench' ? belongings.workInfo() : null;
+  if (benchInfo && ['write', 'examine', 'look', 'browse', 'garden', 'sit', 'idle'].includes(pose)) pose = 'tinker';
   if (prevPose === 'sleep' && pose !== 'sleep') stretchUntil = clock + 2.2;
   prevPose = pose;
   currentPose = pose;
   // at the bench, tinkering means working on the workpiece in front of him
-  const work = pose === 'tinker' && walker.target === 'workbench' ? belongings.workInfo() : null;
+  const work = pose === 'tinker' ? benchInfo : null;
   creature.update(dt, clock, pose, { seated: !walking && spot.seated && pose !== 'hop' && pose !== 'stretch', work });
 
   // pottering: nobody sits in one chair for three quarters of an hour, not even him

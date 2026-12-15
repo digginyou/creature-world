@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stageReveal, signpostStage, birdhouseStage, toolForProgress } from '../site/js/buildStages.js';
+import { stageReveal, signpostStage, birdhouseStage, toolForProgress, workCycle, workGrip, TOOL_TIP } from '../site/js/buildStages.js';
 
 test('components reveal in build order as progress grows', () => {
   assert.equal(stageReveal(0, 10), 1);
@@ -46,4 +46,61 @@ test('the tool matches the stage of work', () => {
   assert.equal(toolForProgress(100), 'brush');
   assert.equal(toolForProgress(30, 'invention'), 'driver');
   assert.equal(toolForProgress(70, 'invention'), 'brush');
+});
+
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+test('the work cycle bursts, pauses, and the hammer lands', () => {
+  let strikes = 0;
+  let active = 0;
+  let samples = 0;
+  for (let t = 0; t < 30; t += 0.02) {
+    const c = workCycle(t, 'hammer');
+    if (c.strike > 0.9) strikes += 1;
+    if (c.active) active += 1;
+    samples += 1;
+    assert.ok(c.lift >= 0 && c.lift <= 1, `lift out of range at ${t}`);
+  }
+  assert.ok(strikes > 10, 'hammer should land regularly');
+  const frac = active / samples;
+  assert.ok(frac > 0.5 && frac < 0.85, `active fraction ${frac} should leave room for pauses`);
+  // saw strokes cross zero both ways; driver twist stays bounded
+  let sawMin = 0;
+  let sawMax = 0;
+  for (let t = 0; t < 10; t += 0.02) {
+    const s = workCycle(t, 'saw').stroke;
+    sawMin = Math.min(sawMin, s);
+    sawMax = Math.max(sawMax, s);
+    assert.ok(Math.abs(workCycle(t, 'driver').twist) < 0.7);
+    assert.ok(Math.abs(workCycle(t, 'brush').sweep) <= 0.07);
+  }
+  assert.ok(sawMin < -0.04 && sawMax > 0.04, 'saw should stroke back and forth');
+});
+
+test('the tool tip lands on the contact point and hands stay above the bench', () => {
+  const benchY = 0.35; // hips-space benchtop height, roughly the live scene
+  const contact = [0.05, benchY + 0.25, 0.82];
+  for (const tool of ['hammer', 'saw', 'brush', 'driver']) {
+    assert.ok(TOOL_TIP[tool] > 0.2, `${tool} needs a real tip length`);
+    let closest = Infinity;
+    for (let t = 0; t < 20; t += 0.02) {
+      const g = workGrip(contact, tool, t, benchY);
+      assert.ok(g.wrist[1] >= benchY + 0.03, `${tool} wrist below bench at ${t}: ${g.wrist[1]}`);
+      assert.ok(g.hold[1] >= benchY + 0.01, `${tool} holding hand below bench at ${t}`);
+      closest = Math.min(closest, dist(g.tipPoint, contact));
+    }
+    // hammer and driver touch exactly; saw and brush cross the contact
+    const tol = tool === 'hammer' || tool === 'driver' ? 0.02 : 0.08;
+    assert.ok(closest < tol, `${tool} tip never reaches contact (closest ${closest})`);
+  }
+  // at the strike instant the hammer tip is on the contact, not near it
+  let struck = false;
+  for (let t = 0; t < 5; t += 0.005) {
+    const g = workGrip(contact, 'hammer', t, benchY);
+    if (g.cycle.strike > 0.99) {
+      assert.ok(dist(g.tipPoint, contact) < 0.01, `strike tip off contact by ${dist(g.tipPoint, contact)}`);
+      struck = true;
+    }
+  }
+  assert.ok(struck, 'no strike instant sampled');
 });

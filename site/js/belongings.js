@@ -3,7 +3,7 @@ import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, can
 import { BOOK_COLORS } from './house.js';
 import { pot } from './outdoors.js';
 import { buildStructure, buildStructurePartial, buildBenchDressing } from './structures.js';
-import { toolForProgress } from './buildStages.js';
+import { toolForProgress, workCycle } from './buildStages.js';
 import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js';
 import { buildGift } from './gifts.js';
 
@@ -199,12 +199,14 @@ export function makeBelongings(scene) {
       const builtInv = buildInvention(holder, invention, { bench: true, scale: 0.55 });
       spinners.push(...builtInv.spinners);
       fitting = builtInv.fitting;
-      contact = new THREE.Vector3(BENCH_POS[0], BENCH_POS[1] + Math.max(builtInv.top, 0.12) * 0.85, BENCH_POS[2] + 0.08);
+      // the contact sits on the front-top of the piece, facing him and the
+      // bench camera, so the tool's landing spot is never hidden behind it
+      contact = new THREE.Vector3(BENCH_POS[0] + 0.06, BENCH_POS[1] + Math.max(builtInv.top, 0.12) * 0.8, BENCH_POS[2] + 0.16);
       tool = toolForProgress(invention.progress, 'invention');
       tag(holder, { kind: `Invention, ${invention.progress}% built`, title: invention.name, body: invention.description });
     } else if (project) {
       buildStructurePartial(holder, { kind: project.builds, name: project.name }, (project.progress ?? 0) / 100, { pos: [0, 0, 0], ry: 0, scale: 0.2 });
-      contact = new THREE.Vector3(BENCH_POS[0], BENCH_POS[1] + 0.26, BENCH_POS[2] + 0.06);
+      contact = new THREE.Vector3(BENCH_POS[0] + 0.05, BENCH_POS[1] + 0.24, BENCH_POS[2] + 0.15);
       tool = toolForProgress(project.progress, 'project');
       tag(holder, { kind: `Building, ${project.progress}%`, title: project.name, body: project.why, extra: project.note });
     } else {
@@ -234,7 +236,7 @@ export function makeBelongings(scene) {
   }
 
   function workInfo() {
-    return work ? { contact: work.contact, tool: work.tool } : null;
+    return work ? { contact: work.contact, tool: work.tool, benchY: work.baseY } : null;
   }
 
   function setGifts(list) {
@@ -266,18 +268,28 @@ export function makeBelongings(scene) {
     for (const mesh of spinners) mesh.rotation.y += dt * 1.4;
     for (const hub of hubs) hub.rotation.z -= dt * (1.1 + Math.sin(t * 0.7) * 0.6);
     swayers.forEach((g, i) => { g.rotation.z = Math.sin(t * 0.9 + i * 1.7) * 0.035; });
-    // the bench workpiece: visible while he tinkers, answering the tool
+    // the bench workpiece: visible while he tinkers, answering the tool.
+    // Bounce and dust run on the same workCycle clock as his hands, so the
+    // puff lands exactly when the hammer does.
     benchWork.visible = Boolean(activeWork && work);
     if (benchWork.visible) {
-      const strike = Math.max(0, Math.sin(t * 9)) ** 6;
-      benchWork.position.y = activeWork.tool === 'hammer' ? strike * 0.006 : Math.sin(t * 7) * 0.0015;
+      const cyc = workCycle(t, activeWork.tool);
+      if (activeWork.tool === 'hammer') {
+        benchWork.position.y = cyc.strike * 0.008;
+        work.puff.material.opacity = cyc.strike * 0.55;
+        work.puff.scale.setScalar(0.06 + (1 - cyc.strike) * 0.12);
+      } else if (activeWork.tool === 'saw') {
+        benchWork.position.y = Math.sin(t * 4.6) * 0.0015 * cyc.env;
+        work.puff.material.opacity = 0.12 * cyc.env;
+        work.puff.scale.setScalar(0.09);
+      } else {
+        benchWork.position.y = 0;
+        work.puff.material.opacity = 0;
+      }
       if (work.fitting) {
         work.fitting.material.opacity = 0.2 + 0.13 * (0.5 + 0.5 * Math.sin(t * 4));
         work.fitting.position.y = work.fittingY + Math.sin(t * 2) * 0.008;
       }
-      const cycle = (t % 2.4) / 2.4;
-      work.puff.material.opacity = activeWork.tool === 'hammer' ? (1 - cycle) * 0.45 : activeWork.tool === 'saw' ? (1 - cycle) * 0.2 : 0;
-      work.puff.scale.setScalar(0.05 + cycle * 0.13);
     }
   }
 

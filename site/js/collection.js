@@ -307,17 +307,28 @@ function addIdentity(body, item, b, spinners, shownCount) {
   }
 
   if (family === 'gavel') {
-    const bx = centerX - 0.02;
-    const bz = front + 0.05;
-    own(cyl(id, 0.055, 0.06, 0.022, std(0x4a2e1a, { map: TEX.wood, rough: 0.5 }), [bx, 0.011, bz], undefined, 20));
-    own(torus(id, 0.057, 0.005, brassMat(), [bx, 0.022, bz], [Math.PI / 2, 0, 0]));
-    const gavel = group(id, [bx + 0.01, 0.045, bz]);
-    gavel.rotation.set(0, 0.5, 0.5);
-    own(cyl(gavel, 0.008, 0.01, 0.17, std(0x6a4326, { map: TEX.wood, rough: 0.5 }), [0.07, 0, 0], [0, 0, Math.PI / 2], 10));
-    own(cyl(gavel, 0.026, 0.026, 0.07, std(0x4a2e1a, { map: TEX.wood, rough: 0.45 }), [-0.03, 0, 0], [Math.PI / 2, 0, 0], 14));
-    for (const s of [-1, 1]) own(torus(gavel, 0.026, 0.004, brassMat(), [-0.03, 0, s * 0.028]));
+    const bx = centerX - 0.08;
+    const bz = front + 0.02;
+    const headWood = std(0x6a4326, { map: TEX.wood, rough: 0.42, emissive: 0x201206 });
+    const handleWood = std(0x9a6a38, { map: TEX.wood, rough: 0.5, emissive: 0x241608 });
+    // sounding block: wide and brass-rimmed, so the gavel has something to strike
+    own(cyl(id, 0.085, 0.095, 0.03, headWood, [bx, 0.015, bz], undefined, 24));
+    own(torus(id, 0.088, 0.006, brassMat(), [bx, 0.03, bz], [Math.PI / 2, 0, 0]));
+    // the gavel itself, resting head-down on the block, handle rising toward the viewer
+    const gavel = group(id, [bx, 0.075, bz]);
+    gavel.rotation.set(0, -0.35, 0.34);
+    // barrel head: axis across the handle, brass-banded, capped ends
+    own(cyl(gavel, 0.045, 0.045, 0.13, headWood, [0, 0, 0], [Math.PI / 2, 0, 0], 20));
+    for (const s of [-1, 1]) {
+      own(torus(gavel, 0.046, 0.007, brassMat(), [0, 0, s * 0.045]));
+      own(cyl(gavel, 0.047, 0.047, 0.012, handleWood, [0, 0, s * 0.068], [Math.PI / 2, 0, 0], 20));
+    }
+    // handle: long, tapering, knobbed end
+    own(cyl(gavel, 0.011, 0.015, 0.3, handleWood, [0.17, 0, 0], [0, 0, Math.PI / 2], 12));
+    own(ball(gavel, 0.021, headWood, [0.325, 0, 0], undefined, 12));
+    own(torus(gavel, 0.016, 0.004, brassMat(), [0.045, 0, 0], [0, Math.PI / 2, 0]));
     // the law book it argues with
-    own(add(id, new RoundedBoxGeometry(0.11, 0.03, 0.08, 2, 0.006), std(0x6d3326, { map: TEX.spine, rough: 0.7 }), [bx + 0.16, 0.015, bz - 0.02], [0, -0.3, 0]));
+    own(add(id, new RoundedBoxGeometry(0.12, 0.032, 0.085, 2, 0.006), std(0x6d3326, { map: TEX.spine, rough: 0.7 }), [bx + 0.2, 0.016, bz - 0.03], [0, -0.3, 0]));
     return;
   }
 
