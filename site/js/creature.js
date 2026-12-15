@@ -235,6 +235,16 @@ export function makeCreature() {
   tool.scale.setScalar(1.3); // big enough to read from the bench camera
   tool.visible = false;
 
+  // a paper parcel from the shops, carried home in both hands
+  const parcel = group(hips, [0, 0.0, 0.44]);
+  const kraft = std(0xa9825a, { rough: 0.95 });
+  rbox(parcel, 0.36, 0.27, 0.26, kraft, [0, 0, 0], [0.06, 0.12, 0], 0.03);
+  const twine = std(0x6a4a2c, { rough: 1 });
+  box(parcel, 0.37, 0.02, 0.05, twine, [0, 0.01, 0]);
+  box(parcel, 0.05, 0.02, 0.27, twine, [0, 0.01, 0]);
+  box(parcel, 0.12, 0.08, 0.005, std(0xf3ead8, { rough: 0.9 }), [0.06, 0.03, 0.135], [0, 0, -0.08]);
+  parcel.visible = false;
+
   root.traverse((o) => { if (o.isMesh && o !== mouth) o.castShadow = true; });
   skull.receiveShadow = false;
 
@@ -250,7 +260,7 @@ export function makeCreature() {
 
   // pose: 'idle' | 'walk' | 'sleep' | 'read' | 'tinker' | 'garden' | 'sit' | 'wave' | 'shiver'
   //       | 'browse' | 'write' | 'think' | 'examine' | 'look' | 'hop' | 'stretch'
-  function update(dt, t, pose, { seated = false, work = null } = {}) {
+  function update(dt, t, pose, { seated = false, work = null, carrying = false } = {}) {
     const ease = 1 - Math.exp(-dt * 8);
     let lean = 0;
     let headX = Math.sin(t * 0.7) * 0.04;
@@ -400,6 +410,15 @@ export function makeCreature() {
       legSwing = [0, 0];
       arm(0, [-0.18, 0.02, 0.4], [-0.5, 0.2, 0.18]);
       arm(1, [0.66, -0.18, -0.22], [0.58, 0.2, -0.04]);
+    }
+
+    // carrying a parcel home: both hands cradle it, whatever the stroll
+    parcel.visible = carrying && pose !== 'sleep';
+    if (parcel.visible && ['walk', 'idle', 'look', 'browse', 'examine'].includes(pose)) {
+      const sway = pose === 'walk' ? Math.sin(t * 9) * 0.012 : Math.sin(t * 1.4) * 0.006;
+      arm(0, [-0.2, -0.06 + sway, 0.42], [-0.52, 0.08, 0.2]);
+      arm(1, [0.2, -0.06 - sway, 0.42], [0.52, 0.08, 0.2]);
+      parcel.position.y = sway * 0.6;
     }
 
     clock.blink -= dt;

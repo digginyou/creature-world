@@ -1,4 +1,6 @@
 // A small built-in mind, so he keeps living if Gemini is unreachable.
+import { GOODS, outstandingNeeds, sellableFinds, sellableCrafts } from '../site/js/shopData.js';
+
 const pickFrom = (list, rand) => list[Math.floor(rand() * list.length)];
 
 const MOMENTS = {
@@ -23,6 +25,11 @@ const MOMENTS = {
     ['studying a leaf', 'This leaf has had a long fall. Emotionally and literally.', 'Excuse me, leaf. I have questions.'],
     ['sitting on the bench', 'The bench and I are not speaking. It is a comfortable silence.', 'A squirrel judged me. Fair.'],
   ],
+  shops: [
+    ['browsing the windows', 'The paint pots are arranged by colour. Somebody here understands me.', 'Just looking. Very hard.'],
+    ['reading the signs', 'Timber and Tack. Seed and Soil. Ink and Paper. Poetry, all of it.', 'Three shops. Three whole shops.'],
+    ['counting his coins', 'I have counted my coins twice. The total refuses to grow. Rude.', 'Coins. Mine. For now.'],
+  ],
 };
 
 const TOPICS = ['Northern lights', 'Prairie crocus', 'Clockwork', 'Red River of the North', 'Snowflake', 'Octopus', 'Candle', 'Honey bee', 'Moon', 'Cheese', 'Wind chill', 'Gear', 'Mycorrhiza', 'Black-capped chickadee', 'Origami'];
@@ -36,6 +43,39 @@ const FINDS = [
   ['a perfect stick', 'stick', '#6a4a2c', 'It is exactly stick-shaped.'],
 ];
 
+// Errands with a reason: new shops to see, supplies his building is short
+// of, or a treasure shelf groaning under surplus finds.
+function shopErrand({ state, allowed, rand }) {
+  if (!allowed.includes('shops')) return null;
+  const coins = Number.isFinite(state.coins) ? state.coins : 12;
+  const go = (shop, activity, thought, say) => ({ location: 'shops', activity, thought, say, mood: 'curious', nextCuriosity: pickFrom(TOPICS, rand), shop });
+  if (!state.journal.some((j) => j.location === 'shops')) {
+    return go({ at: 'hardware' }, 'exploring the new shops', 'Shops! Real shops, down the road past the park! I must inspect every window immediately.', 'Shops! Actual shops!');
+  }
+  const needs = outstandingNeeds(state);
+  const short = Object.keys(needs)
+    .filter((id) => needs[id] > (state.supplies?.[id] ?? 0))
+    .sort((a, b) => GOODS[a].price - GOODS[b].price);
+  const affordable = short.find((id) => GOODS[id].price <= coins);
+  if (affordable) {
+    return go({ buy: affordable }, `buying ${GOODS[affordable].name.replace(/^an? /, '')}`, `The building needs ${GOODS[affordable].name}. To the shops, before I improvise something regrettable.`, 'One of those, please!');
+  }
+  const finds = sellableFinds(state);
+  if (short.length) {
+    if (finds.length) {
+      return go({ sell: { find: finds[0].id } }, 'selling a treasure', `Short of coins and shorter of supplies. ${finds[0].name} must find a new home.`, 'It is a good one. Probably.');
+    }
+    const crafts = sellableCrafts(state);
+    if (crafts.length >= 2) {
+      return go({ sell: { craft: crafts[0].id } }, 'selling a creation', 'My own work, for sale. I am a merchant now. A tiny one.', 'Handmade! By me!');
+    }
+  }
+  if (finds.length >= 10 && rand() < 0.4) {
+    return go({ sell: { find: finds[0].id } }, 'selling a treasure', 'The treasure shelf is groaning. Time to turn one into coins.', 'Coins are just flat treasures.');
+  }
+  return null;
+}
+
 export function instinct({ state, allowed, reason, weather, rand = Math.random }) {
   const asleep = reason === 'bedtime' || reason === 'exhausted';
   if (asleep) {
@@ -45,6 +85,8 @@ export function instinct({ state, allowed, reason, weather, rand = Math.random }
       say: 'mmnh... library is closed...',
     };
   }
+  const errand = shopErrand({ state, allowed, rand });
+  if (errand) return errand;
   const options = allowed.filter((l) => l !== state.now.location);
   const location = pickFrom(options.length ? options : allowed, rand);
   let [activity, thought, say] = pickFrom(MOMENTS[location], rand);

@@ -282,8 +282,8 @@ test('on instinct he starts a long-term project, works on it, and finishes it in
   const first = await tick({ file, env: {}, now: NOON, log: quiet, fetchImpl: fakeNet({}) });
   assert.equal(first.projects.length, 1);
   const kind = first.projects[0].builds;
-  // nearly done, in the right place
-  const state = { ...first, projects: [{ ...first.projects[0], progress: 97, startedAt: '2020-01-01T00:00:00Z' }] };
+  // nearly done, in the right place, with the shop supplies the build needs in stock
+  const state = { ...first, projects: [{ ...first.projects[0], progress: 97, startedAt: '2020-01-01T00:00:00Z' }], supplies: { ...(first.projects[0].needs ?? {}) } };
   const zone = (await import('../site/js/growth.js')).STRUCTURES[kind].zone;
   await writeFile(file, JSON.stringify(state));
   const reply = { location: zone, thought: 'Working on it.', project: { id: first.projects[0].id, advance: 5, note: 'Hammered.' } };

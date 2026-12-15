@@ -1,6 +1,7 @@
 // Ground, the vegetable garden, the nature park and the forest around it all.
 import { growTree } from './trees.js';
 import { GROVE } from './growth.js';
+import { inShops } from './shopData.js';
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose } from './kit.js';
 
 let R = rng(49);
@@ -187,7 +188,7 @@ function groundPlane(scene, snowables) {
     const pt = pathCurve.getPoint(R());
     pebbles.push({ p: [pt.x + r(-0.9, 0.9), 0.015, pt.z + r(-0.9, 0.9)], s: [r(0.025, 0.085), r(0.015, 0.035), r(0.025, 0.085)], r: [0, r(0, 6), 0], c: choose([0xb5a68b, 0x8f8069, 0xcdbfa2, 0x75664f], R) });
   }
-  instances(scene, new THREE.DodecahedronGeometry(1, 0), std(0xffffff, { rough: 0.95 }), pebbles, { shadow: false });
+  instances(scene, new THREE.DodecahedronGeometry(1, 0), std(0xffffff, { rough: 0.95 }), pebbles.filter((p) => !inShops(p.p[0], p.p[2])), { shadow: false });
 
   // the path to the library door
   const spur = MAT.dirt.clone();
@@ -211,7 +212,7 @@ function greenery(scene, uniforms, quality, snowables) {
     const cx = r(0.7, 1.35);
     for (let k = 0; k < 3; k += 1) tufts.push({ p: [x + r(-0.09, 0.09), -0.02, z + r(-0.09, 0.09)], r: [r(-0.35, 0.35), r(0, 6), r(-0.35, 0.35)], s: [1, cx * r(0.5, 1.1), 1], c: choose([0x7f9a4a, 0x9db35c, 0x67823b, 0xaebd68], R) });
   }
-  const grass = instances(scene, blade, swayMaterial(std(0xffffff, { rough: 0.95 }), uniforms, 0.22), tufts, { shadow: false });
+  const grass = instances(scene, blade, swayMaterial(std(0xffffff, { rough: 0.95 }), uniforms, 0.22), tufts.filter((t) => !inShops(t.p[0], t.p[2])), { shadow: false });
   snowables.hide.push({ mesh: grass, depth: 0.12 });
   snowables.seasonal.push({ mesh: grass, kind: 'grass' });
 
@@ -225,7 +226,7 @@ function greenery(scene, uniforms, quality, snowables) {
     const tint = choose([0x4d6b32, 0x5f7f3a, 0x3f592a, 0x728a40], R);
     for (let k = 0; k < 8; k += 1) fronds.push({ p: [x, 0.05, z], r: [0, (k / 8) * Math.PI * 2 + r(-0.3, 0.3), r(-0.15, 0.35)], s, c: tint });
   }
-  const ferns = instances(scene, frondGeometry(), swayMaterial(std(0xffffff, { rough: 0.85, side: THREE.DoubleSide }), uniforms, 0.05), fronds);
+  const ferns = instances(scene, frondGeometry(), swayMaterial(std(0xffffff, { rough: 0.85, side: THREE.DoubleSide }), uniforms, 0.05), fronds.filter((f) => !inShops(f.p[0], f.p[2])));
   snowables.foliage.push(ferns.material);
   snowables.seasonal.push({ mesh: ferns, kind: 'fern' });
 
@@ -237,7 +238,7 @@ function greenery(scene, uniforms, quality, snowables) {
     if (nearStream(x, z, 1.2) || inLibraryGrounds(x, z) || nearLibraryPath(x, z, 1.1)) continue;
     litter.push({ p: [x, 0.03 + R() * 0.015, z], r: [-Math.PI / 2 + r(-0.25, 0.25), 0, r(0, 6)], s: r(0.09, 0.19), c: choose([0x9a6a30, 0x7d5a2c, 0xb0813a, 0x6a4a26], R) });
   }
-  const leaves = instances(scene, leafGeometry(), std(0xffffff, { rough: 0.9, side: THREE.DoubleSide }), litter, { shadow: false });
+  const leaves = instances(scene, leafGeometry(), std(0xffffff, { rough: 0.9, side: THREE.DoubleSide }), litter.filter((l) => !inShops(l.p[0], l.p[2])), { shadow: false });
   snowables.hide.push({ mesh: leaves, depth: 0.05, season: 'litter' });
 }
 
@@ -321,17 +322,23 @@ function trees(scene, uniforms, quality, snowables) {
     giant([-39.6, -6.3, 1.05], 20);
     giant([-39.3, -1.5, 1.0], 21);
   });
-  [...near, ...far].forEach((tree, i) => { if (placed[i].length) instances(scene, tree.geometry, MAT.bark, placed[i]); });
+  [...near, ...far].forEach((tree, i) => {
+    const kept = placed[i].filter((t) => !inShops(t.p[0], t.p[2]));
+    if (kept.length) instances(scene, tree.geometry, MAT.bark, kept);
+  });
 
-  const canopy = instances(scene, leafGeometry(), swayMaterial(std(0xffffff, { rough: 0.8, side: THREE.DoubleSide }), uniforms, 0.09), leaves);
-  canopy.userData.total = leaves.length;
+  const canopyLeaves = leaves.filter((l) => !inShops(l.p[0], l.p[2]));
+  const canopy = instances(scene, leafGeometry(), swayMaterial(std(0xffffff, { rough: 0.8, side: THREE.DoubleSide }), uniforms, 0.09), canopyLeaves);
+  canopy.userData.total = canopyLeaves.length;
   snowables.canopy.push(canopy);
   snowables.seasonal.push({ mesh: canopy, kind: 'canopy' });
 
   // evergreens stay green all year
   const tiers = [];
   for (const [x, y, z, s] of spruce) {
-    for (let k = 0; k < (z < -32 ? 3 : 4); k += 1) tiers.push({ p: [x, y + (1.1 + k * 0.95) * s, z], s: [s * (1.45 - k * 0.28), s * 1.1, s * (1.45 - k * 0.28)], r: [0, r(0, 6), 0], c: choose([0x2f4a32, 0x39563a, 0x28402c], R) });
+    const mine = [];
+    for (let k = 0; k < (z < -32 ? 3 : 4); k += 1) mine.push({ p: [x, y + (1.1 + k * 0.95) * s, z], s: [s * (1.45 - k * 0.28), s * 1.1, s * (1.45 - k * 0.28)], r: [0, r(0, 6), 0], c: choose([0x2f4a32, 0x39563a, 0x28402c], R) });
+    if (!inShops(x, z)) tiers.push(...mine);
   }
   const pines = instances(scene, boughGeometry(), std(0xffffff, { rough: 0.95, flatShading: true, side: THREE.DoubleSide }), tiers);
   snowables.pines.push(pines.material);
@@ -637,14 +644,19 @@ function park(scene, snowables) {
   for (const [x, z, ry] of [[0.1, 0, 0.6], [-0.2, 0.15, -0.9]]) cyl(ring, 0.09, 0.11, 1.1, std(0x241b14, { rough: 1 }), [x, 0.1, z], [0, ry, Math.PI / 2]);
 
   // mossy rocks, mushrooms, a fallen log
+  const rocks = [];
   for (let i = 0; i < 64; i += 1) {
     const x = r(11, 33);
     const z = r(-16, 12);
     if (nearPath(x, z, 1.2) || nearLibraryPath(x, z, 1.2) || nearStream(x, z, 1.4) || inLibraryGrounds(x, z)) continue;
     const s = r(0.14, 0.55);
-    const rock = add(g, new THREE.DodecahedronGeometry(s, 1), MAT.rock, [x, s * 0.35, z], [r(0, 3), r(0, 3), 0]);
+    rocks.push({ x, z, s, rx: r(0, 3), ry: r(0, 3), mound: i % 3 === 0 });
+  }
+  for (const { x, z, s, rx, ry, mound } of rocks) {
+    if (inShops(x, z)) continue;
+    const rock = add(g, new THREE.DodecahedronGeometry(s, 1), MAT.rock, [x, s * 0.35, z], [rx, ry, 0]);
     rock.scale.y = 0.65;
-    if (i % 3 === 0) snowables.mounds.push({ parent: g, p: [x, s * 0.72, z], s: [s * 0.8, s * 0.25, s * 0.8] });
+    if (mound) snowables.mounds.push({ parent: g, p: [x, s * 0.72, z], s: [s * 0.8, s * 0.25, s * 0.8] });
   }
   const log = group(g, [21.4, 0.4, 0.4], 0.8);
   cyl(log, 0.4, 0.46, 3.2, MAT.bark, [0, 0, 0], [0, 0, Math.PI / 2]);

@@ -1,4 +1,12 @@
 // Where he goes and how he walks there, indoors and out.
+import { SHOPS, SHOP_FRONT_X } from './shopData.js';
+
+const shopSpot = (id, dz, pose) => ({
+  pos: [SHOP_FRONT_X - 0.72, 0, SHOPS[id].z + dz], face: Math.PI / 2,
+  node: id === 'hardware' ? 'laneN' : id === 'garden' ? 'laneM' : 'laneS',
+  pose, group: 'shops', view: 'shops',
+});
+
 export const SPOTS = {
   // where his root sits for each activity, and which way he faces (radians, 0 = toward the viewer)
   sleep: { pos: [-6.45, 0.86, -6.08], face: 0, node: 'bedside', group: 'home', view: 'home' },
@@ -19,12 +27,24 @@ export const SPOTS = {
   park: { pos: [16.45, 0.3, -2.32], face: -2.39, node: 'parkBench', pose: 'sit', seated: true, group: 'park' },
   parkGate: { pos: [15.5, 0, 1.0], face: -1.2, node: 'parkEntry', pose: 'look', group: 'park' },
   parkPath: { pos: [11.5, 0, 2.8], face: 1.4, node: 'pathC', pose: 'look', group: 'park' },
+  // down the road past the park: the lane in front of the three shops.
+  // Window spots face the goods; counter spots face the serving counter.
+  road: { pos: [19.3, 0, SHOPS.garden.z], face: Math.PI / 2, node: 'laneM', pose: 'look', group: 'shops', view: 'shops' },
+  hardwareWindow: shopSpot('hardware', -0.45, 'browse'),
+  hardwareCounter: shopSpot('hardware', 0.15, 'examine'),
+  gardenWindow: shopSpot('garden', -0.45, 'browse'),
+  gardenCounter: shopSpot('garden', 0.15, 'examine'),
+  bookWindow: shopSpot('books', -0.45, 'browse'),
+  bookCounter: shopSpot('books', 0.15, 'examine'),
 };
 
 const NODES = {
   libraryFloor: [-10.4, -2.4], hallW: [-9.0, -1.7], bedside: [-6.7, -3.4], hallM: [-5.2, -1.8], homeTableN: [-11.2, -3.0],
   benchFloor: [-2.5, -3.9], hallE: [-2.2, -2.25], door: [0.2, -2.25], porch: [1.7, -2.2],
   gardenGate: [2.7, -0.8], gardenMid: [5.2, -2.6], gardenBack: [3.0, -4.35], pathA: [4.0, 1.4], pathB: [7, 3.0], pathC: [11.5, 2.8], parkEntry: [15.5, 1.0], parkBench: [16.8, -1.1],
+  // the road south: over the little bridge (the third number is deck height) to the shops lane
+  parkSouth: [18.7, -6.2], bridgeN: [17.9, -9.2, 0.24], bridge: [17.5, -10.65, 0.44], bridgeS: [17.9, -12.0, 0.24],
+  laneN: [18.4, -13.8], laneM: [18.3, -16.6], laneS: [17.9, -19.4],
   wA: [2.4, 2.6], wB: [-1, 5.0], wC: [-8, 4.8], wD: [-16, 4.7], wE: [-24, 3.8], libDoor: [-29.0, 2.2], libFloor: [-29.4, -0.8], libChair: [-27.0, -1.7],
   libTableN: [-31.0, -1.9], libShelfN: [-30.7, -6.2], libFireN: [-28.6, -5.2], libWindowN: [-34.6, -4.6],
 };
@@ -34,6 +54,8 @@ const EDGES = [
   ['benchFloor', 'hallE'], ['hallE', 'door'], ['door', 'porch'], ['porch', 'gardenGate'], ['gardenGate', 'gardenBack'], ['gardenGate', 'pathA'], ['porch', 'pathA'],
   ['gardenGate', 'gardenMid'], ['gardenMid', 'gardenBack'],
   ['pathA', 'pathB'], ['pathB', 'pathC'], ['pathC', 'parkEntry'], ['parkEntry', 'parkBench'],
+  ['parkBench', 'parkSouth'], ['parkSouth', 'bridgeN'], ['bridgeN', 'bridge'], ['bridge', 'bridgeS'],
+  ['bridgeS', 'laneN'], ['laneN', 'laneM'], ['laneM', 'laneS'],
   ['gardenGate', 'wA'], ['wA', 'wB'], ['wB', 'wC'], ['wC', 'wD'], ['wD', 'wE'], ['wE', 'libDoor'], ['libDoor', 'libFloor'], ['libFloor', 'libChair'],
   ['libFloor', 'libTableN'], ['libTableN', 'libShelfN'], ['libChair', 'libFireN'], ['libFireN', 'libTableN'], ['libTableN', 'libWindowN'], ['libWindowN', 'libShelfN'],
 ];
@@ -81,7 +103,7 @@ export function makeWalker(creature) {
     const from = SPOTS[queue.length ? target : current].node;
     const nodes = route(from, SPOTS[name].node);
     const here = creature.root.position;
-    queue = nodes.map((n) => [NODES[n][0], 0, NODES[n][1]]);
+    queue = nodes.map((n) => [NODES[n][0], NODES[n][2] ?? 0, NODES[n][1]]);
     // hop down from beds, stools and benches first
     if (!queue.length || here.y > 0.1) queue.unshift([here.x, 0, here.z + (here.y > 0.1 ? 0.5 : 0)]);
     queue.push([SPOTS[name].pos[0], 0, SPOTS[name].pos[2]]);
@@ -92,12 +114,13 @@ export function makeWalker(creature) {
   function update(dt) {
     if (!queue.length) return false;
     const p = creature.root.position;
-    const [x, , z] = queue[0];
+    const [x, ty, z] = queue[0];
     const dx = x - p.x;
     const dz = z - p.z;
     const dist = Math.hypot(dx, dz);
     const step = speed * dt;
-    p.y += (0 - p.y) * Math.min(1, dt * 7);
+    // rise onto the bridge deck and step down again, instead of wading
+    p.y += ((ty ?? 0) - p.y) * Math.min(1, dt * 7);
     if (dist <= step) {
       p.x = x;
       p.z = z;

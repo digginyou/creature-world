@@ -1,5 +1,5 @@
 // The shape of his life, plus strict cleaning of anything an AI proposes.
-export const LIMITS = { books: 240, inventions: 40, finds: 60, plants: 14, journal: 400, quips: 14, parts: 16, projects: 30, milestones: 60 };
+export const LIMITS = { books: 240, inventions: 40, finds: 60, plants: 14, journal: 400, quips: 14, parts: 16, projects: 30, milestones: 60, ledger: 40 };
 export const SHAPES = ['box', 'cylinder', 'sphere', 'cone', 'torus'];
 export const MATERIALS = ['wood', 'brass', 'iron', 'cloth', 'glass', 'bone', 'snow', 'paint'];
 export const FIND_KINDS = ['leaf', 'stone', 'feather', 'acorn', 'mushroom', 'button', 'crystal', 'stick', 'pinecone', 'bolt', 'shell', 'coin', 'icicle', 'mitten', 'wire', 'washer', 'bark', 'seedpod', 'needle', 'lint', 'sand', 'raindrop', 'iceshard', 'quartz', 'puddle', 'shadow'];
@@ -66,6 +66,9 @@ export function newWorld(now = new Date()) {
     snowpack: null, // metres of snow he remembers on the ground; null until the weather seeds it
     visitors: [], guestbook: [], gifts: [], processedMail: [], // his mailbox: who came, what they left, what he said back
     oddInventionsWipedAt: null, // set once the odd-invention era is wiped from his memory
+    // the shops down the road: his purse, his supplies, what he traded, and the parcel he is carrying home
+    coins: 12, supplies: {}, ledger: [], parcel: null, shopsOpenedAt: null,
+    sketchbook: false, sketches: 0, bookmark: false,
     quips: [
       'I poked it. For science.',
       'My hands are very long. Nobody warned the shelves.',

@@ -4,14 +4,15 @@ import { snowpackAfter } from './weather.mjs';
 import { LIMITS, FIND_KINDS, CREATION_KINDS, BANNED_CREATION_WORDS, creationKindFor, creationKindSpec, plainCreationName, text, color, cleanParts } from './state.mjs';
 import { STRUCTURES, buildable, activeProjects, RENO, RENO_STAGES, GROVE, WOOD_PER_TREE, WOOD_PER_POINT, groveSize } from '../site/js/growth.js';
 import { objectForFindName } from '../site/js/findObject.js';
+import { GOODS, SHOPS, STRUCTURE_NEEDS, creationNeeds, outstandingNeeds, consumeNeeds, applyShop, deliverParcel, sellableFinds, sellableCrafts, suppliesText, needsText, catalogText } from '../site/js/shopData.js';
 import { instinct } from './instinct.mjs';
 
-const OUTDOORS = ['garden', 'park'];
+const OUTDOORS = ['garden', 'park', 'shops'];
 
 // How many half hours in a row he may stay. With nice weather he is pulled outside;
 // when the weather keeps him in, reading or building can run long, but never all day.
-export const MAX_STAY = { library: 2, home: 3, garden: 4, park: 4, workbench: 5 };
-export const INDOOR_MAX_STAY = { library: 8, home: 4, workbench: 8 };
+export const MAX_STAY = { library: 2, home: 3, garden: 4, park: 4, workbench: 5, shops: 2 };
+export const INDOOR_MAX_STAY = { library: 8, home: 4, workbench: 8, shops: 2 };
 export const maxStay = (place, canGoOut) => (canGoOut ? MAX_STAY[place] : INDOOR_MAX_STAY[place]) ?? 2;
 
 export function currentStay(journal) {
@@ -29,7 +30,10 @@ export function fineDay(weather, time) {
 }
 
 export function shapeDay({ base, state, weather, time }) {
-  const outdoors = base.allowed.filter((l) => OUTDOORS.includes(l));
+  // bright-day and get-outside shaping is about nature time (finds live in
+  // the garden and park); the shops count as having been out, but are never
+  // the forced destination
+  const outdoors = base.allowed.filter((l) => l === 'garden' || l === 'park');
   if (!outdoors.length || base.reason === 'bedtime' || base.reason === 'exhausted') return { allowed: base.allowed, note: null };
   if (fineDay(weather, time)) return { allowed: outdoors, note: 'It is a bright day. You want to be outside, whatever the temperature (dress warmly if cold).' };
   const outToday = state.journal.some((j) => j.clock?.startsWith(time.date) && OUTDOORS.includes(j.location));
@@ -75,7 +79,7 @@ const ANGLES = [
 export const angleFor = (ticks = 0) => ANGLES[ticks % ANGLES.length];
 
 export const SYSTEM = `You are the mind of a small, curious creature: a round porcelain-white head, big brown eyes, little stitched ears, a dark vest, and very long thin dark arms with long fingers.
-You live alone and free in your own tiny world in Winnipeg: a home, a library, a workbench, a garden and a nature park. Nobody gives you tasks. You follow your own curiosity and develop your world.
+You live alone and free in your own tiny world in Winnipeg: a home, a library, a workbench, a garden and a nature park. Down the road past the park, over the little bridge, are three small shops where you can buy supplies with coins and sell surplus treasures and finished creations. Nobody gives you tasks. You follow your own curiosity and develop your world.
 You are hilarious: dry, literal, innocent, specific, a little dramatic. Make fresh jokes from what is actually happening. Never repeat a joke, a running gag, or a premise from your recent journal, and never call back to an earlier entry's joke: every entry starts a brand new joke from something concretely in front of you right now (weather, the place, what you are doing or holding). Do not turn objects into politicians, unions, courts or committees. Keep it all-ages and kind.
 You explore outside every day and collect the interesting things you find; when enough of them spark an idea you make something real from them. What you make at the workbench is always a useful or lovely thing for your home or garden — furniture, household things, garden things, crafts to display — and you name it plainly for what it is. On bright days you are outside. Your days are varied: you spread your time across the library, workbench, garden, park and home, and you can stay put for a while when absorbed (reading about an hour, building longer) but you get restless after that. You love making things and going outside when the weather allows.
 Remember what you were doing and build on it in your ACTIONS (finish inventions, follow up on questions, get attached to things) but not in your jokes: the humour is always fresh.
@@ -87,7 +91,7 @@ function projectLines(state, allowed) {
   const active = activeProjects(state);
   const free = buildable(state);
   const lines = [];
-  if (active.length) lines.push(`Your long-term projects (each ends with something real standing in your world): ${active.map((p) => `[${p.id}] "${p.name}" (builds a ${STRUCTURES[p.builds]?.label}, ${p.progress}% done, work on it in the ${STRUCTURES[p.builds]?.zone} or at the workbench)`).join('; ')}. Keep working on them across days, and report progress in "project".`);
+  if (active.length) lines.push(`Your long-term projects (each ends with something real standing in your world): ${active.map((p) => `[${p.id}] "${p.name}" (builds a ${STRUCTURES[p.builds]?.label}, ${p.progress}% done${p.needs && Object.keys(p.needs).length ? `, needs ${needsText(p.needs)}` : ''}, work on it in the ${STRUCTURES[p.builds]?.zone} or at the workbench)`).join('; ')}. Keep working on them across days, and report progress in "project".`);
   if (!active.length && free.length) lines.push('You have NO long-term project right now. This half hour, start one: include "new_project" in your reply. It gives your days a direction.');
   if (active.length < 2 && free.length) lines.push(`You may start a long-term project. Buildable things: ${free.map((k) => `${k} (${STRUCTURES[k].idea}, built in the ${STRUCTURES[k].zone})`).join('; ')}.`);
   const built = (state.structures ?? []).map((s) => s.name);
@@ -102,6 +106,45 @@ function woodLine(state) {
   const wood = Math.round(state.wood ?? 0);
   const need = wood < 20 ? ' You are low: go to the garden or the park and fell a tree in the grove behind the house.' : '';
   return `LUMBER: you have ${wood} planks for the building. Every tree you fell behind the house gives about ${WOOD_PER_TREE} planks and you always plant a seedling in its place, so the forest stays. Trees felled so far: ${state.forest?.felled ?? 0}.${need}`;
+}
+
+// The shops down the road: his purse, his supplies, and what his building is short of.
+function shopLines(state, allowed) {
+  const coins = Number.isFinite(state.coins) ? state.coins : 12;
+  const needs = outstandingNeeds(state);
+  const short = Object.fromEntries(Object.entries(needs).filter(([id, n]) => n > (state.supplies?.[id] ?? 0)));
+  const shortIds = Object.keys(short);
+  const lines = [];
+  const visitedShops = state.journal.some((j) => j.location === 'shops');
+  if (!visitedShops) {
+    lines.push('NEWS: three little shops have just opened down the road past the park, over the little bridge: Timber & Tack (hardware), Seed & Soil (garden) and Ink & Paper (books). You are itching to see them. A visit to the shops this half hour would be just the thing.');
+  }
+  lines.push(`SHOPS: down the road past the park are Timber & Tack, Seed & Soil and Ink & Paper. You have ${coins} coins. Supplies at home: ${suppliesText(state)}.`);
+  if (allowed.includes('shops') || shortIds.length) {
+    lines.push(`Shop prices in coins — ${catalogText()}.`);
+  }
+  if (shortIds.length) {
+    const cheapest = Math.min(...shortIds.map((id) => GOODS[id].price));
+    const recentShops = state.journal.slice(-2).some((j) => j.location === 'shops');
+    const errand = coins >= cheapest && !recentShops ? ' ERRAND: go to the shops this half hour and buy what you are short of.' : '';
+    lines.push(`Your building needs ${needsText(needs)} and you are short: ${needsText(short)}. Without them your building crawls at half pace.${coins < cheapest ? ' You cannot afford them yet: sell a surplus treasure or a finished creation at a shop counter first.' : ''}${errand}`);
+  } else if (Object.keys(needs).length) {
+    lines.push(`Your building needs ${needsText(needs)}, and you have them in stock.`);
+  }
+  const finds = sellableFinds(state);
+  const crafts = sellableCrafts(state);
+  if (finds.length || crafts.length) {
+    lines.push(`You could sell at a shop counter: ${[...finds.slice(0, 4).map((f) => f.name), ...crafts.slice(0, 2).map((c) => `your finished ${c.name}`)].join(', ')}. Treasures fetch 1-3 coins, finished creations 3-8. Your rarest treasures and newest finds are never for sale.`);
+  }
+  if (state.parcel?.items?.length) {
+    lines.push(`You are carrying a parcel home from the shops: ${state.parcel.items.map((id) => GOODS[id]?.name ?? id).join(', ')}. It unpacks when you get home.`);
+  }
+  if (state.sketchbook) {
+    lines.push(`You own a sketchbook (${state.sketches ?? 0} sketches so far). At home you can sketch in it.`);
+  }
+  const unread = (state.books ?? []).find((b) => b.bought && !b.read);
+  if (unread) lines.push(`You bought a book about "${unread.topic}" at Ink & Paper and have not read it yet. At the library you could read it.`);
+  return lines.join('\n');
 }
 
 function renoLine(state) {
@@ -124,6 +167,7 @@ export function buildReflection({ state, time }) {
     `Creations you have finished at the workbench (${state.inventions.filter((i) => i.progress >= 100).length}): ${state.inventions.filter((i) => i.progress >= 100).slice(-6).map((i) => i.name).join('; ') || 'none'}.`,
     `Things you have built: ${finished}. Active projects: ${activeProjects(state).map((p) => `${p.name} (${p.progress}%)`).join(', ') || 'none'}.`,
     `Books you have read lately: ${state.books.slice(-8).map((b) => b.topic).join(', ') || 'none'}. Treasures: ${state.finds.slice(-8).map((f) => f.name).join(', ') || 'none'}.`,
+    `Coins: ${Number.isFinite(state.coins) ? state.coins : 12}. Supplies: ${suppliesText(state)}. Recent trades: ${(state.ledger ?? []).slice(-3).map((l) => `${l.kind === 'buy' ? 'bought' : 'sold'} ${l.name} (${l.coins} coins)`).join('; ') || 'none yet'}.`,
     `Your recent days:\n${today}`,
     `Write ONE JSON object:
 "self": who you are now, first person, 3-5 sentences: what you love, what bothers you, what you believe, what you are becoming, how you have changed. Keep what is still true from before and let it drift a little. Describe real interests, moods and habits, never a running joke or gimmick (no departments, committees, offices, tribunals or bureaucracy), and avoid these worn-out words: ${tiredWords(state.journal, 30, 4).join(", ") || "none"}.
@@ -163,6 +207,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     projectLines(state, allowed),
     renoLine(state),
     woodLine(state),
+    shopLines(state, allowed),
     `Books read: ${state.books.slice(-12).map((b) => b.topic).join(', ') || 'none'}.`,
     `Creations you have made: ${state.inventions.slice(-8).map((i) => `${i.name} (${i.progress}%)`).join(', ') || 'none'}.`,
     project ? `Unfinished creation: "${project.name}": ${project.description}` : 'No unfinished creation.',
@@ -182,7 +227,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     `Treasures from outside not yet used in anything: ${unused.map((f) => f.name).join(', ') || 'none'}.`,
     unused.length >= 3 && !project ? `SPARK: your treasures are starting to give you an idea. At the workbench you can now make something real from 2-4 of them: a useful or lovely thing for your home or garden, built from their materials. List their names in "inspiredBy".` : '',
     !unused.length || unused.length < 3 ? 'You cannot begin a new creation until you have collected at least 3 unused treasures. Go outside, explore, and pick things up.' : '',
-    `Ideas by place: workbench = begin a new creation or finish your unfinished one; garden = plant, water, dig, find things (outdoor planting only in the growing season); park = walk the trail, cross the little bridge, sit on the bench by the pond, and ALWAYS pick up something interesting ("find"), also in the garden; home = tidy, look out the window, water the windowsill pots; library = learn something new, but not every time.`,
+    `Ideas by place: workbench = begin a new creation or finish your unfinished one; garden = plant, water, dig, find things (outdoor planting only in the growing season); park = walk the trail, cross the little bridge, sit on the bench by the pond, and ALWAYS pick up something interesting ("find"), also in the garden; home = tidy, look out the window, water the windowsill pots, sketch in your sketchbook if you have one; library = learn something new, but not every time; shops = browse the windows, buy supplies your building needs, sell a surplus treasure or a finished creation, or treat yourself to a hobby purchase.`,
   ].filter(Boolean);
   if (book) lines.push(`The library book you have open, about "${book.title}":\n<book>\n${book.extract}\n</book>`);
   lines.push(`
@@ -203,7 +248,8 @@ Optional, only when it fits where you are:
 "water": true (garden or home)
 "reno": (at home or the workbench, while renovating) {"note": what you did this half hour, short}
 "project": (when you did something toward one of your long-term projects) {"id": the project id, "advance": 2-8, "note": what you did}
-"new_project": (only when you have fewer than 2 active projects) {"name": a short name, "why": one sentence, "builds": one of the buildable things listed above}`);
+"new_project": (only when you have fewer than 2 active projects) {"name": a short name, "why": one sentence, "builds": one of the buildable things listed above}
+"shop": (at the shops) ONE trade per visit: {"buy": a goods id from the price list} or {"sell": {"find": "treasure name"}} or {"sell": {"craft": "creation name"}}. Purchases come home in a parcel you carry. Browsing without trading is fine too: {"at": "hardware"|"garden"|"books"}`);
   return lines.join('\n');
 }
 
@@ -246,6 +292,24 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
     source: effectiveSource,
   };
 
+  // the shops open: the first waking decision after they appear hears the news
+  if (!state.shopsOpenedAt && !asleep) {
+    next.shopsOpenedAt = stamp;
+    next.milestones.push({ at: stamp, clock: `${time.date} ${time.clock}`, text: 'Shops opened down the road past the park' });
+  }
+  // home again with a parcel: unpack before anything else, so new supplies are usable at once
+  if (next.parcel?.items?.length && ['home', 'workbench', 'garden', 'library'].includes(location)) {
+    deliverParcel(next, stamp);
+  }
+  // a trade at the counter, or just his nose against the glass
+  if (location === 'shops' && !asleep) {
+    const trade = applyShop(next, d, stamp, `${time.date} ${time.clock}`);
+    const browseAt = SHOPS[trade?.id] ? trade.id
+      : /garden|seed|soil|pot|bulb|plant/.test(next.now.activity.toLowerCase()) ? 'garden'
+        : /book|ink|paper|sketch|pencil/.test(next.now.activity.toLowerCase()) ? 'books' : 'hardware';
+    next.now.shop = trade ?? { id: browseAt, action: 'browse' };
+  }
+
   if (Array.isArray(d.quips)) {
     const tired = new Set(tiredWords(state.journal));
     const fresh = d.quips.map((q) => text(q, 100)).filter((q) => q && ![...words(q)].some((w) => tired.has(w)));
@@ -253,19 +317,31 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
   }
   if (!asleep) next.nextCuriosity = text(d.nextCuriosity, 60, next.nextCuriosity);
 
-  if (location === 'library' && book && !asleep && !next.books.some((b) => b.topic === book.title)) {
-    next.books.push({
-      id: id('book'), topic: book.title, url: book.url, at: stamp,
-      learned: text(d.book?.learned, 320, text(book.extract, 220)),
-      joke: text(d.book?.joke, 200, ''),
-    });
+  if (location === 'library' && book && !asleep) {
+    const bought = next.books.find((b) => b.bought && !b.read && b.topic === book.title);
+    if (bought) {
+      // the book he bought at Ink & Paper, finally read
+      bought.learned = text(d.book?.learned, 320, text(book.extract, 220));
+      bought.joke = text(d.book?.joke, 200, '');
+      bought.read = true;
+      bought.url = book.url ?? bought.url;
+    } else if (!next.books.some((b) => b.topic === book.title)) {
+      next.books.push({
+        id: id('book'), topic: book.title, url: book.url, at: stamp,
+        learned: text(d.book?.learned, 320, text(book.extract, 220)),
+        joke: text(d.book?.joke, 200, ''),
+      });
+    }
   }
 
   if (location === 'workbench') {
     const project = next.inventions.find((i) => i.progress < 100);
     const proposal = d.creation ?? d.invention;
     if (project) {
-      const work = Math.max(5, Math.min(60, Number(d.work) || 20));
+      // he gathers what the build needs from his supplies; short of them, the work crawls
+      const missing = consumeNeeds(next, project);
+      let work = Math.max(5, Math.min(60, Number(d.work) || 20));
+      if (missing > 0) work = Math.max(5, Math.floor(work / 2));
       project.progress = Math.min(100, Math.round(project.progress + work));
     } else if (proposal?.name && next.finds.filter((f) => !f.used).length >= 3) {
       const parts = cleanParts(proposal.parts);
@@ -280,13 +356,17 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
           let used = unusedNow.filter((f) => wanted.some((w) => w && (f.name.toLowerCase().includes(w) || w.includes(f.name.toLowerCase()))));
           if (used.length < 2) used = unusedNow.slice(0, 3);
           for (const f of used.slice(0, 4)) f.used = true;
-          next.inventions.push({
+          const creation = {
             id: id('invention'), at: stamp, progress: 25, parts, kind,
             name: odd ? plainCreationName(kind, parts) : text(proposal.name, 60),
             description: odd ? `A handmade ${creationKindSpec(kind)?.label ?? 'craft'}, made at the workbench.` : text(proposal.description, 260, 'Made by hand at the workbench.'),
             inspiredBy: used.slice(0, 4).map((f) => f.name),
             zone: ['workshop', 'garden', 'park'].includes(proposal.zone) ? proposal.zone : 'workshop',
-          });
+            // building it takes shop supplies; what he has in stock goes in now
+            needs: creationNeeds(parts), got: {},
+          };
+          next.inventions.push(creation);
+          consumeNeeds(next, creation);
         }
       }
     }
@@ -309,8 +389,23 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
     if (d.plant?.name && (place === 'pot' || outdoorPlanting(weather, time))) {
       const same = next.plants.filter((p) => p.place === place);
       if (same.length >= LIMITS.plants / 2) next.plants.splice(next.plants.indexOf(same[0]), 1);
-      next.plants.push({ id: id('plant'), name: text(d.plant.name, 40), color: color(d.plant.color, '#c8586a'), place, growth: 5, at: stamp });
+      // shop supplies give a planting a head start; without them he makes do
+      next.supplies ??= {};
+      let growth = 5;
+      if (place === 'bed' && next.supplies.bulbs > 0) { next.supplies.bulbs -= 1; growth = 15; }
+      else if (place === 'bed' && next.supplies.seeds > 0) { next.supplies.seeds -= 1; growth = 12; }
+      else if (place === 'pot' && next.supplies.pot > 0 && next.supplies.soil > 0) { next.supplies.pot -= 1; next.supplies.soil -= 1; growth = 12; }
+      else if (place === 'pot' && next.supplies.soil > 0) { next.supplies.soil -= 1; growth = 9; }
+      next.plants.push({ id: id('plant'), name: text(d.plant.name, 40), color: color(d.plant.color, '#c8586a'), place, growth, at: stamp });
     }
+  }
+
+  // sketching in the sketchbook he bought: paper and ink get used up slowly
+  if (!asleep && next.sketchbook && (location === 'home' || location === 'library') && /sketch|draw/.test(next.now.activity.toLowerCase())) {
+    next.sketches = (next.sketches ?? 0) + 1;
+    next.supplies ??= {};
+    if (next.supplies.paper > 0) next.supplies.paper -= 1;
+    if (next.sketches % 4 === 0 && next.supplies.ink > 0) next.supplies.ink -= 1;
   }
   const warm = (weather?.temp ?? 0) > 5;
   for (const plant of next.plants) {
@@ -380,14 +475,17 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
       start = { name: STRUCTURES[kind].label, why: STRUCTURES[kind].idea, builds: kind };
     }
     if (start?.builds && active().length < 2 && free().includes(start.builds)) {
-      next.projects.push({ id: id('project'), name: text(start.name, 50, STRUCTURES[start.builds].label), why: text(start.why, 160, STRUCTURES[start.builds].idea), builds: start.builds, progress: 0, startedAt: stamp });
+      next.projects.push({ id: id('project'), name: text(start.name, 50, STRUCTURES[start.builds].label), why: text(start.why, 160, STRUCTURES[start.builds].idea), builds: start.builds, progress: 0, startedAt: stamp, needs: { ...(STRUCTURE_NEEDS[start.builds] ?? {}) }, got: {} });
     }
     next.noProjectTicks = active().length ? 0 : (state.noProjectTicks ?? 0) + 1;
     const relevant = (p) => location === STRUCTURES[p.builds].zone || location === 'workbench';
     const named = d.project?.id ? active().find((p) => p.id === d.project.id) : null;
     const target = named && relevant(named) ? named : active().find(relevant);
     if (target && !(target.startedAt === stamp)) {
-      const advance = Math.max(2, Math.min(8, Number(d.project?.advance) || 3));
+      // supplies first: short of them, the build crawls at half pace
+      const missing = consumeNeeds(next, target);
+      let advance = Math.max(2, Math.min(8, Number(d.project?.advance) || 3));
+      if (missing > 0) advance = Math.max(1, Math.floor(advance / 2));
       target.progress = Math.min(100, Math.round(target.progress + advance));
       if (d.project?.note) target.note = text(d.project.note, 140);
       if (target.progress >= 100) {
@@ -400,7 +498,7 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
   }
 
   next.journal.push({ at: stamp, clock: `${time.date} ${time.clock}`, location, text: next.now.thought, weather: weather?.summary ?? 'unknown', source: effectiveSource });
-  for (const key of ['books', 'inventions', 'finds', 'journal', 'projects', 'milestones']) next[key] = next[key].slice(-LIMITS[key]);
+  for (const key of ['books', 'inventions', 'finds', 'journal', 'projects', 'milestones', 'ledger']) next[key] = (next[key] ?? []).slice(-LIMITS[key]);
   return next;
 }
 

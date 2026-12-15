@@ -131,7 +131,9 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
   const stay = currentStay(state.journal);
   const stuck = !asleep && stay.place && stay.halfHours >= maxStay(stay.place, canGoOut) && allowed.length > 1 ? stay.place : null;
   if (stuck) allowed = allowed.filter((l) => l !== stuck);
-  const book = !asleep && allowed.includes('library') ? await lookUp(state.nextCuriosity, fetchImpl) : null;
+  const book = !asleep && allowed.includes('library')
+    ? await lookUp(state.books?.find((b) => b.bought && !b.read)?.topic ?? state.nextCuriosity, fetchImpl)
+    : null;
 
   let decision;
   let source = 'instinct';

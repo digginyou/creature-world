@@ -163,6 +163,48 @@ export function makeBelongings(scene) {
     });
   }
 
+  // what the shops have added to his life: a sketchbook on his table, a
+  // bookmark by his chair, labels in the bed, supplies by the bench
+  const shopping = group(scene);
+  function setShopping(world) {
+    dispose(shopping);
+    if (world.sketchbook) {
+      const sb = group(shopping, [-11.15, 1.0, -3.55], 0.4);
+      rbox(sb, 0.3, 0.035, 0.4, std(0xe8dcc0, { map: TEX.page, rough: 0.85 }), [0, 0.02, 0], [0, 0, 0], 0.01);
+      box(sb, 0.3, 0.038, 0.06, std(0x5b2430, { rough: 0.7 }), [0, 0.02, -0.16]);
+      cyl(sb, 0.006, 0.006, 0.24, std(0xd9a83a, { rough: 0.6 }), [0.22, 0.01, 0.06], [0, 0, Math.PI / 2], 6);
+      tag(sb, { kind: 'Sketchbook', title: 'His sketchbook', body: `${world.sketches ?? 0} sketches so far, bought at Ink & Paper.` });
+    }
+    if (world.bookmark) {
+      const bm = group(shopping, [-30.35, 0.92, -3.05], 0.7);
+      box(bm, 0.035, 0.005, 0.24, std(0xb03a2e, { rough: 0.7 }), [0, 0, 0]);
+      add(bm, new THREE.ConeGeometry(0.016, 0.05, 8), std(0xd9b24c, { rough: 0.5 }), [0, 0, 0.14], [Math.PI / 2, 0, 0]);
+      tag(bm, { kind: 'Bookmark', title: 'His ribbon bookmark', body: 'Bought at Ink & Paper. He is very proud of it.' });
+    }
+    const labels = world.supplies?.labels ?? 0;
+    if (labels > 0) {
+      (world.plants ?? []).filter((p) => p.place === 'bed').slice(-8).slice(0, labels * 2).forEach((item, i) => {
+        const x = 4.4 + (i % 4) * 1.25;
+        const z = -2.35 + Math.floor(i / 4) * 1.7;
+        const lab = group(shopping, [x + 0.22, 0.28, z + 0.12], 0.4);
+        cyl(lab, 0.006, 0.006, 0.22, MAT.wood, [0, 0.08, 0], [0.15, 0, 0], 5);
+        box(lab, 0.09, 0.055, 0.005, std(0xf3ead8, { rough: 0.9 }), [0, 0.2, 0.01], [0.15, 0, 0]);
+      });
+    }
+    const s = world.supplies ?? {};
+    if ((s.plank ?? 0) > 0 || (s.paint ?? 0) > 0 || (s.nails ?? 0) > 0) {
+      const crate = group(shopping, [-1.15, 0, -3.15], 0.3);
+      for (let i = 0; i < Math.min(s.plank ?? 0, 4); i += 1) rbox(crate, 0.62, 0.035, 0.14, MAT.planks, [0, 0.02 + i * 0.037, (i % 2) * 0.02], [0, (i - 1) * 0.05, 0], 0.008);
+      if ((s.paint ?? 0) > 0) {
+        cyl(crate, 0.055, 0.055, 0.09, MAT.tin, [0.42, 0.045, 0.1], undefined, 12);
+        cyl(crate, 0.057, 0.057, 0.015, std(0xb03a2e, { rough: 0.4 }), [0.42, 0.095, 0.1], undefined, 12);
+      }
+      if ((s.nails ?? 0) > 0) cyl(crate, 0.045, 0.04, 0.06, MAT.tin, [-0.42, 0.03, 0.12], undefined, 12);
+      const held = Object.entries(s).filter(([, n]) => n > 0).map(([id, n]) => `${id} x${n}`).join(', ');
+      tag(crate, { kind: 'Supplies', title: 'Shop supplies by the bench', body: held });
+    }
+  }
+
   function setStructures(list, projects = []) {
     dispose(built);
     hubs = [];
@@ -261,6 +303,7 @@ export function makeBelongings(scene) {
     setFinds(world.finds ?? []);
     setPlants(world.plants ?? []);
     setGifts(world.gifts ?? []);
+    setShopping(world);
     setBenchWork(world);
   }
 

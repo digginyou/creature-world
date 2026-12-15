@@ -12,6 +12,7 @@ import { buildPublicLibrary } from './publicLibrary.js';
 import { makeRenovation } from './renovation.js';
 import { makeGrove } from './grove.js';
 import { buildOutdoors } from './outdoors.js';
+import { buildShops } from './shops.js';
 import { makeSky, winnipegNow } from './sky.js';
 import { makeCreature } from './creature.js';
 import { makeBelongings } from './belongings.js';
@@ -60,6 +61,7 @@ const VIEWS = {
   shelves: { eye: [-6.7, 3.55, -2.3], look: [-6.7, 3.65, -7.5], fit: [2.45, 1.5] },
   garden: { eye: [7.4, 2.7, 6.2], look: [5.6, 0.95, -3.4] },
   park: { eye: [22.2, 3.4, 4.8], look: [16.0, 0.8, -4.6] },
+  shops: { eye: [12.8, 3.4, -16.6], look: [21.6, 1.25, -16.6], fit: [4.5, 1.8] },
 };
 const MOOD = {
   world: { exposure: 0.95, sun: 1, env: 0.18, fill: 1 },
@@ -75,6 +77,7 @@ const MOOD = {
   shelves: { exposure: 0.95, sun: 0.12, env: 0.09, fill: 0.36 },
   garden: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
   park: { exposure: 0.92, sun: 1.35, env: 0.07, fill: 0.45 },
+  shops: { exposure: 0.95, sun: 1.15, env: 0.15, fill: 0.7 },
 };
 
 const anim = { flames: [], lamps: [], night: [], panes: [], updates: [] };
@@ -84,6 +87,7 @@ const uniforms = { uTime: { value: 0 }, uWind: { value: 0.1 } };
 buildHouse(scene, anim, snowables);
 buildPublicLibrary(scene, anim, snowables);
 buildOutdoors(scene, { quality, uniforms, snowables, anim });
+buildShops(scene, snowables, anim);
 const sky = makeSky(scene, renderer, snowables, quality);
 const creature = makeCreature();
 scene.add(creature.root);
@@ -214,9 +218,9 @@ function activityPose() {
   if (/build|fix|repair|tinker|craft|assemble|hammer|saw|construct|calibrat|adjust|tune|fit|install|polish|sand|carve|whittle|paint|glue|nail|screw|tighten|loosen|oil|wind|sharpen|mend|measure|test|gear|clockwork|mechanism|trap|engine|device|machine|invention|workpiece|bench/.test(a)) return 'tinker';
   if (/read|book|study|learn|chapter|page/.test(a)) return 'read';
   if (/draft|writ|sketch|draw|plan|blueprint|design|note/.test(a)) return 'write';
-  if (/examin|investigat|inspect|peer/.test(a)) return 'examine';
+  if (/examin|investigat|inspect|peer|buy|sell|pay|counter|till|coins|trading/.test(a)) return 'examine';
   if (/plant|water|garden|weed|seed|dig|harvest/.test(a)) return 'garden';
-  if (/browse|shelf|search|hunt for|look for/.test(a)) return 'browse';
+  if (/browse|shelf|search|hunt for|look for|window|shop|goods/.test(a)) return 'browse';
   if (/think|ponder|wonder|decide|remember|dream/.test(a)) return 'think';
   if (/watch|look|gaze|stargaz|bird/.test(a)) return 'look';
   return null;
@@ -229,6 +233,15 @@ function mainSpot() {
   if (base === 'library') return pose === 'browse' ? 'libShelf' : pose === 'think' ? 'libFire' : 'library';
   if (base === 'home') return pose === 'write' || pose === 'read' ? 'homeTable' : pose === 'browse' ? 'homeShelf' : 'home';
   if (base === 'workbench') return pose === 'think' ? 'benchPace' : 'workbench';
+  if (base === 'shops') {
+    // the brain says which shop and whether he traded; the words are the fallback
+    const shop = world?.now.shop;
+    const spotName = (id, kind) => `${id === 'books' ? 'book' : id}${kind}`;
+    if (shop?.id) return spotName(shop.id, shop.action === 'buy' || shop.action === 'sell' ? 'Counter' : 'Window');
+    const a = (world?.now.activity ?? '').toLowerCase();
+    const id = /garden|seed|soil|pot|bulb/.test(a) ? 'garden' : /book|ink|paper|sketch|pencil/.test(a) ? 'books' : 'hardware';
+    return /buy|sell|pay|counter/.test(a) ? spotName(id, 'Counter') : /browse|window|shop|look/.test(a) ? spotName(id, 'Window') : 'road';
+  }
   return base;
 }
 
@@ -238,6 +251,7 @@ const GROUPS = {
   workbench: ['workbench', 'benchPace'],
   garden: ['garden', 'gardenMid', 'gardenFront'],
   park: ['park', 'parkGate', 'parkPath'],
+  shops: ['road', 'hardwareWindow', 'hardwareCounter', 'gardenWindow', 'gardenCounter', 'bookWindow', 'bookCounter'],
 };
 
 function buildThoughts() {
@@ -402,7 +416,7 @@ function frame(now) {
 
   const walking = walker.update(dt);
   const spot = SPOTS[walker.target] ?? SPOTS.library;
-  const cold = !walking && ['garden', 'park'].includes(walker.target) && (sky_state.weather?.temp ?? 10) < -18;
+  const cold = !walking && ['garden', 'park', 'shops'].includes(walker.target) && (sky_state.weather?.temp ?? 10) < -18;
   const main = mainSpot();
   const actPose = activityPose();
   // at his task spot he does the task; at a potter spot he does whatever that corner is for
@@ -417,7 +431,7 @@ function frame(now) {
   currentPose = pose;
   // at the bench, tinkering means working on the workpiece in front of him
   const work = pose === 'tinker' ? benchInfo : null;
-  creature.update(dt, clock, pose, { seated: !walking && spot.seated && pose !== 'hop' && pose !== 'stretch', work });
+  creature.update(dt, clock, pose, { seated: !walking && spot.seated && pose !== 'hop' && pose !== 'stretch', work, carrying: Boolean(world?.parcel?.items?.length) });
 
   // pottering: nobody sits in one chair for three quarters of an hour, not even him
   potterUntil -= dt;
@@ -495,7 +509,7 @@ function frame(now) {
   belongings.update(clock, dt, work);
 
   grade.uniforms.time.value = clock % 10;
-  grade.uniforms.warmth.value = view === 'garden' || view === 'world' ? 0.08 : view === 'park' ? 0.55 : 0.4;
+  grade.uniforms.warmth.value = view === 'garden' || view === 'world' ? 0.08 : view === 'park' || view === 'shops' ? 0.55 : 0.4;
   grade.uniforms.vignette.value = view === 'garden' || view === 'world' ? 0.3 : 0.62;
   if (frameNo % 60 === 0) renderer.shadowMap.needsUpdate = true;
   composer.render();
