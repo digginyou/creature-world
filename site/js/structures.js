@@ -1,6 +1,7 @@
 // The things he builds into his world. One small, hand-made-looking model per kind.
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture } from './kit.js';
 import { STRUCTURES } from './growth.js';
+import { stageReveal, signpostStage, birdhouseStage } from './buildStages.js';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 const wood = () => MAT.wood;
@@ -53,19 +54,50 @@ const builders = {
     box(g, 0.1, 0.012, 0.04, crow, [0.66, 1.57, 0.02], [0, 0, 0.35]);
   },
 
-  birdhouse(g) {
+  birdhouse(g, f = 1) {
+    const stage = birdhouseStage(f);
+    const wall = std(0xb8532f, { map: TEX.clapboard, rough: 0.8 });
+    const roofMat = std(0x4a3426, { map: TEX.wood, rough: 0.9 });
+    if (stage === 0) {
+      // the post still lying in the grass, panels stacked beside it
+      cyl(g, 0.045, 0.055, 1.8, wood(), [0, 0.06, 0], [0, 0, Math.PI / 2 - 0.03], 8);
+      for (let i = 0; i < 3; i += 1) own(box(g, 0.5, 0.03, 0.42, wall, [0.15, 0.02 + i * 0.032, 0.45], [0, i * 0.12, 0]));
+      return;
+    }
     cyl(g, 0.045, 0.055, 1.8, wood(), [0, 0.9, 0], undefined, 8);
     const house = group(g, [0, 1.95, 0]);
-    own(rbox(house, 0.5, 0.46, 0.42, std(0xb8532f, { map: TEX.clapboard, rough: 0.8 }), [0, 0, 0], undefined, 0.02));
-    for (const s of [-1, 1]) own(box(house, 0.62, 0.035, 0.52, std(0x4a3426, { map: TEX.wood, rough: 0.9 }), [s * 0.14, 0.33, 0], [0, 0, s * -0.62]));
-    own(cyl(house, 0.085, 0.085, 0.02, std(0x120a05), [0, 0.03, 0.215], [Math.PI / 2, 0, 0], 16));
-    own(torus(house, 0.09, 0.012, std(0xd9b24c, { rough: 0.4, metalness: 0.6 }), [0, 0.03, 0.222], [0, 0, 0]));
-    cyl(house, 0.012, 0.012, 0.16, wood(), [0, -0.1, 0.27], [Math.PI / 2, 0, 0], 6);
-    own(ball(house, 0.05, std(0xd9b24c, { rough: 0.5 }), [0, 0.43, 0], undefined, 8));
-    // a small chickadee already moved in
-    const body = std(0xcfcfd2, { rough: 0.7 });
-    ball(house, 0.06, body, [0.05, -0.14, 0.34], [1.2, 1, 1], 12);
-    ball(house, 0.04, std(0x16161a), [0.09, -0.1, 0.36], undefined, 10);
+    // floor, then walls panel by panel
+    own(box(house, 0.5, 0.04, 0.42, roofMat, [0, -0.21, 0]));
+    if (stage >= 2) {
+      for (const [x, z] of [[-0.235, -0.195], [0.235, -0.195], [-0.235, 0.195], [0.235, 0.195]]) own(box(house, 0.035, 0.46, 0.035, roofMat, [x, 0, z]));
+      own(box(house, 0.5, 0.46, 0.03, wall, [0, 0, -0.195])); // back
+      own(box(house, 0.03, 0.46, 0.42, wall, [-0.235, 0, 0])); // left side
+    }
+    if (stage >= 3) {
+      own(box(house, 0.03, 0.46, 0.42, wall, [0.235, 0, 0])); // right side
+      own(box(house, 0.5, 0.46, 0.03, wall, [0, 0, 0.195])); // front, with the door
+      own(cyl(house, 0.085, 0.085, 0.02, std(0x120a05), [0, 0.03, 0.215], [Math.PI / 2, 0, 0], 16));
+      own(torus(house, 0.09, 0.012, std(0xd9b24c, { rough: 0.4, metalness: 0.6 }), [0, 0.03, 0.222], [0, 0, 0]));
+    }
+    if (stage >= 4) {
+      cyl(house, 0.012, 0.012, 0.16, wood(), [0, -0.1, 0.27], [Math.PI / 2, 0, 0], 6); // perch
+      own(box(house, 0.62, 0.035, 0.52, roofMat, [-0.14, 0.33, 0], [0, 0, 0.62])); // first roof panel
+    }
+    if (stage >= 5) {
+      // second panel: askew until the last stage, when he finally straightens it
+      own(box(house, 0.62, 0.035, 0.52, roofMat, [0.14, 0.33, 0], [0, 0, stage >= 6 ? -0.62 : -0.48]));
+    }
+    if (stage >= 6) {
+      own(ball(house, 0.05, std(0xd9b24c, { rough: 0.5 }), [0, 0.43, 0], undefined, 8));
+      // a small chickadee already moved in
+      const body = std(0xcfcfd2, { rough: 0.7 });
+      ball(house, 0.06, body, [0.05, -0.14, 0.34], [1.2, 1, 1], 12);
+      ball(house, 0.04, std(0x16161a), [0.09, -0.1, 0.36], undefined, 10);
+    }
+    // the next panel, leaning against the post until its turn
+    if (stage === 2) own(box(g, 0.5, 0.46, 0.03, wall, [0.22, 0.24, 0.12], [0.28, 0.4, 0]));
+    if (stage === 3) for (let i = 0; i < 2; i += 1) own(box(g, 0.62, 0.035, 0.52, roofMat, [0.1, 0.02 + i * 0.037, 0.4], [0, i * 0.15, 0]));
+    if (stage === 4) own(box(g, 0.62, 0.035, 0.52, roofMat, [0.28, 0.3, 0.1], [0.3, 0.2, 0.15]));
   },
 
   sundial(g) {
@@ -112,18 +144,28 @@ const builders = {
     g.userData.spinners = [hub];
   },
 
-  signpost(g) {
+  signpost(g, f = 1) {
+    const stage = signpostStage(f);
+    if (stage === 0) {
+      // post lying down, arms stacked beside it, directions still undecided
+      cyl(g, 0.06, 0.075, 2.2, wood(), [0, 0.08, 0], [0, 0, Math.PI / 2 - 0.03], 8);
+      for (let i = 0; i < 3; i += 1) own(box(g, 0.95, 0.045, 0.24, std(0xb08a56, { map: TEX.wood, rough: 0.85 }), [0.1, 0.025 + i * 0.048, 0.45], [0, i * 0.1, 0]));
+      return;
+    }
     cyl(g, 0.06, 0.075, 2.2, wood(), [0, 1.1, 0], undefined, 8);
     const labels = [['Pond', 0.4, 1.85, 1], ['Home', -0.2, 1.52, -1], ['Somewhere', 0.7, 1.19, 1]];
-    for (const [label, ry, y, dir] of labels) {
+    labels.forEach(([label, ry, y, dir], i) => {
+      if (stage < 2 + i) return; // this arm is still on the ground
       const tex = canvasTexture(256, 64, (c) => {
         c.fillStyle = '#b08a56'; c.fillRect(0, 0, 256, 64);
         c.fillStyle = 'rgba(60,35,12,.25)';
-        for (let i = 0; i < 40; i += 1) c.fillRect(0, (i * 7) % 64, 256, 1);
+        for (let k = 0; k < 40; k += 1) c.fillRect(0, (k * 7) % 64, 256, 1);
         c.fillStyle = '#2b1a0c'; c.font = 'bold 34px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(dir > 0 ? `${label} →` : `← ${label}`, 128, 34);
       });
       const arm = group(g, [0, y, 0], ry);
+      // the newest arm hangs askew until the last stage straightens it
+      if (stage === 4 && i === 2) arm.rotation.z = 0.16;
       const side = std(0x8a6a40, { map: TEX.wood, rough: 0.8 });
       const face = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, emissive: 0x3a2410, emissiveMap: tex, emissiveIntensity: 0.3 });
       const shape = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.24, 0.045), [side, side, side, side, face, face]);
@@ -135,7 +177,9 @@ const builders = {
       tip.scale.set(1, 1, 0.19);
       tip.position.x = dir * 0.88;
       arm.add(tip);
-    }
+      // two nails through it into the post
+      for (const dy of [-0.06, 0.06]) cyl(arm, 0.011, 0.011, 0.012, std(0x444444, { metal: 0.7, rough: 0.4 }), [dir * 0.02, dy, 0.028], [Math.PI / 2, 0, 0], 6);
+    });
     stoneBlob(g, 0.14, [0.15, 0.05, 0.12], 5);
     stoneBlob(g, 0.1, [-0.14, 0.04, 0.1], 7);
   },
@@ -233,5 +277,109 @@ export function buildStructure(parent, item) {
   if (!spec || !make) return null;
   const g = group(parent, spec.pos, spec.ry);
   make(g);
+  return g;
+}
+
+// ---------------------------------------------------------------- construction
+// A build in progress: components appear in build order as progress grows,
+// the next piece leans nearby, and the site is dressed like work is happening.
+
+let blueprintTex = null;
+function blueprint() {
+  if (blueprintTex) return blueprintTex;
+  blueprintTex = canvasTexture(256, 192, (c, w, h) => {
+    c.fillStyle = '#2c4a6e';
+    c.fillRect(0, 0, w, h);
+    c.strokeStyle = 'rgba(230,240,250,.85)';
+    c.lineWidth = 2;
+    c.strokeRect(30, 40, 90, 110);
+    c.beginPath(); c.moveTo(30, 40); c.lineTo(75, 14); c.lineTo(120, 40); c.stroke();
+    c.beginPath(); c.arc(75, 85, 16, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.moveTo(75, 150); c.lineTo(75, 178); c.stroke();
+    c.lineWidth = 1;
+    for (let i = 0; i < 5; i += 1) { c.beginPath(); c.moveTo(150, 40 + i * 16); c.lineTo(150 + 60 + (i % 3) * 12, 40 + i * 16); c.stroke(); }
+    c.beginPath(); c.moveTo(30, 166); c.lineTo(120, 166); c.stroke();
+    c.fillStyle = 'rgba(230,240,250,.9)';
+    c.font = '13px Georgia, serif';
+    c.fillText('plan (ish)', 150, 140);
+  });
+  return blueprintTex;
+}
+
+function shavings(parent, n, spread, y = 0.012) {
+  const pale = std(0xe3cda0, { rough: 1 });
+  for (let i = 0; i < n; i += 1) {
+    const a = i * 2.39;
+    const r = spread * (0.3 + ((i * 37) % 10) / 14);
+    const curl = own(add(parent, new THREE.TorusGeometry(0.016 + (i % 3) * 0.005, 0.0035, 4, 8, Math.PI * 1.3), pale, [Math.cos(a) * r, y + (i % 2) * 0.004, Math.sin(a) * r], [Math.PI / 2 + (i % 3) * 0.3, a, 0]));
+    curl.castShadow = false;
+  }
+}
+
+function nailsTin(parent, pos) {
+  const tin = group(parent, pos);
+  cyl(tin, 0.045, 0.04, 0.05, MAT.tin, [0, 0.025, 0], undefined, 12);
+  for (let i = 0; i < 4; i += 1) cyl(tin, 0.0025, 0.0025, 0.045, std(0x555555, { metal: 0.8, rough: 0.3 }), [Math.cos(i * 1.9) * 0.018, 0.06, Math.sin(i * 1.9) * 0.018], [(i % 3 - 1) * 0.25, 0, (i % 2) * 0.3 - 0.15], 5);
+  return tin;
+}
+
+// the dressing that says "work is happening here": planks, a sawhorse, the
+// blueprint weighted down with a stone, shavings where the saw has been
+export function buildSiteDressing(g, { ladder = false } = {}) {
+  const d = group(g, [0.62, 0, 0.42]);
+  d.rotation.y = 0.4;
+  for (let i = 0; i < 3; i += 1) rbox(d, 0.9, 0.035, 0.14, MAT.planks, [0, 0.02 + i * 0.037, (i % 2) * 0.03], [0, (i - 1) * 0.06, 0], 0.008);
+  rbox(d, 0.9, 0.035, 0.14, MAT.planks, [0.12, 0.15, 0.14], [0.48, 0.2, 0], 0.008);
+  const horse = group(d, [-0.55, 0, -0.2], 0.3);
+  rbox(horse, 0.7, 0.05, 0.09, MAT.wood, [0, 0.32, 0]);
+  for (const [x, z] of [[-0.28, -0.06], [0.28, -0.06], [-0.28, 0.06], [0.28, 0.06]]) rbox(horse, 0.05, 0.34, 0.05, MAT.darkWood, [x, 0.16, z], [z > 0 ? 0.18 : -0.18, 0, x > 0 ? -0.12 : 0.12]);
+  rbox(horse, 0.6, 0.03, 0.12, MAT.planks, [0.02, 0.36, 0], [0, 0.05, 0], 0.006);
+  nailsTin(d, [0.28, 0, -0.22]);
+  const bp = own(add(d, new THREE.PlaneGeometry(0.5, 0.36), new THREE.MeshStandardMaterial({ map: blueprint(), roughness: 0.9 }), [-0.2, 0.012, 0.32], [-Math.PI / 2, 0, 0.3], false));
+  bp.castShadow = false;
+  stoneBlob(d, 0.05, [0.0, 0.02, 0.45], 3);
+  shavings(d, 9, 0.35);
+  shavings(g, 6, 0.3);
+  if (ladder) {
+    const lad = group(g, [-0.42, 0, -0.15]);
+    lad.rotation.set(-0.2, 0.5, 0);
+    for (const s of [-1, 1]) cyl(lad, 0.022, 0.025, 1.7, MAT.wood, [s * 0.16, 0.85, 0], undefined, 8);
+    for (let i = 0; i < 5; i += 1) cyl(lad, 0.014, 0.014, 0.32, MAT.darkWood, [0, 0.25 + i * 0.32, 0], [0, 0, Math.PI / 2], 8);
+  }
+  return d;
+}
+
+// the same story, bench-sized: shavings, nails, the plan under one corner
+export function buildBenchDressing(parent) {
+  const d = group(parent);
+  shavings(d, 10, 0.22, 0.006);
+  nailsTin(d, [0.24, 0, 0.1]).scale.setScalar(0.8);
+  const bp = own(add(d, new THREE.PlaneGeometry(0.3, 0.22), new THREE.MeshStandardMaterial({ map: blueprint(), roughness: 0.9 }), [-0.26, 0.004, 0.08], [-Math.PI / 2, 0, -0.4], false));
+  bp.castShadow = false;
+  rbox(d, 0.4, 0.02, 0.08, MAT.planks, [-0.05, 0.01, -0.2], [0, 0.3, 0], 0.005);
+  return d;
+}
+
+const STAGED = { signpost: true, birdhouse: true };
+const TALL = new Set(['signpost', 'birdhouse', 'lamppost', 'scarecrow', 'feeder']);
+
+// A project mid-build. fraction is progress 0..1. Staged kinds grow panel by
+// panel; the rest reveal their components in the order they were built.
+export function buildStructurePartial(parent, item, fraction, { pos, ry, scale = 1 } = {}) {
+  const spec = STRUCTURES[item.kind];
+  const make = builders[item.kind];
+  if (!spec || !make) return null;
+  const g = group(parent, pos ?? spec.pos, ry ?? spec.ry);
+  g.scale.setScalar(scale);
+  if (STAGED[item.kind]) {
+    make(g, fraction);
+  } else {
+    make(g);
+    const kids = [...g.children];
+    const reveal = stageReveal(fraction, kids.length);
+    kids.forEach((k, i) => { if (i >= reveal) k.visible = false; });
+  }
+  if (fraction < 1) buildSiteDressing(g, { ladder: TALL.has(item.kind) });
+  g.userData.partial = fraction;
   return g;
 }

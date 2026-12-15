@@ -30,6 +30,9 @@ const KINDS = [
   [/\b(bell|chime)\b/, 'bell'],
   [/\b(drum|guitar|trumpet|flute|piano|violin|music box)\b/, 'instrument'],
   [/\b(blanket|quilt|pillow)\b/, 'blanket'],
+  [/\b(crane|origami)\b/, 'crane'],
+  [/\b(ottoman|footstool|foot stool)\b/, 'ottoman'],
+  [/\b(question)\b/, 'scroll'],
   [/\b(bird|duck|penguin|owl|cat|dog|frog|fish|whale|dinosaur|dragon)\b/, 'critter'],
 ];
 

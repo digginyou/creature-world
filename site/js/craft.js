@@ -161,6 +161,77 @@ export const barbs = (hex) => memo(`barbs${hex}`, () => canvasTexture(128, 256, 
   c.stroke();
 }));
 
+// birch bark: pale peeling skin with the dark horizontal dashes (lenticels)
+export const birchBark = () => memo('birchBark', () => canvasTexture(256, 256, (c, w, h) => {
+  const r = rand(61);
+  const g = c.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, '#efe7d6');
+  g.addColorStop(0.5, '#e3d7bd');
+  g.addColorStop(1, '#d8c8a8');
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 40; i += 1) {
+    const x = r() * w;
+    const y = r() * h;
+    const rad = 8 + r() * 30;
+    const blotch = c.createRadialGradient(x, y, 0, x, y, rad);
+    blotch.addColorStop(0, `rgba(${r() > 0.5 ? '150,125,90' : '105,90,70'},${0.1 + r() * 0.16})`);
+    blotch.addColorStop(1, 'rgba(150,125,90,0)');
+    c.fillStyle = blotch;
+    c.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  // lenticels: short dark dashes in loose horizontal rows
+  for (let row = 0; row < 9; row += 1) {
+    const y = 14 + row * 28 + r() * 8;
+    let x = r() * 30;
+    while (x < w) {
+      const len = 8 + r() * 26;
+      c.fillStyle = `rgba(52,40,28,${0.55 + r() * 0.35})`;
+      c.beginPath();
+      c.roundRect(x, y, len, 2.5 + r() * 2, 2);
+      c.fill();
+      x += len + 14 + r() * 40;
+    }
+  }
+  // a few peeling curls and dark cracks
+  c.strokeStyle = 'rgba(90,70,48,0.5)';
+  for (let i = 0; i < 14; i += 1) {
+    c.lineWidth = 0.8 + r() * 1.2;
+    c.beginPath();
+    const x = r() * w;
+    c.moveTo(x, r() * h);
+    c.lineTo(x + (r() - 0.5) * 30, r() * h);
+    c.stroke();
+  }
+  for (let i = 0; i < 500; i += 1) { c.fillStyle = `rgba(120,100,70,${0.08 + r() * 0.12})`; c.fillRect(r() * w, r() * h, 2, 2); }
+}));
+
+// frozen surface: pale blue ice with white stress cracks and trapped bubbles
+export const iceCracks = () => memo('iceCracks', () => canvasTexture(256, 256, (c, w, h) => {
+  const r = rand(83);
+  const g = c.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w / 2);
+  g.addColorStop(0, '#dceef4');
+  g.addColorStop(0.7, '#b9d9e6');
+  g.addColorStop(1, '#9fc6da');
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 700; i += 1) { c.fillStyle = `rgba(255,255,255,${0.1 + r() * 0.25})`; c.beginPath(); c.arc(r() * w, r() * h, 0.6 + r() * 1.8, 0, 7); c.fill(); }
+  const crack = (x, y, angle, len, depth) => {
+    if (depth <= 0 || len < 6) return;
+    const nx = x + Math.cos(angle) * len;
+    const ny = y + Math.sin(angle) * len;
+    c.strokeStyle = `rgba(255,255,255,${0.35 + depth * 0.14})`;
+    c.lineWidth = 0.6 + depth * 0.4;
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(nx, ny);
+    c.stroke();
+    crack(nx, ny, angle + (r() - 0.5) * 0.9, len * 0.62, depth - 1);
+    if (r() > 0.45) crack(nx, ny, angle + (r() > 0.5 ? 1 : -1) * (0.5 + r() * 0.7), len * 0.5, depth - 1);
+  };
+  for (let i = 0; i < 7; i += 1) crack(r() * w, r() * h, r() * Math.PI * 2, 34 + r() * 30, 3);
+}));
+
 // a soft dark patch to sit under things so they do not float
 export const contact = () => memo('contact', () => canvasTexture(128, 128, (c, w, h) => {
   const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);

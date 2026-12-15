@@ -3,6 +3,7 @@ import { allowedLocations, nextEnergy, outdoorPlanting, dangerOutside } from '..
 import { snowpackAfter } from './weather.mjs';
 import { LIMITS, FIND_KINDS, text, color, cleanParts } from './state.mjs';
 import { STRUCTURES, buildable, activeProjects, RENO, RENO_STAGES, GROVE, WOOD_PER_TREE, WOOD_PER_POINT, groveSize } from '../site/js/growth.js';
+import { objectForFindName } from '../site/js/findObject.js';
 import { instinct } from './instinct.mjs';
 
 const OUTDOORS = ['garden', 'park'];
@@ -285,10 +286,12 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
   }
 
   if ((location === 'park' || location === 'garden') && d.find?.name) {
+    const name = text(d.find.name, 50);
     next.finds.push({
       id: id('find'), at: stamp,
-      name: text(d.find.name, 50),
-      kind: FIND_KINDS.includes(d.find.kind) ? d.find.kind : 'stone',
+      name,
+      // the name is the truth: "cracked pinecone" is a pinecone whatever kind the model guessed
+      kind: objectForFindName(name) ?? (FIND_KINDS.includes(d.find.kind) ? d.find.kind : 'stone'),
       color: color(d.find.color),
       note: text(d.find.note, 200, ''),
     });

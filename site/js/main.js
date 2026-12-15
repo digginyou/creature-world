@@ -403,7 +403,9 @@ function frame(now) {
   if (prevPose === 'sleep' && pose !== 'sleep') stretchUntil = clock + 2.2;
   prevPose = pose;
   currentPose = pose;
-  creature.update(dt, clock, pose, { seated: !walking && spot.seated && pose !== 'hop' && pose !== 'stretch' });
+  // at the bench, tinkering means working on the workpiece in front of him
+  const work = pose === 'tinker' && walker.target === 'workbench' ? belongings.workInfo() : null;
+  creature.update(dt, clock, pose, { seated: !walking && spot.seated && pose !== 'hop' && pose !== 'stretch', work });
 
   // pottering: nobody sits in one chair for three quarters of an hour, not even him
   potterUntil -= dt;
@@ -478,7 +480,7 @@ function frame(now) {
   for (const pane of anim.panes) pane.emissiveIntensity = 0.12 + sky_state.night * 1.2;
   for (const lamp of anim.lamps) lamp.light.intensity += (lamp.base * (walker.target === 'sleep' ? 0.35 : 1) - lamp.light.intensity) * k;
   for (const update of anim.updates) update(clock, dt, sky_state.weather);
-  belongings.update(clock, dt);
+  belongings.update(clock, dt, work);
 
   grade.uniforms.time.value = clock % 10;
   grade.uniforms.warmth.value = view === 'garden' || view === 'world' ? 0.08 : view === 'park' ? 0.55 : 0.4;

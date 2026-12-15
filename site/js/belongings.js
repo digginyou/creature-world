@@ -1,8 +1,9 @@
 // The things he makes of the place: books he has read, inventions, treasures, plants.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng } from './kit.js';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, canvasTexture } from './kit.js';
 import { BOOK_COLORS } from './house.js';
 import { pot } from './outdoors.js';
-import { buildStructure } from './structures.js';
+import { buildStructure, buildStructurePartial, buildBenchDressing } from './structures.js';
+import { toolForProgress } from './buildStages.js';
 import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js';
 import { buildGift } from './gifts.js';
 
@@ -36,8 +37,11 @@ export function makeBelongings(scene) {
   const plants = group(scene);
   const built = group(scene);
   const gifts = group(scene);
+  const benchWork = group(scene); // the workpiece on his bench while he tinkers
+  benchWork.visible = false;
   let swayers = [];
   let hubs = [];
+  let work = null; // { contact, tool, fitting, fittingY, puff, baseY }
   buildCabinet(scene);
   let spinners = [];
   let clickable = [];
@@ -159,7 +163,7 @@ export function makeBelongings(scene) {
     });
   }
 
-  function setStructures(list) {
+  function setStructures(list, projects = []) {
     dispose(built);
     hubs = [];
     for (const item of list) {
@@ -168,6 +172,69 @@ export function makeBelongings(scene) {
       hubs.push(...(g.userData.spinners ?? []));
       tag(g, { kind: 'Built by him', title: item.name, body: item.why, extra: `Finished ${new Date(item.at).toLocaleDateString()}` });
     }
+    // and the ones still going up: partial builds at their sites, growing
+    // with progress, dressed like work is happening
+    for (const p of projects.filter((x) => !x.doneAt)) {
+      const g = buildStructurePartial(built, { kind: p.builds, name: p.name }, (p.progress ?? 0) / 100);
+      if (!g) continue;
+      tag(g, { kind: `Building, ${p.progress}%`, title: p.name, body: p.why, extra: p.note });
+    }
+  }
+
+  // where his hands meet the work: bench top, just in front of his seat
+  const BENCH_POS = [-2.7, 1.21, -6.05];
+
+  // The workpiece on the bench while he tinkers: the invention he is fitting
+  // together, or a bench-sized copy of the project he is furthest along on.
+  function setBenchWork(world) {
+    dispose(benchWork);
+    work = null;
+    const invention = (world.inventions ?? []).find((i) => i.progress < 100);
+    const project = (world.projects ?? []).filter((p) => !p.doneAt).sort((a, b) => (b.progress ?? 0) - (a.progress ?? 0))[0];
+    const holder = group(benchWork, BENCH_POS, 0.62);
+    let contact;
+    let tool;
+    let fitting = null;
+    if (invention) {
+      const builtInv = buildInvention(holder, invention, { bench: true, scale: 0.55 });
+      spinners.push(...builtInv.spinners);
+      fitting = builtInv.fitting;
+      contact = new THREE.Vector3(BENCH_POS[0], BENCH_POS[1] + Math.max(builtInv.top, 0.12) * 0.85, BENCH_POS[2] + 0.08);
+      tool = toolForProgress(invention.progress, 'invention');
+      tag(holder, { kind: `Invention, ${invention.progress}% built`, title: invention.name, body: invention.description });
+    } else if (project) {
+      buildStructurePartial(holder, { kind: project.builds, name: project.name }, (project.progress ?? 0) / 100, { pos: [0, 0, 0], ry: 0, scale: 0.2 });
+      contact = new THREE.Vector3(BENCH_POS[0], BENCH_POS[1] + 0.26, BENCH_POS[2] + 0.06);
+      tool = toolForProgress(project.progress, 'project');
+      tag(holder, { kind: `Building, ${project.progress}%`, title: project.name, body: project.why, extra: project.note });
+    } else {
+      return;
+    }
+    buildBenchDressing(holder);
+    // a little dust puff where the tool lands
+    const puff = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTexture(), transparent: true, opacity: 0, depthWrite: false }));
+    puff.position.copy(contact).add(new THREE.Vector3(0, 0.03, 0));
+    puff.scale.setScalar(0.06);
+    benchWork.add(puff);
+    work = { contact, tool, fitting, fittingY: fitting ? fitting.position.y : 0, puff, baseY: BENCH_POS[1] };
+    benchWork.visible = false;
+  }
+
+  let puffTex = null;
+  function puffTexture() {
+    if (puffTex) return puffTex;
+    puffTex = canvasTexture(64, 64, (c, w, h) => {
+      const grad = c.createRadialGradient(32, 32, 2, 32, 32, 30);
+      grad.addColorStop(0, 'rgba(240,230,210,.9)');
+      grad.addColorStop(1, 'rgba(240,230,210,0)');
+      c.fillStyle = grad;
+      c.fillRect(0, 0, w, h);
+    });
+    return puffTex;
+  }
+
+  function workInfo() {
+    return work ? { contact: work.contact, tool: work.tool } : null;
   }
 
   function setGifts(list) {
@@ -186,20 +253,34 @@ export function makeBelongings(scene) {
 
   function set(world) {
     clickable = [];
-    setStructures(world.structures ?? []);
+    setStructures(world.structures ?? [], world.projects ?? []);
     setBooks(world.books ?? []);
     setInventions(world.inventions ?? []);
     setFinds(world.finds ?? []);
     setPlants(world.plants ?? []);
     setGifts(world.gifts ?? []);
+    setBenchWork(world);
   }
 
-  function update(t, dt) {
+  function update(t, dt, activeWork = null) {
     for (const mesh of spinners) mesh.rotation.y += dt * 1.4;
     for (const hub of hubs) hub.rotation.z -= dt * (1.1 + Math.sin(t * 0.7) * 0.6);
     swayers.forEach((g, i) => { g.rotation.z = Math.sin(t * 0.9 + i * 1.7) * 0.035; });
+    // the bench workpiece: visible while he tinkers, answering the tool
+    benchWork.visible = Boolean(activeWork && work);
+    if (benchWork.visible) {
+      const strike = Math.max(0, Math.sin(t * 9)) ** 6;
+      benchWork.position.y = activeWork.tool === 'hammer' ? strike * 0.006 : Math.sin(t * 7) * 0.0015;
+      if (work.fitting) {
+        work.fitting.material.opacity = 0.2 + 0.13 * (0.5 + 0.5 * Math.sin(t * 4));
+        work.fitting.position.y = work.fittingY + Math.sin(t * 2) * 0.008;
+      }
+      const cycle = (t % 2.4) / 2.4;
+      work.puff.material.opacity = activeWork.tool === 'hammer' ? (1 - cycle) * 0.45 : activeWork.tool === 'saw' ? (1 - cycle) * 0.2 : 0;
+      work.puff.scale.setScalar(0.05 + cycle * 0.13);
+    }
   }
 
-  return { set, update, get clickable() { return clickable; } };
+  return { set, update, workInfo, get clickable() { return clickable; } };
 }
 

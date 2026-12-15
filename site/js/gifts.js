@@ -294,6 +294,86 @@ const builders = {
     for (let i = 0; i < 5; i += 1) box(g, 0.008, 0.008, 0.05, knit, [-0.16 + i * 0.08, 0.03, 0.19]);
     return g;
   },
+  crane(parent, gift) {
+    // an origami crane: flat folded planes, creases and all
+    const g = group(parent, [0, 0.02, 0], 0.5);
+    const paper = new THREE.MeshStandardMaterial({ color: mix(gift.color, '#ffffff', 0.55), roughness: 0.85, side: THREE.DoubleSide, flatShading: true, emissive: mix(gift.color, '#ffffff', 0.3), emissiveIntensity: 0.12 });
+    const crease = new THREE.LineBasicMaterial({ color: mix(gift.color, '#1c2430', 0.45), transparent: true, opacity: 0.55 });
+    const fold = (shape, pos, rot) => {
+      const geo = new THREE.ShapeGeometry(shape);
+      const m = own(add(g, geo, paper, pos, rot));
+      m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), crease));
+      return m;
+    };
+    const tri = (pts) => {
+      const s = new THREE.Shape();
+      s.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i += 1) s.lineTo(pts[i][0], pts[i][1]);
+      s.closePath();
+      return s;
+    };
+    // keel body: a shallow folded hull
+    const body = own(add(g, new THREE.OctahedronGeometry(0.09, 0), paper, [0, 0.09, 0]));
+    body.scale.set(0.55, 0.38, 1.5);
+    // wings sweeping up and out
+    for (const s of [-1, 1]) {
+      fold(tri([[0, 0], [s * 0.24, 0.03], [s * 0.05, 0.11]]), [0, 0.1, 0.01], [0, s > 0 ? 0 : Math.PI, s * 0.5]);
+    }
+    // neck rising, head folded down into a beak
+    fold(tri([[0, 0], [0.035, 0.02], [0.012, 0.16]]), [0, 0.1, 0.11], [-0.5, 0, 0]);
+    fold(tri([[0, 0], [0.03, 0.008], [0.008, -0.05]]), [0, 0.235, 0.185], [0.4, 0, 0]);
+    // tail
+    fold(tri([[0, 0], [-0.03, 0.015], [-0.01, 0.14]]), [0, 0.1, -0.11], [0.55, 0, 0]);
+    // a little wooden disc so it stands on the shelf like it means it
+    cyl(g, 0.07, 0.08, 0.012, MAT.darkWood, [0, 0.006, 0], [0, 0, 0], 18);
+    return g;
+  },
+  ottoman(parent, gift) {
+    // a cushioned footstool, sized for one small heel
+    const g = group(parent, [0, 0, 0], 0.4);
+    const fabric = std(gift.color, { map: TEX.weave, rough: 1, bump: 1.8 });
+    const cushionProfile = [[0, 0], [0.1, 0], [0.145, 0.015], [0.16, 0.05], [0.155, 0.09], [0.13, 0.115], [0.07, 0.128], [0, 0.13]].map(([x, y]) => new THREE.Vector2(x, y));
+    own(add(g, new THREE.LatheGeometry(cushionProfile, 28), fabric, [0, 0.075, 0]));
+    torus(g, 0.152, 0.007, std(mix(gift.color, '#f4ead5', 0.4), { rough: 0.9 }), [0, 0.165, 0], [Math.PI / 2, 0, 0]); // piping
+    const tuft = std(mix(gift.color, '#241606', 0.5), { rough: 0.7 });
+    for (const [x, z] of [[0, 0], [0.07, 0.03], [-0.07, 0.03], [0.07, -0.05], [-0.07, -0.05]]) {
+      ball(g, 0.011, tuft, [x, 0.2 - (x * x + z * z) * 0.6, z], [1, 0.4, 1], 8);
+    }
+    for (let i = 0; i < 14; i += 1) {
+      const a = (i / 14) * Math.PI * 2;
+      ball(g, 0.0045, MAT.brass, [Math.cos(a) * 0.152, 0.088, Math.sin(a) * 0.152], null, 6); // nailhead trim
+    }
+    for (const [x, z] of [[-0.1, -0.1], [0.1, -0.1], [-0.1, 0.1], [0.1, 0.1]]) {
+      cyl(g, 0.013, 0.018, 0.075, MAT.darkWood, [x, 0.038, z], [0, 0, 0], 10);
+      ball(g, 0.016, MAT.darkWood, [x, 0.062, z], null, 8);
+    }
+    return g;
+  },
+  scroll(parent, gift) {
+    // a rolled question, tied with ribbon, still waiting for its answer
+    const g = group(parent, [0, 0.05, 0], 0.4);
+    const paper = std(0xf4ead5, { map: TEX.page, rough: 0.85 });
+    cyl(g, 0.045, 0.045, 0.34, paper, [0, 0, 0], [0, 0, Math.PI / 2], 18);
+    const flap = add(g, new THREE.CylinderGeometry(0.047, 0.047, 0.2, 14, 1, true, 0, 1.5), std(0xf4ead5, { map: TEX.page, rough: 0.85, side: THREE.DoubleSide }), [-0.04, 0.004, 0.01], [0, 0, Math.PI / 2]);
+    flap.rotation.y = 0.4;
+    for (const s of [-1, 1]) {
+      cyl(g, 0.012, 0.012, 0.03, MAT.darkWood, [s * 0.185, 0, 0], [0, 0, Math.PI / 2], 8);
+      ball(g, 0.02, MAT.darkWood, [s * 0.205, 0, 0], null, 10);
+    }
+    torus(g, 0.048, 0.008, std(gift.color, { rough: 0.6 }), [0.02, 0, 0], [0, Math.PI / 2, 0]);
+    const tagTex = canvasTexture(96, 96, (cx, w, h) => {
+      cx.fillStyle = '#f4ead5';
+      cx.fillRect(0, 0, w, h);
+      cx.fillStyle = '#4a3520';
+      cx.font = 'bold 64px Georgia, serif';
+      cx.textAlign = 'center';
+      cx.textBaseline = 'middle';
+      cx.fillText('?', w / 2, h / 2 + 4);
+    });
+    const tag = own(add(g, new THREE.PlaneGeometry(0.055, 0.055), new THREE.MeshStandardMaterial({ map: tagTex, side: THREE.DoubleSide, roughness: 0.85 }), [0.02, -0.055, 0.03], [0.25, 0.2, 0.1], false));
+    cyl(g, 0.002, 0.002, 0.03, std(0xb89a62, { rough: 1 }), [0.02, -0.025, 0.02], [0.2, 0, 0], 5);
+    return g;
+  },
   gift(parent, gift) {
     const g = group(parent, [0, 0, 0], 0.35);
     const wrap = std(gift.color, { rough: 0.55 });
@@ -308,7 +388,14 @@ const builders = {
 };
 
 export function buildGift(parent, gift, seed = 1) {
-  const build = builders[gift.kind] ?? builders.gift;
+  // the name is the truth here too: a paper crane is a crane even if it was
+  // filed as a generic gift
+  const name = String(gift.name ?? '').toLowerCase();
+  const byName = /crane|origami/.test(name) ? builders.crane
+    : /ottoman|footstool|foot stool/.test(name) ? builders.ottoman
+      : /question/.test(name) ? builders.scroll
+        : null;
+  const build = byName ?? builders[gift.kind] ?? builders.gift;
   const g = build(parent, gift, seed);
   g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
   return g;

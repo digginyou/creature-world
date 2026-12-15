@@ -1,5 +1,5 @@
 // Him. Porcelain head, big brown eyes, stitched round ears, dark vest, very long dark hands.
-import { THREE, add, ball, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js';
+import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js';
 
 const porcelain = new THREE.MeshPhysicalMaterial({ color: 0xdcd8d0, roughness: 0.36, clearcoat: 0.55, clearcoatRoughness: 0.35, sheen: 0.2 });
 const felt = std(0xb7ab98, { map: TEX.weave, rough: 1, bump: 2 });
@@ -204,9 +204,33 @@ export function makeCreature() {
   }
   heldBook.visible = false;
 
+  // his tools, one per kind of work; the grip is at the origin, the business
+  // end points +z so the wrist can aim it at the workpiece
   const tool = group(hips, [0.2, 0, 0.55]);
-  cyl(tool, 0.025, 0.025, 0.16, std(0x7a2f1f), [0, 0, 0], [1.2, 0, 0]);
-  cyl(tool, 0.01, 0.01, 0.17, std(0xaaaaaa, { metal: 0.9, rough: 0.3 }), [0, -0.055, 0.15], [1.2, 0, 0]);
+  const tools = {};
+  {
+    const driver = group(tool);
+    cyl(driver, 0.025, 0.028, 0.11, std(0x7a2f1f), [0, 0, 0.03], [Math.PI / 2, 0, 0]);
+    cyl(driver, 0.009, 0.009, 0.16, std(0xaaaaaa, { metal: 0.9, rough: 0.3 }), [0, 0, 0.16], [Math.PI / 2, 0, 0]);
+    tools.driver = driver;
+    const hammer = group(tool);
+    cyl(hammer, 0.013, 0.016, 0.2, std(0x8a6a44, { map: TEX.wood, rough: 0.7 }), [0, 0, 0.1], [Math.PI / 2, 0, 0]);
+    rbox(hammer, 0.04, 0.04, 0.09, std(0x3a3f46, { metal: 0.85, rough: 0.35 }), [0, 0.005, 0.21], [0, 0, 0], 0.008);
+    box(hammer, 0.012, 0.03, 0.05, std(0x3a3f46, { metal: 0.85, rough: 0.35 }), [0, 0.02, 0.16], [0.5, 0, 0]);
+    tools.hammer = hammer;
+    const saw = group(tool);
+    box(saw, 0.004, 0.075, 0.26, std(0xc8ccd2, { metal: 0.9, rough: 0.25 }), [0, -0.012, 0.17]);
+    for (let i = 0; i < 9; i += 1) box(saw, 0.003, 0.012, 0.014, std(0xa8acb2, { metal: 0.9, rough: 0.3 }), [0, -0.055, 0.07 + i * 0.026]);
+    rbox(saw, 0.032, 0.085, 0.075, std(0x6a4326, { map: TEX.wood, rough: 0.6 }), [0, 0, 0.02], [0, 0, 0], 0.01);
+    tools.saw = saw;
+    const brush = group(tool);
+    cyl(brush, 0.011, 0.013, 0.11, std(0x8a6a44, { map: TEX.wood, rough: 0.7 }), [0, 0, 0.05], [Math.PI / 2, 0, 0]);
+    cyl(brush, 0.014, 0.014, 0.03, std(0xb9bcc2, { metal: 0.9, rough: 0.3 }), [0, 0, 0.12], [Math.PI / 2, 0, 0]);
+    const bristles = add(brush, new THREE.ConeGeometry(0.016, 0.05, 10), std(0xd8c8a8, { rough: 0.9 }), [0, 0, 0.16], [Math.PI / 2, 0, 0]);
+    bristles.scale.y = 0.6;
+    ball(brush, 0.009, std(0x9a3b34, { rough: 0.5 }), [0, 0, 0.185], [1, 0.7, 1], 8);
+    tools.brush = brush;
+  }
   tool.visible = false;
 
   root.traverse((o) => { if (o.isMesh && o !== mouth) o.castShadow = true; });
@@ -223,7 +247,7 @@ export function makeCreature() {
 
   // pose: 'idle' | 'walk' | 'sleep' | 'read' | 'tinker' | 'garden' | 'sit' | 'wave' | 'shiver'
   //       | 'browse' | 'write' | 'think' | 'examine' | 'look' | 'hop' | 'stretch'
-  function update(dt, t, pose, { seated = false } = {}) {
+  function update(dt, t, pose, { seated = false, work = null } = {}) {
     const ease = 1 - Math.exp(-dt * 8);
     let lean = 0;
     let headX = Math.sin(t * 0.7) * 0.04;
@@ -318,8 +342,26 @@ export function makeCreature() {
       lean = 0.2;
       headX = 0.28;
       headY = Math.sin(t * 1.3) * 0.16;
-      arm(0, [-0.22 + Math.sin(t * 3.1) * 0.06, 0.07 + Math.sin(t * 6) * 0.025, 0.62], [-0.5, 0.14, 0.24]);
-      arm(1, [0.2 + Math.cos(t * 4.3) * 0.07, 0.11 + Math.sin(t * 9) * 0.035, 0.6], [0.5, 0.14, 0.24]);
+      if (work?.contact) {
+        // hands go to the workpiece: one holds it, the other works the tool
+        hips.updateWorldMatrix(true, false);
+        const c = hips.worldToLocal(work.contact.clone());
+        c.x = Math.min(0.45, Math.max(-0.45, c.x));
+        c.y = Math.min(0.5, Math.max(-0.25, c.y));
+        c.z = Math.min(0.85, Math.max(0.25, c.z));
+        headY = Math.min(0.3, Math.max(-0.3, c.x * 0.55));
+        headX = 0.32;
+        const lift = Math.max(0, Math.sin(t * 9)) ** 2 * 0.07;
+        const grip = work.tool === 'hammer' ? [0.03, 0.1 + lift, -0.16]
+          : work.tool === 'saw' ? [0.02, 0.07, -0.18 + Math.sin(t * 7) * 0.055]
+            : work.tool === 'brush' ? [0.04 + Math.sin(t * 3.5) * 0.06, 0.05, -0.14]
+              : [0.02, 0.07 + Math.sin(t * 11) * 0.012, -0.15];
+        arm(1, [c.x + grip[0], c.y + grip[1], c.z + grip[2]], [0.5, 0.1, 0.2]);
+        arm(0, [c.x - 0.17, c.y + 0.01, c.z - 0.05], [-0.5, 0.12, 0.22]);
+      } else {
+        arm(0, [-0.22 + Math.sin(t * 3.1) * 0.06, 0.07 + Math.sin(t * 6) * 0.025, 0.62], [-0.5, 0.14, 0.24]);
+        arm(1, [0.2 + Math.cos(t * 4.3) * 0.07, 0.11 + Math.sin(t * 9) * 0.035, 0.6], [0.5, 0.14, 0.24]);
+      }
     } else if (pose === 'garden') {
       lean = 0.34;
       headX = 0.2;
@@ -402,7 +444,20 @@ export function makeCreature() {
     }
     heldBook.visible = pose === 'read' || pose === 'browse';
     tool.visible = pose === 'tinker';
-    if (tool.visible) tool.position.copy(arms[1].wrist).add(new THREE.Vector3(-0.02, -0.08, 0.05));
+    if (tool.visible) {
+      const kind = work?.tool ?? 'driver';
+      for (const [name, gTool] of Object.entries(tools)) gTool.visible = name === kind;
+      tool.position.copy(arms[1].wrist).add(new THREE.Vector3(-0.02, -0.08, 0.05));
+      // the tool answers the hand: hammer taps, saw strokes, brush sweeps
+      if (work) {
+        if (kind === 'hammer') tool.rotation.set(-0.35 + Math.max(0, Math.sin(t * 9)) ** 2 * 0.55, 0, 0);
+        else if (kind === 'saw') tool.rotation.set(-0.12, 0, 0);
+        else if (kind === 'brush') tool.rotation.set(-0.2, 0, Math.sin(t * 3.5) * 0.18);
+        else tool.rotation.set(-0.25 + Math.sin(t * 11) * 0.06, 0, Math.sin(t * 5.5) * 0.1);
+      } else {
+        tool.rotation.set(0, 0, 0);
+      }
+    }
   }
 
   return { root, head, update };
