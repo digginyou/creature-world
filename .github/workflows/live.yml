@@ -71,6 +71,7 @@ jobs:
           path: site
       # GitHub's cron is late or skipped when it is frequent, so each wake up
       # starts the next one itself, on the next five minute mark.
+      # one failed dispatch must not break the wake chain: the step below retries before giving up
       - name: Wait for the next five minutes, then wake him again
         if: github.event_name != 'push' && always()
         env:
@@ -79,7 +80,6 @@ jobs:
           now=$(date +%s)
           next=$(( now / 300 * 300 + 300 ))
           sleep $(( next - now ))
-         # one failed dispatch must not break the wake chain: retry before giving up
           for attempt in 1 2 3; do
             if gh workflow run live.yml --ref main; then
               echo "Next wake dispatched on attempt $attempt."
