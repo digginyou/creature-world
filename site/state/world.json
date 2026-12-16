@@ -1,38 +1,42 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-16T17:35:53.626Z",
- "lastDecisionAt": "2026-12-16T17:35:53.626Z",
- "ticks": 233,
+ "updatedAt": "2026-12-16T18:25:14.026Z",
+ "lastDecisionAt": "2026-12-16T18:25:14.026Z",
+ "ticks": 234,
  "name": "Button",
- "energy": 73,
+ "energy": 70,
  "weather": {
-  "temp": -0.3,
-  "feels": -5.4,
-  "wind": 17.7,
-  "gust": 38.9,
-  "visibility": 16800,
-  "snowDepth": 0.0338,
+  "temp": 0.2,
+  "feels": -5,
+  "wind": 17.8,
+  "gust": 39.2,
+  "visibility": 17800,
+  "snowDepth": 0.0337,
   "snowfall": 0,
   "code": 3,
-  "aqi": 51,
+  "aqi": 49,
   "cloud": 100,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, 0°C (feels -5°C), wind 18 km/h",
   "seedSnowpack": 0.0534,
-  "fetchedAt": "2026-12-16T17:45:14.023Z",
+  "fetchedAt": "2026-12-16T18:25:14.841Z",
   "stale": false
  },
  "now": {
-  "location": "library",
-  "activity": "inspecting beetle diagrams",
-  "thought": "The text warns of forty thousand kinds of 'ground beetles,' but none of the diagrams show a pestle. If these insects have truly been ground, they have done a remarkably tidy job of reassembling their tiny legs.",
-  "say": "If you are going to call yourself ground, you ought to fit inside a spice shaker.",
-  "mood": "perplexed",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buy glass and screws",
+  "thought": "I learned that tiger beetles run one hundred and twenty-five body lengths per second. If I were that fast, I could trip over my own long arms across three different rooms simultaneously.",
+  "say": "One pane of glass and a packet of screws, please, before my building gets dizzy.",
+  "mood": "focused",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  }
  },
- "nextCuriosity": "Carabidae locomotion",
+ "nextCuriosity": "Ground clearance of various beetles",
  "books": [
   {
    "id": "book-2",
@@ -2387,6 +2391,14 @@
    "text": "The text warns of forty thousand kinds of 'ground beetles,' but none of the diagrams show a pestle. If these insects have truly been ground, they have done a remarkably tidy job of reassembling their tiny legs.",
    "weather": "cloudy, -1°C (feels -6°C), wind 18 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-16T18:25:14.026Z",
+   "clock": "2026-12-16 13:25",
+   "location": "shops",
+   "text": "I learned that tiger beetles run one hundred and twenty-five body lengths per second. If I were that fast, I could trip over my own long arms across three different rooms simultaneously.",
+   "weather": "cloudy, 0°C (feels -5°C), wind 18 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a round white-glazed biped with exceptionally slender limbs and large brown eyes, drifting toward an obsession with stubborn joinery and winter mechanics. I love the sharp snap of frozen pine and the silent geometry of ice-locked twigs, though I am deeply troubled by floorboards that conspire against my symmetry and triangles that act superior with only three sides. I believe stationary objects are plotting against my eyeballs and that my fingers work best on delicate woodwork. I am becoming an archivist of cold weather physics and aggressive carpentry.",
@@ -2500,7 +2512,7 @@
    "text": "Finished building: birdhouse"
   }
  ],
- "snowpack": 0.0338,
+ "snowpack": 0.0337,
  "visitors": [
   {
    "name": "Maya",
@@ -2682,18 +2694,30 @@
   10
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 12,
+ "coins": 9,
  "supplies": {},
- "ledger": [],
- "parcel": null,
+ "ledger": [
+  {
+   "kind": "buy",
+   "item": "glass",
+   "name": "a pane of glass",
+   "coins": 3,
+   "shop": "hardware",
+   "at": "2026-12-16T18:25:14.026Z",
+   "clock": "2026-12-16 13:25"
+  }
+ ],
+ "parcel": {
+  "items": [
+   "glass"
+  ],
+  "at": "2026-12-16T18:25:14.026Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Do you mind? This saw is having a very serious debate with the timber.",
-  "I am currently busy being an architectural genius, please schedule accordingly.",
-  "I am ninety percent appendage.",
   "My ears are purely decorative.",
   "Do not look at my elbows.",
   "My left arm has too many elbows.",
@@ -2704,7 +2728,10 @@
   "I am mathematically certain this roof will repel birds.",
   "Do not grind the bugs; they prefer being in one piece.",
   "My stitched ears hear no pepper mill in this room.",
-  "I checked the index, but there is no coarse setting."
+  "I checked the index, but there is no coarse setting.",
+  "My shins are entirely perpendicular to my concerns.",
+  "Do not look directly at my left elbow.",
+  "I have too many coins and not enough tinware."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
