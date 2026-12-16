@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-16T04:45:28.652Z",
- "lastDecisionAt": "2026-12-16T04:45:28.652Z",
- "ticks": 217,
+ "updatedAt": "2026-12-16T05:35:34.251Z",
+ "lastDecisionAt": "2026-12-16T05:35:34.251Z",
+ "ticks": 218,
  "name": "Button",
- "energy": 88,
+ "energy": 97,
  "weather": {
   "temp": -4.1,
   "feels": -11.1,
@@ -13,15 +13,15 @@
   "visibility": 40700,
   "snowDepth": 0.0338,
   "snowfall": 0,
-  "code": 2,
+  "code": 3,
   "aqi": 68,
-  "cloud": 78,
+  "cloud": 100,
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -4°C (feels -11°C), wind 24 km/h",
-  "seedSnowpack": 0.0549,
-  "fetchedAt": "2026-12-16T05:30:24.665Z",
+  "seedSnowpack": 0.0309,
+  "fetchedAt": "2026-12-16T05:35:35.090Z",
   "stale": false
  },
  "now": {
@@ -2226,6 +2226,14 @@
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
    "weather": "cloudy, -5°C (feels -12°C), wind 25 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-16T05:35:34.251Z",
+   "clock": "2026-12-16 00:35",
+   "location": "home",
+   "text": "zzz... the gears are made of cheese...",
+   "weather": "cloudy, -4°C (feels -11°C), wind 24 km/h",
    "source": "instinct"
   }
  ],
