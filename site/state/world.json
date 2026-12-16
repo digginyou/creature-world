@@ -1,16 +1,16 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-16T20:45:11.931Z",
- "lastDecisionAt": "2026-12-16T20:45:11.931Z",
- "ticks": 237,
+ "updatedAt": "2026-12-16T21:30:11.971Z",
+ "lastDecisionAt": "2026-12-16T21:30:11.971Z",
+ "ticks": 238,
  "name": "Button",
- "energy": 61,
+ "energy": 58,
  "weather": {
-  "temp": 0,
+  "temp": -0.1,
   "feels": -4.9,
   "wind": 17.1,
-  "gust": 38.5,
-  "visibility": 10200,
+  "gust": 38.9,
+  "visibility": 12500,
   "snowDepth": 0.0337,
   "snowfall": 0,
   "code": 3,
@@ -21,22 +21,18 @@
   "alerts": [],
   "summary": "cloudy, 0°C (feels -5°C), wind 17 km/h",
   "seedSnowpack": 0.0534,
-  "fetchedAt": "2026-12-16T21:15:13.391Z",
+  "fetchedAt": "2026-12-16T21:30:12.538Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying building screws",
-  "thought": "I have devised an infallible plan to store my screws by magnetism. I will stick them all to my left elbow. If I walk carefully, the metal will stay. If I run, I will be a human pin-cushion. It is a masterpiece of logistics and minor injury.",
-  "say": "I require a packet of screws for my floor, and perhaps a bandage for my elbow.",
+  "location": "workbench",
+  "activity": "building a wooden toolbox",
+  "thought": "My arms are so long that when I reach for a screw, my left hand accidentally reorganizes my bookshelf on the other side of the room. It is quite efficient, provided I don't need a specific book on anatomy or, heaven forbid, etiquette.",
+  "say": "My left hand just organized the fiction section, and I am not even finished yet.",
   "mood": "determined",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  }
+  "source": "gemini"
  },
- "nextCuriosity": "how magnets are made",
+ "nextCuriosity": "the physics of leverage in long limbs",
  "books": [
   {
    "id": "book-2",
@@ -199,7 +195,118 @@
    "joke": "Calling an entirely intact predator 'ground' is a gross overstatement of kitchen preparation."
   }
  ],
- "inventions": [],
+ "inventions": [
+  {
+   "id": "invention-239",
+   "at": "2026-12-16T21:30:11.971Z",
+   "progress": 25,
+   "parts": [
+    {
+     "shape": "box",
+     "size": [
+      0.6,
+      0.4,
+      0.3
+     ],
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#a0522d",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.6,
+      0.05,
+      0.3
+     ],
+     "pos": [
+      0,
+      0.425,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#8b4513",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.05,
+      0.2,
+      0.05
+     ],
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "material": "iron",
+     "color": "#708090",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.1,
+      0.05,
+      0.05
+     ],
+     "pos": [
+      0,
+      0.38,
+      0.15
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "brass",
+     "color": "#b8860b",
+     "spin": false,
+     "glow": false
+    }
+   ],
+   "kind": "toolbox",
+   "name": "Small wooden toolbox",
+   "description": "A sturdy pine box for keeping screws and nails organized, featuring a brass latch and iron handle.",
+   "inspiredBy": [
+    "bent copper wire",
+    "rusted bolt",
+    "jagged bark sliver"
+   ],
+   "zone": "workshop",
+   "needs": {
+    "screws": 1
+   },
+   "got": {
+    "screws": 1
+   }
+  }
+ ],
  "finds": [
   {
    "id": "find-6",
@@ -311,7 +418,8 @@
    "name": "bent copper wire",
    "kind": "stick",
    "color": "#b87333",
-   "note": "A suspiciously conductive loop of metal."
+   "note": "A suspiciously conductive loop of metal.",
+   "used": true
   },
   {
    "id": "find-47",
@@ -559,7 +667,8 @@
    "name": "rusted bolt",
    "kind": "crystal",
    "color": "#8b4513",
-   "note": "A heavy metal cylinder dropped by an unpunctual machine."
+   "note": "A heavy metal cylinder dropped by an unpunctual machine.",
+   "used": true
   },
   {
    "id": "find-148",
@@ -639,7 +748,8 @@
    "name": "jagged bark sliver",
    "kind": "bark",
    "color": "#4b3a2e",
-   "note": "It feels like a splintery secret from a very old, very grumpy tree."
+   "note": "It feels like a splintery secret from a very old, very grumpy tree.",
+   "used": true
   },
   {
    "id": "find-226",
@@ -2423,6 +2533,14 @@
    "text": "I have devised an infallible plan to store my screws by magnetism. I will stick them all to my left elbow. If I walk carefully, the metal will stay. If I run, I will be a human pin-cushion. It is a masterpiece of logistics and minor injury.",
    "weather": "cloudy, 0°C (feels -5°C), wind 19 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-16T21:30:11.971Z",
+   "clock": "2026-12-16 16:30",
+   "location": "workbench",
+   "text": "My arms are so long that when I reach for a screw, my left hand accidentally reorganizes my bookshelf on the other side of the room. It is quite efficient, provided I don't need a specific book on anatomy or, heaven forbid, etiquette.",
+   "weather": "cloudy, 0°C (feels -5°C), wind 17 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a round white-glazed biped with exceptionally slender limbs and large brown eyes, drifting toward an obsession with stubborn joinery and winter mechanics. I love the sharp snap of frozen pine and the silent geometry of ice-locked twigs, though I am deeply troubled by floorboards that conspire against my symmetry and triangles that act superior with only three sides. I believe stationary objects are plotting against my eyeballs and that my fingers work best on delicate woodwork. I am becoming an archivist of cold weather physics and aggressive carpentry.",
@@ -2430,12 +2548,12 @@
  "reflectedAt": "2026-12-16T04:00:12.704Z",
  "reno": {
   "stage": 1,
-  "progress": 53,
+  "progress": 55,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Squared off the final stubborn corner of the kitchen subfloor and secured the perimeter joists with extreme prejudice."
+  "note": "Countersunk the screws into the floor joists with a rhythmic clicking sound that echoed perfectly off my porcelain cranium."
  },
- "wood": 33.5,
+ "wood": 32.5,
  "forest": {
   "slots": {
    "4": {
@@ -2475,13 +2593,15 @@
    "name": "Trail Lamppost",
    "why": "So the dark path across the meadow does not ambush my porcelain shins after sunset.",
    "builds": "lamppost",
-   "progress": 0,
+   "progress": 1,
    "startedAt": "2026-12-16T17:35:53.626Z",
    "needs": {
     "glass": 1,
     "screws": 1
    },
-   "got": {}
+   "got": {
+    "glass": 1
+   }
   }
  ],
  "structures": [
@@ -2720,7 +2840,8 @@
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
  "coins": 8,
  "supplies": {
-  "glass": 1
+  "glass": 0,
+  "screws": 0
  },
  "ledger": [
   {
@@ -2742,20 +2863,12 @@
    "clock": "2026-12-16 15:45"
   }
  ],
- "parcel": {
-  "items": [
-   "screws"
-  ],
-  "at": "2026-12-16T20:45:11.931Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My stitched ears hear no pepper mill in this room.",
-  "I checked the index, but there is no coarse setting.",
-  "My shins are entirely perpendicular to my concerns.",
   "Do not look directly at my left elbow.",
   "I have too many coins and not enough tinware.",
   "I have too many limbs for this floor space.",
@@ -2766,7 +2879,10 @@
   "I have too many fingers and not enough hammers.",
   "Careful, my structural integrity is currently held together by a thin layer of hope.",
   "Do you happen to sell gravity? I seem to be misplacing mine.",
-  "If I stand perfectly still, I become a very uninteresting piece of furniture."
+  "If I stand perfectly still, I become a very uninteresting piece of furniture.",
+  "Careful, my elbow has a mind of its own.",
+  "Do you want me to reach the top shelf or pick up that penny?",
+  "I am essentially a human coat rack with ambitions."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
