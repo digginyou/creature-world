@@ -1,11 +1,14 @@
 // Where he goes and how he walks there, indoors and out.
-import { SHOPS, SHOP_FRONT_X } from './shopData.js';
+import { shopSpotPos } from './shopData.js';
 
-const shopSpot = (id, dz, pose) => ({
-  pos: [SHOP_FRONT_X - 0.72, 0, SHOPS[id].z + dz], face: Math.PI / 2,
-  node: id === 'hardware' ? 'laneN' : id === 'garden' ? 'laneM' : 'laneS',
-  pose, group: 'shops', view: 'shops',
-});
+const shopSpot = (id, kind, pose) => {
+  const [x, z] = shopSpotPos(id, kind);
+  return {
+    pos: [x, 0, z], face: 0,
+    node: id === 'hardware' ? 'timberN' : id === 'garden' ? 'seedN' : 'inkN',
+    pose, group: 'shops', view: 'shops',
+  };
+};
 
 export const SPOTS = {
   // where his root sits for each activity, and which way he faces (radians, 0 = toward the viewer)
@@ -27,35 +30,37 @@ export const SPOTS = {
   park: { pos: [16.45, 0.3, -2.32], face: -2.39, node: 'parkBench', pose: 'sit', seated: true, group: 'park' },
   parkGate: { pos: [15.5, 0, 1.0], face: -1.2, node: 'parkEntry', pose: 'look', group: 'park' },
   parkPath: { pos: [11.5, 0, 2.8], face: 1.4, node: 'pathC', pose: 'look', group: 'park' },
-  // down the road past the park: the lane in front of the three shops.
-  // Window spots face the goods; counter spots face the serving counter.
-  road: { pos: [19.3, 0, SHOPS.garden.z], face: Math.PI / 2, node: 'laneM', pose: 'look', group: 'shops', view: 'shops' },
-  hardwareWindow: shopSpot('hardware', -0.45, 'browse'),
-  hardwareCounter: shopSpot('hardware', 0.15, 'examine'),
-  gardenWindow: shopSpot('garden', -0.45, 'browse'),
-  gardenCounter: shopSpot('garden', 0.15, 'examine'),
-  bookWindow: shopSpot('books', -0.45, 'browse'),
-  bookCounter: shopSpot('books', 0.15, 'examine'),
+  // down the trail from the front of the house: the clearing in front of
+  // the three shops. Window spots face the goods; counter spots face the
+  // serving counter.
+  plaza: { pos: [-4, 0, 23.4], face: 0.15, node: 'plaza', pose: 'look', group: 'shops', view: 'shops' },
+  hardwareWindow: shopSpot('hardware', 'window', 'browse'),
+  hardwareCounter: shopSpot('hardware', 'counter', 'examine'),
+  gardenWindow: shopSpot('garden', 'window', 'browse'),
+  gardenCounter: shopSpot('garden', 'counter', 'examine'),
+  bookWindow: shopSpot('books', 'window', 'browse'),
+  bookCounter: shopSpot('books', 'counter', 'examine'),
 };
 
-const NODES = {
+export const NODES = {
   libraryFloor: [-10.4, -2.4], hallW: [-9.0, -1.7], bedside: [-6.7, -3.4], hallM: [-5.2, -1.8], homeTableN: [-11.2, -3.0],
   benchFloor: [-2.5, -3.9], hallE: [-2.2, -2.25], door: [0.2, -2.25], porch: [1.7, -2.2],
   gardenGate: [2.7, -0.8], gardenMid: [5.2, -2.6], gardenBack: [3.0, -4.35], pathA: [4.0, 1.4], pathB: [7, 3.0], pathC: [11.5, 2.8], parkEntry: [15.5, 1.0], parkBench: [16.8, -1.1],
-  // the road south: over the little bridge (the third number is deck height) to the shops lane
-  parkSouth: [18.7, -6.2], bridgeN: [17.9, -9.2, 0.24], bridge: [17.5, -10.65, 0.44], bridgeS: [17.9, -12.0, 0.24],
-  laneN: [18.4, -13.8], laneM: [18.3, -16.6], laneS: [17.9, -19.4],
+  // the trail south: from the front of the house, across the library path,
+  // over the meadow to the shops clearing
+  frontYard: [-4, 1.7], trailX: [-4, 4.95], trailMid: [-4.05, 11], trailEnd: [-4, 17.5], plaza: [-4, 22.8],
+  timberN: [-8.6, 24.4], seedN: [-4, 25.6], inkN: [0.6, 24.4],
   wA: [2.4, 2.6], wB: [-1, 5.0], wC: [-8, 4.8], wD: [-16, 4.7], wE: [-24, 3.8], libDoor: [-29.0, 2.2], libFloor: [-29.4, -0.8], libChair: [-27.0, -1.7],
   libTableN: [-31.0, -1.9], libShelfN: [-30.7, -6.2], libFireN: [-28.6, -5.2], libWindowN: [-34.6, -4.6],
 };
-const EDGES = [
+export const EDGES = [
   ['libraryFloor', 'hallW'], ['hallW', 'bedside'], ['hallW', 'hallM'], ['bedside', 'hallM'], ['hallM', 'hallE'], ['hallM', 'benchFloor'],
   ['libraryFloor', 'homeTableN'],
   ['benchFloor', 'hallE'], ['hallE', 'door'], ['door', 'porch'], ['porch', 'gardenGate'], ['gardenGate', 'gardenBack'], ['gardenGate', 'pathA'], ['porch', 'pathA'],
   ['gardenGate', 'gardenMid'], ['gardenMid', 'gardenBack'],
   ['pathA', 'pathB'], ['pathB', 'pathC'], ['pathC', 'parkEntry'], ['parkEntry', 'parkBench'],
-  ['parkBench', 'parkSouth'], ['parkSouth', 'bridgeN'], ['bridgeN', 'bridge'], ['bridge', 'bridgeS'],
-  ['bridgeS', 'laneN'], ['laneN', 'laneM'], ['laneM', 'laneS'],
+  ['wB', 'frontYard'], ['frontYard', 'trailX'], ['trailX', 'wC'], ['trailX', 'trailMid'], ['trailMid', 'trailEnd'], ['trailEnd', 'plaza'],
+  ['plaza', 'timberN'], ['plaza', 'seedN'], ['plaza', 'inkN'], ['timberN', 'seedN'], ['seedN', 'inkN'],
   ['gardenGate', 'wA'], ['wA', 'wB'], ['wB', 'wC'], ['wC', 'wD'], ['wD', 'wE'], ['wE', 'libDoor'], ['libDoor', 'libFloor'], ['libFloor', 'libChair'],
   ['libFloor', 'libTableN'], ['libTableN', 'libShelfN'], ['libChair', 'libFireN'], ['libFireN', 'libTableN'], ['libTableN', 'libWindowN'], ['libWindowN', 'libShelfN'],
 ];

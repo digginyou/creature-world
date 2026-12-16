@@ -1,7 +1,7 @@
 // Ground, the vegetable garden, the nature park and the forest around it all.
 import { growTree } from './trees.js';
 import { GROVE } from './growth.js';
-import { inShops } from './shopData.js';
+import { inShops, inShopView, nearTrail } from './shopData.js';
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose } from './kit.js';
 
 let R = rng(49);
@@ -125,8 +125,9 @@ function boughGeometry() {
   return geo;
 }
 
-// flat where he lives and builds, rolling hills further out
-const hillOut = (x, z) => Math.max(0, x - 33, -52 - x, -z - 22, z - 18);
+// flat where he lives and builds, rolling hills further out; the flat runs
+// further south now, far enough for the trail and the shops clearing
+const hillOut = (x, z) => Math.max(0, x - 33, -52 - x, -z - 22, z - 36);
 
 function groundPlane(scene, snowables) {
   const geo = new THREE.PlaneGeometry(300, 240, 250, 200);
@@ -212,7 +213,21 @@ function greenery(scene, uniforms, quality, snowables) {
     const cx = r(0.7, 1.35);
     for (let k = 0; k < 3; k += 1) tufts.push({ p: [x + r(-0.09, 0.09), -0.02, z + r(-0.09, 0.09)], r: [r(-0.35, 0.35), r(0, 6), r(-0.35, 0.35)], s: [1, cx * r(0.5, 1.1), 1], c: choose([0x7f9a4a, 0x9db35c, 0x67823b, 0xaebd68], R) });
   }
-  const grass = instances(scene, blade, swayMaterial(std(0xffffff, { rough: 0.95 }), uniforms, 0.22), tufts.filter((t) => !inShops(t.p[0], t.p[2])), { shadow: false });
+  // the southern meadow the trail crosses: its own tufts, drawn after the
+  // originals so the old grass never reshuffles
+  const southWant = quality === 'low' ? 800 : 2300;
+  guard = 0;
+  let south = 0;
+  while (south < southWant && guard < southWant * 6) {
+    guard += 1;
+    const x = r(-20, 12);
+    const z = r(14, 33);
+    if (inShops(x, z) || nearTrail(x, z, 0.85)) continue;
+    const cx = r(0.7, 1.35);
+    for (let k = 0; k < 3; k += 1) tufts.push({ p: [x + r(-0.09, 0.09), -0.02, z + r(-0.09, 0.09)], r: [r(-0.35, 0.35), r(0, 6), r(-0.35, 0.35)], s: [1, cx * r(0.5, 1.1), 1], c: choose([0x7f9a4a, 0x9db35c, 0x67823b, 0xaebd68], R) });
+    south += 1;
+  }
+  const grass = instances(scene, blade, swayMaterial(std(0xffffff, { rough: 0.95 }), uniforms, 0.22), tufts.filter((t) => !inShops(t.p[0], t.p[2]) && !nearTrail(t.p[0], t.p[2], 0.9)), { shadow: false });
   snowables.hide.push({ mesh: grass, depth: 0.12 });
   snowables.seasonal.push({ mesh: grass, kind: 'grass' });
 
@@ -323,11 +338,11 @@ function trees(scene, uniforms, quality, snowables) {
     giant([-39.3, -1.5, 1.0], 21);
   });
   [...near, ...far].forEach((tree, i) => {
-    const kept = placed[i].filter((t) => !inShops(t.p[0], t.p[2]));
+    const kept = placed[i].filter((t) => !inShops(t.p[0], t.p[2]) && !inShopView(t.p[0], t.p[2]) && !nearTrail(t.p[0], t.p[2], 2.2));
     if (kept.length) instances(scene, tree.geometry, MAT.bark, kept);
   });
 
-  const canopyLeaves = leaves.filter((l) => !inShops(l.p[0], l.p[2]));
+  const canopyLeaves = leaves.filter((l) => !inShops(l.p[0], l.p[2]) && !inShopView(l.p[0], l.p[2]) && !nearTrail(l.p[0], l.p[2], 2.2));
   const canopy = instances(scene, leafGeometry(), swayMaterial(std(0xffffff, { rough: 0.8, side: THREE.DoubleSide }), uniforms, 0.09), canopyLeaves);
   canopy.userData.total = canopyLeaves.length;
   snowables.canopy.push(canopy);
@@ -338,7 +353,7 @@ function trees(scene, uniforms, quality, snowables) {
   for (const [x, y, z, s] of spruce) {
     const mine = [];
     for (let k = 0; k < (z < -32 ? 3 : 4); k += 1) mine.push({ p: [x, y + (1.1 + k * 0.95) * s, z], s: [s * (1.45 - k * 0.28), s * 1.1, s * (1.45 - k * 0.28)], r: [0, r(0, 6), 0], c: choose([0x2f4a32, 0x39563a, 0x28402c], R) });
-    if (!inShops(x, z)) tiers.push(...mine);
+    if (!inShops(x, z) && !inShopView(x, z) && !nearTrail(x, z, 2.2)) tiers.push(...mine);
   }
   const pines = instances(scene, boughGeometry(), std(0xffffff, { rough: 0.95, flatShading: true, side: THREE.DoubleSide }), tiers);
   snowables.pines.push(pines.material);
@@ -454,7 +469,7 @@ function garden(scene, uniforms, snowables) {
 function meadow(scene, uniforms, snowables) {
   const leaves = [];
   const blooms = [];
-  for (const [x, z, s] of [[-17.5, 7.2, 0.9], [-13, 5.5, 0.7], [-9, 7.5, 0.55], [-2.5, 6.8, 0.6], [0.6, 4.6, 0.75], [-0.8, 8.8, 0.5], [9.5, 6.6, 0.65], [12.8, 7.4, 0.9], [19.5, 7.8, 0.8], [-22.5, 8.6, 1.1], [2.9, 8.2, 0.45]]) {
+  for (const [x, z, s] of [[-17.5, 7.2, 0.9], [-13, 5.5, 0.7], [-9, 7.5, 0.55], [-1.8, 7.0, 0.6], [0.6, 4.6, 0.75], [-0.8, 8.8, 0.5], [9.5, 6.6, 0.65], [12.8, 7.4, 0.9], [19.5, 7.8, 0.8], [-22.5, 8.6, 1.1], [2.9, 8.2, 0.45]]) {
     bush(leaves, blooms, x, z, s, [0xf2e6d8, 0xe9c14e, 0xc78adf, 0xe8746a]);
   }
   for (let i = 0; i < 420; i += 1) {
@@ -464,7 +479,7 @@ function meadow(scene, uniforms, snowables) {
     blooms.push({ p: [x, r(0.12, 0.24), z], s: r(0.035, 0.065), c: choose([0xf6f0de, 0xf1cf55, 0xb99be0, 0xe98a7a], R) });
   }
   const shrubs = instances(scene, leafGeometry(), swayMaterial(std(0xffffff, { rough: 0.8, side: THREE.DoubleSide }), uniforms, 0.05), leaves);
-  const flowers = instances(scene, new THREE.DodecahedronGeometry(1, 0), std(0xffffff, { rough: 0.7 }), blooms, { shadow: false });
+  const flowers = instances(scene, new THREE.DodecahedronGeometry(1, 0), std(0xffffff, { rough: 0.7 }), blooms.filter((b) => !nearTrail(b.p[0], b.p[2], 0.9)), { shadow: false });
   snowables.foliage.push(shrubs.material);
   snowables.seasonal.push({ mesh: shrubs, kind: 'shrub' });
   snowables.hide.push({ mesh: flowers, depth: 0.01, cold: true, season: 'bloom' });

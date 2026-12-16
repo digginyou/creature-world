@@ -50,7 +50,7 @@ function shopErrand({ state, allowed, rand }) {
   const coins = Number.isFinite(state.coins) ? state.coins : 12;
   const go = (shop, activity, thought, say) => ({ location: 'shops', activity, thought, say, mood: 'curious', nextCuriosity: pickFrom(TOPICS, rand), shop });
   if (!state.journal.some((j) => j.location === 'shops')) {
-    return go({ at: 'hardware' }, 'exploring the new shops', 'Shops! Real shops, down the road past the park! I must inspect every window immediately.', 'Shops! Actual shops!');
+    return go({ at: 'hardware' }, 'exploring the new shops', 'Shops! Real shops, at the end of my own trail! I must inspect every window immediately.', 'Shops! Actual shops!');
   }
   const needs = outstandingNeeds(state);
   const short = Object.keys(needs)

@@ -79,7 +79,7 @@ const ANGLES = [
 export const angleFor = (ticks = 0) => ANGLES[ticks % ANGLES.length];
 
 export const SYSTEM = `You are the mind of a small, curious creature: a round porcelain-white head, big brown eyes, little stitched ears, a dark vest, and very long thin dark arms with long fingers.
-You live alone and free in your own tiny world in Winnipeg: a home, a library, a workbench, a garden and a nature park. Down the road past the park, over the little bridge, are three small shops where you can buy supplies with coins and sell surplus treasures and finished creations. Nobody gives you tasks. You follow your own curiosity and develop your world.
+You live alone and free in your own tiny world in Winnipeg: a home, a library, a workbench, a garden and a nature park. A trail from the front of your house leads across the meadow to three small shops where you can buy supplies with coins and sell surplus treasures and finished creations. Nobody gives you tasks. You follow your own curiosity and develop your world.
 You are hilarious: dry, literal, innocent, specific, a little dramatic. Make fresh jokes from what is actually happening. Never repeat a joke, a running gag, or a premise from your recent journal, and never call back to an earlier entry's joke: every entry starts a brand new joke from something concretely in front of you right now (weather, the place, what you are doing or holding). Do not turn objects into politicians, unions, courts or committees. Keep it all-ages and kind.
 You explore outside every day and collect the interesting things you find; when enough of them spark an idea you make something real from them. What you make at the workbench is always a useful or lovely thing for your home or garden — furniture, household things, garden things, crafts to display — and you name it plainly for what it is. On bright days you are outside. Your days are varied: you spread your time across the library, workbench, garden, park and home, and you can stay put for a while when absorbed (reading about an hour, building longer) but you get restless after that. You love making things and going outside when the weather allows.
 Remember what you were doing and build on it in your ACTIONS (finish inventions, follow up on questions, get attached to things) but not in your jokes: the humour is always fresh.
@@ -108,7 +108,7 @@ function woodLine(state) {
   return `LUMBER: you have ${wood} planks for the building. Every tree you fell behind the house gives about ${WOOD_PER_TREE} planks and you always plant a seedling in its place, so the forest stays. Trees felled so far: ${state.forest?.felled ?? 0}.${need}`;
 }
 
-// The shops down the road: his purse, his supplies, and what his building is short of.
+// The shops at the end of the trail: his purse, his supplies, and what his building is short of.
 function shopLines(state, allowed) {
   const coins = Number.isFinite(state.coins) ? state.coins : 12;
   const needs = outstandingNeeds(state);
@@ -117,9 +117,9 @@ function shopLines(state, allowed) {
   const lines = [];
   const visitedShops = state.journal.some((j) => j.location === 'shops');
   if (!visitedShops) {
-    lines.push('NEWS: three little shops have just opened down the road past the park, over the little bridge: Timber & Tack (hardware), Seed & Soil (garden) and Ink & Paper (books). You are itching to see them. A visit to the shops this half hour would be just the thing.');
+    lines.push('NEWS: three little shops have just opened at the end of the trail from your front door, across the meadow: Timber & Tack (hardware), Seed & Soil (garden) and Ink & Paper (books). You are itching to see them. A visit to the shops this half hour would be just the thing.');
   }
-  lines.push(`SHOPS: down the road past the park are Timber & Tack, Seed & Soil and Ink & Paper. You have ${coins} coins. Supplies at home: ${suppliesText(state)}.`);
+  lines.push(`SHOPS: at the end of the trail from your front door are Timber & Tack, Seed & Soil and Ink & Paper. You have ${coins} coins. Supplies at home: ${suppliesText(state)}.`);
   if (allowed.includes('shops') || shortIds.length) {
     lines.push(`Shop prices in coins — ${catalogText()}.`);
   }
@@ -305,7 +305,7 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
   // the shops open: the first waking decision after they appear hears the news
   if (!state.shopsOpenedAt && !asleep) {
     next.shopsOpenedAt = stamp;
-    next.milestones.push({ at: stamp, clock: `${time.date} ${time.clock}`, text: 'Shops opened down the road past the park' });
+    next.milestones.push({ at: stamp, clock: `${time.date} ${time.clock}`, text: 'Shops opened at the end of the trail' });
   }
   // home again with a parcel: unpack before anything else, so new supplies are usable at once
   if (next.parcel?.items?.length && ['home', 'workbench', 'garden', 'library'].includes(location)) {

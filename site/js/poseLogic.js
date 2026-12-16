@@ -30,7 +30,7 @@ export function mainSpotFor(base, activity, shop) {
     if (shop?.id) return spotName(shop.id, shop.action === 'buy' || shop.action === 'sell' ? 'Counter' : 'Window');
     const a = (activity ?? '').toLowerCase();
     const id = /garden|seed|soil|pot|bulb/.test(a) ? 'garden' : /book|ink|paper|sketch|pencil/.test(a) ? 'books' : 'hardware';
-    return /buy|sell|pay|counter/.test(a) ? spotName(id, 'Counter') : /browse|window|shop|look/.test(a) ? spotName(id, 'Window') : 'road';
+    return /buy|sell|pay|counter/.test(a) ? spotName(id, 'Counter') : /browse|window|shop|look/.test(a) ? spotName(id, 'Window') : 'plaza';
   }
   return base;
 }

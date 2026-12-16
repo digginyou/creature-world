@@ -62,7 +62,7 @@ const VIEWS = {
   shelves: { eye: [-6.7, 3.55, -2.3], look: [-6.7, 3.65, -7.5], fit: [2.45, 1.5] },
   garden: { eye: [7.4, 2.7, 6.2], look: [5.6, 0.95, -3.4] },
   park: { eye: [22.2, 3.4, 4.8], look: [16.0, 0.8, -4.6] },
-  shops: { eye: [12.8, 3.4, -16.6], look: [21.6, 1.25, -16.6], fit: [4.5, 1.8] },
+  shops: { eye: [-4, 5.2, 12.5], look: [-4, 1.1, 25], fit: [7.4, 2.4] },
 };
 const MOOD = {
   world: { exposure: 0.95, sun: 1, env: 0.18, fill: 1 },
@@ -222,7 +222,7 @@ const GROUPS = {
   workbench: ['workbench', 'benchPace'],
   garden: ['garden', 'gardenMid', 'gardenFront'],
   park: ['park', 'parkGate', 'parkPath'],
-  shops: ['road', 'hardwareWindow', 'hardwareCounter', 'gardenWindow', 'gardenCounter', 'bookWindow', 'bookCounter'],
+  shops: ['plaza', 'hardwareWindow', 'hardwareCounter', 'gardenWindow', 'gardenCounter', 'bookWindow', 'bookCounter'],
 };
 
 function buildThoughts() {
@@ -387,7 +387,7 @@ function frame(now) {
 
   const walking = walker.update(dt);
   const spot = SPOTS[walker.target] ?? SPOTS.library;
-  const cold = !walking && ['garden', 'park', 'shops'].includes(walker.target) && (sky_state.weather?.temp ?? 10) < -18;
+  const cold = !walking && ['garden', 'park', 'shops'].includes(spot.group) && (sky_state.weather?.temp ?? 10) < -18;
   const main = mainSpot();
   const actPose = activityPose(world?.now.activity);
   // a workpiece on the bench means bench work is active, wherever he stands

@@ -66,7 +66,7 @@ export function newWorld(now = new Date()) {
     snowpack: null, // metres of snow he remembers on the ground; null until the weather seeds it
     visitors: [], guestbook: [], gifts: [], processedMail: [], // his mailbox: who came, what they left, what he said back
     oddInventionsWipedAt: null, // set once the odd-invention era is wiped from his memory
-    // the shops down the road: his purse, his supplies, what he traded, and the parcel he is carrying home
+    // the shops at the end of the trail: his purse, his supplies, what he traded, and the parcel he is carrying home
     coins: 12, supplies: {}, ledger: [], parcel: null, shopsOpenedAt: null,
     sketchbook: false, sketches: 0, bookmark: false,
     quips: [

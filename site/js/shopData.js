@@ -1,15 +1,42 @@
-// The three little shops down the road, and the small economy around them.
-// Shared by the brain (Node) and the 3D page, like growth.js and rules.js.
+// The three little shops at the end of the trail from his front door, and
+// the small economy around them. Shared by the brain (Node) and the 3D
+// page, like growth.js and rules.js.
 
+// each shop is its own building around a little clearing south of the
+// meadow, fronts facing north up the trail; `at` is the building centre
 export const SHOPS = {
-  hardware: { name: 'Timber & Tack', trade: 'hardware and craft supplies', z: -13.8, wall: 0x9a4a38, trim: 0x5a2e20, awning: ['#b8503c', '#f3ead8'], sign: '#3a2418' },
-  garden: { name: 'Seed & Soil', trade: 'garden supplies', z: -16.6, wall: 0x5f7a44, trim: 0x35482a, awning: ['#5f7a44', '#f3ead8'], sign: '#26331c' },
-  books: { name: 'Ink & Paper', trade: 'books and paper goods', z: -19.4, wall: 0x3f5a78, trim: 0x24364a, awning: ['#3f5a78', '#e8dcc0'], sign: '#1d2c3e' },
+  hardware: { name: 'Timber & Tack', trade: 'hardware and craft supplies', at: [-8.6, 27], wall: 0x9a4a38, trim: 0x5a2e20, awning: ['#b8503c', '#f3ead8'], sign: '#3a2418' },
+  garden: { name: 'Seed & Soil', trade: 'garden supplies', at: [-4, 28.4], wall: 0x5f7a44, trim: 0x35482a, awning: ['#5f7a44', '#f3ead8'], sign: '#26331c' },
+  books: { name: 'Ink & Paper', trade: 'books and paper goods', at: [0.6, 27], wall: 0x3f5a78, trim: 0x24364a, awning: ['#3f5a78', '#e8dcc0'], sign: '#1d2c3e' },
 };
 export const SHOP_IDS = Object.keys(SHOPS);
-export const SHOP_FRONT_X = 20.7; // the lane: storefronts face west onto the park path
-// where the lane is, so the wild scatter keeps out of the shops
-export const inShops = (x, z) => x > 18.7 && x < 24.3 && z < -11.8 && z > -21.4;
+
+// where he stands to browse a window or trade at a counter: the buildings
+// face north, so the window (local x -0.47) stands east of centre and the
+// counter shelf (local x 0.15, or the bookshop bay at -0.47) west of it
+export function shopSpotPos(id, kind) {
+  const [cx, cz] = SHOPS[id].at;
+  if (kind === 'counter') return id === 'books' ? [cx + 0.47, cz - 2.2] : [cx - 0.15, cz - 1.92];
+  return [cx + 0.47, cz - 1.92];
+}
+
+// the trail: straight away from the front of the house, across the meadow
+// to the shops clearing
+export const TRAIL = [[-4, 0.6], [-4.05, 3], [-3.95, 6], [-4.1, 9.5], [-4, 13], [-4.05, 16.5], [-4, 20], [-4, 23.2]];
+function segDist(x, z, [ax, az], [bx, bz]) {
+  const dx = bx - ax;
+  const dz = bz - az;
+  const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
+  return Math.hypot(x - (ax + dx * t), z - (az + dz * t));
+}
+export const nearTrail = (x, z, d = 1) => TRAIL.some((p, i) => i > 0 && segDist(x, z, TRAIL[i - 1], p) < d);
+
+// the clearing the shops stand in, so the wild scatter keeps out of it
+export const SHOPS_CLEARING = { x0: -13.5, x1: 5.5, z0: 20.5, z1: 32.5 };
+export const inShops = (x, z) => x > SHOPS_CLEARING.x0 && x < SHOPS_CLEARING.x1 && z > SHOPS_CLEARING.z0 && z < SHOPS_CLEARING.z1;
+// the Shops camera looks south down the trail; its corridor (including the
+// portrait pullback over the house) stays clear of trees
+export const inShopView = (x, z) => x > -8.5 && x < 0.5 && z > -24 && z < 33;
 
 // kind 'supply' goods land in his supplies; kind 'hobby' goods change his life a little
 export const GOODS = {

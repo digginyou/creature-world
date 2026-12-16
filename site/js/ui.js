@@ -154,7 +154,7 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
         const supplies = Object.entries(world.supplies ?? {}).filter(([, n]) => n > 0);
         const trades = [...(world.ledger ?? [])].reverse().slice(0, 14);
         return [
-          entry(`${coins} coins`, world.parcel?.items?.length ? `Carrying a parcel home: ${world.parcel.items.map((id) => GOODS[id]?.name ?? id).join(', ')}.` : 'His purse, for the shops down the road.', 'his purse'),
+          entry(`${coins} coins`, world.parcel?.items?.length ? `Carrying a parcel home: ${world.parcel.items.map((id) => GOODS[id]?.name ?? id).join(', ')}.` : 'His purse, for the shops at the end of the trail.', 'his purse'),
           ...supplies.map(([id, n]) => entry(GOODS[id]?.name ?? id, `x${n}`, `supplies · ${SHOPS[GOODS[id]?.shop]?.name ?? ''}`)),
           world.sketchbook ? entry('His sketchbook', `${world.sketches ?? 0} sketches so far.`, 'bought at Ink & Paper') : null,
           world.bookmark ? entry('His ribbon bookmark', 'He is very proud of it.', 'bought at Ink & Paper') : null,
@@ -166,7 +166,7 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
         ].filter(Boolean);
       },
     }[tab]();
-    const empty = { him: 'He is still working out who he is. Ask again after his first night.', journal: 'Nothing written yet. His first half hour is coming.', books: 'No books finished yet.', made: 'The workbench has not produced anything yet.', found: 'No treasures or plants yet.', guests: 'No visitors yet. Be the first — the gift button is up top, and he replies to everyone.', shops: 'The shops are down the road past the park. He has not been yet.' }[tab];
+    const empty = { him: 'He is still working out who he is. Ask again after his first night.', journal: 'Nothing written yet. His first half hour is coming.', books: 'No books finished yet.', made: 'The workbench has not produced anything yet.', found: 'No treasures or plants yet.', guests: 'No visitors yet. Be the first — the gift button is up top, and he replies to everyone.', shops: 'The shops are at the end of the trail from his front door. He has not been yet.' }[tab];
     $('entries').replaceChildren(...(rows.length ? rows : [el('li', 'empty', empty)]));
   }
 
