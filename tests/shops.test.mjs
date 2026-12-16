@@ -153,6 +153,16 @@ test('the prompt carries the catalog, balance, and the shortage', () => {
   assert.match(prompt, /"shop"/);
 });
 
+test('the prompt nudges a trade when shelves groan and the purse is full', () => {
+  const s = base();
+  s.journal = [{ at: '2026-01-04T00:00:00Z', clock: '2026-01-04 10:00', location: 'shops', text: 'Browsed.', weather: 'clear' }];
+  s.finds = Array.from({ length: 16 }, (_, i) => ({ id: `f${i}`, name: `common find ${i}`, kind: 'stone', color: '#888888', at: `2025-12-${String(i + 1).padStart(2, '0')}T00:00:00Z` }));
+  const prompt = buildPrompt({ state: s, weather: { summary: 'clear' }, time, allowed: ALL, reason: null, book: null });
+  assert.match(prompt, /shelves are groaning under 11 surplus treasures/);
+  assert.match(prompt, /purse is comfortably full/);
+  assert.match(prompt, /browsed the shops and bought nothing/);
+});
+
 test('the shops opening is seeded once, with a milestone', () => {
   const s = newWorld(new Date('2026-01-05T15:00:00Z'));
   s.reno = { stage: 8, progress: 100, doneAt: '2026-01-01T00:00:00Z', startedAt: '2025-12-01T00:00:00Z', planDate: '2025-12-01', note: '' };

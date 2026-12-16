@@ -20,7 +20,7 @@ export const SPOTS = {
   libFire: { pos: [-28.0, 0.5, -5.45], face: 1.35, node: 'libFireN', pose: 'think', seated: true, group: 'library' },
   libWindow: { pos: [-35.4, 0.62, -4.6], face: -Math.PI / 2, node: 'libWindowN', pose: 'look', seated: true, group: 'library' },
   workbench: { pos: [-2.2, 0.52, -5.38], face: Math.PI + 0.62, node: 'benchFloor', pose: 'tinker', seated: true, group: 'workbench' },
-  benchPace: { pos: [-3.4, 0, -3.1], face: -0.5, node: 'benchFloor', pose: 'think', group: 'workbench' },
+  benchPace: { pos: [-3.4, 0, -3.1], face: 2.9, node: 'benchFloor', pose: 'think', group: 'workbench' },
   garden: { pos: [6.6, -0.02, -4.25], face: 0.12, node: 'gardenBack', pose: 'garden', group: 'garden' },
   gardenMid: { pos: [5.2, 0, -2.6], face: 0.6, node: 'gardenMid', pose: 'look', group: 'garden' },
   gardenFront: { pos: [4.6, 0, -1.6], face: -0.3, node: 'gardenGate', pose: 'garden', group: 'garden' },

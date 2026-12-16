@@ -136,6 +136,16 @@ function shopLines(state, allowed) {
   if (finds.length || crafts.length) {
     lines.push(`You could sell at a shop counter: ${[...finds.slice(0, 4).map((f) => f.name), ...crafts.slice(0, 2).map((c) => `your finished ${c.name}`)].join(', ')}. Treasures fetch 1-3 coins, finished creations 3-8. Your rarest treasures and newest finds are never for sale.`);
   }
+  if (finds.length >= 10) {
+    lines.push(`Your shelves are groaning under ${finds.length} surplus treasures you could sell. Coins from a sale would fund building supplies and small treats, and the common ones would not be missed.`);
+  }
+  if (!shortIds.length && coins >= 8 && visitedShops) {
+    lines.push('Your purse is comfortably full. A small treat from the shops — a sketchbook, a book, a potted plant — would not go amiss.');
+  }
+  const lastEntry = state.journal.at(-1);
+  if (lastEntry?.location === 'shops' && !(state.ledger ?? []).some((l) => l.at === lastEntry.at)) {
+    lines.push('Last half hour you browsed the shops and bought nothing. The windows are still full of things, and your coins are still in your purse.');
+  }
   if (state.parcel?.items?.length) {
     lines.push(`You are carrying a parcel home from the shops: ${state.parcel.items.map((id) => GOODS[id]?.name ?? id).join(', ')}. It unpacks when you get home.`);
   }

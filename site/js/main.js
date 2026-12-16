@@ -17,6 +17,7 @@ import { makeSky, winnipegNow } from './sky.js';
 import { makeCreature } from './creature.js';
 import { makeBelongings } from './belongings.js';
 import { makeWalker, SPOTS } from './nav.js';
+import { activityPose, mainSpotFor, framePose, potterDecision } from './poseLogic.js';
 import { dangerOutside, INDOORS } from './rules.js';
 import { makeUI } from './ui.js';
 import { resolveTier, rememberTier } from './quality.js';
@@ -210,39 +211,9 @@ function wantedSpot() {
   return location;
 }
 
-// what his current activity looks like, read from the words his brain chose
-function activityPose() {
-  const a = (world?.now.activity ?? '').toLowerCase();
-  if (/sleep/.test(a)) return 'sleep';
-  // hands-on work first: "calibrating draft trap" is bench work, not writing
-  if (/build|fix|repair|tinker|craft|assemble|hammer|saw|construct|calibrat|adjust|tune|fit|install|polish|sand|carve|whittle|paint|glue|nail|screw|tighten|loosen|oil|wind|sharpen|mend|measure|test|gear|clockwork|mechanism|trap|engine|device|machine|invention|workpiece|bench/.test(a)) return 'tinker';
-  if (/read|book|study|learn|chapter|page/.test(a)) return 'read';
-  if (/draft|writ|sketch|draw|plan|blueprint|design|note/.test(a)) return 'write';
-  if (/examin|investigat|inspect|peer|buy|sell|pay|counter|till|coins|trading/.test(a)) return 'examine';
-  if (/plant|water|garden|weed|seed|dig|harvest/.test(a)) return 'garden';
-  if (/browse|shelf|search|hunt for|look for|window|shop|goods/.test(a)) return 'browse';
-  if (/think|ponder|wonder|decide|remember|dream/.test(a)) return 'think';
-  if (/watch|look|gaze|stargaz|bird/.test(a)) return 'look';
-  return null;
-}
-
 // the spot his activity belongs at; pottering takes him to the neighbours between tasks
 function mainSpot() {
-  const base = wantedSpot();
-  const pose = activityPose();
-  if (base === 'library') return pose === 'browse' ? 'libShelf' : pose === 'think' ? 'libFire' : 'library';
-  if (base === 'home') return pose === 'write' || pose === 'read' ? 'homeTable' : pose === 'browse' ? 'homeShelf' : 'home';
-  if (base === 'workbench') return pose === 'think' ? 'benchPace' : 'workbench';
-  if (base === 'shops') {
-    // the brain says which shop and whether he traded; the words are the fallback
-    const shop = world?.now.shop;
-    const spotName = (id, kind) => `${id === 'books' ? 'book' : id}${kind}`;
-    if (shop?.id) return spotName(shop.id, shop.action === 'buy' || shop.action === 'sell' ? 'Counter' : 'Window');
-    const a = (world?.now.activity ?? '').toLowerCase();
-    const id = /garden|seed|soil|pot|bulb/.test(a) ? 'garden' : /book|ink|paper|sketch|pencil/.test(a) ? 'books' : 'hardware';
-    return /buy|sell|pay|counter/.test(a) ? spotName(id, 'Counter') : /browse|window|shop|look/.test(a) ? spotName(id, 'Window') : 'road';
-  }
-  return base;
+  return mainSpotFor(wantedSpot(), world?.now.activity, world?.now.shop);
 }
 
 const GROUPS = {
@@ -418,14 +389,12 @@ function frame(now) {
   const spot = SPOTS[walker.target] ?? SPOTS.library;
   const cold = !walking && ['garden', 'park', 'shops'].includes(walker.target) && (sky_state.weather?.temp ?? 10) < -18;
   const main = mainSpot();
-  const actPose = activityPose();
-  // at his task spot he does the task; at a potter spot he does whatever that corner is for
-  const taskPose = walker.target === main ? (actPose ?? spot.pose) : spot.pose;
-  let pose = walking ? 'walk' : clock < hopUntil ? 'hop' : clock < stretchUntil ? 'stretch' : clock < waveUntil ? 'wave' : walker.target === 'sleep' ? 'sleep' : cold ? 'shiver' : taskPose ?? 'idle';
-  // seated at the bench with a workpiece waiting, he works on it — whatever
-  // the activity wording, his hands belong on the work, not in his lap
+  const actPose = activityPose(world?.now.activity);
+  // a workpiece on the bench means bench work is active, wherever he stands
   const benchInfo = !walking && walker.target === 'workbench' ? belongings.workInfo() : null;
-  if (benchInfo && ['write', 'examine', 'look', 'browse', 'garden', 'sit', 'idle'].includes(pose)) pose = 'tinker';
+  const benchActive = Boolean(belongings.workInfo()) && wantedSpot() === 'workbench';
+  const timerPose = clock < hopUntil ? 'hop' : clock < stretchUntil ? 'stretch' : clock < waveUntil ? 'wave' : walker.target === 'sleep' ? 'sleep' : cold ? 'shiver' : null;
+  const pose = framePose({ walking, target: walker.target, main, spotPose: spot.pose, actPose, benchActive: Boolean(benchInfo), timerPose });
   if (prevPose === 'sleep' && pose !== 'sleep') stretchUntil = clock + 2.2;
   prevPose = pose;
   currentPose = pose;
@@ -433,23 +402,14 @@ function frame(now) {
   const work = pose === 'tinker' ? benchInfo : null;
   creature.update(dt, clock, pose, { seated: !walking && spot.seated && pose !== 'hop' && pose !== 'stretch', work, carrying: Boolean(world?.parcel?.items?.length) });
 
-  // pottering: nobody sits in one chair for three quarters of an hour, not even him
+  // pottering: nobody sits in one chair for three quarters of an hour, not
+  // even him — but bench work keeps him at the bench (see poseLogic)
   potterUntil -= dt;
   if (world && !preview && walker.target !== 'sleep' && !walking && potterUntil <= 0) {
-    const group = GROUPS[spot.group] ?? [];
-    if (walker.target !== main && Math.random() < 0.65) {
-      walker.go(main);
-      potterUntil = 18 + Math.random() * 22;
-    } else {
-      const others = group.filter((s) => s !== walker.target);
-      if (others.length) {
-        walker.go(others[Math.floor(Math.random() * others.length)]);
-        potterUntil = 12 + Math.random() * 18;
-        if (Math.random() < 0.25) stretchUntil = clock + 1.8;
-      } else {
-        potterUntil = 20;
-      }
-    }
+    const decision = potterDecision({ target: walker.target, main, group: GROUPS[spot.group] ?? [], benchActive, rand: Math.random });
+    if (decision.go) walker.go(decision.go);
+    if (decision.stretch) stretchUntil = clock + 1.8;
+    potterUntil = decision.until;
     if (following && spotView() !== view) flyTo(spotView());
   }
 

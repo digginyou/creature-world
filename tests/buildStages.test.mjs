@@ -75,9 +75,9 @@ test('the work cycle bursts, pauses, and the hammer lands', () => {
     sawMin = Math.min(sawMin, s);
     sawMax = Math.max(sawMax, s);
     assert.ok(Math.abs(workCycle(t, 'driver').twist) < 0.7);
-    assert.ok(Math.abs(workCycle(t, 'brush').sweep) <= 0.07);
+    assert.ok(Math.abs(workCycle(t, 'brush').sweep) <= 0.11);
   }
-  assert.ok(sawMin < -0.04 && sawMax > 0.04, 'saw should stroke back and forth');
+  assert.ok(sawMin < -0.07 && sawMax > 0.07, 'saw should stroke back and forth, visibly');
 });
 
 test('the tool tip lands on the contact point and hands stay above the bench', () => {

@@ -1,6 +1,6 @@
 // Him. Porcelain head, big brown eyes, stitched round ears, dark vest, very long dark hands.
 import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js';
-import { workGrip } from './buildStages.js';
+import { workGrip, contactToHips } from './buildStages.js';
 
 const porcelain = new THREE.MeshPhysicalMaterial({ color: 0xdcd8d0, roughness: 0.36, clearcoat: 0.55, clearcoatRoughness: 0.35, sheen: 0.2 });
 const felt = std(0xb7ab98, { map: TEX.weave, rough: 1, bump: 2 });
@@ -220,8 +220,8 @@ export function makeCreature() {
     box(hammer, 0.012, 0.03, 0.05, std(0x3a3f46, { metal: 0.85, rough: 0.35 }), [0, 0.02, 0.16], [0.5, 0, 0]);
     tools.hammer = hammer;
     const saw = group(tool);
-    box(saw, 0.004, 0.075, 0.26, std(0xc8ccd2, { metal: 0.9, rough: 0.25 }), [0, -0.012, 0.17]);
-    for (let i = 0; i < 9; i += 1) box(saw, 0.003, 0.012, 0.014, std(0xa8acb2, { metal: 0.9, rough: 0.3 }), [0, -0.055, 0.07 + i * 0.026]);
+    box(saw, 0.008, 0.09, 0.26, std(0xd6dae0, { metal: 0.9, rough: 0.2 }), [0, -0.012, 0.17]);
+    for (let i = 0; i < 9; i += 1) box(saw, 0.006, 0.016, 0.014, std(0xa8acb2, { metal: 0.9, rough: 0.3 }), [0, -0.062, 0.07 + i * 0.026]);
     rbox(saw, 0.032, 0.085, 0.075, std(0x6a4326, { map: TEX.wood, rough: 0.6 }), [0, 0, 0.02], [0, 0, 0], 0.01);
     tools.saw = saw;
     const brush = group(tool);
@@ -232,7 +232,7 @@ export function makeCreature() {
     ball(brush, 0.009, std(0x9a3b34, { rough: 0.5 }), [0, 0, 0.185], [1, 0.7, 1], 8);
     tools.brush = brush;
   }
-  tool.scale.setScalar(1.3); // big enough to read from the bench camera
+  tool.scale.setScalar(1.45); // big enough to read from the bench camera
   tool.visible = false;
 
   // a paper parcel from the shops, carried home in both hands
@@ -252,6 +252,7 @@ export function makeCreature() {
   const target = [new THREE.Vector3(), new THREE.Vector3()];
   const bend = [new THREE.Vector3(), new THREE.Vector3()];
   let gripState = null; // this frame's workGrip result, for placing the tool
+  let prevPose = null; // to snap the hands onto the work the moment tinkering starts
 
   function arm(i, wrist, elbow) {
     target[i].set(...wrist);
@@ -359,16 +360,20 @@ export function makeCreature() {
       if (work?.contact) {
         // hands go to the workpiece: one holds it, the other works the tool.
         // workGrip places the wrist so the tool's tip lands on the contact
-        // point and neither hand drops below the benchtop.
-        hips.updateWorldMatrix(true, false);
-        const c = hips.worldToLocal(work.contact.clone());
-        const benchLocalY = hips.worldToLocal(new THREE.Vector3(work.contact.x, work.benchY ?? work.contact.y - 0.25, work.contact.z)).y;
-        c.x = Math.min(0.5, Math.max(-0.5, c.x));
-        c.y = Math.min(0.8, Math.max(-0.1, c.y));
-        c.z = Math.min(0.95, Math.max(0.3, c.z));
-        const g = workGrip([c.x, c.y, c.z], work.tool, t, benchLocalY);
+        // point and neither hand drops below the benchtop. The world->hips
+        // conversion is the shared pure transform (seat + lean), so the
+        // tests exercise exactly this math.
+        const seatPos = root.position.toArray();
+        const face = root.rotation.y;
+        const leanNow = hips.rotation.x;
+        const c = contactToHips(work.contact.toArray(), seatPos, face, leanNow);
+        const benchLocalY = contactToHips([work.contact.x, work.benchY ?? work.contact.y - 0.25, work.contact.z], seatPos, face, leanNow)[1];
+        c[0] = Math.min(0.5, Math.max(-0.5, c[0]));
+        c[1] = Math.min(0.8, Math.max(-0.1, c[1]));
+        c[2] = Math.min(0.95, Math.max(0.3, c[2]));
+        const g = workGrip(c, work.tool, t, benchLocalY);
         gripState = g;
-        headY = Math.min(0.3, Math.max(-0.3, c.x * 0.55));
+        headY = Math.min(0.3, Math.max(-0.3, c[0] * 0.55));
         headX = 0.3 + g.cycle.strike * 0.04 - (1 - g.cycle.env) * 0.12;
         headZ = (1 - g.cycle.env) * 0.07; // the inspecting tilt, between bursts
         arm(1, g.wrist, [0.5, 0.12, 0.2]);
@@ -454,7 +459,10 @@ export function makeCreature() {
 
     for (const a of arms) {
       const i = a.side < 0 ? 0 : 1;
-      const k = pose === 'walk' || pose === 'tinker' || pose === 'wave' ? Math.min(1, dt * 22) : ease;
+      // the first frame of bench work, the hands are already on the work —
+      // no drifting up from his lap while the tool waits
+      const snap = pose === 'tinker' && work && prevPose !== 'tinker';
+      const k = snap ? 1 : pose === 'walk' || pose === 'tinker' || pose === 'wave' ? Math.min(1, dt * 22) : ease;
       a.wrist.lerp(target[i], k);
       a.elbow.lerp(bend[i], k);
       place(a.upper, a.shoulder, a.elbow);
@@ -492,6 +500,7 @@ export function makeCreature() {
         tool.rotation.set(-0.3 + Math.sin(t * 9) * 0.08, 0, 0);
       }
     }
+    prevPose = pose;
   }
 
   return { root, head, update };

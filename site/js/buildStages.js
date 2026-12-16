@@ -56,7 +56,8 @@ export function toolForProgress(progress, kind = 'project') {
 // plain arrays, shared by the creature, the bench effects and the tests.
 
 // distance from the grip (hand) to the tool's business end, at render scale
-export const TOOL_TIP = { hammer: 0.33, saw: 0.39, brush: 0.25, driver: 0.31 };
+// (tool geometry below is scaled 1.45 in creature.js)
+export const TOOL_TIP = { hammer: 0.37, saw: 0.44, brush: 0.28, driver: 0.35 };
 
 // the direction the tool points in hips space: forward and down onto the work
 const WORK_DIR = (() => {
@@ -65,8 +66,8 @@ const WORK_DIR = (() => {
   return v.map((x) => x / l);
 })();
 
-const BURST = 7.3; // seconds per burst of work plus its pause
-const ACTIVE_END = 5.6;
+const BURST = 5.3; // seconds per burst of work plus its pause
+const ACTIVE_END = 3.5;
 
 export function workCycle(t, tool) {
   const phase = ((t % BURST) + BURST) % BURST;
@@ -77,9 +78,9 @@ export function workCycle(t, tool) {
     out.lift = Math.pow(Math.sin(p * Math.PI), 1.4) * env + 0.45 * (1 - env);
     out.strike = env * Math.max(0, 1 - Math.min(p, 1 - p) * 9);
   } else if (tool === 'saw') {
-    out.stroke = Math.sin(t * 4.6) * 0.055 * env;
+    out.stroke = Math.sin(t * 4.6) * 0.09 * env;
   } else if (tool === 'brush') {
-    out.sweep = Math.sin(t * 2.6) * 0.065 * env;
+    out.sweep = Math.sin(t * 2.6) * 0.1 * env;
   } else {
     out.twist = (Math.sin(t * 6.5) * 0.55 + Math.sin(t * 13) * 0.08) * env;
   }
@@ -98,9 +99,9 @@ export function workGrip(contact, tool, t, benchY = -Infinity) {
     contact[2] - dir[2] * tip,
   ];
   if (tool === 'hammer') {
-    wrist[1] += cycle.lift * 0.1;
-    wrist[0] -= dir[0] * cycle.lift * 0.03;
-    wrist[2] -= dir[2] * cycle.lift * 0.03;
+    wrist[1] += cycle.lift * 0.16;
+    wrist[0] -= dir[0] * cycle.lift * 0.05;
+    wrist[2] -= dir[2] * cycle.lift * 0.05;
   } else if (tool === 'saw') {
     wrist[0] += dir[0] * cycle.stroke;
     wrist[1] += dir[1] * cycle.stroke + (1 - cycle.env) * 0.05;
@@ -123,4 +124,76 @@ export function workGrip(contact, tool, t, benchY = -Infinity) {
   ];
   const tipPoint = [wrist[0] + dir[0] * tip, wrist[1] + dir[1] * tip, wrist[2] + dir[2] * tip];
   return { wrist, hold, dir, tip, tipPoint, cycle };
+}
+
+// ------------------------------------------------------------ the bench itself
+// Where the bench work happens, and which piece of work is on it. Pure
+// selection logic shared by the renderer and the tests, so "building
+// birdhouse" puts the birdhouse on the bench, not whatever is furthest along.
+
+// bench top, just in front of his seat
+export const BENCH_POS = [-2.7, 1.21, -6.05];
+export const BENCH_Y = BENCH_POS[1];
+
+// where the tool lands on a bench copy of a project: front-top of the piece,
+// facing him and the bench camera
+export function contactForProject() {
+  return [BENCH_POS[0] + 0.05, BENCH_POS[1] + 0.24, BENCH_POS[2] + 0.15];
+}
+
+// where the tool lands on a creation being fitted together on the bench
+export function contactForCreation(top) {
+  return [BENCH_POS[0] + 0.06, BENCH_POS[1] + Math.max(top ?? 0, 0.12) * 0.8, BENCH_POS[2] + 0.16];
+}
+
+// The piece of work on his bench: the project his activity names, else the
+// creation he is fitting together, else the project furthest along. Null
+// when there is nothing to work on.
+export function benchWorkFor(world) {
+  const activity = (world?.now?.activity ?? '').toLowerCase();
+  const projects = (world?.projects ?? []).filter((p) => !p.doneAt);
+  const named = projects.find((p) => {
+    const key = String(p.builds ?? p.name ?? '').toLowerCase();
+    return key && activity.includes(key);
+  });
+  if (named) return { source: 'project', item: named, tool: toolForProgress(named.progress, 'project'), contact: contactForProject() };
+  const creation = (world?.inventions ?? []).find((i) => i.progress < 100);
+  if (creation) return { source: 'creation', item: creation, tool: toolForProgress(creation.progress, creation.kind ?? 'creation'), contact: null };
+  const project = [...projects].sort((a, b) => (b.progress ?? 0) - (a.progress ?? 0))[0];
+  if (project) return { source: 'project', item: project, tool: toolForProgress(project.progress, 'project'), contact: contactForProject() };
+  return null;
+}
+
+// ------------------------------------------------- world <-> hips conversion
+// His hips sit 0.34 above his root; the root yaws by the seat's face and the
+// hips pitch forward by the lean. These convert between world space and the
+// hips space workGrip works in, with no renderer involved, so the creature
+// and the tests share one transform.
+export const HIPS_Y = 0.34;
+
+export function contactToHips(contact, seatPos, face, lean = 0.2) {
+  const ox = contact[0] - seatPos[0];
+  const oy = contact[1] - (seatPos[1] + HIPS_Y);
+  const oz = contact[2] - seatPos[2];
+  const cf = Math.cos(face);
+  const sf = Math.sin(face);
+  const x = ox * cf - oz * sf;
+  const z0 = ox * sf + oz * cf;
+  const cl = Math.cos(lean);
+  const sl = Math.sin(lean);
+  return [x, oy * cl + z0 * sl, -oy * sl + z0 * cl];
+}
+
+export function hipsToWorld(local, seatPos, face, lean = 0.2) {
+  const cl = Math.cos(lean);
+  const sl = Math.sin(lean);
+  const y = local[1] * cl - local[2] * sl;
+  const z0 = local[1] * sl + local[2] * cl;
+  const cf = Math.cos(face);
+  const sf = Math.sin(face);
+  return [
+    seatPos[0] + local[0] * cf + z0 * sf,
+    seatPos[1] + HIPS_Y + y,
+    seatPos[2] - local[0] * sf + z0 * cf,
+  ];
 }

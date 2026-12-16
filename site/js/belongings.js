@@ -3,7 +3,7 @@ import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, can
 import { BOOK_COLORS } from './house.js';
 import { pot } from './outdoors.js';
 import { buildStructure, buildStructurePartial, buildBenchDressing } from './structures.js';
-import { toolForProgress, workCycle } from './buildStages.js';
+import { workCycle, benchWorkFor, BENCH_POS, contactForCreation } from './buildStages.js';
 import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js';
 import { buildGift } from './gifts.js';
 
@@ -223,36 +223,32 @@ export function makeBelongings(scene) {
     }
   }
 
-  // where his hands meet the work: bench top, just in front of his seat
-  const BENCH_POS = [-2.7, 1.21, -6.05];
-
-  // The workpiece on the bench while he tinkers: the invention he is fitting
-  // together, or a bench-sized copy of the project he is furthest along on.
+  // The workpiece on the bench while he tinkers: the project his activity
+  // names, the creation he is fitting together, or the project furthest
+  // along (selection lives in benchWorkFor, shared with the tests).
   function setBenchWork(world) {
     dispose(benchWork);
     work = null;
-    const invention = (world.inventions ?? []).find((i) => i.progress < 100);
-    const project = (world.projects ?? []).filter((p) => !p.doneAt).sort((a, b) => (b.progress ?? 0) - (a.progress ?? 0))[0];
+    const chosen = benchWorkFor(world);
+    if (!chosen) return;
     const holder = group(benchWork, BENCH_POS, 0.62);
     let contact;
-    let tool;
+    const tool = chosen.tool;
     let fitting = null;
-    if (invention) {
+    if (chosen.source === 'creation') {
+      const invention = chosen.item;
       const builtInv = buildInvention(holder, invention, { bench: true, scale: 0.55 });
       spinners.push(...builtInv.spinners);
       fitting = builtInv.fitting;
       // the contact sits on the front-top of the piece, facing him and the
       // bench camera, so the tool's landing spot is never hidden behind it
-      contact = new THREE.Vector3(BENCH_POS[0] + 0.06, BENCH_POS[1] + Math.max(builtInv.top, 0.12) * 0.8, BENCH_POS[2] + 0.16);
-      tool = toolForProgress(invention.progress, invention.kind ?? 'creation');
+      contact = new THREE.Vector3(...contactForCreation(builtInv.top));
       tag(holder, { kind: `Creation, ${invention.progress}% built`, title: invention.name, body: invention.description });
-    } else if (project) {
-      buildStructurePartial(holder, { kind: project.builds, name: project.name }, (project.progress ?? 0) / 100, { pos: [0, 0, 0], ry: 0, scale: 0.2 });
-      contact = new THREE.Vector3(BENCH_POS[0] + 0.05, BENCH_POS[1] + 0.24, BENCH_POS[2] + 0.15);
-      tool = toolForProgress(project.progress, 'project');
-      tag(holder, { kind: `Building, ${project.progress}%`, title: project.name, body: project.why, extra: project.note });
     } else {
-      return;
+      const project = chosen.item;
+      buildStructurePartial(holder, { kind: project.builds, name: project.name }, (project.progress ?? 0) / 100, { pos: [0, 0, 0], ry: 0, scale: 0.2 });
+      contact = new THREE.Vector3(...chosen.contact);
+      tag(holder, { kind: `Building, ${project.progress}%`, title: project.name, body: project.why, extra: project.note });
     }
     buildBenchDressing(holder);
     // a little dust puff where the tool lands
@@ -317,17 +313,23 @@ export function makeBelongings(scene) {
     benchWork.visible = Boolean(activeWork && work);
     if (benchWork.visible) {
       const cyc = workCycle(t, activeWork.tool);
+      benchWork.rotation.z = activeWork.tool === 'brush' ? cyc.sweep * 0.35 : 0;
       if (activeWork.tool === 'hammer') {
-        benchWork.position.y = cyc.strike * 0.008;
-        work.puff.material.opacity = cyc.strike * 0.55;
-        work.puff.scale.setScalar(0.06 + (1 - cyc.strike) * 0.12);
+        benchWork.position.y = cyc.strike * 0.02;
+        work.puff.material.opacity = cyc.strike * 0.85;
+        work.puff.scale.setScalar(0.1 + (1 - cyc.strike) * 0.22);
       } else if (activeWork.tool === 'saw') {
-        benchWork.position.y = Math.sin(t * 4.6) * 0.0015 * cyc.env;
-        work.puff.material.opacity = 0.12 * cyc.env;
-        work.puff.scale.setScalar(0.09);
+        benchWork.position.y = Math.sin(t * 4.6) * 0.004 * cyc.env;
+        work.puff.material.opacity = 0.4 * cyc.env * (0.6 + 0.4 * Math.sin(t * 9.2));
+        work.puff.scale.setScalar(0.16);
+      } else if (activeWork.tool === 'brush') {
+        benchWork.position.y = 0;
+        work.puff.material.opacity = 0.2 * cyc.env;
+        work.puff.scale.setScalar(0.12);
       } else {
         benchWork.position.y = 0;
-        work.puff.material.opacity = 0;
+        work.puff.material.opacity = 0.12 * cyc.env;
+        work.puff.scale.setScalar(0.09);
       }
       if (work.fitting) {
         work.fitting.material.opacity = 0.2 + 0.13 * (0.5 + 0.5 * Math.sin(t * 4));
