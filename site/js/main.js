@@ -486,9 +486,6 @@ function frame(now) {
   // tinkering means working on the workpiece in front of him, bench or stand
   const work = pose === 'tinker' ? (benchInfo ?? renoInfo) : null;
   creature.update(dt, clock, pose, { seated: !walking && spot.seated && pose !== 'hop' && pose !== 'stretch', work, carrying: Boolean(world?.parcel?.items?.length) });
-  // bench diagnostics for the ?debugcam overlay (bench round 4)
-  const cd = work ? creature.workDiag() : null;
-  workDiag = cd ? { kind: work.kind, source: work.source ?? work.kind, ...cd } : null;
 
   // pottering: nobody sits in one chair for three quarters of an hour, not
   // even him — but bench work keeps him at the bench (see poseLogic)
@@ -618,7 +615,6 @@ if (params.has('debug')) {
 // distance, deflection mode, terrain and sightline clearances,
 // crest clearance, settled, dt.
 let debugcamOverlay = null;
-let workDiag = null;
 function updateDebugcam(dt) {
   const d = orbit.cameraDiagnostics(cam, dt);
   const f = (v, n = 2) => (v === null || v === undefined ? '  -  ' : v.toFixed(n));
@@ -635,10 +631,6 @@ function updateDebugcam(dt) {
     `terrainClear ${f(d.terrainClear)} sightMin ${f(d.sightMin)} crestClear ${f(d.crestClear)} crestGround ${f(d.crestGround)}`,
     `settled ${d.settled} flight ${Boolean(cam.flight)} dt ${f(d.dt, 3)}`,
     `pose ${currentPose} target ${walker.target} main ${mainSpot()} walking ${walker.walking} frame ${frameNo} clock ${f(clock, 1)}`,
-    ...(workDiag ? [
-      `work ${workDiag.kind}/${workDiag.source} tool ${workDiag.tool} tipDist ${f(workDiag.tipDist, 3)} strike ${f(workDiag.strike)} phase ${f(workDiag.phase)}`,
-      `contact (${workDiag.contact.map((v) => f(v)).join(', ')}) tip (${workDiag.tipWorld.map((v) => f(v)).join(', ')})`,
-    ] : []),
   ].join('\n');
 }
 if (params.has('debugcam')) {
@@ -666,7 +658,6 @@ if (params.has('debugcam')) {
       crestClear: d.crestClear,
       crestGround: d.crestGround,
       subjectVisible: d.subjectVisible,
-      work: workDiag,
       settled: orbit.settled(cam),
       flight: Boolean(cam.flight),
       fence: cam.fence,
