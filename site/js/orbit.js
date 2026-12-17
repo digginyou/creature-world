@@ -637,17 +637,85 @@ function sweptCap(target, a0, p0, a1, p1, blockers) {
   return cap;
 }
 
+// ---- round 6: subject-extent visibility + radius floor ------------
+// Live Follow 360 (2026-12-17) failed two ways the round-5 solve
+// could not see. (A) The segment to the target POINT cleared the
+// partition while Button's body, ~0.85 below the follow point, was
+// occluded by the partition header — only his zzz bubble showed.
+// Visibility is therefore scored against the subject's extent
+// (target, body base, and mid-body offsets), not the point alone.
+// (B) The ray cap shrank the radius 17.80 -> 1.92 into the bed
+// pocket instead of deflecting direction: a subject-visible orbit
+// now holds a radius floor of 90% of the user's radius, deflecting
+// azimuth/polar to keep it, and shrinks below the floor only when
+// no direction at the floor has a clear subject segment.
+
+function subjectPoints(target, subject) {
+  if (!subject) return [target];
+  const baseY = Math.max(0.35, target.y - 0.85);
+  const midY = Math.max(0.35, target.y - 0.45);
+  return [
+    target,
+    { x: target.x, y: baseY, z: target.z },
+    { x: target.x - 0.4, y: midY, z: target.z },
+    { x: target.x + 0.4, y: midY, z: target.z },
+    { x: target.x, y: midY, z: target.z - 0.4 },
+    { x: target.x, y: midY, z: target.z + 0.4 },
+  ];
+}
+
+// distance from a point to a box (0 inside)
+function boxDistance(p, b) {
+  const dx = Math.max(b.x0 - p.x, 0, p.x - b.x1);
+  const dy = Math.max(b.y0 - p.y, 0, p.y - b.y1);
+  const dz = Math.max(b.z0 - p.z, 0, p.z - b.z1);
+  return Math.hypot(dx, dy, dz);
+}
+
+// is the segment origin->pos free of solid blockers (perch
+// furniture the origin stands in excepted)?
+function segmentClearFrom(origin, pos, blockers) {
+  const dist = Math.hypot(pos.x - origin.x, pos.y - origin.y, pos.z - origin.z);
+  if (dist < 1e-9) return true;
+  const d = { x: (pos.x - origin.x) / dist, y: (pos.y - origin.y) / dist, z: (pos.z - origin.z) / dist };
+  for (const box of blockers) {
+    if (isPerch(origin, box)) continue;
+    const iv = rayInterval(origin, d, box, 0);
+    if (iv && iv[0] > 0.25 && iv[0] < dist - 0.02) return false;
+  }
+  return true;
+}
+
+// can the subject actually be seen from this spherical state: the
+// camera stands >=0.3 outside every blocker and every subject
+// point's segment to it is clear
+function viewClear(target, az, pol, r, blockers, subject) {
+  const d = dirFromSpherical(az, pol, {});
+  const pos = { x: target.x + d.x * r, y: target.y + d.y * r, z: target.z + d.z * r };
+  for (const box of blockers) if (boxDistance(pos, box) < 0.3) return false;
+  for (const p of subjectPoints(target, subject)) {
+    if (!segmentClearFrom(p, pos, blockers)) return false;
+  }
+  return true;
+}
+
+function radiusFloor(state, desiredR) {
+  const base = gestureFloor(state, desiredR);
+  if (!state.subjectVisible) return base;
+  const ur = state.userRadius ?? desiredR;
+  if (ur < GESTURE_FLOOR) return base;
+  return Math.max(base, Math.min(desiredR, ur * 0.9));
+}
+
 // search the full azimuth circle at several polars for a direction
-// whose ray allows the floor distance; scored by travel from the
-// current rendered direction, then closeness to the desired one
-function searchDeflection(target, prev, desired, floorDist, blockers, prevPos) {
-  const polars = [desired.pol, 1.45, 1.2, 0.9, 0.6, 0.3, GLOBAL_LIMITS.minPolar, GLOBAL_LIMITS.maxPolar];
-  // a candidate only counts if the camera can actually get to its
-  // endpoint: the straight path from the current camera position
-  // must clear geometry. Without this the search happily chose
-  // "stay, shrink radius" above the roof, whose endpoint sits
-  // just under the roof edge — every frame's path to it clipped
-  // the roof corner and the orbit wedged there (Follow 360).
+// that holds the radius floor with a clear subject segment; scored
+// primarily by closeness to the DESIRED direction (round 5 scored
+// travel from the current direction first, so the candidate stayed
+// wherever the camera already was and the render pinned while the
+// goal azimuth moved on). With relax=true the floor drops to the
+// gesture floor and the score maximizes the achievable radius.
+function searchDeflection(target, prev, desired, floorR, blockers, prevPos, subject, relax = false) {
+  const polars = [desired.pol, 1.45, 1.2, 1.0, 0.85, 0.7, 0.55, 0.4, 0.25, GLOBAL_LIMITS.minPolar, GLOBAL_LIMITS.maxPolar];
   const reachable = (az, pol, r) => {
     if (!prevPos) return true;
     const d = dirFromSpherical(az, pol, {});
@@ -664,31 +732,35 @@ function searchDeflection(target, prev, desired, floorDist, blockers, prevPos) {
     }
     return true;
   };
+  const minR = relax ? GESTURE_FLOOR : floorR;
   let best = null;
-  for (let k = 0; k < 26; k++) {
-    const az = prev.az + (k / 26) * TAU;
+  for (let k = 0; k < 72; k++) {
+    const az = desired.az + (k / 72) * TAU;
     for (const pol of polars) {
       const a = allowedDistance(target, dirFromSpherical(az, pol, {}), blockers);
-      if (!a.valid || a.cap < floorDist) continue;
-      if (!reachable(az, pol, Math.min(desired.r, a.cap))) continue;
-      const score = Math.abs(wrapPi(az - prev.az)) * 1.5 + Math.abs(pol - prev.pol)
-        + Math.abs(wrapPi(az - desired.az)) * 2 + Math.abs(pol - desired.pol)
-        - Math.min(a.cap, desired.r) * 0.02;
-      if (!best || score < best.score) best = { az, pol, cap: a.cap, floor: a.floor, score };
+      if (!a.valid || a.cap < minR) continue;
+      const r = Math.min(desired.r, a.cap);
+      if (!viewClear(target, az, pol, r, blockers, subject)) continue;
+      if (!reachable(az, pol, r)) continue;
+      const closeness = Math.abs(wrapPi(az - desired.az)) * 3 + Math.abs(pol - desired.pol) * 1.2
+        + Math.abs(wrapPi(az - prev.az)) * 0.4 + Math.abs(pol - prev.pol) * 0.3;
+      const score = relax ? closeness - r * 2 : closeness - r * 0.01;
+      if (!best || score < best.score) best = { az, pol, cap: a.cap, floor: a.floor, r, score };
     }
   }
   return best;
 }
 
 // a polar at which the azimuth sweep from prev to cand stays clear
-// at the floor distance, or null
-function safeSweepPolar(target, prev, cand, floorDist, blockers) {
+// at the radius floor with the subject visible, or null
+function safeSweepPolar(target, prev, cand, floorR, blockers, subject) {
   for (let pol = Math.min(prev.pol, cand.pol); pol >= GLOBAL_LIMITS.minPolar - 1e-9; pol -= 0.05) {
     let ok = true;
-    for (let i = 0; i <= 8 && ok; i++) {
-      const az = prev.az + wrapPi(cand.az - prev.az) * (i / 8);
+    for (let i = 0; i <= 10 && ok; i++) {
+      const az = prev.az + wrapPi(cand.az - prev.az) * (i / 10);
       const a = allowedDistance(target, dirFromSpherical(az, pol, {}), blockers);
-      if (!a.valid || a.cap < floorDist) ok = false;
+      if (!a.valid || a.cap < floorR) { ok = false; break; }
+      if (!viewClear(target, az, pol, Math.min(cand.r, a.cap), blockers, subject)) ok = false;
     }
     if (ok) return pol;
   }
@@ -697,14 +769,13 @@ function safeSweepPolar(target, prev, cand, floorDist, blockers) {
 
 function solveIndoorRender(state, target, desired, floorDist, blockers, dt) {
   const prev = state.render;
+  const subject = !!state.subjectVisible;
+  const floorR = radiusFloor(state, desired.r);
   const dirD = dirFromSpherical(desired.az, desired.pol, {});
   const aD = allowedDistance(target, dirD, blockers);
   const maxStep = Math.max(0.2, 8 * dt);
   const expand = 16 * dt;
-  const approachR = (rTarget) => {
-    let r = rTarget < prev.r ? rTarget : Math.min(rTarget, prev.r + expand);
-    return r;
-  };
+  const approachR = (rTarget) => (rTarget < prev.r ? rTarget : Math.min(rTarget, prev.r + expand));
   const prevPos = state.lastCamPos ?? (() => {
     const d = dirFromSpherical(prev.az, prev.pol, {});
     return { x: target.x + d.x * prev.r, y: target.y + d.y * prev.r, z: target.z + d.z * prev.r };
@@ -726,25 +797,19 @@ function solveIndoorRender(state, target, desired, floorDist, blockers, dt) {
     }
     return true;
   };
-  if (aD.valid && aD.cap >= floorDist) {
-    // radius-by-ray at the direction the camera will actually
-    // render next (rate-limited toward the desired one): the cap
-    // there, and over the swept arc to it, bounds the radius.
-    // Evaluating the cap at the desired direction instead let the
-    // camera slip past a roof box whose cap dipped between the
-    // sampled polars, stranding it beyond the roof.
+  // ray mode: the desired direction itself holds the radius floor
+  // with the subject visible. Radius-by-ray at the direction the
+  // camera will actually render next (rate-limited toward the
+  // desired one), bounded by the cap over the swept arc to it.
+  if (aD.valid && aD.cap >= floorR) {
     const nextAz = angStep(prev.az, desired.az, maxStep);
     const nextPol = prev.pol + clamp(desired.pol - prev.pol, -maxStep, maxStep);
     const aN = allowedDistance(target, dirFromSpherical(nextAz, nextPol, {}), blockers);
     const cap = sweptCap(target, prev.az, prev.pol, nextAz, nextPol, blockers);
-    if (aN.valid && aN.cap >= floorDist && cap >= floorDist) {
+    if (aN.valid && aN.cap >= floorR && cap >= floorR) {
       const rT = Math.max(Math.min(desired.r, cap, aN.cap), Math.min(aN.floor, cap));
-      const r = Math.max(floorDist, approachR(rT));
-      // the endpoint must also be reachable: orbiting in from
-      // outside the east wall, the ray endpoint sits inside the
-      // room and every straight path to it crosses the wall —
-      // that is a deflection (around the open front), not a ray
-      if (reachable(nextAz, nextPol, r)) {
+      const r = approachR(rT);
+      if (viewClear(target, nextAz, nextPol, r, blockers, subject) && reachable(nextAz, nextPol, r)) {
         state.render = { az: nextAz, pol: nextPol, r };
         state.deflectMode = 'ray';
         return;
@@ -752,18 +817,40 @@ function solveIndoorRender(state, target, desired, floorDist, blockers, dt) {
     }
   }
   // deflection: the desired direction (or the arc to it) cannot
-  // hold the floor distance. Travel a searched safe path.
-  const cand = searchDeflection(target, prev, desired, floorDist, blockers, prevPos);
+  // hold the radius floor with the subject visible. Search a
+  // direction that can; only when none exists does the radius
+  // give way (relaxed search maximizes the achievable radius).
+  // The search is cached on the desired state: at a settle the
+  // desired spherical stops moving and the same candidate is
+  // re-verified instead of re-searched every frame.
+  const cacheKey = [desired.az, desired.pol, desired.r, target.x, target.y, target.z, floorR, subject ? 1 : 0]
+    .map((v) => v.toFixed(3)).join(',');
+  let cand = null;
+  const cached = state._deflectCache;
+  if (cached && cached.key === cacheKey && cached.cand
+    && viewClear(target, cached.cand.az, cached.cand.pol, cached.cand.r, blockers, subject)
+    && reachable(cached.cand.az, cached.cand.pol, cached.cand.r)) {
+    cand = cached.cand;
+  } else {
+    cand = searchDeflection(target, prev, desired, floorR, blockers, prevPos, subject)
+      ?? searchDeflection(target, prev, desired, floorR, blockers, prevPos, subject, true);
+    state._deflectCache = { key: cacheKey, cand };
+  }
   if (!cand) {
-    // no direction allows the floor (target sealed in a pocket):
-    // rise to the top and sit at the best cap there; the push-out
-    // backstop keeps the camera out of geometry meanwhile
+    // no direction holds even the gesture floor with a clear
+    // subject segment (target sealed in a pocket): rise to the
+    // top at the best cap there; the push-out backstop keeps the
+    // camera out of geometry meanwhile
     const a = allowedDistance(target, dirFromSpherical(prev.az, GLOBAL_LIMITS.minPolar, {}), blockers);
     state.render = { az: prev.az, pol: GLOBAL_LIMITS.minPolar, r: Math.max(0.35, Math.min(desired.r, a.cap)) };
     state.deflectMode = 'emergency';
     return;
   }
-  const safePol = safeSweepPolar(target, prev, cand, floorDist, blockers);
+  const jumpToCand = () => {
+    state.render = { az: cand.az, pol: cand.pol, r: cand.r };
+    state.deflectMode = 'deflect';
+  };
+  const safePol = safeSweepPolar(target, prev, cand, floorR, blockers, subject);
   let az = prev.az, pol = prev.pol;
   if (safePol !== null && Math.abs(wrapPi(cand.az - prev.az)) > 0.02 && prev.pol > safePol + 0.02) {
     pol = prev.pol + clamp(safePol - prev.pol, -maxStep, maxStep); // rise first
@@ -772,22 +859,13 @@ function solveIndoorRender(state, target, desired, floorDist, blockers, dt) {
     pol = prev.pol + clamp(cand.pol - prev.pol, -maxStep, maxStep);
   }
   const a = allowedDistance(target, dirFromSpherical(az, pol, {}), blockers);
-  if (!a.valid || a.cap < floorDist) {
-    // the stepped direction cannot hold the floor either (the
-    // target translated into a tighter pocket): go straight to
-    // the candidate, whose endpoint the search verified is
-    // reachable in a straight line from here
-    state.render = { az: cand.az, pol: cand.pol, r: Math.min(desired.r, cand.cap) };
-    state.deflectMode = 'deflect';
-    return;
-  }
-  const rT = Math.max(floorDist, Math.min(desired.r, a.cap));
-  const r = approachR(rT);
-  if (!reachable(az, pol, r)) {
-    // the stepped endpoint is behind a wall corner from here;
-    // the candidate's endpoint is reachable by construction
-    state.render = { az: cand.az, pol: cand.pol, r: Math.min(desired.r, cand.cap) };
-    state.deflectMode = 'deflect';
+  if (!a.valid || a.cap < GESTURE_FLOOR) { jumpToCand(); return; }
+  const r = approachR(Math.min(desired.r, a.cap));
+  if (!viewClear(target, az, pol, r, blockers, subject) || !reachable(az, pol, r)) {
+    // the stepped endpoint loses the subject or sits behind a
+    // wall corner from here; the candidate's endpoint is
+    // reachable and visible by construction
+    jumpToCand();
     return;
   }
   state.render = { az, pol, r };
@@ -816,7 +894,16 @@ function solveOutdoorRender(state, target, desired, floorDist, subject) {
   let mode = pol !== desired.pol || r !== desired.r ? 'crest' : 'open';
   const dir = dirFromSpherical(az, pol, {});
   const cross = segmentBlockerDist(target, dir, r);
-  if (subject && cross !== Infinity) {
+  // round 6: visibility is scored on the subject's extent, not
+  // the target point alone (the Follow partition-header
+  // occlusion) — but only for a real subject (following, or the
+  // Shops framing). A room-centre preset target has no body
+  // below it; extent segments from inside the furniture would
+  // fail every candidate and collapse the radius to the stop
+  // fallback (Library preset, round-6 harness).
+  const extent = !!state.subjectVisible || shopsEngaged(target);
+  const allBlockers = BUILDINGS.flatMap((b) => b.blockers);
+  if (subject && !viewClear(target, az, pol, r, allBlockers, extent)) {
     // the subject must stay visible: search the full circle for a
     // direction whose sightline clears geometry and terrain —
     // through the dollhouse open front, over the roofline, around
@@ -828,7 +915,7 @@ function solveOutdoorRender(state, target, desired, floorDist, subject) {
       for (const cpol0 of polars) {
         const solved = terrainSolve(caz, cpol0, desired.r);
         if (!solved.ok) continue;
-        if (segmentBlockerDist(target, dirFromSpherical(caz, solved.pol, {}), solved.r) !== Infinity) continue;
+        if (!viewClear(target, caz, solved.pol, solved.r, allBlockers, extent)) continue;
         const score = Math.abs(wrapPi(caz - desired.az)) * 2 + Math.abs(solved.pol - desired.pol)
           + (desired.r - solved.r) * 0.01;
         if (!best || score < best.score) best = { az: caz, pol: solved.pol, r: solved.r, score };
@@ -914,8 +1001,15 @@ function updateRender(state, dt) {
       // Walk the arc in substeps instead of chord-cutting: each
       // substep caps its radius by the ray cap at its own
       // direction, so the camera slides along the wall it orbits
-      // past. A chord binary search crawled at 5fps and wedged
-      // the Follow orbit (rendered azimuth swept 3.6 of 6.3 rad).
+      // past. Round 6: when a substep's cap drops below the
+      // radius floor, the walk raises polar (over the partition
+      // top) instead of breaking — breaking at the wall sector
+      // every frame pinned the render azimuth while the goal
+      // moved on (live Follow settle 3). The walk holds only
+      // when no polar at that azimuth keeps the subject visible.
+      const transitBlockers = building ? building.blockers : BUILDINGS.flatMap((b) => b.blockers);
+      const transitSubject = !!state.subjectVisible || shopsEngaged(cur.target);
+      const floorR = building ? radiusFloor(state, desired.r) : floorDist;
       const capAt = (az, pol) => {
         const d = dirFromSpherical(az, pol, {});
         if (building) {
@@ -925,37 +1019,59 @@ function updateRender(state, dt) {
         const cross = segmentBlockerDist(cur.target, d, desired.r);
         return cross === Infinity ? Infinity : cross - INDOOR_MARGIN;
       };
+      const segClearFrom = (from, pos) => {
+        const dx = pos.x - from.x, dy = pos.y - from.y, dz = pos.z - from.z;
+        const dist = Math.hypot(dx, dy, dz);
+        if (dist < 1e-9) return true;
+        const dd = { x: dx / dist, y: dy / dist, z: dz / dist };
+        for (const b of BUILDINGS) {
+          for (const box of b.blockers) {
+            const iv = rayInterval(from, dd, box, 0.02);
+            if (iv && iv[0] < dist && iv[1] > 0) return false;
+          }
+        }
+        return true;
+      };
+      const posOf = (az, pol, r) => {
+        const d = dirFromSpherical(az, pol, {});
+        return { x: cur.target.x + d.x * r, y: cur.target.y + d.y * r, z: cur.target.z + d.z * r };
+      };
       const dAz = wrapPi(cand.az - prevRender.az);
       const dPol = cand.pol - prevRender.pol;
-      const substeps = Math.max(1, Math.ceil(Math.max(Math.abs(dAz), Math.abs(dPol)) / 0.12));
+      const substeps = Math.max(1, Math.ceil(Math.max(Math.abs(dAz), Math.abs(dPol)) / 0.1));
       let good = { az: prevRender.az, pol: prevRender.pol, r: prevRender.r };
       let goodPos = posAt(0).pos;
       for (let i = 1; i <= substeps; i++) {
         const f = i / substeps;
         const az = prevRender.az + dAz * f;
-        const pol = prevRender.pol + dPol * f;
-        const cap = capAt(az, pol);
-        if (cap < floorDist) break; // wall sector: deflection re-routes next frame
-        const r = Math.min(prevRender.r + (cand.r - prevRender.r) * f, cap);
-        const d = dirFromSpherical(az, pol, {});
-        const pos = { x: cur.target.x + d.x * r, y: cur.target.y + d.y * r, z: cur.target.z + d.z * r };
-        const from = state.lastCamPos;
-        const segOk = (() => {
-          const dx = pos.x - from.x, dy = pos.y - from.y, dz = pos.z - from.z;
-          const dist = Math.hypot(dx, dy, dz);
-          if (dist < 1e-9) return true;
-          const dd = { x: dx / dist, y: dy / dist, z: dz / dist };
-          for (const b of BUILDINGS) {
-            for (const box of b.blockers) {
-              const iv = rayInterval(from, dd, box, 0.02);
-              if (iv && iv[0] < dist && iv[1] > 0) return false;
+        const polT = prevRender.pol + dPol * f;
+        const rT = prevRender.r + (cand.r - prevRender.r) * f;
+        // try the arc polar, then raised polars (over the wall),
+        // then a transient shrink to the cap; take the first that
+        // keeps the subject visible and the path clear
+        let chosen = null;
+        for (let pol = polT; pol >= GLOBAL_LIMITS.minPolar - 1e-9 && !chosen; pol -= 0.08) {
+          const cap = capAt(az, pol);
+          if (cap < floorR) continue;
+          const r = Math.min(rT, cap);
+          const pos = posOf(az, pol, r);
+          if (viewClear(cur.target, az, pol, r, transitBlockers, transitSubject) && segClearFrom(goodPos, pos)) {
+            chosen = { az, pol, r, pos };
+          }
+        }
+        if (!chosen) {
+          const cap = capAt(az, polT);
+          if (cap >= GESTURE_FLOOR) {
+            const r = Math.min(rT, cap);
+            const pos = posOf(az, polT, r);
+            if (viewClear(cur.target, az, polT, r, transitBlockers, transitSubject) && segClearFrom(goodPos, pos)) {
+              chosen = { az, pol: polT, r, pos };
             }
           }
-          return true;
-        })();
-        if (!segOk) break;
-        good = { az, pol, r };
-        goodPos = pos;
+        }
+        if (!chosen) break; // wall sector with no visible route: hold; the solve re-routes next frame
+        good = { az: chosen.az, pol: chosen.pol, r: chosen.r };
+        goodPos = chosen.pos;
       }
       // the walked arc is the path; the harness checks the straight
       // segment between frames, so the endpoint must also clear it
@@ -963,15 +1079,22 @@ function updateRender(state, dt) {
         state.render = good;
       } else {
         // fall back to the largest straight-line fraction that
-        // clears the transit and still holds the floor distance
+        // clears the transit, holds the gesture floor, AND keeps
+        // the subject visible at a radius the sightline cap
+        // allows (the uncapped interpolation settled beyond the
+        // library corner in the R5 batched-drag scenario)
         let lo = 0, hi = 1;
         for (let i = 0; i < 12; i++) {
           const mid = (lo + hi) / 2;
           const at = posAt(mid);
-          if (transitClear(at.pos) && capAt(at.az, at.pol) >= floorDist) lo = mid; else hi = mid;
+          const capF = capAt(at.az, at.pol);
+          const rF = Math.min(at.r, capF);
+          const posF = posOf(at.az, at.pol, rF);
+          if (transitClear(posF) && capF >= GESTURE_FLOOR
+            && viewClear(cur.target, at.az, at.pol, rF, transitBlockers, transitSubject)) lo = mid; else hi = mid;
         }
         const at = posAt(lo);
-        state.render = { az: at.az, pol: at.pol, r: at.r };
+        state.render = { az: at.az, pol: at.pol, r: Math.min(at.r, capAt(at.az, at.pol)) };
       }
       state.deflectMode = 'transit';
     }
@@ -1135,6 +1258,18 @@ export function cameraDiagnostics(state, dt = 0) {
     crestClear,
     crestGround: st.crestGround,
     subjectVisible: !!state.subjectVisible,
+    // round 6: does the subject's whole extent (not just the
+    // target point) have a clear segment to the camera, and what
+    // radius floor is the solve holding?
+    segClear: (() => {
+      const all = BUILDINGS.flatMap((b) => b.blockers);
+      for (const box of all) if (boxDistance(pos, box) < 0.3) return false;
+      for (const p of subjectPoints(t, !!state.subjectVisible)) {
+        if (!segmentClearFrom(p, pos, all)) return false;
+      }
+      return true;
+    })(),
+    floorR: radiusFloor(state, state.cur.radius),
     settled: settled(state),
     dt,
   };
@@ -1224,13 +1359,49 @@ function stepOnce(state, dt, opts, events) {
   }
 
   if (opts.followTarget) dampVecInto(goal.target, opts.followTarget, LAMBDA.follow, dt);
-  if (opts.idleRotate) goal.azimuth += IDLE_ROTATE_RATE * dt;
+  // Overview idle drift is a deliberate slow orbit, but only in an
+  // open settle: in a crest/deflection settle it read live as
+  // endless azimuth creep with settled stuck false (2026-12-17)
+  if (opts.idleRotate && (state.deflectMode === 'open' || state.deflectMode === 'none' || !state.deflectMode)) {
+    goal.azimuth += IDLE_ROTATE_RATE * dt;
+  }
   clampSpherical(state, goal);
 
   cur.azimuth = nearBranch(cur.azimuth, goal.azimuth);
-  cur.azimuth = damp(cur.azimuth, goal.azimuth, LAMBDA.rotate, dt);
-  cur.polar = damp(cur.polar, goal.polar, LAMBDA.rotate, dt);
+  // near rest, damp harder so the exponential tail cannot creep:
+  // with the plain rate the azimuth gap needed ~2.3s to fall under
+  // the settled epsilon after a hard fling
+  const vMag = Math.max(Math.abs(state.vel.azimuth), Math.abs(state.vel.polar),
+    Math.hypot(state.vel.pan.x, state.vel.pan.y, state.vel.pan.z));
+  const lamR = vMag < 0.1 ? 10 : LAMBDA.rotate;
+  cur.azimuth = damp(cur.azimuth, goal.azimuth, lamR, dt);
+  cur.polar = damp(cur.polar, goal.polar, lamR, dt);
   cur.radius = Math.exp(damp(Math.log(cur.radius), Math.log(goal.radius), LAMBDA.zoom, dt));
   dampVecInto(cur.target, goal.target, LAMBDA.pan, dt);
   clampSpherical(state, cur, false);
+  // settle snap: within epsilon of the goal with the fling spent,
+  // land exactly on it (advancing the goal by the inertia travel
+  // still owed) so the rendered state reaches a fixed point
+  // instead of creeping asymptotically — settled within ~2s of
+  // input ending, render azimuth drift zero thereafter
+  const azGap = Math.abs(wrapPi(goal.azimuth - cur.azimuth));
+  const polGap = Math.abs(goal.polar - cur.polar);
+  const rGap = Math.abs(Math.log(goal.radius / cur.radius));
+  const tGap = Math.hypot(goal.target.x - cur.target.x, goal.target.y - cur.target.y, goal.target.z - cur.target.z);
+  if (azGap < 0.004 && polGap < 0.004 && rGap < 0.004 && tGap < 0.02 && vMag < 0.03 && !state.dragging) {
+    goal.azimuth += state.vel.azimuth / LAMBDA.inertia;
+    goal.polar += state.vel.polar / LAMBDA.inertia;
+    goal.target.x += state.vel.pan.x / LAMBDA.inertia;
+    goal.target.y += state.vel.pan.y / LAMBDA.inertia;
+    goal.target.z += state.vel.pan.z / LAMBDA.inertia;
+    clampSpherical(state, goal);
+    cur.azimuth = nearBranch(goal.azimuth, cur.azimuth);
+    cur.polar = goal.polar;
+    cur.radius = goal.radius;
+    cur.target.x = goal.target.x;
+    cur.target.y = goal.target.y;
+    cur.target.z = goal.target.z;
+    state.vel = { azimuth: 0, polar: 0, pan: { x: 0, y: 0, z: 0 } };
+    state.velSamples = [];
+  }
 }

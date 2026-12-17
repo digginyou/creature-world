@@ -801,3 +801,121 @@ for (const dt of DTS) {
     sim.assertClean(`Overview R5 ${tag}`);
   });
 }
+
+// ---- round 6: the live Follow-360 failures (2026-12-17) -----------
+// Round 5 passed Home/Library/Shops live but Follow 360 around a
+// sleeping Button still failed, with ?debugcam evidence:
+//   settle 2: dist 17.80, deflect (1.606,-0.151), settled — Button
+//     hidden behind the partition (only the zzz bubble visible):
+//     the segment to the target POINT cleared the partition
+//     header, the segment to his body below it did not.
+//   settle 3: render pinned at az 5.453 while goal az advanced to
+//     5.642 — the transit walk broke at the wall sector each frame.
+//   settle 4: dist 1.92 (collapsed from userR 17.80), black — the
+//     ray cap shrank into the bed pocket instead of deflecting.
+// This scenario is that exact setup: static bed target, goal
+// radius 17.80, four full-width drags. Per frame: subject-extent
+// segments clear, camera >=0.3 outside every blocker, dist >=1.6.
+// At settle: dist >= 17.8*0.9 (direction deflects, radius holds),
+// subject visible, and the rendered azimuth keeps travelling
+// (no pinning) while the goal azimuth sweeps the full circle.
+
+function boxDistance(p, b) {
+  const dx = Math.max(b.x0 - p.x, 0, p.x - b.x1);
+  const dy = Math.max(b.y0 - p.y, 0, p.y - b.y1);
+  const dz = Math.max(b.z0 - p.z, 0, p.z - b.z1);
+  return Math.hypot(dx, dy, dz);
+}
+
+for (const dt of DTS) {
+  const tag = `dt=1/${Math.round(1 / dt)}`;
+  test(`R6 Follow 360 in bed (${tag}): radius holds, subject visible, no pinning`, () => {
+    const sim = makeLiveSim('home', dt, { subject: true });
+    const BED = { x: -6.45, y: 1.71, z: -6.08 };
+    sim.setOpts({ followTarget: BED, subjectVisible: true });
+    assert.ok(Math.abs(sim.state.goal.radius - 17.8) < 0.05, `goal radius ${sim.state.goal.radius.toFixed(2)} (want 17.80)`);
+    const extra = [];
+    const extraCheck = (label) => {
+      const pos = orbit.cameraPosition(sim.state, {});
+      const t = sim.state.cur.target;
+      const base = { x: t.x, y: Math.max(0.35, t.y - 0.85), z: t.z };
+      const hitB = segmentBlocker(base, pos);
+      if (hitB && extra.length < 10) extra.push(`${label}: body segment crosses ${hitB.building} blocker at ${hitB.at.toFixed(2)} of ${hitB.dist.toFixed(2)} cam=(${pos.x.toFixed(2)},${pos.y.toFixed(2)},${pos.z.toFixed(2)})`);
+      for (const b of BUILDINGS) {
+        for (const box of b.blockers) {
+          const d = boxDistance(pos, box);
+          if (d < 0.3 && extra.length < 10) extra.push(`${label}: camera ${d.toFixed(3)} from ${b.id} blocker (<0.3) cam=(${pos.x.toFixed(2)},${pos.y.toFixed(2)},${pos.z.toFixed(2)})`);
+        }
+      }
+    };
+    const frameX = (label) => { sim.frame(label); extraCheck(label); };
+    const framesX = (label, n) => { for (let i = 0; i < n; i++) frameX(label); };
+    let swept = 0, lastAz = sim.renderedAzimuth();
+    const track = () => {
+      const az = sim.renderedAzimuth();
+      swept += Math.abs(Math.atan2(Math.sin(az - lastAz), Math.cos(az - lastAz)));
+      lastAz = az;
+    };
+    framesX('r6 follow settle', Math.round(2 / dt));
+    for (let k = 1; k <= 4; k++) {
+      sim.down(10, 422);
+      for (let i = 1; i <= 10; i++) {
+        sim.move(10 + (370 * i) / 10, 422, 1, { frameAfter: false });
+        frameX(`r6 drag ${k}`);
+        track();
+      }
+      sim.up(380, 422);
+      framesX(`r6 settle ${k}`, Math.round(4 / dt));
+      track();
+      const pos = orbit.cameraPosition(sim.state, {});
+      const t = sim.state.cur.target;
+      const dist = Math.hypot(pos.x - t.x, pos.y - t.y, pos.z - t.z);
+      assert.ok(dist >= 17.8 * 0.9 - 0.05,
+        `settle ${k}: dist ${dist.toFixed(2)} collapsed below 16.02 (userR 17.80) mode=${sim.state.deflectMode} cam=(${pos.x.toFixed(2)},${pos.y.toFixed(2)},${pos.z.toFixed(2)})`);
+      const base = { x: t.x, y: Math.max(0.35, t.y - 0.85), z: t.z };
+      assert.equal(segmentBlocker(t, pos), null, `settle ${k}: target segment blocked`);
+      assert.equal(segmentBlocker(base, pos), null, `settle ${k}: body segment blocked — Button hidden`);
+      const ndc = project(sim.state, t);
+      assert.ok(Math.abs(ndc.x) <= 0.7 && Math.abs(ndc.y) <= 0.7 && ndc.z > 0,
+        `settle ${k}: target projects to (${ndc.x.toFixed(2)},${ndc.y.toFixed(2)})`);
+      const renderAz = sim.renderedAzimuth();
+      const goalGap = Math.abs(Math.atan2(Math.sin(renderAz - sim.state.goal.azimuth), Math.cos(renderAz - sim.state.goal.azimuth)));
+      assert.ok(goalGap <= 0.35 || (dist >= 17.8 * 0.9 - 0.05 && !segmentBlocker(base, pos)),
+        `settle ${k}: render azimuth ${goalGap.toFixed(2)} rad from goal with no clear subject segment`);
+    }
+    assert.ok(swept >= 2.2, `rendered azimuth swept ${swept.toFixed(2)} rad (<2.2) — render pinned`);
+    assert.equal(extra.length, 0, `R6 extra checks ${tag}:\n${extra.join('\n')}`);
+    sim.assertClean(`R6 Follow 360 bed ${tag}`);
+  });
+
+  // Live pass 1 (2026-12-17): at Overview dist 180 after a horizon
+  // fling the settled flag stayed false for minutes — azimuth
+  // creep in a crest-deflected settle. The rendered state must
+  // reach settled within ~2s of input ending and then hold still.
+  test(`R6 Overview horizon fling (${tag}): settled within 2s, no azimuth creep`, () => {
+    for (const idle of [false, true]) {
+      const sim = makeLiveSim('overview', dt, { subject: false });
+      if (idle) sim.setOpts({ idleRotate: true });
+      for (let i = 0; i < 30; i++) sim.wheel(100, W / 2, 700);
+      sim.settle('r6 overview zoom', 2);
+      sim.drag(10, 1400 / 2, 380, 60, 10); // horizon fling with azimuth
+      let settledAt = null;
+      const total = Math.round(7 / dt);
+      const azSamples = [];
+      for (let i = 0; i < total; i++) {
+        sim.frame('r6 overview settle watch');
+        const t = (i + 1) * dt;
+        if (settledAt === null && orbit.settled(sim.state)) settledAt = t;
+        if (settledAt !== null) azSamples.push(sim.renderedAzimuth());
+      }
+      assert.ok(settledAt !== null && settledAt <= 2,
+        `idle=${idle}: settled at ${settledAt === null ? 'never' : settledAt.toFixed(2) + 's'} (>2s) mode=${sim.state.deflectMode}`);
+      let drift = 0;
+      for (let i = 1; i < azSamples.length; i++) {
+        drift = Math.max(drift, Math.abs(Math.atan2(Math.sin(azSamples[i] - azSamples[0]), Math.cos(azSamples[i] - azSamples[0]))));
+      }
+      assert.ok(drift < 0.001, `idle=${idle}: render azimuth drifted ${drift.toFixed(5)} rad after settling (>=0.001)`);
+      sim.assertClean(`R6 Overview creep idle=${idle} ${tag}`);
+    }
+  });
+}
