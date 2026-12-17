@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as orbit from '../site/js/orbit.js';
 import { groundHeight } from '../site/js/terrain.js';
+import { BUILDINGS } from '../site/js/interiors.js';
 
 // The camera is a damped orbit in the drei style: inputs move a
 // goal, the rendered state eases after it, flings carry velocity,
@@ -136,7 +137,11 @@ test('pan clamps the target to the world bounds', () => {
   assert.equal(s.goal.target.y, B.maxY);
   orbit.panByPixels(s, 100000, -100000, 900, FOV, 0);
   assert.equal(s.goal.target.x, B.minX);
-  assert.equal(s.goal.target.y, B.minY);
+  // the target rides on the terrain surface: panned into the
+  // western hills it lifts to the ground there instead of sitting
+  // at y=0 under the slope (camera round 3), still inside bounds
+  assert.ok(s.goal.target.y >= B.minY && s.goal.target.y <= B.maxY, `y ${s.goal.target.y} in bounds`);
+  assert.ok(s.goal.target.y >= groundHeight(s.goal.target.x, s.goal.target.z) - 0.05, 'target not under terrain');
   run(s, 3);
   assert.ok(s.cur.target.x >= B.minX && s.cur.target.x <= B.maxX);
   assert.ok(s.cur.target.z >= B.minZ && s.cur.target.z <= B.maxZ);
@@ -374,9 +379,39 @@ test('orbiting at zoom extremes slides along the hills, never under them', () =>
 });
 
 test('orbiting an indoor target keeps the camera inside the cottage shell', () => {
-  const H = orbit.HOUSE;
-  const inside = (cam) => cam.x >= H.camMinX - 1e-9 && cam.x <= H.camMaxX + 1e-9
-    && cam.z >= H.camMinZ - 1e-9 && cam.y >= H.camMinY - 1e-9 && cam.y <= H.camMaxY + 1e-9;
+  // Round 3 replaced round 2's shell box with a ray clamp against
+  // the real geometry (interiors.js): the invariant is now that
+  // the camera never sits inside solid geometry and its sightline
+  // to the target never crosses a wall or partition — sliding
+  // along walls, through doorways, and out the open dollhouse
+  // front are all fine. (The box bounds failed live: the box edge
+  // runs through the bookcase and cabinet.)
+  const cottage = BUILDINGS.find((b) => b.id === 'cottage');
+  const target = { x: -7, y: 1, z: -4 };
+  const perch = (box) => target.x >= box.x0 - 0.1 && target.x <= box.x1 + 0.1
+    && target.z >= box.z0 - 0.1 && target.z <= box.z1 + 0.1
+    && target.y >= box.y0 - 0.1 && target.y <= box.y1 + 0.45;
+  const segCross = (cam, box) => {
+    const d = { x: cam.x - target.x, y: cam.y - target.y, z: cam.z - target.z };
+    const dist = Math.hypot(d.x, d.y, d.z);
+    d.x /= dist; d.y /= dist; d.z /= dist;
+    let t0 = -Infinity, t1 = Infinity;
+    for (const [o, dc, lo, hi] of [[target.x, d.x, box.x0, box.x1], [target.y, d.y, box.y0, box.y1], [target.z, d.z, box.z0, box.z1]]) {
+      if (Math.abs(dc) < 1e-12) { if (o < lo || o > hi) return false; } else {
+        let ta = (lo - o) / dc, tb = (hi - o) / dc;
+        if (ta > tb) [ta, tb] = [tb, ta];
+        t0 = Math.max(t0, ta); t1 = Math.min(t1, tb);
+        if (t0 > t1) return false;
+      }
+    }
+    return t0 > 0.25 && t0 < dist - 0.02;
+  };
+  const inside = (cam) => cottage.blockers.every((box) => {
+    const inBox = cam.x > box.x0 - 0.05 && cam.x < box.x1 + 0.05
+      && cam.y > box.y0 - 0.05 && cam.y < box.y1 + 0.05
+      && cam.z > box.z0 - 0.05 && cam.z < box.z1 + 0.05;
+    return !inBox && (perch(box) || !segCross(cam, box));
+  });
   // Follow distance around a target deep in the house: a full turn
   // at several polars never puts the camera behind a real wall
   for (const polar of [0.3, 1.0, 1.45, orbit.GLOBAL_LIMITS.maxPolar]) {

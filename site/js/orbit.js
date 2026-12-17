@@ -11,6 +11,7 @@
 // (the workbench cone) are written in this convention.
 
 import { groundHeight } from './terrain.js';
+import { BUILDINGS, buildingAt } from './interiors.js';
 
 const TAU = Math.PI * 2;
 
@@ -19,12 +20,11 @@ const TAU = Math.PI * 2;
 // under them sees a black void with no way back
 export const CAMERA_MARGIN = 0.35;
 
-// the cottage shell (house.js): floor x -14.1..0.1, z -8.1..0.05,
-// walls 5.2 tall on the back, west and east; the south face is the
-// open dollhouse front. While the target is inside and the camera
-// is at room distance, the camera slides along those walls instead
-// of passing through them; the clamp fades out with distance so
-// the Overview (whose target also sits in the footprint) is free
+// the cottage shell numbers round 2 clamped to; kept because the
+// orbit tests still state the shell invariant in these terms. The
+// clamp itself now works on the ray against interiors.js boxes
+// (see clampCameraPosition), whose margins keep the camera inside
+// these bounds while the target is indoors
 export const HOUSE = {
   minX: -14.1, maxX: 0.1, minZ: -8.1, maxZ: 0.1, topY: 5.2,
   camMinX: -13.65, camMaxX: -0.5, camMinZ: -7.65, camMinY: 0.3, camMaxY: 4.85,
@@ -125,33 +125,54 @@ function clampSpherical(state, s, applyFence = true) {
     s.azimuth = clamp(nearBranch(s.azimuth, (L.minAz + L.maxAz) / 2), L.minAz, L.maxAz);
   }
   clampTarget(s.target);
-  // the camera itself never dips under the terrain beneath it:
-  // polar gives way first (a view may look slightly up, like the
-  // shelves, as long as the camera stays above the ground), so
-  // orbiting at any distance slides the camera along the hills
-  // instead of under them. The terrain under the camera moves as
-  // polar changes, so settle it over a few passes; if even a
-  // top-down camera would sit in a hill (target panned into one at
-  // ground level), the target lifts instead
-  for (let i = 0; i < 3; i++) {
+  // a target panned into a hillside rides on the surface, not under it
+  const gT = groundHeight(s.target.x, s.target.z);
+  if (s.target.y < gT - 0.05) s.target.y = gT + 0.1;
+  // The camera never dips under the terrain beneath it — and the
+  // sightline to the target never runs through a hillside either.
+  // Keeping only the camera point above ground (round 2) still
+  // settled polar descents behind crests: the camera sat legally
+  // 0.35 above its own slope while the slope between it and the
+  // target rose through the view ray, filling the screen with
+  // black hillside. So polar gives way until the whole segment
+  // clears the terrain (clearance tapers toward the target, whose
+  // own height is the floor there); if even a top-down camera
+  // cannot clear it, the target lifts the rest. Orbiting at any
+  // distance slides the camera along the hills instead of behind
+  // them, and the camera xz moves as polar changes, so settle it
+  // over a few passes.
+  for (let iter = 0; iter < 4; iter++) {
     const sp = Math.sin(s.polar);
     const cx = s.target.x + s.radius * sp * Math.sin(s.azimuth);
     const cz = s.target.z + s.radius * sp * Math.cos(s.azimuth);
     const cy = s.target.y + s.radius * Math.cos(s.polar);
-    const floorY = groundHeight(cx, cz) + CAMERA_MARGIN;
-    if (cy >= floorY) break;
-    const needed = (floorY - s.target.y) / s.radius;
-    if (needed >= 1) { s.target.y += floorY - cy; break; }
-    s.polar = Math.max(L.minPolar, Math.acos(clamp(needed, -1, 1)));
+    const horiz = Math.hypot(cx - s.target.x, cz - s.target.z);
+    const N = clamp(Math.ceil(horiz / 2), 16, 80);
+    let cyReq = groundHeight(cx, cz) + CAMERA_MARGIN;
+    for (let i = 0; i <= N; i++) {
+      const f = 0.03 + (0.97 * i) / N;
+      const g = groundHeight(
+        s.target.x + (cx - s.target.x) * f,
+        s.target.z + (cz - s.target.z) * f,
+      );
+      const req = s.target.y + (g + 0.13 + 0.24 * f - s.target.y) / f;
+      if (req > cyReq) cyReq = req;
+    }
+    if (cy >= cyReq - 1e-4) break;
+    const need = (cyReq - s.target.y) / s.radius;
+    if (need >= 1) { s.target.y += cyReq - cy; continue; }
+    const np = Math.acos(clamp(need, -1, 1));
+    if (np < L.minPolar) {
+      s.polar = L.minPolar;
+      const cy2 = s.target.y + s.radius * Math.cos(s.polar);
+      if (cy2 < cyReq) s.target.y += cyReq - cy2;
+      break;
+    }
+    s.polar = np;
   }
-  // polar ran out of room (a fence floor): lift the target the rest
-  const sp = Math.sin(s.polar);
-  const cy = s.target.y + s.radius * Math.cos(s.polar);
-  const floorY = groundHeight(
-    s.target.x + s.radius * sp * Math.sin(s.azimuth),
-    s.target.z + s.radius * sp * Math.cos(s.azimuth),
-  ) + CAMERA_MARGIN;
-  if (cy < floorY) s.target.y += floorY - cy;
+  // the lift never takes the target out of its world bounds; the
+  // rendered camera's own sightline backstop covers the rest
+  if (s.target.y > TARGET_BOUNDS.maxY) s.target.y = TARGET_BOUNDS.maxY;
 }
 
 export function setFence(state, fence) {
@@ -306,31 +327,215 @@ export function endDrag(state, idleMs) {
   if (idleMs > 80) state.vel = { azimuth: 0, polar: 0, pan: { x: 0, y: 0, z: 0 } };
 }
 
-// the last word on where the rendered camera may sit: inside the
-// cottage shell while the target is indoors at room distance (the
-// camera slides along the walls, out through the open dollhouse
-// front, and back in — never behind a real wall), and always above
-// the terrain. The shell clamp blends in with the target's depth
-// inside the house and out with distance, so flights and Follow
-// crossing the doorway never pop
-export function clampCameraPosition(pos, target, radius) {
-  const depth = Math.min(
-    target.x - HOUSE.minX, HOUSE.maxX - target.x,
-    target.z - HOUSE.minZ, HOUSE.maxZ - target.z,
-  );
-  if (depth > 0 && target.y <= HOUSE.topY) {
-    const byDepth = clamp(depth, 0, 1);
-    const byRadius = radius <= HOUSE.fullRadius ? 1
-      : radius >= HOUSE.fadeRadius ? 0
-        : (HOUSE.fadeRadius - radius) / (HOUSE.fadeRadius - HOUSE.fullRadius);
-    const blend = byDepth * byRadius;
-    if (blend > 0) {
-      pos.x += (clamp(pos.x, HOUSE.camMinX, HOUSE.camMaxX) - pos.x) * blend;
-      pos.y += (clamp(pos.y, HOUSE.camMinY, HOUSE.camMaxY) - pos.y) * blend;
-      pos.z += (Math.max(pos.z, HOUSE.camMinZ) - pos.z) * blend;
+// ---- indoor collision -------------------------------------------
+// Round 2 slid the camera along the cottage's outer box; live, that
+// still failed: the box edge runs through the side bookcase and
+// the cabinet, partitions cross the box, and the public library
+// had no shell at all — orbits ended inside walls and furniture,
+// or outside the building looking at its back. The clamp now works
+// on the ray from the target to the camera: the camera stops
+// INDOOR_MARGIN short of the first solid box (interiors.js) the
+// ray would cross, so it slides along real walls, passes through
+// real doorways and out the open dollhouse fronts, and can never
+// sit on the far side of a partition from its target. A blocker
+// the target itself sits in (the bed, the cabinet, the bench) is
+// exited, not crossed into. Engagement blends in with the
+// target's depth inside the building and out with distance, so
+// flights and Follow crossing a doorway never pop, and the
+// Overview (target in the footprint, camera far out) stays free.
+
+const INDOOR_MARGIN = 0.4; // camera keeps this far from solid geometry
+const BAND_MARGIN = 0.12; // never inside geometry plus this, blend or not
+const MIN_CAM_DIST = 0.35; // closest the clamp lets the camera sit to its target
+
+const inBox = (p, b) => p.x >= b.x0 && p.x <= b.x1 && p.y >= b.y0 && p.y <= b.y1 && p.z >= b.z0 && p.z <= b.z1;
+
+// slab ray/box interval along a unit direction; null when missed.
+// Also reports the entry axis, so margins can be measured
+// perpendicular to the face the ray actually enters
+function rayInterval(o, d, b, expand) {
+  let t0 = -Infinity, t1 = Infinity, axis = null;
+  const axes = [
+    ['x', o.x, d.x, b.x0 - expand, b.x1 + expand],
+    ['y', o.y, d.y, b.y0 - expand, b.y1 + expand],
+    ['z', o.z, d.z, b.z0 - expand, b.z1 + expand],
+  ];
+  for (const [name, oc, dc, lo, hi] of axes) {
+    if (Math.abs(dc) < 1e-12) {
+      if (oc < lo || oc > hi) return null;
+    } else {
+      let ta = (lo - oc) / dc, tb = (hi - oc) / dc;
+      if (ta > tb) { const t = ta; ta = tb; tb = t; }
+      if (ta > t0) { t0 = ta; axis = name; }
+      if (tb < t1) t1 = tb;
+      if (t0 > t1) return null;
     }
   }
-  pos.y = Math.max(pos.y, groundHeight(pos.x, pos.z) + CAMERA_MARGIN);
+  return [t0, t1, axis];
+}
+
+// how far along the ray the camera may sit. A box the target
+// perches in or on (the bed he sleeps in, the chair he reads in,
+// the bench he works at, the cabinet the shelves view aims into)
+// is exited: the camera sits just past its margin face, and boxes
+// whose margin zone ends inside that exit (the stool under the
+// bench ray) don't block. Every other box blocks at its real
+// entry face minus the margin — including when the target stands
+// inside the margin zone near a wall, where the camera stops on
+// the target's side instead of being pushed through.
+function rayClampDistance(target, dir, dist, blockers) {
+  let perchExit = 0;
+  const blocks = [];
+  for (const b of blockers) {
+    const ivE = rayInterval(target, dir, b, INDOOR_MARGIN);
+    if (!ivE || ivE[1] <= 0) continue;
+    if (isPerch(target, b)) { perchExit = Math.max(perchExit, ivE[1]); continue; }
+    const ivU = rayInterval(target, dir, b, 0);
+    if (ivU && ivU[0] > 0) blocks.push(ivU);
+  }
+  let d = Math.max(dist, perchExit);
+  for (const ivU of blocks) {
+    // a wall entry before the perch exit wins: the camera stops at
+    // the wall face and the push-out below finds it a valid spot.
+    // The margin is perpendicular to the entry face: a ray running
+    // nearly parallel to a wall stops further back along itself.
+    if (d > ivU[0]) {
+      const along = INDOOR_MARGIN / Math.max(Math.abs(dir[ivU[2]]), 0.3);
+      d = Math.max(ivU[0] - along, MIN_CAM_DIST);
+    }
+  }
+  return { d, perchExit };
+}
+
+const isPerch = (target, b) => target.x >= b.x0 - 0.1 && target.x <= b.x1 + 0.1
+  && target.z >= b.z0 - 0.1 && target.z <= b.z1 + 0.1
+  && target.y >= b.y0 - 0.1 && target.y <= b.y1 + 0.45;
+
+// final safety, whatever the blend or flight did: the camera never
+// sits inside solid geometry. Push it out through the nearest face
+// that lands outside every box — walls and the furniture against
+// them overlap in margin space, so a blind shallowest-axis push
+// can bounce between two boxes; trying all six faces and keeping
+// the smallest valid move cannot.
+function pushOutOfGeometry(pos, target) {
+  const e = BAND_MARGIN;
+  const visited = new Set();
+  const insideAny = (p) => {
+    for (const b of BUILDINGS) {
+      for (const box of b.blockers) {
+        if (p.x > box.x0 - e && p.x < box.x1 + e
+          && p.y > box.y0 - e && p.y < box.y1 + e
+          && p.z > box.z0 - e && p.z < box.z1 + e) return box;
+      }
+    }
+    return null;
+  };
+  for (let iter = 0; iter < 6; iter++) {
+    const box = insideAny(pos);
+    if (!box) return;
+    const cands = [
+      { axis: 'x', v: box.x0 - e }, { axis: 'x', v: box.x1 + e },
+      { axis: 'y', v: box.y0 - e }, { axis: 'y', v: box.y1 + e },
+      { axis: 'z', v: box.z0 - e }, { axis: 'z', v: box.z1 + e },
+    ].map((c) => {
+      const p = { x: pos.x, y: pos.y, z: pos.z };
+      p[c.axis] = c.v;
+      return { p, disp: Math.abs(c.v - pos[c.axis]) };
+    }).sort((a, b) => a.disp - b.disp);
+    // prefer a face the target can actually see: the segment from
+    // the target to the candidate must cross no solid box (perch
+    // furniture excepted), so the camera never pops through a wall
+    // to the far side when a same-side face exists. A non-crossing
+    // face inside another box's margin still wins over a crossing
+    // exit: the next pass steps out of that box on the same side.
+    const crosses = (p) => {
+      const dd = Math.hypot(p.x - target.x, p.y - target.y, p.z - target.z);
+      if (dd < 1e-6) return false;
+      const dir = { x: (p.x - target.x) / dd, y: (p.y - target.y) / dd, z: (p.z - target.z) / dd };
+      for (const b of BUILDINGS) {
+        for (const bx of b.blockers) {
+          if (isPerch(target, bx)) continue;
+          const iv = rayInterval(target, dir, bx, 0);
+          if (iv && iv[0] > 0.25 && iv[0] < dd - 0.02) return true;
+        }
+      }
+      return false;
+    };
+    const key = (p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`;
+    const fresh = cands.filter((c) => !visited.has(key(c.p)));
+    const pick = fresh.find((c) => !crosses(c.p) && !insideAny(c.p))
+      ?? fresh.find((c) => !crosses(c.p))
+      ?? fresh.find((c) => !insideAny(c.p))
+      ?? fresh[0] ?? cands[0];
+    visited.add(key(pick.p));
+    pos.x = pick.p.x; pos.y = pick.p.y; pos.z = pick.p.z;
+  }
+}
+
+// the last word on where the rendered camera may sit. Indoors, the
+// ray clamp above (blended); everywhere, never inside solid
+// geometry — during a blend or a flight the camera is pushed to
+// the nearer face along its ray rather than dwelling in a wall —
+// and always with a terrain-clear sightline to the target.
+export function clampCameraPosition(pos, target, radius) {
+  const dx = pos.x - target.x, dy = pos.y - target.y, dz = pos.z - target.z;
+  const dist = Math.hypot(dx, dy, dz);
+  if (dist > 1e-6) {
+    const dir = { x: dx / dist, y: dy / dist, z: dz / dist };
+    let d = dist;
+    const hit = buildingAt(target);
+    if (hit) {
+      const byDepth = clamp(hit.depth / 0.6, 0, 1);
+      const byRadius = radius <= 18 ? 1 : radius >= 30 ? 0 : (30 - radius) / 12;
+      const e = byDepth * byRadius;
+      if (e > 0) {
+        const { d: dc } = rayClampDistance(target, dir, dist, hit.building.blockers);
+        d = dist + (dc - dist) * e;
+      }
+      // crossing safety: a partial blend (target near a doorway,
+      // mid-flight) must still never leave the camera across a
+      // solid wall from its target — the blend fades through
+      // openings, not through walls. Faded by radius alone, so a
+      // far-out Overview orbit stays free.
+      if (byRadius > 0) {
+        const { perchExit } = rayClampDistance(target, dir, dist, hit.building.blockers);
+        let dSafe = d;
+        for (const b of hit.building.blockers) {
+          if (isPerch(target, b)) continue;
+          const ivU = rayInterval(target, dir, b, 0);
+          if (ivU && ivU[0] > 0.25 && d > ivU[0]) {
+            dSafe = Math.min(dSafe, Math.max(ivU[0] - 0.02, MIN_CAM_DIST));
+          }
+        }
+        d = d + (Math.min(d, dSafe) - d) * byRadius;
+      }
+    }
+    if (d !== dist) {
+      pos.x = target.x + dir.x * d;
+      pos.y = target.y + dir.y * d;
+      pos.z = target.z + dir.z * d;
+    }
+  }
+  pushOutOfGeometry(pos, target);
+  // terrain sightline backstop: raise the camera until the segment
+  // to the target clears the ground (the spherical clamp normally
+  // settles this first; this covers blended and flight frames)
+  for (let pass = 0; pass < 2; pass++) {
+    const horiz = Math.hypot(pos.x - target.x, pos.z - target.z);
+    const N = clamp(Math.ceil(horiz / 2), 16, 80);
+    let cyReq = groundHeight(pos.x, pos.z) + CAMERA_MARGIN;
+    for (let i = 0; i <= N; i++) {
+      const f = 0.03 + (0.97 * i) / N;
+      const g = groundHeight(
+        target.x + (pos.x - target.x) * f,
+        target.z + (pos.z - target.z) * f,
+      );
+      const req = target.y + (g + 0.13 + 0.24 * f - target.y) / f;
+      if (req > cyReq) cyReq = req;
+    }
+    if (pos.y >= cyReq - 1e-4) break;
+    pos.y = cyReq;
+  }
   return pos;
 }
 
