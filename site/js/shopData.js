@@ -17,9 +17,18 @@ export const SHOP_IDS = Object.keys(SHOPS);
 // it clear of the status card in the corner of the screen.
 export const SIGN_AT = {
   hardware: { x: 0, y: 1.93, z: 2.09 },
-  garden: { x: 0, y: 2.32, z: 1.26 },
+  // the glasshouse sign hangs on the eave, proud of the glass and the
+  // roof slope: mounted flat on the glass it sat half behind the
+  // glowing roof panes and washed out after dark
+  garden: { x: 0, y: 2.5, z: 1.58 },
   books: { x: 0.3, y: 2.18, z: 1.26 },
 };
+// the glasshouse's front geometry, shared with the tests: the glass
+// plane, the eave the roof slopes up from, and the ridge
+export const GLASSHOUSE = { glassZ: 1.2, eaveY: 2.3, ridgeY: 3.12, halfSpan: 1.5 };
+// the roof slope's height above a building-local z on the front slope
+export const roofSlopeY = (z) => GLASSHOUSE.eaveY
+  + ((GLASSHOUSE.halfSpan - z) * (GLASSHOUSE.ridgeY - GLASSHOUSE.eaveY)) / GLASSHOUSE.halfSpan;
 export const signWorld = (id) => {
   const [cx, cz] = SHOPS[id].at;
   const s = SIGN_AT[id];
@@ -38,8 +47,10 @@ export const SIGN_STYLE = {
 };
 // the solid board behind the glasshouse sign, so it reads against dark
 // wood instead of the shop's own glowing glass (offsets from the sign's
-// centre, building-local: dz is toward the glass)
-export const SIGN_BACKING = { w: 2.52, h: 0.56, dz: -0.045, t: 0.03 };
+// centre, building-local: dz is toward the glass). It frames the sign
+// board with a real margin on every side, and its back stands clear of
+// the roof slope's front edge (z = GLASSHOUSE.halfSpan)
+export const SIGN_BACKING = { w: 2.7, h: 0.72, dz: -0.055, t: 0.04 };
 export const signLampWorld = (id) => {
   const [x, y, z] = signWorld(id);
   // the buildings face north, so out in front of the face is -z in world

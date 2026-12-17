@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SPOTS, NODES, EDGES, route } from '../site/js/nav.js';
-import { SHOPS, SHOP_IDS, TRAIL, nearTrail, inShops, inShopView, shopSpotPos, SHOPS_CLEARING, signWorld } from '../site/js/shopData.js';
+import { SHOPS, SHOP_IDS, TRAIL, nearTrail, inShops, inShopView, shopSpotPos, SHOPS_CLEARING, signWorld, SIGN_BACKING } from '../site/js/shopData.js';
 import { GROVE } from '../site/js/growth.js';
 import { mainSpotFor } from '../site/js/poseLogic.js';
 
@@ -157,8 +157,12 @@ test('all three signs clear the status card in the top-left corner', () => {
     for (const id of SHOP_IDS) {
       const c = signWorld(id);
       const pts = [];
-      // the sign board and its trim: 2.42 wide, 0.5 tall overall
-      for (const dx of [-1.21, 1.21]) for (const dy of [-0.25, 0.25]) pts.push(project(eye, VIEW.look, aspect, [c[0] + dx, c[1] + dy, c[2]]));
+      // the sign board and its trim: 2.42 wide, 0.5 tall overall;
+      // the glasshouse sign's backing board is bigger, so it is the
+      // rect that must clear the card
+      const halfW = id === 'garden' ? SIGN_BACKING.w / 2 : 1.21;
+      const halfH = id === 'garden' ? SIGN_BACKING.h / 2 + 0.06 : 0.25;
+      for (const dx of [-halfW, halfW]) for (const dy of [-halfH, halfH]) pts.push(project(eye, VIEW.look, aspect, [c[0] + dx, c[1] + dy, c[2]]));
       const xs = pts.map((p) => ((p[0] + 1) / 2) * W);
       const ys = pts.map((p) => ((1 - p[1]) / 2) * H);
       const left = Math.min(...xs);

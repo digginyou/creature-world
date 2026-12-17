@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as orbit from '../site/js/orbit.js';
+import { groundHeight } from '../site/js/terrain.js';
 
 // The camera is a damped orbit in the drei style: inputs move a
 // goal, the rendered state eases after it, flings carry velocity,
@@ -325,6 +326,91 @@ test('the camera never dips under the ground, but may look slightly up', () => {
     orbit.step(s2, 1 / 60);
     assert.ok(orbit.cameraPosition(s2).y >= 0.12 - 1e-9, `frame ${i}: camera y ${orbit.cameraPosition(s2).y}`);
   }
+});
+
+test('orbiting at zoom extremes slides along the hills, never under them', () => {
+  // the live failure: fully zoomed out from the Shops, an orbit drag
+  // settled the camera underground in a black void. The old guard
+  // measured against flat y=0; the hills south of the clearing rise
+  // far past it. Sweep the worst cases frame by frame.
+  const cases = [
+    { target: { x: -3.7, y: 2.0, z: 25 }, radius: orbit.GLOBAL_LIMITS.maxDist }, // Shops, fully out
+    { target: { x: -4, y: 0, z: -5 }, radius: orbit.GLOBAL_LIMITS.maxDist }, // Overview target, fully out
+    { target: { x: -3.7, y: 2.0, z: 25 }, radius: 120 },
+  ];
+  for (const c of cases) {
+    for (const polar of [orbit.GLOBAL_LIMITS.maxPolar, 1.5, 1.2]) {
+      const s = orbit.createOrbit({ ...c, azimuth: 0, polar });
+      orbit.setInstant(s, { ...c, azimuth: 0, polar });
+      s.dragging = true;
+      let swept = 0;
+      for (let i = 0; i < 60 * 24; i++) {
+        orbit.rotateBy(s, (Math.PI * 2) / (60 * 24), 0, 1 / 60); // one slow full turn
+        orbit.step(s, 1 / 60);
+        const cam = orbit.cameraPosition(s);
+        const clearance = cam.y - groundHeight(cam.x, cam.z);
+        assert.ok(clearance >= orbit.CAMERA_MARGIN - 1e-9,
+          `r=${c.radius} polar=${polar} frame ${i}: clearance ${clearance.toFixed(3)} at (${cam.x.toFixed(1)}, ${cam.z.toFixed(1)})`);
+        swept = s.goal.azimuth;
+      }
+      // the orbit kept moving the whole way round: the clamp slides
+      // along the terrain instead of sticking fast
+      assert.ok(swept > Math.PI * 2 - 0.05, `swept ${swept.toFixed(2)} rad`);
+    }
+  }
+  // a fling at max zoom-out from the Shops also stays above ground
+  const s = orbit.createOrbit({ target: { x: -3.7, y: 2.0, z: 25 }, azimuth: 3.1, polar: orbit.GLOBAL_LIMITS.maxPolar, radius: orbit.GLOBAL_LIMITS.maxDist });
+  orbit.setInstant(s, { target: { x: -3.7, y: 2.0, z: 25 }, azimuth: 3.1, polar: orbit.GLOBAL_LIMITS.maxPolar, radius: orbit.GLOBAL_LIMITS.maxDist });
+  s.dragging = true;
+  orbit.rotateBy(s, 0.4, 0.2, 1 / 60);
+  s.dragging = false;
+  orbit.endDrag(s, 0);
+  for (let i = 0; i < 900; i++) {
+    orbit.step(s, 1 / 60);
+    const cam = orbit.cameraPosition(s);
+    assert.ok(cam.y - groundHeight(cam.x, cam.z) >= orbit.CAMERA_MARGIN - 1e-9, `fling frame ${i} above terrain`);
+  }
+  assert.ok(orbit.settled(s), 'fling settles above ground');
+});
+
+test('orbiting an indoor target keeps the camera inside the cottage shell', () => {
+  const H = orbit.HOUSE;
+  const inside = (cam) => cam.x >= H.camMinX - 1e-9 && cam.x <= H.camMaxX + 1e-9
+    && cam.z >= H.camMinZ - 1e-9 && cam.y >= H.camMinY - 1e-9 && cam.y <= H.camMaxY + 1e-9;
+  // Follow distance around a target deep in the house: a full turn
+  // at several polars never puts the camera behind a real wall
+  for (const polar of [0.3, 1.0, 1.45, orbit.GLOBAL_LIMITS.maxPolar]) {
+    const s = orbit.createOrbit({ target: { x: -7, y: 1, z: -4 }, azimuth: 0, polar, radius: 8 });
+    orbit.setInstant(s, { target: { x: -7, y: 1, z: -4 }, azimuth: 0, polar, radius: 8 });
+    s.dragging = true;
+    for (let i = 0; i < 720; i++) {
+      orbit.rotateBy(s, (Math.PI * 2) / 720, 0, 1 / 60);
+      orbit.step(s, 1 / 60);
+      const cam = orbit.cameraPosition(s);
+      assert.ok(inside(cam), `polar ${polar} frame ${i}: camera (${cam.x.toFixed(2)}, ${cam.y.toFixed(2)}, ${cam.z.toFixed(2)}) inside the shell`);
+    }
+  }
+  // an outdoor target is unaffected: the camera is exactly where the
+  // spherical state puts it
+  const out = orbit.createOrbit({ target: { x: 8, y: 1.2, z: -4 }, azimuth: 2.2, polar: 1.45, radius: 8 });
+  orbit.setInstant(out, { target: { x: 8, y: 1.2, z: -4 }, azimuth: 2.2, polar: 1.45, radius: 8 });
+  const raw = orbit.offsetFromSpherical(out.cur);
+  const cam = orbit.cameraPosition(out);
+  assert.ok(Math.abs(cam.x - (raw.x + 8)) < 1e-9 && Math.abs(cam.z - (raw.z - 4)) < 1e-9, 'outdoor camera unclamped');
+  // the authored Home view (eye in the front yard, target indoors)
+  // renders from its authored eye: the open dollhouse front is not
+  // a wall
+  const home = orbit.sphericalFromOffset({ x: -4.6 + 6.7, y: 3.1 - 1.25, z: 2.4 + 5.6 });
+  const hs = orbit.createOrbit({ target: { x: -6.7, y: 1.25, z: -5.6 }, ...home });
+  orbit.setInstant(hs, { target: { x: -6.7, y: 1.25, z: -5.6 }, ...home });
+  const hcam = orbit.cameraPosition(hs);
+  assert.ok(Math.hypot(hcam.x + 4.6, hcam.y - 3.1, hcam.z - 2.4) < 1e-9, `home eye kept (${hcam.x.toFixed(2)}, ${hcam.y.toFixed(2)}, ${hcam.z.toFixed(2)})`);
+  // the Overview (target in the footprint, camera far out) is free
+  const ov = orbit.sphericalFromOffset({ x: 0, y: 31, z: 65 });
+  const os = orbit.createOrbit({ target: { x: -4, y: 0, z: -5 }, ...ov });
+  orbit.setInstant(os, { target: { x: -4, y: 0, z: -5 }, ...ov });
+  const ocam = orbit.cameraPosition(os);
+  assert.ok(Math.hypot(ocam.x + 4, ocam.y - 31, ocam.z - 60) < 1e-9, 'overview eye kept');
 });
 
 test('a full session never puts the camera under the ground or the target out of bounds', () => {

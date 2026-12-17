@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SHOPS, SHOP_IDS, SIGN_AT, SIGN_STYLE, SIGN_BACKING, signWorld, signLampWorld, APRON, apronAlpha } from '../site/js/shopData.js';
+import { SHOPS, SHOP_IDS, SIGN_AT, SIGN_STYLE, SIGN_BACKING, GLASSHOUSE, roofSlopeY, signWorld, signLampWorld, APRON, apronAlpha } from '../site/js/shopData.js';
 import { SNOW_BLEND_GLSL } from '../site/js/terrain.js';
 import { puffState, puffRadius, PUFFS } from '../site/js/smokePath.js';
 
@@ -69,8 +69,31 @@ test('the glasshouse sign stands on a solid board, clear of its glass', () => {
   const boardBack = s.z + SIGN_BACKING.dz - SIGN_BACKING.t / 2;
   const signBack = s.z - 0.025;
   assert.ok(boardFront <= signBack, `backing board meets the sign's back (${boardFront.toFixed(3)} <= ${signBack})`);
-  assert.ok(boardBack >= 1.195, `backing board clears the glass plane at z=1.2 (${boardBack.toFixed(3)})`);
-  assert.ok(SIGN_BACKING.w > SIGN_STYLE.boardW && SIGN_BACKING.h > SIGN_STYLE.boardH, 'backing board frames the sign on every side');
+  assert.ok(boardBack > GLASSHOUSE.glassZ + 0.15, `backing board stands proud of the glass plane (${boardBack.toFixed(3)} vs ${GLASSHOUSE.glassZ})`);
+  // the board frames the whole lettering area with margin, so no
+  // letter sits over glowing glass from the Shops camera
+  assert.ok((SIGN_BACKING.w - SIGN_STYLE.boardW) / 2 >= 0.15, 'backing margins the lettering sideways');
+  assert.ok((SIGN_BACKING.h - SIGN_STYLE.boardH) / 2 >= 0.12, 'backing margins the lettering top and bottom');
+});
+
+test('the glasshouse sign clears the roof slope that washed it out', () => {
+  // the live failure: the sign mounted flat on the glass, and the
+  // roof slope's glowing panes crossed its top half. The sign now
+  // hangs on the eave with its whole backing in front of the
+  // slope's front edge
+  const s = SIGN_AT.garden;
+  const boardBack = s.z + SIGN_BACKING.dz - SIGN_BACKING.t / 2;
+  assert.ok(boardBack >= GLASSHOUSE.halfSpan,
+    `backing back (${boardBack.toFixed(3)}) is in front of the slope's front edge (z=${GLASSHOUSE.halfSpan})`);
+  // no point of the sign or backing intersects the slope surface:
+  // at every z the backing occupies, the slope there is behind it
+  for (const z of [boardBack, s.z + SIGN_BACKING.dz, s.z - 0.025, s.z + 0.025]) {
+    assert.ok(z >= GLASSHOUSE.halfSpan || roofSlopeY(z) < s.y - SIGN_BACKING.h / 2,
+      `sign geometry at z=${z.toFixed(3)} clear of the slope (slope y=${roofSlopeY(Math.min(z, GLASSHOUSE.halfSpan)).toFixed(2)})`);
+  }
+  // and the sign face itself stands clear of the glass panes it
+  // used to sit on, with the lamp washing it (checked above)
+  assert.ok(s.z - 0.025 > GLASSHOUSE.glassZ + 0.3, 'sign face well in front of the glass');
 });
 
 // ---- the smoke plume vs the Seed & Soil sign -------------------------------

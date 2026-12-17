@@ -64,6 +64,21 @@ test('left-drag orbits with inertia on release', () => {
   assert.ok(orbit.settled(state));
 });
 
+test('a full-width drag sweeps about 107 degrees, not a quarter turn per short drag', () => {
+  const { canvas, state } = rig();
+  down(canvas, { clientX: 0 });
+  // drag the stub canvas's full 1200px width in steps
+  for (let x = 100; x <= 1200; x += 100) move(canvas, { clientX: x, timeStamp: 1000 + x });
+  const swept = Math.abs(state.goal.azimuth - 0.1) * (180 / Math.PI);
+  assert.ok(swept >= 100 && swept <= 112, `full-width drag swept ${swept.toFixed(1)} degrees`);
+  // and a short 150px drag is a nudge, not a swing
+  const r2 = rig();
+  down(r2.canvas, { clientX: 600 });
+  move(r2.canvas, { clientX: 750, timeStamp: 1016 });
+  const short = Math.abs(r2.state.goal.azimuth - 0.1) * (180 / Math.PI);
+  assert.ok(short < 20, `short drag turned ${short.toFixed(1)} degrees`);
+});
+
 test('right-drag pans and reports a pan input', () => {
   const { canvas, state, calls } = rig();
   down(canvas, { button: 2 });

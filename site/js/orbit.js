@@ -10,7 +10,26 @@
 // from +Z, φ polar from +Y. The per-view orbit fences in main.js
 // (the workbench cone) are written in this convention.
 
+import { groundHeight } from './terrain.js';
+
 const TAU = Math.PI * 2;
+
+// the rendered camera keeps this far above the terrain under it —
+// the hills rise well past the old flat-ground guard, and a camera
+// under them sees a black void with no way back
+export const CAMERA_MARGIN = 0.35;
+
+// the cottage shell (house.js): floor x -14.1..0.1, z -8.1..0.05,
+// walls 5.2 tall on the back, west and east; the south face is the
+// open dollhouse front. While the target is inside and the camera
+// is at room distance, the camera slides along those walls instead
+// of passing through them; the clamp fades out with distance so
+// the Overview (whose target also sits in the footprint) is free
+export const HOUSE = {
+  minX: -14.1, maxX: 0.1, minZ: -8.1, maxZ: 0.1, topY: 5.2,
+  camMinX: -13.65, camMaxX: -0.5, camMinZ: -7.65, camMinY: 0.3, camMaxY: 4.85,
+  fullRadius: 20, fadeRadius: 24,
+};
 
 // Wider than the old stock limits (2..84) on purpose: the authored
 // examine views sit ~1.6 units out and the phone Overview pullback
@@ -106,11 +125,33 @@ function clampSpherical(state, s, applyFence = true) {
     s.azimuth = clamp(nearBranch(s.azimuth, (L.minAz + L.maxAz) / 2), L.minAz, L.maxAz);
   }
   clampTarget(s.target);
-  // the camera itself never dips under the ground: polar gives way
-  // first (a view may look slightly up, like the shelves, as long as
-  // the camera stays above the floor)
-  const cosMax = (0.12 - s.target.y) / s.radius;
-  if (cosMax > -1 && Math.cos(s.polar) < cosMax) s.polar = Math.acos(clamp(cosMax, -1, 1));
+  // the camera itself never dips under the terrain beneath it:
+  // polar gives way first (a view may look slightly up, like the
+  // shelves, as long as the camera stays above the ground), so
+  // orbiting at any distance slides the camera along the hills
+  // instead of under them. The terrain under the camera moves as
+  // polar changes, so settle it over a few passes; if even a
+  // top-down camera would sit in a hill (target panned into one at
+  // ground level), the target lifts instead
+  for (let i = 0; i < 3; i++) {
+    const sp = Math.sin(s.polar);
+    const cx = s.target.x + s.radius * sp * Math.sin(s.azimuth);
+    const cz = s.target.z + s.radius * sp * Math.cos(s.azimuth);
+    const cy = s.target.y + s.radius * Math.cos(s.polar);
+    const floorY = groundHeight(cx, cz) + CAMERA_MARGIN;
+    if (cy >= floorY) break;
+    const needed = (floorY - s.target.y) / s.radius;
+    if (needed >= 1) { s.target.y += floorY - cy; break; }
+    s.polar = Math.max(L.minPolar, Math.acos(clamp(needed, -1, 1)));
+  }
+  // polar ran out of room (a fence floor): lift the target the rest
+  const sp = Math.sin(s.polar);
+  const cy = s.target.y + s.radius * Math.cos(s.polar);
+  const floorY = groundHeight(
+    s.target.x + s.radius * sp * Math.sin(s.azimuth),
+    s.target.z + s.radius * sp * Math.cos(s.azimuth),
+  ) + CAMERA_MARGIN;
+  if (cy < floorY) s.target.y += floorY - cy;
 }
 
 export function setFence(state, fence) {
@@ -265,12 +306,40 @@ export function endDrag(state, idleMs) {
   if (idleMs > 80) state.vel = { azimuth: 0, polar: 0, pan: { x: 0, y: 0, z: 0 } };
 }
 
+// the last word on where the rendered camera may sit: inside the
+// cottage shell while the target is indoors at room distance (the
+// camera slides along the walls, out through the open dollhouse
+// front, and back in — never behind a real wall), and always above
+// the terrain. The shell clamp blends in with the target's depth
+// inside the house and out with distance, so flights and Follow
+// crossing the doorway never pop
+export function clampCameraPosition(pos, target, radius) {
+  const depth = Math.min(
+    target.x - HOUSE.minX, HOUSE.maxX - target.x,
+    target.z - HOUSE.minZ, HOUSE.maxZ - target.z,
+  );
+  if (depth > 0 && target.y <= HOUSE.topY) {
+    const byDepth = clamp(depth, 0, 1);
+    const byRadius = radius <= HOUSE.fullRadius ? 1
+      : radius >= HOUSE.fadeRadius ? 0
+        : (HOUSE.fadeRadius - radius) / (HOUSE.fadeRadius - HOUSE.fullRadius);
+    const blend = byDepth * byRadius;
+    if (blend > 0) {
+      pos.x += (clamp(pos.x, HOUSE.camMinX, HOUSE.camMaxX) - pos.x) * blend;
+      pos.y += (clamp(pos.y, HOUSE.camMinY, HOUSE.camMaxY) - pos.y) * blend;
+      pos.z += (Math.max(pos.z, HOUSE.camMinZ) - pos.z) * blend;
+    }
+  }
+  pos.y = Math.max(pos.y, groundHeight(pos.x, pos.z) + CAMERA_MARGIN);
+  return pos;
+}
+
 export function cameraPosition(state, out = {}) {
   const o = offsetFromSpherical(state.cur, out);
   o.x += state.cur.target.x;
   o.y += state.cur.target.y;
   o.z += state.cur.target.z;
-  return o;
+  return clampCameraPosition(o, state.cur.target, state.cur.radius);
 }
 
 export function settled(state) {

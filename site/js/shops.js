@@ -4,7 +4,7 @@
 // readable sign, a window full of small real goods, and a serving counter
 // where he buys and sells.
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture, instances, rng } from './kit.js';
-import { SHOPS, SHOP_IDS, SIGN_AT, SIGN_STYLE, SIGN_BACKING, APRON, apronAlpha, TRAIL } from './shopData.js';
+import { SHOPS, SHOP_IDS, SIGN_AT, SIGN_STYLE, SIGN_BACKING, GLASSHOUSE, APRON, apronAlpha, TRAIL } from './shopData.js';
 import { pot, wateringCan } from './outdoors.js';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
@@ -263,11 +263,26 @@ function signUnit(g, anim, id, shop) {
   const { x, y, z } = SIGN_AT[id];
   const trim = own(std(shop.trim, { map: TEX.wood, rough: 0.75 }));
   if (id === 'garden') {
-    // a solid board behind the sign, bolted to the glasshouse frame, so
-    // it reads against dark wood and not the shop's own glowing glass
-    const back = own(std(0x24351c, { map: TEX.wood, rough: 0.9 }));
+    // a solid board behind the sign, hung from a fascia beam on the
+    // eave, so the lettering reads against dark wood with the glowing
+    // glass and roof slope well behind it — mounted flat on the glass
+    // the roof panes crossed the sign's top half and washed it out
+    const back = own(std(0x1a2a12, { map: TEX.wood, rough: 0.9 }));
     rbox(g, SIGN_BACKING.w, SIGN_BACKING.h, SIGN_BACKING.t, back, [x, y, z + SIGN_BACKING.dz], [0, 0, 0], 0.01);
-    for (const dx of [-0.9, 0.9]) cyl(g, 0.018, 0.018, 0.08, MAT.iron, [x + dx, y + 0.02, z - 0.06], [Math.PI / 2, 0, 0], 6);
+    const beamY = y + SIGN_BACKING.h / 2 + 0.06;
+    rbox(g, 2.84, 0.1, 0.08, trim, [x, beamY, z + SIGN_BACKING.dz]);
+    for (const dx of [-0.95, 0.95]) {
+      // straps from the beam down to the backing's top edge
+      rbox(g, 0.05, 0.16, 0.02, MAT.iron, [x + dx, beamY - 0.06, z + SIGN_BACKING.dz]);
+      // arms from the front frame out to the backing's lower back
+      cyl(g, 0.018, 0.018, 0.3, MAT.iron, [x + dx, y - 0.3, (GLASSHOUSE.glassZ + z + SIGN_BACKING.dz) / 2], [Math.PI / 2, 0, 0], 6);
+    }
+    // raked struts carry the beam from the eave corners
+    for (const s of [-1, 1]) {
+      const rise = beamY - GLASSHOUSE.eaveY;
+      const run = (z + SIGN_BACKING.dz) - GLASSHOUSE.glassZ;
+      cyl(g, 0.03, 0.03, Math.hypot(rise, run), trim, [x + s * 1.3, GLASSHOUSE.eaveY + rise / 2, GLASSHOUSE.glassZ + run / 2], [Math.atan2(run, rise), 0, 0], 6);
+    }
   }
   const tex = signTexture(shop);
   const signMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, emissive: SIGN_STYLE.emissive, emissiveMap: tex, emissiveIntensity: 0.12 });
@@ -520,9 +535,7 @@ function buildSeed(scene, snowables, anim) {
 
   // a glass roof: two slopes of panes in green rafters, no snow caps —
   // the warmth inside melts it off
-  const eaveY = 2.3;
-  const ridgeY = 3.12;
-  const halfSpan = 1.5;
+  const { eaveY, ridgeY, halfSpan } = GLASSHOUSE;
   const pitch = Math.atan2(ridgeY - eaveY, halfSpan);
   const panelLen = Math.hypot(halfSpan, ridgeY - eaveY) + 0.08;
   for (const s of [-1, 1]) {

@@ -24,8 +24,9 @@ export function makeControls({ canvas, state, fov, rayAt, onInput, onTap, onDoub
   const anchorPoint = { x: 0, y: 0, z: 0 };
   const keyDelta = { x: 0, y: 0, z: 0 };
 
-  // a full-width drag sweeps about 140 degrees, whatever the screen
-  const radPerPx = () => 2.44 / Math.min(2560, Math.max(300, canvas.clientWidth || innerWidth));
+  // a full-width drag sweeps about 107 degrees, whatever the screen
+  // (140 was twitchy: a short drag swung the view a quarter turn)
+  const radPerPx = () => 1.87 / Math.min(2560, Math.max(300, canvas.clientWidth || innerWidth));
   const setCursor = (c) => { canvas.style.cursor = c; };
   setCursor('grab');
 
