@@ -98,11 +98,18 @@ test('zoom-to-cursor keeps the anchored point pixel-fixed', () => {
   assert.ok(Math.abs(after.x - before.x) < 1e-6, `ndc x drifted: ${after.x} vs ${before.x}`);
   assert.ok(Math.abs(after.y - before.y) < 1e-6, `ndc y drifted: ${after.y} vs ${before.y}`);
   assert.ok(Math.abs(s.cur.radius - 35 * 0.45) < 1e-6, 'radius scaled');
-  // zooming back out by the inverse restores the framing
+  // zooming back out by the inverse restores the radius but not
+  // the target: zoom-out is dolly-only (round 5). Blending the
+  // target away from the anchor on the way out marched it tick
+  // after tick to the world bounds and lost the subject (the
+  // Shops black-hillside settle); pulling back keeps the subject
+  // the zoom-in chose, and the anchor re-engages on the way in.
+  const zoomedTarget = { ...s.cur.target };
   orbit.zoomAt(s, 1 / 0.45, anchor);
   run(s, 3);
-  assert.ok(Math.abs(s.cur.radius - 35) < 1e-6);
-  assert.ok(Math.hypot(s.cur.target.x - 8, s.cur.target.y - 1.2, s.cur.target.z + 4) < 1e-6, 'target restored');
+  assert.ok(Math.abs(s.cur.radius - 35) < 1e-6, 'radius restored');
+  assert.ok(Math.hypot(s.cur.target.x - zoomedTarget.x, s.cur.target.y - zoomedTarget.y, s.cur.target.z - zoomedTarget.z) < 1e-6,
+    'zoom-out leaves the target where the zoom-in put it');
   // a low cursor point anchors underground: the anchor is lifted to
   // the ground first, so the target never dives and the lifted
   // anchor is the pixel-fixed point
@@ -117,16 +124,23 @@ test('zoom-to-cursor keeps the anchored point pixel-fixed', () => {
   assert.ok(Math.abs(liftedAfter.x - liftedBefore.x) < 1e-6 && Math.abs(liftedAfter.y - liftedBefore.y) < 1e-6, 'lifted anchor pixel-fixed');
 });
 
-test('zoom clamps at the distance limits and moves the target by the clamped factor', () => {
+test('zoom clamps at the distance limits; zoom-out is dolly-only, zoom-in moves the target by the clamped factor', () => {
   const s = make();
   const anchor = { x: 0, y: 0, z: 0 };
   const t0 = { ...s.goal.target };
+  // zoom-out (round 5): radius clamps, target does not march
   orbit.zoomAt(s, 100, anchor);
   assert.equal(s.goal.radius, orbit.GLOBAL_LIMITS.maxDist);
-  const f = orbit.GLOBAL_LIMITS.maxDist / 35;
-  assert.ok(Math.abs(s.goal.target.x - (anchor.x + (t0.x - anchor.x) * f)) < 1e-9);
-  orbit.zoomAt(s, 0.0001, null);
+  assert.ok(Math.hypot(s.goal.target.x - t0.x, s.goal.target.y - t0.y, s.goal.target.z - t0.z) < 1e-9,
+    'zoom-out leaves the target fixed');
+  // zoom-in: the target moves toward the anchor by the clamped factor
+  orbit.zoomAt(s, 0.0001, anchor);
   assert.equal(s.goal.radius, orbit.GLOBAL_LIMITS.minDist);
+  const f = orbit.GLOBAL_LIMITS.minDist / orbit.GLOBAL_LIMITS.maxDist;
+  assert.ok(Math.abs(s.goal.target.x - (anchor.x + (t0.x - anchor.x) * f)) < 1e-9,
+    'zoom-in moves the target by the clamped factor');
+  // the deliberate zoom-in floor is 1.2 (round 5 I3)
+  assert.equal(orbit.GLOBAL_LIMITS.minDist, 1.2);
 });
 
 test('pan clamps the target to the world bounds', () => {

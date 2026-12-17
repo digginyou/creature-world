@@ -19,6 +19,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as orbit from '../site/js/orbit.js';
+import { makeControls } from '../site/js/controls.js';
 import { groundHeight } from '../site/js/terrain.js';
 import { BUILDINGS } from '../site/js/interiors.js';
 
@@ -196,7 +197,10 @@ function checkFrame(state, label, violations, { settled = false } = {}) {
   // (b) engaged with a building at room scale: no collapse, no wall crossing
   const hit = engagedBuilding(t);
   if (hit && state.cur.radius < 34) {
-    const floor = Math.min(state.cur.radius, 2.2);
+    // round 5 I3 floor: orbit/fling gestures never render below
+    // 1.6 (a deliberate zoom-in may go to 1.2 and is respected)
+    const userR = state.userRadius ?? state.cur.radius;
+    const floor = Math.min(state.cur.radius, userR < 1.6 ? Math.max(1.2, userR) : 1.6);
     if (dist < floor - 0.06) at(`rendered distance ${dist.toFixed(2)} collapsed below ${floor.toFixed(2)} (desired ${state.cur.radius.toFixed(2)})`);
     const d = { x: (pos.x - t.x) / dist, y: (pos.y - t.y) / dist, z: (pos.z - t.z) / dist };
     for (const box of hit.building.blockers) {
@@ -452,5 +456,348 @@ for (const dt of DTS) {
     sim.drag('bench orbit at fence', 300, -200, 1.6);
     sim.release('bench settle', 0, 3);
     sim.assertClean(`Workbench phone ${tag}`);
+  });
+}
+
+// ---- round 5: reframed invariants, driven through controls.js -----
+// Rounds 2-4 over-constrained ("camera stays in the room") and still
+// failed live. The house is a dollhouse with an open front: orbiting
+// outside it is fine. What must never happen is only:
+//   I1 no settle inside terrain/geometry, no slope filling the screen
+//   I2 at settle the subject is framed and visible (central 70%)
+//   I3 distance never collapses below 1.6 from orbit/fling gestures
+//      (deliberate zoom-in stops at 1.2)
+//   I4 the camera never transits solid walls/partitions/furniture;
+//      Follow orbits complete a full 360 without wedging
+//   I5 Shops/Overview max zoom-out: sightline clears the intervening
+//      crest by >= 1.5 at the crest point
+// These tests drive the REAL controls.js (pointer/wheel/pinch events
+// on a phone-size stub canvas), not orbit calls, so deltaMode,
+// pointer capture and pinch pan+zoom interplay are the live ones.
+
+function crestInfo(t, pos) {
+  const horiz = Math.hypot(pos.x - t.x, pos.z - t.z);
+  const N = Math.max(48, Math.min(240, Math.ceil(horiz / 0.75)));
+  let crestGround = -Infinity, crestClear = Infinity, minClear = Infinity;
+  for (let i = 0; i <= N; i++) {
+    const f = i / N;
+    const x = t.x + (pos.x - t.x) * f, y = t.y + (pos.y - t.y) * f, z = t.z + (pos.z - t.z) * f;
+    const g = groundHeight(x, z);
+    if (f >= 0.03) minClear = Math.min(minClear, y - g);
+    if (f >= 0.08 && f <= 0.92 && g > crestGround) { crestGround = g; crestClear = y - g; }
+  }
+  return { crestGround, crestClear, minClear };
+}
+
+function segmentBlocker(t, pos, { allBuildings = true } = {}) {
+  const dist = Math.hypot(pos.x - t.x, pos.y - t.y, pos.z - t.z);
+  if (dist < 1e-6) return null;
+  const d = { x: (pos.x - t.x) / dist, y: (pos.y - t.y) / dist, z: (pos.z - t.z) / dist };
+  for (const b of BUILDINGS) {
+    if (!allBuildings && b.id === 'shops') continue;
+    for (const box of b.blockers) {
+      if (isPerch(t, box)) continue;
+      const iv = rayInterval(t, d, box, 0);
+      if (iv && iv[0] > 0.25 && iv[0] < dist - 0.02) return { building: b.id, box, at: iv[0], dist };
+    }
+  }
+  return null;
+}
+
+function checkInvariants(state, label, violations, prevPos, { settled = false, subject = false } = {}) {
+  const pos = orbit.cameraPosition(state, {});
+  const t = state.cur.target;
+  const at = (msg) => {
+    if (violations.length < 16) {
+      violations.push(`${label}: ${msg} cam=(${pos.x.toFixed(2)},${pos.y.toFixed(2)},${pos.z.toFixed(2)}) tgt=(${t.x.toFixed(2)},${t.y.toFixed(2)},${t.z.toFixed(2)}) r=${state.cur.radius.toFixed(2)} pol=${state.cur.polar.toFixed(3)} az=${state.cur.azimuth.toFixed(3)}`);
+    }
+  };
+  const dist = Math.hypot(pos.x - t.x, pos.y - t.y, pos.z - t.z);
+  // I1: never inside terrain or geometry; sightline never through a slope
+  const camClear = pos.y - groundHeight(pos.x, pos.z);
+  if (camClear < 0.3) at(`I1 camera ${camClear.toFixed(3)} above terrain (<0.3)`);
+  for (const b of BUILDINGS) {
+    for (const box of b.blockers) {
+      if (insideBox(pos, box, 0.05)) at(`I1 camera inside ${b.id} geometry ${JSON.stringify(box)}`);
+    }
+  }
+  const crest = crestInfo(t, pos);
+  if (crest.minClear < 0.08) at(`I1 sightline terrain clearance ${crest.minClear.toFixed(3)} (<0.08)`);
+  // I4 transit: the path from last frame's camera to this one must
+  // not pass through solid geometry (a pop through a wall is a transit)
+  if (prevPos) {
+    const steps = 24;
+    for (let i = 1; i < steps; i++) {
+      const f = i / steps;
+      const p = { x: prevPos.x + (pos.x - prevPos.x) * f, y: prevPos.y + (pos.y - prevPos.y) * f, z: prevPos.z + (pos.z - prevPos.z) * f };
+      let hit = false;
+      for (const b of BUILDINGS) {
+        for (const box of b.blockers) if (insideBox(p, box, 0.02)) { hit = true; break; }
+        if (hit) break;
+      }
+      if (hit) { at('I4 camera path transits solid geometry between frames'); break; }
+    }
+  }
+  // I3: no collapse below the gesture floor
+  const userR = state.userRadius ?? state.cur.radius;
+  const floor = userR < 1.6 ? Math.max(1.2, userR) : 1.6;
+  if (dist < 1.2 - 1e-6) at(`I3 distance ${dist.toFixed(3)} below absolute min 1.2`);
+  if (dist < floor - 0.02) at(`I3 distance ${dist.toFixed(3)} collapsed below floor ${floor.toFixed(2)} (userRadius ${userR.toFixed(2)})`);
+  // I4/I2 visibility: a subject's sightline crosses no solid blocker
+  if (subject) {
+    const hit = segmentBlocker(t, pos);
+    if (hit) at(`I4 sightline crosses ${hit.building} blocker at ${hit.at.toFixed(2)} of ${hit.dist.toFixed(2)} — subject hidden`);
+  }
+  if (settled) {
+    const ndc = project(state, t);
+    if (Math.abs(ndc.x) > 0.7 || Math.abs(ndc.y) > 0.7 || ndc.z <= 0) {
+      at(`I2 target projects to (${ndc.x.toFixed(2)},${ndc.y.toFixed(2)}) — outside central 70%`);
+    }
+    if (subject) {
+      const hit = segmentBlocker(t, pos);
+      if (hit) at(`I2 subject occluded at settle by ${hit.building} blocker`);
+    }
+    // I5: an intervening crest (terrain rising above the target)
+    // must clear the sightline by >= 1.5 at the crest point
+    if (crest.crestGround > t.y + 0.25 && crest.crestClear < 1.5) {
+      at(`I5 crest clearance ${crest.crestClear.toFixed(3)} (<1.5) at crest ground ${crest.crestGround.toFixed(2)}`);
+    }
+    if (camClear < 0.8 && crest.crestGround > t.y + 0.25) {
+      at(`I1 settled camera only ${camClear.toFixed(3)} above terrain on a crest sightline — slope fills the screen`);
+    }
+  }
+  return pos;
+}
+
+function makeLiveSim(name, dt, { subject = false } = {}) {
+  const state = orbit.createOrbit(presetDest(name));
+  goInstant(state, name);
+  const handlers = new Map();
+  const canvas = {
+    clientWidth: W, clientHeight: H, style: {},
+    setPointerCapture() {},
+    addEventListener(type, fn) { handlers.set(type, fn); },
+  };
+  const prevAdd = globalThis.addEventListener;
+  globalThis.addEventListener = () => {};
+  const controls = makeControls({
+    canvas, state, fov: FOV,
+    rayAt: (x, y) => rayAt(state, x, y),
+    onInput() {}, onTap() {}, onDoubleTap() {},
+  });
+  globalThis.addEventListener = prevAdd;
+  const violations = [];
+  let nowMs = 1000;
+  let frame = 0;
+  let prevPos = null;
+  let opts = {};
+  const fire = (type, event) => handlers.get(type)?.({ preventDefault() {}, ...event });
+  const sim = {
+    state, violations, dt,
+    setOpts(o) { opts = o; },
+    frame(label, checkOpts = {}) {
+      controls.updateKeys(dt);
+      frameStep(state, dt, opts);
+      frame++;
+      prevPos = checkInvariants(state, `${label} f${frame}`, violations, prevPos, { subject, ...checkOpts });
+      return prevPos;
+    },
+    frames(label, n, checkOpts = {}) { for (let i = 0; i < n; i++) sim.frame(label, checkOpts); },
+    settle(label, seconds = 4) {
+      sim.frames(label, Math.round(seconds / dt));
+      prevPos = checkInvariants(state, `${label} SETTLED`, violations, prevPos, { subject, settled: true });
+    },
+    down(x, y, id = 1, button = 0) { nowMs += 8; fire('pointerdown', { pointerId: id, clientX: x, clientY: y, button, timeStamp: nowMs }); },
+    move(x, y, id = 1, { frameAfter = true } = {}) {
+      nowMs += Math.max(8, dt * 1000);
+      fire('pointermove', { pointerId: id, clientX: x, clientY: y, timeStamp: nowMs });
+      if (frameAfter) sim.frame('move');
+    },
+    up(x, y, id = 1, button = 0) { nowMs += 8; fire('pointerup', { pointerId: id, clientX: x, clientY: y, button, timeStamp: nowMs }); },
+    // one drag from (x0,y0) to (x1,y1) in `steps` move events; with
+    // batched=true several moves land between frames (rapid input)
+    drag(x0, y0, x1, y1, steps = 8, { batched = false, release = true, idleMs = 0 } = {}) {
+      sim.down(x0, y0);
+      for (let i = 1; i <= steps; i++) {
+        const x = x0 + ((x1 - x0) * i) / steps, y = y0 + ((y1 - y0) * i) / steps;
+        sim.move(x, y, 1, { frameAfter: !batched || i % 3 === 0 || i === steps });
+      }
+      if (release) { if (idleMs) nowMs += idleMs; sim.up(x1, y1); }
+    },
+    wheel(deltaY, x, y, { deltaMode = 0, ctrlKey = false, frameAfter = true } = {}) {
+      nowMs += 16;
+      fire('wheel', { clientX: x, clientY: y, deltaY, deltaMode, ctrlKey, timeStamp: nowMs });
+      if (frameAfter) sim.frame('wheel');
+    },
+    pinchOut(cx, cy, { steps = 10 } = {}) {
+      // fingers start 120px apart, close to 24px: zoom out, midpoint low
+      sim.down(cx - 60, cy, 1); sim.down(cx + 60, cy, 2);
+      for (let i = 1; i <= steps; i++) {
+        const half = 60 - (48 * i) / steps;
+        sim.move(cx - half, cy, 1, { frameAfter: false });
+        sim.move(cx + half, cy, 2, { frameAfter: true });
+      }
+      sim.up(cx - 12, cy, 1); sim.up(cx + 12, cy, 2);
+    },
+    renderedAzimuth() {
+      const pos = orbit.cameraPosition(state, {});
+      const t = state.cur.target;
+      return Math.atan2(pos.x - t.x, pos.z - t.z);
+    },
+    assertClean(what) {
+      assert.equal(violations.length, 0, `${what}:\n${violations.join('\n')}`);
+    },
+  };
+  return sim;
+}
+
+function assertShopsFramedLive(sim, label) {
+  const pos = orbit.cameraPosition(sim.state, {});
+  const visible = SHOP_POINTS.some((s) => {
+    const n = project(sim.state, s);
+    return n.z > 0 && Math.abs(n.x) <= 0.9 && Math.abs(n.y) <= 0.9 && segmentClearance(pos, s) >= 1.5;
+  });
+  assert.ok(visible, `${label}: no shop building framed with crest clearance >=1.5 cam=(${pos.x.toFixed(1)},${pos.y.toFixed(1)},${pos.z.toFixed(1)})`);
+}
+
+for (const dt of DTS) {
+  const tag = `dt=1/${Math.round(1 / dt)}`;
+
+  test(`R5 Shops wheel zoom-out x30 (${tag}): low and centred cursors keep shops framed`, () => {
+    for (const [label, px, py] of [['low', W / 2, 700], ['centred', W / 2, H / 2]]) {
+      const sim = makeLiveSim('shops', dt, { subject: true });
+      for (let i = 0; i < 30; i++) sim.wheel(100, px, py);
+      sim.settle(`shops wheel ${label}`, 3);
+      assertShopsFramedLive(sim, `wheel ${label}`);
+      sim.assertClean(`Shops wheel ${label} ${tag}`);
+    }
+    // line-mode deltas (deltaMode 1) reach the same place
+    const sim = makeLiveSim('shops', dt, { subject: true });
+    for (let i = 0; i < 30; i++) sim.wheel(3, W / 2, 700, { deltaMode: 1 });
+    sim.settle('shops wheel line-mode', 3);
+    assertShopsFramedLive(sim, 'wheel line-mode');
+    sim.assertClean(`Shops wheel line-mode ${tag}`);
+  });
+
+  test(`R5 Shops pinch zoom-out + polar flings (${tag})`, () => {
+    const sim = makeLiveSim('shops', dt, { subject: true });
+    sim.pinchOut(W / 2, 700);
+    sim.settle('shops pinch settle', 3);
+    assertShopsFramedLive(sim, 'after pinch out');
+    sim.drag(W / 2, 700, W / 2, 60, 10); // polar drag up hard
+    sim.settle('shops polar fling', 4);
+    assertShopsFramedLive(sim, 'after polar fling');
+    sim.drag(380, 422, 10, 60, 10, { batched: true });
+    sim.settle('shops batched polar', 4);
+    assertShopsFramedLive(sim, 'after batched polar');
+    sim.assertClean(`Shops pinch/polar ${tag}`);
+  });
+
+  test(`R5 batched rapid full-width drags (${tag}): Shops, Home, Library`, () => {
+    for (const name of ['shops', 'home', 'library']) {
+      const sim = makeLiveSim(name, dt, { subject: true });
+      for (let k = 0; k < 4; k++) {
+        sim.drag(10, 422, 380, 422, 3, { batched: true });
+        sim.frames(`batched ${name} gap`, 2);
+      }
+      sim.settle(`batched ${name}`, 4);
+      for (let k = 0; k < 4; k++) {
+        sim.drag(380, 500, 10, 300, 3, { batched: true });
+      }
+      sim.settle(`batched ${name} back`, 4);
+      if (name === 'shops') assertShopsFramedLive(sim, 'batched shops');
+      sim.assertClean(`batched drags ${name} ${tag}`);
+    }
+  });
+
+  test(`R5 polar extremes (${tag}): Home, Follow, Library`, () => {
+    for (const name of ['home', 'library']) {
+      const sim = makeLiveSim(name, dt, { subject: true });
+      sim.drag(W / 2, 100, W / 2, 1000, 12); // polar -> min (top-down)
+      sim.settle(`${name} top-down`, 3);
+      sim.drag(W / 2, 1000, W / 2, 100, 12); // polar -> max (low)
+      sim.settle(`${name} low`, 3);
+      sim.drag(10, 1000, 380, 100, 12, { batched: true });
+      sim.settle(`${name} diagonal extreme`, 4);
+      sim.assertClean(`polar extremes ${name} ${tag}`);
+    }
+    // Follow: Button in bed, polar extremes while following
+    const sim = makeLiveSim('home', dt, { subject: true });
+    sim.setOpts({ followTarget: { x: -6.45, y: 1.71, z: -6.08 } });
+    sim.frames('follow settle', Math.round(2 / dt));
+    sim.drag(W / 2, 100, W / 2, 1000, 12);
+    sim.settle('follow top-down', 3);
+    sim.drag(W / 2, 1000, W / 2, 100, 12);
+    sim.settle('follow low', 3);
+    sim.assertClean(`polar extremes follow ${tag}`);
+  });
+
+  test(`R5 Follow 360 completion (${tag}): rendered azimuth sweeps a full turn, Button visible`, () => {
+    const sim = makeLiveSim('home', dt, { subject: true });
+    const path = walkerPath([
+      { x: -6.45, y: 1.71, z: -6.08 },
+      { x: -6.7, y: 0.85, z: -3.4 },
+      { x: -5.2, y: 0.85, z: -1.8 },
+      { x: -7.8, y: 0.85, z: -6.0 },
+      { x: -6.45, y: 1.71, z: -6.08 },
+    ]);
+    let t = 0;
+    const tick = () => { t += dt; sim.setOpts({ followTarget: path(t) }); };
+    sim.frames('follow360 settle', Math.round(2 / dt));
+    let swept = 0, lastAz = sim.renderedAzimuth();
+    const track = () => {
+      const az = sim.renderedAzimuth();
+      swept += Math.abs(Math.atan2(Math.sin(az - lastAz), Math.cos(az - lastAz)));
+      lastAz = az;
+    };
+    // four full-width drags in one direction, tracking rendered azimuth
+    for (let k = 0; k < 4; k++) {
+      sim.down(10, 422);
+      for (let i = 1; i <= 10; i++) { tick(); sim.move(10 + (370 * i) / 10, 422); track(); }
+      sim.up(380, 422);
+      for (let i = 0; i < Math.round(1.5 / dt); i++) { tick(); sim.frame('follow360 glide'); track(); }
+    }
+    sim.settle('follow360 final', 3);
+    assert.ok(swept >= 5.5, `rendered azimuth swept ${swept.toFixed(2)} rad (<5.5) — orbit wedged`);
+    sim.assertClean(`Follow 360 ${tag}`);
+  });
+
+  test(`R5 Library zoomed-out side orbit (${tag})`, () => {
+    const sim = makeLiveSim('library', dt, { subject: true });
+    for (let i = 0; i < 20; i++) sim.wheel(100, W / 2, H / 2);
+    sim.settle('library zoomed settle', 2);
+    sim.drag(10, 422, 380, 422, 10); // to the side azimuth
+    sim.settle('library side settle', 3);
+    sim.drag(10, 422, 380, 422, 10);
+    sim.settle('library side orbit 2', 3);
+    sim.drag(380, 700, 10, 100, 10, { batched: true });
+    sim.settle('library side polar', 4);
+    sim.assertClean(`Library zoomed side orbit ${tag}`);
+  });
+
+  test(`R5 deliberate zoom-in floor (${tag}): stops at 1.2, orbit keeps it`, () => {
+    const sim = makeLiveSim('home', dt, { subject: true });
+    for (let i = 0; i < 40; i++) sim.wheel(-100, W / 2, H / 2);
+    sim.settle('zoom-in settle', 2);
+    const pos = orbit.cameraPosition(sim.state, {});
+    const t = sim.state.cur.target;
+    const dist = Math.hypot(pos.x - t.x, pos.y - t.y, pos.z - t.z);
+    assert.ok(dist >= 1.2 - 1e-6 && dist <= 1.45, `deliberate zoom-in settled at ${dist.toFixed(3)} (want ~1.2)`);
+    sim.drag(10, 422, 380, 422, 10);
+    sim.settle('zoomed orbit settle', 3);
+    sim.assertClean(`zoom-in floor ${tag}`);
+  });
+
+  test(`R5 Overview wheel zoom-out + polar flings (${tag}): crest clears by 1.5`, () => {
+    const sim = makeLiveSim('overview', dt, { subject: false });
+    for (let i = 0; i < 30; i++) sim.wheel(100, W / 2, 700);
+    sim.settle('overview zoom settle', 3);
+    sim.drag(W / 2, 700, W / 2, 60, 10);
+    sim.settle('overview polar fling', 4);
+    sim.drag(380, 422, 10, 422, 10, { batched: true });
+    sim.settle('overview azimuth', 3);
+    sim.drag(W / 2, 700, W / 2, 60, 10);
+    sim.settle('overview polar fling 2', 4);
+    sim.assertClean(`Overview R5 ${tag}`);
   });
 }

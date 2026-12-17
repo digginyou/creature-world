@@ -406,7 +406,7 @@ let clock = 0;
 let last = performance.now();
 const head = new THREE.Vector3();
 const followPoint = { x: 0, y: 0, z: 0 };
-const camOpts = { followTarget: null, idleRotate: false };
+const camOpts = { followTarget: null, idleRotate: false, subjectVisible: false };
 const camPos = { x: 0, y: 0, z: 0 };
 
 let lastInput = performance.now();
@@ -524,11 +524,16 @@ function frame(now) {
     camOpts.followTarget = followPoint;
   }
   camOpts.idleRotate = view === 'overview' && !following && now - lastInput > 20_000;
+  // the subject must stay framed while following and in the Shops
+  // view (round 5 I2/I5); indoor targets are subjects at any
+  // radius inside orbit.js itself
+  camOpts.subjectVisible = following || view === 'shops';
   const camEvents = orbit.step(cam, dt, camOpts);
   if (camEvents.flightEnded && pendingFence) { orbit.setFence(cam, pendingFence); pendingFence = null; }
   orbit.cameraPosition(cam, camPos);
   camera.position.set(camPos.x, camPos.y, camPos.z);
   camera.lookAt(cam.cur.target.x, cam.cur.target.y, cam.cur.target.z);
+  if (debugcamOverlay) updateDebugcam(dt);
 
   const goal = MOOD[view];
   const k = 1 - Math.exp(-dt * 2.5);
@@ -603,19 +608,55 @@ if (params.has('debug')) {
   window.__camera = camera;
   window.__THREE = THREE;
 }
-// ?debugcam: the orbit brain's live state, for camera verification
+// ?debugcam: the orbit brain's live state, for camera verification.
+// Round 5 adds an on-screen overlay (top-right, monospace) so a
+// screenshot during a gesture carries the numbers that explain it:
+// view, following, target, camera, goal/current/render spherical,
+// distance, deflection mode, terrain and sightline clearances,
+// crest clearance, settled, dt.
+let debugcamOverlay = null;
+function updateDebugcam(dt) {
+  const d = orbit.cameraDiagnostics(cam, dt);
+  const f = (v, n = 2) => (v === null || v === undefined ? '  -  ' : v.toFixed(n));
+  const vec = (v) => `(${f(v.x)}, ${f(v.y)}, ${f(v.z)})`;
+  const sph = (s) => s ? `az ${f(s.azimuth, 3)} pol ${f(s.polar, 3)} r ${f(s.radius)}` : '-';
+  debugcamOverlay.textContent = [
+    `view ${view} following ${following} subject ${d.subjectVisible}`,
+    `target ${vec(d.target)}`,
+    `camPos ${vec(d.camPos)}`,
+    `goal   ${sph(d.goal)}`,
+    `cur    ${sph(d.cur)}`,
+    `render az ${f(d.render?.az, 3)} pol ${f(d.render?.pol, 3)} r ${f(d.render?.r)}`,
+    `dist ${f(d.dist)} userR ${f(d.userRadius)} deflect ${d.deflectMode} (${f(d.deflect.az, 3)}, ${f(d.deflect.pol, 3)})`,
+    `terrainClear ${f(d.terrainClear)} sightMin ${f(d.sightMin)} crestClear ${f(d.crestClear)} crestGround ${f(d.crestGround)}`,
+    `settled ${d.settled} flight ${Boolean(cam.flight)} dt ${f(d.dt, 3)}`,
+  ].join('\n');
+}
 if (params.has('debugcam')) {
+  debugcamOverlay = document.createElement('pre');
+  debugcamOverlay.id = 'debugcam';
+  debugcamOverlay.style.cssText = 'position:fixed;top:8px;right:8px;z-index:9999;margin:0;padding:8px 10px;'
+    + 'background:rgba(8,10,14,.82);color:#cfe8c8;font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;'
+    + 'pointer-events:none;white-space:pre;border:1px solid rgba(207,232,200,.35);border-radius:6px;max-width:92vw;';
+  document.body.append(debugcamOverlay);
   window.__camState = () => {
-    const pos = orbit.cameraPosition(cam, {});
-    const t = cam.cur.target;
+    const d = orbit.cameraDiagnostics(cam, 0);
     return {
       view, following,
-      cur: { target: { ...t }, azimuth: cam.cur.azimuth, polar: cam.cur.polar, radius: cam.cur.radius },
+      cur: { target: { ...cam.cur.target }, azimuth: cam.cur.azimuth, polar: cam.cur.polar, radius: cam.cur.radius },
       goal: { target: { ...cam.goal.target }, azimuth: cam.goal.azimuth, polar: cam.goal.polar, radius: cam.goal.radius },
+      render: d.render,
       vel: { azimuth: cam.vel.azimuth, polar: cam.vel.polar },
       deflect: { ...cam.deflect },
-      camPos: pos,
-      dist: Math.hypot(pos.x - t.x, pos.y - t.y, pos.z - t.z),
+      deflectMode: d.deflectMode,
+      camPos: d.camPos,
+      dist: d.dist,
+      userRadius: d.userRadius,
+      terrainClear: d.terrainClear,
+      sightMin: d.sightMin,
+      crestClear: d.crestClear,
+      crestGround: d.crestGround,
+      subjectVisible: d.subjectVisible,
       settled: orbit.settled(cam),
       flight: Boolean(cam.flight),
       fence: cam.fence,

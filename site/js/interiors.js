@@ -16,6 +16,7 @@ const B = (x0, x1, y0, y1, z0, z1) => ({ x0, x1, y0, y1, z0, z1 });
 export const BUILDINGS = [
   {
     id: 'cottage',
+    indoor: true,
     footprint: { minX: -14.1, maxX: 0.1, minZ: -8.1, maxZ: 0.1, topY: 5.2 },
     blockers: [
       // outer walls: back, west (the boarded doorway counts as solid),
@@ -27,11 +28,9 @@ export const BUILDINGS = [
       B(-0.1, 0.2, 2.45, 5.2, -3.1, -1.4),
       // floor, and the roof over the back half (the front is open:
       // only three rafters cross it, so the boxes follow the slope).
-      // A ceiling plane caps indoor orbits at the wall top: rising
-      // over the partitions is a dollhouse view from the front yard,
-      // reached by zooming out or flying, not by orbiting indoors.
+      // No ceiling plane (round 5): orbiting over the roofline is a
+      // normal dollhouse view; only the real roof geometry is solid.
       B(-14.3, 0.3, -2, 0.02, -8.3, 0.3),
-      B(-14.3, 0.3, 5.25, 9, -8.3, 0.3),
       B(-14.7, 0.7, 5.15, 9, -8.9, -6.5),
       B(-14.7, 0.7, 6.3, 9, -6.5, -4.4),
       B(-14.12, -13.88, 6.35, 7.6, -5.0, -2.75),
@@ -72,6 +71,7 @@ export const BUILDINGS = [
   },
   {
     id: 'library',
+    indoor: true,
     footprint: { minX: -36, maxX: -25.4, minZ: -8.1, maxZ: 0.05, topY: 4.6 },
     blockers: [
       // walls (windows count as solid: the camera stays in the room),
@@ -83,7 +83,6 @@ export const BUILDINGS = [
       B(-36.1, -35.7, 0, 4.9, -0.28, 0.12),
       B(-25.7, -25.3, 0, 4.9, -0.28, 0.12),
       B(-36.3, -25.1, -2, 0.02, -8.3, 0.3),
-      B(-36.3, -25.1, 4.75, 9, -8.3, 0.3),
       // the back roof slope and the ceiling beams under it
       B(-36.3, -25.1, 4.55, 9, -8.3, -6.1),
       B(-36.3, -25.1, 5.65, 9, -6.1, -4.0),
@@ -113,10 +112,11 @@ export const BUILDINGS = [
     ],
   },
   {
+    id: 'shops',
+    indoor: false,
     // the three shops: targets stand on the plaza in front of them,
     // and an orbiting camera stops at a shop's face instead of
     // ending up inside the building
-    id: 'shops',
     footprint: { minX: -13, maxX: 5, minZ: 22.5, maxZ: 33, topY: 8 },
     blockers: [
       B(-11.2, -6.0, 0, 5.2, 25.2, 29.2), // Timber & Tack
