@@ -1,38 +1,42 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-17T22:25:14.306Z",
- "lastDecisionAt": "2026-12-17T22:25:14.306Z",
- "ticks": 269,
+ "updatedAt": "2026-12-17T23:10:18.966Z",
+ "lastDecisionAt": "2026-12-17T23:10:18.966Z",
+ "ticks": 270,
  "name": "Button",
- "energy": 55,
+ "energy": 52,
  "weather": {
-  "temp": -8.7,
-  "feels": -12.9,
-  "wind": 5.8,
-  "gust": 10.4,
-  "visibility": 20200,
+  "temp": -9,
+  "feels": -13.3,
+  "wind": 5.9,
+  "gust": 9,
+  "visibility": 19400,
   "snowDepth": 0.0335,
   "snowfall": 0,
   "code": 0,
-  "aqi": 31,
-  "cloud": 0,
+  "aqi": 30,
+  "cloud": 3,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
   "summary": "clear, -9°C (feels -13°C), wind 6 km/h",
   "seedSnowpack": 0.122,
-  "fetchedAt": "2026-12-17T22:45:19.717Z",
+  "fetchedAt": "2026-12-17T23:10:20.124Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "building a bird feeder",
-  "thought": "I have devised an infallible master-plan: I shall construct an architectural beacon of avian hospitality from scrap pine and rusty nails, completely ignoring the laws of load-bearing physics.",
-  "say": "The birds shall kneel before my carpentry!",
-  "mood": "triumphant",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buying needed screws",
+  "thought": "My arms are like two restless pipe cleaners attempting to steer a ship, and my head is far too smooth for the gravity of tax law. I require hardware to secure my sanity and my bird feeder.",
+  "say": "I hope these screws are better listeners than my floorboards.",
+  "mood": "inquisitive",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  }
  },
- "nextCuriosity": "Ornithological tax law",
+ "nextCuriosity": "the tensile strength of cold-hardened pine",
  "books": [
   {
    "id": "book-2",
@@ -3101,6 +3105,14 @@
    "text": "I have devised an infallible master-plan: I shall construct an architectural beacon of avian hospitality from scrap pine and rusty nails, completely ignoring the laws of load-bearing physics.",
    "weather": "clear, -8°C (feels -12°C), wind 6 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-17T23:10:18.966Z",
+   "clock": "2026-12-17 18:10",
+   "location": "shops",
+   "text": "My arms are like two restless pipe cleaners attempting to steer a ship, and my head is far too smooth for the gravity of tax law. I require hardware to secure my sanity and my bird feeder.",
+   "weather": "clear, -9°C (feels -13°C), wind 6 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a round white-glazed biped with exceptionally slender limbs and large brown eyes, drifting toward an obsession with precise joinery and winter mechanics. I love the sharp snap of frozen pine and the silent geometry of ice-locked twigs, though I am deeply troubled by floorboards that conspire against my symmetry and dust specks plotting against my vision. I believe stationary objects are secretly judging my craftsmanship and that my fingers work best on delicate woodworking. I am becoming an archivist of cold weather physics and aggressive carpentry.",
@@ -3400,7 +3412,7 @@
   10
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 4,
+ "coins": 3,
  "supplies": {
   "glass": 0,
   "screws": 0
@@ -3441,17 +3453,28 @@
    "shop": "hardware",
    "at": "2026-12-17T17:40:36.776Z",
    "clock": "2026-12-17 12:40"
+  },
+  {
+   "kind": "buy",
+   "item": "screws",
+   "name": "a packet of screws",
+   "coins": 1,
+   "shop": "hardware",
+   "at": "2026-12-17T23:10:18.966Z",
+   "clock": "2026-12-17 18:10"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "screws"
+  ],
+  "at": "2026-12-17T23:10:18.966Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "The snow is plotting against my horizontal alignment.",
-  "Why does every twig look at me with such intense scrutiny?",
-  "My long fingers do not approve of awkward rectangular shapes.",
   "Glass is just frozen lightning that forgot how to conduct.",
   "I have seven coins and an absolute wealth of suspicion.",
   "Do not take the vise's side in this dispute.",
@@ -3462,7 +3485,10 @@
   "I am measuring twice to avoid the haunting specter of geometry.",
   "My fingers are practically toothpicks.",
   "Gravity is just a suggestion.",
-  "Do not touch my sawdust."
+  "Do not touch my sawdust.",
+  "Careful, my head is slippery!",
+  "Are you poking my stitch-mark?",
+  "My elbows are just decorative today."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
