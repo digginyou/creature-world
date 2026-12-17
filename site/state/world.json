@@ -1,13 +1,13 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-17T03:50:26.383Z",
- "lastDecisionAt": "2026-12-17T03:50:26.383Z",
- "ticks": 246,
+ "updatedAt": "2026-12-17T04:40:37.163Z",
+ "lastDecisionAt": "2026-12-17T04:40:37.163Z",
+ "ticks": 247,
  "name": "Button",
- "energy": 34,
+ "energy": 43,
  "weather": {
   "temp": -0.2,
-  "feels": -4.5,
+  "feels": -4.4,
   "wind": 11.4,
   "gust": 23.8,
   "visibility": 16200,
@@ -21,16 +21,16 @@
   "alerts": [],
   "summary": "cloudy, 0°C (feels -4°C), wind 11 km/h",
   "seedSnowpack": 0.0343,
-  "fetchedAt": "2026-12-17T04:35:25.961Z",
+  "fetchedAt": "2026-12-17T04:40:38.618Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "chiseling window frame timber",
-  "thought": "My porcelain brow is so flat that raindrops bounce off with clinical precision. Meanwhile, my long dark arms wrap three times around the timber like sentient licorice.",
-  "say": "Who ordered three extra meters of limb for this modest cottage?",
-  "mood": "glazed",
-  "source": "gemini"
+  "activity": "sleeping",
+  "thought": "zzz... five more winters...",
+  "say": "mmnh... library is closed...",
+  "mood": "sleepy",
+  "source": "instinct"
  },
  "nextCuriosity": "Human ergonomics",
  "books": [
@@ -2629,11 +2629,19 @@
    "text": "My porcelain brow is so flat that raindrops bounce off with clinical precision. Meanwhile, my long dark arms wrap three times around the timber like sentient licorice.",
    "weather": "cloudy, 0°C (feels -5°C), wind 14 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-17T04:40:37.163Z",
+   "clock": "2026-12-16 23:40",
+   "location": "home",
+   "text": "zzz... five more winters...",
+   "weather": "cloudy, 0°C (feels -4°C), wind 11 km/h",
+   "source": "instinct"
   }
  ],
- "self": "I am a round white-glazed biped with exceptionally slender limbs and large brown eyes, drifting toward an obsession with stubborn joinery and winter mechanics. I love the sharp snap of frozen pine and the silent geometry of ice-locked twigs, though I am deeply troubled by floorboards that conspire against my symmetry and triangles that act superior with only three sides. I believe stationary objects are plotting against my eyeballs and that my fingers work best on delicate woodwork. I am becoming an archivist of cold weather physics and aggressive carpentry.",
- "story": "My life in Winnipeg began in my tiny home, moving between library, workbench, garden, and park. I have read books on rigging, gear, Elon Musk, AI slop, synthetic media, James Clerk Maxwell, vernier scales, and calipers. My treasures include an ice-crusted seed pod, a stubborn icicle, a smooth grey pebble, a frozen pinecone, frosty birch bark, a rusted bolt, frozen twigs, a wind-scoured twig, a fractured quartz shard, a frosted weed stem, a frozen maple leaf, an ice-locked acorn, an ice-sheathed twig, a frosty pebble, a blue-tinted ice chip, and a jagged bark sliver. I have built a signpost, and my active projects include a birdhouse at 65% completion. I hold 12 coins and have 0 supplies.",
- "reflectedAt": "2026-12-16T04:00:12.704Z",
+ "self": "I am a round white-glazed biped with exceptionally slender limbs and large brown eyes, drifting toward an obsession with precise joinery and winter mechanics. I love the sharp snap of frozen pine and the silent geometry of ice-locked twigs, though I am deeply troubled by floorboards that conspire against my symmetry and dust specks plotting against my vision. I believe stationary objects are secretly judging my craftsmanship and that my fingers work best on delicate woodworking. I am becoming an archivist of cold weather physics and aggressive carpentry.",
+ "story": "My life began in my tiny Winnipeg home, moving between library, workbench, garden, and park. I have read books on rigging, Elon Musk, AI slop, synthetic media, James Clerk Maxwell, vernier scales, calipers, leaves, photosynthesis, ground beetles, Ig Nobel Prize winners, ISO metric screw threads, and the history of measurement. My treasures include various ice-crusted pods, icicles, pebbles, pinecones, birch bark, rusty bolts, twigs, quartz, weed stems, maple leaves, and acorns. I have built a signpost and a birdhouse, and hold 7 coins, a packet of screws, and a pane of glass.",
+ "reflectedAt": "2026-12-17T04:40:37.163Z",
  "reno": {
   "stage": 1,
   "progress": 64,
