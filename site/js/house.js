@@ -1,5 +1,6 @@
 // The cottage, cut open like a dollhouse: library, bedroom and workshop, with a front garden face.
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glow, glowTexture, rand, between, choose } from './kit.js';
+import { puffState } from './smokePath.js';
 
 export const BOOK_COLORS = [0x6d3326, 0x4a3524, 0x7a5a30, 0x38432f, 0x5b2430, 0x2f3440, 0x8a6b3f, 0x553a2a];
 const bookMat = std(0xffffff, { map: TEX.spine, rough: 0.72 });
@@ -461,7 +462,7 @@ function shell(house, anim, snowables) {
   rbox(g, 1.1, 0.18, 1.1, MAT.rock, [-4.65, 8.45, -6.8]);
   const puffs = [];
   for (let i = 0; i < 12; i += 1) {
-    const puff = ball(g, 0.3, new THREE.MeshBasicMaterial({ color: 0xcfc8c0, transparent: true, opacity: 0.2, depthWrite: false }), [-4.65, 8.6, -6.8], null, 10);
+    const puff = ball(g, 0.3, new THREE.MeshBasicMaterial({ color: 0xcfc8c0, transparent: true, opacity: 0.15, depthWrite: false }), [-4.65, 8.6, -6.8], null, 10);
     puff.castShadow = false;
     puff.receiveShadow = false;
     puffs.push(puff);
@@ -470,9 +471,10 @@ function shell(house, anim, snowables) {
     const drift = Math.min(1, (weather?.wind ?? 10) / 45);
     puffs.forEach((puff, i) => {
       const age = (t * 0.12 + i / puffs.length) % 1;
-      puff.position.set(-4.65 + age * age * 6 * drift + Math.sin(t + i) * 0.15, 8.6 + age * (3.2 - drift * 2), -6.8);
-      puff.scale.setScalar(0.5 + age * 1.8);
-      puff.material.opacity = 0.24 * (1 - age);
+      const s = puffState(age, drift, i, t);
+      puff.position.set(s.x, s.y, s.z);
+      puff.scale.setScalar(s.scale);
+      puff.material.opacity = s.opacity;
     });
   });
   // stone footing along the open front

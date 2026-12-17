@@ -26,6 +26,39 @@ export const signWorld = (id) => {
   return [cx - s.x, s.y, cz - s.z];
 };
 
+// how the signs are lettered and lit, shared with the tests: a big
+// board texture so the lettering stays crisp from the Shops camera, a
+// warm emissive so the letters glow after dark (the sign material rides
+// the pane curve in main.js: faint by day, bright at night), and a
+// little lamp over each sign washing its face
+export const SIGN_STYLE = {
+  canvasW: 1024, canvasH: 170, namePx: 118, tradePx: 54,
+  emissive: 0xffe9c4, boardW: 2.3, boardH: 0.38,
+  lampBase: 2.4, lampDist: 4.5, lampDecay: 2, lampUp: 0.32, lampOut: 0.55,
+};
+// the solid board behind the glasshouse sign, so it reads against dark
+// wood instead of the shop's own glowing glass (offsets from the sign's
+// centre, building-local: dz is toward the glass)
+export const SIGN_BACKING = { w: 2.52, h: 0.56, dz: -0.045, t: 0.03 };
+export const signLampWorld = (id) => {
+  const [x, y, z] = signWorld(id);
+  // the buildings face north, so out in front of the face is -z in world
+  return [x, y + SIGN_STYLE.lampUp, z - SIGN_STYLE.lampOut];
+};
+
+// the plaza apron in front of the shops, and how its dirt feathers into
+// the meadow instead of ending at a straight rectangle edge
+export const APRON = { cx: -4, cz: 23.7, w: 18.5, d: 7, feather: 1.4 };
+export function apronAlpha(x, z) {
+  const dx = Math.abs(x - APRON.cx) - (APRON.w / 2 - APRON.feather);
+  const dz = Math.abs(z - APRON.cz) - (APRON.d / 2 - APRON.feather);
+  const t = Math.max(dx, dz) / APRON.feather;
+  if (t <= 0) return 1;
+  if (t >= 1) return 0;
+  const s = 1 - t;
+  return s * s * (3 - 2 * s);
+}
+
 // where he stands to browse a window or trade at a counter: the buildings
 // face north, so the window (local x -0.47) stands east of centre and the
 // counter shelf (local x 0.15, or the bookshop bay at -0.47) west of it

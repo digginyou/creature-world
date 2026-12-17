@@ -4,30 +4,36 @@
 // readable sign, a window full of small real goods, and a serving counter
 // where he buys and sells.
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture, instances, rng } from './kit.js';
-import { SHOPS, SHOP_IDS, SIGN_AT, TRAIL } from './shopData.js';
+import { SHOPS, SHOP_IDS, SIGN_AT, SIGN_STYLE, SIGN_BACKING, APRON, apronAlpha, TRAIL } from './shopData.js';
 import { pot, wateringCan } from './outdoors.js';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 const R = rng(7331);
 
 function signTexture(shop) {
-  return canvasTexture(640, 128, (c, w, h) => {
+  const { canvasW: w, canvasH: h, namePx, tradePx } = SIGN_STYLE;
+  return canvasTexture(w, h, (c) => {
     c.fillStyle = shop.sign;
     c.fillRect(0, 0, w, h);
     c.strokeStyle = '#f0e2c2';
-    c.lineWidth = 4;
-    c.strokeRect(8, 8, w - 16, h - 16);
+    c.lineWidth = 8;
+    c.strokeRect(14, 14, w - 28, h - 28);
     c.textAlign = 'center';
-    // a soft dark edge under the letters keeps them readable at dusk
-    c.shadowColor = 'rgba(0,0,0,0.55)';
-    c.shadowBlur = 3;
-    c.shadowOffsetY = 2;
+    c.textBaseline = 'middle';
+    // a dark edge under the letters keeps them crisp from the Shops
+    // camera; the warm fill is what glows after dark
+    c.lineJoin = 'round';
+    c.strokeStyle = 'rgba(24,14,6,0.9)';
+    c.font = `bold ${namePx}px Georgia, serif`;
+    c.lineWidth = 10;
+    c.strokeText(shop.name, w / 2, h * 0.38);
     c.fillStyle = '#fff6e2';
-    c.font = 'bold 58px Georgia, serif';
-    c.fillText(shop.name, w / 2, 62);
-    c.font = 'bold 27px Georgia, serif';
+    c.fillText(shop.name, w / 2, h * 0.38);
+    c.font = `bold ${tradePx}px Georgia, serif`;
+    c.lineWidth = 7;
+    c.strokeText(shop.trade, w / 2, h * 0.74);
     c.fillStyle = '#eed9a8';
-    c.fillText(shop.trade, w / 2, 100);
+    c.fillText(shop.trade, w / 2, h * 0.74);
   });
 }
 
@@ -251,25 +257,49 @@ function doorUnit(g, shop, paneMat, style) {
   rbox(g, 0.7, 0.08, 0.3, MAT.stone, [0.825, 0.22, 1.35], [0, 0, 0], 0.02); // doorstep
 }
 
-// the big readable sign, at its SIGN_AT spot on the building
-function signUnit(g, id, shop) {
+// the big readable sign, at its SIGN_AT spot on the building, with a
+// little lamp over it so the lettering reads after dark
+function signUnit(g, anim, id, shop) {
   const { x, y, z } = SIGN_AT[id];
   const trim = own(std(shop.trim, { map: TEX.wood, rough: 0.75 }));
+  if (id === 'garden') {
+    // a solid board behind the sign, bolted to the glasshouse frame, so
+    // it reads against dark wood and not the shop's own glowing glass
+    const back = own(std(0x24351c, { map: TEX.wood, rough: 0.9 }));
+    rbox(g, SIGN_BACKING.w, SIGN_BACKING.h, SIGN_BACKING.t, back, [x, y, z + SIGN_BACKING.dz], [0, 0, 0], 0.01);
+    for (const dx of [-0.9, 0.9]) cyl(g, 0.018, 0.018, 0.08, MAT.iron, [x + dx, y + 0.02, z - 0.06], [Math.PI / 2, 0, 0], 6);
+  }
   const tex = signTexture(shop);
-  const sign = own(add(g, new THREE.BoxGeometry(2.3, 0.38, 0.05),
-    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, emissive: 0x33240f, emissiveMap: tex, emissiveIntensity: 0.5 }),
-    [x, y, z]));
+  const signMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, emissive: SIGN_STYLE.emissive, emissiveMap: tex, emissiveIntensity: 0.12 });
+  anim.panes.push(signMat); // rides the pane curve: faint by day, glowing at night
+  const sign = own(add(g, new THREE.BoxGeometry(SIGN_STYLE.boardW, SIGN_STYLE.boardH, 0.05), signMat, [x, y, z]));
   sign.castShadow = true;
   rbox(g, 2.42, 0.06, 0.07, trim, [x, y + 0.22, z]);
   rbox(g, 2.42, 0.06, 0.07, trim, [x, y - 0.22, z]);
+  // the sign lamp: an iron bar with two little lamps washing the face,
+  // lit by a point light in front of the sign (the door lantern's light
+  // sits behind the face and never reaches it)
+  const lampY = y + SIGN_STYLE.lampUp;
+  rbox(g, 1.7, 0.035, 0.035, MAT.iron, [x, lampY, z + 0.3]);
+  for (const dx of [-0.7, 0.7]) {
+    cyl(g, 0.012, 0.012, 0.32, MAT.iron, [x + dx, y + 0.26, z + 0.15], [Math.PI / 2.6, 0, 0], 5);
+    own(cyl(g, 0.032, 0.04, 0.07, new THREE.MeshStandardMaterial({ color: 0xffd58a, emissive: 0xffb85a, emissiveIntensity: 1.4, transparent: true, opacity: 0.9 }), [x + dx, lampY - 0.05, z + 0.3], undefined, 6));
+    own(add(g, new THREE.ConeGeometry(0.055, 0.045, 6), MAT.iron, [x + dx, lampY + 0.01, z + 0.3]));
+  }
+  const glowMesh = glow(g, 0.9, [x, lampY - 0.04, z + 0.32], 0xffc070, 0.4);
+  const light = new THREE.PointLight(0xffc27a, 0, SIGN_STYLE.lampDist, SIGN_STYLE.lampDecay);
+  light.position.set(x, lampY, z + SIGN_STYLE.lampOut);
+  g.add(light);
+  anim.night.push({ light, base: SIGN_STYLE.lampBase, mesh: glowMesh });
 }
 
 // a hanging sign on an iron bracket, for the walk up the trail
-function hangingUnit(g, id, shop, x, y, z) {
+function hangingUnit(g, anim, id, shop, x, y, z) {
   const bracket = group(g, [x, y, z]);
   cyl(bracket, 0.014, 0.014, 0.5, MAT.iron, [0, 0, 0.12], [Math.PI / 2, 0, 0], 6);
   const hangTex = hangingSignTexture(id, shop);
-  const hangMat = new THREE.MeshStandardMaterial({ map: hangTex, roughness: 0.85, emissive: 0x33240f, emissiveMap: hangTex, emissiveIntensity: 0.5 });
+  const hangMat = new THREE.MeshStandardMaterial({ map: hangTex, roughness: 0.85, emissive: SIGN_STYLE.emissive, emissiveMap: hangTex, emissiveIntensity: 0.12 });
+  anim.panes.push(hangMat);
   const hangSide = std(shop.trim, { rough: 0.8 });
   const hang = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.42, 0.42), [hangMat, hangMat, hangSide, hangSide, hangSide, hangSide]);
   hang.position.set(0, -0.3, 0.3);
@@ -401,8 +431,8 @@ function buildTimber(scene, snowables, anim) {
     pos.y += 0.07;
     snowables.roofs.push({ pos, rot: new THREE.Euler().setFromQuaternion(quat), size: [2.95, 0.95] });
   }
-  signUnit(g, 'hardware', shop);
-  hangingUnit(g, 'hardware', shop, 1.25, 1.88, 1.98);
+  signUnit(g, anim, 'hardware', shop);
+  hangingUnit(g, anim, 'hardware', shop, 1.25, 1.88, 1.98);
   lanternUnit(g, anim, -1.25, 1.72, 2.0);
 
   roofUnit(g, snowables, { ridgeY: 3.45, halfSpan: 1.65, len: 3.3, gableMat: plaster, trimMat: beam });
@@ -482,10 +512,10 @@ function buildSeed(scene, snowables, anim) {
 
   counterUnit(g, 0.15, 1.36);
   doorUnit(g, shop, glass, 'glass');
-  signUnit(g, 'garden', shop);
+  signUnit(g, anim, 'garden', shop);
   const post = group(g, [1.75, 0, 1.8]);
   cyl(post, 0.04, 0.05, 2.1, frame, [0, 1.05, 0], undefined, 8);
-  hangingUnit(post, 'garden', shop, 0, 2.05, 0);
+  hangingUnit(post, anim, 'garden', shop, 0, 2.05, 0);
   lanternUnit(g, anim, 1.24, 1.95, 1.34, [0, 1.6, 0], 3.6);
 
   // a glass roof: two slopes of panes in green rafters, no snow caps —
@@ -607,8 +637,8 @@ function buildInk(scene, snowables, anim) {
   const awn = own(add(g, new THREE.BoxGeometry(0.95, 0.03, 0.5), new THREE.MeshStandardMaterial({ map: awnTex, roughness: 0.95, side: THREE.DoubleSide }), [0.825, 2.02, 1.42], [0.32, 0, 0]));
   awn.castShadow = true;
   own(add(g, new THREE.BoxGeometry(0.95, 0.12, 0.02), new THREE.MeshStandardMaterial({ map: awnTex, roughness: 0.95, side: THREE.DoubleSide }), [0.825, 1.9, 1.64], [0, 0, 0]));
-  signUnit(g, 'books', shop);
-  hangingUnit(g, 'books', shop, 1.32, 2.3, 1.45);
+  signUnit(g, anim, 'books', shop);
+  hangingUnit(g, anim, 'books', shop, 1.32, 2.3, 1.45);
   lanternUnit(g, anim, 1.24, 1.95, 1.34);
 
   roofUnit(g, snowables, { ridgeY: 3.35, halfSpan: 1.55, len: 3.1, gableMat: wall, trimMat: cream });
@@ -685,7 +715,7 @@ function lampPost(scene, anim, x, z, ry) {
   anim.night.push({ light, base: 2.4, mesh: glowMesh });
 }
 
-function trailSign(scene) {
+function trailSign(scene, anim) {
   const sign = group(scene, [-3.05, 0, 1.75], 0.1);
   cyl(sign, 0.05, 0.065, 1.6, MAT.darkWood, [0, 0.8, 0], undefined, 8);
   ball(sign, 0.05, MAT.darkWood, [0, 1.63, 0], undefined, 8);
@@ -696,7 +726,8 @@ function trailSign(scene) {
       c.fillText(text, w / 2, h / 2);
     });
     const side = std(0x8a6a40, { map: TEX.wood, rough: 0.8 });
-    const face = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, emissive: 0x3a2410, emissiveMap: tex, emissiveIntensity: 0.3 });
+    const face = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, emissive: 0xffdfae, emissiveMap: tex, emissiveIntensity: 0.12 });
+    anim.panes.push(face);
     const b = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.3, 0.04), [side, side, side, side, face, face]);
     b.position.set(0, y, 0);
     b.castShadow = true;
@@ -734,10 +765,25 @@ function buildTrail(scene, snowables, anim) {
   });
   instances(g, new THREE.DodecahedronGeometry(1, 0), std(0xffffff, { rough: 0.95 }), stones, { shadow: false });
 
-  // the plaza apron in front of the shops
+  // the plaza apron in front of the shops, its dirt feathering into the
+  // meadow at every edge instead of ending at a straight line
   const apronMat = MAT.dirt.clone();
   apronMat.side = THREE.DoubleSide;
-  const apron = add(g, new THREE.PlaneGeometry(17, 5.8), apronMat, [-4, 0.013, 23.7], [-Math.PI / 2, 0, 0], false);
+  apronMat.transparent = true;
+  apronMat.depthWrite = false;
+  apronMat.alphaMap = canvasTexture(160, 64, (c, w, h) => {
+    const img = c.createImageData(w, h);
+    for (let j = 0; j < h; j += 1) for (let i = 0; i < w; i += 1) {
+      const x = APRON.cx + (i / (w - 1) - 0.5) * APRON.w;
+      const z = APRON.cz + (j / (h - 1) - 0.5) * APRON.d;
+      const a = Math.round(apronAlpha(x, z) * 255);
+      const k = (j * w + i) * 4;
+      img.data[k] = a; img.data[k + 1] = a; img.data[k + 2] = a; img.data[k + 3] = 255;
+    }
+    c.putImageData(img, 0, 0);
+  }, { srgb: false });
+  const apron = add(g, new THREE.PlaneGeometry(APRON.w, APRON.d), apronMat, [APRON.cx, 0.013, APRON.cz], [-Math.PI / 2, 0, 0], false);
+  apron.renderOrder = 1;
   apron.receiveShadow = true;
   snowables.paths.push(apronMat);
   // stepping stones from the plaza to each counter
@@ -751,7 +797,7 @@ function buildTrail(scene, snowables, anim) {
     }
   }
 
-  trailSign(scene);
+  trailSign(scene, anim);
   lampPost(scene, anim, -5.3, 9.5, 0.4);
   lampPost(scene, anim, -2.7, 17, -2.6);
   lampPost(scene, anim, -6.6, 22.6, 0.9);
@@ -761,6 +807,16 @@ function buildTrail(scene, snowables, anim) {
   rbox(bench, 1.9, 0.03, 0.04, MAT.darkWood, [0, 0.625, 0]);
   for (const x of [-0.74, 0.74]) for (const z of [-0.2, 0.2]) rbox(bench, 0.12, 0.56, 0.12, MAT.darkWood, [x, 0.27, z], [z * 0.35, 0, x * -0.12]);
   snowables.mounds.push({ parent: bench, p: [-0.62, 0.62, 0], s: [0.3, 0.07, 0.3] });
+  // low anchors in the meadow foreground, so the Shops view's lower
+  // frame has something to hold onto in snow and after dark
+  for (const [x, z, s] of [[-7.6, 15.5, 0.5], [-0.6, 18.5, 0.42], [-8.2, 20.6, 0.36], [0.4, 15.2, 0.3]]) {
+    snowables.mounds.push({ parent: scene, p: [x, 0.02, z], s: [s, s * 0.22, s * 0.8] });
+  }
+  const anchorRocks = [];
+  for (const [x, z, s] of [[-6.9, 17.8, 0.3], [-1.3, 20.9, 0.24], [-7.9, 12.8, 0.2]]) {
+    anchorRocks.push({ p: [x, s * 0.3, z], s: [s, s * 0.62, s * 0.85], r: [0.4, x * 1.7, 0.2], c: 0x8f8574 });
+  }
+  instances(scene, new THREE.DodecahedronGeometry(1, 0), std(0xffffff, { rough: 0.95 }), anchorRocks, { shadow: false });
 }
 
 export function buildShops(scene, snowables, anim) {

@@ -17,7 +17,7 @@ export function groundHeight(x, z) {
 }
 
 // the ground plane's footprint, so views can be checked against its edge
-export const GROUND_BOUNDS = { x0: -172, x1: 128, z0: -170, z1: 110 };
+export const GROUND_BOUNDS = { x0: -172, x1: 320, z0: -170, z1: 300 };
 
 // where the grass tufts grow thick: the home meadow and the southern
 // meadow the trail crosses. Beyond them the grass thins out gradually
@@ -35,3 +35,11 @@ export function meadowDensity(x, z) {
   const t = Math.min(1, d / 20);
   return 1 - t * t * (3 - 2 * t);
 }
+
+// the snow blend for the ground shader: snow keeps the ground texture's
+// light and dark instead of replacing it with one flat colour, so a
+// snow-covered meadow still reads as ground after dark
+export const SNOW_BLEND_GLSL = `
+      float snowLuma = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+      vec3 snowCol = vec3(0.64, 0.68, 0.76) * (0.7 + snowLuma * 0.6);
+      diffuseColor.rgb = mix(diffuseColor.rgb, snowCol, uSnow);`;

@@ -2,7 +2,7 @@
 import { growTree } from './trees.js';
 import { GROVE } from './growth.js';
 import { inShops, inShopView, nearTrail } from './shopData.js';
-import { groundHeight, meadowDensity } from './terrain.js';
+import { groundHeight, meadowDensity, SNOW_BLEND_GLSL } from './terrain.js';
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose } from './kit.js';
 
 let R = rng(49);
@@ -128,11 +128,11 @@ function boughGeometry() {
 
 // the land's shape (flat, then hills easing in) lives in terrain.js
 function groundPlane(scene, snowables) {
-  const geo = new THREE.PlaneGeometry(300, 280, 250, 235);
+  const geo = new THREE.PlaneGeometry(492, 470, 410, 390);
   geo.rotateX(-Math.PI / 2);
-  geo.translate(-22, 0, -30);
+  geo.translate(74, 0, 65);
   const uv = geo.attributes.uv;
-  for (let i = 0; i < uv.count; i += 1) uv.setXY(i, uv.getX(i) * 1.67, uv.getY(i) * 1.87);
+  for (let i = 0; i < uv.count; i += 1) uv.setXY(i, uv.getX(i) * 2.74, uv.getY(i) * 3.14);
   const p = geo.attributes.position;
   for (let i = 0; i < p.count; i += 1) {
     const x = p.getX(i);
@@ -152,7 +152,7 @@ function groundPlane(scene, snowables) {
       '#include <map_fragment>',
       `#include <map_fragment>
       diffuseColor.rgb = mix(diffuseColor.rgb, texture2D(uDry, vMapUv).rgb * diffuse, uDormant);
-      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.64, 0.68, 0.76), uSnow);`,
+      ${SNOW_BLEND_GLSL}`,
     );
   };
   add(scene, geo, material, [0, 0, 0], [0, 0, 0], false);

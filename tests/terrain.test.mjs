@@ -130,3 +130,48 @@ test('the ground never runs out inside the Shops or Overview frames', () => {
     assert.equal(hillOut(x, z), 0, `${id} stands on the flat`);
   }
 });
+
+test('the Shops ground holds at orbit and zoom extremes', () => {
+  const view = { eye: [-3.7, 5.6, 10], look: [-3.7, 2.0, 25], fit: [7.4, 2.4] };
+  const pulled = (aspect) => {
+    const need = Math.max(view.fit[0] / (tanV * aspect), view.fit[1] / tanV);
+    const dist = Math.hypot(view.eye[0] - view.look[0], view.eye[1] - view.look[1], view.eye[2] - view.look[2]);
+    const narrow = Math.max(1, Math.min(4.5, need / dist));
+    return view.look.map((v, i) => v + (view.eye[i] - v) * narrow);
+  };
+  // swing the eye around the look point the way a visitor dragging the
+  // orbit would: sideways, lower and higher, zoomed in and out
+  const orbited = (eye, az, lift, zoom) => {
+    const d = [eye[0] - view.look[0], (eye[1] - view.look[1]) * lift, eye[2] - view.look[2]];
+    const cos = Math.cos(az);
+    const sin = Math.sin(az);
+    return [
+      view.look[0] + (d[0] * cos + d[2] * sin) * zoom,
+      Math.max(0.6, view.look[1] + d[1] * zoom),
+      view.look[2] + (-d[0] * sin + d[2] * cos) * zoom,
+    ];
+  };
+  const cameras = [];
+  for (const [label, aspect] of [['phone', 390 / 844], ['tablet', 4 / 3], ['desktop', 1920 / 959]]) {
+    const eye = pulled(aspect);
+    for (const az of [-0.55, 0.55]) for (const lift of [0.55, 1.5]) for (const zoom of [0.45, 1.7]) {
+      cameras.push([`${label} az${az} lift${lift} zoom${zoom}`, orbited(eye, az, lift, zoom), aspect]);
+    }
+  }
+  for (const [label, eye, aspect] of cameras) {
+    for (const dir of frameRays(eye, view.look, aspect)) {
+      if (dir[1] >= -0.01) continue;
+      let hit = null;
+      for (let t = 0.5; t < 400; t += 0.5) {
+        const x = eye[0] + dir[0] * t;
+        const y = eye[1] + dir[1] * t;
+        const z = eye[2] + dir[2] * t;
+        if (x < GROUND_BOUNDS.x0 || x > GROUND_BOUNDS.x1 || z < GROUND_BOUNDS.z0 || z > GROUND_BOUNDS.z1) break;
+        if (y <= groundHeight(x, z)) { hit = [x, z]; break; }
+      }
+      assert.ok(hit, `${label}: frame ray [${dir.map((v) => v.toFixed(2))}] meets the ground`);
+      assert.ok(hit[0] > GROUND_BOUNDS.x0 + 4 && hit[0] < GROUND_BOUNDS.x1 - 4 && hit[1] > GROUND_BOUNDS.z0 + 4 && hit[1] < GROUND_BOUNDS.z1 - 4,
+        `${label}: ground meets the ray at (${hit[0].toFixed(1)}, ${hit[1].toFixed(1)}), clear of the plane's edge`);
+    }
+  }
+});
