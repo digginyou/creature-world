@@ -11,7 +11,7 @@
 // (the workbench cone) are written in this convention.
 
 import { groundHeight } from './terrain.js';
-import { BUILDINGS, buildingAt } from './interiors.js';
+import { BUILDINGS } from './interiors.js';
 
 const TAU = Math.PI * 2;
 
@@ -35,10 +35,15 @@ export const HOUSE = {
 // examine views sit ~1.6 units out and the phone Overview pullback
 // reaches ~151, so tighter global limits would clamp the presets
 // themselves. Per-view fences (the workbench) stay tighter.
-export const GLOBAL_LIMITS = { minPolar: 0.02, maxPolar: Math.PI * 0.52, minDist: 0.8, maxDist: 180 };
+// maxPolar stops a hair past horizontal — the shelves view's
+// authored eye sits 0.1 below its look point — but nowhere near
+// the 93.6° that settled the Shops camera looking up into black
+// sky (round 4); the crest-margin solver does the rest.
+export const GLOBAL_LIMITS = { minPolar: 0.02, maxPolar: Math.PI / 2 + 0.03, minDist: 0.8, maxDist: 180 };
 // where the target may roam: every room and the shops clearing, with
-// margin, but not off into the hills
-export const TARGET_BOUNDS = { minX: -54, maxX: 42, minY: 0, maxY: 14, minZ: -34, maxZ: 50 };
+// margin, but not off into the hills — zoom-anchor drift used to
+// march the Shops target to z=50, deep in the southern slope
+export const TARGET_BOUNDS = { minX: -50, maxX: 42, minY: 0, maxY: 14, minZ: -26, maxZ: 34 };
 
 // damping rates (per second): current closes on goal like
 // exp(-rate·t), so 5.2 ≈ a 0.08-per-frame factor at 60fps
@@ -105,6 +110,14 @@ export function createOrbit(init) {
     fence: null,
     limits: GLOBAL_LIMITS,
     events: { flightEnded: false },
+    // fling velocity is estimated over a trailing time window of
+    // input samples, stamped on this clock (advanced by step), so a
+    // slow device delivering one fat pointer event per frame cannot
+    // inflate it the way a per-event dt division did
+    clock: 0,
+    velSamples: [],
+    // the indoor camera's current slide-around-the-walls deflection
+    deflect: { az: 0, pol: 0 },
   };
 }
 
@@ -140,14 +153,17 @@ function clampSpherical(state, s, applyFence = true) {
   // cannot clear it, the target lifts the rest. Orbiting at any
   // distance slides the camera along the hills instead of behind
   // them, and the camera xz moves as polar changes, so settle it
-  // over a few passes.
-  for (let iter = 0; iter < 4; iter++) {
+  // over a few passes. The required clearance grows with distance
+  // (round 4): at 180 units a segment grazing a crest by 0.3 still
+  // hides the subject behind the slope — the Shops zoom-out settle
+  // — so mid-segment clearance scales with radius.
+  for (let iter = 0; iter < 6; iter++) {
     const sp = Math.sin(s.polar);
     const cx = s.target.x + s.radius * sp * Math.sin(s.azimuth);
     const cz = s.target.z + s.radius * sp * Math.cos(s.azimuth);
     const cy = s.target.y + s.radius * Math.cos(s.polar);
     const horiz = Math.hypot(cx - s.target.x, cz - s.target.z);
-    const N = clamp(Math.ceil(horiz / 2), 16, 80);
+    const N = clamp(Math.ceil(horiz / 1.2), 24, 160);
     let cyReq = groundHeight(cx, cz) + CAMERA_MARGIN;
     for (let i = 0; i <= N; i++) {
       const f = 0.03 + (0.97 * i) / N;
@@ -155,7 +171,9 @@ function clampSpherical(state, s, applyFence = true) {
         s.target.x + (cx - s.target.x) * f,
         s.target.z + (cz - s.target.z) * f,
       );
-      const req = s.target.y + (g + 0.13 + 0.24 * f - s.target.y) / f;
+      // the 1.12 + 0.04 safety covers terrain peaks between samples
+      const clear = Math.max(0.13 + 0.24 * f, 0.006 * s.radius * Math.min(1, f / 0.12, (1 - f) / 0.12)) * 1.12 + 0.04;
+      const req = s.target.y + (g + clear - s.target.y) / f;
       if (req > cyReq) cyReq = req;
     }
     if (cy >= cyReq - 1e-4) break;
@@ -188,6 +206,8 @@ export function setInstant(state, s) {
   state.goal = snap(s);
   state.flight = null;
   state.vel = { azimuth: 0, polar: 0, pan: { x: 0, y: 0, z: 0 } };
+  state.velSamples = [];
+  state.deflect = { az: 0, pol: 0 };
   clampSpherical(state, state.goal);
   state.cur = snap(state.goal);
 }
@@ -203,6 +223,7 @@ export function flyTo(state, to, dur = 1.2) {
   state.flight = { t: 0, dur: Math.max(0.05, dur), from, to: dest };
   state.goal = snap(dest);
   state.vel = { azimuth: 0, polar: 0, pan: { x: 0, y: 0, z: 0 } };
+  state.velSamples = [];
 }
 
 export function cancelFlight(state) {
@@ -220,17 +241,51 @@ export function focusFlight(state, point, dur = 0.8) {
   flyTo(state, to, dur);
 }
 
-// drag rotation. dt (seconds since the last move) feeds the fling
-// velocity; pass 0 for keyboard turns, which should not fling
+// ---- fling velocity ------------------------------------------------
+// Estimated over a trailing window of input samples stamped on the
+// step clock, never from a single event's dt: on a slow device the
+// browser delivers one pointer event per frame carrying the whole
+// frame's movement, and dividing that by a dt capped at 0.1s
+// overstated the fling several-fold (round 4's overshoot). The
+// window spans at least ~0.12s of real time (two samples minimum),
+// and the estimate is capped at a hard flick's speed.
+const VEL_CAP = 5.5; // rad/s
+const PAN_VEL_CAP = 60; // world units/s
+
+function recordSample(state, dAz, dPol, dPan) {
+  const samples = state.velSamples ?? (state.velSamples = []);
+  samples.push({ t: state.clock ?? 0, az: dAz, pol: dPol, pan: dPan });
+  while (samples.length > 2 && samples[0].t < (state.clock ?? 0) - 0.3) samples.shift();
+  // include samples back to 0.12s ago, or at least the last two
+  let i = samples.length - 1;
+  let az = 0, pol = 0;
+  const pan = { x: 0, y: 0, z: 0 };
+  let oldest = samples[i].t;
+  for (; i >= 0; i--) {
+    const s = samples[i];
+    az += s.az; pol += s.pol;
+    pan.x += s.pan.x; pan.y += s.pan.y; pan.z += s.pan.z;
+    oldest = s.t;
+    if ((state.clock ?? 0) - s.t >= 0.12) break;
+  }
+  const span = Math.max((state.clock ?? 0) - oldest, 0.04);
+  state.vel.azimuth = clamp(az / span, -VEL_CAP, VEL_CAP);
+  state.vel.polar = clamp(pol / span, -VEL_CAP, VEL_CAP);
+  const v = state.vel.pan;
+  v.x = pan.x / span; v.y = pan.y / span; v.z = pan.z / span;
+  const speed = Math.hypot(v.x, v.y, v.z);
+  if (speed > PAN_VEL_CAP) { const k = PAN_VEL_CAP / speed; v.x *= k; v.y *= k; v.z *= k; }
+}
+
+// drag rotation. dt > 0 marks a real drag event and feeds the fling
+// velocity window; pass 0 for keyboard turns, which should not fling
 export function rotateBy(state, dAz, dPol, dt = 0) {
   const g = state.goal;
   g.azimuth += dAz;
   g.polar += dPol;
   clampSpherical(state, g);
   if (dt > 0) {
-    const k = 0.45;
-    state.vel.azimuth = clamp(state.vel.azimuth * (1 - k) + (dAz / dt) * k, -14, 14);
-    state.vel.polar = clamp(state.vel.polar * (1 - k) + (dPol / dt) * k, -14, 14);
+    recordSample(state, dAz, dPol, { x: 0, y: 0, z: 0 });
     // pushing against a fence should not store up a fling through it
     const L = state.limits;
     if (g.polar <= L.minPolar || g.polar >= L.maxPolar) state.vel.polar = 0;
@@ -247,15 +302,7 @@ export function panByPixels(state, dx, dy, viewportH, fovDeg, dt = 0) {
   const ddy = right.y * -dx * wpp + up.y * dy * wpp;
   const ddz = right.z * -dx * wpp + up.z * dy * wpp;
   panByDelta(state, ddx, ddy, ddz);
-  if (dt > 0) {
-    const k = 0.45;
-    const v = state.vel.pan;
-    v.x = v.x * (1 - k) + (ddx / dt) * k;
-    v.y = v.y * (1 - k) + (ddy / dt) * k;
-    v.z = v.z * (1 - k) + (ddz / dt) * k;
-    const speed = Math.hypot(v.x, v.y, v.z);
-    if (speed > 60) { const s = 60 / speed; v.x *= s; v.y *= s; v.z *= s; }
-  }
+  if (dt > 0) recordSample(state, 0, 0, { x: ddx, y: ddy, z: ddz });
 }
 
 function panByDelta(state, dx, dy, dz) {
@@ -284,19 +331,28 @@ export function zoomAt(state, scale, anchor = null) {
     // never kick in and shove the anchor off the cursor
     const B = TARGET_BOUNDS;
     const ax = clamp(anchor.x, B.minX, B.maxX);
-    const ay = clamp(anchor.y, B.minY, B.maxY);
+    // an anchor under the ground is lifted to the ground, so a low
+    // cursor cannot drag the target down through the terrain
+    const ay = clamp(Math.max(anchor.y, groundHeight(anchor.x, anchor.z)), B.minY, B.maxY);
     const az = clamp(anchor.z, B.minZ, B.maxZ);
     const t = state.goal.target;
+    const prevY = t.y;
     t.x = ax + (t.x - ax) * s;
     t.y = ay + (t.y - ay) * s;
     t.z = az + (t.z - az) * s;
+    // zooming out must never raise the target above both where it
+    // was and the anchor: with a low cursor the raw blend marches
+    // the target up into the air tick after tick (the Shops target
+    // ended 5 units over the roofs). Zoom-in and high-cursor
+    // zoom-out keep the anchor exactly pixel-fixed.
+    if (s > 1) t.y = Math.min(t.y, Math.max(prevY, ay));
   }
   state.goal.radius = r1;
   clampSpherical(state, state.goal);
 }
 
 // where a pointer ray meets the plane through the goal target facing
-// the camera — the zoom-to-cursor anchor
+// the camera — the zoom-to-cursor anchor of last resort
 export function rayAnchor(state, origin, dir, out = {}) {
   const sp = Math.sin(state.goal.polar), cp = Math.cos(state.goal.polar);
   const fx = -sp * Math.sin(state.goal.azimuth);
@@ -314,6 +370,48 @@ export function rayAnchor(state, origin, dir, out = {}) {
   return out;
 }
 
+// where a pointer ray first meets the scene: a building's solid
+// geometry (exact slab test) or the terrain (marched, then
+// bisected). Zoom anchors here, on the thing actually under the
+// cursor — a ground-plane anchor shoots past buildings at low
+// polar angles and marches the target off across the meadow, and
+// a target-plane anchor floats under the terrain for low cursors.
+// Falls back to the target plane when the ray meets nothing.
+export function sceneAnchor(state, origin, dir, out = {}) {
+  const maxT = Math.max(30, state.goal.radius * 3);
+  let bestT = Infinity;
+  for (const b of BUILDINGS) {
+    for (const box of b.blockers) {
+      const iv = rayInterval(origin, dir, box, 0);
+      if (iv && iv[0] > 0.1 && iv[0] < bestT) bestT = iv[0];
+    }
+  }
+  // terrain: march until the ray dips under the ground, then bisect
+  const stepT = 1.2;
+  let prevT = 0;
+  let prevAbove = origin.y - groundHeight(origin.x, origin.z);
+  for (let t = stepT; t <= maxT; t += stepT) {
+    const x = origin.x + dir.x * t, y = origin.y + dir.y * t, z = origin.z + dir.z * t;
+    const above = y - groundHeight(x, z);
+    if (above <= 0 && prevAbove > 0) {
+      let lo = prevT, hi = t;
+      for (let i = 0; i < 8; i++) {
+        const mid = (lo + hi) / 2;
+        const mx = origin.x + dir.x * mid, my = origin.y + dir.y * mid, mz = origin.z + dir.z * mid;
+        if (my - groundHeight(mx, mz) > 0) lo = mid; else hi = mid;
+      }
+      if (hi < bestT) bestT = hi;
+      break;
+    }
+    prevT = t; prevAbove = above;
+  }
+  if (bestT === Infinity) return rayAnchor(state, origin, dir, out);
+  out.x = origin.x + dir.x * bestT;
+  out.y = origin.y + dir.y * bestT;
+  out.z = origin.z + dir.z * bestT;
+  return out;
+}
+
 // where a ray meets a horizontal plane (the ground, for focus)
 export function planePoint(origin, dir, y = 0) {
   if (Math.abs(dir.y) < 1e-6) return null;
@@ -324,7 +422,10 @@ export function planePoint(origin, dir, y = 0) {
 
 // the pointer rested before letting go: no fling
 export function endDrag(state, idleMs) {
-  if (idleMs > 80) state.vel = { azimuth: 0, polar: 0, pan: { x: 0, y: 0, z: 0 } };
+  if (idleMs > 80) {
+    state.vel = { azimuth: 0, polar: 0, pan: { x: 0, y: 0, z: 0 } };
+    state.velSamples = [];
+  }
 }
 
 // ---- indoor collision -------------------------------------------
@@ -332,21 +433,29 @@ export function endDrag(state, idleMs) {
 // still failed: the box edge runs through the side bookcase and
 // the cabinet, partitions cross the box, and the public library
 // had no shell at all — orbits ended inside walls and furniture,
-// or outside the building looking at its back. The clamp now works
-// on the ray from the target to the camera: the camera stops
-// INDOOR_MARGIN short of the first solid box (interiors.js) the
-// ray would cross, so it slides along real walls, passes through
-// real doorways and out the open dollhouse fronts, and can never
-// sit on the far side of a partition from its target. A blocker
-// the target itself sits in (the bed, the cabinet, the bench) is
-// exited, not crossed into. Engagement blends in with the
-// target's depth inside the building and out with distance, so
-// flights and Follow crossing a doorway never pop, and the
-// Overview (target in the footprint, camera far out) stays free.
+// or outside the building looking at its back. Round 3 clamped the
+// ray from target to camera at the first solid box, blended by
+// target depth and radius; live, the blend let the camera cross
+// walls at room-scale radii, and where the ray stopped short the
+// camera collapsed to 0.35 from its target — inside Button's eye
+// on Follow orbits. Round 4 solves the camera position instead:
+// along any direction the room allows a distance interval [floor,
+// cap] (past furniture the target perches in, short of the first
+// wall). The rendered radius is the desired radius clamped into
+// that interval, and when the desired direction's interval cannot
+// reach 2.2 units the direction itself deflects — the camera
+// slides along the walls to the nearest direction that can, so
+// orbiting a room never collapses into the subject and zooming
+// out leaves through the dollhouse openings instead of popping
+// through a wall. Engagement is binary (target within the
+// footprint band, room-scale radius): a partial blend is exactly
+// what let round 3's camera dwell across walls.
 
 const INDOOR_MARGIN = 0.4; // camera keeps this far from solid geometry
 const BAND_MARGIN = 0.12; // never inside geometry plus this, blend or not
 const MIN_CAM_DIST = 0.35; // closest the clamp lets the camera sit to its target
+const INDOOR_MIN_DIST = 2.2; // rendered distance floor indoors (no eye close-ups)
+const INDOOR_MAX_RADIUS = 34; // beyond this the camera is an exterior view
 
 const inBox = (p, b) => p.x >= b.x0 && p.x <= b.x1 && p.y >= b.y0 && p.y <= b.y1 && p.z >= b.z0 && p.z <= b.z1;
 
@@ -374,42 +483,122 @@ function rayInterval(o, d, b, expand) {
   return [t0, t1, axis];
 }
 
-// how far along the ray the camera may sit. A box the target
-// perches in or on (the bed he sleeps in, the chair he reads in,
-// the bench he works at, the cabinet the shelves view aims into)
-// is exited: the camera sits just past its margin face, and boxes
-// whose margin zone ends inside that exit (the stool under the
-// bench ray) don't block. Every other box blocks at its real
-// entry face minus the margin — including when the target stands
-// inside the margin zone near a wall, where the camera stops on
-// the target's side instead of being pushed through.
-function rayClampDistance(target, dir, dist, blockers) {
-  let perchExit = 0;
-  const blocks = [];
-  for (const b of blockers) {
-    const ivE = rayInterval(target, dir, b, INDOOR_MARGIN);
-    if (!ivE || ivE[1] <= 0) continue;
-    if (isPerch(target, b)) { perchExit = Math.max(perchExit, ivE[1]); continue; }
-    const ivU = rayInterval(target, dir, b, 0);
-    if (ivU && ivU[0] > 0) blocks.push(ivU);
-  }
-  let d = Math.max(dist, perchExit);
-  for (const ivU of blocks) {
-    // a wall entry before the perch exit wins: the camera stops at
-    // the wall face and the push-out below finds it a valid spot.
-    // The margin is perpendicular to the entry face: a ray running
-    // nearly parallel to a wall stops further back along itself.
-    if (d > ivU[0]) {
-      const along = INDOOR_MARGIN / Math.max(Math.abs(dir[ivU[2]]), 0.3);
-      d = Math.max(ivU[0] - along, MIN_CAM_DIST);
-    }
-  }
-  return { d, perchExit };
-}
-
 const isPerch = (target, b) => target.x >= b.x0 - 0.1 && target.x <= b.x1 + 0.1
   && target.z >= b.z0 - 0.1 && target.z <= b.z1 + 0.1
   && target.y >= b.y0 - 0.1 && target.y <= b.y1 + 0.45;
+
+// the distance interval a direction allows: the camera must sit at
+// or beyond `floor` (out of furniture the target perches in, past
+// its margin face) and at or short of `cap` (the first wall's real
+// entry face minus a margin measured perpendicular to that face).
+// cap < floor means the direction has no valid camera distance.
+function allowedDistance(target, dir, blockers) {
+  let cap = Infinity;
+  let floor = 0;
+  for (const b of blockers) {
+    const ivE = rayInterval(target, dir, b, INDOOR_MARGIN);
+    if (!ivE || ivE[1] <= 0) continue;
+    if (isPerch(target, b)) { floor = Math.max(floor, ivE[1]); continue; }
+    const ivU = rayInterval(target, dir, b, 0);
+    if (ivU && ivU[0] > 0) {
+      const along = INDOOR_MARGIN / Math.max(Math.abs(dir[ivU[2]]), 0.3);
+      cap = Math.min(cap, ivU[0] - along);
+    }
+  }
+  return { cap, floor, valid: cap >= floor };
+}
+
+// direction for a spherical state, as a unit vector
+function dirFromSpherical(azimuth, polar, out = {}) {
+  const sp = Math.sin(polar);
+  out.x = sp * Math.sin(azimuth);
+  out.y = Math.cos(polar);
+  out.z = sp * Math.cos(azimuth);
+  return out;
+}
+
+const DEFLECT_AZ = [0, 0.05, -0.05, 0.1, -0.1, 0.18, -0.18, 0.3, -0.3, 0.45, -0.45, 0.65, -0.65, 0.9, -0.9, 1.2, -1.2, 1.55, -1.55, 1.95, -1.95, 2.4, -2.4, 2.85, -2.85, Math.PI];
+const DEFLECT_POL = [0, 0.12, -0.12, 0.25, -0.25, 0.4, -0.4, 0.6, -0.6, 0.85, -0.85, 1.15, -1.15];
+
+// Solve the rendered camera position indoors: keep the desired
+// direction when the room allows the desired radius (the common
+// case, and every authored preset); otherwise slide along the
+// walls. The deflection eases toward the chosen offset through
+// valid directions only, so the slide never pops or crosses.
+function solveIndoor(state, target, azimuth, polar, radius, blockers) {
+  const dir = dirFromSpherical(azimuth, polar, {});
+  const here = allowedDistance(target, dir, blockers);
+  const need = Math.min(radius, INDOOR_MIN_DIST);
+  const prev = state?.deflect ?? { az: 0, pol: 0 };
+  if (here.valid && Math.min(here.cap, radius) >= radius - 1e-9 && prev.az === 0 && prev.pol === 0) {
+    return { dir, r: Math.max(Math.min(radius, here.cap), here.floor), deflect: prev };
+  }
+  // score a candidate direction: achieved distance, minus a strong
+  // preference for small deflections and for staying near the
+  // previous deflection (continuity)
+  const evaluate = (dAz, dPol) => {
+    const p = clamp(polar + dPol, GLOBAL_LIMITS.minPolar, GLOBAL_LIMITS.maxPolar);
+    const d = dirFromSpherical(azimuth + dAz, p, {});
+    const a = allowedDistance(target, d, blockers);
+    if (!a.valid) return null;
+    const achieved = Math.min(a.cap, radius);
+    const score = achieved - 6 * (Math.abs(dAz) + Math.abs(dPol))
+      - 1.5 * (Math.abs(dAz - prev.az) + Math.abs(dPol - prev.pol));
+    return { dAz, dPol: p - polar, dir: d, a, achieved, score };
+  };
+  let best = null;
+  let bestAny = null;
+  const consider = (cand) => {
+    if (!cand) return;
+    if (!bestAny || cand.score > bestAny.score) bestAny = cand;
+    if (cand.achieved >= need - 1e-9 && (!best || cand.score > best.score)) best = cand;
+  };
+  for (const dAz of DEFLECT_AZ) for (const dPol of DEFLECT_POL) consider(evaluate(dAz, dPol));
+  consider(evaluate(0, GLOBAL_LIMITS.minPolar - polar)); // straight up and over
+  consider(evaluate(0, GLOBAL_LIMITS.maxPolar - polar));
+  // refine around the leader: a target wedged in a pocket (behind
+  // the bed, under the cabinet) may only have a narrow window of
+  // valid directions, narrower than the coarse grid
+  for (let round = 0; round < 2; round++) {
+    const lead = best ?? bestAny;
+    if (!lead) break;
+    const before = lead;
+    for (const dAz of [-0.16, -0.08, 0, 0.08, 0.16]) {
+      for (const dPol of [-0.24, -0.12, 0, 0.12, 0.24]) {
+        consider(evaluate(lead.dAz + dAz, lead.dPol + dPol));
+      }
+    }
+    if ((best ?? bestAny) === before) break;
+  }
+  const chosen = best ?? bestAny;
+  if (!chosen) {
+    // no valid direction at all (target sealed in geometry): sit
+    // at the minimum distance along the desired direction and let
+    // the push-out backstop find the nearest face
+    return { dir, r: MIN_CAM_DIST, deflect: prev };
+  }
+  // ease the deflection from the previous offset toward the chosen
+  // one, at most 0.35 rad per frame, stopping at the farthest
+  // sampled point on the way that still reaches the floor
+  let useAz = chosen.dAz, usePol = chosen.dPol, use = chosen;
+  const steps = 8;
+  for (let i = 1; i <= steps; i++) {
+    const f = i / steps;
+    const dAz = prev.az + (chosen.dAz - prev.az) * f;
+    const dPol = prev.pol + (chosen.dPol - prev.pol) * f;
+    if (Math.abs(dAz - prev.az) + Math.abs(dPol - prev.pol) > 0.35 && i > 1) break;
+    const p = clamp(polar + dPol, GLOBAL_LIMITS.minPolar, GLOBAL_LIMITS.maxPolar);
+    const d = dirFromSpherical(azimuth + dAz, p, {});
+    const a = allowedDistance(target, d, blockers);
+    if (!a.valid) break;
+    const achieved = Math.min(a.cap, radius);
+    if (best && achieved < need - 1e-9) break;
+    useAz = dAz; usePol = p - polar; use = { dir: d, a, achieved };
+    if (f === 1) break;
+  }
+  const r = Math.max(Math.min(radius, use.a.cap), use.a.floor);
+  return { dir: use.dir, r, deflect: { az: useAz, pol: usePol } };
+}
 
 // final safety, whatever the blend or flight did: the camera never
 // sits inside solid geometry. Push it out through the nearest face
@@ -441,7 +630,13 @@ function pushOutOfGeometry(pos, target) {
       const p = { x: pos.x, y: pos.y, z: pos.z };
       p[c.axis] = c.v;
       return { p, disp: Math.abs(c.v - pos[c.axis]) };
-    }).sort((a, b) => a.disp - b.disp);
+    })
+      // never push the camera under the terrain: a box resting on
+      // the ground (a shop, a bookcase) has its nearest face at
+      // the floor, and the camera belongs on a side face instead
+      .filter((c) => c.p.y >= groundHeight(c.p.x, c.p.z) + 0.15)
+      .sort((a, b) => a.disp - b.disp);
+    if (!cands.length) return;
     // prefer a face the target can actually see: the segment from
     // the target to the candidate must cross no solid box (perch
     // furniture excepted), so the camera never pops through a wall
@@ -473,56 +668,49 @@ function pushOutOfGeometry(pos, target) {
 }
 
 // the last word on where the rendered camera may sit. Indoors, the
-// ray clamp above (blended); everywhere, never inside solid
-// geometry — during a blend or a flight the camera is pushed to
-// the nearer face along its ray rather than dwelling in a wall —
-// and always with a terrain-clear sightline to the target.
-export function clampCameraPosition(pos, target, radius) {
+// deflection solve above; everywhere, never inside solid geometry
+// (the push-out backstop), and always with a terrain-clear
+// sightline to the target at the distance-scaled crest margin.
+export function clampCameraPosition(pos, target, radius, state = null, azimuth = null, polar = null) {
   const dx = pos.x - target.x, dy = pos.y - target.y, dz = pos.z - target.z;
   const dist = Math.hypot(dx, dy, dz);
-  if (dist > 1e-6) {
-    const dir = { x: dx / dist, y: dy / dist, z: dz / dist };
-    let d = dist;
-    const hit = buildingAt(target);
-    if (hit) {
-      const byDepth = clamp(hit.depth / 0.6, 0, 1);
-      const byRadius = radius <= 18 ? 1 : radius >= 30 ? 0 : (30 - radius) / 12;
-      const e = byDepth * byRadius;
-      if (e > 0) {
-        const { d: dc } = rayClampDistance(target, dir, dist, hit.building.blockers);
-        d = dist + (dc - dist) * e;
-      }
-      // crossing safety: a partial blend (target near a doorway,
-      // mid-flight) must still never leave the camera across a
-      // solid wall from its target — the blend fades through
-      // openings, not through walls. Faded by radius alone, so a
-      // far-out Overview orbit stays free.
-      if (byRadius > 0) {
-        const { perchExit } = rayClampDistance(target, dir, dist, hit.building.blockers);
-        let dSafe = d;
-        for (const b of hit.building.blockers) {
-          if (isPerch(target, b)) continue;
-          const ivU = rayInterval(target, dir, b, 0);
-          if (ivU && ivU[0] > 0.25 && d > ivU[0]) {
-            dSafe = Math.min(dSafe, Math.max(ivU[0] - 0.02, MIN_CAM_DIST));
-          }
-        }
-        d = d + (Math.min(d, dSafe) - d) * byRadius;
-      }
+  if (dist > 1e-6 && radius < INDOOR_MAX_RADIUS) {
+    // engage while the target stands in or just beside a building
+    // (porch and doorway included), so Follow crossing a threshold
+    // never leaves the camera across a wall
+    let hit = null;
+    for (const b of BUILDINGS) {
+      const f = b.footprint;
+      if (target.y > f.topY) continue;
+      const depth = Math.min(target.x - f.minX, f.maxX - target.x, target.z - f.minZ, f.maxZ - target.z);
+      if (depth > -1.5 && (!hit || depth > hit.depth)) hit = { building: b, depth };
     }
-    if (d !== dist) {
-      pos.x = target.x + dir.x * d;
-      pos.y = target.y + dir.y * d;
-      pos.z = target.z + dir.z * d;
+    if (hit) {
+      const sph = azimuth === null || polar === null
+        ? sphericalFromOffset({ x: dx, y: dy, z: dz })
+        : { azimuth, polar };
+      const solved = solveIndoor(state, target, sph.azimuth, sph.polar, radius, hit.building.blockers);
+      if (state) state.deflect = solved.deflect;
+      pos.x = target.x + solved.dir.x * solved.r;
+      pos.y = target.y + solved.dir.y * solved.r;
+      pos.z = target.z + solved.dir.z * solved.r;
     }
   }
+  // push out of geometry, raise for the sightline, then once more
+  // each: a raise can lift the camera into a ceiling box, and a
+  // push-out can leave it a hair over the ground
   pushOutOfGeometry(pos, target);
-  // terrain sightline backstop: raise the camera until the segment
-  // to the target clears the ground (the spherical clamp normally
-  // settles this first; this covers blended and flight frames)
-  for (let pass = 0; pass < 2; pass++) {
+  terrainRaise(pos, target);
+  pushOutOfGeometry(pos, target);
+  terrainRaise(pos, target);
+  return pos;
+}
+
+function terrainRaise(pos, target) {
+  for (let pass = 0; pass < 3; pass++) {
     const horiz = Math.hypot(pos.x - target.x, pos.z - target.z);
-    const N = clamp(Math.ceil(horiz / 2), 16, 80);
+    const distNow = Math.hypot(pos.x - target.x, pos.y - target.y, pos.z - target.z);
+    const N = clamp(Math.ceil(horiz / 1.2), 24, 160);
     let cyReq = groundHeight(pos.x, pos.z) + CAMERA_MARGIN;
     for (let i = 0; i <= N; i++) {
       const f = 0.03 + (0.97 * i) / N;
@@ -530,13 +718,13 @@ export function clampCameraPosition(pos, target, radius) {
         target.x + (pos.x - target.x) * f,
         target.z + (pos.z - target.z) * f,
       );
-      const req = target.y + (g + 0.13 + 0.24 * f - target.y) / f;
+      const clear = Math.max(0.13 + 0.24 * f, 0.006 * distNow * Math.min(1, f / 0.12, (1 - f) / 0.12)) * 1.12 + 0.04;
+      const req = target.y + (g + clear - target.y) / f;
       if (req > cyReq) cyReq = req;
     }
     if (pos.y >= cyReq - 1e-4) break;
     pos.y = cyReq;
   }
-  return pos;
 }
 
 export function cameraPosition(state, out = {}) {
@@ -544,7 +732,7 @@ export function cameraPosition(state, out = {}) {
   o.x += state.cur.target.x;
   o.y += state.cur.target.y;
   o.z += state.cur.target.z;
-  return clampCameraPosition(o, state.cur.target, state.cur.radius);
+  return clampCameraPosition(o, state.cur.target, state.cur.radius, state, state.cur.azimuth, state.cur.polar);
 }
 
 export function settled(state) {
@@ -560,11 +748,29 @@ export function settled(state) {
 
 // advance one frame. opts.followTarget: a point the goal target
 // should keep up with (Button, while following). opts.idleRotate:
-// the Overview's slow drift. Returns { flightEnded }
+// the Overview's slow drift. Returns { flightEnded }.
+//
+// The frame is integrated in substeps of at most 1/60s (round 4):
+// the device browser renders at 5-20fps under load, and a single
+// 0.2s step made inertia travel and clamp settling depend on the
+// frame rate. Substepped, the same input stream produces the same
+// camera path at any frame rate. dt is capped at 0.3s so a
+// tab-switch gap cannot teleport the camera.
 export function step(state, dt, opts = {}) {
   const events = state.events;
   events.flightEnded = false;
   if (!(dt > 0)) return events;
+  dt = Math.min(dt, 0.3);
+  const n = Math.max(1, Math.ceil(dt / (1 / 60)));
+  const h = dt / n;
+  for (let i = 0; i < n; i++) {
+    state.clock = (state.clock ?? 0) + h;
+    stepOnce(state, h, opts, events);
+  }
+  return events;
+}
+
+function stepOnce(state, dt, opts, events) {
   const { cur, goal } = state;
 
   if (state.flight) {
@@ -586,7 +792,7 @@ export function step(state, dt, opts = {}) {
       clampSpherical(state, state.goal);
       events.flightEnded = true;
     }
-    return events;
+    return;
   }
 
   // a released fling keeps carrying the goal, slowing as it goes
@@ -620,5 +826,4 @@ export function step(state, dt, opts = {}) {
   cur.radius = Math.exp(damp(Math.log(cur.radius), Math.log(goal.radius), LAMBDA.zoom, dt));
   dampVecInto(cur.target, goal.target, LAMBDA.pan, dt);
   clampSpherical(state, cur, false);
-  return events;
 }

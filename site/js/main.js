@@ -16,7 +16,7 @@ import { makeSky, winnipegNow } from './sky.js';
 import { makeCreature } from './creature.js';
 import { makeBelongings } from './belongings.js';
 import { makeWalker, SPOTS } from './nav.js';
-import { activityPose, mainSpotFor, framePose, potterDecision } from './poseLogic.js';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision } from './poseLogic.js';
 import { dangerOutside, INDOORS } from './rules.js';
 import { makeUI } from './ui.js';
 import { resolveTier, rememberTier } from './quality.js';
@@ -225,18 +225,18 @@ function wantedSpot() {
   if (preview === 'night') return 'sleep';
   if (danger.length && !INDOORS.includes(location)) location = 'home';
   if (location === 'home' && world.now.activity === 'sleeping' && !preview) return 'sleep';
-  if (location === 'home' && /window/i.test(world.now.activity)) return 'homeWindow';
+  if (location === 'home') return baseForHome(world.now.activity);
   return location;
 }
 
 // the spot his activity belongs at; pottering takes him to the neighbours between tasks
 function mainSpot() {
-  return mainSpotFor(wantedSpot(), world?.now.activity, world?.now.shop);
+  return mainSpotFor(wantedSpot(), world?.now.activity, world?.now.shop, world?.reno);
 }
 
 const GROUPS = {
   library: ['library', 'libTable', 'libShelf', 'libFire', 'libWindow'],
-  home: ['home', 'homeTable', 'homeShelf', 'homeWindow'],
+  home: ['home', 'homeTable', 'homeShelf', 'homeWindow', 'renoStand'],
   workbench: ['workbench', 'benchPace'],
   garden: ['garden', 'gardenMid', 'gardenFront'],
   park: ['park', 'parkGate', 'parkPath'],
@@ -458,7 +458,10 @@ function frame(now) {
   if (now - last < (busy ? 12 : 20)) { requestAnimationFrame(frame); return; }
   frameNo += 1;
   const rawDt = (now - last) / 1000;
-  const dt = Math.min(0.05, rawDt);
+  // the orbit brain substeps internally, so hand it the real frame
+  // time (capped only against tab-switch gaps): capping at 0.05
+  // made the camera lag and flings over-travel on slow devices
+  const dt = Math.min(0.25, rawDt);
   last = now;
   clock += dt;
   uniforms.uTime.value = clock;
@@ -468,23 +471,27 @@ function frame(now) {
   const cold = !walking && ['garden', 'park', 'shops'].includes(spot.group) && (sky_state.weather?.temp ?? 10) < -18;
   const main = mainSpot();
   const actPose = activityPose(world?.now.activity);
-  // a workpiece on the bench means bench work is active, wherever he stands
+  // a workpiece on the bench means bench work is active, wherever he stands;
+  // timber on the reno sawhorse means stand work is active the same way
   const benchInfo = !walking && walker.target === 'workbench' ? belongings.workInfo() : null;
+  const renoInfo = !walking && walker.target === 'renoStand' ? belongings.renoWorkInfo() : null;
   const benchActive = Boolean(belongings.workInfo()) && wantedSpot() === 'workbench';
+  const workSpot = benchActive ? 'workbench'
+    : Boolean(belongings.renoWorkInfo()) && main === 'renoStand' ? 'renoStand' : null;
   const timerPose = clock < hopUntil ? 'hop' : clock < stretchUntil ? 'stretch' : clock < waveUntil ? 'wave' : walker.target === 'sleep' ? 'sleep' : cold ? 'shiver' : null;
-  const pose = framePose({ walking, target: walker.target, main, spotPose: spot.pose, actPose, benchActive: Boolean(benchInfo), timerPose });
+  const pose = framePose({ walking, target: walker.target, main, spotPose: spot.pose, actPose, benchActive: Boolean(benchInfo), renoActive: Boolean(renoInfo), timerPose });
   if (prevPose === 'sleep' && pose !== 'sleep') stretchUntil = clock + 2.2;
   prevPose = pose;
   currentPose = pose;
-  // at the bench, tinkering means working on the workpiece in front of him
-  const work = pose === 'tinker' ? benchInfo : null;
+  // tinkering means working on the workpiece in front of him, bench or stand
+  const work = pose === 'tinker' ? (benchInfo ?? renoInfo) : null;
   creature.update(dt, clock, pose, { seated: !walking && spot.seated && pose !== 'hop' && pose !== 'stretch', work, carrying: Boolean(world?.parcel?.items?.length) });
 
   // pottering: nobody sits in one chair for three quarters of an hour, not
   // even him — but bench work keeps him at the bench (see poseLogic)
   potterUntil -= dt;
   if (world && !preview && walker.target !== 'sleep' && !walking && potterUntil <= 0) {
-    const decision = potterDecision({ target: walker.target, main, group: GROUPS[spot.group] ?? [], benchActive, rand: Math.random });
+    const decision = potterDecision({ target: walker.target, main, group: GROUPS[spot.group] ?? [], benchActive, workSpot, rand: Math.random });
     if (decision.go) walker.go(decision.go);
     if (decision.stretch) stretchUntil = clock + 1.8;
     potterUntil = decision.until;
@@ -595,6 +602,25 @@ if (params.has('debug')) {
   window.__scene = scene;
   window.__camera = camera;
   window.__THREE = THREE;
+}
+// ?debugcam: the orbit brain's live state, for camera verification
+if (params.has('debugcam')) {
+  window.__camState = () => {
+    const pos = orbit.cameraPosition(cam, {});
+    const t = cam.cur.target;
+    return {
+      view, following,
+      cur: { target: { ...t }, azimuth: cam.cur.azimuth, polar: cam.cur.polar, radius: cam.cur.radius },
+      goal: { target: { ...cam.goal.target }, azimuth: cam.goal.azimuth, polar: cam.goal.polar, radius: cam.goal.radius },
+      vel: { azimuth: cam.vel.azimuth, polar: cam.vel.polar },
+      deflect: { ...cam.deflect },
+      camPos: pos,
+      dist: Math.hypot(pos.x - t.x, pos.y - t.y, pos.z - t.z),
+      settled: orbit.settled(cam),
+      flight: Boolean(cam.flight),
+      fence: cam.fence,
+    };
+  };
 }
 window.__world = {
   flyTo: (v) => { following = false; flyTo(v, true); },

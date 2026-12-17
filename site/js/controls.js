@@ -39,7 +39,11 @@ export function makeControls({ canvas, state, fov, rayAt, onInput, onTap, onDoub
 
   function anchorAt(x, y) {
     const r = rayAt(x, y);
-    return r ? orbit.rayAnchor(state, r.origin, r.dir, anchorPoint) : null;
+    // anchor on the scene point under the cursor (a wall, the
+    // ground): the target-plane anchor floats below the terrain
+    // for a low cursor, and zooming out then marches the target
+    // up and away tick after tick (round 4)
+    return r ? orbit.sceneAnchor(state, r.origin, r.dir, anchorPoint) : null;
   }
 
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());

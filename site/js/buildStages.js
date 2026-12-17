@@ -66,9 +66,10 @@ export const TOOL_TIP_LOCAL = {
   saw: [0, -0.1015, 0.2538],
   brush: [0, 0, 0.268],
   driver: [0, 0, 0.348],
+  chisel: [0, 0, 0.34],
 };
 // kept for older callers: the business point's distance along the tool axis
-export const TOOL_TIP = { hammer: 0.384, saw: 0.274, brush: 0.268, driver: 0.348 };
+export const TOOL_TIP = { hammer: 0.384, saw: 0.274, brush: 0.268, driver: 0.348, chisel: 0.34 };
 
 // the direction the tool points in hips space: forward and down onto the work
 const WORK_DIR = (() => {
@@ -115,6 +116,11 @@ export function workCycle(t, tool) {
   } else if (tool === 'brush') {
     out.sweep = Math.sin(t * 3.1) * 0.12 * env;
     out.strike = env * 0.6;
+  } else if (tool === 'chisel') {
+    // short pushes along the grain, biting at the end of each push
+    const th = t * 4.6;
+    out.stroke = Math.sin(th) * 0.045 * env;
+    out.strike = env * Math.pow(Math.max(0, Math.sin(th)), 3);
   } else {
     out.twist = (Math.sin(t * 7) * 0.6 + Math.sin(t * 13.7) * 0.1) * env;
     out.strike = env * 0.3;
@@ -153,6 +159,10 @@ export function workGrip(contact, hold, tool, t, strokeDir = null) {
     wrist[0] += sd[0] * cycle.sweep;
     wrist[1] += sd[1] * cycle.sweep + (1 - cycle.env) * 0.04;
     wrist[2] += sd[2] * cycle.sweep;
+  } else if (tool === 'chisel') {
+    wrist[0] += sd[0] * cycle.stroke;
+    wrist[1] += sd[1] * cycle.stroke + (1 - cycle.env) * 0.05;
+    wrist[2] += sd[2] * cycle.stroke;
   } else {
     wrist[1] += Math.sin(t * 11) * 0.006 * cycle.env + (1 - cycle.env) * 0.04;
   }
@@ -170,6 +180,38 @@ export function workGrip(contact, hold, tool, t, strokeDir = null) {
 export const BENCH_POS = [-2.72, 1.21, -6.36];
 export const BENCH_Y = BENCH_POS[1];
 export const BENCH_RY = 0.62; // the workpiece holder's yaw, front toward him
+
+// ------------------------------------------------- the reno sawhorse
+// The renovation's work stand: a sawhorse in the bedroom front
+// (renovation.js props) with a timber across it. While the reno
+// runs, hands-on work at home happens here, with the same
+// contact/hold/stroke contract as the bench — the tool lands on
+// the timber, the other hand holds it. Pure spec, shared by the
+// renderer and the tests.
+export const RENO_STAND = {
+  pos: [-6.9, 0.815, -0.7], // timber centre, resting on the horse
+  size: [0.95, 0.09, 0.15], // the timber across the horse
+  topY: 0.86, // the timber's top face, where the tool lands
+  contact: [-6.6, 0.86, -0.7],
+  hold: [-7.15, 0.86, -0.7],
+  strokeDir: [1, 0, 0], // along the grain
+};
+
+// the tool the reno work calls for: his words first, the stage as
+// the fallback (frame it, fix it, finish it)
+export function toolForReno(activity, stage = 1) {
+  const a = (activity ?? '').toLowerCase();
+  if (/chisel|chisell|plane|planing|carve|whittle/.test(a)) return 'chisel';
+  if (/saw|cut/.test(a)) return 'saw';
+  if (/paint|brush|varnish|stain/.test(a)) return 'brush';
+  if (/screw|drill|driver/.test(a)) return 'driver';
+  if (/hammer|nail|knock|frame|framing|stud/.test(a)) return 'hammer';
+  if (stage <= 2) return 'saw';
+  if (stage <= 4) return 'hammer';
+  if (stage === 5) return 'driver';
+  if (stage === 6) return 'hammer';
+  return 'brush';
+}
 
 // ------------------------------------------------- bench workpiece specs
 // Bench-scale pieces he actually works on: the house part of the birdhouse

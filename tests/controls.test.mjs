@@ -31,10 +31,30 @@ function rig() {
     state,
     fov: 36,
     rayAt: (x, y) => {
-      // a ray straight through the goal target, nudged by the pixel
+      // a true perspective ray through the pixel, as main.js builds
+      // it: forward from the rendered camera to the target, offset
+      // by the pixel's NDC through the camera basis
       const cam = orbit.cameraPosition(state);
       const t = state.goal.target;
-      const dir = { x: t.x - cam.x + (x - 600) * 0.001, y: t.y - cam.y + (400 - y) * 0.001, z: t.z - cam.z };
+      const fwd = { x: t.x - cam.x, y: t.y - cam.y, z: t.z - cam.z };
+      const fl = Math.hypot(fwd.x, fwd.y, fwd.z) || 1;
+      fwd.x /= fl; fwd.y /= fl; fwd.z /= fl;
+      let right = { x: -fwd.z, y: 0, z: fwd.x };
+      const rl = Math.hypot(right.x, right.z) || 1;
+      right = { x: right.x / rl, y: 0, z: right.z / rl };
+      const up = {
+        x: right.y * fwd.z - right.z * fwd.y,
+        y: right.z * fwd.x - right.x * fwd.z,
+        z: right.x * fwd.y - right.y * fwd.x,
+      };
+      const tanV = Math.tan((36 * Math.PI) / 360);
+      const aspect = 1200 / 800;
+      const nx = (x / 1200) * 2 - 1, ny = -(y / 800) * 2 + 1;
+      const dir = {
+        x: fwd.x + right.x * nx * tanV * aspect + up.x * ny * tanV,
+        y: fwd.y + right.y * nx * tanV * aspect + up.y * ny * tanV,
+        z: fwd.z + right.z * nx * tanV * aspect + up.z * ny * tanV,
+      };
       const len = Math.hypot(dir.x, dir.y, dir.z);
       return { origin: cam, dir: { x: dir.x / len, y: dir.y / len, z: dir.z / len } };
     },

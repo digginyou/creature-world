@@ -3,7 +3,7 @@ import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, can
 import { BOOK_COLORS } from './house.js';
 import { pot } from './outdoors.js';
 import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js';
-import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds } from './buildStages.js';
+import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, RENO_STAND, toolForReno } from './buildStages.js';
 import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js';
 import { buildGift } from './gifts.js';
 
@@ -39,6 +39,9 @@ export function makeBelongings(scene) {
   const gifts = group(scene);
   const benchWork = group(scene); // the workpiece on his bench while he tinkers
   benchWork.visible = false;
+  const renoWork = group(scene); // the timber on the reno sawhorse while he works it
+  renoWork.visible = false;
+  let reno = null; // { contact, hold, strokeDir, tool, puff, baseY }
   let swayers = [];
   let hubs = [];
   let work = null; // { contact, tool, fitting, fittingY, puff, baseY }
@@ -313,7 +316,40 @@ export function makeBelongings(scene) {
   }
 
   function workInfo() {
-    return work ? { contact: work.contact, hold: work.hold, strokeDir: work.strokeDir, tool: work.tool, benchY: work.baseY } : null;
+    return work ? { kind: 'bench', contact: work.contact, hold: work.hold, strokeDir: work.strokeDir, tool: work.tool, benchY: work.baseY } : null;
+  }
+
+  // the timber across the reno sawhorse, present while the
+  // renovation runs: his chisel (or saw, hammer, brush) lands on
+  // it, his other hand holds it — the bench contract, at the stand
+  function setRenoWork(world) {
+    dispose(renoWork);
+    reno = null;
+    const r = world?.reno;
+    if (!r || r.doneAt || r.stage < 1 || r.stage > 7) return;
+    const timber = box(renoWork, RENO_STAND.size[0], RENO_STAND.size[1], RENO_STAND.size[2],
+      std(0xc9a06b, { map: TEX.wood, rough: 0.85 }), RENO_STAND.pos);
+    box(renoWork, RENO_STAND.size[0] * 0.96, 0.012, RENO_STAND.size[2] * 0.8,
+      std(0xdcbc86, { map: TEX.wood, rough: 0.9 }), [RENO_STAND.pos[0], RENO_STAND.topY - 0.004, RENO_STAND.pos[2]]);
+    const contact = new THREE.Vector3(...RENO_STAND.contact);
+    const puff = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTexture(), transparent: true, opacity: 0, depthWrite: false }));
+    puff.position.copy(contact).add(new THREE.Vector3(0, 0.03, 0));
+    puff.scale.setScalar(0.06);
+    renoWork.add(puff);
+    reno = {
+      contact,
+      hold: new THREE.Vector3(...RENO_STAND.hold),
+      strokeDir: RENO_STAND.strokeDir,
+      tool: toolForReno(world?.now?.activity, r.stage),
+      puff,
+      baseY: RENO_STAND.topY,
+      timber,
+    };
+    renoWork.visible = false;
+  }
+
+  function renoWorkInfo() {
+    return reno ? { kind: 'reno', contact: reno.contact, hold: reno.hold, strokeDir: reno.strokeDir, tool: reno.tool, benchY: reno.baseY } : null;
   }
 
   function setGifts(list) {
@@ -340,6 +376,7 @@ export function makeBelongings(scene) {
     setGifts(world.gifts ?? []);
     setShopping(world);
     setBenchWork(world);
+    setRenoWork(world);
   }
 
   function update(t, dt, activeWork = null) {
@@ -349,7 +386,14 @@ export function makeBelongings(scene) {
     // the bench workpiece: visible while he tinkers, answering the tool.
     // Bounce and dust run on the same workCycle clock as his hands, so the
     // puff lands exactly when the hammer does.
-    benchWork.visible = Boolean(activeWork && work);
+    benchWork.visible = Boolean(activeWork && work && activeWork.kind !== 'reno');
+    renoWork.visible = Boolean(activeWork && reno && activeWork.kind === 'reno');
+    if (renoWork.visible) {
+      const cyc = workCycle(t, activeWork.tool);
+      reno.timber.rotation.z = activeWork.tool === 'chisel' || activeWork.tool === 'saw' ? cyc.stroke * 0.25 : 0;
+      reno.puff.material.opacity = activeWork.tool === 'hammer' ? cyc.strike * 0.9 : 0.2 * cyc.env + 0.65 * cyc.strike;
+      reno.puff.scale.setScalar(0.13 + 0.12 * cyc.strike);
+    }
     if (benchWork.visible) {
       const cyc = workCycle(t, activeWork.tool);
       if (activeWork.tool === 'hammer') {
@@ -381,6 +425,6 @@ export function makeBelongings(scene) {
     }
   }
 
-  return { set, update, workInfo, get clickable() { return clickable; } };
+  return { set, update, workInfo, renoWorkInfo, get clickable() { return clickable; } };
 }
 

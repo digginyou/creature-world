@@ -17,6 +17,8 @@ export const SPOTS = {
   homeWindow: { pos: [-6.4, 0, -6.4], face: Math.PI, node: 'bedside', pose: 'look', group: 'home', view: 'home', via: 'window' },
   homeTable: { pos: [-11.25, 0, -3.3], face: Math.PI, node: 'homeTableN', pose: 'write', group: 'home', view: 'home' },
   homeShelf: { pos: [-7.8, 0, -6.0], face: Math.PI - 0.3, node: 'bedside', pose: 'browse', group: 'home', view: 'shelves' },
+  // at the renovation sawhorse in the bedroom front, facing the timber
+  renoStand: { pos: [-6.85, 0, -0.05], face: Math.PI, node: 'bedside', pose: 'tinker', group: 'home', view: 'home' },
   library: { pos: [-28.0, 0.24, -2.95], face: 1.27, node: 'libChair', pose: 'read', seated: true, group: 'library' },
   libTable: { pos: [-31.0, 0.5, -2.4], face: Math.PI, node: 'libTableN', pose: 'read', seated: true, group: 'library' },
   libShelf: { pos: [-30.7, 0, -6.7], face: Math.PI, node: 'libShelfN', pose: 'browse', group: 'library' },

@@ -6,8 +6,11 @@
 export function activityPose(activity) {
   const a = (activity ?? '').toLowerCase();
   if (/sleep/.test(a)) return 'sleep';
-  // hands-on work first: "calibrating draft trap" is bench work, not writing
-  if (/build|fix|repair|tinker|craft|assemble|hammer|saw|construct|calibrat|adjust|tune|fit|install|polish|sand|carve|whittle|paint|glue|nail|screw|tighten|loosen|oil|wind|sharpen|mend|measure|test|gear|clockwork|mechanism|trap|engine|device|machine|invention|workpiece|bench/.test(a)) return 'tinker';
+  // hands-on work first: "calibrating draft trap" is bench work, not writing.
+  // The renovation verbs matter just as much: "chiseling window frame
+  // timber" read as browsing (window!) while he stood at the reno
+  // sawhorse with empty hands (2026-12-16)
+  if (/build|fix|repair|tinker|craft|assemble|hammer|saw|construct|calibrat|adjust|tune|fit|install|polish|sand|carve|whittle|paint|glue|nail|screw|tighten|loosen|oil|winding|wind up|sharpen|mend|measure|test|gear|clockwork|mechanism|trap|engine|device|machine|invention|workpiece|bench|chisel|chisell|reno|renovat|timber|lumber|joist|rafter|studs|stud wall|drywall|plaster|grout|caulk|shingle|siding|framing|window frame|door frame|planing|tiling|demolish|knock/.test(a)) return 'tinker';
   if (/read|book|study|learn|chapter|page/.test(a)) return 'read';
   if (/draft|writ|sketch|draw|plan|blueprint|design|note/.test(a)) return 'write';
   if (/examin|investigat|inspect|peer|buy|sell|pay|counter|till|coins|trading/.test(a)) return 'examine';
@@ -18,11 +21,28 @@ export function activityPose(activity) {
   return null;
 }
 
-// the spot his activity belongs at, given the room his brain chose
-export function mainSpotFor(base, activity, shop) {
+// the base room for a home activity. A window activity belongs at
+// the window — unless the words are hands-on work: "chiseling
+// window frame timber" is reno work at the sawhorse, not window
+// gazing. main.js once routed it to the window spot on the word
+// "window" alone, leaving him idle by the rug while his status
+// claimed he was chiseling (live, 2026-12-16).
+export function baseForHome(activity) {
+  if (/window/i.test(activity ?? '') && activityPose(activity) !== 'tinker') return 'homeWindow';
+  return 'home';
+}
+
+// the spot his activity belongs at, given the room his brain chose.
+// reno: the house renovation state — while it runs (stages 1-7),
+// hands-on work at home happens at the sawhorse stand in the
+// bedroom, where the timber and tools are
+export function mainSpotFor(base, activity, shop, reno = null) {
   const pose = activityPose(activity);
   if (base === 'library') return pose === 'browse' ? 'libShelf' : pose === 'think' ? 'libFire' : 'library';
-  if (base === 'home') return pose === 'write' || pose === 'read' ? 'homeTable' : pose === 'browse' ? 'homeShelf' : 'home';
+  if (base === 'home') {
+    if (pose === 'tinker' && reno && !reno.doneAt && reno.stage >= 1 && reno.stage <= 7) return 'renoStand';
+    return pose === 'write' || pose === 'read' ? 'homeTable' : pose === 'browse' ? 'homeShelf' : 'home';
+  }
   if (base === 'workbench') return pose === 'think' ? 'benchPace' : 'workbench';
   if (base === 'shops') {
     // the brain says which shop and whether he traded; the words are the fallback
@@ -38,12 +58,15 @@ export function mainSpotFor(base, activity, shop) {
 // The pose for this frame. Timer poses (hop/stretch/wave/sleep/shiver/walk)
 // are the caller's; everything else is decided here. Seated at the bench
 // with a workpiece waiting, he works on it — whatever the activity wording,
-// his hands belong on the work, not in his lap.
-export function framePose({ walking, target, main, spotPose, actPose, benchActive, timerPose = null }) {
+// his hands belong on the work, not in his lap. The same holds standing
+// at the reno sawhorse with timber on it: construction shows him
+// working wherever he works, not only at the bench.
+export function framePose({ walking, target, main, spotPose, actPose, benchActive, renoActive = false, timerPose = null }) {
   if (walking) return 'walk';
   if (timerPose) return timerPose;
   const taskPose = target === main ? (actPose ?? spotPose) : spotPose;
   if (benchActive && target === 'workbench') return 'tinker';
+  if (renoActive && target === 'renoStand') return 'tinker';
   return taskPose ?? 'idle';
 }
 
@@ -51,16 +74,19 @@ export function framePose({ walking, target, main, spotPose, actPose, benchActiv
 // even him — but a build in progress keeps him at the bench. While bench
 // work is active he stays put for long stretches and takes only short
 // pacing breaks, facing the work; everywhere else he drifts as before.
+// workSpot names the active work spot ('workbench' or 'renoStand');
+// benchActive is the older spelling of workSpot === 'workbench'.
 // rand: () => [0,1). Returns { go, until, stretch }.
-export function potterDecision({ target, main, group, benchActive, rand }) {
-  if (benchActive) {
-    if (target === 'workbench') {
+export function potterDecision({ target, main, group, benchActive, workSpot = null, rand }) {
+  const spot = workSpot ?? (benchActive ? 'workbench' : null);
+  if (spot) {
+    if (target === spot) {
       // mostly stay and work; now and then a short pace to think it over
-      if (rand() < 0.2) return { go: 'benchPace', until: 5 + rand() * 3, stretch: rand() < 0.25 };
+      if (rand() < 0.2) return { go: spot === 'workbench' ? 'benchPace' : 'home', until: 5 + rand() * 3, stretch: rand() < 0.25 };
       return { go: null, until: 40 + rand() * 30, stretch: false };
     }
-    // pacing mid-build: back to the bench, and stay there a while
-    return { go: 'workbench', until: 40 + rand() * 30, stretch: false };
+    // pacing mid-build: back to the work, and stay there a while
+    return { go: spot, until: 40 + rand() * 30, stretch: false };
   }
   if (target !== main && rand() < 0.65) {
     return { go: main, until: 18 + rand() * 22, stretch: false };

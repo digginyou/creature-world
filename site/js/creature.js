@@ -231,6 +231,11 @@ export function makeCreature() {
     bristles.scale.y = 0.6;
     ball(brush, 0.009, std(0x9a3b34, { rough: 0.5 }), [0, 0, 0.185], [1, 0.7, 1], 8);
     tools.brush = brush;
+    const chisel = group(tool);
+    cyl(chisel, 0.02, 0.023, 0.09, std(0x8a6a44, { map: TEX.wood, rough: 0.7 }), [0, 0, 0.045], [Math.PI / 2, 0, 0]);
+    cyl(chisel, 0.024, 0.024, 0.018, std(0xb9bcc2, { metal: 0.9, rough: 0.3 }), [0, 0, 0.1], [Math.PI / 2, 0, 0]);
+    box(chisel, 0.03, 0.008, 0.13, std(0xd6dae0, { metal: 0.9, rough: 0.2 }), [0, 0, 0.17]);
+    tools.chisel = chisel;
   }
   tool.scale.setScalar(1.45); // big enough to read from the bench camera
   tool.visible = false;
@@ -505,6 +510,7 @@ export function makeCreature() {
         const cyc = gripState.cycle;
         if (kind === 'hammer') tool.rotateX(-cyc.lift * 0.45);
         else if (kind === 'brush') { tool.rotateX(-0.12); tool.rotateZ(cyc.sweep * 2); }
+        else if (kind === 'chisel') tool.rotateZ(cyc.stroke * 0.8);
         else tool.rotateZ(cyc.twist);
       } else {
         tool.position.copy(arms[1].wrist).add(new THREE.Vector3(-0.02, -0.03, 0.03));
