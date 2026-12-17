@@ -1,6 +1,5 @@
 // Puts the world on screen and keeps it in step with the brain's latest save.
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -21,6 +20,8 @@ import { activityPose, mainSpotFor, framePose, potterDecision } from './poseLogi
 import { dangerOutside, INDOORS } from './rules.js';
 import { makeUI } from './ui.js';
 import { resolveTier, rememberTier } from './quality.js';
+import * as orbit from './orbit.js';
+import { makeControls } from './controls.js';
 
 const canvas = document.getElementById('scene');
 const params = new URLSearchParams(location.search);
@@ -45,8 +46,9 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
 const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 300);
-const controls = new OrbitControls(camera, canvas);
-Object.assign(controls, { enableDamping: true, dampingFactor: 0.07, minDistance: 2, maxDistance: 84, maxPolarAngle: Math.PI * 0.495, screenSpacePanning: true });
+// the damped orbit brain (orbit.js); flyTo('world', true) below puts
+// it somewhere real before the first frame
+const cam = orbit.createOrbit({ target: { x: 8, y: 1.2, z: -4 }, azimuth: 0, polar: 1, radius: 30 });
 
 const VIEWS = {
   world: { eye: [11, 14.5, 29], look: [8, 1.2, -4] },
@@ -130,7 +132,6 @@ let world = null;
 let preview = null;
 let view = 'world';
 let following = true;
-let flight = null;
 let sky_state = { night: 0, weather: null };
 const mood = { ...MOOD.world };
 let waveUntil = 0;
@@ -172,20 +173,12 @@ function spotView() {
 // some views fence the orbit in (the workbench, so the camera can never
 // swing behind the partition wall); the fence goes up when the flight
 // lands, so it never fights the flight itself
-let pendingOrbit = null;
-function applyOrbit(orbit) {
-  controls.minAzimuthAngle = orbit?.minAz ?? -Infinity;
-  controls.maxAzimuthAngle = orbit?.maxAz ?? Infinity;
-  controls.minPolarAngle = orbit?.minPolar ?? 0;
-  controls.maxPolarAngle = orbit?.maxPolar ?? Math.PI * 0.495;
-  controls.minDistance = orbit?.minDist ?? 2;
-  controls.maxDistance = orbit?.maxDist ?? 84;
-}
+let pendingFence = null;
 
 function flyTo(name, instant = false) {
   view = name;
   ui.setView(following ? 'follow' : name);
-  const { eye, look, fit, orbit } = VIEWS[name];
+  const { eye, look, fit, orbit: fence } = VIEWS[name];
   const to = new THREE.Vector3(...look);
   const from = new THREE.Vector3(...eye);
   let narrow = Math.max(1, Math.min(2.1, 1.35 / camera.aspect));
@@ -197,19 +190,22 @@ function flyTo(name, instant = false) {
     narrow = Math.max(1, Math.min(4.5, need / from.distanceTo(to)));
   }
   from.sub(to).multiplyScalar(narrow).add(to);
+  const dest = {
+    target: { x: to.x, y: to.y, z: to.z },
+    ...orbit.sphericalFromOffset({ x: from.x - to.x, y: from.y - to.y, z: from.z - to.z }),
+  };
   if (instant) {
-    flight = null;
-    pendingOrbit = null;
-    applyOrbit(orbit);
-    camera.position.copy(from);
-    controls.target.copy(to);
+    pendingFence = null;
+    orbit.setFence(cam, fence ?? null);
+    orbit.setInstant(cam, dest);
     return;
   }
-  applyOrbit(null);
-  pendingOrbit = orbit ?? null;
-  flight = { t: 0, fromEye: camera.position.clone(), fromLook: controls.target.clone(), eye: from, look: to };
+  orbit.setFence(cam, null);
+  pendingFence = fence ?? null;
+  const travel = Math.hypot(dest.target.x - cam.cur.target.x, dest.target.y - cam.cur.target.y, dest.target.z - cam.cur.target.z)
+    + Math.abs(dest.radius - cam.cur.radius);
+  orbit.flyTo(cam, dest, Math.min(1.6, Math.max(0.8, 0.7 + travel * 0.015)));
 }
-controls.addEventListener('start', () => { flight = null; if (pendingOrbit) { applyOrbit(pendingOrbit); pendingOrbit = null; } });
 
 const PREVIEWS = {
   blizzard: { weather: { sky: 'blizzard', temp: -22, wind: 62, cloud: 100, snowDepth: 0.4, alerts: ['blizzard'] }, clock: { month: 1, day: 15, hour: 13, minute: 0 } },
@@ -330,15 +326,72 @@ function poke() {
 }
 
 const ray = new THREE.Raycaster();
-let downAt = null;
-canvas.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; });
-canvas.addEventListener('pointerup', (e) => {
-  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 7) return;
-  ray.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera);
-  if (ray.intersectObject(creature.root, true).length) { poke(); return; }
-  let hit = ray.intersectObjects(belongings.clickable, true)[0]?.object;
-  while (hit && !hit.userData.info) hit = hit.parent;
-  if (hit) ui.card(hit.userData.info);
+const rayNdc = new THREE.Vector2();
+const rayResult = { origin: { x: 0, y: 0, z: 0 }, dir: { x: 0, y: 0, z: 0 } };
+const rayAt = (x, y) => {
+  rayNdc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
+  ray.setFromCamera(rayNdc, camera);
+  rayResult.origin.x = camera.position.x;
+  rayResult.origin.y = camera.position.y;
+  rayResult.origin.z = camera.position.z;
+  rayResult.dir.x = ray.ray.direction.x;
+  rayResult.dir.y = ray.ray.direction.y;
+  rayResult.dir.z = ray.ray.direction.z;
+  return rayResult;
+};
+const controls = makeControls({
+  canvas,
+  state: cam,
+  fov: camera.fov,
+  rayAt,
+  onInput: (kind) => {
+    lastInput = performance.now();
+    if (pendingFence) { orbit.setFence(cam, pendingFence); pendingFence = null; }
+    // panning away from him means not following him any more; the
+    // Follow button lights again only when tapped
+    if (kind === 'pan' && following) {
+      following = false;
+      view = spotView();
+      ui.setView(view);
+    }
+  },
+  onTap: (x, y) => {
+    rayNdc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
+    ray.setFromCamera(rayNdc, camera);
+    if (ray.intersectObject(creature.root, true).length) { poke(); return; }
+    let hit = ray.intersectObjects(belongings.clickable, true)[0]?.object;
+    while (hit && !hit.userData.info) hit = hit.parent;
+    if (hit) ui.card(hit.userData.info);
+  },
+  onDoubleTap: (x, y) => {
+    const r = rayAt(x, y);
+    const point = orbit.planePoint(r.origin, r.dir, 0) ?? orbit.rayAnchor(cam, r.origin, r.dir);
+    if (!point) return;
+    // focusing somewhere else is a deliberate move away from him,
+    // like a pan: follow lets go until Follow is tapped again
+    if (following) {
+      following = false;
+      view = spotView();
+      ui.setView(view);
+    }
+    if (cam.fence) {
+      // inside a fenced view (the workbench) the clear cone was
+      // verified for this target, so a focus glide stays on the
+      // bench plane and moves only a little from it
+      const t = cam.cur.target;
+      const benchPoint = orbit.planePoint(r.origin, r.dir, t.y) ?? point;
+      const d = Math.hypot(benchPoint.x - t.x, benchPoint.z - t.z);
+      if (d > 0.5) {
+        benchPoint.x = t.x + ((benchPoint.x - t.x) / d) * 0.5;
+        benchPoint.z = t.z + ((benchPoint.z - t.z) / d) * 0.5;
+      }
+      benchPoint.y = t.y;
+      orbit.focusFlight(cam, benchPoint, 0.8);
+      return;
+    }
+    pendingFence = null;
+    orbit.focusFlight(cam, point, 0.8);
+  },
 });
 
 function resize() {
@@ -352,6 +405,9 @@ addEventListener('resize', resize);
 let clock = 0;
 let last = performance.now();
 const head = new THREE.Vector3();
+const followPoint = { x: 0, y: 0, z: 0 };
+const camOpts = { followTarget: null, idleRotate: false };
+const camPos = { x: 0, y: 0, z: 0 };
 
 let lastInput = performance.now();
 for (const type of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart']) addEventListener(type, () => { lastInput = performance.now(); }, { passive: true });
@@ -398,7 +454,7 @@ function watchFrame(seconds) {
 }
 
 function frame(now) {
-  const busy = flight || now - lastInput < 2500;
+  const busy = !orbit.settled(cam) || now - lastInput < 2500;
   if (now - last < (busy ? 12 : 20)) { requestAnimationFrame(frame); return; }
   frameNo += 1;
   const rawDt = (now - last) / 1000;
@@ -447,21 +503,25 @@ function frame(now) {
     }
   }
 
-  if (flight) {
-    flight.t = Math.min(1, flight.t + dt / 1.7);
-    const k = flight.t * flight.t * (3 - 2 * flight.t);
-    camera.position.lerpVectors(flight.fromEye, flight.eye, k);
-    controls.target.lerpVectors(flight.fromLook, flight.look, k);
-    if (flight.t >= 1) { flight = null; applyOrbit(pendingOrbit); pendingOrbit = null; }
-  } else if (following && now - lastInput > 2500) {
-    // following means following: keep him framed while he walks, not just where he started
+  // the camera: held keys first, then one damped step. Following
+  // means following — the goal target keeps up with him while he
+  // walks, and the orbit rides along; a flight outranks following
+  // until it lands. The Overview drifts slowly when left alone.
+  controls.updateKeys(dt);
+  camOpts.followTarget = null;
+  if (following) {
     creature.root.getWorldPosition(head);
-    head.y += 0.85;
-    const shift = head.sub(controls.target).multiplyScalar(1 - Math.exp(-dt * 3.2));
-    camera.position.add(shift);
-    controls.target.add(shift);
+    followPoint.x = head.x;
+    followPoint.y = head.y + 0.85;
+    followPoint.z = head.z;
+    camOpts.followTarget = followPoint;
   }
-  controls.update();
+  camOpts.idleRotate = view === 'overview' && !following && now - lastInput > 20_000;
+  const camEvents = orbit.step(cam, dt, camOpts);
+  if (camEvents.flightEnded && pendingFence) { orbit.setFence(cam, pendingFence); pendingFence = null; }
+  orbit.cameraPosition(cam, camPos);
+  camera.position.set(camPos.x, camPos.y, camPos.z);
+  camera.lookAt(cam.cur.target.x, cam.cur.target.y, cam.cur.target.z);
 
   const goal = MOOD[view];
   const k = 1 - Math.exp(-dt * 2.5);

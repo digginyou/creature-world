@@ -32,6 +32,23 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
   addEventListener('resize', measureCard);
 
   for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => onView(button.dataset.view));
+  // a small controls hint, worded for the pointer at hand; once
+  // dismissed it stays dismissed
+  {
+    const hint = $('controlsHint');
+    let dismissed = false;
+    try { dismissed = localStorage.getItem('cw-controls-hint') === 'off'; } catch { /* private mode */ }
+    if (hint && !dismissed) {
+      $('controlsHintText').textContent = matchMedia('(pointer: coarse)').matches
+        ? 'Drag to look around · Pinch to zoom · Two fingers to move · Double-tap to focus'
+        : 'Drag to orbit · Scroll to zoom · Right-drag or WASD to pan · Double-click to focus';
+      hint.hidden = false;
+      $('controlsHintClose').addEventListener('click', () => {
+        hint.hidden = true;
+        try { localStorage.setItem('cw-controls-hint', 'off'); } catch { /* private mode */ }
+      });
+    }
+  }
   $('preview').addEventListener('change', (e) => onPreview(e.target.value || null));
   $('quality').addEventListener('change', (e) => onQuality(e.target.value));
   $('poke').addEventListener('click', onPoke);

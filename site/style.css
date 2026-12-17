@@ -35,6 +35,8 @@ meter { width: 110px; height: 9px; }
 
 nav { position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 6px; max-width: calc(100% - 16px); overflow-x: auto; padding: 2px; scrollbar-width: none; }
 nav button { white-space: nowrap; }
+#controlsHint { position: fixed; left: 12px; bottom: calc(60px + env(safe-area-inset-bottom)); z-index: 2; display: flex; align-items: center; gap: 8px; max-width: min(340px, calc(100% - 24px)); padding: 7px 8px 7px 13px; background: var(--panel); border: 1px solid var(--edge); border-radius: 999px; font-size: 12.5px; color: var(--dim); }
+#controlsHintClose { padding: 1px 8px; font-size: 12px; }
 #guestForm { position: fixed; left: 12px; bottom: calc(64px + env(safe-area-inset-bottom)); width: min(330px, calc(100% - 24px)); padding: 14px 16px; background: rgba(24, 17, 11, 0.95); border: 1px solid var(--edge); border-radius: 14px; z-index: 4; }
 #guestForm h2 { margin: 0 34px 6px 0; font-size: 17px; font-weight: 600; }
 #closeGuests { position: absolute; top: 8px; right: 8px; padding: 2px 9px; }
