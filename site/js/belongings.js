@@ -3,7 +3,7 @@ import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, can
 import { BOOK_COLORS } from './house.js';
 import { pot } from './outdoors.js';
 import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js';
-import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, RENO_STAND, toolForReno } from './buildStages.js';
+import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, surfaceContactFromBoxes, RENO_STAND, toolForReno } from './buildStages.js';
 import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js';
 import { buildGift } from './gifts.js';
 
@@ -251,12 +251,48 @@ export function makeBelongings(scene) {
     return { min: box3.min.toArray(), max: box3.max.toArray() };
   }
 
+  // per-mesh bounds in holder coordinates, for surface contact picking.
+  // The contact-shade plane and the hovering fitting part are not work
+  // surfaces: the shade once widened the bounds past the piece's front
+  // face and floated the toolbox contact in air (bench round 4).
+  function localBoxes(root, holder, exclude = null) {
+    holder.updateWorldMatrix(true, true);
+    const inv = new THREE.Matrix4().copy(holder.matrixWorld).invert();
+    const boxes = [];
+    const v = new THREE.Vector3();
+    root.traverse((o) => {
+      if (!o.isMesh || o === exclude) return;
+      if (o.geometry?.type === 'PlaneGeometry' && o.material?.isMeshBasicMaterial) return;
+      o.geometry.computeBoundingBox();
+      const bb = o.geometry.boundingBox;
+      const box3 = new THREE.Box3();
+      for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) {
+        v.set(x, y, z).applyMatrix4(o.matrixWorld).applyMatrix4(inv);
+        box3.expandByPoint(v);
+      }
+      if (!box3.isEmpty()) boxes.push({ min: box3.min.toArray(), max: box3.max.toArray() });
+    });
+    return boxes;
+  }
+
+  // contact + hold on the piece's real top surface; the bounds-corner
+  // fallback only when no surface sample lands
+  function surfaceContact(root, holder, exclude = null) {
+    const picked = surfaceContactFromBoxes(localBoxes(root, holder, exclude));
+    return picked ?? contactFromBounds(localBounds(root, holder));
+  }
+
   function setBenchWork(world) {
     dispose(benchWork);
     work = null;
     const chosen = benchWorkFor(world);
     if (!chosen) return;
     const holder = group(benchWork, BENCH_POS, BENCH_RY);
+    // the workpiece rocks and bounces around its own base while he works
+    // it; the rock group pivots there. (Rotating benchWork itself pivoted
+    // at the world origin and swung the piece ~0.09 off the contact —
+    // bench round 4.)
+    const rock = group(holder);
     const tool = chosen.tool;
     let fitting = null;
     let contactLocal;
@@ -264,14 +300,14 @@ export function makeBelongings(scene) {
     let strokeLocal = [1, 0, 0];
     if (chosen.source === 'creation') {
       const invention = chosen.item;
-      const builtInv = buildInvention(holder, invention, { bench: true, scale: 0.55 });
+      const builtInv = buildInvention(rock, invention, { bench: true, scale: 0.55 });
       spinners.push(...builtInv.spinners);
       fitting = builtInv.fitting;
-      ({ contact: contactLocal, hold: holdLocal, strokeDir: strokeLocal } = contactFromBounds(localBounds(holder, holder)));
+      ({ contact: contactLocal, hold: holdLocal, strokeDir: strokeLocal } = surfaceContact(builtInv.root, holder, fitting));
       tag(holder, { kind: `Creation, ${invention.progress}% built`, title: invention.name, body: invention.description });
     } else {
       const project = chosen.item;
-      const spec = buildBenchProject(holder, project.builds, (project.progress ?? 0) / 100);
+      const spec = buildBenchProject(rock, project.builds, (project.progress ?? 0) / 100);
       if (spec) {
         contactLocal = spec.contact;
         holdLocal = spec.hold;
@@ -279,14 +315,14 @@ export function makeBelongings(scene) {
       } else {
         // kinds without a bench spec: build the partial, scale it to bench
         // height from its measured bounds, and work on its front-top edge
-        const g = buildStructurePartial(holder, { kind: project.builds, name: project.name }, (project.progress ?? 0) / 100, { pos: [0, 0, 0], ry: 0, scale: 1 });
+        const g = buildStructurePartial(rock, { kind: project.builds, name: project.name }, (project.progress ?? 0) / 100, { pos: [0, 0, 0], ry: 0, scale: 1 });
         if (!g) return;
         const b = localBounds(g, holder);
         const h = Math.max(0.05, b.max[1] - b.min[1]);
         const s = Math.min(0.8, Math.max(0.08, 0.45 / h));
         g.scale.setScalar(s);
         g.position.y = -b.min[1] * s;
-        ({ contact: contactLocal, hold: holdLocal, strokeDir: strokeLocal } = contactFromBounds(localBounds(g, holder)));
+        ({ contact: contactLocal, hold: holdLocal, strokeDir: strokeLocal } = surfaceContact(g, holder));
       }
       tag(holder, { kind: `Building, ${project.progress}%`, title: project.name, body: project.why, extra: project.note });
     }
@@ -298,7 +334,7 @@ export function makeBelongings(scene) {
     puff.position.copy(contact).add(new THREE.Vector3(0, 0.03, 0));
     puff.scale.setScalar(0.06);
     benchWork.add(puff);
-    work = { contact, hold, strokeDir: benchDirToWorld(strokeLocal), tool, fitting, fittingY: fitting ? fitting.position.y : 0, puff, baseY: BENCH_POS[1] };
+    work = { contact, hold, strokeDir: benchDirToWorld(strokeLocal), tool, source: chosen.source, rock, fitting, fittingY: fitting ? fitting.position.y : 0, puff, baseY: BENCH_POS[1] };
     benchWork.visible = false;
   }
 
@@ -316,7 +352,7 @@ export function makeBelongings(scene) {
   }
 
   function workInfo() {
-    return work ? { kind: 'bench', contact: work.contact, hold: work.hold, strokeDir: work.strokeDir, tool: work.tool, benchY: work.baseY } : null;
+    return work ? { kind: 'bench', source: work.source, contact: work.contact, hold: work.hold, strokeDir: work.strokeDir, tool: work.tool, benchY: work.baseY } : null;
   }
 
   // the timber across the reno sawhorse, present while the
@@ -390,31 +426,33 @@ export function makeBelongings(scene) {
     renoWork.visible = Boolean(activeWork && reno && activeWork.kind === 'reno');
     if (renoWork.visible) {
       const cyc = workCycle(t, activeWork.tool);
-      reno.timber.rotation.z = activeWork.tool === 'chisel' || activeWork.tool === 'saw' ? cyc.stroke * 0.25 : 0;
+      reno.timber.rotation.z = activeWork.tool === 'chisel' || activeWork.tool === 'saw' ? cyc.stroke * 0.15 : 0;
       reno.puff.material.opacity = activeWork.tool === 'hammer' ? cyc.strike * 0.9 : 0.2 * cyc.env + 0.65 * cyc.strike;
       reno.puff.scale.setScalar(0.13 + 0.12 * cyc.strike);
     }
     if (benchWork.visible) {
       const cyc = workCycle(t, activeWork.tool);
+      // rock/bounce pivot at the piece's base (work.rock), so the surface
+      // stays under the tool instead of swinging around the world origin
       if (activeWork.tool === 'hammer') {
-        benchWork.rotation.z = 0;
-        benchWork.position.y = cyc.strike * 0.03;
+        work.rock.rotation.z = 0;
+        work.rock.position.y = cyc.strike * 0.02;
         work.puff.material.opacity = cyc.strike * 0.9;
         work.puff.scale.setScalar(0.16 + (1 - cyc.strike) * 0.24);
       } else if (activeWork.tool === 'saw') {
         // the piece rocks with the stroke and sawdust puffs at each bite
-        benchWork.rotation.z = cyc.stroke * 0.3;
-        benchWork.position.y = Math.abs(cyc.stroke) * 0.02;
+        work.rock.rotation.z = cyc.stroke * 0.3;
+        work.rock.position.y = Math.abs(cyc.stroke) * 0.01;
         work.puff.material.opacity = 0.2 * cyc.env + 0.65 * cyc.strike;
         work.puff.scale.setScalar(0.14 + 0.12 * cyc.strike);
       } else if (activeWork.tool === 'brush') {
-        benchWork.rotation.z = cyc.sweep * 0.3;
-        benchWork.position.y = 0;
+        work.rock.rotation.z = cyc.sweep * 0.3;
+        work.rock.position.y = 0;
         work.puff.material.opacity = 0.3 * cyc.env;
         work.puff.scale.setScalar(0.13);
       } else {
-        benchWork.rotation.z = 0;
-        benchWork.position.y = 0;
+        work.rock.rotation.z = 0;
+        work.rock.position.y = 0;
         work.puff.material.opacity = 0.15 * cyc.env;
         work.puff.scale.setScalar(0.1);
       }

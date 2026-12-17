@@ -1,6 +1,6 @@
 // Him. Porcelain head, big brown eyes, stitched round ears, dark vest, very long dark hands.
 import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js';
-import { workGrip, contactToHips, raiseAboveBench, workToolOrientation } from './buildStages.js';
+import { workGrip, contactToHips, hipsToWorld, raiseAboveBench, workToolOrientation, TOOL_TIP_LOCAL } from './buildStages.js';
 
 const porcelain = new THREE.MeshPhysicalMaterial({ color: 0xdcd8d0, roughness: 0.36, clearcoat: 0.55, clearcoatRoughness: 0.35, sheen: 0.2 });
 const felt = std(0xb7ab98, { map: TEX.weave, rough: 1, bump: 2 });
@@ -257,6 +257,7 @@ export function makeCreature() {
   const target = [new THREE.Vector3(), new THREE.Vector3()];
   const bend = [new THREE.Vector3(), new THREE.Vector3()];
   let gripState = null; // this frame's workGrip result, for placing the tool
+  let diag = null; // bench diagnostics for the ?debugcam overlay: tool tip vs contact
   let prevPose = null; // to snap the hands onto the work the moment tinkering starts
 
   function arm(i, wrist, elbow) {
@@ -496,6 +497,7 @@ export function makeCreature() {
       });
     }
     heldBook.visible = pose === 'read' || pose === 'browse';
+    diag = null;
     tool.visible = pose === 'tinker';
     if (tool.visible) {
       const kind = work?.tool ?? 'driver';
@@ -509,9 +511,26 @@ export function makeCreature() {
         tool.quaternion.setFromAxisAngle(new THREE.Vector3(...axis), angle);
         const cyc = gripState.cycle;
         if (kind === 'hammer') tool.rotateX(-cyc.lift * 0.45);
-        else if (kind === 'brush') { tool.rotateX(-0.12); tool.rotateZ(cyc.sweep * 2); }
+        // no extra brush tilt: workGrip aims the bristle tip by the shared
+        // orientation alone, and an unmodelled rotateX parked it 0.03 off
+        // the surface (bench round 4). The sweep roll is about the tool's
+        // own axis, so the tip stays put.
+        else if (kind === 'brush') tool.rotateZ(cyc.sweep * 2);
         else if (kind === 'chisel') tool.rotateZ(cyc.stroke * 0.8);
         else tool.rotateZ(cyc.twist);
+        // where the business point actually is this frame, for the overlay
+        const tipLocal = new THREE.Vector3(...(TOOL_TIP_LOCAL[kind] ?? [0, 0, 0.3])).applyQuaternion(tool.quaternion);
+        const tipHips = [tool.position.x + tipLocal.x, tool.position.y + tipLocal.y, tool.position.z + tipLocal.z];
+        const tipWorld = hipsToWorld(tipHips, root.position.toArray(), root.rotation.y, hips.rotation.x);
+        diag = {
+          tool: kind,
+          tipWorld,
+          contact: work.contact.toArray(),
+          tipDist: Math.hypot(tipWorld[0] - work.contact.x, tipWorld[1] - work.contact.y, tipWorld[2] - work.contact.z),
+          strike: cyc.strike,
+          env: cyc.env,
+          phase: ((t % 4.6) + 4.6) % 4.6,
+        };
       } else {
         tool.position.copy(arms[1].wrist).add(new THREE.Vector3(-0.02, -0.03, 0.03));
         tool.rotation.set(-0.3 + Math.sin(t * 9) * 0.08, 0, 0);
@@ -520,5 +539,5 @@ export function makeCreature() {
     prevPose = pose;
   }
 
-  return { root, head, update };
+  return { root, head, update, workDiag: () => diag };
 }

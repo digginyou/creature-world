@@ -1275,9 +1275,21 @@ export function cameraDiagnostics(state, dt = 0) {
   };
 }
 
+// The goal as the rendered state is allowed to reach it: clamped the
+// way cur is clamped (global limits + terrain solve, fence eased).
+// Under the workbench fence the goal rests at the fence's minPolar
+// (1.120) while the terrain solve holds cur a hair below it
+// (1.107-1.109 live) — comparing cur against the raw goal never
+// settled. Settled and the settle snap both measure against this.
+function solvedGoal(state) {
+  const g = snap(state.goal);
+  clampSpherical(state, g, false);
+  return g;
+}
+
 export function settled(state) {
   if (state.flight) return false;
-  const c = state.cur, g = state.goal, v = state.vel;
+  const c = state.cur, g = solvedGoal(state), v = state.vel;
   return Math.abs(wrapPi(g.azimuth - c.azimuth)) < 0.0005
     && Math.abs(g.polar - c.polar) < 0.0005
     && Math.abs(Math.log(g.radius / c.radius)) < 0.001
@@ -1384,10 +1396,15 @@ function stepOnce(state, dt, opts, events) {
   // still owed) so the rendered state reaches a fixed point
   // instead of creeping asymptotically — settled within ~2s of
   // input ending, render azimuth drift zero thereafter
-  const azGap = Math.abs(wrapPi(goal.azimuth - cur.azimuth));
-  const polGap = Math.abs(goal.polar - cur.polar);
-  const rGap = Math.abs(Math.log(goal.radius / cur.radius));
-  const tGap = Math.hypot(goal.target.x - cur.target.x, goal.target.y - cur.target.y, goal.target.z - cur.target.z);
+  // measure against the solved goal (see solvedGoal): under a fence
+  // the raw goal can sit a hair beyond where cur is allowed to rest,
+  // and snapping to the raw goal would be undone by the clamp every
+  // frame, leaving settled false forever
+  const sg = solvedGoal(state);
+  const azGap = Math.abs(wrapPi(sg.azimuth - cur.azimuth));
+  const polGap = Math.abs(sg.polar - cur.polar);
+  const rGap = Math.abs(Math.log(sg.radius / cur.radius));
+  const tGap = Math.hypot(sg.target.x - cur.target.x, sg.target.y - cur.target.y, sg.target.z - cur.target.z);
   if (azGap < 0.004 && polGap < 0.004 && rGap < 0.004 && tGap < 0.02 && vMag < 0.03 && !state.dragging) {
     goal.azimuth += state.vel.azimuth / LAMBDA.inertia;
     goal.polar += state.vel.polar / LAMBDA.inertia;
@@ -1395,12 +1412,13 @@ function stepOnce(state, dt, opts, events) {
     goal.target.y += state.vel.pan.y / LAMBDA.inertia;
     goal.target.z += state.vel.pan.z / LAMBDA.inertia;
     clampSpherical(state, goal);
-    cur.azimuth = nearBranch(goal.azimuth, cur.azimuth);
-    cur.polar = goal.polar;
-    cur.radius = goal.radius;
-    cur.target.x = goal.target.x;
-    cur.target.y = goal.target.y;
-    cur.target.z = goal.target.z;
+    const landed = solvedGoal(state);
+    cur.azimuth = nearBranch(landed.azimuth, cur.azimuth);
+    cur.polar = landed.polar;
+    cur.radius = landed.radius;
+    cur.target.x = landed.target.x;
+    cur.target.y = landed.target.y;
+    cur.target.z = landed.target.z;
     state.vel = { azimuth: 0, polar: 0, pan: { x: 0, y: 0, z: 0 } };
     state.velSamples = [];
   }

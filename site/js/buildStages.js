@@ -417,9 +417,61 @@ export function surfaceDistance(spec, p) {
   return best;
 }
 
-// contact + hold from a measured bounds box (creations and generic
-// projects): the tool lands on the front-top edge, the other hand rests
-// beside it on the same edge
+// contact + hold from the piece's own surface boxes (creations and
+// generic projects): sample a grid over the piece, take the top face
+// under each sample, and work on the highest broad top surface — the
+// lid, not the handle arch above it, and never the front-top corner of
+// the union bounds, which is air whenever the piece has a handle, an
+// arch, or a shade plane widening its bounds (bench round 4: the
+// toolbox contact floated 0.11 in front-above the lid, so the hammer
+// struck air and the holding hand hovered). boxes: holder-local
+// {min, max} per workpiece mesh, shade/fitting already excluded by the
+// caller. Returns null when no sample lands on a surface.
+export function surfaceContactFromBoxes(boxes) {
+  const solid = (boxes ?? []).filter((b) => b.max[1] - b.min[1] > 0.004);
+  if (!solid.length) return null;
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  for (const b of solid) for (let i = 0; i < 3; i += 1) {
+    min[i] = Math.min(min[i], b.min[i]);
+    max[i] = Math.max(max[i], b.max[i]);
+  }
+  const cx = (min[0] + max[0]) / 2;
+  // keep the contact far enough from the side edges that a full saw
+  // stroke (±0.11 along x) never leaves the piece
+  const lo = min[0] + 0.13;
+  const hi = max[0] - 0.13;
+  const xs = [];
+  if (hi >= lo) for (let i = 0; i < 7; i += 1) xs.push(lo + ((hi - lo) * i) / 6);
+  else xs.push(cx);
+  const zs = [];
+  for (let i = 0; i < 7; i += 1) zs.push(max[2] - 0.02 - ((max[2] - min[2] - 0.06) * i) / 6);
+  const hits = [];
+  for (const x of xs) for (const z of zs) {
+    let top = null;
+    for (const b of solid) {
+      if (x < b.min[0] || x > b.max[0] || z < b.min[2] || z > b.max[2]) continue;
+      if (!top || b.max[1] > top.max[1]) top = b;
+    }
+    if (!top) continue;
+    const footprint = (top.max[0] - top.min[0]) * (top.max[2] - top.min[2]);
+    hits.push({ x, y: top.max[1], z, broad: footprint >= 0.012 });
+  }
+  if (!hits.length) return null;
+  const pool = hits.some((h) => h.broad) ? hits.filter((h) => h.broad) : hits;
+  pool.sort((a, b) => (b.y - a.y) || (b.z - a.z) || (Math.abs(a.x - (cx + 0.03)) - Math.abs(b.x - (cx + 0.03))));
+  const c = pool[0];
+  const contact = [c.x, c.y, c.z];
+  // the holding hand rests on the same surface, a hand's width to the left
+  const holdPool = hits.filter((h) => Math.abs(h.y - c.y) <= 0.05 && h.x <= c.x - 0.09);
+  holdPool.sort((a, b) => (Math.abs(a.x - (c.x - 0.14)) + Math.abs(a.z - c.z)) - (Math.abs(b.x - (c.x - 0.14)) + Math.abs(b.z - c.z)));
+  const hold = holdPool.length ? [holdPool[0].x, holdPool[0].y, holdPool[0].z] : [Math.max(min[0] + 0.02, c.x - 0.14), c.y, c.z];
+  return { contact, hold, strokeDir: [1, 0, 0] };
+}
+
+// contact + hold from a measured bounds box (fallback when no surface
+// sample lands): the tool lands on the front-top edge, the other hand
+// rests beside it on the same edge
 export function contactFromBounds(bounds) {
   const cx = (bounds.min[0] + bounds.max[0]) / 2;
   // keep the contact far enough from the side edges that a full saw stroke

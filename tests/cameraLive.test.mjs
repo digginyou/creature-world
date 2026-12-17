@@ -918,4 +918,33 @@ for (const dt of DTS) {
       sim.assertClean(`R6 Overview creep idle=${idle} ${tag}`);
     }
   });
+
+  // Live nit (2026-12-17): in the workbench-fenced Follow view the
+  // settled flag stayed false at every settle — goal polar rested at
+  // the fence minimum (1.120) while the terrain solve held cur a hair
+  // below it (1.107-1.109), so the cur-vs-goal epsilon never tripped.
+  // Settled now measures against the solved (fence-eased) goal.
+  test(`R6 workbench-fence follow (${tag}): resting at the fence limit reports settled`, () => {
+    const sim = makeLiveSim('workbench', dt, { subject: true });
+    sim.setOpts({ followTarget: { x: -2.2, y: 1.37, z: -5.38 }, subjectVisible: true });
+    sim.settle('r6 bench follow settle-in', 2);
+    // live geometry: follow radius ~5.9 (the preset distance). At the
+    // fit-pullback radius the terrain solve never binds and the gap
+    // this test exists for cannot form.
+    for (let i = 0; i < 40 && sim.state.cur.radius > 6.0; i++) sim.wheel(-100, W / 2, H / 2);
+    sim.settle('r6 bench follow zoom settle', 2);
+    sim.drag(195, 60, 195, 800, 12); // polar down hard, azimuth untouched: goal rests at fence minPolar
+    let settledAt = null;
+    const total = Math.round(5 / dt);
+    for (let i = 0; i < total; i++) {
+      sim.frame('r6 bench fence settle watch');
+      const t = (i + 1) * dt;
+      if (settledAt === null && orbit.settled(sim.state)) settledAt = t;
+    }
+    assert.ok(Math.abs(sim.state.goal.polar - 1.12) < 0.01,
+      `goal polar ${sim.state.goal.polar.toFixed(3)} should rest at the fence minimum 1.12`);
+    assert.ok(settledAt !== null && settledAt <= 2,
+      `settled at ${settledAt === null ? 'never' : settledAt.toFixed(2) + 's'} (>2s) curPol=${sim.state.cur.polar.toFixed(3)} goalPol=${sim.state.goal.polar.toFixed(3)}`);
+    sim.assertClean(`R6 workbench fence settle ${tag}`);
+  });
 }
