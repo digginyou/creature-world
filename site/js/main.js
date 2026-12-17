@@ -58,11 +58,16 @@ const VIEWS = {
   build: { eye: [-16.4, 3.6, 8.2], look: [-17.0, 1.7, -4.0] },
   woods: { eye: [-25.5, 4.2, 15], look: [-36.5, 2.2, -3.5] },
   overview: { eye: [-4, 31, 60], look: [-4, 0, -5] },
-  workbench: { eye: [-6.4, 2.4, -0.9], look: [-3.0, 1.15, -5.9] },
+  // inside the bench room, south-east of him: the old eye sat west of the
+  // partition and watched the bench through its wall. The orbit limits
+  // keep the camera in the clear cone whatever the visitor drags.
+  workbench: { eye: [-1.4, 2.3, -0.6], look: [-2.55, 1.18, -6.3], fit: [1.4, 1.05], orbit: { minAz: -0.2, maxAz: 0.3, minPolar: 1.12, maxPolar: 1.48, minDist: 2.5, maxDist: 9.5 } },
   shelves: { eye: [-6.7, 3.55, -2.3], look: [-6.7, 3.65, -7.5], fit: [2.45, 1.5] },
   garden: { eye: [7.4, 2.7, 6.2], look: [5.6, 0.95, -3.4] },
   park: { eye: [22.2, 3.4, 4.8], look: [16.0, 0.8, -4.6] },
-  shops: { eye: [-4, 5.2, 12.5], look: [-4, 1.1, 25], fit: [7.4, 2.4] },
+  // framed a touch lower and closer than first built, so all three signs
+  // clear the status card in the screen's top-left corner
+  shops: { eye: [-3.7, 5.6, 10], look: [-3.7, 2.0, 25], fit: [7.4, 2.4] },
 };
 const MOOD = {
   world: { exposure: 0.95, sun: 1, env: 0.18, fill: 1 },
@@ -164,10 +169,23 @@ function spotView() {
   return spot.view ?? spot.group ?? 'world';
 }
 
+// some views fence the orbit in (the workbench, so the camera can never
+// swing behind the partition wall); the fence goes up when the flight
+// lands, so it never fights the flight itself
+let pendingOrbit = null;
+function applyOrbit(orbit) {
+  controls.minAzimuthAngle = orbit?.minAz ?? -Infinity;
+  controls.maxAzimuthAngle = orbit?.maxAz ?? Infinity;
+  controls.minPolarAngle = orbit?.minPolar ?? 0;
+  controls.maxPolarAngle = orbit?.maxPolar ?? Math.PI * 0.495;
+  controls.minDistance = orbit?.minDist ?? 2;
+  controls.maxDistance = orbit?.maxDist ?? 84;
+}
+
 function flyTo(name, instant = false) {
   view = name;
   ui.setView(following ? 'follow' : name);
-  const { eye, look, fit } = VIEWS[name];
+  const { eye, look, fit, orbit } = VIEWS[name];
   const to = new THREE.Vector3(...look);
   const from = new THREE.Vector3(...eye);
   let narrow = Math.max(1, Math.min(2.1, 1.35 / camera.aspect));
@@ -181,13 +199,17 @@ function flyTo(name, instant = false) {
   from.sub(to).multiplyScalar(narrow).add(to);
   if (instant) {
     flight = null;
+    pendingOrbit = null;
+    applyOrbit(orbit);
     camera.position.copy(from);
     controls.target.copy(to);
     return;
   }
+  applyOrbit(null);
+  pendingOrbit = orbit ?? null;
   flight = { t: 0, fromEye: camera.position.clone(), fromLook: controls.target.clone(), eye: from, look: to };
 }
-controls.addEventListener('start', () => { flight = null; });
+controls.addEventListener('start', () => { flight = null; if (pendingOrbit) { applyOrbit(pendingOrbit); pendingOrbit = null; } });
 
 const PREVIEWS = {
   blizzard: { weather: { sky: 'blizzard', temp: -22, wind: 62, cloud: 100, snowDepth: 0.4, alerts: ['blizzard'] }, clock: { month: 1, day: 15, hour: 13, minute: 0 } },
@@ -430,7 +452,7 @@ function frame(now) {
     const k = flight.t * flight.t * (3 - 2 * flight.t);
     camera.position.lerpVectors(flight.fromEye, flight.eye, k);
     controls.target.lerpVectors(flight.fromLook, flight.look, k);
-    if (flight.t >= 1) flight = null;
+    if (flight.t >= 1) { flight = null; applyOrbit(pendingOrbit); pendingOrbit = null; }
   } else if (following && now - lastInput > 2500) {
     // following means following: keep him framed while he walks, not just where he started
     creature.root.getWorldPosition(head);

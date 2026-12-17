@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SPOTS, NODES, EDGES, route } from '../site/js/nav.js';
-import { SHOPS, SHOP_IDS, TRAIL, nearTrail, inShops, inShopView, shopSpotPos, SHOPS_CLEARING } from '../site/js/shopData.js';
+import { SHOPS, SHOP_IDS, TRAIL, nearTrail, inShops, inShopView, shopSpotPos, SHOPS_CLEARING, signWorld } from '../site/js/shopData.js';
 import { GROVE } from '../site/js/growth.js';
 import { mainSpotFor } from '../site/js/poseLogic.js';
 
@@ -91,7 +91,7 @@ test('the trail, clearing and camera corridor keep the wild scatter out', () => 
 // ---- the Shops camera ----------------------------------------------------------
 // replicate main.js flyTo: pull back along the eye→look axis until the fit
 // box fits the narrower of the two fields of view
-const VIEW = { eye: [-4, 5.2, 12.5], look: [-4, 1.1, 25], fit: [7.4, 2.4] };
+const VIEW = { eye: [-3.7, 5.6, 10], look: [-3.7, 2.0, 25], fit: [7.4, 2.4] };
 const FOV = 36;
 function pulledEye(aspect) {
   const tanV = Math.tan((FOV * Math.PI) / 360);
@@ -140,6 +140,34 @@ test('the Shops view frames all three buildings at phone, tablet and desktop asp
     // the camera never ends up inside the cottage
     const inCottage = eye[0] > -22.5 && eye[0] < 1.8 && eye[2] > -9 && eye[2] < 1 && eye[1] < 6;
     assert.ok(!inCottage, `${label}: camera at ${eye.map((v) => v.toFixed(1))} stays out of the cottage`);
+  }
+});
+
+test('all three signs clear the status card in the top-left corner', () => {
+  // the status card (#status) is fixed top-left: 12px in, 340px wide on
+  // desktop/tablet (nearly the whole width on a phone), and grows with his
+  // thought — a long thought plus the alert line reaches ~315px down.
+  // The rects below are that worst case, padded a little.
+  const CARDS = { desktop: [430, 330], tablet: [430, 330], phone: [378, 180] };
+  const SCREENS = { desktop: [1920, 959], tablet: [1024, 768], phone: [390, 844] };
+  for (const [label, aspect] of [['phone', 390 / 844], ['tablet', 4 / 3], ['desktop', 1920 / 959]]) {
+    const eye = pulledEye(aspect);
+    const [W, H] = SCREENS[label];
+    const [cardRight, cardBottom] = CARDS[label];
+    for (const id of SHOP_IDS) {
+      const c = signWorld(id);
+      const pts = [];
+      // the sign board and its trim: 2.42 wide, 0.5 tall overall
+      for (const dx of [-1.21, 1.21]) for (const dy of [-0.25, 0.25]) pts.push(project(eye, VIEW.look, aspect, [c[0] + dx, c[1] + dy, c[2]]));
+      const xs = pts.map((p) => ((p[0] + 1) / 2) * W);
+      const ys = pts.map((p) => ((1 - p[1]) / 2) * H);
+      const left = Math.min(...xs);
+      const top = Math.min(...ys);
+      assert.ok(pts.every((p) => p[2] > 0), `${label}: ${id} sign in front of the camera`);
+      assert.ok(left >= cardRight + 10 || top >= cardBottom + 10,
+        `${label}: ${id} sign clears the card (left ${left.toFixed(0)} vs ${cardRight}, top ${top.toFixed(0)} vs ${cardBottom})`);
+      assert.ok(Math.max(...xs) <= W - 4 && Math.max(...ys) <= H - 4, `${label}: ${id} sign fully on screen`);
+    }
   }
 });
 

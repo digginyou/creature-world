@@ -1,7 +1,7 @@
 // The things he builds into his world. One small, hand-made-looking model per kind.
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture } from './kit.js';
 import { STRUCTURES } from './growth.js';
-import { stageReveal, signpostStage, birdhouseStage } from './buildStages.js';
+import { stageReveal, signpostStage, birdhouseStage, benchProjectSpec } from './buildStages.js';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 const wood = () => MAT.wood;
@@ -382,4 +382,32 @@ export function buildStructurePartial(parent, item, fraction, { pos, ry, scale =
   if (fraction < 1) buildSiteDressing(g, { ladder: TALL.has(item.kind) });
   g.userData.partial = fraction;
   return g;
+}
+
+// The bench copy of a staged project: exactly the parts its spec lists
+// (buildStages.benchProjectSpec), at bench scale, with no site dressing —
+// the ladder and plank stacks stay at the site. Returns the spec so the
+// caller can place contact/hold from the same numbers the mesh was built
+// from. Null for kinds without a bench spec (the caller measures bounds).
+const BENCH_MATS = {
+  wall: () => std(0xb8532f, { map: TEX.clapboard, rough: 0.8 }),
+  roof: () => std(0x4a3426, { map: TEX.wood, rough: 0.9 }),
+  wood: () => MAT.wood,
+  armwood: () => std(0xb08a56, { map: TEX.wood, rough: 0.85 }),
+  dark: () => std(0x2c2018, { rough: 0.9 }),
+  brass: () => std(0xd9b24c, { rough: 0.4, metalness: 0.6 }),
+};
+
+export function buildBenchProject(parent, kind, fraction) {
+  const spec = benchProjectSpec(kind, fraction);
+  if (!spec) return null;
+  const mats = {};
+  const mat = (name) => (mats[name] ??= BENCH_MATS[name]());
+  for (const p of spec.parts) {
+    if (p.shape === 'box') own(box(parent, p.size[0], p.size[1], p.size[2], mat(p.mat), p.pos, p.rot));
+    else if (p.shape === 'cyl') own(cyl(parent, p.size[0], p.size[0], p.size[1], mat(p.mat), p.pos, p.rot, 12));
+    else if (p.shape === 'ball') own(ball(parent, p.size[0], mat(p.mat), p.pos, undefined, 10));
+    else if (p.shape === 'torus') own(torus(parent, p.size[0], p.size[1], mat(p.mat), p.pos, p.rot));
+  }
+  return spec;
 }

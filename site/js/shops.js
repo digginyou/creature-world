@@ -4,7 +4,7 @@
 // readable sign, a window full of small real goods, and a serving counter
 // where he buys and sells.
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture, instances, rng } from './kit.js';
-import { SHOPS, SHOP_IDS, TRAIL } from './shopData.js';
+import { SHOPS, SHOP_IDS, SIGN_AT, TRAIL } from './shopData.js';
 import { pot, wateringCan } from './outdoors.js';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
@@ -14,15 +14,19 @@ function signTexture(shop) {
   return canvasTexture(640, 128, (c, w, h) => {
     c.fillStyle = shop.sign;
     c.fillRect(0, 0, w, h);
-    c.strokeStyle = '#e8dcc0';
+    c.strokeStyle = '#f0e2c2';
     c.lineWidth = 4;
     c.strokeRect(8, 8, w - 16, h - 16);
-    c.fillStyle = '#f3ead8';
     c.textAlign = 'center';
+    // a soft dark edge under the letters keeps them readable at dusk
+    c.shadowColor = 'rgba(0,0,0,0.55)';
+    c.shadowBlur = 3;
+    c.shadowOffsetY = 2;
+    c.fillStyle = '#fff6e2';
     c.font = 'bold 58px Georgia, serif';
     c.fillText(shop.name, w / 2, 62);
-    c.font = '26px Georgia, serif';
-    c.fillStyle = '#d8c9a8';
+    c.font = 'bold 27px Georgia, serif';
+    c.fillStyle = '#eed9a8';
     c.fillText(shop.trade, w / 2, 100);
   });
 }
@@ -247,16 +251,17 @@ function doorUnit(g, shop, paneMat, style) {
   rbox(g, 0.7, 0.08, 0.3, MAT.stone, [0.825, 0.22, 1.35], [0, 0, 0], 0.02); // doorstep
 }
 
-// the big readable sign, centred at the given height and depth
-function signUnit(g, shop, y, z) {
+// the big readable sign, at its SIGN_AT spot on the building
+function signUnit(g, id, shop) {
+  const { x, y, z } = SIGN_AT[id];
   const trim = own(std(shop.trim, { map: TEX.wood, rough: 0.75 }));
   const tex = signTexture(shop);
   const sign = own(add(g, new THREE.BoxGeometry(2.3, 0.38, 0.05),
-    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, emissive: 0x33240f, emissiveMap: tex, emissiveIntensity: 0.35 }),
-    [0, y, z]));
+    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, emissive: 0x33240f, emissiveMap: tex, emissiveIntensity: 0.5 }),
+    [x, y, z]));
   sign.castShadow = true;
-  rbox(g, 2.42, 0.06, 0.07, trim, [0, y + 0.22, z]);
-  rbox(g, 2.42, 0.06, 0.07, trim, [0, y - 0.22, z]);
+  rbox(g, 2.42, 0.06, 0.07, trim, [x, y + 0.22, z]);
+  rbox(g, 2.42, 0.06, 0.07, trim, [x, y - 0.22, z]);
 }
 
 // a hanging sign on an iron bracket, for the walk up the trail
@@ -264,7 +269,7 @@ function hangingUnit(g, id, shop, x, y, z) {
   const bracket = group(g, [x, y, z]);
   cyl(bracket, 0.014, 0.014, 0.5, MAT.iron, [0, 0, 0.12], [Math.PI / 2, 0, 0], 6);
   const hangTex = hangingSignTexture(id, shop);
-  const hangMat = new THREE.MeshStandardMaterial({ map: hangTex, roughness: 0.85, emissive: 0x33240f, emissiveMap: hangTex, emissiveIntensity: 0.35 });
+  const hangMat = new THREE.MeshStandardMaterial({ map: hangTex, roughness: 0.85, emissive: 0x33240f, emissiveMap: hangTex, emissiveIntensity: 0.5 });
   const hangSide = std(shop.trim, { rough: 0.8 });
   const hang = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.42, 0.42), [hangMat, hangMat, hangSide, hangSide, hangSide, hangSide]);
   hang.position.set(0, -0.3, 0.3);
@@ -396,7 +401,7 @@ function buildTimber(scene, snowables, anim) {
     pos.y += 0.07;
     snowables.roofs.push({ pos, rot: new THREE.Euler().setFromQuaternion(quat), size: [2.95, 0.95] });
   }
-  signUnit(g, shop, 1.93, 2.09);
+  signUnit(g, 'hardware', shop);
   hangingUnit(g, 'hardware', shop, 1.25, 1.88, 1.98);
   lanternUnit(g, anim, -1.25, 1.72, 2.0);
 
@@ -477,7 +482,7 @@ function buildSeed(scene, snowables, anim) {
 
   counterUnit(g, 0.15, 1.36);
   doorUnit(g, shop, glass, 'glass');
-  signUnit(g, shop, 2.42, 1.26);
+  signUnit(g, 'garden', shop);
   const post = group(g, [1.75, 0, 1.8]);
   cyl(post, 0.04, 0.05, 2.1, frame, [0, 1.05, 0], undefined, 8);
   hangingUnit(post, 'garden', shop, 0, 2.05, 0);
@@ -602,7 +607,7 @@ function buildInk(scene, snowables, anim) {
   const awn = own(add(g, new THREE.BoxGeometry(0.95, 0.03, 0.5), new THREE.MeshStandardMaterial({ map: awnTex, roughness: 0.95, side: THREE.DoubleSide }), [0.825, 2.02, 1.42], [0.32, 0, 0]));
   awn.castShadow = true;
   own(add(g, new THREE.BoxGeometry(0.95, 0.12, 0.02), new THREE.MeshStandardMaterial({ map: awnTex, roughness: 0.95, side: THREE.DoubleSide }), [0.825, 1.9, 1.64], [0, 0, 0]));
-  signUnit(g, shop, 2.23, 1.26);
+  signUnit(g, 'books', shop);
   hangingUnit(g, 'books', shop, 1.32, 2.3, 1.45);
   lanternUnit(g, anim, 1.24, 1.95, 1.34);
 

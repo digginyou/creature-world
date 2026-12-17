@@ -2,8 +2,8 @@
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, canvasTexture } from './kit.js';
 import { BOOK_COLORS } from './house.js';
 import { pot } from './outdoors.js';
-import { buildStructure, buildStructurePartial, buildBenchDressing } from './structures.js';
-import { workCycle, benchWorkFor, BENCH_POS, contactForCreation } from './buildStages.js';
+import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js';
+import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds } from './buildStages.js';
 import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js';
 import { buildGift } from './gifts.js';
 
@@ -225,38 +225,77 @@ export function makeBelongings(scene) {
 
   // The workpiece on the bench while he tinkers: the project his activity
   // names, the creation he is fitting together, or the project furthest
-  // along (selection lives in benchWorkFor, shared with the tests).
+  // along (selection lives in benchWorkFor, shared with the tests). The
+  // contact and hold points come from the piece's own geometry — its spec
+  // for staged projects, its measured bounds otherwise — so the tool and
+  // the holding hand land on the mesh that is actually drawn.
+  // bounds of a subtree in the holder's own coordinates, so contact math
+  // and the holder transform stay in one frame
+  function localBounds(root, holder) {
+    holder.updateWorldMatrix(true, true);
+    const inv = new THREE.Matrix4().copy(holder.matrixWorld).invert();
+    const box3 = new THREE.Box3();
+    const v = new THREE.Vector3();
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      o.geometry.computeBoundingBox();
+      const bb = o.geometry.boundingBox;
+      for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) {
+        v.set(x, y, z).applyMatrix4(o.matrixWorld).applyMatrix4(inv);
+        box3.expandByPoint(v);
+      }
+    });
+    return { min: box3.min.toArray(), max: box3.max.toArray() };
+  }
+
   function setBenchWork(world) {
     dispose(benchWork);
     work = null;
     const chosen = benchWorkFor(world);
     if (!chosen) return;
-    const holder = group(benchWork, BENCH_POS, 0.62);
-    let contact;
+    const holder = group(benchWork, BENCH_POS, BENCH_RY);
     const tool = chosen.tool;
     let fitting = null;
+    let contactLocal;
+    let holdLocal;
+    let strokeLocal = [1, 0, 0];
     if (chosen.source === 'creation') {
       const invention = chosen.item;
       const builtInv = buildInvention(holder, invention, { bench: true, scale: 0.55 });
       spinners.push(...builtInv.spinners);
       fitting = builtInv.fitting;
-      // the contact sits on the front-top of the piece, facing him and the
-      // bench camera, so the tool's landing spot is never hidden behind it
-      contact = new THREE.Vector3(...contactForCreation(builtInv.top));
+      ({ contact: contactLocal, hold: holdLocal, strokeDir: strokeLocal } = contactFromBounds(localBounds(holder, holder)));
       tag(holder, { kind: `Creation, ${invention.progress}% built`, title: invention.name, body: invention.description });
     } else {
       const project = chosen.item;
-      buildStructurePartial(holder, { kind: project.builds, name: project.name }, (project.progress ?? 0) / 100, { pos: [0, 0, 0], ry: 0, scale: 0.2 });
-      contact = new THREE.Vector3(...chosen.contact);
+      const spec = buildBenchProject(holder, project.builds, (project.progress ?? 0) / 100);
+      if (spec) {
+        contactLocal = spec.contact;
+        holdLocal = spec.hold;
+        strokeLocal = spec.strokeDir;
+      } else {
+        // kinds without a bench spec: build the partial, scale it to bench
+        // height from its measured bounds, and work on its front-top edge
+        const g = buildStructurePartial(holder, { kind: project.builds, name: project.name }, (project.progress ?? 0) / 100, { pos: [0, 0, 0], ry: 0, scale: 1 });
+        if (!g) return;
+        const b = localBounds(g, holder);
+        const h = Math.max(0.05, b.max[1] - b.min[1]);
+        const s = Math.min(0.8, Math.max(0.08, 0.45 / h));
+        g.scale.setScalar(s);
+        g.position.y = -b.min[1] * s;
+        ({ contact: contactLocal, hold: holdLocal, strokeDir: strokeLocal } = contactFromBounds(localBounds(g, holder)));
+      }
       tag(holder, { kind: `Building, ${project.progress}%`, title: project.name, body: project.why, extra: project.note });
     }
     buildBenchDressing(holder);
+    const contact = new THREE.Vector3(...benchLocalToWorld(contactLocal));
+    const hold = new THREE.Vector3(...benchLocalToWorld(holdLocal));
     // a little dust puff where the tool lands
     const puff = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTexture(), transparent: true, opacity: 0, depthWrite: false }));
     puff.position.copy(contact).add(new THREE.Vector3(0, 0.03, 0));
     puff.scale.setScalar(0.06);
     benchWork.add(puff);
-    work = { contact, tool, fitting, fittingY: fitting ? fitting.position.y : 0, puff, baseY: BENCH_POS[1] };
+    work = { contact, hold, strokeDir: benchDirToWorld(strokeLocal), tool, fitting, fittingY: fitting ? fitting.position.y : 0, puff, baseY: BENCH_POS[1] };
     benchWork.visible = false;
   }
 
@@ -274,7 +313,7 @@ export function makeBelongings(scene) {
   }
 
   function workInfo() {
-    return work ? { contact: work.contact, tool: work.tool, benchY: work.baseY } : null;
+    return work ? { contact: work.contact, hold: work.hold, strokeDir: work.strokeDir, tool: work.tool, benchY: work.baseY } : null;
   }
 
   function setGifts(list) {
@@ -313,23 +352,27 @@ export function makeBelongings(scene) {
     benchWork.visible = Boolean(activeWork && work);
     if (benchWork.visible) {
       const cyc = workCycle(t, activeWork.tool);
-      benchWork.rotation.z = activeWork.tool === 'brush' ? cyc.sweep * 0.35 : 0;
       if (activeWork.tool === 'hammer') {
-        benchWork.position.y = cyc.strike * 0.02;
-        work.puff.material.opacity = cyc.strike * 0.85;
-        work.puff.scale.setScalar(0.1 + (1 - cyc.strike) * 0.22);
+        benchWork.rotation.z = 0;
+        benchWork.position.y = cyc.strike * 0.03;
+        work.puff.material.opacity = cyc.strike * 0.9;
+        work.puff.scale.setScalar(0.16 + (1 - cyc.strike) * 0.24);
       } else if (activeWork.tool === 'saw') {
-        benchWork.position.y = Math.sin(t * 4.6) * 0.004 * cyc.env;
-        work.puff.material.opacity = 0.4 * cyc.env * (0.6 + 0.4 * Math.sin(t * 9.2));
-        work.puff.scale.setScalar(0.16);
+        // the piece rocks with the stroke and sawdust puffs at each bite
+        benchWork.rotation.z = cyc.stroke * 0.3;
+        benchWork.position.y = Math.abs(cyc.stroke) * 0.02;
+        work.puff.material.opacity = 0.2 * cyc.env + 0.65 * cyc.strike;
+        work.puff.scale.setScalar(0.14 + 0.12 * cyc.strike);
       } else if (activeWork.tool === 'brush') {
+        benchWork.rotation.z = cyc.sweep * 0.3;
         benchWork.position.y = 0;
-        work.puff.material.opacity = 0.2 * cyc.env;
-        work.puff.scale.setScalar(0.12);
+        work.puff.material.opacity = 0.3 * cyc.env;
+        work.puff.scale.setScalar(0.13);
       } else {
+        benchWork.rotation.z = 0;
         benchWork.position.y = 0;
-        work.puff.material.opacity = 0.12 * cyc.env;
-        work.puff.scale.setScalar(0.09);
+        work.puff.material.opacity = 0.15 * cyc.env;
+        work.puff.scale.setScalar(0.1);
       }
       if (work.fitting) {
         work.fitting.material.opacity = 0.2 + 0.13 * (0.5 + 0.5 * Math.sin(t * 4));

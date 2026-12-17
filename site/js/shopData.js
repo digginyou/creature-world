@@ -6,10 +6,25 @@
 // meadow, fronts facing north up the trail; `at` is the building centre
 export const SHOPS = {
   hardware: { name: 'Timber & Tack', trade: 'hardware and craft supplies', at: [-8.6, 27], wall: 0x9a4a38, trim: 0x5a2e20, awning: ['#b8503c', '#f3ead8'], sign: '#3a2418' },
-  garden: { name: 'Seed & Soil', trade: 'garden supplies', at: [-4, 28.4], wall: 0x5f7a44, trim: 0x35482a, awning: ['#5f7a44', '#f3ead8'], sign: '#26331c' },
+  garden: { name: 'Seed & Soil', trade: 'garden supplies', at: [-4, 28.4], wall: 0x5f7a44, trim: 0x35482a, awning: ['#5f7a44', '#f3ead8'], sign: '#2e4224' },
   books: { name: 'Ink & Paper', trade: 'books and paper goods', at: [0.6, 27], wall: 0x3f5a78, trim: 0x24364a, awning: ['#3f5a78', '#e8dcc0'], sign: '#1d2c3e' },
 };
 export const SHOP_IDS = Object.keys(SHOPS);
+
+// where each shop's big sign hangs, in building-local terms (the buildings
+// face north, so world x = centre x - local x, world z = centre z - local z).
+// The bookshop's sign sits a touch west and low so the Shops camera keeps
+// it clear of the status card in the corner of the screen.
+export const SIGN_AT = {
+  hardware: { x: 0, y: 1.93, z: 2.09 },
+  garden: { x: 0, y: 2.32, z: 1.26 },
+  books: { x: 0.3, y: 2.18, z: 1.26 },
+};
+export const signWorld = (id) => {
+  const [cx, cz] = SHOPS[id].at;
+  const s = SIGN_AT[id];
+  return [cx - s.x, s.y, cz - s.z];
+};
 
 // where he stands to browse a window or trade at a counter: the buildings
 // face north, so the window (local x -0.47) stands east of centre and the

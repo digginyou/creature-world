@@ -2,6 +2,7 @@
 import { growTree } from './trees.js';
 import { GROVE } from './growth.js';
 import { inShops, inShopView, nearTrail } from './shopData.js';
+import { groundHeight, meadowDensity } from './terrain.js';
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose } from './kit.js';
 
 let R = rng(49);
@@ -125,23 +126,19 @@ function boughGeometry() {
   return geo;
 }
 
-// flat where he lives and builds, rolling hills further out; the flat runs
-// further south now, far enough for the trail and the shops clearing
-const hillOut = (x, z) => Math.max(0, x - 33, -52 - x, -z - 22, z - 36);
-
+// the land's shape (flat, then hills easing in) lives in terrain.js
 function groundPlane(scene, snowables) {
-  const geo = new THREE.PlaneGeometry(300, 240, 250, 200);
+  const geo = new THREE.PlaneGeometry(300, 280, 250, 235);
   geo.rotateX(-Math.PI / 2);
-  geo.translate(-22, 0, -38);
+  geo.translate(-22, 0, -30);
   const uv = geo.attributes.uv;
-  for (let i = 0; i < uv.count; i += 1) uv.setXY(i, uv.getX(i) * 1.67, uv.getY(i) * 1.6);
+  for (let i = 0; i < uv.count; i += 1) uv.setXY(i, uv.getX(i) * 1.67, uv.getY(i) * 1.87);
   const p = geo.attributes.position;
   for (let i = 0; i < p.count; i += 1) {
     const x = p.getX(i);
     const z = p.getZ(i);
     // flat where he lives, rolling hills further out
-    const out = hillOut(x, z);
-    p.setY(i, out * (0.12 + 0.07 * Math.sin(x * 0.11) * Math.cos(z * 0.13)) - 0.02);
+    p.setY(i, groundHeight(x, z));
   }
   geo.computeVertexNormals();
   const material = std(0xffffff, { map: TEX.ground, rough: 1 });
@@ -227,6 +224,26 @@ function greenery(scene, uniforms, quality, snowables) {
     for (let k = 0; k < 3; k += 1) tufts.push({ p: [x + r(-0.09, 0.09), -0.02, z + r(-0.09, 0.09)], r: [r(-0.35, 0.35), r(0, 6), r(-0.35, 0.35)], s: [1, cx * r(0.5, 1.1), 1], c: choose([0x7f9a4a, 0x9db35c, 0x67823b, 0xaebd68], R) });
     south += 1;
   }
+  // the outskirts: grass thinning gradually into the hills on every side,
+  // so the meadow never ends at a straight edge. Its own random stream,
+  // drawn last, so the older grass never reshuffles.
+  const RO = rng(5150);
+  const rO = (a, b) => between(a, b, RO);
+  const outWant = quality === 'low' ? 1500 : 3800;
+  let out = 0;
+  guard = 0;
+  while (out < outWant && guard < outWant * 8) {
+    guard += 1;
+    const x = rO(-74, 54);
+    const z = rO(-44, 58);
+    const density = meadowDensity(x, z);
+    if (density >= 1 || RO() > density) continue;
+    if (inHouse(x, z) || inBed(x, z) || inLibraryGrounds(x, z) || nearPath(x, z, 0.85) || nearLibraryPath(x, z, 0.85) || nearStream(x, z, 1.3) || inShops(x, z) || nearTrail(x, z, 0.85)) continue;
+    const y = groundHeight(x, z);
+    const cx = rO(0.7, 1.35);
+    for (let k = 0; k < 3; k += 1) tufts.push({ p: [x + rO(-0.09, 0.09), y, z + rO(-0.09, 0.09)], r: [rO(-0.35, 0.35), rO(0, 6), rO(-0.35, 0.35)], s: [1, cx * rO(0.5, 1.1), 1], c: choose([0x7f9a4a, 0x9db35c, 0x67823b, 0xaebd68], RO) });
+    out += 1;
+  }
   const grass = instances(scene, blade, swayMaterial(std(0xffffff, { rough: 0.95 }), uniforms, 0.22), tufts.filter((t) => !inShops(t.p[0], t.p[2]) && !nearTrail(t.p[0], t.p[2], 0.9)), { shadow: false });
   snowables.hide.push({ mesh: grass, depth: 0.12 });
   snowables.seasonal.push({ mesh: grass, kind: 'grass' });
@@ -302,7 +319,7 @@ function trees(scene, uniforms, quality, snowables) {
   };
   const addTree = (x, z, s) => {
     if (nearStream(x, z, 2.2) || inHouse(x, z) || nearGrove(x, z, 3.2) || inLibraryGrounds(x, z) || nearLibraryPath(x, z, 2.2)) return;
-    const ground = hillOut(x, z) * 0.11;
+    const ground = groundHeight(x, z);
     if (R() < 0.42) spruce.push([x, ground, z, s]);
     else plant(x, ground, z, s);
   };
@@ -337,6 +354,39 @@ function trees(scene, uniforms, quality, snowables) {
     giant([-39.6, -6.3, 1.05], 20);
     giant([-39.3, -1.5, 1.0], 21);
   });
+  // the far treelines: a southern band behind the shops and a sparse
+  // eastern fringe, so the hills read as wooded country from every view
+  // instead of bare ground running out. Their own stream, planted last.
+  const RT = rng(90210);
+  const keepR = R;
+  R = RT;
+  try {
+    const southWant = low ? 70 : 170;
+    let south = 0;
+    let guard = 0;
+    while (south < southWant && guard < southWant * 6) {
+      guard += 1;
+      const x = r(-58, 48);
+      const z = r(38, 68);
+      const band = 0.3 + 0.7 * Math.sin(Math.PI * Math.min(1, (z - 38) / 30));
+      if (RT() > band) continue;
+      addTree(x, z, r(1.0, 1.8));
+      south += 1;
+    }
+    const eastWant = low ? 30 : 75;
+    let east = 0;
+    guard = 0;
+    while (east < eastWant && guard < eastWant * 6) {
+      guard += 1;
+      const x = r(46, 80);
+      const z = r(-26, 36);
+      if (RT() > 0.55) continue;
+      addTree(x, z, r(1.0, 1.7));
+      east += 1;
+    }
+  } finally {
+    R = keepR;
+  }
   [...near, ...far].forEach((tree, i) => {
     const kept = placed[i].filter((t) => !inShops(t.p[0], t.p[2]) && !inShopView(t.p[0], t.p[2]) && !nearTrail(t.p[0], t.p[2], 2.2));
     if (kept.length) instances(scene, tree.geometry, MAT.bark, kept);

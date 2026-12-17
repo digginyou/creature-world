@@ -269,15 +269,16 @@ function workshop(house, anim) {
   }
   for (let i = 0; i < 9; i += 1) torus(g, 0.12, 0.012, MAT.iron, [-2.35 + i * 0.045, 3.22, -7.65], [0, Math.PI / 2, 0]);
 
-  // the bench top: clockwork in progress
-  for (let i = 0; i < 11; i += 1) gear(bench, between(0.04, 0.12), [between(-0.3, 0.9), 1.235, between(-0.15, 0.55)], choose([MAT.brass, MAT.brass, MAT.copper, MAT.iron]));
-  const big = gear(bench, 0.17, [0.18, 1.28, 0.2]);
+  // the bench top: clockwork in progress, kept to the right so the bench
+  // workpiece (centre-left) never collides with it
+  for (let i = 0; i < 11; i += 1) gear(bench, between(0.04, 0.12), [between(0.5, 1.5), 1.235, between(-0.35, 0.3)], choose([MAT.brass, MAT.brass, MAT.copper, MAT.iron]));
+  const big = gear(bench, 0.17, [0.95, 1.28, 0.0]);
   gear(big, 0.08, [0, 0.07, 0], MAT.copper);
   anim.updates.push((t) => { big.rotation.y = t * 0.5; });
   const screws = [];
-  for (let i = 0; i < 70; i += 1) screws.push({ p: [between(-1.2, 1.5), 1.228, between(-0.4, 0.66)], r: [Math.PI / 2, 0, rand() * 6.3] });
+  for (let i = 0; i < 70; i += 1) screws.push({ p: [between(0.15, 1.6), 1.228, between(-0.4, 0.66)], r: [Math.PI / 2, 0, rand() * 6.3] });
   instances(bench, new THREE.CylinderGeometry(0.014, 0.01, 0.09, 6), MAT.tin, screws, { shadow: false });
-  hammer(bench, [-0.55, 1.26, 0.45], [Math.PI / 2, 0, 1.1]);
+  hammer(bench, [0.4, 1.26, 0.5], [Math.PI / 2, 0, 1.1]);
   const cutters = group(bench, [1.05, 1.25, 0.45]);
   cutters.rotation.set(-Math.PI / 2, 0, 0.7);
   plier(cutters, [0, 0, 0], 0, MAT.red);

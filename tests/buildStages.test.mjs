@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stageReveal, signpostStage, birdhouseStage, toolForProgress, workCycle, workGrip, TOOL_TIP } from '../site/js/buildStages.js';
+import { stageReveal, signpostStage, birdhouseStage, toolForProgress, workCycle, workGrip, raiseAboveBench, contactToHips, hipsToWorld, TOOL_TIP_LOCAL, BENCH_Y } from '../site/js/buildStages.js';
+import { SPOTS } from '../site/js/nav.js';
 
 test('components reveal in build order as progress grows', () => {
   assert.equal(stageReveal(0, 10), 1);
@@ -75,35 +76,52 @@ test('the work cycle bursts, pauses, and the hammer lands', () => {
     sawMin = Math.min(sawMin, s);
     sawMax = Math.max(sawMax, s);
     assert.ok(Math.abs(workCycle(t, 'driver').twist) < 0.7);
-    assert.ok(Math.abs(workCycle(t, 'brush').sweep) <= 0.11);
+    assert.ok(Math.abs(workCycle(t, 'brush').sweep) <= 0.13);
   }
-  assert.ok(sawMin < -0.07 && sawMax > 0.07, 'saw should stroke back and forth, visibly');
+  assert.ok(sawMin < -0.09 && sawMax > 0.09, 'saw should stroke back and forth, visibly');
+  // the saw bites at stroke extremes, so its strike peaks there
+  let sawStrikes = 0;
+  let was = false;
+  for (let t = 0; t < 10; t += 0.01) {
+    const s2 = workCycle(t, 'saw').strike > 0.9;
+    if (s2 && !was) sawStrikes += 1;
+    was = s2;
+  }
+  assert.ok(sawStrikes >= 10, `saw should bite regularly (got ${sawStrikes})`);
 });
 
-test('the tool tip lands on the contact point and hands stay above the bench', () => {
-  const benchY = 0.35; // hips-space benchtop height, roughly the live scene
-  const contact = [0.05, benchY + 0.25, 0.82];
+test('the tool business point lands on the contact and hands clear the bench in world space', () => {
+  const seat = SPOTS.workbench;
+  // a contact up on a workpiece, in world space like the live bench specs
+  const contact = [-2.83, BENCH_Y + 0.41, -6.15];
+  const hold = [-2.95, BENCH_Y + 0.33, -6.02];
+  const c = contactToHips(contact, seat.pos, seat.face);
+  const h = contactToHips(hold, seat.pos, seat.face);
   for (const tool of ['hammer', 'saw', 'brush', 'driver']) {
-    assert.ok(TOOL_TIP[tool] > 0.2, `${tool} needs a real tip length`);
+    assert.ok(Math.hypot(...TOOL_TIP_LOCAL[tool]) > 0.2, `${tool} needs a real business point`);
     let closest = Infinity;
-    for (let t = 0; t < 20; t += 0.02) {
-      const g = workGrip(contact, tool, t, benchY);
-      assert.ok(g.wrist[1] >= benchY + 0.03, `${tool} wrist below bench at ${t}: ${g.wrist[1]}`);
-      assert.ok(g.hold[1] >= benchY + 0.01, `${tool} holding hand below bench at ${t}`);
-      closest = Math.min(closest, dist(g.tipPoint, contact));
+    for (let t = 0; t < 20; t += 0.005) {
+      const g = workGrip(c, h, tool, t);
+      const wristW = hipsToWorld(raiseAboveBench(g.wrist, seat.pos, seat.face, 0.2, BENCH_Y, 0.035), seat.pos, seat.face);
+      const holdW = hipsToWorld(raiseAboveBench(g.hold, seat.pos, seat.face, 0.2, BENCH_Y, 0.055), seat.pos, seat.face);
+      assert.ok(wristW[1] >= BENCH_Y + 0.03, `${tool} wrist below bench at ${t}: ${wristW[1]}`);
+      assert.ok(holdW[1] >= BENCH_Y + 0.05, `${tool} holding hand below bench at ${t}`);
+      closest = Math.min(closest, dist(hipsToWorld(g.tipPoint, seat.pos, seat.face), contact));
     }
-    // hammer and driver touch exactly; saw and brush cross the contact
-    const tol = tool === 'hammer' || tool === 'driver' ? 0.02 : 0.08;
-    assert.ok(closest < tol, `${tool} tip never reaches contact (closest ${closest})`);
+    assert.ok(closest < 0.02, `${tool} business point never reaches contact (closest ${closest})`);
   }
-  // at the strike instant the hammer tip is on the contact, not near it
+  // at the strike instant the hammer face is on the contact, not near it
   let struck = false;
-  for (let t = 0; t < 5; t += 0.005) {
-    const g = workGrip(contact, 'hammer', t, benchY);
+  for (let t = 0; t < 5; t += 0.002) {
+    const g = workGrip(c, h, 'hammer', t);
     if (g.cycle.strike > 0.99) {
-      assert.ok(dist(g.tipPoint, contact) < 0.01, `strike tip off contact by ${dist(g.tipPoint, contact)}`);
+      assert.ok(dist(hipsToWorld(g.tipPoint, seat.pos, seat.face), contact) < 0.01, `strike tip off contact by ${dist(hipsToWorld(g.tipPoint, seat.pos, seat.face), contact)}`);
       struck = true;
     }
   }
   assert.ok(struck, 'no strike instant sampled');
+  // raiseAboveBench actually lifts a target that starts below the top
+  const low = contactToHips([-2.7, BENCH_Y - 0.2, -6.0], seat.pos, seat.face);
+  const raised = raiseAboveBench(low, seat.pos, seat.face, 0.2, BENCH_Y, 0.05);
+  assert.ok(hipsToWorld(raised, seat.pos, seat.face)[1] >= BENCH_Y + 0.049, 'raiseAboveBench must clear the benchtop');
 });
