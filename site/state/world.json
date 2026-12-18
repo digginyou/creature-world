@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-18T08:50:55.517Z",
- "lastDecisionAt": "2026-12-18T08:50:55.517Z",
- "ticks": 283,
+ "updatedAt": "2026-12-18T09:40:21.169Z",
+ "lastDecisionAt": "2026-12-18T09:40:21.169Z",
+ "ticks": 284,
  "name": "Button",
- "energy": 97,
+ "energy": 100,
  "weather": {
   "temp": -13.6,
   "feels": -18.6,
@@ -21,13 +21,13 @@
   "alerts": [],
   "summary": "cloudy, -14°C (feels -19°C), wind 9 km/h",
   "seedSnowpack": 0.0573,
-  "fetchedAt": "2026-12-18T09:30:18.624Z",
+  "fetchedAt": "2026-12-18T09:40:21.946Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... the gears are made of cheese...",
+  "thought": "zzz... five more winters...",
   "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
@@ -3230,6 +3230,14 @@
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
    "weather": "clear, -14°C (feels -19°C), wind 9 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-18T09:40:21.169Z",
+   "clock": "2026-12-18 04:40",
+   "location": "home",
+   "text": "zzz... five more winters...",
+   "weather": "cloudy, -14°C (feels -19°C), wind 9 km/h",
    "source": "instinct"
   }
  ],
