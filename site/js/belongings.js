@@ -3,7 +3,7 @@ import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, can
 import { BOOK_COLORS } from './house.js';
 import { pot } from './outdoors.js';
 import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js';
-import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, surfaceContactFromBoxes, RENO_STAND, toolForReno } from './buildStages.js';
+import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, surfaceContactFromBoxes, pickSurfaceContact, pickFittingContact, creationPartBoxes, RENO_STAND, toolForReno } from './buildStages.js';
 import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js';
 import { buildGift } from './gifts.js';
 
@@ -282,9 +282,55 @@ export function makeBelongings(scene) {
     return picked ?? contactFromBounds(localBounds(root, holder));
   }
 
+  // real surface points over a workpiece: rays cast straight down on a
+  // grid, keeping the hits that struck top-facing geometry. A bounding
+  // box's top is a surface only for boxes — the lamp's identity shade
+  // is a cone, and the box picker put the contact in air above its
+  // slope (bench round 5). Ray hits are on the rendered mesh by
+  // construction, whatever shape it is.
+  const raycaster = new THREE.Raycaster();
+  function surfaceHits(root, holder, exclude = null) {
+    const bounds = localBounds(root, holder);
+    if (!Number.isFinite(bounds.min[0])) return [];
+    holder.updateWorldMatrix(true, true);
+    const inv = new THREE.Matrix4().copy(holder.matrixWorld).invert();
+    const meshes = [];
+    root.traverse((o) => {
+      if (!o.isMesh || o === exclude) return;
+      if (o.geometry?.type === 'PlaneGeometry' && o.material?.isMeshBasicMaterial) return;
+      meshes.push(o);
+    });
+    if (!meshes.length) return [];
+    const hits = [];
+    const N = 11;
+    const origin = new THREE.Vector3();
+    const dir = new THREE.Vector3(0, -1, 0);
+    const normal = new THREE.Vector3();
+    for (let i = 0; i < N; i += 1) {
+      for (let j = 0; j < N; j += 1) {
+        const lx = bounds.min[0] + ((bounds.max[0] - bounds.min[0]) * i) / (N - 1);
+        const lz = bounds.min[2] + ((bounds.max[2] - bounds.min[2]) * j) / (N - 1);
+        origin.set(lx, bounds.max[1] + 0.6, lz).applyMatrix4(holder.matrixWorld);
+        raycaster.set(origin, dir);
+        raycaster.far = 2.5;
+        const hit = raycaster.intersectObjects(meshes, false)[0];
+        if (!hit?.face) continue;
+        normal.copy(hit.face.normal).transformDirection(hit.object.matrixWorld);
+        if (normal.y < 0.3) continue;
+        const p = hit.point.clone().applyMatrix4(inv);
+        hits.push({ x: p.x, y: p.y, z: p.z });
+      }
+    }
+    return hits;
+  }
+
+  // why the bench has no work, for the debug overlay's reason code
+  let workError = null;
+
   function setBenchWork(world) {
     dispose(benchWork);
     work = null;
+    workError = null;
     const chosen = benchWorkFor(world);
     if (!chosen) return;
     const holder = group(benchWork, BENCH_POS, BENCH_RY);
@@ -293,40 +339,66 @@ export function makeBelongings(scene) {
     // at the world origin and swung the piece ~0.09 off the contact —
     // bench round 4.)
     const rock = group(holder);
-    const tool = chosen.tool;
+    let tool = chosen.tool;
     let fitting = null;
     let contactLocal;
     let holdLocal;
     let strokeLocal = [1, 0, 0];
-    if (chosen.source === 'creation') {
-      const invention = chosen.item;
-      const builtInv = buildInvention(rock, invention, { bench: true, scale: 0.55 });
-      spinners.push(...builtInv.spinners);
-      fitting = builtInv.fitting;
-      ({ contact: contactLocal, hold: holdLocal, strokeDir: strokeLocal } = surfaceContact(builtInv.root, holder, fitting));
-      tag(holder, { kind: `Creation, ${invention.progress}% built`, title: invention.name, body: invention.description });
-    } else {
-      const project = chosen.item;
-      const spec = buildBenchProject(rock, project.builds, (project.progress ?? 0) / 100);
-      if (spec) {
-        contactLocal = spec.contact;
-        holdLocal = spec.hold;
-        strokeLocal = spec.strokeDir;
+    let strokeAmp = null;
+    try {
+      if (chosen.source === 'creation') {
+        const invention = chosen.item;
+        const builtInv = buildInvention(rock, invention, { bench: true, scale: 0.55 });
+        spinners.push(...builtInv.spinners);
+        fitting = builtInv.fitting;
+        const pieceHits = surfaceHits(builtInv.root, holder, fitting);
+        const fitPick = fitting ? pickFittingContact(surfaceHits(fitting, holder), pieceHits) : null;
+        const picked = fitPick ?? pickSurfaceContact(pieceHits) ?? surfaceContact(builtInv.root, holder, fitting);
+        ({ contact: contactLocal, hold: holdLocal, strokeDir: strokeLocal } = picked);
+        strokeAmp = picked.strokeAmp ?? null;
+        if (picked.tool) tool = picked.tool;
+        tag(holder, { kind: `Creation, ${invention.progress}% built`, title: invention.name, body: invention.description });
       } else {
-        // kinds without a bench spec: build the partial, scale it to bench
-        // height from its measured bounds, and work on its front-top edge
-        const g = buildStructurePartial(rock, { kind: project.builds, name: project.name }, (project.progress ?? 0) / 100, { pos: [0, 0, 0], ry: 0, scale: 1 });
-        if (!g) return;
-        const b = localBounds(g, holder);
-        const h = Math.max(0.05, b.max[1] - b.min[1]);
-        const s = Math.min(0.8, Math.max(0.08, 0.45 / h));
-        g.scale.setScalar(s);
-        g.position.y = -b.min[1] * s;
-        ({ contact: contactLocal, hold: holdLocal, strokeDir: strokeLocal } = surfaceContact(g, holder));
+        const project = chosen.item;
+        const spec = buildBenchProject(rock, project.builds, (project.progress ?? 0) / 100);
+        if (spec) {
+          contactLocal = spec.contact;
+          holdLocal = spec.hold;
+          strokeLocal = spec.strokeDir;
+        } else {
+          // kinds without a bench spec: build the partial, scale it to bench
+          // height from its measured bounds, and work on its front-top edge
+          const g = buildStructurePartial(rock, { kind: project.builds, name: project.name }, (project.progress ?? 0) / 100, { pos: [0, 0, 0], ry: 0, scale: 1 });
+          if (!g) throw new Error('no bench partial');
+          const b = localBounds(g, holder);
+          const h = Math.max(0.05, b.max[1] - b.min[1]);
+          const s = Math.min(0.8, Math.max(0.08, 0.45 / h));
+          g.scale.setScalar(s);
+          g.position.y = -b.min[1] * s;
+          const picked = pickSurfaceContact(surfaceHits(g, holder)) ?? surfaceContact(g, holder);
+          ({ contact: contactLocal, hold: holdLocal, strokeDir: strokeLocal } = picked);
+          strokeAmp = picked.strokeAmp ?? null;
+        }
+        tag(holder, { kind: `Building, ${project.progress}%`, title: project.name, body: project.why, extra: project.note });
       }
-      tag(holder, { kind: `Building, ${project.progress}%`, title: project.name, body: project.why, extra: project.note });
+    } catch (error) {
+      // a workpiece on the bench must always yield work: fall back to
+      // contact math from the part list alone, with a plain block
+      // standing in for the piece if the real build died midway
+      workError = String(error?.message ?? error).slice(0, 60);
+      const boxes = chosen.source === 'creation' ? creationPartBoxes(chosen.item) : [];
+      const picked = surfaceContactFromBoxes(boxes)
+        ?? contactFromBounds(boxes.length
+          ? { min: [Math.min(...boxes.map((b) => b.min[0])), Math.min(...boxes.map((b) => b.min[1])), Math.min(...boxes.map((b) => b.min[2]))], max: [Math.max(...boxes.map((b) => b.max[0])), Math.max(...boxes.map((b) => b.max[1])), Math.max(...boxes.map((b) => b.max[2]))] }
+          : { min: [-0.15, 0, -0.1], max: [0.15, 0.25, 0.1] });
+      ({ contact: contactLocal, hold: holdLocal, strokeDir: strokeLocal } = picked);
+      if (!rock.children.length) {
+        const b = boxes.length ? picked : null;
+        box(rock, 0.3, 0.25, 0.2, MAT.wood, [0, 0.125, 0]);
+        void b;
+      }
     }
-    buildBenchDressing(holder);
+    try { buildBenchDressing(holder); } catch { /* dressing is cosmetic; work stands */ }
     const contact = new THREE.Vector3(...benchLocalToWorld(contactLocal));
     const hold = new THREE.Vector3(...benchLocalToWorld(holdLocal));
     // a little dust puff where the tool lands
@@ -334,7 +406,7 @@ export function makeBelongings(scene) {
     puff.position.copy(contact).add(new THREE.Vector3(0, 0.03, 0));
     puff.scale.setScalar(0.06);
     benchWork.add(puff);
-    work = { contact, hold, strokeDir: benchDirToWorld(strokeLocal), tool, source: chosen.source, rock, fitting, fittingY: fitting ? fitting.position.y : 0, puff, baseY: BENCH_POS[1] };
+    work = { contact, hold, strokeDir: benchDirToWorld(strokeLocal), strokeAmp, tool, source: chosen.source, rock, fitting, fittingY: fitting ? fitting.position.y : 0, puff, baseY: BENCH_POS[1] };
     benchWork.visible = false;
   }
 
@@ -352,7 +424,13 @@ export function makeBelongings(scene) {
   }
 
   function workInfo() {
-    return work ? { kind: 'bench', source: work.source, contact: work.contact, hold: work.hold, strokeDir: work.strokeDir, tool: work.tool, benchY: work.baseY } : null;
+    return work ? { kind: 'bench', source: work.source, contact: work.contact, hold: work.hold, strokeDir: work.strokeDir, strokeAmp: work.strokeAmp, tool: work.tool, benchY: work.baseY } : null;
+  }
+
+  // for the debug overlay's reason code: is there work, and if the
+  // build failed, what said so
+  function workState() {
+    return { hasWork: Boolean(work), source: work?.source ?? null, error: workError };
   }
 
   // the timber across the reno sawhorse, present while the
@@ -404,15 +482,18 @@ export function makeBelongings(scene) {
 
   function set(world) {
     clickable = [];
-    setStructures(world.structures ?? [], world.projects ?? []);
-    setBooks(world.books ?? []);
-    setInventions(world.inventions ?? []);
-    setFinds(world.finds ?? []);
-    setPlants(world.plants ?? []);
-    setGifts(world.gifts ?? []);
-    setShopping(world);
-    setBenchWork(world);
-    setRenoWork(world);
+    // work first, each guarded: a cosmetic build failure must never
+    // starve the bench of its workpiece (bench round 5)
+    try { setBenchWork(world); } catch (error) { workError = String(error?.message ?? error).slice(0, 60); }
+    try { setRenoWork(world); } catch { /* reno timber is rebuilt next set */ }
+    const guard = (fn) => { try { fn(); } catch { /* one shelf failing must not blank the rest */ } };
+    guard(() => setStructures(world.structures ?? [], world.projects ?? []));
+    guard(() => setBooks(world.books ?? []));
+    guard(() => setInventions(world.inventions ?? []));
+    guard(() => setFinds(world.finds ?? []));
+    guard(() => setPlants(world.plants ?? []));
+    guard(() => setGifts(world.gifts ?? []));
+    guard(() => setShopping(world));
   }
 
   function update(t, dt, activeWork = null) {
@@ -463,6 +544,6 @@ export function makeBelongings(scene) {
     }
   }
 
-  return { set, update, workInfo, renoWorkInfo, get clickable() { return clickable; } };
+  return { set, update, workInfo, workState, renoWorkInfo, get clickable() { return clickable; } };
 }
 

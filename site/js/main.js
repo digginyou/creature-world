@@ -16,7 +16,7 @@ import { makeSky, winnipegNow } from './sky.js';
 import { makeCreature } from './creature.js';
 import { makeBelongings } from './belongings.js';
 import { makeWalker, SPOTS } from './nav.js';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision } from './poseLogic.js';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js';
 import { dangerOutside, INDOORS } from './rules.js';
 import { makeUI } from './ui.js';
 import { resolveTier, rememberTier } from './quality.js';
@@ -138,6 +138,8 @@ let waveUntil = 0;
 let hopUntil = 0;
 let stretchUntil = 0;
 let currentPose = 'idle';
+let currentGate = { work: null, reason: 'pose:idle' };
+let currentWorkDiag = null;
 let prevPose = 'idle';
 let potterUntil = 14;
 let thoughtAt = 6;
@@ -483,9 +485,13 @@ function frame(now) {
   if (prevPose === 'sleep' && pose !== 'sleep') stretchUntil = clock + 2.2;
   prevPose = pose;
   currentPose = pose;
-  // tinkering means working on the workpiece in front of him, bench or stand
-  const work = pose === 'tinker' ? (benchInfo ?? renoInfo) : null;
+  // tinkering means working on the workpiece in front of him, bench or stand;
+  // the gate names its refusal so the debug overlay can show it
+  const gate = workGate({ walking, target: walker.target, pose, benchInfo, renoInfo, benchState: belongings.workState() });
+  const work = gate.work;
+  currentGate = gate;
   creature.update(dt, clock, pose, { seated: !walking && spot.seated && pose !== 'hop' && pose !== 'stretch', work, carrying: Boolean(world?.parcel?.items?.length) });
+  currentWorkDiag = work ? creature.workDiag() : null;
 
   // pottering: nobody sits in one chair for three quarters of an hour, not
   // even him — but bench work keeps him at the bench (see poseLogic)
@@ -615,6 +621,17 @@ if (params.has('debug')) {
 // distance, deflection mode, terrain and sightline clearances,
 // crest clearance, settled, dt.
 let debugcamOverlay = null;
+function workLines(f) {
+  const atWorkSpot = walker.target === 'workbench' || walker.target === 'renoStand';
+  if (!currentGate.work && !(currentPose === 'tinker' && atWorkSpot)) return [];
+  if (!currentGate.work) return [`work null: ${currentGate.reason}`];
+  const d = currentWorkDiag;
+  if (!d) return [`work ${currentGate.work.kind}/${currentGate.work.source ?? currentGate.work.kind} tool ${currentGate.work.tool} (no diag yet)`];
+  return [
+    `work ${currentGate.work.kind}/${currentGate.work.source ?? currentGate.work.kind} tool ${d.tool} tipDist ${f(d.tipDist, 3)} strike ${f(d.strike)} env ${f(d.env)} phase ${f(d.phase)} amp ${d.strokeAmp === null ? '-' : f(d.strokeAmp, 3)}`,
+    `contact (${d.contact.map((v) => f(v)).join(', ')}) tip (${d.tipWorld.map((v) => f(v)).join(', ')})`,
+  ];
+}
 function updateDebugcam(dt) {
   const d = orbit.cameraDiagnostics(cam, dt);
   const f = (v, n = 2) => (v === null || v === undefined ? '  -  ' : v.toFixed(n));
@@ -631,6 +648,10 @@ function updateDebugcam(dt) {
     `terrainClear ${f(d.terrainClear)} sightMin ${f(d.sightMin)} crestClear ${f(d.crestClear)} crestGround ${f(d.crestGround)}`,
     `settled ${d.settled} flight ${Boolean(cam.flight)} dt ${f(d.dt, 3)}`,
     `pose ${currentPose} target ${walker.target} main ${mainSpot()} walking ${walker.walking} frame ${frameNo} clock ${f(clock, 1)}`,
+    // the work line always renders at the bench/reno spots while he
+    // tinkers: diagnostics when work is engaged, the gate's reason
+    // when it is not — one screenshot settles which (bench round 5)
+    ...workLines(f),
   ].join('\n');
 }
 if (params.has('debugcam')) {
@@ -658,6 +679,9 @@ if (params.has('debugcam')) {
       crestClear: d.crestClear,
       crestGround: d.crestGround,
       subjectVisible: d.subjectVisible,
+      work: currentGate.work
+        ? { active: true, kind: currentGate.work.kind, source: currentGate.work.source ?? currentGate.work.kind, ...(currentWorkDiag ?? {}) }
+        : { active: false, reason: currentGate.reason },
       settled: orbit.settled(cam),
       flight: Boolean(cam.flight),
       fence: cam.fence,

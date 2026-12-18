@@ -387,7 +387,7 @@ export function makeCreature() {
           const l = Math.hypot(...d) || 1;
           strokeHips = d.map((x) => x / l);
         }
-        const g = workGrip(c, h, work.tool, t, strokeHips);
+        const g = workGrip(c, h, work.tool, t, strokeHips, work.strokeAmp ?? null);
         gripState = g;
         headY = Math.min(0.3, Math.max(-0.3, c[0] * 0.55));
         headX = 0.3 + g.cycle.strike * 0.04 - (1 - g.cycle.env) * 0.12;
@@ -530,6 +530,7 @@ export function makeCreature() {
           strike: cyc.strike,
           env: cyc.env,
           phase: ((t % 4.6) + 4.6) % 4.6,
+          strokeAmp: work.strokeAmp ?? null,
         };
       } else {
         tool.position.copy(arms[1].wrist).add(new THREE.Vector3(-0.02, -0.03, 0.03));

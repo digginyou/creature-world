@@ -70,6 +70,27 @@ export function framePose({ walking, target, main, spotPose, actPose, benchActiv
   return taskPose ?? 'idle';
 }
 
+// The work gate: whether this frame hands the creature a workpiece,
+// and when it does not, exactly which condition refused. Bench rounds
+// 2-4 failed live with "pose tinker, hands empty" and no way to tell
+// which gate had closed; the reason rides the ?debugcam overlay so one
+// screenshot settles it. benchState is belongings.workState():
+// { hasWork, source, error } — a build failure reads set-error, an
+// empty bench reads no-workpiece.
+export function workGate({ walking, target, pose, benchInfo, renoInfo, benchState = null }) {
+  if (pose !== 'tinker') return { work: null, reason: `pose:${pose}` };
+  if (walking) return { work: null, reason: 'walking' };
+  if (target === 'workbench') {
+    if (benchInfo) return { work: benchInfo, reason: null };
+    return { work: null, reason: benchState?.error ? `set-error:${benchState.error}` : 'no-workpiece' };
+  }
+  if (target === 'renoStand') {
+    if (renoInfo) return { work: renoInfo, reason: null };
+    return { work: null, reason: 'no-reno-timber' };
+  }
+  return { work: null, reason: `target:${target}` };
+}
+
 // Pottering: nobody sits in one chair for three quarters of an hour, not
 // even him — but a build in progress keeps him at the bench. While bench
 // work is active he stays put for long stretches and takes only short

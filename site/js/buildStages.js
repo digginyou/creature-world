@@ -137,9 +137,18 @@ export function workCycle(t, tool) {
 // the work surface at the contact (along a wall top, across a roof panel's
 // contour), supplied by the bench selection, so the teeth stay on the
 // piece through the whole stroke instead of sliding off its edge.
-export function workGrip(contact, hold, tool, t, strokeDir = null) {
+export function workGrip(contact, hold, tool, t, strokeDir = null, strokeAmp = null) {
   const dir = WORK_DIR;
   const cycle = workCycle(t, tool);
+  // a narrow work surface (a lamp pole top, a shade rim) cannot take a
+  // full ±0.11 saw stroke: the bench selection measures the surface
+  // half-width at the contact and the stroke shrinks to fit it, so the
+  // teeth stay on the piece instead of stroking air beside it
+  if (strokeAmp !== null && strokeAmp !== undefined) {
+    const amp = Math.min(0.11, Math.max(0.02, strokeAmp));
+    cycle.stroke *= amp / 0.11;
+    cycle.sweep *= amp / 0.12;
+  }
   const tipOff = rotateZToDir(TOOL_TIP_LOCAL[tool] ?? [0, 0, 0.3]);
   const wrist = [
     contact[0] - tipOff[0],
@@ -467,6 +476,92 @@ export function surfaceContactFromBoxes(boxes) {
   holdPool.sort((a, b) => (Math.abs(a.x - (c.x - 0.14)) + Math.abs(a.z - c.z)) - (Math.abs(b.x - (c.x - 0.14)) + Math.abs(b.z - c.z)));
   const hold = holdPool.length ? [holdPool[0].x, holdPool[0].y, holdPool[0].z] : [Math.max(min[0] + 0.02, c.x - 0.14), c.y, c.z];
   return { contact, hold, strokeDir: [1, 0, 0] };
+}
+
+// contact + hold from real surface hits (bench round 5): the caller
+// raycasts straight down over the workpiece and hands over the points
+// where rays actually struck top-facing geometry. A bounding box's top
+// face is only a surface when the mesh is a box — the lamp's identity
+// shade is a cone, so its box top is a ring and the box picker put the
+// contact in air above the shade's slope (live 2026-12-17: the saw
+// stroked air beside the lamp while every box test passed). Hits are
+// on the rendered surface by construction. The contact is the highest
+// broad cluster of hits (a lid, a rim, a disc — somewhere a tool can
+// work), the hold another hit a hand's width away, and strokeAmp the
+// cluster's half-width at the contact so the stroke fits the surface.
+export function pickSurfaceContact(hits) {
+  const pts = (hits ?? []).filter((h) => h && Number.isFinite(h.x) && Number.isFinite(h.y) && Number.isFinite(h.z));
+  if (!pts.length) return null;
+  const sorted = [...pts].sort((a, b) => b.y - a.y);
+  // highest cluster (hits within 0.03 of its top) with a workable spread
+  let cluster = null;
+  for (const top of sorted) {
+    const band = sorted.filter((h) => top.y - h.y <= 0.03);
+    const xs = band.map((h) => h.x);
+    const zs = band.map((h) => h.z);
+    const spreadX = Math.max(...xs) - Math.min(...xs);
+    const spreadZ = Math.max(...zs) - Math.min(...zs);
+    if (spreadX >= 0.08 || spreadZ >= 0.08) { cluster = band; break; }
+    if (!cluster) cluster = band;
+  }
+  const cx = cluster.reduce((s, h) => s + h.x, 0) / cluster.length;
+  const maxZ = Math.max(...cluster.map((h) => h.z));
+  const contactHit = [...cluster].sort((a, b) =>
+    (Math.abs(a.x - (cx + 0.02)) + (maxZ - a.z) * 0.5) - (Math.abs(b.x - (cx + 0.02)) + (maxZ - b.z) * 0.5))[0];
+  const contact = [contactHit.x, contactHit.y, contactHit.z];
+  const minX = Math.min(...cluster.map((h) => h.x));
+  const maxX = Math.max(...cluster.map((h) => h.x));
+  const halfWidth = Math.min(contact[0] - minX, maxX - contact[0]);
+  const strokeAmp = Math.min(0.11, Math.max(0.03, halfWidth * 0.85));
+  const holdPool = pts
+    .filter((h) => h !== contactHit && h.x <= contact[0] - 0.05)
+    .sort((a, b) => (Math.abs(a.x - (contact[0] - 0.14)) + Math.abs(a.z - contact[2]) + Math.abs(a.y - contact[1]) * 0.5)
+      - (Math.abs(b.x - (contact[0] - 0.14)) + Math.abs(b.z - contact[2]) + Math.abs(b.y - contact[1]) * 0.5));
+  const holdHit = holdPool[0] ?? contactHit;
+  return { contact, hold: [holdHit.x, holdHit.y, holdHit.z], strokeDir: [1, 0, 0], strokeAmp };
+}
+
+// the part being fitted hovers a breath above its seat: hammering it
+// home is the work that reads. When the fitting part has a broad top
+// (the lamp's shade disc), the contact is its top, the tool is the
+// hammer, and the holding hand rests on the piece below it.
+export function pickFittingContact(fittingHits, pieceHits) {
+  const f = (fittingHits ?? []).filter((h) => h && Number.isFinite(h.x) && Number.isFinite(h.y) && Number.isFinite(h.z));
+  if (!f.length) return null;
+  const xs = f.map((h) => h.x);
+  const zs = f.map((h) => h.z);
+  if (Math.max(...xs) - Math.min(...xs) < 0.08 && Math.max(...zs) - Math.min(...zs) < 0.08) return null;
+  const cx = f.reduce((s, h) => s + h.x, 0) / f.length;
+  const cz = f.reduce((s, h) => s + h.z, 0) / f.length;
+  const top = [...f].sort((a, b) => (Math.hypot(a.x - cx, a.z - cz) - Math.hypot(b.x - cx, b.z - cz)))[0];
+  const contact = [top.x, top.y, top.z];
+  const holdPool = (pieceHits ?? [])
+    .filter((h) => h && Number.isFinite(h.x))
+    .sort((a, b) => (Math.abs(a.x - (contact[0] - 0.1)) + Math.abs(a.z - contact[2]) + Math.max(0, contact[1] - a.y) * 0.3)
+      - (Math.abs(b.x - (contact[0] - 0.1)) + Math.abs(b.z - contact[2]) + Math.max(0, contact[1] - b.y) * 0.3));
+  const holdHit = holdPool[0] ?? top;
+  return { contact, hold: [holdHit.x, holdHit.y, holdHit.z], strokeDir: [1, 0, 0], strokeAmp: 0.11, tool: 'hammer' };
+}
+
+// holder-local boxes for a creation's shown parts, from the brain's
+// part list alone (no renderer): the fallback contact source when the
+// rendered build or raycast fails, so a workpiece on the bench always
+// yields work instead of silently vanishing (bench round 5)
+export function creationPartBoxes(item, scale = 0.55) {
+  const parts = item?.parts ?? [];
+  const shown = Math.max(1, Math.ceil((parts.length * (item?.progress ?? 0)) / 100));
+  const boxes = [];
+  parts.slice(0, shown).forEach((part) => {
+    const rot = (part.rot ?? [0, 0, 0]).map((d) => (d * Math.PI) / 180);
+    const [sx, sy, sz] = part.size.map((n) => n * scale);
+    // AABB of the rotated box, per-axis extents
+    const ex = Math.abs(Math.cos(rot[1])) * sx + Math.abs(Math.sin(rot[1])) * sz;
+    const ez = Math.abs(Math.sin(rot[1])) * sx + Math.abs(Math.cos(rot[1])) * sz;
+    const ey = sy * Math.abs(Math.cos(rot[0])) + ez * Math.abs(Math.sin(rot[0]));
+    const [px, py, pz] = part.pos.map((n) => n * scale);
+    boxes.push({ min: [px - ex / 2, py + 0.01 - ey / 2, pz - ez / 2], max: [px + ex / 2, py + 0.01 + ey / 2, pz + ez / 2] });
+  });
+  return boxes;
 }
 
 // contact + hold from a measured bounds box (fallback when no surface
