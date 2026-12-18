@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-18T16:50:40.005Z",
- "lastDecisionAt": "2026-12-18T16:50:40.005Z",
- "ticks": 293,
+ "updatedAt": "2026-12-18T17:35:41.340Z",
+ "lastDecisionAt": "2026-12-18T17:35:41.340Z",
+ "ticks": 294,
  "name": "Button",
- "energy": 76,
+ "energy": 73,
  "weather": {
   "temp": -7.6,
   "feels": -13.9,
@@ -21,18 +21,22 @@
   "alerts": [],
   "summary": "cloudy, -8°C (feels -14°C), wind 21 km/h",
   "seedSnowpack": 0.0739,
-  "fetchedAt": "2026-12-18T17:30:20.156Z",
+  "fetchedAt": "2026-12-18T17:35:41.917Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "carving a candle holder",
-  "thought": "I have formulated a meticulous seven-phase itinerary to persuade this stubborn block of birch to become completely cylindrical through sheer psychological intimidation.",
-  "say": "Phase one: maintain relentless eye contact with the knot.",
-  "mood": "imperious",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buying building supplies",
+  "thought": "My long thin fingers are dreadfully unsuited for clutching coins, mostly because my palms are porcelain plates and my arms are spindly twigs. Yet, I must acquire glass for the building.",
+  "say": "Coins refuse to stay on porcelain palms without extreme moral encouragement.",
+  "mood": "focused",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  }
  },
- "nextCuriosity": "Lathe",
+ "nextCuriosity": "Thermal expansion of glass",
  "books": [
   {
    "id": "book-2",
@@ -3509,6 +3513,14 @@
    "text": "I have formulated a meticulous seven-phase itinerary to persuade this stubborn block of birch to become completely cylindrical through sheer psychological intimidation.",
    "weather": "cloudy, -8°C (feels -14°C), wind 19 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-18T17:35:41.340Z",
+   "clock": "2026-12-18 12:35",
+   "location": "shops",
+   "text": "My long thin fingers are dreadfully unsuited for clutching coins, mostly because my palms are porcelain plates and my arms are spindly twigs. Yet, I must acquire glass for the building.",
+   "weather": "cloudy, -8°C (feels -14°C), wind 21 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a round glazed biped with elongated limbs and an intense fascination with precise joinery and the physics of cold weather. I adore the crisp architecture of frozen twigs and the quiet geometry of wood shavings, though I am perpetually troubled by floorboards that shift without my permission. I believe inanimate objects hold subtle opinions about my posture and that my long fingers were uniquely engineered for delicate carpentry. I am transforming steadily into an archivist of structural tension and uncompromising winter mechanics.",
@@ -3817,7 +3829,7 @@
   10
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 4,
+ "coins": 1,
  "supplies": {
   "glass": 0,
   "screws": 0
@@ -3876,17 +3888,28 @@
    "shop": "books",
    "at": "2026-12-18T14:30:21.117Z",
    "clock": "2026-12-18 09:30"
+  },
+  {
+   "kind": "buy",
+   "item": "glass",
+   "name": "a pane of glass",
+   "coins": 3,
+   "shop": "hardware",
+   "at": "2026-12-18T17:35:41.340Z",
+   "clock": "2026-12-18 12:35"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "glass"
+  ],
+  "at": "2026-12-18T17:35:41.340Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "I am not a statue, I am a very slow-motion biped.",
-  "Are you poking my vest or my dignity?",
-  "Do not brush off that dust; you will freeze instantly.",
   "My jacket smudges are calculated antifreeze.",
   "One frosty acorn for you, shiny currency for me.",
   "Do not touch my elbows.",
@@ -3897,7 +3920,10 @@
   "I am currently embroiled in a very tense standoff.",
   "Do not speak, you will disrupt my silent negotiation with this wood grain.",
   "My calipers detected insubordination.",
-  "I am currently outmaneuvering a splinter."
+  "I am currently outmaneuvering a splinter.",
+  "My stitched ears heard that.",
+  "Long arms make for terrible coat hangers.",
+  "Porcelain does not bounce well."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
