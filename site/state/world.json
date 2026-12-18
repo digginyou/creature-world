@@ -1,38 +1,42 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-18T21:35:40.536Z",
- "lastDecisionAt": "2026-12-18T21:35:40.536Z",
- "ticks": 299,
+ "updatedAt": "2026-12-18T22:25:13.321Z",
+ "lastDecisionAt": "2026-12-18T22:25:13.321Z",
+ "ticks": 300,
  "name": "Button",
- "energy": 58,
+ "energy": 55,
  "weather": {
-  "temp": -3.8,
-  "feels": -10.1,
-  "wind": 22,
-  "gust": 53.6,
-  "visibility": 22700,
+  "temp": -4.4,
+  "feels": -10.7,
+  "wind": 21.9,
+  "gust": 47.2,
+  "visibility": 19700,
   "snowDepth": 0.0334,
   "snowfall": 0,
   "code": 2,
-  "aqi": 50,
-  "cloud": 64,
+  "aqi": 51,
+  "cloud": 60,
   "isDay": true,
-  "sky": "cloudy",
+  "sky": "clear",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -10°C), wind 22 km/h",
+  "summary": "clear, -4°C (feels -11°C), wind 22 km/h",
   "seedSnowpack": 0.0799,
-  "fetchedAt": "2026-12-18T21:45:17.538Z",
+  "fetchedAt": "2026-12-18T22:25:14.009Z",
   "stale": false
  },
  "now": {
-  "location": "library",
-  "activity": "reading about surface tension",
-  "thought": "I am reading about surface tension while staring down my own coffee mug. The liquid inside glares back, threatening to defy gravity the moment I blink. It thinks it owns the table.",
-  "say": "Drop one more millimeter of water and I am calling the building inspector!",
-  "mood": "suspicious",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "selling a surplus leaf",
+  "thought": "I marched my long legs down the freezing trail to sell a single leaf. If the shopkeeper refuses my frost-glazed maple frond, I shall declare a formal architectural boycott on retail commerce.",
+  "say": "One shiny coin for my artisanal botanical artifact, please!",
+  "mood": "indignant",
+  "source": "gemini",
+  "shop": {
+   "id": "books",
+   "action": "sell"
+  }
  },
- "nextCuriosity": "capillary action",
+ "nextCuriosity": "numismatic density",
  "books": [
   {
    "id": "book-2",
@@ -821,14 +825,6 @@
   }
  ],
  "finds": [
-  {
-   "id": "find-14",
-   "at": "2026-12-10T00:07:13.930Z",
-   "name": "frozen maple leaf",
-   "kind": "leaf",
-   "color": "#a04020",
-   "note": "Stiff as a tiny orange plate."
-  },
   {
    "id": "find-15",
    "at": "2026-12-10T00:37:16.600Z",
@@ -3581,6 +3577,14 @@
    "text": "I am reading about surface tension while staring down my own coffee mug. The liquid inside glares back, threatening to defy gravity the moment I blink. It thinks it owns the table.",
    "weather": "clear, -4°C (feels -10°C), wind 22 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-18T22:25:13.321Z",
+   "clock": "2026-12-18 17:25",
+   "location": "shops",
+   "text": "I marched my long legs down the freezing trail to sell a single leaf. If the shopkeeper refuses my frost-glazed maple frond, I shall declare a formal architectural boycott on retail commerce.",
+   "weather": "clear, -4°C (feels -11°C), wind 22 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a round glazed biped with elongated limbs and an intense fascination with precise joinery and the physics of cold weather. I adore the crisp architecture of frozen twigs and the quiet geometry of wood shavings, though I am perpetually troubled by floorboards that shift without my permission. I believe inanimate objects hold subtle opinions about my posture and that my long fingers were uniquely engineered for delicate carpentry. I am transforming steadily into an archivist of structural tension and uncompromising winter mechanics.",
@@ -3889,7 +3893,7 @@
   10
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 1,
+ "coins": 2,
  "supplies": {
   "glass": 1,
   "screws": 0
@@ -3957,6 +3961,15 @@
    "shop": "hardware",
    "at": "2026-12-18T17:35:41.340Z",
    "clock": "2026-12-18 12:35"
+  },
+  {
+   "kind": "sell",
+   "item": "find",
+   "name": "frozen maple leaf",
+   "coins": 1,
+   "shop": "books",
+   "at": "2026-12-18T22:25:13.321Z",
+   "clock": "2026-12-18 17:25"
   }
  ],
  "parcel": null,
@@ -3965,9 +3978,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My limbs are long enough without them growing due to the thermostat.",
-  "I would rather not expand, thank you; the house is only so big.",
-  "My joints are stiffer than a frozen turnip.",
   "The wind is currently auditioning to blow my head off.",
   "Do not look at my long fingers, they are judging your posture.",
   "My fingers are far too long for mittens.",
@@ -3978,7 +3988,10 @@
   "Books are heavy rectangles full of trapped shouting.",
   "Your shoelaces are plotting a coordinated rebellion.",
   "I measure my life in millimeters and misplaced screws.",
-  "That ceiling beam has opinions about my posture."
+  "That ceiling beam has opinions about my posture.",
+  "My knees click in stereo when I walk.",
+  "Coins are entirely too heavy for trousers that lack pockets.",
+  "Do not look at my elbows."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
