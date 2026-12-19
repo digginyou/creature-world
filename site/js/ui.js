@@ -236,7 +236,7 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
       if (!next) return;
       world = next;
       $('name').textContent = next.name ?? 'The little one';
-      $('doing').textContent = `${next.now.activity} · ${next.now.location} · feeling ${next.now.mood} · ${Number.isFinite(next.coins) ? next.coins : 12} coins`;
+      $('doing').textContent = `${next.now.activity} · ${Number.isFinite(next.coins) ? next.coins : 12} coins · ${next.now.location} · feeling ${next.now.mood}`;
       $('thought').textContent = next.now.thought;
       const w = next.weather;
       $('weather').textContent = preview

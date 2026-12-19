@@ -24,8 +24,8 @@ a { color: var(--flame); }
    button, one slim view bar — everything else opens on demand, and the
    whole chrome fades back while nobody is touching it */
 #status, #menuBtn, nav { transition: opacity .5s; }
-body.idle #status, body.idle #menuBtn, body.idle nav { opacity: .3; }
-#status { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; width: min(300px, calc(100% - 120px)); padding: 8px 12px; background: rgba(24, 17, 11, 0.88); border: 1px solid var(--edge); border-radius: 14px; }
+body.idle #status, body.idle #menuBtn, body.idle nav { opacity: .4; }
+#status { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; width: min(340px, calc(100% - 120px)); padding: 8px 12px; background: rgba(24, 17, 11, 0.88); border: 1px solid var(--edge); border-radius: 14px; }
 .status-head { display: flex; align-items: center; gap: 8px; }
 #status h1 { margin: 0; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #statusToggle { margin-left: auto; padding: 0 8px; font-size: 13px; line-height: 1.6; }
@@ -68,7 +68,7 @@ nav button { white-space: nowrap; padding: 4px 10px; font-size: 13px; }
 #thoughtBubble::after { width: 8px; height: 8px; bottom: -22px; margin-left: -8px; }
 #thoughtBubble.show { opacity: 1; transform: translate(-50%, -100%) scale(1); }
 
-#diary { position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 100%); display: flex; flex-direction: column; background: rgba(22, 15, 10, 0.95); border-left: 1px solid var(--edge); transform: translateX(102%); visibility: hidden; transition: transform .35s, visibility .35s; z-index: 3; }
+#diary { position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 100%); display: flex; flex-direction: column; background: rgba(22, 15, 10, 0.95); border-left: 1px solid var(--edge); transform: translateX(102%); visibility: hidden; transition: transform .35s, visibility .35s; z-index: 6; }
 #diary.open { transform: none; visibility: visible; }
 .tabs { display: flex; flex-wrap: wrap; gap: 5px; padding: max(12px, env(safe-area-inset-top)) 10px 10px; border-bottom: 1px solid var(--edge); }
 .tabs #closeDiary { margin-left: auto; }
