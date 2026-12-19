@@ -6,22 +6,22 @@
  "name": "Button",
  "energy": 85,
  "weather": {
-  "temp": -0.1,
+  "temp": -0.3,
   "feels": -5.7,
-  "wind": 22.7,
-  "gust": 52.9,
+  "wind": 21.3,
+  "gust": 51.1,
   "visibility": 6800,
-  "snowDepth": 0.0341,
-  "snowfall": 0,
-  "code": 3,
+  "snowDepth": 0.0342,
+  "snowfall": 0.07,
+  "code": 73,
   "aqi": 23,
   "cloud": 100,
   "isDay": true,
-  "sky": "cloudy",
+  "sky": "snow",
   "alerts": [],
-  "summary": "cloudy, 0°C (feels -6°C), wind 23 km/h",
-  "seedSnowpack": 0.1127,
-  "fetchedAt": "2026-12-19T14:30:18.136Z",
+  "summary": "snowing, 0°C (feels -6°C), wind 21 km/h",
+  "seedSnowpack": 0.1132,
+  "fetchedAt": "2026-12-19T14:35:40.514Z",
   "stale": false
  },
  "now": {
@@ -3937,7 +3937,7 @@
    "text": "Finished building: Trail Lamppost"
   }
  ],
- "snowpack": 0.0341,
+ "snowpack": 0.0342,
  "visitors": [
   {
    "name": "Maya",
