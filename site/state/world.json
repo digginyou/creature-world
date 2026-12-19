@@ -6,22 +6,22 @@
  "name": "Button",
  "energy": 61,
  "weather": {
-  "temp": -0.5,
-  "feels": -6.6,
-  "wind": 24.5,
-  "gust": 54,
-  "visibility": 14600,
-  "snowDepth": 0.0346,
-  "snowfall": 0,
-  "code": 3,
-  "aqi": 40,
+  "temp": -0.7,
+  "feels": -6.8,
+  "wind": 24.6,
+  "gust": 53.6,
+  "visibility": 3700,
+  "snowDepth": 0.0348,
+  "snowfall": 0.07,
+  "code": 73,
+  "aqi": 36,
   "cloud": 100,
   "isDay": false,
-  "sky": "cloudy",
+  "sky": "snow",
   "alerts": [],
-  "summary": "cloudy, 0°C (feels -7°C), wind 25 km/h",
+  "summary": "snowing, -1°C (feels -7°C), wind 25 km/h",
   "seedSnowpack": 0.0245,
-  "fetchedAt": "2026-12-19T05:45:17.853Z",
+  "fetchedAt": "2026-12-19T06:00:21.330Z",
   "stale": false
  },
  "now": {
@@ -3811,7 +3811,7 @@
    "text": "Felled a spruce for lumber and planted a seedling in its place (3 so far)"
   }
  ],
- "snowpack": 0.0346,
+ "snowpack": 0.0348,
  "visitors": [
   {
    "name": "Maya",
