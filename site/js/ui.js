@@ -31,6 +31,46 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
   };
   addEventListener('resize', measureCard);
 
+  // the chrome stays out of the world's way: the status card starts as a
+  // one-line chip (tap the chevron for the full card), the tools live
+  // behind one menu button, and everything fades back while untouched
+  {
+    const status = $('status');
+    let open = false;
+    try { open = localStorage.getItem('cw-status-open') === 'on'; } catch { /* private mode */ }
+    const applyStatus = () => {
+      status.classList.toggle('open', open);
+      $('statusToggle').setAttribute('aria-expanded', String(open));
+      $('statusToggle').setAttribute('aria-label', open ? 'Show less about Button' : 'Show more about Button');
+      measureCard();
+    };
+    applyStatus();
+    $('statusToggle').addEventListener('click', () => {
+      open = !open;
+      try { localStorage.setItem('cw-status-open', open ? 'on' : 'off'); } catch { /* private mode */ }
+      applyStatus();
+    });
+    const tools = $('tools');
+    const setMenu = (show) => {
+      tools.classList.toggle('open', show);
+      $('menuBtn').setAttribute('aria-expanded', String(show));
+    };
+    $('menuBtn').addEventListener('click', (e) => { e.stopPropagation(); setMenu(!tools.classList.contains('open')); });
+    document.addEventListener('click', (e) => { if (tools.classList.contains('open') && !tools.contains(e.target)) setMenu(false); });
+    tools.addEventListener('click', (e) => { if (e.target.closest('#openDiary, #openGuests, #poke')) setMenu(false); });
+    let idleTimer = 0;
+    const wake = () => {
+      document.body.classList.remove('idle');
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        if ($('diary').classList.contains('open') || !$('guestForm').hidden || !$('card').hidden || tools.classList.contains('open')) { wake(); return; }
+        document.body.classList.add('idle');
+      }, 6000);
+    };
+    for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart']) addEventListener(ev, wake, { passive: true });
+    wake();
+  }
+
   for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => onView(button.dataset.view));
   // a small controls hint, worded for the pointer at hand; once
   // dismissed it stays dismissed
@@ -43,10 +83,12 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
         ? 'Drag to look around · Pinch to zoom · Two fingers to move · Double-tap to focus'
         : 'Drag to orbit · Scroll to zoom · Right-drag or WASD to pan · Double-click to focus';
       hint.hidden = false;
-      $('controlsHintClose').addEventListener('click', () => {
+      const dismissHint = () => {
         hint.hidden = true;
         try { localStorage.setItem('cw-controls-hint', 'off'); } catch { /* private mode */ }
-      });
+      };
+      $('controlsHintClose').addEventListener('click', dismissHint);
+      setTimeout(dismissHint, 9000);
     }
   }
   $('preview').addEventListener('change', (e) => onPreview(e.target.value || null));
@@ -69,7 +111,7 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
   });
   $('closeGuests').addEventListener('click', () => {
     closeGuestForm();
-    $('openGuests').focus();
+    $('menuBtn').focus();
   });
   $('sendGuest').addEventListener('click', async () => {
     const name = $('guestName').value.trim() || 'a visitor';
@@ -113,6 +155,8 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
     if (event.key !== 'Escape') return;
     $('diary').classList.remove('open');
     $('openDiary').setAttribute('aria-expanded', 'false');
+    $('tools').classList.remove('open');
+    $('menuBtn').setAttribute('aria-expanded', 'false');
     closeGuestForm();
   });
   $('closeCard').addEventListener('click', () => { $('card').hidden = true; });
@@ -183,7 +227,7 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
         ].filter(Boolean);
       },
     }[tab]();
-    const empty = { him: 'He is still working out who he is. Ask again after his first night.', journal: 'Nothing written yet. His first half hour is coming.', books: 'No books finished yet.', made: 'The workbench has not produced anything yet.', found: 'No treasures or plants yet.', guests: 'No visitors yet. Be the first — the gift button is up top, and he replies to everyone.', shops: 'The shops are at the end of the trail from his front door. He has not been yet.' }[tab];
+    const empty = { him: 'He is still working out who he is. Ask again after his first night.', journal: 'Nothing written yet. His first half hour is coming.', books: 'No books finished yet.', made: 'The workbench has not produced anything yet.', found: 'No treasures or plants yet.', guests: 'No visitors yet. Be the first — the gift button is in the menu, and he replies to everyone.', shops: 'The shops are at the end of the trail from his front door. He has not been yet.' }[tab];
     $('entries').replaceChildren(...(rows.length ? rows : [el('li', 'empty', empty)]));
   }
 

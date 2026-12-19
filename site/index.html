@@ -21,15 +21,21 @@
   <div id="thoughtBubble" aria-hidden="true"></div>
 
   <header id="status">
-    <h1 id="name">The little one</h1>
+    <div class="status-head">
+      <h1 id="name">The little one</h1>
+      <button id="statusToggle" aria-expanded="false" aria-label="Show more about Button">▾</button>
+    </div>
     <p id="doing"></p>
-    <p id="thought"></p>
-    <p id="weather"></p>
-    <p id="alert" hidden></p>
-    <label class="energy">Energy <meter id="energy" min="0" max="100" low="25" high="60" optimum="90" value="80"></meter></label>
-    <p id="updated"></p>
+    <div id="statusDetails">
+      <p id="thought"></p>
+      <p id="weather"></p>
+      <p id="alert" hidden></p>
+      <label class="energy">Energy <meter id="energy" min="0" max="100" low="25" high="60" optimum="90" value="80"></meter></label>
+      <p id="updated"></p>
+    </div>
   </header>
 
+  <button id="menuBtn" aria-expanded="false" aria-haspopup="true">☰ Menu</button>
   <div id="tools">
     <button id="openDiary" aria-expanded="false">His diary</button>
     <button id="openGuests" aria-expanded="false">Leave him a gift</button>
