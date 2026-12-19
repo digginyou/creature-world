@@ -8,20 +8,20 @@
  "weather": {
   "temp": 0.6,
   "feels": -4.9,
-  "wind": 18.4,
-  "gust": 32,
-  "visibility": 25400,
-  "snowDepth": 0.032,
+  "wind": 18.8,
+  "gust": 33.8,
+  "visibility": 24100,
+  "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 0,
   "aqi": 25,
   "cloud": 0,
-  "isDay": true,
+  "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, 1°C (feels -5°C), wind 18 km/h",
+  "summary": "clear, 1°C (feels -5°C), wind 19 km/h",
   "seedSnowpack": 0.1485,
-  "fetchedAt": "2026-12-19T22:20:48.653Z",
+  "fetchedAt": "2026-12-19T22:30:19.006Z",
   "stale": false
  },
  "now": {
@@ -4038,7 +4038,7 @@
    "text": "Renovation: finished \"Laying the foundation and floor of the new kitchen and bathroom\""
   }
  ],
- "snowpack": 0.032,
+ "snowpack": 0.0319,
  "visitors": [
   {
    "name": "Maya",
