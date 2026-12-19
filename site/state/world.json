@@ -9,19 +9,21 @@
   "temp": -1,
   "feels": -7.4,
   "wind": 24.5,
-  "gust": 50.4,
+  "gust": 51.1,
   "visibility": 1500,
-  "snowDepth": 0.0334,
-  "snowfall": 0,
-  "code": 3,
+  "snowDepth": 0.0336,
+  "snowfall": 0.21,
+  "code": 75,
   "aqi": 44,
   "cloud": 100,
   "isDay": false,
-  "sky": "cloudy",
-  "alerts": [],
-  "summary": "cloudy, -1°C (feels -7°C), wind 25 km/h",
-  "seedSnowpack": 0.0637,
-  "fetchedAt": "2026-12-19T04:30:16.153Z",
+  "sky": "snow",
+  "alerts": [
+   "heavy snow"
+  ],
+  "summary": "snowing, -1°C (feels -7°C), wind 25 km/h",
+  "seedSnowpack": 0.0666,
+  "fetchedAt": "2026-12-19T04:35:36.705Z",
   "stale": false
  },
  "now": {
@@ -3795,7 +3797,7 @@
    "text": "Felled a spruce for lumber and planted a seedling in its place (3 so far)"
   }
  ],
- "snowpack": 0.0334,
+ "snowpack": 0.0336,
  "visitors": [
   {
    "name": "Maya",
