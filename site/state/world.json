@@ -6,22 +6,22 @@
  "name": "Button",
  "energy": 64,
  "weather": {
-  "temp": 1.1,
-  "feels": -4,
-  "wind": 18.1,
-  "gust": 38.9,
-  "visibility": 18600,
-  "snowDepth": 0.0339,
+  "temp": 1.5,
+  "feels": -3.3,
+  "wind": 16.6,
+  "gust": 37.8,
+  "visibility": 18300,
+  "snowDepth": 0.0337,
   "snowfall": 0,
   "code": 0,
   "aqi": 26,
-  "cloud": 1,
+  "cloud": 0,
   "isDay": true,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, 1°C (feels -4°C), wind 18 km/h",
+  "summary": "clear, 2°C (feels -3°C), wind 17 km/h",
   "seedSnowpack": 0.1485,
-  "fetchedAt": "2026-12-19T20:00:17.759Z",
+  "fetchedAt": "2026-12-19T20:15:39.253Z",
   "stale": false
  },
  "now": {
@@ -4014,7 +4014,7 @@
    "text": "Renovation: finished \"Laying the foundation and floor of the new kitchen and bathroom\""
   }
  ],
- "snowpack": 0.0339,
+ "snowpack": 0.0337,
  "visitors": [
   {
    "name": "Maya",
