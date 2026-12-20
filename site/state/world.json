@@ -1,13 +1,13 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-20T04:50:52.913Z",
- "lastDecisionAt": "2026-12-20T04:50:52.913Z",
- "ticks": 339,
+ "updatedAt": "2026-12-20T05:40:22.897Z",
+ "lastDecisionAt": "2026-12-20T05:40:22.897Z",
+ "ticks": 340,
  "name": "Button",
- "energy": 55,
+ "energy": 64,
  "weather": {
   "temp": -2.3,
-  "feels": -7.5,
+  "feels": -7.6,
   "wind": 15.5,
   "gust": 30.2,
   "visibility": 25600,
@@ -15,13 +15,13 @@
   "snowfall": 0,
   "code": 0,
   "aqi": 32,
-  "cloud": 15,
+  "cloud": 5,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -2°C (feels -7°C), wind 16 km/h",
-  "seedSnowpack": 0.0379,
-  "fetchedAt": "2026-12-20T05:30:16.677Z",
+  "summary": "clear, -2°C (feels -8°C), wind 16 km/h",
+  "seedSnowpack": 0.0272,
+  "fetchedAt": "2026-12-20T05:40:23.995Z",
   "stale": false
  },
  "now": {
@@ -3939,6 +3939,14 @@
   {
    "at": "2026-12-20T04:50:52.913Z",
    "clock": "2026-12-19 23:50",
+   "location": "home",
+   "text": "zzz... five more winters...",
+   "weather": "clear, -2°C (feels -8°C), wind 16 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-20T05:40:22.897Z",
+   "clock": "2026-12-20 00:40",
    "location": "home",
    "text": "zzz... five more winters...",
    "weather": "clear, -2°C (feels -8°C), wind 16 km/h",
