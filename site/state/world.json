@@ -7,10 +7,10 @@
  "energy": 64,
  "weather": {
   "temp": -2.4,
-  "feels": -7.9,
-  "wind": 17.3,
+  "feels": -8,
+  "wind": 18.1,
   "gust": 32.8,
-  "visibility": 24600,
+  "visibility": 21900,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 0,
@@ -19,9 +19,9 @@
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -2°C (feels -8°C), wind 17 km/h",
+  "summary": "clear, -2°C (feels -8°C), wind 18 km/h",
   "seedSnowpack": 0.0272,
-  "fetchedAt": "2026-12-20T06:00:33.939Z",
+  "fetchedAt": "2026-12-20T06:15:24.656Z",
   "stale": false
  },
  "now": {
