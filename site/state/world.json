@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-21T19:10:18.843Z",
- "lastDecisionAt": "2026-12-21T19:10:18.843Z",
- "ticks": 387,
+ "updatedAt": "2026-12-21T19:55:19.785Z",
+ "lastDecisionAt": "2026-12-21T19:55:19.785Z",
+ "ticks": 388,
  "name": "Noodle",
- "energy": 67,
+ "energy": 64,
  "weather": {
   "temp": -3.9,
   "feels": -9.1,
@@ -15,24 +15,28 @@
   "snowfall": 0,
   "code": 3,
   "aqi": 53,
-  "cloud": 100,
+  "cloud": 83,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -4°C (feels -9°C), wind 15 km/h",
   "seedSnowpack": 0.0417,
-  "fetchedAt": "2026-12-21T19:45:28.926Z",
+  "fetchedAt": "2026-12-21T19:55:21.239Z",
   "stale": false
  },
  "now": {
-  "location": "park",
-  "activity": "disputing bridge territory",
-  "thought": "A chickadee landed on the bridge railing and stared directly into my soul with unearned condescension. We are now locked in a formal turf war over six inches of frost.",
-  "say": "I was here first, tiny bird. Your plumage grants you no diplomatic immunity.",
-  "mood": "competitive",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "selling a treasure",
+  "thought": "Short of coins and shorter of supplies. pebble of questionable moral fiber must find a new home.",
+  "say": "It is a good one. Probably.",
+  "mood": "curious",
+  "source": "instinct",
+  "shop": {
+   "id": "books",
+   "action": "sell"
+  }
  },
- "nextCuriosity": "Black-capped chickadee winter caching behavior",
+ "nextCuriosity": "Mycorrhiza",
  "books": [
   {
    "id": "book-2",
@@ -895,14 +899,6 @@
    "color": "#8b4513",
    "note": "A tiny metal doughnut that has given up on pastries.",
    "used": true
-  },
-  {
-   "id": "find-51",
-   "at": "2026-12-10T18:37:24.554Z",
-   "name": "pebble of questionable moral fiber",
-   "kind": "stone",
-   "color": "#6e6e6e",
-   "note": "It winked at me. I do not trust it, but I must keep it."
   },
   {
    "id": "find-52",
@@ -4369,6 +4365,14 @@
    "text": "A chickadee landed on the bridge railing and stared directly into my soul with unearned condescension. We are now locked in a formal turf war over six inches of frost.",
    "weather": "cloudy, -4°C (feels -9°C), wind 15 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-21T19:55:19.785Z",
+   "clock": "2026-12-21 14:55",
+   "location": "shops",
+   "text": "Short of coins and shorter of supplies. pebble of questionable moral fiber must find a new home.",
+   "weather": "cloudy, -4°C (feels -9°C), wind 15 km/h",
+   "source": "instinct"
   }
  ],
  "self": "I am a curious entity with slender fingers and a head as smooth as fine ceramic, finding great purpose in the mechanics of structure. I derive immense joy from the geometry of wood shavings and the quiet logic of a properly placed screw, even as the shifting winter ground unsettles my sense of balance. My belief that inanimate materials possess hidden intent grows stronger, and I am evolving into a dedicated archivist of tension and architectural resilience. These days, I feel more like a conductor of inanimate wood than a mere observer, constantly refining my craft despite the occasional stubbornness of my own reach.",
@@ -4747,7 +4751,7 @@
   12
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 1,
+ "coins": 2,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -4880,6 +4884,15 @@
    "shop": "books",
    "at": "2026-12-21T17:30:17.845Z",
    "clock": "2026-12-21 12:30"
+  },
+  {
+   "kind": "sell",
+   "item": "find",
+   "name": "pebble of questionable moral fiber",
+   "coins": 1,
+   "shop": "books",
+   "at": "2026-12-21T19:55:19.785Z",
+   "clock": "2026-12-21 14:55"
   }
  ],
  "parcel": null,
@@ -4903,6 +4916,6 @@
   "The bridge is municipal property, technically.",
   "One whistle does not constitute a legally binding argument."
  ],
- "mindProblem": null,
+ "mindProblem": "gemini-3.1-flash-lite: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
  "noProjectTicks": 0
 }
