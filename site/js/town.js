@@ -1,4 +1,4 @@
-// Frostford: the little town down the road east of the shops. Built the
+// Winterpeg: the little town down the road east of the shops. Built the
 // cheap way on purpose — every wall, roof, car and bench is merged into a
 // handful of vertex-coloured meshes, lamps and poles are instanced, and
 // the only per-frame work is two material tweaks (snow and the fountain).
