@@ -1,4 +1,4 @@
-// Winterpeg: the little town down the road east of the shops. Built the
+// Frostford: the little town down the road east of the shops. Built the
 // cheap way on purpose — every wall, roof, car and bench is merged into a
 // handful of vertex-coloured meshes, lamps and poles are instanced, and
 // the only per-frame work is two material tweaks (snow and the fountain).
@@ -24,6 +24,18 @@ const _m = new THREE.Matrix4();
 const _q = new THREE.Quaternion();
 const _e = new THREE.Euler();
 const _c = new THREE.Color();
+
+// mergeGeometries needs one attribute set and one indexing scheme across
+// every input: boxes/cylinders are indexed with uvs, prism roofs are not.
+// Normalize both away (the clock faces keep their uvs for the texture).
+function mergeAll(geos, keepUv = false) {
+  const norm = geos.map(g => {
+    const out = g.index ? g.toNonIndexed() : g;
+    if (!keepUv) out.deleteAttribute('uv');
+    return out;
+  });
+  return mergeGeometries(norm, false);
+}
 
 function tint(geo, hex) {
   _c.set(hex);
@@ -172,7 +184,7 @@ function car(x, z, ry, hex) {
     wheel.rotateX(Math.PI / 2);
     add(wheel, 0x24262a, wx, 0.3, wz);
   }
-  const merged = mergeGeometries(parts);
+  const merged = mergeAll(parts);
   const cols = merged.attributes.color; // per-part colours, kept across put()'s tint
   put(solid, merged, 0xffffff, x, 0, z, ry);
   solid[solid.length - 1].setAttribute('color', cols);
@@ -261,7 +273,7 @@ export function buildTown(scene, anim) {
       p.applyMatrix4(new THREE.Matrix4().makeRotationY(ry).setPosition(tx + fx, 9.6, tz + fz));
       faces.push(p);
     }
-    const clockMesh = new THREE.Mesh(mergeGeometries(faces), new THREE.MeshStandardMaterial({ map: clockTex, roughness: 0.7 }));
+    const clockMesh = new THREE.Mesh(mergeAll(faces, true), new THREE.MeshStandardMaterial({ map: clockTex, roughness: 0.7 }));
     scene.add(clockMesh);
   }
 
@@ -384,7 +396,7 @@ export function buildTown(scene, anim) {
 
   // --- merge and add ---
   const solidMat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92 });
-  const solidMesh = new THREE.Mesh(mergeGeometries(solid), solidMat);
+  const solidMesh = new THREE.Mesh(mergeAll(solid), solidMat);
   solidMesh.castShadow = true;
   solidMesh.receiveShadow = true;
   scene.add(solidMesh);
@@ -401,17 +413,17 @@ export function buildTown(scene, anim) {
       '#include <emissivemap_fragment>\n totalEmissiveRadiance *= vColor;',
     );
   };
-  const paneMesh = new THREE.Mesh(mergeGeometries(panes), paneMat);
+  const paneMesh = new THREE.Mesh(mergeAll(panes), paneMat);
   scene.add(paneMesh);
   anim.panes.push(paneMat);
 
   const roadMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
-  const roadMesh = new THREE.Mesh(mergeGeometries(roads), roadMat);
+  const roadMesh = new THREE.Mesh(mergeAll(roads), roadMat);
   roadMesh.receiveShadow = true;
   scene.add(roadMesh);
 
   const capMesh = new THREE.Mesh(
-    mergeGeometries(caps),
+    mergeAll(caps),
     new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }),
   );
   capMesh.visible = false;
