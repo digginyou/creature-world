@@ -1,16 +1,16 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-21T04:00:15.573Z",
- "lastDecisionAt": "2026-12-21T04:00:15.573Z",
- "ticks": 368,
+ "updatedAt": "2026-12-21T04:45:19.523Z",
+ "lastDecisionAt": "2026-12-21T04:45:19.523Z",
+ "ticks": 369,
  "name": "Noodle",
- "energy": 46,
+ "energy": 55,
  "weather": {
-  "temp": -7,
+  "temp": -7.3,
   "feels": -11.7,
-  "wind": 8.6,
-  "gust": 23.8,
-  "visibility": 24400,
+  "wind": 7,
+  "gust": 22,
+  "visibility": 24500,
   "snowDepth": 0.0316,
   "snowfall": 0,
   "code": 0,
@@ -19,9 +19,9 @@
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -7°C (feels -12°C), wind 9 km/h",
+  "summary": "clear, -7°C (feels -12°C), wind 7 km/h",
   "seedSnowpack": 0.0412,
-  "fetchedAt": "2026-12-21T04:35:35.309Z",
+  "fetchedAt": "2026-12-21T04:45:20.820Z",
   "stale": false
  },
  "now": {
@@ -4208,6 +4208,14 @@
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
    "weather": "clear, -7°C (feels -11°C), wind 9 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-21T04:45:19.523Z",
+   "clock": "2026-12-20 23:45",
+   "location": "home",
+   "text": "zzz... the gears are made of cheese...",
+   "weather": "clear, -7°C (feels -12°C), wind 7 km/h",
    "source": "instinct"
   }
  ],
