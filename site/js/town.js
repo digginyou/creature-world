@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng, canvasTexture } from './kit.js';
-import { townLayout, MAIN_Z, CROSS, TOWN_X0, TOWN_X1 } from './townLayout.js';
+import { townLayout, townTrees, MAIN_Z, CROSS, TOWN_X0, TOWN_X1 } from './townLayout.js';
 
 // layout comes from townLayout.js (shared with the camera's blockers);
 // this stream only picks colours, windows and other dressing
@@ -323,17 +323,9 @@ export function buildTown(scene, anim) {
   box(solid, 0.9, 1.7, 0.7, 0xb8543e, 44.6, 0.85, 35.2);
   box(panes, 0.6, 0.8, 0.05, 0xffe2b0, 44.6, 1.15, 34.83);
 
-  // --- trees along the sidewalks and cross streets ---
-  for (let x = 12; x < 122; x += between(7, 11)) {
-    if (CROSS.some((cx) => Math.abs(cx - x) < 5)) continue;
-    tree(x, MAIN_Z - 4.6, between(0.8, 1.15));
-    if (r() < 0.7) tree(x + between(-2, 2), MAIN_Z + 4.6, between(0.8, 1.1));
-  }
-  for (const cx of CROSS) for (let z = 16; z < 54; z += between(9, 13)) {
-    if (Math.abs(z - MAIN_Z) < 7) continue;
-    tree(cx - 3.8, z, between(0.75, 1.05));
-  }
-  tree(68, 37.5, 1.2); tree(80, 50.5, 1.15); tree(65, 51, 1.0);
+  // --- trees along the sidewalks and cross streets (positions are layout
+  // data, shared with the camera's blockers) ---
+  for (const t of townTrees()) tree(t.x, t.z, t.s);
 
   // --- parked cars ---
   car(18, 27.6, 0, 0xb8543e); car(31, 32.4, Math.PI, 0x4a6e8a); car(52, 27.6, 0, 0xd9b380);

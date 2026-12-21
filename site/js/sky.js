@@ -23,7 +23,9 @@ function daylight({ month, hour, minute }) {
 
 export function makeSky(scene, renderer, snowables, quality) {
   const dome = new THREE.Mesh(
-    new THREE.SphereGeometry(120, 32, 18),
+    // 400, not 120: the town views pull the camera up to ~270 from the
+    // origin, and a 120 dome left black void at the top of the frame
+    new THREE.SphereGeometry(400, 32, 18),
     new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,

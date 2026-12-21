@@ -110,6 +110,29 @@ export function townLayout() {
 }
 
 // axis-aligned solid boxes for the camera, in interiors.js terms
+// Street trees as data too, so the camera can be kept out of their
+// canopies the same way it is kept out of buildings. Trees keep clear of
+// the shop-window spots where Noodle stands to browse.
+export function townTrees() {
+  const r = rng(777);
+  const between = (a, b) => a + r() * (b - a);
+  const trees = [];
+  const clearOfSpots = (x, z) => ![[44, 25.4], [56, 25.4], [48, 34.6], [94, 34.6]]
+    .some(([sx, sz]) => Math.abs(x - sx) < 3.4 && Math.abs(z - sz) < 2);
+  for (let x = 12; x < 122; x += between(7, 11)) {
+    if (CROSS.some((cx) => Math.abs(cx - x) < 5)) continue;
+    if (clearOfSpots(x, MAIN_Z - 4.6)) trees.push({ x, z: MAIN_Z - 4.6, s: between(0.8, 1.15) });
+    const x2 = x + between(-2, 2);
+    if (r() < 0.7 && clearOfSpots(x2, MAIN_Z + 4.6)) trees.push({ x: x2, z: MAIN_Z + 4.6, s: between(0.8, 1.1) });
+  }
+  for (const cx of CROSS) for (let z = 16; z < 54; z += between(9, 13)) {
+    if (Math.abs(z - MAIN_Z) < 7) continue;
+    trees.push({ x: cx - 3.8, z, s: between(0.75, 1.05) });
+  }
+  trees.push({ x: 68, z: 37.5, s: 1.2 }, { x: 80, z: 50.5, s: 1.15 }, { x: 65, z: 51, s: 1.0 });
+  return trees;
+}
+
 export function townBlockers() {
   const boxes = townLayout().map((s) => ({
     x0: s.cx - s.w / 2 - 0.12, x1: s.cx + s.w / 2 + 0.12,
@@ -119,5 +142,9 @@ export function townBlockers() {
   boxes.push({ x0: 81.8, x1: 86.2, y0: 0, y1: 17.4, z0: 36.8, z1: 41.2 }); // clock tower
   boxes.push({ x0: 117, x1: 123, y0: 0, y1: 12.3, z0: 47, z1: 53 }); // water tower
   boxes.push({ x0: 71.4, x1: 76.6, y0: 0, y1: 2.0, z0: 41.4, z1: 46.6 }); // fountain
+  for (const t of townTrees()) {
+    boxes.push({ x0: t.x - 1.15 * t.s, x1: t.x + 1.15 * t.s, y0: 1.9 * t.s, y1: 5.6 * t.s, z0: t.z - 1.15 * t.s, z1: t.z + 1.15 * t.s }); // canopy
+    boxes.push({ x0: t.x - 0.22, x1: t.x + 0.22, y0: 0, y1: 2.2 * t.s, z0: t.z - 0.22, z1: t.z + 0.22 }); // trunk
+  }
   return boxes;
 }

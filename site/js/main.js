@@ -46,7 +46,7 @@ const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 300);
+const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 1200);
 // the damped orbit brain (orbit.js); flyTo('world', true) below puts
 // it somewhere real before the first frame
 const cam = orbit.createOrbit({ target: { x: 8, y: 1.2, z: -4 }, azimuth: 0, polar: 1, radius: 30 });
