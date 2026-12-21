@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-21T14:15:22.361Z",
- "lastDecisionAt": "2026-12-21T14:15:22.361Z",
- "ticks": 381,
+ "updatedAt": "2026-12-21T15:05:33.110Z",
+ "lastDecisionAt": "2026-12-21T15:05:33.110Z",
+ "ticks": 382,
  "name": "Noodle",
- "energy": 85,
+ "energy": 82,
  "weather": {
   "temp": -10.9,
   "feels": -15.4,
@@ -21,22 +21,22 @@
   "alerts": [],
   "summary": "cloudy, -11°C (feels -15°C), wind 8 km/h",
   "seedSnowpack": 0.0348,
-  "fetchedAt": "2026-12-21T15:00:16.710Z",
+  "fetchedAt": "2026-12-21T15:05:33.839Z",
   "stale": false
  },
  "now": {
   "location": "shops",
-  "activity": "selling a treasure",
-  "thought": "Short of coins and shorter of supplies. a leaf shaped like a shrug must find a new home.",
-  "say": "It is a good one. Probably.",
+  "activity": "buying ball of string",
+  "thought": "The building needs a ball of string. To the shops, before I improvise something regrettable.",
+  "say": "One of those, please!",
   "mood": "curious",
   "source": "instinct",
   "shop": {
-   "id": "books",
-   "action": "sell"
+   "id": "hardware",
+   "action": "buy"
   }
  },
- "nextCuriosity": "Honey bee",
+ "nextCuriosity": "Candle",
  "books": [
   {
    "id": "book-2",
@@ -4317,6 +4317,14 @@
    "text": "Short of coins and shorter of supplies. a leaf shaped like a shrug must find a new home.",
    "weather": "cloudy, -11°C (feels -16°C), wind 9 km/h",
    "source": "instinct"
+  },
+  {
+   "at": "2026-12-21T15:05:33.110Z",
+   "clock": "2026-12-21 10:05",
+   "location": "shops",
+   "text": "The building needs a ball of string. To the shops, before I improvise something regrettable.",
+   "weather": "cloudy, -11°C (feels -15°C), wind 8 km/h",
+   "source": "instinct"
   }
  ],
  "self": "I am a curious entity with slender fingers and a head as smooth as fine ceramic, finding great purpose in the mechanics of structure. I derive immense joy from the geometry of wood shavings and the quiet logic of a properly placed screw, even as the shifting winter ground unsettles my sense of balance. My belief that inanimate materials possess hidden intent grows stronger, and I am evolving into a dedicated archivist of tension and architectural resilience. These days, I feel more like a conductor of inanimate wood than a mere observer, constantly refining my craft despite the occasional stubbornness of my own reach.",
@@ -4695,7 +4703,7 @@
   12
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 1,
+ "coins": 0,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -4810,9 +4818,23 @@
    "shop": "books",
    "at": "2026-12-21T14:15:22.361Z",
    "clock": "2026-12-21 09:15"
+  },
+  {
+   "kind": "buy",
+   "item": "string",
+   "name": "a ball of string",
+   "coins": 1,
+   "shop": "hardware",
+   "at": "2026-12-21T15:05:33.110Z",
+   "clock": "2026-12-21 10:05"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "string"
+  ],
+  "at": "2026-12-21T15:05:33.110Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "sketchbook": false,
  "sketches": 0,
