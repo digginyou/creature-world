@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-21T20:40:20.103Z",
- "lastDecisionAt": "2026-12-21T20:40:20.103Z",
- "ticks": 389,
+ "updatedAt": "2026-12-21T21:30:19.319Z",
+ "lastDecisionAt": "2026-12-21T21:30:19.319Z",
+ "ticks": 390,
  "name": "Noodle",
- "energy": 61,
+ "energy": 58,
  "weather": {
   "temp": -6.7,
   "feels": -12.1,
@@ -22,17 +22,17 @@
   "summary": "cloudy, -7°C (feels -12°C), wind 16 km/h",
   "seedSnowpack": 0.0392,
   "fetchedAt": "2026-12-21T21:15:39.994Z",
-  "stale": false
+  "stale": true
  },
  "now": {
-  "location": "home",
-  "activity": "renovating outer wall framing",
-  "thought": "I have devised an infallible blueprint where gravity is politely requested to hold the cedar studs in place through sheer eye contact alone.",
-  "say": "If I stare at this vertical beam hard enough, it simply lacks the audacity to lean.",
-  "mood": "determined",
+  "location": "workbench",
+  "activity": "building a wooden stool",
+  "thought": "My arms are so excessively long that when I reach for a wooden dowel, I accidentally pat my own ankles. Operating a hand saw with porcelain ears tuned for squeaks is a delicate negotiation.",
+  "say": "If my skull bumps this joist, at least it rings like fine teaware.",
+  "mood": "absorbed",
   "source": "gemini"
  },
- "nextCuriosity": "Plumb line mechanics",
+ "nextCuriosity": "Acoustic resonance of porcelain",
  "books": [
   {
    "id": "book-2",
@@ -884,6 +884,202 @@
    "got": {
     "glass": 1
    }
+  },
+  {
+   "id": "invention-391",
+   "at": "2026-12-21T21:30:19.319Z",
+   "progress": 25,
+   "parts": [
+    {
+     "shape": "cylinder",
+     "size": [
+      0.4,
+      0.05,
+      0.4
+     ],
+     "pos": [
+      0,
+      0.48,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#c29b62",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.04,
+      0.5,
+      0.04
+     ],
+     "pos": [
+      0.12,
+      0.24,
+      0.08
+     ],
+     "rot": [
+      10,
+      0,
+      -10
+     ],
+     "material": "wood",
+     "color": "#8a6234",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.04,
+      0.5,
+      0.04
+     ],
+     "pos": [
+      -0.12,
+      0.24,
+      0.08
+     ],
+     "rot": [
+      10,
+      0,
+      10
+     ],
+     "material": "wood",
+     "color": "#8a6234",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.04,
+      0.5,
+      0.04
+     ],
+     "pos": [
+      0,
+      0.24,
+      -0.14
+     ],
+     "rot": [
+      -12,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#8a6234",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.2,
+      0.03,
+      0.03
+     ],
+     "pos": [
+      0,
+      0.18,
+      0.07
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#745127",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.18,
+      0.03,
+      0.03
+     ],
+     "pos": [
+      0.06,
+      0.18,
+      -0.04
+     ],
+     "rot": [
+      0,
+      -60,
+      0
+     ],
+     "material": "wood",
+     "color": "#745127",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.18,
+      0.03,
+      0.03
+     ],
+     "pos": [
+      -0.06,
+      0.18,
+      -0.04
+     ],
+     "rot": [
+      0,
+      60,
+      0
+     ],
+     "material": "wood",
+     "color": "#745127",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.03,
+      0.03,
+      0.03
+     ],
+     "pos": [
+      0,
+      0.51,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "brass",
+     "color": "#d4af37",
+     "spin": false,
+     "glow": false
+    }
+   ],
+   "kind": "stool",
+   "name": "A three-legged stool",
+   "description": "A sturdy low stool made of polished pine with three angled legs and cross stretchers.",
+   "inspiredBy": [
+    "stubborn icicle",
+    "smooth grey pebble",
+    "wind-scoured twig"
+   ],
+   "zone": "workshop",
+   "needs": {
+    "plank": 1
+   },
+   "got": {}
   }
  ],
  "finds": [
@@ -1079,7 +1275,8 @@
    "name": "stubborn icicle",
    "kind": "crystal",
    "color": "#d0e8f2",
-   "note": "hanging sideways like an amateur architect's mistake"
+   "note": "hanging sideways like an amateur architect's mistake",
+   "used": true
   },
   {
    "id": "find-141",
@@ -1087,7 +1284,8 @@
    "name": "smooth grey pebble",
    "kind": "stone",
    "color": "#88929c",
-   "note": "Possesses an unbearable aura of smug judicial review."
+   "note": "Possesses an unbearable aura of smug judicial review.",
+   "used": true
   },
   {
    "id": "find-145",
@@ -1129,7 +1327,8 @@
    "name": "wind-scoured twig",
    "kind": "stick",
    "color": "#5c4033",
-   "note": "Blown right into my path by a very pushy breeze."
+   "note": "Blown right into my path by a very pushy breeze.",
+   "used": true
   },
   {
    "id": "find-177",
@@ -4377,6 +4576,14 @@
    "text": "I have devised an infallible blueprint where gravity is politely requested to hold the cedar studs in place through sheer eye contact alone.",
    "weather": "cloudy, -5°C (feels -10°C), wind 14 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-21T21:30:19.319Z",
+   "clock": "2026-12-21 16:30",
+   "location": "workbench",
+   "text": "My arms are so excessively long that when I reach for a wooden dowel, I accidentally pat my own ankles. Operating a hand saw with porcelain ears tuned for squeaks is a delicate negotiation.",
+   "weather": "cloudy, -7°C (feels -12°C), wind 16 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a curious entity with slender fingers and a head as smooth as fine ceramic, finding great purpose in the mechanics of structure. I derive immense joy from the geometry of wood shavings and the quiet logic of a properly placed screw, even as the shifting winter ground unsettles my sense of balance. My belief that inanimate materials possess hidden intent grows stronger, and I am evolving into a dedicated archivist of tension and architectural resilience. These days, I feel more like a conductor of inanimate wood than a mere observer, constantly refining my craft despite the occasional stubbornness of my own reach.",
@@ -4384,12 +4591,12 @@
  "reflectedAt": "2026-12-21T04:00:15.573Z",
  "reno": {
   "stage": 2,
-  "progress": 40,
+  "progress": 42,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Nailed down the north corner post and plumbed it using a level that insists perfection is a myth."
+  "note": "Notched two wall studs at the bench to fit flush against the sill."
  },
- "wood": 20,
+ "wood": 19,
  "forest": {
   "slots": {
    "4": {
@@ -4451,7 +4658,7 @@
    "name": "feed the neighborhood",
    "why": "A bird feeder allows me to negotiate avian alliances through tactical bribery.",
    "builds": "feeder",
-   "progress": 21,
+   "progress": 22,
    "startedAt": "2026-12-19T13:25:49.089Z",
    "needs": {
     "plank": 1,
@@ -4905,9 +5112,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "The floorboards are judging my posture again.",
-  "I wonder if dust motes dream of carpentry.",
-  "I am currently non-pliant.",
   "My screws are tighter than my posture.",
   "Did you just touch my sanding block?",
   "My long arms are excellent for measuring things twice.",
@@ -4918,7 +5122,10 @@
   "One whistle does not constitute a legally binding argument.",
   "My ceramic brow is furrowed with imaginary geometry.",
   "Please do not lean on the load-bearing imagination.",
-  "Carpentry is just convincing timber it wants to be vertical."
+  "Carpentry is just convincing timber it wants to be vertical.",
+  "Careful, these stitched ears pick up high-frequency drafts.",
+  "My elbows do not believe in standard turning radiuses.",
+  "Tapping on my forehead is strictly reserved for acoustic testing."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
