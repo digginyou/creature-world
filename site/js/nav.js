@@ -42,7 +42,7 @@ export const SPOTS = {
   gardenCounter: shopSpot('garden', 'counter', 'examine'),
   bookWindow: shopSpot('books', 'window', 'browse'),
   bookCounter: shopSpot('books', 'counter', 'examine'),
-  // Frostford, the town down the road east of the shops: Main Street,
+  // Winterpeg, the town down the road east of the shops: Main Street,
   // its shop windows, the fountain plaza and the clock tower
   townGate: { pos: [12, 0, 30], face: Math.PI / 2, node: 'roadW', pose: 'look', group: 'town', view: 'town' },
   mainStroll: { pos: [26, 0, 30], face: 1.2, node: 'mainA', pose: 'look', group: 'town', view: 'town' },
@@ -65,7 +65,7 @@ export const NODES = {
   // over the meadow to the shops clearing
   frontYard: [-4, 1.7], trailX: [-4, 4.95], trailMid: [-4.05, 11], trailEnd: [-4, 17.5], plaza: [-4, 22.8],
   timberN: [-8.6, 24.4], seedN: [-4, 25.6], inkN: [0.6, 24.4],
-  // the road east from the shops clearing into Frostford
+  // the road east from the shops clearing into Winterpeg
   roadN: [6, 24.3], roadW: [10, 30], mainA: [26, 30], mainB: [50, 30], mainC: [74, 30], mainD: [102, 30], mainE: [116, 30],
   cafeN: [44, 25.4], bakeryN: [56, 25.4], cinemaN: [48, 34.6], postN: [94, 34.6],
   plazaN: [74, 37.5], plazaC: [74, 44], benchN: [70, 47.5], clockN: [80, 36.8],

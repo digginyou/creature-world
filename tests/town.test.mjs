@@ -1,4 +1,4 @@
-// Frostford: the town's layout, its place in the brain's allowed
+// Winterpeg: the town's layout, its place in the brain's allowed
 // locations, the walk there, and the camera's solid boxes.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,4 +1,4 @@
-// Frostford's layout as pure data: where every building stands. Shared by
+// Winterpeg's layout as pure data: where every building stands. Shared by
 // town.js (which builds the meshes) and interiors.js (which keeps the
 // camera out of the buildings), the same way shopData.js is shared.
 // Deterministic: the same seed lays out the same town every load.
@@ -21,10 +21,10 @@ const NAMED = [
   { x: 56, side: -1, sign: 'THE DAILY CRUMB', floors: 2 },
   { x: 48, side: 1, sign: 'STARLIGHT CINEMA', floors: 3, cinema: true },
   { x: 94, side: 1, sign: 'POST OFFICE', floors: 2 },
-  { x: 20, side: -1, sign: 'FROSTFORD BOOKS', floors: 2 },
+  { x: 20, side: -1, sign: 'WINTERPEG BOOKS', floors: 2 },
   { x: 70, side: -1, sign: 'PRAIRIE FLOWERS', floors: 1 },
   { x: 100, side: -1, sign: 'THE VELVET ANTLER', floors: 2 },
-  { x: 24, side: 1, sign: 'HOTEL FROSTFORD', floors: 3 },
+  { x: 24, side: 1, sign: 'HOTEL WINTERPEG', floors: 3 },
 ];
 
 export function townLayout() {

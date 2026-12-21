@@ -31,7 +31,7 @@ const MOMENTS = {
     ['counting his coins', 'I have counted my coins twice. The total refuses to grow. Rude.', 'Coins. Mine. For now.'],
   ],
   town: [
-    ['strolling Main Street', 'Frostford has a whole street. I have walked it twice. It is still there.', 'A town! With buildings! Plural!'],
+    ['strolling Main Street', 'Winterpeg has a whole street. I have walked it twice. It is still there.', 'A town! With buildings! Plural!'],
     ['watching the fountain', 'The fountain throws water up and catches it. Show-off. I respect it.', 'Splish. Splash. Poetry.'],
     ['reading the cinema marquee', 'The marquee promises a film. The film is not about me. Yet.', 'Tonight! A picture! Probably!'],
     ['listening for the clock bell', 'The clock tower tells the time by hitting it. Efficient.', 'Ding. That is the whole announcement.'],

@@ -129,7 +129,7 @@ export const BUILDINGS = [
   {
     id: 'town',
     indoor: false,
-    // Frostford: he stands on streets and the plaza, and an orbiting
+    // Winterpeg: he stands on streets and the plaza, and an orbiting
     // camera stops at a building's face instead of ending up inside it.
     // The boxes come from the same layout town.js builds from.
     footprint: { minX: 8, maxX: 128, minZ: 8, maxZ: 60, topY: 18 },

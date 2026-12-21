@@ -51,7 +51,7 @@ export function makeSky(scene, renderer, snowables, quality) {
   sun.castShadow = true;
   const size = quality === 'low' ? 1024 : 2048;
   sun.shadow.mapSize.set(size, size);
-  // wide enough to cover Frostford as well as the cottage clearing
+  // wide enough to cover Winterpeg as well as the cottage clearing
   Object.assign(sun.shadow.camera, { left: -70, right: 140, top: 75, bottom: -55, near: 5, far: 280 });
   sun.shadow.bias = -0.0003;
   sun.shadow.normalBias = 0.04;
