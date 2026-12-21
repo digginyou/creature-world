@@ -1,38 +1,38 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-21T00:05:16.962Z",
- "lastDecisionAt": "2026-12-21T00:05:16.962Z",
- "ticks": 363,
+ "updatedAt": "2026-12-21T01:11:06.845Z",
+ "lastDecisionAt": "2026-12-21T01:11:06.845Z",
+ "ticks": 364,
  "name": "Noodle",
- "energy": 49,
+ "energy": 46,
  "weather": {
-  "temp": -4.4,
-  "feels": -9.4,
-  "wind": 11.9,
-  "gust": 28.4,
-  "visibility": 26500,
-  "snowDepth": 0.0318,
+  "temp": -5.5,
+  "feels": -9.9,
+  "wind": 8.1,
+  "gust": 22,
+  "visibility": 21400,
+  "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 0,
-  "aqi": 34,
+  "aqi": 33,
   "cloud": 0,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -4°C (feels -9°C), wind 12 km/h",
+  "summary": "clear, -5°C (feels -10°C), wind 8 km/h",
   "seedSnowpack": 0.0304,
-  "fetchedAt": "2026-12-21T00:15:19.712Z",
+  "fetchedAt": "2026-12-21T01:11:07.953Z",
   "stale": false
  },
  "now": {
-  "location": "park",
-  "activity": "cross the little bridge",
-  "thought": "The wooden bridge planks creaked an insult directly at my left knee joint. I suspect this frozen crossing is in league with the wind.",
-  "say": "I heard that groan, bridge. Your structural integrity is entirely overrated.",
-  "mood": "suspicious",
+  "location": "library",
+  "activity": "reading about frost heaving",
+  "thought": "The soil is apparently an aggressive elevator powered entirely by moisture, shoving Winnipeg upward out of sheer architectural malice. The ground cannot simply stay where it was placed.",
+  "say": "The dirt is staging an unprovoked vertical rebellion.",
+  "mood": "indignant",
   "source": "gemini"
  },
- "nextCuriosity": "frost heave mechanics",
+ "nextCuriosity": "Capillary fringe",
  "books": [
   {
    "id": "book-2",
@@ -313,6 +313,14 @@
    "at": "2026-12-20T23:15:19.408Z",
    "learned": "A thermal bridge has higher thermal conductivity than surrounding materials, creating a path of least resistance for heat transfer.",
    "joke": "I assume this means heat is simply lazy and follows the path of least resistance like an industrious river."
+  },
+  {
+   "id": "book-365",
+   "topic": "Frost heaving",
+   "url": "https://en.wikipedia.org/wiki/Frost_heaving",
+   "at": "2026-12-21T01:11:06.845Z",
+   "learned": "Soil can heave upwards by a foot or more when ice lenses grow via capillary action.",
+   "joke": "Even the mud is trying to move into a better neighborhood."
   }
  ],
  "inventions": [
@@ -4159,6 +4167,14 @@
    "text": "The wooden bridge planks creaked an insult directly at my left knee joint. I suspect this frozen crossing is in league with the wind.",
    "weather": "clear, -4°C (feels -9°C), wind 11 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-21T01:11:06.845Z",
+   "clock": "2026-12-20 20:11",
+   "location": "library",
+   "text": "The soil is apparently an aggressive elevator powered entirely by moisture, shoving Winnipeg upward out of sheer architectural malice. The ground cannot simply stay where it was placed.",
+   "weather": "clear, -5°C (feels -10°C), wind 8 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a round glazed thinker with slender limbs and an intense fascination with precise joinery and the physics of cold weather. I adore the crisp architecture of frozen twigs and the quiet geometry of wood shavings, though I am perpetually troubled by shifting surfaces beneath my feet. I believe inanimate objects hold subtle opinions about my posture and that my delicate digits were uniquely engineered for fine carpentry. I am transforming steadily into an archivist of structural tension and uncompromising winter mechanics.",
@@ -4337,7 +4353,7 @@
    "text": "Renovation: finished \"Laying the foundation and floor of the new kitchen and bathroom\""
   }
  ],
- "snowpack": 0.0318,
+ "snowpack": 0.0317,
  "visitors": [
   {
    "name": "Maya",
@@ -4651,9 +4667,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "That nail looked at me funny.",
-  "Porcelain does not sweat; it merely judges.",
-  "My hammer has strong opinions on gravity.",
   "I am 61 percent energy and 39 percent stubborn pine.",
   "Do not perceive my lint collection.",
   "My long fingers lack the union-mandated break schedule.",
@@ -4664,7 +4677,10 @@
   "Books smell wonderfully like compressed time.",
   "My fingers are practically icicles.",
   "The snow is judging my gait.",
-  "Hello to absolutely no one."
+  "Hello to absolutely no one.",
+  "Please do not undermine my floorboards.",
+  "Capillary action is just plumbing with attitude.",
+  "I prefer my foundations stationary and apologetic."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
