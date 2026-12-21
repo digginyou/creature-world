@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-21T06:20:38.888Z",
- "lastDecisionAt": "2026-12-21T06:20:38.888Z",
- "ticks": 371,
+ "updatedAt": "2026-12-21T07:05:48.017Z",
+ "lastDecisionAt": "2026-12-21T07:05:48.017Z",
+ "ticks": 372,
  "name": "Noodle",
- "energy": 73,
+ "energy": 82,
  "weather": {
   "temp": -8.5,
   "feels": -12.9,
@@ -21,7 +21,7 @@
   "alerts": [],
   "summary": "cloudy, -8°C (feels -13°C), wind 7 km/h",
   "seedSnowpack": 0.0328,
-  "fetchedAt": "2026-12-21T07:00:23.102Z",
+  "fetchedAt": "2026-12-21T07:05:48.642Z",
   "stale": false
  },
  "now": {
@@ -4232,6 +4232,14 @@
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
    "weather": "clear, -8°C (feels -13°C), wind 9 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-21T07:05:48.017Z",
+   "clock": "2026-12-21 02:05",
+   "location": "home",
+   "text": "zzz... no, YOU are a small potato...",
+   "weather": "cloudy, -8°C (feels -13°C), wind 7 km/h",
    "source": "instinct"
   }
  ],
