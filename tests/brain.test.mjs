@@ -6,7 +6,7 @@ import path from 'node:path';
 import { interpret, localTime, snowpackAfter, seedSnowpack } from '../brain/weather.mjs';
 import { parseIssue, sanitize, trimToFit, giftKind, giftColor, processMail } from '../brain/mail.mjs';
 import { allowedLocations, INDOORS } from '../site/js/rules.js';
-import { cleanParts, newWorld } from '../brain/state.mjs';
+import { cleanParts, newWorld, renameCreature } from '../brain/state.mjs';
 import { tick } from '../brain/tick.mjs';
 
 const NOON = new Date('2026-12-08T14:00:00Z'); // 9am in Winnipeg: before the bright-day window
@@ -408,4 +408,19 @@ test('building needs lumber: he fells a grove tree, replants it, and the wood ge
   state = go(state, 'garden', 1);
   assert.equal(state.forest.felled, 1, 'enough lumber: no second tree yet');
   assert.ok(WOOD_PER_TREE >= 20);
+});
+
+
+test('the keeper renamed him: Button becomes Noodle, once', () => {
+  const before = { name: 'Button', journal: [] };
+  const once = renameCreature(before);
+  assert.equal(once.changed, true);
+  assert.equal(once.state.name, 'Noodle');
+  assert.equal(renameCreature(once.state).changed, false);
+  assert.equal(renameCreature({ name: 'Pippin' }).changed, false);
+});
+
+test('mail filed under the new name parses too', () => {
+  const parsed = parseIssue(mailIssue(31, 'Name: Maya\nItem: a scarf\nMessage: For the cold.', 'For Noodle: a scarf'));
+  assert.deepEqual([parsed.name, parsed.item, parsed.message], ['Maya', 'a scarf', 'For the cold.']);
 });

@@ -150,6 +150,15 @@ export function stripSentences(text, matches) {
   return kept.join(' ').trim();
 }
 
+// The keeper renamed him (2026-12-20): Button is Noodle now. Applied inside
+// the wake so it can never race a scheduled state write.
+export function renameCreature(state) {
+  if (state.name !== 'Button') return { state, changed: false };
+  const next = structuredClone(state);
+  next.name = 'Noodle';
+  return { state: next, changed: true };
+}
+
 export function wipeOddInventions(state, now = new Date()) {
   const report = { inventions: 0, journalRemoved: 0, milestonesRemoved: 0, findsReset: 0, selfChanged: false, storyChanged: false, nowReset: false };
   if (state.oddInventionsWipedAt) return { state, changed: false, report };

@@ -640,7 +640,7 @@ function sweptCap(target, a0, p0, a1, p1, blockers) {
 // ---- round 6: subject-extent visibility + radius floor ------------
 // Live Follow 360 (2026-12-17) failed two ways the round-5 solve
 // could not see. (A) The segment to the target POINT cleared the
-// partition while Button's body, ~0.85 below the follow point, was
+// partition while Noodle's body, ~0.85 below the follow point, was
 // occluded by the partition header — only his zzz bubble showed.
 // Visibility is therefore scored against the subject's extent
 // (target, body base, and mid-body offsets), not the point alone.
@@ -1299,7 +1299,7 @@ export function settled(state) {
 }
 
 // advance one frame. opts.followTarget: a point the goal target
-// should keep up with (Button, while following). opts.idleRotate:
+// should keep up with (Noodle, while following). opts.idleRotate:
 // the Overview's slow drift. Returns { flightEnded }.
 //
 // The frame is integrated in substeps of at most 1/60s (round 4):

@@ -303,7 +303,7 @@ export function buildTown(scene, anim) {
     box(solid, 0.09, 0.48, 0.4, 0x3c3c40, x - 0.75, 0.24, z);
     box(solid, 0.09, 0.48, 0.4, 0x3c3c40, x + 0.75, 0.24, z);
   };
-  benchAt(70, 47.5, true); // Button's bench, facing the fountain
+  benchAt(70, 47.5, true); // Noodle's bench, facing the fountain
   benchAt(78, 47.5, true);
   benchAt(70, 40.5, false);
   benchAt(78, 40.5, false);

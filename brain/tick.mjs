@@ -8,7 +8,7 @@ import { processMail } from './mail.mjs';
 import { lookUp } from './library.mjs';
 import { think, redact } from './gemini.mjs';
 import { instinct } from './instinct.mjs';
-import { newWorld, wipeOddInventions } from './state.mjs';
+import { newWorld, wipeOddInventions, renameCreature } from './state.mjs';
 import { SYSTEM, buildPrompt, buildReflection, applyReflection, needsReflection, applyDecision, allowedLocations, maxStay, currentStay, shapeDay, echo } from './mind.mjs';
 
 export const STATE_FILE = fileURLToPath(new URL('../site/state/world.json', import.meta.url));
@@ -60,6 +60,12 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     state = wipe.state;
     await save(file, state);
     log(`Odd inventions wiped: ${wipe.report.inventions} inventions, ${wipe.report.journalRemoved} journal entries, ${wipe.report.milestonesRemoved} milestones, ${wipe.report.findsReset} treasures back on the shelf.`);
+  }
+  const renamed = renameCreature(state);
+  if (renamed.changed) {
+    state = renamed.state;
+    await save(file, state);
+    log('He answers to Noodle now.');
   }
   // the backup cron may overlap the self-started chain; never live twice in one half hour
   const gap = Number(env.MIN_GAP_MINUTES) || 0;

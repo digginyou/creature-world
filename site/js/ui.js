@@ -41,7 +41,7 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
     const applyStatus = () => {
       status.classList.toggle('open', open);
       $('statusToggle').setAttribute('aria-expanded', String(open));
-      $('statusToggle').setAttribute('aria-label', open ? 'Show less about Button' : 'Show more about Button');
+      $('statusToggle').setAttribute('aria-label', open ? 'Show less about Noodle' : 'Show more about Noodle');
       measureCard();
     };
     applyStatus();
@@ -134,7 +134,7 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || 'delivery failed');
-        $('guestHint').textContent = 'Delivered! Button checks his mailbox every few minutes — his reply will land in the Guests tab of his diary, and any gift will appear in his world.';
+        $('guestHint').textContent = 'Delivered! Noodle checks his mailbox every few minutes — his reply will land in the Guests tab of his diary, and any gift will appear in his world.';
         $('guestItem').value = '';
         $('guestMessage').value = '';
       } catch (error) {
@@ -144,11 +144,11 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
       }
       return;
     }
-    const title = `For Button: ${item || 'a note'}`;
-    const body = `Name: ${name}\nItem: ${item}\nMessage: ${message}\n\n<!-- Delivered by the Creature World guest book. Button reads his mail every few minutes and replies on his page. -->`;
+    const title = `For Noodle: ${item || 'a note'}`;
+    const body = `Name: ${name}\nItem: ${item}\nMessage: ${message}\n\n<!-- Delivered by the Creature World guest book. Noodle reads his mail every few minutes and replies on his page. -->`;
     const url = `https://github.com/digginyou/creature-world/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
     window.open(url, '_blank', 'noopener');
-    $('guestHint').textContent = 'GitHub will ask you to confirm the delivery. Then come back here — Button checks his mailbox every few minutes, and his reply lands in the Guests tab of his diary.';
+    $('guestHint').textContent = 'GitHub will ask you to confirm the delivery. Then come back here — Noodle checks his mailbox every few minutes, and his reply lands in the Guests tab of his diary.';
   });
   $('closeDiary').addEventListener('click', () => $('openDiary').click());
   addEventListener('keydown', (event) => {
@@ -207,7 +207,7 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
       ],
       guests: () => [...(world.guestbook ?? [])].reverse().map((g) => entry(
         g.item ? `${g.name} brought ${g.item}` : `${g.name} wrote`,
-        [g.message ? `"${g.message}"` : '', `Button: "${g.reply}"`].filter(Boolean).join(' — '),
+        [g.message ? `"${g.message}"` : '', `Noodle: "${g.reply}"`].filter(Boolean).join(' — '),
         when(g.at),
       )),
       shops: () => {

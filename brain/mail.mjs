@@ -1,10 +1,14 @@
 // His mailbox. Visitors leave notes and small gifts as GitHub issues titled
-// "For Button: ..." (the site's guest-book form writes them). Every wake-up he
+// "For Noodle: ..." (the site's guest-book form writes them; the old
+// "For Button:" prefix still counts until the worker is redeployed). Every wake-up he
 // reads the new ones, puts gifts in his world, remembers the visitor, and replies.
 import { think } from './gemini.mjs';
 import { localTime } from './weather.mjs';
 
-export const MAIL_PREFIX = 'For Button:';
+export const MAIL_PREFIX = 'For Noodle:';
+// The live guest-book worker still files under the old name until it is
+// redeployed; both prefixes are his mail.
+export const MAIL_PREFIXES = [MAIL_PREFIX, 'For Button:'];
 const ISSUES_URL = 'https://api.github.com/repos/digginyou/creature-world/issues?state=open&per_page=30&sort=created&direction=asc';
 const MAX_PER_WAKE = 3;
 
@@ -84,14 +88,15 @@ export function trimToFit(text, max) {
 export function parseIssue(issue) {
   if (!issue || issue.pull_request) return null;
   const title = String(issue.title ?? '');
-  if (!title.startsWith(MAIL_PREFIX)) return null;
+  const prefix = MAIL_PREFIXES.find((p) => title.startsWith(p));
+  if (!prefix) return null;
   const body = String(issue.body ?? '');
   const field = (label) => {
     // Same-line whitespace only: an empty "Item:" must stay empty, not swallow the Message line.
     const match = body.match(new RegExp(`^${label}:[^\\S\\n]*(.*)$`, 'im'));
     return match ? match[1].trim() : '';
   };
-  const fromTitle = title.slice(MAIL_PREFIX.length).trim();
+  const fromTitle = title.slice(prefix.length).trim();
   const item = sanitize(field('Item') || (fromTitle.toLowerCase() === 'a note' ? '' : fromTitle), 60);
   const message = sanitize(field('Message'), 280);
   const name = sanitize(field('Name'), 28) || sanitize(issue.user?.login, 28) || 'a visitor';
@@ -132,7 +137,7 @@ const DECLINES = [
   'Something arrived in the mailbox wearing a trench coat of links. I do not accept trench coats. Declined, with respect.',
 ];
 
-const MAIL_SYSTEM = `You are Button, a small porcelain creature living alone in a tiny Winnipeg world. You are hilarious: dry, literal, innocent, specific, a little dramatic, always kind and all-ages. Visitors leave you notes and small gifts. You reply to every visitor warmly and funnily, thank them by name, and notice something specific about what they brought or wrote. Never ask for personal information, never include links, never repeat a joke you have used before.`;
+const MAIL_SYSTEM = `You are Noodle, a small porcelain creature living alone in a tiny Winnipeg world. You are hilarious: dry, literal, innocent, specific, a little dramatic, always kind and all-ages. Visitors leave you notes and small gifts. You reply to every visitor warmly and funnily, thank them by name, and notice something specific about what they brought or wrote. Never ask for personal information, never include links, never repeat a joke you have used before.`;
 
 async function geminiReply({ key, fetchImpl, name, item, kind, message, returning, recentReplies }) {
   const prompt = `A visitor named ${name}${returning ? ' (who has visited before — welcome them back warmly)' : ''} left you ${item ? `a gift: "${item}"` : 'a note'}${message ? ` with this message: "${message}"` : ''}.
@@ -157,7 +162,7 @@ async function postReply({ fetchImpl, token, number, reply, name }) {
   if (!token) return;
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
   await fetchImpl(`https://api.github.com/repos/digginyou/creature-world/issues/${number}/comments`, {
-    method: 'POST', headers, body: JSON.stringify({ body: `Button replies:\n\n> ${reply}\n\n— delivered to ${name} with thanks. See it in his world: https://digginyou.github.io/creature-world/` }),
+    method: 'POST', headers, body: JSON.stringify({ body: `Noodle replies:\n\n> ${reply}\n\n— delivered to ${name} with thanks. See it in his world: https://digginyou.github.io/creature-world/` }),
     signal: AbortSignal.timeout(15000),
   });
   await fetchImpl(`https://api.github.com/repos/digginyou/creature-world/issues/${number}`, {

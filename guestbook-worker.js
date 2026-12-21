@@ -1,7 +1,7 @@
 // Creature World guest-book proxy (Cloudflare Worker, free tier).
 //
 // Visitors POST {name, item, message} here — no GitHub account needed.
-// The worker files the note as an issue in Button's mailbox, and his brain
+// The worker files the note as an issue in Noodle's mailbox, and his brain
 // picks it up on its next wake-up, generates the gift, and replies on the site.
 //
 // Setup (about 10 minutes, once):
@@ -50,8 +50,8 @@ export default {
       await env.MAIL_KV.put(key, String(count + 1), { expirationTtl: 600 });
     }
 
-    const title = `For Button: ${item || 'a note'}`;
-    const body = `Name: ${name}\nItem: ${item}\nMessage: ${message}\n\n<!-- Delivered by the Creature World guest book. Button reads his mail every few minutes and replies on his page. -->`;
+    const title = `For Noodle: ${item || 'a note'}`;
+    const body = `Name: ${name}\nItem: ${item}\nMessage: ${message}\n\n<!-- Delivered by the Creature World guest book. Noodle reads his mail every few minutes and replies on his page. -->`;
     const res = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
       method: 'POST',
       headers: {
