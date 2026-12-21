@@ -429,12 +429,39 @@ export function buildTown(scene, anim) {
   capMesh.visible = false;
   scene.add(capMesh);
 
-  const roadBase = new THREE.Color(0xffffff);
-  const roadSnow = new THREE.Color(0xb9c4d2);
+  // Winterpeg lives in the same Winnipeg weather as Noodle's cottage:
+  // snow settles on roofs and streets with the snowpack, rain darkens the
+  // asphalt and makes it shine, and the fountain freezes below zero. The
+  // street colours live in vertex colours, so snow and wet are painted
+  // into the attribute itself (only when the mix actually moves).
+  const roadColors = roadMesh.geometry.attributes.color;
+  const roadBaseColors = roadColors.array.slice();
+  let wet = 0;
+  let paintedSnow = -1;
+  let paintedWet = -1;
   anim.updates.push((t, dt, weather) => {
-    const snow = Math.min(1, (weather?.snowDepth ?? 0) * 3.5);
-    capMesh.visible = snow > 0.05;
-    roadMat.color.copy(roadBase).lerp(roadSnow, snow * 0.55);
+    const sky = weather?.sky ?? 'clear';
+    const blizzard = sky === 'blizzard';
+    const snow = Math.min(1, (weather?.snowDepth ?? 0) * 3.5 + (blizzard ? 0.35 : 0));
+    capMesh.visible = snow > 0.03;
+    const wetTarget = (sky === 'rain' || sky === 'storm') ? 1 : 0;
+    wet += (wetTarget - wet) * Math.min(1, dt * 0.5);
+    roadMat.roughness = 0.95 - wet * 0.45;
+    if (Math.abs(snow - paintedSnow) > 0.01 || Math.abs(wet - paintedWet) > 0.02) {
+      paintedSnow = snow;
+      paintedWet = wet;
+      const arr = roadColors.array;
+      const snowMix = snow * 0.8;
+      const wetMix = wet * (1 - snow) * 0.45;
+      for (let i = 0; i < arr.length; i += 3) {
+        for (let c = 0; c < 3; c += 1) {
+          const base = roadBaseColors[i + c];
+          const snowy = base + (0.93 - base) * snowMix;
+          arr[i + c] = snowy * (1 - wetMix);
+        }
+      }
+      roadColors.needsUpdate = true;
+    }
     const frozen = (weather?.temp ?? 10) < 0;
     waterMat.color.set(frozen ? 0xcfe0ea : 0x5e93b8);
     water.position.y = 0.52 + (frozen ? 0 : Math.sin(t * 1.7) * 0.008);
