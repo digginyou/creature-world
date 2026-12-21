@@ -1,16 +1,16 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-21T21:30:19.319Z",
- "lastDecisionAt": "2026-12-21T21:30:19.319Z",
- "ticks": 390,
+ "updatedAt": "2026-12-21T22:20:15.309Z",
+ "lastDecisionAt": "2026-12-21T22:20:15.309Z",
+ "ticks": 391,
  "name": "Noodle",
- "energy": 58,
+ "energy": 55,
  "weather": {
   "temp": -6.6,
   "feels": -11.9,
-  "wind": 15.9,
-  "gust": 35.6,
-  "visibility": 13300,
+  "wind": 15.6,
+  "gust": 36.4,
+  "visibility": 13700,
   "snowDepth": 0.0316,
   "snowfall": 0,
   "code": 3,
@@ -21,18 +21,22 @@
   "alerts": [],
   "summary": "cloudy, -7°C (feels -12°C), wind 16 km/h",
   "seedSnowpack": 0.0426,
-  "fetchedAt": "2026-12-21T21:45:18.071Z",
+  "fetchedAt": "2026-12-21T22:20:16.506Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "building a wooden stool",
-  "thought": "My arms are so excessively long that when I reach for a wooden dowel, I accidentally pat my own ankles. Operating a hand saw with porcelain ears tuned for squeaks is a delicate negotiation.",
-  "say": "If my skull bumps this joist, at least it rings like fine teaware.",
-  "mood": "absorbed",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buying a pine plank",
+  "thought": "If a board has grain running north, does it get dizzy if Timber & Tack stores it facing east? I asked the clerk if pine smells like pine on purpose or by sheer coincidence, and he just slid the receipt over.",
+  "say": "Excuse me, do these cedar slats know they are flat now, or are they still pretending?",
+  "mood": "inquisitive",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  }
  },
- "nextCuriosity": "Acoustic resonance of porcelain",
+ "nextCuriosity": "tree rings dendrochronology",
  "books": [
   {
    "id": "book-2",
@@ -4584,6 +4588,14 @@
    "text": "My arms are so excessively long that when I reach for a wooden dowel, I accidentally pat my own ankles. Operating a hand saw with porcelain ears tuned for squeaks is a delicate negotiation.",
    "weather": "cloudy, -7°C (feels -12°C), wind 16 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-21T22:20:15.309Z",
+   "clock": "2026-12-21 17:20",
+   "location": "shops",
+   "text": "If a board has grain running north, does it get dizzy if Timber & Tack stores it facing east? I asked the clerk if pine smells like pine on purpose or by sheer coincidence, and he just slid the receipt over.",
+   "weather": "cloudy, -7°C (feels -12°C), wind 16 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a curious entity with slender fingers and a head as smooth as fine ceramic, finding great purpose in the mechanics of structure. I derive immense joy from the geometry of wood shavings and the quiet logic of a properly placed screw, even as the shifting winter ground unsettles my sense of balance. My belief that inanimate materials possess hidden intent grows stronger, and I am evolving into a dedicated archivist of tension and architectural resilience. These days, I feel more like a conductor of inanimate wood than a mere observer, constantly refining my craft despite the occasional stubbornness of my own reach.",
@@ -4962,7 +4974,7 @@
   12
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 2,
+ "coins": 0,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -5104,17 +5116,28 @@
    "shop": "books",
    "at": "2026-12-21T19:55:19.785Z",
    "clock": "2026-12-21 14:55"
+  },
+  {
+   "kind": "buy",
+   "item": "plank",
+   "name": "a plank",
+   "coins": 2,
+   "shop": "hardware",
+   "at": "2026-12-21T22:20:15.309Z",
+   "clock": "2026-12-21 17:20"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "plank"
+  ],
+  "at": "2026-12-21T22:20:15.309Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My screws are tighter than my posture.",
-  "Did you just touch my sanding block?",
-  "My long arms are excellent for measuring things twice.",
   "The wind has far too many opinions.",
   "Ceramic does not rust, thankfully.",
   "Do not flap at me; my arms are considerably longer than yours.",
@@ -5125,7 +5148,10 @@
   "Carpentry is just convincing timber it wants to be vertical.",
   "Careful, these stitched ears pick up high-frequency drafts.",
   "My elbows do not believe in standard turning radiuses.",
-  "Tapping on my forehead is strictly reserved for acoustic testing."
+  "Tapping on my forehead is strictly reserved for acoustic testing.",
+  "My fingers are calibrated for nine distinct types of sandpaper.",
+  "Never trust a knot in the grain; it behaves like an unwatched eye.",
+  "Is wind just air that forgot where it parked?"
  ],
  "mindProblem": null,
  "noProjectTicks": 0
