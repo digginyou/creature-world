@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-21T10:15:36.776Z",
- "lastDecisionAt": "2026-12-21T10:15:36.776Z",
- "ticks": 376,
+ "updatedAt": "2026-12-21T11:05:55.285Z",
+ "lastDecisionAt": "2026-12-21T11:05:55.285Z",
+ "ticks": 377,
  "name": "Noodle",
- "energy": 100,
+ "energy": 97,
  "weather": {
   "temp": -10.8,
   "feels": -15.1,
@@ -21,18 +21,18 @@
   "alerts": [],
   "summary": "clear, -11°C (feels -15°C), wind 7 km/h",
   "seedSnowpack": 0.0256,
-  "fetchedAt": "2026-12-21T11:00:20.516Z",
+  "fetchedAt": "2026-12-21T11:05:56.681Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "sleeping",
-  "thought": "zzz... no, YOU are a small potato...",
-  "say": "mmnh... library is closed...",
-  "mood": "sleepy",
-  "source": "instinct"
+  "location": "library",
+  "activity": "reading about capillary action",
+  "thought": "I watched a drop of ink defy gravity in a glass tube, proving that liquids are simply very stubborn climbers with zero respect for downward trends.",
+  "say": "Fluids are just walking upward on tiptoe.",
+  "mood": "fascinated",
+  "source": "gemini"
  },
- "nextCuriosity": "capillary action",
+ "nextCuriosity": "Surface tension",
  "books": [
   {
    "id": "book-2",
@@ -321,6 +321,14 @@
    "at": "2026-12-21T01:11:06.845Z",
    "learned": "Soil can heave upwards by a foot or more when ice lenses grow via capillary action.",
    "joke": "Even the mud is trying to move into a better neighborhood."
+  },
+  {
+   "id": "book-378",
+   "topic": "Capillary action",
+   "url": "https://en.wikipedia.org/wiki/Capillary_action",
+   "at": "2026-12-21T11:05:55.285Z",
+   "learned": "Liquids rise in narrow tubes without external forces.",
+   "joke": "Water apparently loves vertical architecture just as much as I do."
   }
  ],
  "inventions": [
@@ -4273,6 +4281,14 @@
    "text": "zzz... no, YOU are a small potato...",
    "weather": "cloudy, -9°C (feels -13°C), wind 4 km/h",
    "source": "instinct"
+  },
+  {
+   "at": "2026-12-21T11:05:55.285Z",
+   "clock": "2026-12-21 06:05",
+   "location": "library",
+   "text": "I watched a drop of ink defy gravity in a glass tube, proving that liquids are simply very stubborn climbers with zero respect for downward trends.",
+   "weather": "clear, -11°C (feels -15°C), wind 7 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a curious entity with slender fingers and a head as smooth as fine ceramic, finding great purpose in the mechanics of structure. I derive immense joy from the geometry of wood shavings and the quiet logic of a properly placed screw, even as the shifting winter ground unsettles my sense of balance. My belief that inanimate materials possess hidden intent grows stronger, and I am evolving into a dedicated archivist of tension and architectural resilience. These days, I feel more like a conductor of inanimate wood than a mere observer, constantly refining my craft despite the occasional stubbornness of my own reach.",
@@ -4765,9 +4781,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "The snow is judging my gait.",
-  "Hello to absolutely no one.",
-  "Please do not undermine my floorboards.",
   "Capillary action is just plumbing with attitude.",
   "I prefer my foundations stationary and apologetic.",
   "My long fingers prefer precise geometry over casual sliding.",
@@ -4778,7 +4791,10 @@
   "My stitched ears heard you thinking.",
   "Do my joints squeak in G-minor?",
   "Why are shavings always curly?",
-  "Brass cups hold deep secrets."
+  "Brass cups hold deep secrets.",
+  "My fingers are ceramic.",
+  "The library dust is quiet.",
+  "Ink takes steps too."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
