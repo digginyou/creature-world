@@ -42,6 +42,19 @@ export const SPOTS = {
   gardenCounter: shopSpot('garden', 'counter', 'examine'),
   bookWindow: shopSpot('books', 'window', 'browse'),
   bookCounter: shopSpot('books', 'counter', 'examine'),
+  // Frostford, the town down the road east of the shops: Main Street,
+  // its shop windows, the fountain plaza and the clock tower
+  townGate: { pos: [12, 0, 30], face: Math.PI / 2, node: 'roadW', pose: 'look', group: 'town', view: 'town' },
+  mainStroll: { pos: [26, 0, 30], face: 1.2, node: 'mainA', pose: 'look', group: 'town', view: 'town' },
+  cafeWindow: { pos: [44, 0, 25.4], face: Math.PI, node: 'cafeN', pose: 'browse', group: 'town', view: 'town' },
+  bakeryWindow: { pos: [56, 0, 25.4], face: Math.PI, node: 'bakeryN', pose: 'browse', group: 'town', view: 'town' },
+  cinemaFront: { pos: [48, 0, 34.6], face: 0, node: 'cinemaN', pose: 'look', group: 'town', view: 'town' },
+  townFountain: { pos: [74, 0, 40.2], face: 0, node: 'plazaN', pose: 'look', group: 'town', view: 'town' },
+  townBench: { pos: [70, 0.3, 47.5], face: Math.PI, node: 'benchN', pose: 'sit', seated: true, group: 'town', view: 'town' },
+  clockTower: { pos: [80, 0, 36.8], face: 0.5, node: 'clockN', pose: 'look', group: 'town', view: 'town' },
+  postOffice: { pos: [94, 0, 34.6], face: 0, node: 'postN', pose: 'examine', group: 'town', view: 'town' },
+  mainStroll2: { pos: [102, 0, 30], face: -1.2, node: 'mainD', pose: 'look', group: 'town', view: 'town' },
+  townPlaza: { pos: [68, 0, 42], face: 0.4, node: 'plazaC', pose: 'look', group: 'town', view: 'town' },
 };
 
 export const NODES = {
@@ -52,6 +65,10 @@ export const NODES = {
   // over the meadow to the shops clearing
   frontYard: [-4, 1.7], trailX: [-4, 4.95], trailMid: [-4.05, 11], trailEnd: [-4, 17.5], plaza: [-4, 22.8],
   timberN: [-8.6, 24.4], seedN: [-4, 25.6], inkN: [0.6, 24.4],
+  // the road east from the shops clearing into Frostford
+  roadN: [6, 24.3], roadW: [10, 30], mainA: [26, 30], mainB: [50, 30], mainC: [74, 30], mainD: [102, 30], mainE: [116, 30],
+  cafeN: [44, 25.4], bakeryN: [56, 25.4], cinemaN: [48, 34.6], postN: [94, 34.6],
+  plazaN: [74, 37.5], plazaC: [74, 44], benchN: [70, 47.5], clockN: [80, 36.8],
   wA: [2.4, 2.6], wB: [-1, 5.0], wC: [-8, 4.8], wD: [-16, 4.7], wE: [-24, 3.8], libDoor: [-29.0, 2.2], libFloor: [-29.4, -0.8], libChair: [-27.0, -1.7],
   libTableN: [-31.0, -1.9], libShelfN: [-30.7, -6.2], libFireN: [-28.6, -5.2], libWindowN: [-34.6, -4.6],
 };
@@ -63,6 +80,9 @@ export const EDGES = [
   ['pathA', 'pathB'], ['pathB', 'pathC'], ['pathC', 'parkEntry'], ['parkEntry', 'parkBench'],
   ['wB', 'frontYard'], ['frontYard', 'trailX'], ['trailX', 'wC'], ['trailX', 'trailMid'], ['trailMid', 'trailEnd'], ['trailEnd', 'plaza'],
   ['plaza', 'timberN'], ['plaza', 'seedN'], ['plaza', 'inkN'], ['timberN', 'seedN'], ['seedN', 'inkN'],
+  ['plaza', 'roadN'], ['roadN', 'roadW'], ['roadW', 'mainA'], ['mainA', 'mainB'], ['mainB', 'mainC'], ['mainC', 'mainD'], ['mainD', 'mainE'],
+  ['mainB', 'cafeN'], ['mainB', 'bakeryN'], ['mainB', 'cinemaN'], ['mainD', 'postN'],
+  ['mainC', 'plazaN'], ['plazaN', 'plazaC'], ['plazaC', 'benchN'], ['plazaN', 'clockN'], ['plazaC', 'clockN'],
   ['gardenGate', 'wA'], ['wA', 'wB'], ['wB', 'wC'], ['wC', 'wD'], ['wD', 'wE'], ['wE', 'libDoor'], ['libDoor', 'libFloor'], ['libFloor', 'libChair'],
   ['libFloor', 'libTableN'], ['libTableN', 'libShelfN'], ['libChair', 'libFireN'], ['libFireN', 'libTableN'], ['libTableN', 'libWindowN'], ['libWindowN', 'libShelfN'],
 ];

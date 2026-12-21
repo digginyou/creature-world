@@ -11,6 +11,8 @@
 // its footprint (depth > 0) below its top; the south side of both
 // dollhouse buildings is open, so no wall box closes it.
 
+import { townBlockers } from './townLayout.js';
+
 const B = (x0, x1, y0, y1, z0, z1) => ({ x0, x1, y0, y1, z0, z1 });
 
 export const BUILDINGS = [
@@ -123,6 +125,15 @@ export const BUILDINGS = [
       B(-6.2, -1.8, 0, 3.4, 26.6, 30.2), // Seed & Soil glasshouse
       B(-1.6, 2.8, 0, 5.0, 25.2, 29.0), // Ink & Paper
     ],
+  },
+  {
+    id: 'town',
+    indoor: false,
+    // Frostford: he stands on streets and the plaza, and an orbiting
+    // camera stops at a building's face instead of ending up inside it.
+    // The boxes come from the same layout town.js builds from.
+    footprint: { minX: 8, maxX: 128, minZ: 8, maxZ: 60, topY: 18 },
+    blockers: townBlockers(),
   },
 ];
 

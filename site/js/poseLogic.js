@@ -52,6 +52,18 @@ export function mainSpotFor(base, activity, shop, reno = null) {
     const id = /garden|seed|soil|pot|bulb/.test(a) ? 'garden' : /book|ink|paper|sketch|pencil/.test(a) ? 'books' : 'hardware';
     return /buy|sell|pay|counter/.test(a) ? spotName(id, 'Counter') : /browse|window|shop|look/.test(a) ? spotName(id, 'Window') : 'plaza';
   }
+  if (base === 'town') {
+    const a = (activity ?? '').toLowerCase();
+    if (/caf|coffee|tea|cocoa/.test(a)) return 'cafeWindow';
+    if (/bak|bread|crumb|bun|pastry|muffin/.test(a)) return 'bakeryWindow';
+    if (/cinema|movie|film|picture|marquee/.test(a)) return 'cinemaFront';
+    if (/fountain|plaza|splash|coin/.test(a)) return 'townFountain';
+    if (/clock|tower|bell|chime/.test(a)) return 'clockTower';
+    if (/post|mail|letter|parcel|stamp/.test(a)) return 'postOffice';
+    if (/sit|bench|rest|watch|people/.test(a)) return 'townBench';
+    if (/stroll|walk|street|wander|explor|window/.test(a)) return 'mainStroll';
+    return 'townPlaza';
+  }
   return base;
 }
 

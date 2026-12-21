@@ -1,6 +1,6 @@
 // Survival instincts shared by the brain (Node) and the viewer (browser).
 // These are enforced in code: the AI cannot talk him into a blizzard.
-export const LOCATIONS = ['home', 'library', 'workbench', 'garden', 'park', 'shops'];
+export const LOCATIONS = ['home', 'library', 'workbench', 'garden', 'park', 'shops', 'town'];
 export const INDOORS = ['home', 'library', 'workbench'];
 const KEEPS_HIM_IN = ['blizzard', 'extreme cold', 'thunderstorm', 'freezing rain', 'violent wind', 'wildfire smoke'];
 
@@ -17,7 +17,7 @@ export function allowedLocations(weather, time, energy) {
   if (danger.length) return { allowed: [...INDOORS], reason: danger.join(' and ') };
   if (night) return { allowed: [...INDOORS], reason: 'dark outside' };
   if (weather?.alerts?.includes('extreme heat')) return { allowed: [...INDOORS, 'garden'], reason: 'extreme heat' };
-  if (weather?.sky === 'rain') return { allowed: [...INDOORS, 'garden', 'shops'], reason: 'rain' };
+  if (weather?.sky === 'rain') return { allowed: [...INDOORS, 'garden', 'shops', 'town'], reason: 'rain' };
   return { allowed: [...LOCATIONS], reason: null };
 }
 

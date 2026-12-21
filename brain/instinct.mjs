@@ -30,6 +30,12 @@ const MOMENTS = {
     ['reading the signs', 'Timber and Tack. Seed and Soil. Ink and Paper. Poetry, all of it.', 'Three shops. Three whole shops.'],
     ['counting his coins', 'I have counted my coins twice. The total refuses to grow. Rude.', 'Coins. Mine. For now.'],
   ],
+  town: [
+    ['strolling Main Street', 'Frostford has a whole street. I have walked it twice. It is still there.', 'A town! With buildings! Plural!'],
+    ['watching the fountain', 'The fountain throws water up and catches it. Show-off. I respect it.', 'Splish. Splash. Poetry.'],
+    ['reading the cinema marquee', 'The marquee promises a film. The film is not about me. Yet.', 'Tonight! A picture! Probably!'],
+    ['listening for the clock bell', 'The clock tower tells the time by hitting it. Efficient.', 'Ding. That is the whole announcement.'],
+  ],
 };
 
 const TOPICS = ['Northern lights', 'Prairie crocus', 'Clockwork', 'Red River of the North', 'Snowflake', 'Octopus', 'Candle', 'Honey bee', 'Moon', 'Cheese', 'Wind chill', 'Gear', 'Mycorrhiza', 'Black-capped chickadee', 'Origami'];

@@ -7,12 +7,12 @@ import { objectForFindName } from '../site/js/findObject.js';
 import { GOODS, SHOPS, STRUCTURE_NEEDS, creationNeeds, outstandingNeeds, consumeNeeds, applyShop, deliverParcel, sellableFinds, sellableCrafts, suppliesText, needsText, catalogText } from '../site/js/shopData.js';
 import { instinct } from './instinct.mjs';
 
-const OUTDOORS = ['garden', 'park', 'shops'];
+const OUTDOORS = ['garden', 'park', 'shops', 'town'];
 
 // How many half hours in a row he may stay. With nice weather he is pulled outside;
 // when the weather keeps him in, reading or building can run long, but never all day.
-export const MAX_STAY = { library: 2, home: 3, garden: 4, park: 4, workbench: 5, shops: 2 };
-export const INDOOR_MAX_STAY = { library: 8, home: 4, workbench: 8, shops: 2 };
+export const MAX_STAY = { library: 2, home: 3, garden: 4, park: 4, workbench: 5, shops: 2, town: 3 };
+export const INDOOR_MAX_STAY = { library: 8, home: 4, workbench: 8, shops: 2, town: 3 };
 export const maxStay = (place, canGoOut) => (canGoOut ? MAX_STAY[place] : INDOOR_MAX_STAY[place]) ?? 2;
 
 export function currentStay(journal) {
@@ -237,7 +237,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     `Treasures from outside not yet used in anything: ${unused.map((f) => f.name).join(', ') || 'none'}.`,
     unused.length >= 3 && !project ? `SPARK: your treasures are starting to give you an idea. At the workbench you can now make something real from 2-4 of them: a useful or lovely thing for your home or garden, built from their materials. List their names in "inspiredBy".` : '',
     !unused.length || unused.length < 3 ? 'You cannot begin a new creation until you have collected at least 3 unused treasures. Go outside, explore, and pick things up.' : '',
-    `Ideas by place: workbench = begin a new creation or finish your unfinished one; garden = plant, water, dig, find things (outdoor planting only in the growing season); park = walk the trail, cross the little bridge, sit on the bench by the pond, and ALWAYS pick up something interesting ("find"), also in the garden; home = tidy, look out the window, water the windowsill pots, sketch in your sketchbook if you have one; library = learn something new, but not every time; shops = browse the windows, buy supplies your building needs, sell a surplus treasure or a finished creation, or treat yourself to a hobby purchase.`,
+    `Ideas by place: workbench = begin a new creation or finish your unfinished one; garden = plant, water, dig, find things (outdoor planting only in the growing season); park = walk the trail, cross the little bridge, sit on the bench by the pond, and ALWAYS pick up something interesting ("find"), also in the garden; home = tidy, look out the window, water the windowsill pots, sketch in your sketchbook if you have one; library = learn something new, but not every time; shops = browse the windows, buy supplies your building needs, sell a surplus treasure or a finished creation, or treat yourself to a hobby purchase; town = walk down the road to Frostford, the little town east of the shops: stroll Main Street, peer in the café and bakery windows, read the cinema marquee, sit by the fountain in the plaza, listen for the clock tower bell, post a letter at the post office. Town is for wandering and looking, not for buying supplies.`,
   ].filter(Boolean);
   if (book) lines.push(`The library book you have open, about "${book.title}":\n<book>\n${book.extract}\n</book>`);
   lines.push(`

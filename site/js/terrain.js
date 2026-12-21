@@ -3,8 +3,12 @@
 // like growth.js and shopData.js.
 
 // how far past the flat a point stands; the flat is a rectangle around the
-// cottage, the park and the shops clearing
-export const hillOut = (x, z) => Math.max(0, x - 33, -52 - x, -z - 22, z - 36);
+// cottage, the park and the shops clearing, joined to the town's flat
+// rectangle east of the park so Main Street runs level
+export const hillOut = (x, z) => Math.min(
+  Math.max(0, x - 33, -52 - x, -z - 22, z - 36),
+  Math.max(0, x - 134, 12 - x, 10 - z, z - 64),
+);
 
 // the hills ease in instead of creasing along the flat's straight edges:
 // the slope starts at nothing and builds over the first few units out

@@ -12,6 +12,7 @@ import { makeRenovation } from './renovation.js';
 import { makeGrove } from './grove.js';
 import { buildOutdoors } from './outdoors.js';
 import { buildShops } from './shops.js';
+import { buildTown } from './town.js';
 import { makeSky, winnipegNow } from './sky.js';
 import { makeCreature } from './creature.js';
 import { makeBelongings } from './belongings.js';
@@ -51,7 +52,7 @@ const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 30
 const cam = orbit.createOrbit({ target: { x: 8, y: 1.2, z: -4 }, azimuth: 0, polar: 1, radius: 30 });
 
 const VIEWS = {
-  world: { eye: [11, 14.5, 29], look: [8, 1.2, -4] },
+  world: { eye: [34, 30, 88], look: [28, 0, 10], fit: [95, 42] },
   home: { eye: [-4.6, 3.1, 2.4], look: [-6.7, 1.25, -5.6] },
   examine: { eye: [-7.6, 3.75, -5.9], look: [-7.5, 3.6, -7.6] },
   examineLow: { eye: [-6.2, 3.0, -6.1], look: [-6.4, 2.6, -7.6] },
@@ -59,7 +60,8 @@ const VIEWS = {
   library: { eye: [-29.6, 3.3, 8.6], look: [-30.9, 1.6, -4.2] },
   build: { eye: [-16.4, 3.6, 8.2], look: [-17.0, 1.7, -4.0] },
   woods: { eye: [-25.5, 4.2, 15], look: [-36.5, 2.2, -3.5] },
-  overview: { eye: [-4, 31, 60], look: [-4, 0, -5] },
+  overview: { eye: [30, 54, 112], look: [30, 0, 12], fit: [125, 58] },
+  town: { eye: [26, 15, 58], look: [66, 2, 32], fit: [46, 14] },
   // inside the bench room, south-east of him: the old eye sat west of the
   // partition and watched the bench through its wall. The orbit limits
   // keep the camera in the clear cone whatever the visitor drags.
@@ -86,6 +88,7 @@ const MOOD = {
   garden: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
   park: { exposure: 0.92, sun: 1.35, env: 0.07, fill: 0.45 },
   shops: { exposure: 0.95, sun: 1.15, env: 0.15, fill: 0.7 },
+  town: { exposure: 0.96, sun: 1.1, env: 0.16, fill: 0.8 },
 };
 
 const anim = { flames: [], lamps: [], night: [], panes: [], updates: [] };
@@ -96,6 +99,7 @@ buildHouse(scene, anim, snowables);
 buildPublicLibrary(scene, anim, snowables);
 buildOutdoors(scene, { quality, uniforms, snowables, anim });
 buildShops(scene, snowables, anim);
+buildTown(scene, anim);
 const sky = makeSky(scene, renderer, snowables, quality);
 const creature = makeCreature();
 scene.add(creature.root);
@@ -243,6 +247,7 @@ const GROUPS = {
   garden: ['garden', 'gardenMid', 'gardenFront'],
   park: ['park', 'parkGate', 'parkPath'],
   shops: ['plaza', 'hardwareWindow', 'hardwareCounter', 'gardenWindow', 'gardenCounter', 'bookWindow', 'bookCounter'],
+  town: ['townGate', 'mainStroll', 'cafeWindow', 'bakeryWindow', 'cinemaFront', 'townFountain', 'townBench', 'clockTower', 'postOffice', 'mainStroll2', 'townPlaza'],
 };
 
 function buildThoughts() {
