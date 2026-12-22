@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-22T06:25:16.419Z",
- "lastDecisionAt": "2026-12-22T06:25:16.419Z",
- "ticks": 402,
+ "updatedAt": "2026-12-22T07:10:19.469Z",
+ "lastDecisionAt": "2026-12-22T07:10:19.469Z",
+ "ticks": 403,
  "name": "Noodle",
- "energy": 70,
+ "energy": 79,
  "weather": {
   "temp": -4.3,
   "feels": -9.1,
@@ -21,7 +21,7 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -9°C), wind 14 km/h",
   "seedSnowpack": 0.0304,
-  "fetchedAt": "2026-12-22T07:00:14.162Z",
+  "fetchedAt": "2026-12-22T07:10:20.371Z",
   "stale": false
  },
  "now": {
@@ -4612,6 +4612,14 @@
   {
    "at": "2026-12-22T06:25:16.419Z",
    "clock": "2026-12-22 01:25",
+   "location": "home",
+   "text": "zzz... five more winters...",
+   "weather": "cloudy, -4°C (feels -9°C), wind 14 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-22T07:10:19.469Z",
+   "clock": "2026-12-22 02:10",
    "location": "home",
    "text": "zzz... five more winters...",
    "weather": "cloudy, -4°C (feels -9°C), wind 14 km/h",
