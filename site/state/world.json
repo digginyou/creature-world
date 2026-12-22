@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-22T17:20:41.808Z",
- "lastDecisionAt": "2026-12-22T17:20:41.808Z",
- "ticks": 416,
+ "updatedAt": "2026-12-22T18:05:47.151Z",
+ "lastDecisionAt": "2026-12-22T18:05:47.151Z",
+ "ticks": 417,
  "name": "Noodle",
- "energy": 73,
+ "energy": 70,
  "weather": {
   "temp": -0.9,
   "feels": -4.8,
@@ -21,18 +21,22 @@
   "alerts": [],
   "summary": "cloudy, -1°C (feels -5°C), wind 9 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-22T18:00:20.202Z",
+  "fetchedAt": "2026-12-22T18:05:47.907Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "building a wooden shelf",
-  "thought": "I am standing perfectly still at my workbench, a stationary specimen in a room of shifting light. My long fingers hover over the cedar, monitoring the atmospheric patience of wood. It is essentially a documentary about a very slow creature.",
-  "say": "Observe as I attach this shelf, doing absolutely nothing of note in real-time.",
-  "mood": "observant",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buying building plank",
+  "thought": "I arrived at Timber and Tack to purchase a timber plank, only to find the storefront is missing entirely and replaced by a large glass screen showing moving pictures of a very intense man in a suit questioning a chair. The architecture is getting cheeky.",
+  "say": "Excuse me, officer, why is the lumber aisle starring Robert Pattinson?",
+  "mood": "suspicious",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  }
  },
- "nextCuriosity": "how long wood takes to acclimate",
+ "nextCuriosity": "Independent crime thrillers",
  "books": [
   {
    "id": "book-2",
@@ -1576,14 +1580,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-09T23:37:13.012Z",
-   "clock": "2026-12-09 18:37",
-   "location": "home",
-   "text": "I am standing completely still in my home. The floorboards love me. The provinces of Canada are weeping because they cannot abduct my porcelain ankles. Immobility is my greatest triumph.",
-   "weather": "cloudy, 3°C (feels -1°C), wind 15 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-10T02:07:17.086Z",
    "clock": "2026-12-09 21:07",
@@ -4809,6 +4805,14 @@
    "text": "I am standing perfectly still at my workbench, a stationary specimen in a room of shifting light. My long fingers hover over the cedar, monitoring the atmospheric patience of wood. It is essentially a documentary about a very slow creature.",
    "weather": "cloudy, -1°C (feels -5°C), wind 7 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-22T18:05:47.151Z",
+   "clock": "2026-12-22 13:05",
+   "location": "shops",
+   "text": "I arrived at Timber and Tack to purchase a timber plank, only to find the storefront is missing entirely and replaced by a large glass screen showing moving pictures of a very intense man in a suit questioning a chair. The architecture is getting cheeky.",
+   "weather": "cloudy, -1°C (feels -5°C), wind 9 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and cedar shavings. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of pine harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -5291,7 +5295,7 @@
   17
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 2,
+ "coins": 0,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -5461,17 +5465,28 @@
    "shop": "hardware",
    "at": "2026-12-22T11:05:50.200Z",
    "clock": "2026-12-22 06:05"
+  },
+  {
+   "kind": "buy",
+   "item": "plank",
+   "name": "a plank",
+   "coins": 2,
+   "shop": "hardware",
+   "at": "2026-12-22T18:05:47.151Z",
+   "clock": "2026-12-22 13:05"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "plank"
+  ],
+  "at": "2026-12-22T18:05:47.151Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "The saw is giving me severe attitude.",
-  "Wood glue solves almost everything.",
-  "Don't touch my calculations, they are currently vibrating.",
   "I am busy negotiating with a stubborn hinge.",
   "My joints are stiffer than this pine plank.",
   "Please do not fold my fingers; they are prone to snapping.",
@@ -5482,7 +5497,10 @@
   "Dust has no business here.",
   "I am currently a very long, very porcelain static unit.",
   "Please do not startle me; I am mid-measurement.",
-  "My elbows have forgotten where they are."
+  "My elbows have forgotten where they are.",
+  "Do not look at my long fingers.",
+  "I suspect the floorboards are plotting a coup.",
+  "My porcelain dome is rated for indoor use only."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
