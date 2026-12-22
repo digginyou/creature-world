@@ -191,8 +191,8 @@ function tree(x, z, s = 1) {
   if (r() < 0.5) {
     put(solid, new THREE.ConeGeometry(0.85 * s, 2.4 * s, 7), pick([0x3f6b4a, 0x4a7a52, 0x375f42]), x, 2.1 * s, z);
     put(solid, new THREE.ConeGeometry(0.6 * s, 1.7 * s, 7), pick([0x4a7a52, 0x54855a]), x, 3.1 * s, z);
-    put(caps, new THREE.ConeGeometry(0.62 * s, 1.5 * s, 7), SNOW, x, 2.75 * s, z);
-    put(caps, new THREE.ConeGeometry(0.42 * s, 1.15 * s, 7), SNOW, x, 3.55 * s, z);
+    put(caps, new THREE.ConeGeometry(0.8 * s, 1.6 * s, 7), SNOW, x, 2.8 * s, z);
+    put(caps, new THREE.ConeGeometry(0.56 * s, 1.25 * s, 7), SNOW, x, 3.6 * s, z);
   } else {
     ball(solid, 0.95 * s, pick([0x5a8a4e, 0x6a9a52, 0x4f7d46]), x, 2.0 * s, z, 7);
     ball(solid, 0.65 * s, pick([0x6a9a52, 0x7aa85e]), x + 0.4 * s, 2.6 * s, z + 0.2 * s, 6);
@@ -250,17 +250,18 @@ function bladeTexture(text, mirrored = false) {
     // the back face is painted as a mirror image, so it reads
     // correctly (arrow still at the tip) from the other side
     if (mirrored) { g.translate(640, 0); g.scale(-1, 1); }
-    g.fillStyle = '#f3e6cc';
+    g.fillStyle = '#2e2419';
     g.fillRect(0, 0, 640, 96);
-    g.strokeStyle = '#2e2419';
+    g.strokeStyle = '#ffbe66';
     g.lineWidth = 6;
     g.strokeRect(5, 5, 630, 86);
-    g.fillStyle = '#2e2419';
-    g.font = '700 46px Georgia, serif';
+    g.fillStyle = '#f7ecd2';
+    g.font = '700 50px Georgia, serif';
     g.textAlign = 'left';
     g.textBaseline = 'middle';
     g.fillText(text, 26, 52, 470);
-    // arrow shaft and head at the tip end
+    // arrow shaft and head at the tip end, amber so it reads in fog
+    g.fillStyle = '#ffbe66';
     g.fillRect(512, 42, 62, 12);
     g.beginPath();
     g.moveTo(574, 22); g.lineTo(622, 48); g.lineTo(574, 74); g.closePath();
@@ -326,7 +327,7 @@ export function buildTown(scene, anim) {
     box(solid, 4.8, 0.5, 4.8, 0x8d8578, tx, 13.2, tz);
     box(caps, 4.9, 0.16, 4.9, SNOW, tx, 13.53, tz);
     put(solid, new THREE.ConeGeometry(3.1, 3.4, 4), 0x54606e, tx, 15.1, tz, Math.PI / 4);
-    put(caps, new THREE.ConeGeometry(1.7, 1.9, 4), SNOW, tx, 15.85, tz, Math.PI / 4);
+    put(caps, new THREE.ConeGeometry(2.2, 2.4, 4), SNOW, tx, 15.75, tz, Math.PI / 4); // snow on the spire
     ball(solid, 0.28, 0xffbe66, tx, 17.1, tz, 8);
     box(solid, 1.6, 2.2, 0.1, 0x2c3844, tx, 11.4, tz + 2.12); // bell opening
     const clockTex = canvasTexture(128, 128, (g) => {
@@ -470,33 +471,36 @@ export function buildTown(scene, anim) {
   // place and point the way to it, from the gate, the bakery corner,
   // the plaza and the east end)
   for (const post of SIGNPOSTS) {
-    cyl(solid, 0.07, 0.1, 3.3, 0x4a3826, post.x, 1.65, post.z, 7);
-    ball(solid, 0.13, 0xffbe66, post.x, 3.42, post.z, 8);
+    cyl(solid, 0.08, 0.11, 3.9, 0x4a3826, post.x, 1.95, post.z, 7);
+    ball(solid, 0.14, 0xffbe66, post.x, 4.02, post.z, 8);
     const finialCap = new THREE.SphereGeometry(0.12, 7, 5); finialCap.scale(1, 0.45, 1);
-    put(caps, finialCap, SNOW, post.x, 3.53, post.z);
+    put(caps, finialCap, SNOW, post.x, 4.13, post.z);
     post.blades.forEach((blade, i) => {
       const len = Math.hypot(blade.dir[0], blade.dir[1]) || 1;
       const dx = blade.dir[0] / len; const dz = blade.dir[1] / len;
       const ry = -Math.atan2(dz, dx);
-      const y = 2.95 - i * 0.52;
+      const y = 3.5 - i * 0.64;
       // the pointed board itself
       const shape = new THREE.Shape();
-      shape.moveTo(0, -0.21); shape.lineTo(2.25, -0.21); shape.lineTo(2.85, 0);
-      shape.lineTo(2.25, 0.21); shape.lineTo(0, 0.21); shape.closePath();
+      shape.moveTo(0, -0.27); shape.lineTo(2.8, -0.27); shape.lineTo(3.55, 0);
+      shape.lineTo(2.8, 0.27); shape.lineTo(0, 0.27); shape.closePath();
       const board = new THREE.ExtrudeGeometry(shape, { depth: 0.07, bevelEnabled: false });
       board.translate(0, 0, -0.035);
-      put(solid, board, 0xf3e6cc, post.x, y, post.z, ry);
+      put(solid, board, 0x2e2419, post.x, y, post.z, ry);
       // snow along the blade's top edge
-      const cxp = post.x + dx * 1.25; const czp = post.z + dz * 1.25;
-      box(caps, 2.3, 0.09, 0.13, SNOW, cxp, y + 0.24, czp, ry);
+      const cxp = post.x + dx * 1.55; const czp = post.z + dz * 1.55;
+      box(caps, 2.9, 0.1, 0.14, SNOW, cxp, y + 0.3, czp, ry);
       // lettered faces, both sides
       for (const sideSign of [1, -1]) {
+        const tex = bladeTexture(blade.text, sideSign < 0);
         const mesh = new THREE.Mesh(
-          new THREE.PlaneGeometry(2.6, 0.39),
-          new THREE.MeshStandardMaterial({ map: bladeTexture(blade.text, sideSign < 0), roughness: 0.8 }),
+          new THREE.PlaneGeometry(3.3, 0.5),
+          // a whisper of emissive from the same texture keeps the
+          // letters readable in fog and at dusk, like a lit sign
+          new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.38, roughness: 0.8 }),
         );
         const px = -dz * sideSign; const pz = dx * sideSign; // blade normal
-        mesh.position.set(post.x + dx * 1.32 + px * 0.045, y, post.z + dz * 1.32 + pz * 0.045);
+        mesh.position.set(post.x + dx * 1.66 + px * 0.045, y, post.z + dz * 1.66 + pz * 0.045);
         mesh.rotation.y = sideSign > 0 ? ry : ry + Math.PI;
         scene.add(mesh);
       }

@@ -604,8 +604,8 @@ refresh();
 await load();
 if (walker.target) {
   walker.teleport(mainSpot());
-  flyTo(params.get('view') && VIEWS[params.get('view')] ? params.get('view') : spotView(), true);
   following = !params.get('view');
+  flyTo(params.get('view') && VIEWS[params.get('view')] ? params.get('view') : spotView(), true);
 }
 if (PREVIEWS[params.get('preview')]) { preview = params.get('preview'); refresh(); walker.teleport(mainSpot()); }
 setInterval(load, 20_000);
