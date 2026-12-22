@@ -124,12 +124,12 @@ function building(cx, cz, w, d, floors, face, { shop = false, sign = null, roofT
     // snow on both slopes
     const slope = Math.atan2(rise, (d + 0.5) / 2);
     const panelLen = Math.hypot(rise, (d + 0.5) / 2);
-    box(caps, w + 0.3, 0.09, panelLen, 0xf1f4fa, cx, h + rise / 2 + 0.03, cz + (d + 0.5) / 4, 0, slope, 0);
-    box(caps, w + 0.3, 0.09, panelLen, 0xf1f4fa, cx, h + rise / 2 + 0.03, cz - (d + 0.5) / 4, 0, -slope, 0);
+    box(caps, w + 0.3, 0.17, panelLen, 0xf1f4fa, cx, h + rise / 2 + 0.03, cz + (d + 0.5) / 4, 0, slope, 0);
+    box(caps, w + 0.3, 0.17, panelLen, 0xf1f4fa, cx, h + rise / 2 + 0.03, cz - (d + 0.5) / 4, 0, -slope, 0);
     if (r() < 0.6) box(solid, 0.5, 1.1, 0.5, 0x9a6a58, cx + between(-w / 4, w / 4), h + rise * 0.7, cz);
   } else {
     box(solid, w + 0.3, 0.32, d + 0.3, roofHex, cx, h + 0.16, cz);
-    box(caps, w + 0.2, 0.1, d + 0.2, 0xf1f4fa, cx, h + 0.36, cz);
+    box(caps, w + 0.2, 0.18, d + 0.2, 0xf1f4fa, cx, h + 0.4, cz);
     if (r() < 0.5) box(solid, between(0.8, 1.6), 0.5, between(0.8, 1.4), 0x9aa0a3, cx + between(-w / 4, w / 4), h + 0.55, cz + between(-d / 4, d / 4));
   }
   // door, shopfront and windows, placed along whichever wall fronts the street
@@ -416,7 +416,7 @@ export function buildTown(scene, anim) {
 
   const capMesh = new THREE.Mesh(
     mergeAll(caps),
-    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }),
+    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, emissive: 0x232c3a }),
   );
   capMesh.visible = false;
   scene.add(capMesh);
@@ -434,7 +434,7 @@ export function buildTown(scene, anim) {
   anim.updates.push((t, dt, weather) => {
     const sky = weather?.sky ?? 'clear';
     const blizzard = sky === 'blizzard';
-    const snow = Math.min(1, (weather?.snowDepth ?? 0) * 3.5 + (blizzard ? 0.35 : 0));
+    const snow = Math.min(1, (weather?.snowDepth ?? 0) / 0.07 + (blizzard ? 0.35 : 0));
     capMesh.visible = snow > 0.03;
     const wetTarget = (sky === 'rain' || sky === 'storm') ? 1 : 0;
     wet += (wetTarget - wet) * Math.min(1, dt * 0.5);
@@ -443,7 +443,7 @@ export function buildTown(scene, anim) {
       paintedSnow = snow;
       paintedWet = wet;
       const arr = roadColors.array;
-      const snowMix = snow * 0.8;
+      const snowMix = snow * 0.85;
       const wetMix = wet * (1 - snow) * 0.45;
       for (let i = 0; i < arr.length; i += 3) {
         for (let c = 0; c < 3; c += 1) {
