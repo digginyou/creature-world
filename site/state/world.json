@@ -1,38 +1,38 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-22T18:55:30.041Z",
- "lastDecisionAt": "2026-12-22T18:55:30.041Z",
- "ticks": 418,
+ "updatedAt": "2026-12-22T19:45:18.065Z",
+ "lastDecisionAt": "2026-12-22T19:45:18.065Z",
+ "ticks": 419,
  "name": "Noodle",
- "energy": 67,
+ "energy": 64,
  "weather": {
-  "temp": -1.6,
-  "feels": -5.5,
-  "wind": 7.2,
+  "temp": -1.2,
+  "feels": -5.1,
+  "wind": 7.3,
   "gust": 15.5,
-  "visibility": 15300,
+  "visibility": 16700,
   "snowDepth": 0.032,
   "snowfall": 0,
-  "code": 2,
+  "code": 3,
   "aqi": 51,
-  "cloud": 77,
+  "cloud": 91,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -2°C (feels -5°C), wind 7 km/h",
+  "summary": "cloudy, -1°C (feels -5°C), wind 7 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-22T19:30:20.053Z",
+  "fetchedAt": "2026-12-22T19:45:18.702Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "unpacks shop parcel",
-  "thought": "Did you know film cameras contain tiny actors trapped behind glass who panic whenever you open the back? I learned this from an encyclopedia and now I refuse to blink.",
-  "say": "My parcel has arrived, and it is behaving suspiciously rectangular.",
-  "mood": "inquisitive",
+  "location": "park",
+  "activity": "arguing with a tree",
+  "thought": "The local birch tree has been casting shade with an appalling lack of tact. I stood by the pond and lectured its bark on etiquette.",
+  "say": "Your angles are entirely improper, madam!",
+  "mood": "indignant",
   "source": "gemini"
  },
- "nextCuriosity": "Celluloid film psychology",
+ "nextCuriosity": "bark elasticity",
  "books": [
   {
    "id": "book-2",
@@ -1572,18 +1572,18 @@
    "kind": "pinecone",
    "color": "#634735",
    "note": "Dropped directly in my path, possibly as an insult from the canopy."
+  },
+  {
+   "id": "find-420",
+   "at": "2026-12-22T19:45:18.065Z",
+   "name": "a stubborn birch twig",
+   "kind": "stick",
+   "color": "#e0e0e0",
+   "note": "A twig that refused to snap when interrogated."
   }
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-10T02:37:16.683Z",
-   "clock": "2026-12-09 21:37",
-   "location": "park",
-   "text": "The bridge is covered in treacherous ice. I test each step with extreme theatricality so gravity understands slipping would be a breach of contract.",
-   "weather": "clear, 2°C (feels -3°C), wind 15 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-10T04:07:26.927Z",
    "clock": "2026-12-09 23:07",
@@ -4809,6 +4809,14 @@
    "text": "Did you know film cameras contain tiny actors trapped behind glass who panic whenever you open the back? I learned this from an encyclopedia and now I refuse to blink.",
    "weather": "cloudy, -1°C (feels -5°C), wind 8 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-22T19:45:18.065Z",
+   "clock": "2026-12-22 14:45",
+   "location": "park",
+   "text": "The local birch tree has been casting shade with an appalling lack of tact. I stood by the pond and lectured its bark on etiquette.",
+   "weather": "cloudy, -1°C (feels -5°C), wind 7 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and cedar shavings. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of pine harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -4821,9 +4829,13 @@
   "planDate": "2026-12-13",
   "note": "Glued a cedar shim into the door jamb to stop it from brooding."
  },
- "wood": 6.5,
+ "wood": 36.5,
  "forest": {
   "slots": {
+   "0": {
+    "felledAt": "2026-12-22T19:45:18.065Z",
+    "plantedAt": "2026-12-22T19:45:18.065Z"
+   },
    "4": {
     "felledAt": "2026-12-14T11:05:14.155Z",
     "plantedAt": "2026-12-14T11:05:14.155Z"
@@ -4837,7 +4849,7 @@
     "plantedAt": "2026-12-18T11:15:16.014Z"
    }
   },
-  "felled": 3
+  "felled": 4
  },
  "projects": [
   {
@@ -4883,14 +4895,15 @@
    "name": "feed the neighborhood",
    "why": "A bird feeder allows me to negotiate avian alliances through tactical bribery.",
    "builds": "feeder",
-   "progress": 26,
+   "progress": 29,
    "startedAt": "2026-12-19T13:25:49.089Z",
    "needs": {
     "plank": 1,
     "string": 1
    },
    "got": {
-    "string": 1
+    "string": 1,
+    "plank": 1
    },
    "note": "Drafted a schematic for the seed tray floor using my remaining plank."
   },
@@ -4986,6 +4999,11 @@
    "at": "2026-12-19T15:00:18.656Z",
    "clock": "2026-12-19 10:00",
    "text": "Renovation: finished \"Laying the foundation and floor of the new kitchen and bathroom\""
+  },
+  {
+   "at": "2026-12-22T19:45:18.065Z",
+   "clock": "2026-12-22 14:45",
+   "text": "Felled a spruce for lumber and planted a seedling in its place (4 so far)"
   }
  ],
  "snowpack": 0.032,
@@ -5297,7 +5315,7 @@
   "screws": 0,
   "paint": 0,
   "string": 0,
-  "plank": 1
+  "plank": 0
  },
  "ledger": [
   {
@@ -5478,9 +5496,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My head is rounder than an artisanal meatball.",
-  "These stitched ears catch every draft in Winnipeg.",
-  "My long fingers do not bend that way.",
   "Porcelain does not retain heat.",
   "Dust has no business here.",
   "I am currently a very long, very porcelain static unit.",
@@ -5491,7 +5506,10 @@
   "My porcelain dome is rated for indoor use only.",
   "Do not test my patience; I have extraordinarily long arms.",
   "My porcelain head requires zero maintenance besides dust removal.",
-  "If a chair falls in the forest, I will measure its angles."
+  "If a chair falls in the forest, I will measure its angles.",
+  "My long fingers do not engage in petty disputes.",
+  "The snow is plotting against my left ankle.",
+  "I prefer my trees with better posture."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
