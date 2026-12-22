@@ -4542,6 +4542,26 @@
    "text": "zzz... the gears are made of cheese...",
    "weather": "cloudy, -5°C (feels -9°C), wind 13 km/h",
    "source": "instinct"
+  },
+  {
+   "at": "2026-12-22T04:05:32.457Z",
+   "clock": "2026-12-21 23:05",
+   "location": "home",
+   "activity": "Reading his mail",
+   "thought": "Free stopped by and bestowed a tiny rubber hood upon my foyer, which I am currently considering wearing as a very waterproof hat for my left ear.",
+   "text": "Free stopped by and bestowed a tiny rubber hood upon my foyer, which I am currently considering wearing as a very waterproof hat for my left ear.",
+   "source": "mail",
+   "weather": "cloudy, -5°C (feels -9°C), wind 13 km/h"
+  },
+  {
+   "at": "2026-12-22T04:05:32.457Z",
+   "clock": "2026-12-21 23:05",
+   "location": "home",
+   "activity": "Reading his mail",
+   "thought": "Free returned today to perform some administrative maintenance on our correspondence, which resulted in me owning a very stretchy, very confusing piece of equipment.",
+   "text": "Free returned today to perform some administrative maintenance on our correspondence, which resulted in me owning a very stretchy, very confusing piece of equipment.",
+   "source": "mail",
+   "weather": "cloudy, -5°C (feels -9°C), wind 13 km/h"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and cedar shavings. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of pine harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -4758,6 +4778,16 @@
    "items": [
     "a simple question"
    ]
+  },
+  {
+   "name": "Free",
+   "firstAt": "2026-12-22T04:05:32.457Z",
+   "lastAt": "2026-12-22T04:05:32.457Z",
+   "visits": 2,
+   "items": [
+    "Comdom",
+    "Condom"
+   ]
   }
  ],
  "guestbook": [
@@ -4856,6 +4886,22 @@
    "reply": "Welcome back, a visitor! I will have you know that Greg the dust mote was a listener of exquisite patience, though I must concede he was tragically prone to disappearing whenever I sneezed.",
    "at": "2026-12-21T00:05:16.962Z",
    "issue": 12
+  },
+  {
+   "name": "Free",
+   "message": "Have this.",
+   "item": "Comdom",
+   "reply": "Thank you so much, Free, for this remarkably tubular little rubber cape, though I fear my porcelain hips are far too rigid for such dramatic costuming!",
+   "at": "2026-12-22T04:05:32.457Z",
+   "issue": 13
+  },
+  {
+   "name": "Free",
+   "message": "Correction to my previous gifts spelling mistake.",
+   "item": "Condom",
+   "reply": "Welcome back, Free, and thank you for this precise bit of stationery; I must say, it is quite the aerodynamic little raincoat for a creature of my fragile composition.",
+   "at": "2026-12-22T04:05:32.457Z",
+   "issue": 14
   }
  ],
  "gifts": [
@@ -4903,6 +4949,24 @@
    "from": "a visitor",
    "at": "2026-12-14T07:05:16.277Z",
    "note": "Certified useless for anything except extreme comfort."
+  },
+  {
+   "id": "gift-13",
+   "name": "Comdom",
+   "kind": "gift",
+   "color": "#d97b2f",
+   "from": "Free",
+   "at": "2026-12-22T04:05:32.457Z",
+   "note": "A tiny rubber cape for very microscopic adventures."
+  },
+  {
+   "id": "gift-14",
+   "name": "Condom",
+   "kind": "gift",
+   "color": "#d98aa6",
+   "from": "Free",
+   "at": "2026-12-22T04:05:32.457Z",
+   "note": "A very sturdy, albeit slightly mysterious, raincoat for a rainy Winnipeg day."
   }
  ],
  "processedMail": [
@@ -4917,7 +4981,9 @@
   9,
   10,
   11,
-  12
+  12,
+  13,
+  14
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
  "coins": 4,
