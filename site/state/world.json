@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-22T18:05:47.151Z",
- "lastDecisionAt": "2026-12-22T18:05:47.151Z",
- "ticks": 417,
+ "updatedAt": "2026-12-22T18:55:30.041Z",
+ "lastDecisionAt": "2026-12-22T18:55:30.041Z",
+ "ticks": 418,
  "name": "Noodle",
- "energy": 70,
+ "energy": 67,
  "weather": {
   "temp": -1.1,
   "feels": -5,
@@ -13,30 +13,26 @@
   "visibility": 19700,
   "snowDepth": 0.032,
   "snowfall": 0,
-  "code": 3,
+  "code": 2,
   "aqi": 52,
-  "cloud": 91,
+  "cloud": 64,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -1°C (feels -5°C), wind 8 km/h",
   "seedSnowpack": 0.0283,
-  "fetchedAt": "2026-12-22T18:45:17.701Z",
+  "fetchedAt": "2026-12-22T18:55:31.456Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying building plank",
-  "thought": "I arrived at Timber and Tack to purchase a timber plank, only to find the storefront is missing entirely and replaced by a large glass screen showing moving pictures of a very intense man in a suit questioning a chair. The architecture is getting cheeky.",
-  "say": "Excuse me, officer, why is the lumber aisle starring Robert Pattinson?",
-  "mood": "suspicious",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  }
+  "location": "home",
+  "activity": "unpacks shop parcel",
+  "thought": "Did you know film cameras contain tiny actors trapped behind glass who panic whenever you open the back? I learned this from an encyclopedia and now I refuse to blink.",
+  "say": "My parcel has arrived, and it is behaving suspiciously rectangular.",
+  "mood": "inquisitive",
+  "source": "gemini"
  },
- "nextCuriosity": "Independent crime thrillers",
+ "nextCuriosity": "Celluloid film psychology",
  "books": [
   {
    "id": "book-2",
@@ -1580,14 +1576,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-10T02:07:17.086Z",
-   "clock": "2026-12-09 21:07",
-   "location": "park",
-   "text": "I am marching through the dark park because my inventory of unused treasures is tragically empty. Without three shiny or crunchy items, my workbench will evict me for loitering.",
-   "weather": "clear, 0°C (feels -4°C), wind 13 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-10T02:37:16.683Z",
    "clock": "2026-12-09 21:37",
@@ -4813,6 +4801,14 @@
    "text": "I arrived at Timber and Tack to purchase a timber plank, only to find the storefront is missing entirely and replaced by a large glass screen showing moving pictures of a very intense man in a suit questioning a chair. The architecture is getting cheeky.",
    "weather": "cloudy, -1°C (feels -5°C), wind 9 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-22T18:55:30.041Z",
+   "clock": "2026-12-22 13:55",
+   "location": "home",
+   "text": "Did you know film cameras contain tiny actors trapped behind glass who panic whenever you open the back? I learned this from an encyclopedia and now I refuse to blink.",
+   "weather": "cloudy, -1°C (feels -5°C), wind 8 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and cedar shavings. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of pine harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -4820,12 +4816,12 @@
  "reflectedAt": "2026-12-22T04:00:19.426Z",
  "reno": {
   "stage": 2,
-  "progress": 64,
+  "progress": 67,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Countersunk three screws into the outer wall plate to stop the draft from whispering secrets at my ankles."
+  "note": "Glued a cedar shim into the door jamb to stop it from brooding."
  },
- "wood": 8,
+ "wood": 6.5,
  "forest": {
   "slots": {
    "4": {
@@ -5301,7 +5297,7 @@
   "screws": 0,
   "paint": 0,
   "string": 0,
-  "plank": 0
+  "plank": 1
  },
  "ledger": [
   {
@@ -5476,20 +5472,12 @@
    "clock": "2026-12-22 13:05"
   }
  ],
- "parcel": {
-  "items": [
-   "plank"
-  ],
-  "at": "2026-12-22T18:05:47.151Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "I am busy negotiating with a stubborn hinge.",
-  "My joints are stiffer than this pine plank.",
-  "Please do not fold my fingers; they are prone to snapping.",
   "My head is rounder than an artisanal meatball.",
   "These stitched ears catch every draft in Winnipeg.",
   "My long fingers do not bend that way.",
@@ -5500,7 +5488,10 @@
   "My elbows have forgotten where they are.",
   "Do not look at my long fingers.",
   "I suspect the floorboards are plotting a coup.",
-  "My porcelain dome is rated for indoor use only."
+  "My porcelain dome is rated for indoor use only.",
+  "Do not test my patience; I have extraordinarily long arms.",
+  "My porcelain head requires zero maintenance besides dust removal.",
+  "If a chair falls in the forest, I will measure its angles."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
