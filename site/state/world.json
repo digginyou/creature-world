@@ -6,10 +6,10 @@
  "name": "Noodle",
  "energy": 43,
  "weather": {
-  "temp": -4.7,
-  "feels": -9.4,
-  "wind": 12.6,
-  "gust": 34.6,
+  "temp": -4.6,
+  "feels": -9.3,
+  "wind": 12.3,
+  "gust": 33.8,
   "visibility": 14000,
   "snowDepth": 0.032,
   "snowfall": 0,
@@ -19,9 +19,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -9°C), wind 13 km/h",
+  "summary": "cloudy, -5°C (feels -9°C), wind 12 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-22T04:00:20.011Z",
+  "fetchedAt": "2026-12-22T04:15:28.087Z",
   "stale": false
  },
  "now": {
@@ -4562,6 +4562,16 @@
    "text": "Free returned today to perform some administrative maintenance on our correspondence, which resulted in me owning a very stretchy, very confusing piece of equipment.",
    "source": "mail",
    "weather": "cloudy, -5°C (feels -9°C), wind 13 km/h"
+  },
+  {
+   "at": "2026-12-22T04:15:26.777Z",
+   "clock": "2026-12-21 23:15",
+   "location": "home",
+   "activity": "Reading his mail",
+   "thought": "A visitor returned today with a latex surprise that defies my understanding of geometry. I am currently wearing it like an oversized sleeping bag, though I feel like a very small sausage in a very large casing.",
+   "text": "A visitor returned today with a latex surprise that defies my understanding of geometry. I am currently wearing it like an oversized sleeping bag, though I feel like a very small sausage in a very large casing.",
+   "source": "mail",
+   "weather": "cloudy, -5°C (feels -9°C), wind 13 km/h"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and cedar shavings. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of pine harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -4764,10 +4774,11 @@
   {
    "name": "a visitor",
    "firstAt": "2026-12-14T06:25:12.557Z",
-   "lastAt": "2026-12-21T00:05:16.962Z",
-   "visits": 6,
+   "lastAt": "2026-12-22T04:15:26.777Z",
+   "visits": 7,
    "items": [
-    "Tiny ottoman for Button’s left heel"
+    "Tiny ottoman for Button’s left heel",
+    "Condom"
    ]
   },
   {
@@ -4902,6 +4913,14 @@
    "reply": "Welcome back, Free, and thank you for this precise bit of stationery; I must say, it is quite the aerodynamic little raincoat for a creature of my fragile composition.",
    "at": "2026-12-22T04:05:32.457Z",
    "issue": 14
+  },
+  {
+   "name": "a visitor",
+   "message": "Have this. Do with it as you please.",
+   "item": "Condom",
+   "reply": "Welcome back, a visitor, and thank you for this incredibly stretchy, scentless balloon that seems quite determined to roll off my shelf! I shall keep it as a sturdy, albeit slightly suspicious, hammock for when I need to nap away from the drafty window.",
+   "at": "2026-12-22T04:15:26.777Z",
+   "issue": 15
   }
  ],
  "gifts": [
@@ -4967,6 +4986,15 @@
    "from": "Free",
    "at": "2026-12-22T04:05:32.457Z",
    "note": "A very sturdy, albeit slightly mysterious, raincoat for a rainy Winnipeg day."
+  },
+  {
+   "id": "gift-15",
+   "name": "Condom",
+   "kind": "gift",
+   "color": "#3f6a9a",
+   "from": "a visitor",
+   "at": "2026-12-22T04:15:26.777Z",
+   "note": "A highly elastic sleeping bag for the discerning porcelain resident."
   }
  ],
  "processedMail": [
@@ -4983,7 +5011,8 @@
   11,
   12,
   13,
-  14
+  14,
+  15
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
  "coins": 4,
