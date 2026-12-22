@@ -1,17 +1,17 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-22T00:35:56.133Z",
- "lastDecisionAt": "2026-12-22T00:35:56.133Z",
- "ticks": 394,
+ "updatedAt": "2026-12-22T01:25:33.975Z",
+ "lastDecisionAt": "2026-12-22T01:25:33.975Z",
+ "ticks": 395,
  "name": "Noodle",
- "energy": 46,
+ "energy": 43,
  "weather": {
   "temp": -5.8,
   "feels": -11.2,
   "wind": 15.9,
   "gust": 37.1,
   "visibility": 1900,
-  "snowDepth": 0.0318,
+  "snowDepth": 0.0319,
   "snowfall": 0.07,
   "code": 73,
   "aqi": 56,
@@ -21,18 +21,18 @@
   "alerts": [],
   "summary": "snowing, -6°C (feels -11°C), wind 16 km/h",
   "seedSnowpack": 0.0284,
-  "fetchedAt": "2026-12-22T01:20:17.225Z",
+  "fetchedAt": "2026-12-22T01:25:34.894Z",
   "stale": false
  },
  "now": {
   "location": "library",
-  "activity": "investigating rock fractures",
-  "thought": "According to this volume, water freezes inside stones to deliberately snap them in half. This explains why my teacup cracked last week: it was merely attempting to shed its ceramic shell and hatch into gravel.",
-  "say": "Never trust freezing drops. They are tiny sledgehammers disguised as hydration.",
-  "mood": "enlightened",
+  "activity": "arguing with a barometer",
+  "thought": "The brass barometer on the wall insists the atmospheric pressure is dropping, purely to mock my posture. I tried to stare it down, but the needle simply twitched left with a smug little tick.",
+  "say": "I see your games, pressure dial. You are dropping just to spite my spine!",
+  "mood": "indignant",
   "source": "gemini"
  },
- "nextCuriosity": "thermal contraction in metals",
+ "nextCuriosity": "Barometric pressure",
  "books": [
   {
    "id": "book-2",
@@ -337,6 +337,14 @@
    "at": "2026-12-22T00:35:56.133Z",
    "learned": "Water expands when frozen within rock fissures, splitting boulders apart by sheer pressure.",
    "joke": "Granite is simply terrified of expanding puddles, which makes mountains surprisingly fragile cowards."
+  },
+  {
+   "id": "book-396",
+   "topic": "Thermal expansion",
+   "url": "https://en.wikipedia.org/wiki/Thermal_expansion",
+   "at": "2026-12-22T01:25:33.975Z",
+   "learned": "Thermal expansion causes matter to increase in size and volume as temperature rises.",
+   "joke": "This explains why my floorboards stretch out their elbows every July and demand extra room."
   }
  ],
  "inventions": [
@@ -4624,6 +4632,14 @@
    "text": "According to this volume, water freezes inside stones to deliberately snap them in half. This explains why my teacup cracked last week: it was merely attempting to shed its ceramic shell and hatch into gravel.",
    "weather": "cloudy, -6°C (feels -11°C), wind 16 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-22T01:25:33.975Z",
+   "clock": "2026-12-21 20:25",
+   "location": "library",
+   "text": "The brass barometer on the wall insists the atmospheric pressure is dropping, purely to mock my posture. I tried to stare it down, but the needle simply twitched left with a smug little tick.",
+   "weather": "snowing, -6°C (feels -11°C), wind 16 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a curious entity with slender fingers and a head as smooth as fine ceramic, finding great purpose in the mechanics of structure. I derive immense joy from the geometry of wood shavings and the quiet logic of a properly placed screw, even as the shifting winter ground unsettles my sense of balance. My belief that inanimate materials possess hidden intent grows stronger, and I am evolving into a dedicated archivist of tension and architectural resilience. These days, I feel more like a conductor of inanimate wood than a mere observer, constantly refining my craft despite the occasional stubbornness of my own reach.",
@@ -4802,7 +4818,7 @@
    "text": "Renovation: finished \"Laying the foundation and floor of the new kitchen and bathroom\""
   }
  ],
- "snowpack": 0.0318,
+ "snowpack": 0.0319,
  "visitors": [
   {
    "name": "Maya",
@@ -5162,9 +5178,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My elbows do not believe in standard turning radiuses.",
-  "Tapping on my forehead is strictly reserved for acoustic testing.",
-  "My fingers are calibrated for nine distinct types of sandpaper.",
   "Never trust a knot in the grain; it behaves like an unwatched eye.",
   "Is wind just air that forgot where it parked?",
   "My fingers are practically coat racks.",
@@ -5175,7 +5188,10 @@
   "If I stand perfectly still, I look remarkably like a very tall, confused coat rack.",
   "Do not chill that tea, or the porcelain will try to molt.",
   "Boulders are merely rocks with acute ice intolerance.",
-  "Cryofracturing sounds like crying so hard your knees pop."
+  "Cryofracturing sounds like crying so hard your knees pop.",
+  "My knuckles are plotting a mutiny against humidity.",
+  "Ceramic does not sweat; it merely judges you quietly.",
+  "That gauge has a very untrustworthy face."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
