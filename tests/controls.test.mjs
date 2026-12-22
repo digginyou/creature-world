@@ -115,7 +115,7 @@ test('wheel zooms toward the cursor, ctrl+wheel too', () => {
   assert.ok(state.goal.radius < 35, 'wheel up zooms in');
   assert.ok(state.goal.target.x > 8, 'target slid toward the cursor side');
   canvas.fire('wheel', { clientX: 600, clientY: 400, deltaY: 30, deltaMode: 0, ctrlKey: true });
-  assert.ok(state.goal.radius > 35 * Math.exp(-240 * 0.0011), 'trackpad pinch zooms back out');
+  assert.ok(state.goal.radius > 35 * Math.exp(-240 * 0.0016), 'trackpad pinch zooms back out');
   assert.deepEqual(calls.input, ['zoom', 'zoom']);
 });
 

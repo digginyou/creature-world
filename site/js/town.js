@@ -6,7 +6,8 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng, canvasTexture } from './kit.js';
-import { townLayout, townTrees, MAIN_Z, CROSS, TOWN_X0, TOWN_X1 } from './townLayout.js';
+import { townLayout, townTrees, SIGNPOSTS, MAIN_Z, CROSS, TOWN_X0, TOWN_X1, MAIN_HALF, CROSS_HALF } from './townLayout.js';
+import { snowCover, capsVisible } from './snowCover.js';
 
 // layout comes from townLayout.js (shared with the camera's blockers);
 // this stream only picks colours, windows and other dressing
@@ -81,8 +82,9 @@ function prism(w, d, h) {
   return geo;
 }
 
-const WALLS = [0xd8c9a8, 0xc9a689, 0xb7c0b2, 0xa8b6c4, 0xd3a7a0, 0xe2d7bd, 0xbfae94, 0x9fb4a4, 0xc7b8d4, 0xd9b380];
-const ROOFS = [0x7a4a3a, 0x5d6d7e, 0x6b4a5a, 0x4f6355, 0x8a5a44, 0x54606e];
+const WALLS = [0xd8c9a8, 0xc9a689, 0xb7c0b2, 0xa8b6c4, 0xd3a7a0, 0xe2d7bd, 0xbfae94, 0x9fb4a4, 0xc7b8d4, 0xd9b380, 0xb98d6e, 0x93a8b8];
+const ROOFS = [0x7a4a3a, 0x5d6d7e, 0x6b4a5a, 0x4f6355, 0x8a5a44, 0x54606e, 0x74553c, 0x47586b];
+const SNOW = 0xf1f4fa;
 const TRIM = 0xf2ead8;
 const DARK_GLASS = 0x2c3844;
 
@@ -108,17 +110,35 @@ function windows(cx, cz, front, face, w, floors, h0 = 1.6, axis = 'z') {
   }
 }
 
-function building(cx, cz, w, d, floors, face, { shop = false, sign = null, roofType = null, axis = 'z' } = {}) {
+function building(cx, cz, w, d, floors, face, { shop = false, sign = null, roofType = null, axis = 'z', tone = null } = {}) {
   const h = floors * 2.5 + 0.6;
-  const wall = pick(WALLS);
+  // the layout's tone index keeps neighbours from matching by chance
+  const wall = tone == null ? pick(WALLS) : WALLS[tone % WALLS.length];
   const front = axis === 'z' ? cz + face * (d / 2) : cx + face * (w / 2);
   const frontW = axis === 'z' ? w : d;
   box(solid, w, h, d, wall, cx, h / 2, cz);
   // a slightly darker plinth so buildings sit on the ground, not in it
   box(solid, w + 0.15, 0.35, d + 0.15, 0x8d8578, cx, 0.17, cz);
   const roof = roofType ?? (r() < 0.45 ? 'pitched' : 'flat');
-  const roofHex = pick(ROOFS);
-  if (roof === 'pitched') {
+  const roofHex = tone == null ? pick(ROOFS) : ROOFS[(tone * 3 + 1) % ROOFS.length];
+  if (roof === 'hip') {
+    // a pyramid cap, squashed to the footprint, snow on top
+    const rise = between(1.3, 2.1);
+    const cone = new THREE.ConeGeometry(0.72, rise, 4);
+    cone.scale(w + 0.5, 1, d + 0.5);
+    put(solid, cone, roofHex, cx, h + rise / 2, cz, Math.PI / 4);
+    box(caps, w * 0.42, 0.16, d * 0.42, SNOW, cx, h + rise * 0.78, cz);
+    if (r() < 0.5) box(solid, 0.5, 1.0, 0.5, 0x9a6a58, cx + between(-w / 4, w / 4), h + rise * 0.55, cz);
+  } else if (roof === 'gable') {
+    // pitched the other way: ridge across the street frontage
+    const rise = between(1.1, 1.9);
+    put(solid, prism(d + 0.5, w + 0.5, rise), roofHex, cx, h, cz, Math.PI / 2);
+    const slope = Math.atan2(rise, (w + 0.5) / 2);
+    const panelLen = Math.hypot(rise, (w + 0.5) / 2);
+    box(caps, panelLen, 0.17, d + 0.3, SNOW, cx + (w + 0.5) / 4, h + rise / 2 + 0.03, cz, 0, 0, -slope);
+    box(caps, panelLen, 0.17, d + 0.3, SNOW, cx - (w + 0.5) / 4, h + rise / 2 + 0.03, cz, 0, 0, slope);
+    if (r() < 0.6) box(solid, 0.5, 1.1, 0.5, 0x9a6a58, cx, h + rise * 0.7, cz + between(-d / 4, d / 4));
+  } else if (roof === 'pitched') {
     const rise = between(1.1, 1.9);
     put(solid, prism(w + 0.5, d + 0.5, rise), roofHex, cx, h, cz);
     // snow on both slopes
@@ -150,11 +170,13 @@ function building(cx, cz, w, d, floors, face, { shop = false, sign = null, roofT
       box(panes, gw, 1.5, 0.07, 0xffe2b0, cx + frontW * 0.14, 1.05, front + face * 0.05);
       box(solid, gw + 0.2, 0.1, 0.12, TRIM, cx + frontW * 0.14, 1.86, front + face * 0.06);
       box(solid, gw + 0.5, 0.07, 1.0, awnHex, cx + frontW * 0.14, 2.15, front + face * 0.5, 0, face * 0.35, 0);
+      box(caps, gw + 0.4, 0.09, 0.95, SNOW, cx + frontW * 0.14, 2.24, front + face * 0.5, 0, face * 0.35, 0);
       if (sign) signs.push({ text: sign, x: cx, y: 2.75, z: front + face * 0.12, face, w: Math.min(frontW * 0.85, 6.5) });
     } else {
       box(panes, 0.07, 1.5, gw, 0xffe2b0, front + face * 0.05, 1.05, cz + frontW * 0.14);
       box(solid, 0.12, 0.1, gw + 0.2, TRIM, front + face * 0.06, 1.86, cz + frontW * 0.14);
       box(solid, 1.0, 0.07, gw + 0.5, awnHex, front + face * 0.5, 2.15, cz + frontW * 0.14, 0, 0, -face * 0.35);
+      box(caps, 0.95, 0.09, gw + 0.4, SNOW, front + face * 0.5, 2.24, cz + frontW * 0.14, 0, 0, -face * 0.35);
     }
     windows(cx, cz, front, face, frontW, floors - 1, 4.1, axis);
   } else {
@@ -164,12 +186,20 @@ function building(cx, cz, w, d, floors, face, { shop = false, sign = null, roofT
 
 function tree(x, z, s = 1) {
   cyl(solid, 0.09 * s, 0.13 * s, 1.1 * s, 0x6a4a34, x, 0.55 * s, z, 6);
+  // snow settles on town trees exactly as on the cottage pines:
+  // a pale cap on every tier, shown by the shared caps mesh
   if (r() < 0.5) {
     put(solid, new THREE.ConeGeometry(0.85 * s, 2.4 * s, 7), pick([0x3f6b4a, 0x4a7a52, 0x375f42]), x, 2.1 * s, z);
     put(solid, new THREE.ConeGeometry(0.6 * s, 1.7 * s, 7), pick([0x4a7a52, 0x54855a]), x, 3.1 * s, z);
+    put(caps, new THREE.ConeGeometry(0.62 * s, 1.5 * s, 7), SNOW, x, 2.75 * s, z);
+    put(caps, new THREE.ConeGeometry(0.42 * s, 1.15 * s, 7), SNOW, x, 3.55 * s, z);
   } else {
     ball(solid, 0.95 * s, pick([0x5a8a4e, 0x6a9a52, 0x4f7d46]), x, 2.0 * s, z, 7);
     ball(solid, 0.65 * s, pick([0x6a9a52, 0x7aa85e]), x + 0.4 * s, 2.6 * s, z + 0.2 * s, 6);
+    const capA = new THREE.SphereGeometry(0.8 * s, 7, 5); capA.scale(1, 0.42, 1);
+    put(caps, capA, SNOW, x, 2.62 * s, z);
+    const capB = new THREE.SphereGeometry(0.52 * s, 6, 5); capB.scale(1, 0.42, 1);
+    put(caps, capB, SNOW, x + 0.4 * s, 3.08 * s, z + 0.2 * s);
   }
 }
 
@@ -188,6 +218,13 @@ function car(x, z, ry, hex) {
   const cols = merged.attributes.color; // per-part colours, kept across put()'s tint
   put(solid, merged, 0xffffff, x, 0, z, ry);
   solid[solid.length - 1].setAttribute('color', cols);
+  // snow on the roof and bonnet, turned with the car
+  const cos = Math.cos(ry); const sin = Math.sin(ry);
+  const at = (lx, lz) => [x + lx * cos + lz * sin, z - lx * sin + lz * cos];
+  const [rx0, rz0] = at(-0.15, 0);
+  box(caps, 1.85, 0.14, 1.45, SNOW, rx0, 1.44, rz0, ry);
+  const [bx0, bz0] = at(1.25, 0);
+  box(caps, 0.95, 0.12, 1.5, SNOW, bx0, 0.92, bz0, ry);
 }
 
 function signTexture(text) {
@@ -205,31 +242,59 @@ function signTexture(text) {
   });
 }
 
+// a signpost blade: cream board, dark letters, and a bold arrow at
+// the pointed end — the blade itself is cut to a point in geometry,
+// so it reads as pointing even before the letters resolve
+function bladeTexture(text, mirrored = false) {
+  return canvasTexture(640, 96, (g) => {
+    // the back face is painted as a mirror image, so it reads
+    // correctly (arrow still at the tip) from the other side
+    if (mirrored) { g.translate(640, 0); g.scale(-1, 1); }
+    g.fillStyle = '#f3e6cc';
+    g.fillRect(0, 0, 640, 96);
+    g.strokeStyle = '#2e2419';
+    g.lineWidth = 6;
+    g.strokeRect(5, 5, 630, 86);
+    g.fillStyle = '#2e2419';
+    g.font = '700 46px Georgia, serif';
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    g.fillText(text, 26, 52, 470);
+    // arrow shaft and head at the tip end
+    g.fillRect(512, 42, 62, 12);
+    g.beginPath();
+    g.moveTo(574, 22); g.lineTo(622, 48); g.lineTo(574, 74); g.closePath();
+    g.fill();
+  });
+}
+
 export function buildTown(scene, anim) {
   const X0 = TOWN_X0; const X1 = TOWN_X1;
 
   // --- ground apron, streets, sidewalks ---
   box(roads, 130, 0.03, 56, 0x8f978c, 70, 0.005, 37); // town apron
-  box(roads, X1 - X0, 0.05, 7, 0x3a3f46, (X0 + X1) / 2, 0.03, MAIN_Z); // Main Street
+  box(roads, X1 - X0, 0.05, MAIN_HALF * 2, 0x3a3f46, (X0 + X1) / 2, 0.03, MAIN_Z); // Main Street, widened Dec 22
   // the connector: east along the shops apron, then curving south to Main
   // Street — it slips past Ink & Paper's east wall, never through a shop
   box(roads, 17, 0.05, 3.2, 0x3a3f46, 3.5, 0.03, 24.2);
   box(roads, 9, 0.05, 5.2, 0x3a3f46, 13.5, 0.03, 27.6, -0.92);
-  for (const cx of CROSS) box(roads, 6, 0.05, 46, 0x3d4249, cx, 0.03, 35);
-  box(roads, X1 - X0, 0.07, 2.2, 0x9aa0a3, (X0 + X1) / 2, 0.04, MAIN_Z - 4.6);
-  box(roads, X1 - X0, 0.07, 2.2, 0x9aa0a3, (X0 + X1) / 2, 0.04, MAIN_Z + 4.6);
+  for (const cx of CROSS) box(roads, CROSS_HALF * 2, 0.05, 46, 0x3d4249, cx, 0.03, 35);
+  // wide sidewalks with a planting strip at their outer edge, where
+  // the street trees stand clear of the carriageway
+  box(roads, X1 - X0, 0.07, 3.0, 0x9aa0a3, (X0 + X1) / 2, 0.04, MAIN_Z - 5.7);
+  box(roads, X1 - X0, 0.07, 3.0, 0x9aa0a3, (X0 + X1) / 2, 0.04, MAIN_Z + 5.7);
   for (const cx of CROSS) {
-    box(roads, 1.6, 0.07, 46, 0x969ca0, cx - 3.8, 0.04, 35);
-    box(roads, 1.6, 0.07, 46, 0x969ca0, cx + 3.8, 0.04, 35);
+    box(roads, 2.4, 0.07, 46, 0x969ca0, cx - 4.8, 0.04, 35);
+    box(roads, 2.4, 0.07, 46, 0x969ca0, cx + 4.8, 0.04, 35);
   }
   // centre dashes and crosswalks
   for (let x = X0 + 3; x < X1 - 2; x += 4) {
-    if (CROSS.some((cx) => Math.abs(cx - x) < 4.5)) continue;
+    if (CROSS.some((cx) => Math.abs(cx - x) < 5.2)) continue;
     box(roads, 1.8, 0.06, 0.22, 0xe8e2cc, x, 0.055, MAIN_Z);
   }
   for (const cx of CROSS) {
-    for (let i = -2; i <= 2; i += 1) box(roads, 0.55, 0.06, 5.6, 0xe8e2cc, cx + i * 1.05, 0.055, MAIN_Z - 5.6);
-    for (let i = -2; i <= 2; i += 1) box(roads, 0.55, 0.06, 5.6, 0xe8e2cc, cx + i * 1.05, 0.055, MAIN_Z + 5.6);
+    for (let i = -2; i <= 2; i += 1) box(roads, 0.55, 0.06, 7.4, 0xe8e2cc, cx + i * 1.05, 0.055, MAIN_Z - 6.4);
+    for (let i = -2; i <= 2; i += 1) box(roads, 0.55, 0.06, 7.4, 0xe8e2cc, cx + i * 1.05, 0.055, MAIN_Z + 6.4);
   }
   // plaza paving
   box(roads, 22, 0.06, 17, 0xb0a894, 74, 0.035, 44.5);
@@ -238,7 +303,7 @@ export function buildTown(scene, anim) {
   for (const s of townLayout()) {
     building(s.cx, s.cz, s.w, s.d, s.floors, s.face, {
       shop: s.shop, sign: s.sign, axis: s.axis,
-      roofType: s.house ? 'pitched' : null,
+      roofType: s.roof, tone: s.tone,
     });
     if (s.house) {
       if (s.axis === 'z') box(solid, 1.8, 0.12, 1.0, 0x8a6a4e, s.cx, 0.06, s.cz + s.face * (s.d / 2 + 0.5));
@@ -248,6 +313,7 @@ export function buildTown(scene, anim) {
       // marquee with a row of bulbs, over the south sidewalk
       const mz = s.cz - s.d / 2 - 0.9;
       box(solid, s.w * 0.8, 0.18, 1.6, 0x6e3b3b, s.cx, 3.3, mz);
+      box(caps, s.w * 0.8, 0.13, 1.6, SNOW, s.cx, 3.46, mz);
       box(solid, s.w * 0.8, 1.1, 0.18, 0x6e3b3b, s.cx, 2.75, mz - 0.8);
       for (let i = 0; i < 9; i += 1) ball(panes, 0.09, 0xffd9a0, s.cx - s.w * 0.36 + i * s.w * 0.09, 3.32, mz - 0.85, 6);
     }
@@ -258,7 +324,9 @@ export function buildTown(scene, anim) {
     const tx = 84; const tz = 39;
     box(solid, 4.2, 13, 4.2, 0xc9b18c, tx, 6.5, tz);
     box(solid, 4.8, 0.5, 4.8, 0x8d8578, tx, 13.2, tz);
+    box(caps, 4.9, 0.16, 4.9, SNOW, tx, 13.53, tz);
     put(solid, new THREE.ConeGeometry(3.1, 3.4, 4), 0x54606e, tx, 15.1, tz, Math.PI / 4);
+    put(caps, new THREE.ConeGeometry(1.7, 1.9, 4), SNOW, tx, 15.85, tz, Math.PI / 4);
     ball(solid, 0.28, 0xffbe66, tx, 17.1, tz, 8);
     box(solid, 1.6, 2.2, 0.1, 0x2c3844, tx, 11.4, tz + 2.12); // bell opening
     const clockTex = canvasTexture(128, 128, (g) => {
@@ -292,6 +360,8 @@ export function buildTown(scene, anim) {
   cyl(solid, 2.3, 2.5, 0.55, 0x9aa0a3, 74, 0.28, 44, 14);
   cyl(solid, 0.22, 0.3, 1.3, 0x8d9399, 74, 1.0, 44, 8);
   cyl(solid, 0.85, 0.5, 0.25, 0x9aa0a3, 74, 1.7, 44, 10);
+  cyl(caps, 2.42, 2.42, 0.14, SNOW, 74, 0.6, 44, 14); // snow ring on the rim
+  cyl(caps, 0.8, 0.8, 0.12, SNOW, 74, 1.88, 44, 10);
   const waterMat = new THREE.MeshStandardMaterial({ color: 0x5e93b8, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.9 });
   const water = new THREE.Mesh(new THREE.CircleGeometry(2.05, 20), waterMat);
   water.rotation.x = -Math.PI / 2;
@@ -302,39 +372,47 @@ export function buildTown(scene, anim) {
     box(solid, 1.7, 0.4, 0.07, 0x8a6a4e, x, 0.78, z + (faceNorth ? 0.22 : -0.22));
     box(solid, 0.09, 0.48, 0.4, 0x3c3c40, x - 0.75, 0.24, z);
     box(solid, 0.09, 0.48, 0.4, 0x3c3c40, x + 0.75, 0.24, z);
+    box(caps, 1.74, 0.11, 0.5, SNOW, x, 0.58, z);
+    box(caps, 1.74, 0.1, 0.14, SNOW, x, 1.02, z + (faceNorth ? 0.22 : -0.22));
   };
   benchAt(70, 47.5, true); // Noodle's bench, facing the fountain
   benchAt(78, 47.5, true);
   benchAt(70, 40.5, false);
   benchAt(78, 40.5, false);
-  benchAt(20, 34.9, false);
-  benchAt(104, 25.1, true);
+  benchAt(20, 35.9, false);
+  benchAt(104, 24.1, true);
   // plaza planters and a phone booth
   for (const [px, pz] of [[66, 39], [82, 39], [66, 49], [82, 49]]) {
     box(solid, 1.6, 0.5, 1.6, 0x8d8578, px, 0.25, pz);
     ball(solid, 0.62, 0x4f7d46, px, 0.85, pz, 7);
+    const planterCap = new THREE.SphereGeometry(0.55, 7, 5); planterCap.scale(1, 0.4, 1);
+    put(caps, planterCap, SNOW, px, 1.32, pz);
+    box(caps, 1.66, 0.1, 1.66, SNOW, px, 0.55, pz);
   }
-  box(solid, 0.95, 2.3, 0.95, 0xa83a3a, 64.5, 1.15, 36.8);
-  box(panes, 0.7, 1.2, 0.06, 0xffe2b0, 64.5, 1.5, 36.3);
-  box(solid, 1.1, 0.15, 1.1, 0x7e2c2c, 64.5, 2.38, 36.8);
+  box(solid, 0.95, 2.3, 0.95, 0xa83a3a, 68.6, 1.15, 36.9);
+  box(panes, 0.7, 1.2, 0.06, 0xffe2b0, 68.6, 1.5, 36.4);
+  box(solid, 1.1, 0.15, 1.1, 0x7e2c2c, 68.6, 2.38, 36.9);
+  box(caps, 1.14, 0.13, 1.14, SNOW, 68.6, 2.52, 36.9);
   // vending machines by the cinema
-  box(solid, 0.9, 1.7, 0.7, 0x4a7a9e, 43.5, 0.85, 35.2);
-  box(panes, 0.6, 0.8, 0.05, 0xbfe0f2, 43.5, 1.15, 34.83);
-  box(solid, 0.9, 1.7, 0.7, 0xb8543e, 44.6, 0.85, 35.2);
-  box(panes, 0.6, 0.8, 0.05, 0xffe2b0, 44.6, 1.15, 34.83);
+  box(solid, 0.9, 1.7, 0.7, 0x4a7a9e, 43.5, 0.85, 36.8);
+  box(panes, 0.6, 0.8, 0.05, 0xbfe0f2, 43.5, 1.15, 36.43);
+  box(caps, 0.94, 0.12, 0.74, SNOW, 43.5, 1.76, 36.8);
+  box(solid, 0.9, 1.7, 0.7, 0xb8543e, 44.6, 0.85, 36.8);
+  box(panes, 0.6, 0.8, 0.05, 0xffe2b0, 44.6, 1.15, 36.43);
+  box(caps, 0.94, 0.12, 0.74, SNOW, 44.6, 1.76, 36.8);
 
   // --- trees along the sidewalks and cross streets (positions are layout
   // data, shared with the camera's blockers) ---
   for (const t of townTrees()) tree(t.x, t.z, t.s);
 
   // --- parked cars ---
-  car(18, 27.6, 0, 0xb8543e); car(31, 32.4, Math.PI, 0x4a6e8a); car(52, 27.6, 0, 0xd9b380);
-  car(68, 32.4, Math.PI, 0x5a7a5e); car(92, 27.6, 0, 0x8a8f96); car(108, 32.4, Math.PI, 0x6e4a6e);
-  car(38, 44, Math.PI / 2, 0xc9c2b4);
+  car(18, 26.9, 0, 0xb8543e); car(31, 33.1, Math.PI, 0x4a6e8a); car(52, 26.9, 0, 0xd9b380);
+  car(68, 33.1, Math.PI, 0x5a7a5e); car(92, 26.9, 0, 0x8a8f96); car(108, 33.1, Math.PI, 0x6e4a6e);
+  car(35.6, 44, Math.PI / 2, 0xc9c2b4);
 
   // --- street lamps (instanced) and power poles with sagging wires ---
   const lampAt = [];
-  for (let x = 12; x < 122; x += 11) { lampAt.push([x, MAIN_Z - 5.2]); lampAt.push([x + 5.5, MAIN_Z + 5.2]); }
+  for (let x = 12; x < 122; x += 11) { lampAt.push([x, MAIN_Z - 6.7]); lampAt.push([x + 5.5, MAIN_Z + 6.7]); }
   for (const [lx, lz] of [[67, 38.5], [81, 38.5], [67, 49.5], [81, 49.5], [74, 37.8]]) lampAt.push([lx, lz]);
   const poleGeo = new THREE.CylinderGeometry(0.07, 0.09, 3.4, 6);
   poleGeo.translate(0, 1.7, 0);
@@ -353,9 +431,10 @@ export function buildTown(scene, anim) {
   anim.panes.push(globeMat);
 
   const poleTops = [];
-  for (let x = 14; x < 120; x += 13) {
-    cyl(solid, 0.11, 0.14, 6.4, 0x5e4a36, x, 3.2, MAIN_Z - 6.3, 6);
-    box(solid, 1.7, 0.1, 0.1, 0x5e4a36, x, 5.9, MAIN_Z - 6.3);
+  for (let x = 17; x < 120; x += 13) {
+    cyl(solid, 0.11, 0.14, 6.4, 0x5e4a36, x, 3.2, MAIN_Z - 6.9, 6);
+    box(solid, 1.7, 0.1, 0.1, 0x5e4a36, x, 5.9, MAIN_Z - 6.9);
+    box(caps, 1.74, 0.09, 0.16, SNOW, x, 5.99, MAIN_Z - 6.9);
     poleTops.push(x);
   }
   const wirePts = [];
@@ -365,7 +444,7 @@ export function buildTown(scene, anim) {
       let prev = null;
       for (let s = 0; s <= 8; s += 1) {
         const f = s / 8;
-        const p = [x0 + (x1 - x0) * f, 5.9 - Math.sin(f * Math.PI) * 0.55, MAIN_Z - 6.3];
+        const p = [x0 + (x1 - x0) * f, 5.9 - Math.sin(f * Math.PI) * 0.55, MAIN_Z - 6.9];
         if (prev) wirePts.push(...prev, ...p);
         prev = p;
       }
@@ -384,6 +463,44 @@ export function buildTown(scene, anim) {
     mesh.position.set(s.x, s.y, s.z);
     mesh.rotation.y = s.face > 0 ? 0 : Math.PI;
     scene.add(mesh);
+  }
+
+  // --- directional signposts: pointed blades that actually point ---
+  // (the Dec 21 complaint was rectangular name boards; these name a
+  // place and point the way to it, from the gate, the bakery corner,
+  // the plaza and the east end)
+  for (const post of SIGNPOSTS) {
+    cyl(solid, 0.07, 0.1, 3.3, 0x4a3826, post.x, 1.65, post.z, 7);
+    ball(solid, 0.13, 0xffbe66, post.x, 3.42, post.z, 8);
+    const finialCap = new THREE.SphereGeometry(0.12, 7, 5); finialCap.scale(1, 0.45, 1);
+    put(caps, finialCap, SNOW, post.x, 3.53, post.z);
+    post.blades.forEach((blade, i) => {
+      const len = Math.hypot(blade.dir[0], blade.dir[1]) || 1;
+      const dx = blade.dir[0] / len; const dz = blade.dir[1] / len;
+      const ry = -Math.atan2(dz, dx);
+      const y = 2.95 - i * 0.52;
+      // the pointed board itself
+      const shape = new THREE.Shape();
+      shape.moveTo(0, -0.21); shape.lineTo(2.25, -0.21); shape.lineTo(2.85, 0);
+      shape.lineTo(2.25, 0.21); shape.lineTo(0, 0.21); shape.closePath();
+      const board = new THREE.ExtrudeGeometry(shape, { depth: 0.07, bevelEnabled: false });
+      board.translate(0, 0, -0.035);
+      put(solid, board, 0xf3e6cc, post.x, y, post.z, ry);
+      // snow along the blade's top edge
+      const cxp = post.x + dx * 1.25; const czp = post.z + dz * 1.25;
+      box(caps, 2.3, 0.09, 0.13, SNOW, cxp, y + 0.24, czp, ry);
+      // lettered faces, both sides
+      for (const sideSign of [1, -1]) {
+        const mesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.6, 0.39),
+          new THREE.MeshStandardMaterial({ map: bladeTexture(blade.text, sideSign < 0), roughness: 0.8 }),
+        );
+        const px = -dz * sideSign; const pz = dx * sideSign; // blade normal
+        mesh.position.set(post.x + dx * 1.32 + px * 0.045, y, post.z + dz * 1.32 + pz * 0.045);
+        mesh.rotation.y = sideSign > 0 ? ry : ry + Math.PI;
+        scene.add(mesh);
+      }
+    });
   }
 
   // --- merge and add ---
@@ -433,9 +550,10 @@ export function buildTown(scene, anim) {
   let paintedWet = -1;
   anim.updates.push((t, dt, weather) => {
     const sky = weather?.sky ?? 'clear';
-    const blizzard = sky === 'blizzard';
-    const snow = Math.min(1, (weather?.snowDepth ?? 0) / 0.07 + (blizzard ? 0.35 : 0));
-    capMesh.visible = snow > 0.03;
+    // the same cover fraction the cottage meadow uses (snowCover.js):
+    // one weather, one snow treatment, everywhere in the world
+    const snow = snowCover(weather?.snowDepth, sky);
+    capMesh.visible = capsVisible(weather?.snowDepth, sky);
     const wetTarget = (sky === 'rain' || sky === 'storm') ? 1 : 0;
     wet += (wetTarget - wet) * Math.min(1, dt * 0.5);
     roadMat.roughness = 0.95 - wet * 0.45;
@@ -454,7 +572,7 @@ export function buildTown(scene, anim) {
       }
       roadColors.needsUpdate = true;
     }
-    const frozen = (weather?.temp ?? 10) < 0;
+    const frozen = (weather?.temp ?? 10) < 0 || snow > 0.25;
     if (frozen !== water.userData.frozen) {
       water.userData.frozen = frozen;
       // matte, opaque, sky-lit ice reads pale after dark; glossy

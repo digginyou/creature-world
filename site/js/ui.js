@@ -1,6 +1,7 @@
 import { RENO, RENO_STAGES } from './growth.js';
 import { GOODS, SHOPS } from './shopData.js';
 import { placeBubbleBox } from './bubblePlace.js';
+import { bubbleSeconds } from './bubbleTime.js';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -256,7 +257,9 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
       if (!text) return;
       $('bubble').textContent = text;
       bubbleBox = null;
-      bubbleUntil = performance.now() + seconds * 1000;
+      // web bubbles linger (Dec 21 report); touch keeps the old feel
+      const coarse = matchMedia('(pointer: coarse)').matches;
+      bubbleUntil = performance.now() + bubbleSeconds(text, seconds, { coarse, kind: 'say' }) * 1000;
     },
     speaking() {
       return performance.now() < bubbleUntil;
@@ -268,7 +271,8 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
       box.textContent = text;
       thoughtBox = null;
       thoughtShownAt = performance.now();
-      thoughtUntil = performance.now() + seconds * 1000;
+      const coarse = matchMedia('(pointer: coarse)').matches;
+      thoughtUntil = performance.now() + bubbleSeconds(text, seconds, { coarse, kind: 'think' }) * 1000;
     },
     placeThought(x, y, onScreen) {
       const b = $('thoughtBubble');

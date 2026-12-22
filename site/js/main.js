@@ -61,7 +61,7 @@ const VIEWS = {
   build: { eye: [-16.4, 3.6, 8.2], look: [-17.0, 1.7, -4.0] },
   woods: { eye: [-25.5, 4.2, 15], look: [-36.5, 2.2, -3.5] },
   overview: { eye: [30, 54, 112], look: [30, 0, 12], fit: [125, 58] },
-  town: { eye: [26, 15, 58], look: [66, 2, 32], fit: [46, 14] },
+  town: { eye: [22, 17, 64], look: [68, 2, 32], fit: [52, 16] },
   // inside the bench room, south-east of him: the old eye sat west of the
   // partition and watched the bench through its wall. The orbit limits
   // keep the camera in the clear cone whatever the visitor drags.

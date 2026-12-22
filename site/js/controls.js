@@ -162,8 +162,11 @@ export function makeControls({ canvas, state, fov, rayAt, onInput, onTap, onDoub
     beginInput('zoom');
     const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1;
     // ctrl+wheel is a trackpad pinch: small deltas, same gesture
-    const scale = Math.exp(e.deltaY * unit * (e.ctrlKey ? 0.008 : 0.0011));
-    orbit.zoomAt(state, Math.min(1.7, Math.max(0.6, scale)), anchorAt(e.clientX, e.clientY));
+    // Dec 22: a notch of wheel now moves ~17% (was ~12%) and the
+    // per-event clamp tightened 1.7→1.45, so zoom answers the hand
+    // without one big scroll lurching across the town
+    const scale = Math.exp(e.deltaY * unit * (e.ctrlKey ? 0.011 : 0.0016));
+    orbit.zoomAt(state, Math.min(1.45, Math.max(0.69, scale)), anchorAt(e.clientX, e.clientY));
   }, { passive: false });
 
   addEventListener('keydown', (e) => {
@@ -196,7 +199,7 @@ export function makeControls({ canvas, state, fov, rayAt, onInput, onTap, onDoub
     if (along || across) {
       if (!keyPanReported) { keyPanReported = true; beginInput('pan'); }
       // about a screen-height a second at the target's depth
-      const speed = state.goal.radius * 0.6 * (keys.has('shift') ? 2.4 : 1);
+      const speed = state.goal.radius * 0.85 * (keys.has('shift') ? 2.4 : 1); // Dec 22: 0.6→0.85, keys keep up
       const norm = Math.hypot(along, across) || 1;
       keyDelta.x = ((fwdX * along + rightX * across) / norm) * speed * dt;
       keyDelta.y = 0;
@@ -204,10 +207,10 @@ export function makeControls({ canvas, state, fov, rayAt, onInput, onTap, onDoub
       orbit.panWorld(state, keyDelta);
     }
     const turn = (keys.has('q') ? 1 : 0) - (keys.has('e') ? 1 : 0);
-    if (turn) orbit.rotateBy(state, turn * 1.9 * dt, 0, 0);
+    if (turn) orbit.rotateBy(state, turn * 2.4 * dt, 0, 0); // Dec 22: 1.9→2.4 rad/s
     const zoom = (keys.has('+') || keys.has('=') || keys.has('pageup') ? 1 : 0)
       - (keys.has('-') || keys.has('_') || keys.has('pagedown') ? 1 : 0);
-    if (zoom) orbit.zoomAt(state, Math.exp(-zoom * 1.9 * dt), null);
+    if (zoom) orbit.zoomAt(state, Math.exp(-zoom * 2.6 * dt), null); // Dec 22: 1.9→2.6/s
   }
 
   return { updateKeys };

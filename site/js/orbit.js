@@ -57,14 +57,21 @@ export const GLOBAL_LIMITS = { minPolar: 0.02, maxPolar: Math.PI / 2 + 0.03, min
 export const GESTURE_FLOOR = 1.6;
 export const CREST_CLEAR = 1.5;
 export const CAM_CREST_CLEAR = 0.8;
-// where the target may roam: every room and the shops clearing, with
-// margin, but not off into the hills — zoom-anchor drift used to
-// march the Shops target to z=50, deep in the southern slope
-export const TARGET_BOUNDS = { minX: -50, maxX: 42, minY: 0, maxY: 14, minZ: -26, maxZ: 34 };
+// where the target may roam: every room, the shops clearing and the
+// whole of Winterpeg (Main Street runs to x=124, the plaza to z=53),
+// with margin, but not off into the hills. The old maxX=42/maxZ=34
+// predated the town: panning or zooming anywhere in Winterpeg had
+// its target clamped back west of the town gate, which is most of
+// why exploring the town felt clunky (Dec 22 rework).
+export const TARGET_BOUNDS = { minX: -50, maxX: 130, minY: 0, maxY: 14, minZ: -26, maxZ: 62 };
 
 // damping rates (per second): current closes on goal like
-// exp(-rate·t), so 5.2 ≈ a 0.08-per-frame factor at 60fps
-const LAMBDA = { rotate: 5.2, zoom: 6.0, pan: 6.0, follow: 4.2, inertia: 2.8 };
+// exp(-rate·t), so 7.5 ≈ a 0.12-per-frame factor at 60fps. Raised
+// Dec 22 (rotate 5.2→7.5, zoom/pan 6.0→8.5, follow 4.2→5.5,
+// inertia 2.8→3.6): the old rates lagged a beat behind the hand and
+// flings glided too far, which read as clunky on web and mobile.
+// Still exponential and frame-rate independent, just less syrup.
+export const LAMBDA = { rotate: 7.5, zoom: 8.5, pan: 8.5, follow: 5.5, inertia: 3.6 };
 const IDLE_ROTATE_RATE = 0.0087; // rad/s — half a degree a second
 
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));

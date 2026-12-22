@@ -1,6 +1,7 @@
 // Winnipeg's sky: sun position by clock, clouds, snow, rain, lightning, smoke and snow cover.
 import { THREE, glow, between } from './kit.js';
 import { seasonOf } from './season.js';
+import { snowCover, capsVisible } from './snowCover.js';
 
 const C = (hex) => new THREE.Color(hex);
 const mix = (a, b, t) => C(a).lerp(C(b), t);
@@ -179,8 +180,11 @@ export function makeSky(scene, renderer, snowables, quality) {
     snow.geometry.setDrawRange(0, w.sky === 'blizzard' ? Infinity : snow.geometry.attributes.position.count * 0.35);
     rain.visible = w.sky === 'rain' || w.sky === 'storm';
 
-    // snow cover builds with real snow depth; leaves drop in the cold months
-    const cover = clamp01((w.snowDepth ?? 0) / 0.08);
+    // snow cover builds with real snow depth; leaves drop in the cold
+    // months. One shared cover fraction for the whole world (Dec 22):
+    // town.js reads the same snowCover(), so Winterpeg and the
+    // cottage meadow can never disagree about whether snow lies.
+    const cover = snowCover(w.snowDepth, w.sky);
     const season = seasonOf(clock);
     for (const m of snowables.ground) {
       m.color.copy(season.ground);
@@ -204,7 +208,7 @@ export function makeSky(scene, renderer, snowables, quality) {
       const inSeason = item.season === 'bloom' ? season.blooms : item.season === 'litter' ? season.litter : true;
       item.mesh.visible = inSeason && cover < Math.min(1, item.depth * 8) && !(item.cold && w.temp < -2);
     }
-    for (const cap of snowables.caps) cap.visible = cover > 0.25;
+    for (const cap of snowables.caps) cap.visible = capsVisible(w.snowDepth, w.sky);
 
     state = { weather: w, night };
     return state;

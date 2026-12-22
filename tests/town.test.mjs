@@ -14,7 +14,7 @@ test('the town layout is deterministic and substantial', () => {
   const a = townLayout();
   const b = townLayout();
   assert.deepEqual(a, b);
-  assert.ok(a.length >= 40, `expected a real town, got ${a.length} buildings`);
+  assert.ok(a.length >= 34, `expected a real town, got ${a.length} buildings`); // Dec 22: fewer, roomier, varied
   const signs = a.map((s) => s.sign).filter(Boolean);
   for (const want of ["MABEL'S CAFÉ", 'THE DAILY CRUMB', 'STARLIGHT CINEMA', 'POST OFFICE']) {
     assert.ok(signs.includes(want), `missing ${want}`);
