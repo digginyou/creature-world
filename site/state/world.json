@@ -6,11 +6,11 @@
  "name": "Noodle",
  "energy": 40,
  "weather": {
-  "temp": -5.2,
-  "feels": -10.8,
-  "wind": 17.9,
-  "gust": 43.9,
-  "visibility": 13700,
+  "temp": -4.9,
+  "feels": -10.5,
+  "wind": 18.1,
+  "gust": 43.6,
+  "visibility": 13800,
   "snowDepth": 0.032,
   "snowfall": 0,
   "code": 3,
@@ -19,9 +19,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -11°C), wind 18 km/h",
+  "summary": "cloudy, -5°C (feels -10°C), wind 18 km/h",
   "seedSnowpack": 0.0294,
-  "fetchedAt": "2026-12-22T02:30:20.088Z",
+  "fetchedAt": "2026-12-22T02:45:17.836Z",
   "stale": false
  },
  "now": {
