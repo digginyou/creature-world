@@ -4582,6 +4582,16 @@
    "text": "A visitor returned with fifty heavy coins and instructions to keep questioning the structural integrity of my porcelain shins. I have stacked them into a wobbly tower that bravely threatens to collapse at the slightest draft.",
    "source": "mail",
    "weather": "cloudy, -5°C (feels -9°C), wind 12 km/h"
+  },
+  {
+   "at": "2026-12-22T04:35:34.075Z",
+   "clock": "2026-12-21 23:35",
+   "location": "home",
+   "activity": "Reading his mail",
+   "thought": "A visitor brought me a box that speaks, which is far less alarming than it sounds, though I am currently trying to determine if the weather reporter is actually trapped inside.",
+   "text": "A visitor brought me a box that speaks, which is far less alarming than it sounds, though I am currently trying to determine if the weather reporter is actually trapped inside.",
+   "source": "mail",
+   "weather": "cloudy, -5°C (feels -10°C), wind 17 km/h"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and cedar shavings. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of pine harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -4784,12 +4794,13 @@
   {
    "name": "a visitor",
    "firstAt": "2026-12-14T06:25:12.557Z",
-   "lastAt": "2026-12-22T04:25:18.415Z",
-   "visits": 8,
+   "lastAt": "2026-12-22T04:35:34.075Z",
+   "visits": 9,
    "items": [
     "Tiny ottoman for Button’s left heel",
     "Condom",
-    "50 coins"
+    "50 coins",
+    "Radio"
    ]
   },
   {
@@ -4940,6 +4951,14 @@
    "reply": "Welcome back, a visitor, and thank you for these fifty heavy coins, though I must confess my hollow little legs are currently plotting their retirement in absolute terror of the weight! I shall continue to question everything, starting with why currency has to be so aggressively solid.",
    "at": "2026-12-22T04:25:18.415Z",
    "issue": 16
+  },
+  {
+   "name": "a visitor",
+   "message": "Since you refused a pet companion, maybe you’ll enjoy a radio",
+   "item": "Radio",
+   "reply": "Welcome back, a visitor, and thank you for this radio; it is a very considerate alternative to a pet, especially since this one doesn't leave fur on my mantel or demand to be walked in the Manitoba snow.",
+   "at": "2026-12-22T04:35:34.075Z",
+   "issue": 17
   }
  ],
  "gifts": [
@@ -5023,6 +5042,15 @@
    "from": "a visitor",
    "at": "2026-12-22T04:25:18.415Z",
    "note": "Fifty coins: excellent for practicing my dramatic sighs."
+  },
+  {
+   "id": "gift-17",
+   "name": "Radio",
+   "kind": "gift",
+   "color": "#6b4a8a",
+   "from": "a visitor",
+   "at": "2026-12-22T04:35:34.075Z",
+   "note": "For listening to the world without the burden of having to feed it."
   }
  ],
  "processedMail": [
@@ -5041,7 +5069,8 @@
   13,
   14,
   15,
-  16
+  16,
+  17
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
  "coins": 4,
