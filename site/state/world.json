@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-22T16:35:17.884Z",
- "lastDecisionAt": "2026-12-22T16:35:17.884Z",
- "ticks": 415,
+ "updatedAt": "2026-12-22T17:20:41.808Z",
+ "lastDecisionAt": "2026-12-22T17:20:41.808Z",
+ "ticks": 416,
  "name": "Noodle",
- "energy": 76,
+ "energy": 73,
  "weather": {
   "temp": -1.4,
   "feels": -5,
@@ -21,18 +21,18 @@
   "alerts": [],
   "summary": "cloudy, -1°C (feels -5°C), wind 7 km/h",
   "seedSnowpack": 0.0284,
-  "fetchedAt": "2026-12-22T17:15:18.141Z",
+  "fetchedAt": "2026-12-22T17:20:43.086Z",
   "stale": false
  },
  "now": {
-  "location": "library",
-  "activity": "reading about pneumatic cylinders",
-  "thought": "Why do cylinders require compressed gas to move when I can achieve the exact same motion by staring sternly at a wooden dowel until it gives up?",
-  "say": "If air can push things, why can't a sufficiently haughty sigh do the same?",
-  "mood": "perplexed",
+  "location": "workbench",
+  "activity": "building a wooden shelf",
+  "thought": "I am standing perfectly still at my workbench, a stationary specimen in a room of shifting light. My long fingers hover over the cedar, monitoring the atmospheric patience of wood. It is essentially a documentary about a very slow creature.",
+  "say": "Observe as I attach this shelf, doing absolutely nothing of note in real-time.",
+  "mood": "observant",
   "source": "gemini"
  },
- "nextCuriosity": "Piston rings",
+ "nextCuriosity": "how long wood takes to acclimate",
  "books": [
   {
    "id": "book-2",
@@ -974,6 +974,116 @@
    "got": {
     "plank": 1
    }
+  },
+  {
+   "id": "invention-417",
+   "at": "2026-12-22T17:20:41.808Z",
+   "progress": 25,
+   "parts": [
+    {
+     "shape": "box",
+     "size": [
+      1,
+      0.1,
+      0.4
+     ],
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#a0522d",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "box",
+     "size": [
+      1,
+      0.1,
+      0.4
+     ],
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#a0522d",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.1,
+      0.6,
+      0.4
+     ],
+     "pos": [
+      -0.45,
+      0.55,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#8b4513",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.1,
+      0.6,
+      0.4
+     ],
+     "pos": [
+      0.45,
+      0.55,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#8b4513",
+     "spin": false,
+     "glow": false
+    }
+   ],
+   "kind": "shelf",
+   "name": "A wooden shelf",
+   "description": "A handmade shelf, made at the workbench.",
+   "inspiredBy": [
+    "Icy blue quartz",
+    "frost-bitten acorn",
+    "stubborn frozen leaf"
+   ],
+   "zone": "workshop",
+   "needs": {
+    "plank": 1
+   },
+   "got": {
+    "plank": 1
+   }
   }
  ],
  "finds": [
@@ -1024,7 +1134,8 @@
    "name": "Icy blue quartz",
    "kind": "crystal",
    "color": "#add8e6",
-   "note": "Feels like a frozen judicial verdict."
+   "note": "Feels like a frozen judicial verdict.",
+   "used": true
   },
   {
    "id": "find-68",
@@ -1032,7 +1143,8 @@
    "name": "frost-bitten acorn",
    "kind": "acorn",
    "color": "#654321",
-   "note": "A very hard, stubborn little nut that refused to drop in autumn."
+   "note": "A very hard, stubborn little nut that refused to drop in autumn.",
+   "used": true
   },
   {
    "id": "find-84",
@@ -1040,7 +1152,8 @@
    "name": "stubborn frozen leaf",
    "kind": "leaf",
    "color": "#4a5d4e",
-   "note": "Refusing to let go of the branch just to spite gravity."
+   "note": "Refusing to let go of the branch just to spite gravity.",
+   "used": true
   },
   {
    "id": "find-85",
@@ -1463,14 +1576,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-09T20:07:16.352Z",
-   "clock": "2026-12-09 15:07",
-   "location": "park",
-   "text": "The wind is treating me like a loose sail. I found a frozen stick that refuses to bend, which is much more stubborn than my porcelain ankles.",
-   "weather": "cloudy, 5°C (feels 0°C), wind 22 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-09T23:37:13.012Z",
    "clock": "2026-12-09 18:37",
@@ -4696,6 +4801,14 @@
    "text": "Why do cylinders require compressed gas to move when I can achieve the exact same motion by staring sternly at a wooden dowel until it gives up?",
    "weather": "cloudy, -2°C (feels -5°C), wind 6 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-22T17:20:41.808Z",
+   "clock": "2026-12-22 12:20",
+   "location": "workbench",
+   "text": "I am standing perfectly still at my workbench, a stationary specimen in a room of shifting light. My long fingers hover over the cedar, monitoring the atmospheric patience of wood. It is essentially a documentary about a very slow creature.",
+   "weather": "cloudy, -1°C (feels -5°C), wind 7 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and cedar shavings. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of pine harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -4703,12 +4816,12 @@
  "reflectedAt": "2026-12-22T04:00:19.426Z",
  "reno": {
   "stage": 2,
-  "progress": 62,
+  "progress": 64,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Screwed an extra wall stud into place with a level that firmly insisted everything was perpendicular-ish."
+  "note": "Countersunk three screws into the outer wall plate to stop the draft from whispering secrets at my ankles."
  },
- "wood": 9,
+ "wood": 8,
  "forest": {
   "slots": {
    "4": {
@@ -4770,7 +4883,7 @@
    "name": "feed the neighborhood",
    "why": "A bird feeder allows me to negotiate avian alliances through tactical bribery.",
    "builds": "feeder",
-   "progress": 25,
+   "progress": 26,
    "startedAt": "2026-12-19T13:25:49.089Z",
    "needs": {
     "plank": 1,
@@ -5184,7 +5297,7 @@
   "screws": 0,
   "paint": 0,
   "string": 0,
-  "plank": 1
+  "plank": 0
  },
  "ledger": [
   {
@@ -5356,9 +5469,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "If you knock over my sawdust again, I will staple you to the rug.",
-  "I am meditating, which currently involves glaring intensely at a hinge.",
-  "My legs are far too long for this floor.",
   "The saw is giving me severe attitude.",
   "Wood glue solves almost everything.",
   "Don't touch my calculations, they are currently vibrating.",
@@ -5369,7 +5479,10 @@
   "These stitched ears catch every draft in Winnipeg.",
   "My long fingers do not bend that way.",
   "Porcelain does not retain heat.",
-  "Dust has no business here."
+  "Dust has no business here.",
+  "I am currently a very long, very porcelain static unit.",
+  "Please do not startle me; I am mid-measurement.",
+  "My elbows have forgotten where they are."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
