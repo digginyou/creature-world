@@ -455,7 +455,15 @@ export function buildTown(scene, anim) {
       roadColors.needsUpdate = true;
     }
     const frozen = (weather?.temp ?? 10) < 0;
-    waterMat.color.set(frozen ? 0xcfe0ea : 0x5e93b8);
+    if (frozen !== water.userData.frozen) {
+      water.userData.frozen = frozen;
+      // matte, opaque, sky-lit ice reads pale after dark; glossy
+      // transparent water just reads as a dark disc
+      waterMat.color.set(frozen ? 0xdcebf4 : 0x5e93b8);
+      waterMat.emissive.set(frozen ? 0x27333f : 0x000000);
+      waterMat.roughness = frozen ? 0.65 : 0.25;
+      waterMat.opacity = frozen ? 1 : 0.9;
+    }
     water.position.y = 0.52 + (frozen ? 0 : Math.sin(t * 1.7) * 0.008);
   });
 
