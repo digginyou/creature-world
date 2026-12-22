@@ -492,7 +492,7 @@ export function buildTown(scene, anim) {
       box(caps, 2.9, 0.1, 0.14, SNOW, cxp, y + 0.3, czp, ry);
       // lettered faces, both sides
       for (const sideSign of [1, -1]) {
-        const tex = bladeTexture(blade.text, sideSign > 0);
+        const tex = bladeTexture(blade.text); // both faces lettered the same way: each plane is rotated to face its side, so no mirroring (live-checked Dec 22)
         const mesh = new THREE.Mesh(
           new THREE.PlaneGeometry(3.3, 0.5),
           // a whisper of emissive from the same texture keeps the
