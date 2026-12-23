@@ -1,33 +1,33 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T04:45:18.969Z",
- "lastDecisionAt": "2026-12-23T04:45:18.969Z",
- "ticks": 431,
+ "updatedAt": "2026-12-23T05:30:20.090Z",
+ "lastDecisionAt": "2026-12-23T05:30:20.090Z",
+ "ticks": 432,
  "name": "Noodle",
- "energy": 52,
+ "energy": 61,
  "weather": {
-  "temp": -8.9,
-  "feels": -13.6,
+  "temp": -9,
+  "feels": -13.7,
   "wind": 9,
   "gust": 21.2,
-  "visibility": 16900,
+  "visibility": 18600,
   "snowDepth": 0.032,
   "snowfall": 0,
-  "code": 0,
+  "code": 2,
   "aqi": 50,
-  "cloud": 11,
+  "cloud": 56,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
   "summary": "clear, -9°C (feels -14°C), wind 9 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-23T05:00:19.201Z",
+  "fetchedAt": "2026-12-23T05:30:20.801Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... no, YOU are a small potato...",
+  "thought": "zzz... the gears are made of cheese...",
   "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
@@ -1583,14 +1583,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-10T13:37:18.924Z",
-   "clock": "2026-12-10 08:37",
-   "location": "garden",
-   "text": "I dug a hole. Now I own a hole. Big day.",
-   "weather": "cloudy, -5°C (feels -8°C), wind 4 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-10T14:07:16.270Z",
    "clock": "2026-12-10 09:07",
@@ -4821,6 +4813,14 @@
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
    "weather": "clear, -9°C (feels -13°C), wind 8 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-23T05:30:20.090Z",
+   "clock": "2026-12-23 00:30",
+   "location": "home",
+   "text": "zzz... the gears are made of cheese...",
+   "weather": "clear, -9°C (feels -14°C), wind 9 km/h",
    "source": "instinct"
   }
  ],
