@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T14:15:19.329Z",
- "lastDecisionAt": "2026-12-23T14:15:19.329Z",
- "ticks": 443,
+ "updatedAt": "2026-12-23T15:05:51.579Z",
+ "lastDecisionAt": "2026-12-23T15:05:51.579Z",
+ "ticks": 444,
  "name": "Noodle",
- "energy": 85,
+ "energy": 82,
  "needs": {
-  "hunger": 75,
-  "happiness": 63,
-  "curiosity": 53
+  "hunger": 81,
+  "happiness": 65,
+  "curiosity": 57
  },
  "weather": {
   "temp": -11.9,
@@ -26,18 +26,22 @@
   "alerts": [],
   "summary": "cloudy, -12°C (feels -18°C), wind 17 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-23T15:00:20.304Z",
+  "fetchedAt": "2026-12-23T15:05:52.600Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "building hanging shelf",
-  "thought": "I have declared a formal, silent war on my wall-mounted shelf's left bracket. It looked at me with unacceptable smugness, so I measured it twice more just to humiliate it.",
-  "say": "Do not look at me with that condescending grain, shelf bracket.",
-  "mood": "content",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "selling a bird feeder",
+  "thought": "I am standing at the counter and my entire existence has narrowed to the terrifying prospect of this transaction. If this wooden object does not fetch enough coins, I shall be forced to glare at the sky until it changes its mind about the wind.",
+  "say": "Please observe this masterpiece; it is far more polite than it looks.",
+  "mood": "dramatic",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "sell"
+  }
  },
- "nextCuriosity": "Wood glue curing dynamics",
+ "nextCuriosity": "the physics of how wind moves through window gaps",
  "books": [
   {
    "id": "book-2",
@@ -464,117 +468,6 @@
     "jagged bark sliver"
    ],
    "zone": "workshop",
-   "needs": {
-    "screws": 1
-   },
-   "got": {
-    "screws": 1
-   }
-  },
-  {
-   "id": "invention-270",
-   "at": "2026-12-17T22:25:14.306Z",
-   "progress": 100,
-   "parts": [
-    {
-     "shape": "box",
-     "size": [
-      0.4,
-      0.3,
-      0.4
-     ],
-     "pos": [
-      0,
-      0.15,
-      0
-     ],
-     "rot": [
-      0,
-      0,
-      0
-     ],
-     "material": "wood",
-     "color": "#c49a6c",
-     "spin": false,
-     "glow": false
-    },
-    {
-     "shape": "box",
-     "size": [
-      0.5,
-      0.05,
-      0.5
-     ],
-     "pos": [
-      0,
-      0.32,
-      0
-     ],
-     "rot": [
-      0,
-      0,
-      0
-     ],
-     "material": "wood",
-     "color": "#8b5a2b",
-     "spin": false,
-     "glow": false
-    },
-    {
-     "shape": "cone",
-     "size": [
-      0.6,
-      0.3,
-      0.6
-     ],
-     "pos": [
-      0,
-      0.48,
-      0
-     ],
-     "rot": [
-      0,
-      0,
-      0
-     ],
-     "material": "wood",
-     "color": "#5c4033",
-     "spin": false,
-     "glow": false
-    },
-    {
-     "shape": "cylinder",
-     "size": [
-      0.03,
-      0.2,
-      0.03
-     ],
-     "pos": [
-      0,
-      0.1,
-      0.25
-     ],
-     "rot": [
-      90,
-      0,
-      0
-     ],
-     "material": "iron",
-     "color": "#708090",
-     "spin": false,
-     "glow": false
-    }
-   ],
-   "kind": "bird feeder",
-   "name": "A bird feeder",
-   "description": "A small house shape with a roof, a seed tray and a perch, built from leftover pine scraps.",
-   "inspiredBy": [
-    "frozen twig",
-    "cracked pinecone",
-    "pinecone",
-    "rusty washer"
-   ],
-   "zone": "park",
    "needs": {
     "screws": 1
    },
@@ -1677,14 +1570,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-10T23:07:14.429Z",
-   "clock": "2026-12-10 18:07",
-   "location": "park",
-   "text": "I am walking the trail to collect legally ambiguous debris. The pine needle of low moral standing keeps whispering financial scams from my lapel.",
-   "weather": "cloudy, -3°C (feels -7°C), wind 8 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-10T23:37:14.188Z",
    "clock": "2026-12-10 18:37",
@@ -4918,6 +4803,14 @@
    "text": "I have declared a formal, silent war on my wall-mounted shelf's left bracket. It looked at me with unacceptable smugness, so I measured it twice more just to humiliate it.",
    "weather": "clear, -11°C (feels -18°C), wind 18 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-23T15:05:51.579Z",
+   "clock": "2026-12-23 10:05",
+   "location": "shops",
+   "text": "I am standing at the counter and my entire existence has narrowed to the terrifying prospect of this transaction. If this wooden object does not fetch enough coins, I shall be forced to glare at the sky until it changes its mind about the wind.",
+   "weather": "cloudy, -12°C (feels -18°C), wind 17 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and timber grain. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of wood harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -5446,7 +5339,7 @@
   21
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 0,
+ "coins": 4,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -5625,6 +5518,15 @@
    "shop": "hardware",
    "at": "2026-12-22T18:05:47.151Z",
    "clock": "2026-12-22 13:05"
+  },
+  {
+   "kind": "sell",
+   "item": "craft",
+   "name": "A bird feeder",
+   "coins": 4,
+   "shop": "hardware",
+   "at": "2026-12-23T15:05:51.579Z",
+   "clock": "2026-12-23 10:05"
   }
  ],
  "parcel": null,
@@ -5633,9 +5535,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My hands are long for grasping, not for tickling.",
-  "Careful, my coat is made of serious business.",
-  "I am currently meditating on structural integrity.",
   "My long fingers were built for precision woodworking and very little else.",
   "Please do not disturb the sawdust, it is heavily unionized.",
   "My long fingers prefer nails to conversation.",
@@ -5646,7 +5545,10 @@
   "I am currently accepting compliments or spare nails.",
   "My hands are long and my patience is remarkably brittle.",
   "Sawdust is just tree confetti celebrating its own demise.",
-  "I measure thrice because once is reckless and twice is suspicious."
+  "I measure thrice because once is reckless and twice is suspicious.",
+  "I am currently vibrating at a frequency of profound impatience.",
+  "Did you hear that? The air just offended my personal space.",
+  "My hands are long, but my tolerance is remarkably short today."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
