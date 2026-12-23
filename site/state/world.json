@@ -1,27 +1,32 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T06:20:32.944Z",
- "lastDecisionAt": "2026-12-23T06:20:32.944Z",
- "ticks": 433,
+ "updatedAt": "2026-12-23T07:10:16.296Z",
+ "lastDecisionAt": "2026-12-23T07:10:16.296Z",
+ "ticks": 434,
  "name": "Noodle",
- "energy": 70,
+ "energy": 79,
+ "needs": {
+  "hunger": 37,
+  "happiness": 66,
+  "curiosity": 69
+ },
  "weather": {
-  "temp": -10.2,
-  "feels": -14.9,
-  "wind": 8.5,
-  "gust": 22,
-  "visibility": 15400,
+  "temp": -10.1,
+  "feels": -14.8,
+  "wind": 9.3,
+  "gust": 21.6,
+  "visibility": 14300,
   "snowDepth": 0.032,
   "snowfall": 0,
   "code": 3,
-  "aqi": 50,
+  "aqi": 49,
   "cloud": 100,
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -10°C (feels -15°C), wind 9 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-23T06:45:58.417Z",
+  "fetchedAt": "2026-12-23T07:10:16.853Z",
   "stale": false
  },
  "now": {
@@ -1583,14 +1588,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-10T15:37:17.171Z",
-   "clock": "2026-12-10 10:37",
-   "location": "park",
-   "text": "My pockets are scandalously empty of tactical debris. I must stalk the park trail until a stick or a rock begs to be drafted into my storage.",
-   "weather": "cloudy, -5°C (feels -9°C), wind 2 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-10T16:07:13.130Z",
    "clock": "2026-12-10 11:07",
@@ -4823,6 +4820,14 @@
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
    "weather": "cloudy, -8°C (feels -13°C), wind 9 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-23T07:10:16.296Z",
+   "clock": "2026-12-23 02:10",
+   "location": "home",
+   "text": "zzz... no, YOU are a small potato...",
+   "weather": "cloudy, -10°C (feels -15°C), wind 9 km/h",
    "source": "instinct"
   }
  ],
