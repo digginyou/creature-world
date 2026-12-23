@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T09:30:19.037Z",
- "lastDecisionAt": "2026-12-23T09:30:19.037Z",
- "ticks": 437,
+ "updatedAt": "2026-12-23T10:20:34.727Z",
+ "lastDecisionAt": "2026-12-23T10:20:34.727Z",
+ "ticks": 438,
  "name": "Noodle",
  "energy": 100,
  "needs": {
-  "hunger": 43,
-  "happiness": 69,
-  "curiosity": 66
+  "hunger": 45,
+  "happiness": 70,
+  "curiosity": 65
  },
  "weather": {
   "temp": -11.4,
@@ -26,13 +26,13 @@
   "alerts": [],
   "summary": "cloudy, -11°C (feels -17°C), wind 15 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-23T10:15:18.402Z",
+  "fetchedAt": "2026-12-23T10:20:35.333Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... the gears are made of cheese...",
+  "thought": "zzz... no, YOU are a small potato...",
   "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
@@ -1588,14 +1588,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-10T17:37:22.726Z",
-   "clock": "2026-12-10 12:37",
-   "location": "park",
-   "text": "The park trail is refusing to confess where it hides the good pebbles. My long fingers are ready to commit archaeology.",
-   "weather": "clear, -2°C (feels -6°C), wind 6 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-10T18:07:20.190Z",
    "clock": "2026-12-10 13:07",
@@ -4828,6 +4820,14 @@
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
    "weather": "cloudy, -10°C (feels -16°C), wind 16 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-23T10:20:34.727Z",
+   "clock": "2026-12-23 05:20",
+   "location": "home",
+   "text": "zzz... no, YOU are a small potato...",
+   "weather": "cloudy, -11°C (feels -17°C), wind 15 km/h",
    "source": "instinct"
   }
  ],
