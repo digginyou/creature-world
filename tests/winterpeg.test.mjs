@@ -1,5 +1,5 @@
 // Winterpeg rework (Dec 22): the user's six complaints, pinned.
-// Trees out of the streets, signposts that point, snappier camera,
+// Trees out of the streets, signposts that point, a walkable town,
 // one snow treatment everywhere, roomier varied buildings, and web
 // bubbles that linger long enough to read.
 import { test } from 'node:test';
@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { townLayout, townTrees, SIGNPOSTS, roadRects, MAIN_Z, MAIN_HALF, CROSS_HALF } from '../site/js/townLayout.js';
 import { snowCover, capsVisible } from '../site/js/snowCover.js';
 import { bubbleSeconds } from '../site/js/bubbleTime.js';
-import * as orbit from '../site/js/orbit.js';
+import { BOUNDS, createVisitor, stepVisitor } from '../site/js/firstPerson.js';
 
 const rectDist = (x, z, b) => Math.hypot(
   Math.max(b.x0 - x, 0, x - b.x1),
@@ -92,18 +92,14 @@ test('web bubbles linger; touch bubbles keep the old feel', () => {
   assert.ok(bubbleSeconds(long, 6, { kind: 'think' }) >= bubbleSeconds(long, 6, { kind: 'say' }));
 });
 
-test('the camera target can roam the whole town, and damping answers faster', () => {
-  const B = orbit.TARGET_BOUNDS;
-  assert.ok(B.maxX >= 124 && B.maxZ >= 53, 'target bounds cover Winterpeg');
-  assert.ok(orbit.LAMBDA.rotate >= 7.5 && orbit.LAMBDA.zoom >= 8.5 && orbit.LAMBDA.pan >= 8.5);
-  // a pan goal in the east end of town is not clamped back west
-  const s = orbit.createOrbit({ target: { x: 100, y: 1, z: 44 }, azimuth: 0, polar: 1, radius: 20 });
-  orbit.panWorld(s, { x: 10, y: 0, z: 5 });
-  assert.ok(s.goal.target.x > 105, `east-town pan clamped to ${s.goal.target.x}`);
-  // the rendered state closes most of the gap within half a second
-  const s2 = orbit.createOrbit({ target: { x: 0, y: 1, z: 0 }, azimuth: 0, polar: 1, radius: 20 });
-  orbit.rotateBy(s2, 1, 0, 0);
-  for (let i = 0; i < 30; i += 1) orbit.step(s2, 1 / 60);
-  assert.ok(Math.abs(s2.cur.azimuth - s2.goal.azimuth) < 0.05,
-    `half a second after a drag the camera still lags ${Math.abs(s2.cur.azimuth - s2.goal.azimuth)} rad`);
+test('the visitor can walk the whole town, and walking answers fast', () => {
+  // Dec 23: the orbit camera is gone; its roaming bounds became the
+  // visitor's world bounds, which must still cover all of Winterpeg
+  assert.ok(BOUNDS.x1 >= 124 && BOUNDS.z1 >= 53, 'visitor bounds cover Winterpeg');
+  assert.ok(BOUNDS.x0 <= -40 && BOUNDS.z0 <= -30, 'and the cottage, library and woods');
+  // half a second of walking reaches most of full speed (no laggy glide)
+  const v = createVisitor(100, 44, -Math.PI / 2);
+  for (let i = 0; i < 30; i += 1) stepVisitor(v, { forward: 1 }, 1 / 60, [], 0);
+  assert.ok(v.speed > 3.0, `half a second in, walking at ${v.speed.toFixed(2)} of 3.4`);
+  assert.ok(v.x > 101, 'and already moving east through town');
 });

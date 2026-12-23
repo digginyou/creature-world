@@ -1,10 +1,11 @@
-// Three little shops at the end of the trail from his front door, each its
-// own building around a clearing: Timber & Tack the timber-frame workshop,
-// Seed & Soil the glasshouse, Ink & Paper the cottage bookshop. Each has a
-// readable sign, a window full of small real goods, and a serving counter
+// Three shops at the end of the trail from his front door, each its
+// own two-storey building around a clearing at Winterpeg's scale
+// (rebuilt Dec 23): Timber & Tack the timber-frame workshop, Seed &
+// Soil the glasshouse, Ink & Paper the bookshop. Each has a readable
+// sign, a shop window full of small real goods, and a serving counter
 // where he buys and sells.
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture, instances, rng } from './kit.js';
-import { SHOPS, SHOP_IDS, SIGN_AT, SIGN_STYLE, SIGN_BACKING, GLASSHOUSE, APRON, apronAlpha, TRAIL } from './shopData.js';
+import { SHOPS, SHOP_IDS, SHOP_DIM, SIGN_AT, SIGN_STYLE, SIGN_BACKING, GLASSHOUSE, APRON, apronAlpha, TRAIL, shopSpotPos } from './shopData.js';
 import { pot, wateringCan } from './outdoors.js';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
@@ -20,8 +21,8 @@ function signTexture(shop) {
     c.strokeRect(14, 14, w - 28, h - 28);
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    // a dark edge under the letters keeps them crisp from the Shops
-    // camera; the warm fill is what glows after dark
+    // a dark edge under the letters keeps them crisp from the
+    // plaza; the warm fill is what glows after dark
     c.lineJoin = 'round';
     c.strokeStyle = 'rgba(24,14,6,0.9)';
     c.font = `bold ${namePx}px Georgia, serif`;
@@ -194,16 +195,16 @@ function sketchbookDisplay(g, pos) {
 
 const WINDOW_GOODS = {
   hardware: [
-    [plankStack, [-0.78, 0.58, 0.78]], [paintPots, [-0.18, 0.58, 0.8]], [nailTin, [0.42, 0.58, 0.8]],
-    [hinge, [-0.72, 1.28, 0.78]], [glassPane, [-0.25, 1.28, 0.8]], [stringAndGlue, [0.35, 1.28, 0.78]],
-    [fabricRoll, [0.75, 0.58, 0.75]],
+    [plankStack, [-2.45, 0.72, 2.3]], [paintPots, [-1.55, 0.72, 2.32]], [nailTin, [-0.65, 0.72, 2.32]],
+    [hinge, [-2.35, 1.72, 2.3]], [glassPane, [-1.5, 1.72, 2.32]], [stringAndGlue, [-0.7, 1.72, 2.3]],
+    [fabricRoll, [-0.35, 0.72, 2.28]],
   ],
   garden: [
-    [seedRack, [-0.55, 0.58, 0.8]], [soilAndBulbs, [0.25, 0.58, 0.78]], [labelJar, [0.72, 0.58, 0.8]],
-    [seedRack, [0.55, 1.28, 0.8]],
+    [seedRack, [-2.2, 0.72, 2.32]], [soilAndBulbs, [-1.1, 0.72, 2.3]], [labelJar, [-0.25, 0.72, 2.32]],
+    [seedRack, [-0.55, 1.72, 2.32]],
   ],
   books: [
-    [inkAndPaper, [0.62, 1.28, 0.78]], [sketchbookDisplay, [-0.45, 1.28, 0.8]], [bookRow, [0.35, 1.28, 0.8]],
+    [inkAndPaper, [-0.55, 1.72, 2.3]], [sketchbookDisplay, [-2.2, 1.72, 2.32]], [bookRow, [-1.35, 1.72, 2.32]],
   ],
 };
 
@@ -215,50 +216,54 @@ function paneMaterial(anim, { side = THREE.FrontSide } = {}) {
   return own(m);
 }
 
-// the serving counter: shelf, brackets, brass bell and coin dish
+// the serving counter under the shop window: shelf, brackets, brass
+// bell and coin dish, wide enough for a real shopfront
 function counterUnit(g, x, z) {
-  rbox(g, 1.05, 0.05, 0.3, MAT.planks, [x, 0.82, z], [0, 0, 0], 0.01);
-  for (const dx of [-0.45, 0.45]) rbox(g, 0.06, 0.24, 0.06, MAT.darkWood, [x + dx, 0.68, z - 0.04], [0.5, 0, 0], 0.01);
-  const bell = group(g, [x + 0.3, 0.845, z]);
-  own(ball(bell, 0.035, MAT.brass, [0, 0.012, 0], [1, 0.55, 1], 12));
-  ball(bell, 0.01, MAT.brass, [0, 0.038, 0], undefined, 8);
-  cyl(g, 0.055, 0.04, 0.015, MAT.brass, [x - 0.27, 0.852, z], undefined, 12);
-  for (let i = 0; i < 3; i += 1) cyl(g, 0.016, 0.016, 0.004, MAT.brass, [x - 0.29 + i * 0.025, 0.862, z - 0.01 + (i % 2) * 0.015], undefined, 10);
+  rbox(g, 2.3, 0.06, 0.42, MAT.planks, [x, 0.92, z], [0, 0, 0], 0.01);
+  for (const dx of [-1.0, 0, 1.0]) rbox(g, 0.07, 0.3, 0.07, MAT.darkWood, [x + dx, 0.76, z - 0.05], [0.5, 0, 0], 0.01);
+  const bell = group(g, [x + 0.75, 0.95, z]);
+  own(ball(bell, 0.04, MAT.brass, [0, 0.014, 0], [1, 0.55, 1], 12));
+  ball(bell, 0.011, MAT.brass, [0, 0.042, 0], undefined, 8);
+  cyl(g, 0.06, 0.045, 0.016, MAT.brass, [x - 0.7, 0.958, z], undefined, 12);
+  for (let i = 0; i < 3; i += 1) cyl(g, 0.017, 0.017, 0.004, MAT.brass, [x - 0.72 + i * 0.027, 0.968, z - 0.01 + (i % 2) * 0.016], undefined, 10);
 }
 
-// the door in its opening (x 0.55..1.1), with its OPEN sign
+// the door in its opening (local x 1.2..2.2, 1.9 tall — the same
+// door height as the town and the cottage), with its OPEN sign
 function doorUnit(g, shop, paneMat, style) {
-  const door = group(g, [0.825, 0, 1.2]);
+  const { x: dx0, w } = SHOP_DIM.door;
+  const door = group(g, [dx0, 0, SHOP_DIM.front]);
   if (style === 'ledged') {
-    for (const dx of [-0.18, 0, 0.18]) rbox(door, 0.17, 1.9, 0.05, MAT.darkWood, [dx, 1.13, 0], [0, 0, 0], 0.01);
-    for (const y of [0.45, 1.8]) rbox(door, 0.55, 0.12, 0.06, MAT.darkWood, [0, y, 0.01]);
-    rbox(door, 0.62, 0.11, 0.06, MAT.darkWood, [0, 1.12, 0.01], [0, 0, 0.72]);
-    for (const y of [0.45, 1.8]) box(door, 0.16, 0.05, 0.07, MAT.iron, [-0.24, y, 0.02]);
-    torus(door, 0.045, 0.008, MAT.iron, [0.18, 1.08, 0.06], [0.3, 0, 0]);
+    for (const dx of [-0.33, 0, 0.33]) rbox(door, 0.31, 1.9, 0.06, MAT.darkWood, [dx, 1.13, 0], [0, 0, 0], 0.01);
+    for (const y of [0.45, 1.8]) rbox(door, 1.0, 0.14, 0.07, MAT.darkWood, [0, y, 0.01]);
+    rbox(door, 1.12, 0.12, 0.07, MAT.darkWood, [0, 1.12, 0.01], [0, 0, 0.62]);
+    for (const y of [0.45, 1.8]) box(door, 0.2, 0.06, 0.08, MAT.iron, [-0.42, y, 0.02]);
+    torus(door, 0.055, 0.009, MAT.iron, [0.32, 1.08, 0.07], [0.3, 0, 0]);
   } else if (style === 'glass') {
     const frame = own(std(shop.trim, { map: TEX.wood, rough: 0.75 }));
-    for (const dx of [-0.24, 0.24]) rbox(door, 0.07, 1.9, 0.05, frame, [dx, 1.13, 0]);
-    for (const y of [0.24, 1.13, 2.02]) rbox(door, 0.55, 0.07, 0.05, frame, [0, y, 0]);
-    own(box(door, 0.42, 0.82, 0.02, paneMat, [0, 1.58, 0]));
-    own(box(door, 0.42, 0.82, 0.02, paneMat, [0, 0.68, 0]));
-    ball(door, 0.03, MAT.brass, [-0.18, 1.1, 0.05], undefined, 10);
+    for (const dx of [-0.45, 0.45]) rbox(door, 0.09, 1.9, 0.06, frame, [dx, 1.13, 0]);
+    for (const y of [0.24, 1.13, 2.02]) rbox(door, w, 0.08, 0.06, frame, [0, y, 0]);
+    own(box(door, 0.8, 0.82, 0.02, paneMat, [0, 1.58, 0]));
+    own(box(door, 0.8, 0.82, 0.02, paneMat, [0, 0.68, 0]));
+    ball(door, 0.035, MAT.brass, [-0.34, 1.1, 0.06], undefined, 10);
   } else {
     const trim = own(std(shop.trim, { map: TEX.wood, rough: 0.75 }));
-    rbox(door, 0.55, 1.9, 0.05, trim, [0, 1.13, 0], [0, 0, 0], 0.015);
-    own(box(door, 0.3, 0.42, 0.055, paneMat, [0, 1.62, 0]));
-    ball(door, 0.03, MAT.brass, [-0.2, 1.05, 0.05], undefined, 10);
+    rbox(door, w, 1.9, 0.06, trim, [0, 1.13, 0], [0, 0, 0], 0.015);
+    own(box(door, 0.5, 0.6, 0.065, paneMat, [0, 1.58, 0]));
+    ball(door, 0.035, MAT.brass, [-0.36, 1.05, 0.06], undefined, 10);
   }
-  const openTex = canvasTexture(128, 64, (c, w, h) => {
-    c.fillStyle = '#f3ead8'; c.fillRect(0, 0, w, h);
+  const openTex = canvasTexture(128, 64, (c, w2, h) => {
+    c.fillStyle = '#f3ead8'; c.fillRect(0, 0, w2, h);
     c.fillStyle = '#3a2418'; c.font = 'bold 36px Georgia, serif'; c.textAlign = 'center';
-    c.fillText('OPEN', w / 2, 44);
+    c.fillText('OPEN', w2 / 2, 44);
   });
-  own(add(door, new THREE.PlaneGeometry(0.24, 0.12), new THREE.MeshStandardMaterial({ map: openTex, roughness: 0.9 }), [0, 1.62, 0.04], [0, 0, 0], false));
-  rbox(g, 0.7, 0.08, 0.3, MAT.stone, [0.825, 0.22, 1.35], [0, 0, 0], 0.02); // doorstep
+  own(add(door, new THREE.PlaneGeometry(0.3, 0.15), new THREE.MeshStandardMaterial({ map: openTex, roughness: 0.9 }), [0, 1.58, 0.045], [0, 0, 0], false));
+  rbox(g, 1.25, 0.09, 0.42, MAT.stone, [dx0, 0.13, SHOP_DIM.front + 0.22], [0, 0, 0], 0.02); // doorstep
 }
 
 // the big readable sign, at its SIGN_AT spot on the building, with a
-// little lamp over it so the lettering reads after dark
+// little lamp over it so the lettering reads after dark. Dark board,
+// cream letters — the pattern the town signposts settled on.
 function signUnit(g, anim, id, shop) {
   const { x, y, z } = SIGN_AT[id];
   const trim = own(std(shop.trim, { map: TEX.wood, rough: 0.75 }));
@@ -269,39 +274,36 @@ function signUnit(g, anim, id, shop) {
     // the roof panes crossed the sign's top half and washed it out
     const back = own(std(0x1a2a12, { map: TEX.wood, rough: 0.9 }));
     rbox(g, SIGN_BACKING.w, SIGN_BACKING.h, SIGN_BACKING.t, back, [x, y, z + SIGN_BACKING.dz], [0, 0, 0], 0.01);
-    const beamY = y + SIGN_BACKING.h / 2 + 0.06;
-    rbox(g, 2.84, 0.1, 0.08, trim, [x, beamY, z + SIGN_BACKING.dz]);
-    for (const dx of [-0.95, 0.95]) {
-      // straps from the beam down to the backing's top edge
-      rbox(g, 0.05, 0.16, 0.02, MAT.iron, [x + dx, beamY - 0.06, z + SIGN_BACKING.dz]);
-      // arms from the front frame out to the backing's lower back
-      cyl(g, 0.018, 0.018, 0.3, MAT.iron, [x + dx, y - 0.3, (GLASSHOUSE.glassZ + z + SIGN_BACKING.dz) / 2], [Math.PI / 2, 0, 0], 6);
+    const beamY = y + SIGN_BACKING.h / 2 + 0.08;
+    rbox(g, SIGN_BACKING.w + 0.15, 0.12, 0.09, trim, [x, beamY, z + SIGN_BACKING.dz]);
+    for (const dx of [-2.0, 2.0]) {
+      rbox(g, 0.06, 0.18, 0.02, MAT.iron, [x + dx, beamY - 0.07, z + SIGN_BACKING.dz]);
+      cyl(g, 0.02, 0.02, 0.34, MAT.iron, [x + dx, y - 0.42, (GLASSHOUSE.glassZ + z + SIGN_BACKING.dz) / 2], [Math.PI / 2, 0, 0], 6);
     }
-    // raked struts carry the beam from the eave corners
     for (const s of [-1, 1]) {
       const rise = beamY - GLASSHOUSE.eaveY;
       const run = (z + SIGN_BACKING.dz) - GLASSHOUSE.glassZ;
-      cyl(g, 0.03, 0.03, Math.hypot(rise, run), trim, [x + s * 1.3, GLASSHOUSE.eaveY + rise / 2, GLASSHOUSE.glassZ + run / 2], [Math.atan2(run, rise), 0, 0], 6);
+      cyl(g, 0.035, 0.035, Math.hypot(rise, run), trim, [x + s * 2.55, GLASSHOUSE.eaveY + rise / 2, GLASSHOUSE.glassZ + run / 2], [Math.atan2(run, rise), 0, 0], 6);
     }
   }
   const tex = signTexture(shop);
   const signMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, emissive: SIGN_STYLE.emissive, emissiveMap: tex, emissiveIntensity: 0.12 });
   anim.panes.push(signMat); // rides the pane curve: faint by day, glowing at night
-  const sign = own(add(g, new THREE.BoxGeometry(SIGN_STYLE.boardW, SIGN_STYLE.boardH, 0.05), signMat, [x, y, z]));
+  const sign = own(add(g, new THREE.BoxGeometry(SIGN_STYLE.boardW, SIGN_STYLE.boardH, 0.06), signMat, [x, y, z]));
   sign.castShadow = true;
-  rbox(g, 2.42, 0.06, 0.07, trim, [x, y + 0.22, z]);
-  rbox(g, 2.42, 0.06, 0.07, trim, [x, y - 0.22, z]);
-  // the sign lamp: an iron bar with two little lamps washing the face,
+  rbox(g, SIGN_STYLE.boardW + 0.14, 0.08, 0.08, trim, [x, y + SIGN_STYLE.boardH / 2 + 0.03, z]);
+  rbox(g, SIGN_STYLE.boardW + 0.14, 0.08, 0.08, trim, [x, y - SIGN_STYLE.boardH / 2 - 0.03, z]);
+  // the sign lamps: an iron bar with two little lamps washing the face,
   // lit by a point light in front of the sign (the door lantern's light
   // sits behind the face and never reaches it)
   const lampY = y + SIGN_STYLE.lampUp;
-  rbox(g, 1.7, 0.035, 0.035, MAT.iron, [x, lampY, z + 0.3]);
-  for (const dx of [-0.7, 0.7]) {
-    cyl(g, 0.012, 0.012, 0.32, MAT.iron, [x + dx, y + 0.26, z + 0.15], [Math.PI / 2.6, 0, 0], 5);
-    own(cyl(g, 0.032, 0.04, 0.07, new THREE.MeshStandardMaterial({ color: 0xffd58a, emissive: 0xffb85a, emissiveIntensity: 1.4, transparent: true, opacity: 0.9 }), [x + dx, lampY - 0.05, z + 0.3], undefined, 6));
-    own(add(g, new THREE.ConeGeometry(0.055, 0.045, 6), MAT.iron, [x + dx, lampY + 0.01, z + 0.3]));
+  rbox(g, 2.9, 0.04, 0.04, MAT.iron, [x, lampY, z + 0.42]);
+  for (const dx of [-1.3, 1.3]) {
+    cyl(g, 0.014, 0.014, 0.44, MAT.iron, [x + dx, y + SIGN_STYLE.boardH / 2 + 0.18, z + 0.21], [Math.PI / 2.6, 0, 0], 5);
+    own(cyl(g, 0.04, 0.05, 0.09, new THREE.MeshStandardMaterial({ color: 0xffd58a, emissive: 0xffb85a, emissiveIntensity: 1.4, transparent: true, opacity: 0.9 }), [x + dx, lampY - 0.06, z + 0.42], undefined, 6));
+    own(add(g, new THREE.ConeGeometry(0.07, 0.055, 6), MAT.iron, [x + dx, lampY + 0.01, z + 0.42]));
   }
-  const glowMesh = glow(g, 0.9, [x, lampY - 0.04, z + 0.32], 0xffc070, 0.4);
+  const glowMesh = glow(g, 1.4, [x, lampY - 0.05, z + 0.45], 0xffc070, 0.4);
   const light = new THREE.PointLight(0xffc27a, 0, SIGN_STYLE.lampDist, SIGN_STYLE.lampDecay);
   light.position.set(x, lampY, z + SIGN_STYLE.lampOut);
   g.add(light);
@@ -311,54 +313,56 @@ function signUnit(g, anim, id, shop) {
 // a hanging sign on an iron bracket, for the walk up the trail
 function hangingUnit(g, anim, id, shop, x, y, z) {
   const bracket = group(g, [x, y, z]);
-  cyl(bracket, 0.014, 0.014, 0.5, MAT.iron, [0, 0, 0.12], [Math.PI / 2, 0, 0], 6);
+  cyl(bracket, 0.016, 0.016, 0.62, MAT.iron, [0, 0, 0.15], [Math.PI / 2, 0, 0], 6);
   const hangTex = hangingSignTexture(id, shop);
   const hangMat = new THREE.MeshStandardMaterial({ map: hangTex, roughness: 0.85, emissive: SIGN_STYLE.emissive, emissiveMap: hangTex, emissiveIntensity: 0.12 });
   anim.panes.push(hangMat);
   const hangSide = std(shop.trim, { rough: 0.8 });
-  const hang = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.42, 0.42), [hangMat, hangMat, hangSide, hangSide, hangSide, hangSide]);
-  hang.position.set(0, -0.3, 0.3);
+  const hang = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.55, 0.55), [hangMat, hangMat, hangSide, hangSide, hangSide, hangSide]);
+  hang.position.set(0, -0.38, 0.38);
   hang.castShadow = true;
   bracket.add(hang);
-  cyl(bracket, 0.006, 0.006, 0.12, MAT.iron, [0, -0.06, 0.3], undefined, 5);
+  cyl(bracket, 0.007, 0.007, 0.14, MAT.iron, [0, -0.07, 0.38], undefined, 5);
 }
 
 // a lantern by the door and warm light spilling out at night
 function lanternUnit(g, anim, x, y, z, lightPos = [-0.2, 1.3, 0.7], base = 3.2) {
   const lantern = group(g, [x, y, z]);
-  cyl(lantern, 0.012, 0.012, 0.16, MAT.iron, [0, 0.1, 0], [0, 0, 0.5], 5);
-  own(cyl(lantern, 0.045, 0.055, 0.1, new THREE.MeshStandardMaterial({ color: 0xffd58a, emissive: 0xffb85a, emissiveIntensity: 1.4, transparent: true, opacity: 0.9 }), [0.03, 0, 0], undefined, 6));
-  own(add(lantern, new THREE.ConeGeometry(0.08, 0.06, 6), MAT.iron, [0.03, 0.08, 0]));
-  const glowMesh = glow(lantern, 0.7, [0.03, 0, 0], 0xffc070, 0.55);
-  const light = new THREE.PointLight(0xffb060, 0, 8, 1.8);
+  cyl(lantern, 0.014, 0.014, 0.2, MAT.iron, [0, 0.12, 0], [0, 0, 0.5], 5);
+  own(cyl(lantern, 0.055, 0.065, 0.12, new THREE.MeshStandardMaterial({ color: 0xffd58a, emissive: 0xffb85a, emissiveIntensity: 1.4, transparent: true, opacity: 0.9 }), [0.04, 0, 0], undefined, 6));
+  own(add(lantern, new THREE.ConeGeometry(0.095, 0.07, 6), MAT.iron, [0.04, 0.09, 0]));
+  const glowMesh = glow(lantern, 0.85, [0.04, 0, 0], 0xffc070, 0.55);
+  const light = new THREE.PointLight(0xffb060, 0, 9, 1.8);
   light.position.set(...lightPos);
   g.add(light);
   anim.night.push({ light, base, mesh: glowMesh });
 }
 
-// interior: dark back board and two shelves of goods behind the glass
+// interior: dark back board and two long shelves of goods behind the
+// shop window, at real goods size spread across a real shopfront
 function interiorUnit(g, id, goods = WINDOW_GOODS[id]) {
-  own(box(g, 1.7, 1.5, 0.04, std(0x2e2015, { rough: 1 }), [-0.2, 1.05, 0.42]));
-  for (const y of [0.56, 1.26]) rbox(g, 1.7, 0.035, 0.42, MAT.darkWood, [-0.2, y, 0.66]);
+  const { x: wx } = SHOP_DIM.window;
+  own(box(g, 3.1, 2.3, 0.05, std(0x2e2015, { rough: 1 }), [wx, 1.65, 1.55]));
+  for (const y of [0.7, 1.7]) rbox(g, 3.1, 0.04, 0.55, MAT.darkWood, [wx, y, 2.05]);
   for (const [make, pos] of goods) make(g, pos);
 }
 
 // a pitched roof: gable triangles, two panels, ridge cap, snow registered
-function roofUnit(g, snowables, { eaveY = 2.38, ridgeY = 3.23, halfSpan = 1.53, len = 3.0, mat = MAT.shingles, gableMat, trimMat, caps = true }) {
+function roofUnit(g, snowables, { eaveY = SHOP_DIM.wallTop, ridgeY = SHOP_DIM.ridge, halfSpan = 3.1, len = 7.2, mat = MAT.shingles, gableMat, trimMat, caps = true }) {
   const pitch = Math.atan2(ridgeY - eaveY, halfSpan);
-  const panelLen = Math.hypot(halfSpan, ridgeY - eaveY) + 0.1;
+  const panelLen = Math.hypot(halfSpan, ridgeY - eaveY) + 0.12;
   const gable = new THREE.Shape();
-  gable.moveTo(-1.2, 0); gable.lineTo(1.2, 0); gable.lineTo(0, ridgeY - eaveY);
+  gable.moveTo(-SHOP_DIM.front, 0); gable.lineTo(SHOP_DIM.front, 0); gable.lineTo(0, ridgeY - eaveY);
   for (const s of [-1, 1]) {
-    const tri = own(add(g, new THREE.ExtrudeGeometry(gable, { depth: 0.06, bevelEnabled: false }), gableMat, [s * 1.32 - 0.03, eaveY, 0], [0, Math.PI / 2, 0]));
+    const tri = own(add(g, new THREE.ExtrudeGeometry(gable, { depth: 0.08, bevelEnabled: false }), gableMat, [s * (SHOP_DIM.w / 2) - 0.04, eaveY, 0], [0, Math.PI / 2, 0]));
     tri.castShadow = true;
   }
-  rbox(g, len - 0.3, 0.24, 0.05, trimMat, [0, eaveY + 0.06, 1.21]); // frieze board closing wall to eave
+  rbox(g, len - 0.4, 0.3, 0.06, trimMat, [0, eaveY + 0.08, SHOP_DIM.front + 0.01]); // frieze board closing wall to eave
   const panels = [];
   for (const s of [-1, 1]) {
-    panels.push(rbox(g, len, 0.06, panelLen, mat, [0, (eaveY + ridgeY) / 2, s * halfSpan / 2], [s * pitch, 0, 0], 0.02));
+    panels.push(rbox(g, len, 0.07, panelLen, mat, [0, (eaveY + ridgeY) / 2, s * halfSpan / 2], [s * pitch, 0, 0], 0.02));
   }
-  rbox(g, len, 0.07, 0.16, trimMat, [0, ridgeY + 0.02, 0], [0, 0, 0], 0.02);
+  rbox(g, len, 0.08, 0.18, trimMat, [0, ridgeY + 0.02, 0], [0, 0, 0], 0.02);
   if (caps) {
     g.updateMatrixWorld(true);
     for (const panel of panels) {
@@ -366,37 +370,75 @@ function roofUnit(g, snowables, { eaveY = 2.38, ridgeY = 3.23, halfSpan = 1.53, 
       const quat = new THREE.Quaternion();
       panel.getWorldPosition(pos);
       panel.getWorldQuaternion(quat);
-      pos.y += 0.09;
+      pos.y += 0.1;
       snowables.roofs.push({ pos, rot: new THREE.Euler().setFromQuaternion(quat), size: [len, panelLen] });
     }
   }
   return panels;
 }
 
-// the standard front wall, built around the window (x -1.02..0.08,
-// y 0.55..1.75) and the door (x 0.55..1.1)
+// the standard two-storey front wall, built around the shop window
+// (x -2.8..-0.2, y 0.7..2.6), the door (x 1.2..2.2) and three upper
+// windows (y 3.45..4.65); the sign band between floors stays solid
 function frontWall(g, wallMat, trimMat) {
-  box(g, 0.33, 2.2, 0.08, wallMat, [-1.185, 1.28, 1.2]);
-  box(g, 0.47, 2.2, 0.08, wallMat, [0.315, 1.28, 1.2]);
-  box(g, 0.25, 2.2, 0.08, wallMat, [1.225, 1.28, 1.2]);
-  box(g, 1.1, 0.37, 0.08, wallMat, [-0.47, 0.365, 1.2]); // under the window
-  box(g, 1.1, 0.45, 0.08, wallMat, [-0.47, 1.975, 1.2]); // over the window
-  box(g, 0.55, 0.3, 0.08, wallMat, [0.825, 2.05, 1.2]); // over the door
-  for (const s of [-1, 1]) rbox(g, 0.12, 2.2, 0.12, trimMat, [s * 1.35, 1.28, 1.2], [0, 0, 0], 0.02);
+  const F = SHOP_DIM.front;
+  const top = SHOP_DIM.wallTop;
+  const h = top - 0.18;
+  const cy = 0.18 + h / 2;
+  // ground floor piers and spandrels
+  box(g, 0.5, h, 0.1, wallMat, [-3.05, cy, F]);
+  box(g, 1.4, h, 0.1, wallMat, [0.5, cy, F]);
+  box(g, 1.1, h, 0.1, wallMat, [2.75, cy, F]);
+  box(g, 2.6, 0.52, 0.1, wallMat, [-1.5, 0.44, F]); // under the window
+  box(g, 2.6, top - 2.6, 0.1, wallMat, [-1.5, (top + 2.6) / 2, F]); // over the window, sign band + upper wall
+  box(g, 1.0, top - 2.08, 0.1, wallMat, [1.7, (top + 2.08) / 2, F]); // over the door
+  for (const s of [-1, 1]) rbox(g, 0.16, h, 0.16, trimMat, [s * (SHOP_DIM.w / 2), cy, F], [0, 0, 0], 0.02);
+  // a floor band between storeys
+  rbox(g, SHOP_DIM.w + 0.1, 0.14, 0.06, trimMat, [0, 2.78, F + 0.04]);
 }
 
-// window frame, mullions, and glass in the standard opening
+// shop window frame, mullions, and glass in the standard opening
 function windowUnit(g, trimMat, paneMat) {
-  for (const [w, h, x, y] of [[1.22, 0.07, -0.47, 1.785], [1.22, 0.07, -0.47, 0.515], [0.07, 1.34, -1.055, 1.15], [0.07, 1.34, 0.115, 1.15], [0.045, 1.2, -0.47, 1.15], [1.1, 0.04, -0.47, 1.15]]) {
-    rbox(g, w, h, 0.1, trimMat, [x, y, 1.2], [0, 0, 0], 0.015);
+  const { x, w, y0, y1 } = SHOP_DIM.window;
+  const F = SHOP_DIM.front;
+  const cy = (y0 + y1) / 2;
+  for (const [bw, bh, bx, by] of [
+    [w + 0.16, 0.09, x, y1 + 0.04], [w + 0.16, 0.09, x, y0 - 0.04],
+    [0.09, y1 - y0 + 0.1, x - w / 2 - 0.04, cy], [0.09, y1 - y0 + 0.1, x + w / 2 + 0.04, cy],
+    [0.055, y1 - y0, x - w / 6, cy], [0.055, y1 - y0, x + w / 6, cy],
+    [w, 0.05, x, cy],
+  ]) {
+    rbox(g, bw, bh, 0.12, trimMat, [bx, by, F], [0, 0, 0], 0.015);
   }
-  own(add(g, new THREE.PlaneGeometry(1.1, 1.2), paneMat, [-0.47, 1.15, 1.19], [0, 0, 0], false));
+  own(add(g, new THREE.PlaneGeometry(w, y1 - y0), paneMat, [x, cy, F - 0.01], [0, 0, 0], false));
+}
+
+// two upper-storey windows flanking the sign, with sills, glowing
+// after dark like the town's — a lived-in second floor over the shop
+function upperWindows(g, trimMat, paneMat, snowables) {
+  for (const x of [-2.45, 2.45]) {
+    const y = 4.05;
+    rbox(g, 1.0, 1.3, 0.08, trimMat, [x, y, SHOP_DIM.front + 0.01]);
+    own(add(g, new THREE.PlaneGeometry(0.84, 1.14), paneMat, [x, y, SHOP_DIM.front + 0.06], [0, 0, 0], false));
+    rbox(g, 0.045, 1.14, 0.04, trimMat, [x, y, SHOP_DIM.front + 0.07]);
+    rbox(g, 0.84, 0.045, 0.04, trimMat, [x, y, SHOP_DIM.front + 0.07]);
+    rbox(g, 1.14, 0.08, 0.18, trimMat, [x, y - 0.69, SHOP_DIM.front + 0.05]);
+    snowables.mounds.push({ parent: g, p: [x, y - 0.62, SHOP_DIM.front + 0.05], s: [0.45, 0.05, 0.07] });
+  }
 }
 
 // stone footing and plank floor every shop stands on
 function footing(g) {
-  rbox(g, 2.95, 0.18, 2.65, MAT.stone, [0, 0.09, 0], [0, 0, 0], 0.03);
-  box(g, 2.7, 0.04, 2.4, MAT.planks, [0, 0.2, 0]);
+  rbox(g, SHOP_DIM.w + 0.35, 0.18, SHOP_DIM.d + 0.35, MAT.stone, [0, 0.09, 0], [0, 0, 0], 0.03);
+  box(g, SHOP_DIM.w, 0.04, SHOP_DIM.d, MAT.planks, [0, 0.2, 0]);
+}
+
+// side and back walls at the shared two-storey height
+function shellWalls(g, wallMat) {
+  const h = SHOP_DIM.wallTop - 0.18;
+  const cy = 0.18 + h / 2;
+  box(g, SHOP_DIM.w, h, 0.1, wallMat, [0, cy, -SHOP_DIM.front]);
+  for (const s of [-1, 1]) box(g, 0.1, h, SHOP_DIM.d, wallMat, [s * (SHOP_DIM.w / 2), cy, 0]);
 }
 
 // ---- Timber & Tack: the timber-frame workshop -------------------------------
@@ -413,83 +455,87 @@ function buildTimber(scene, snowables, anim) {
   const paneMat = paneMaterial(anim);
 
   footing(g);
-  box(g, 2.7, 2.2, 0.08, plaster, [0, 1.28, -1.2]);
-  for (const s of [-1, 1]) box(g, 0.08, 2.2, 2.4, plaster, [s * 1.35, 1.28, 0]);
+  shellWalls(g, plaster);
   frontWall(g, plaster, beam);
   // exposed timber frame: posts, rails and braces over the plaster
+  const top = SHOP_DIM.wallTop;
   for (const s of [-1, 1]) {
-    rbox(g, 0.15, 2.2, 0.15, beam, [s * 1.35, 1.28, -1.2], [0, 0, 0], 0.02);
-    rbox(g, 0.1, 0.14, 2.4, beam, [s * 1.38, 2.3, 0]);
-    rbox(g, 0.1, 0.14, 2.4, beam, [s * 1.38, 0.3, 0]);
-    rbox(g, 0.09, 1.15, 0.09, beam, [s * 1.38, 1.3, -0.55], [0.7, 0, 0]);
-    rbox(g, 0.09, 1.15, 0.09, beam, [s * 1.38, 1.3, 0.55], [-0.7, 0, 0]);
+    rbox(g, 0.18, top - 0.18, 0.18, beam, [s * (SHOP_DIM.w / 2), (top + 0.18) / 2, -SHOP_DIM.front], [0, 0, 0], 0.02);
+    for (const y of [top - 0.12, 2.78, 0.35]) rbox(g, 0.12, 0.16, SHOP_DIM.d, beam, [s * (SHOP_DIM.w / 2 + 0.03), y, 0]);
+    for (const z of [-1.9, 0, 1.9]) rbox(g, 0.12, top - 0.18, 0.12, beam, [s * (SHOP_DIM.w / 2 + 0.03), (top + 0.18) / 2, z]);
+    rbox(g, 0.1, 2.0, 0.1, beam, [s * (SHOP_DIM.w / 2 + 0.03), 1.55, -0.95], [0.65, 0, 0]);
+    rbox(g, 0.1, 2.0, 0.1, beam, [s * (SHOP_DIM.w / 2 + 0.03), 1.55, 0.95], [-0.65, 0, 0]);
+    rbox(g, 0.1, 1.8, 0.1, beam, [s * (SHOP_DIM.w / 2 + 0.03), 3.95, -0.95], [-0.6, 0, 0]);
+    rbox(g, 0.1, 1.8, 0.1, beam, [s * (SHOP_DIM.w / 2 + 0.03), 3.95, 0.95], [0.6, 0, 0]);
   }
-  rbox(g, 2.82, 0.15, 0.1, beam, [0, 2.31, 1.22]);
-  rbox(g, 2.82, 0.13, 0.1, beam, [0, 0.28, 1.22]);
-  for (const s of [-1, 1]) rbox(g, 0.09, 0.62, 0.09, beam, [s * 1.22, 2.02, 1.24], [0, 0, s * 0.6]);
+  rbox(g, SHOP_DIM.w + 0.15, 0.17, 0.12, beam, [0, top - 0.1, SHOP_DIM.front + 0.02]);
+  rbox(g, SHOP_DIM.w + 0.15, 0.15, 0.12, beam, [0, 0.3, SHOP_DIM.front + 0.02]);
+  for (const x of [-2.9, -0.1, 2.9]) rbox(g, 0.13, 2.6, 0.13, beam, [x, 1.5, SHOP_DIM.front + 0.03]);
+  for (const s of [-1, 1]) rbox(g, 0.1, 0.95, 0.1, beam, [s * 3.0, 4.65, SHOP_DIM.front + 0.03], [0, 0, s * 0.6]);
 
   windowUnit(g, beam, paneMat);
-  counterUnit(g, 0.15, 1.36);
+  upperWindows(g, beam, paneMat, snowables);
+  counterUnit(g, -0.4, SHOP_DIM.front + 0.22);
   doorUnit(g, shop, paneMat, 'ledged');
   interiorUnit(g, 'hardware');
-  plankStack(g, [0.72, 1.28, 0.72]);
+  plankStack(g, [0.6, 1.72, 2.25]);
 
-  // a lean-to porch over the front, its fascia carrying the sign
-  for (const x of [-1.25, 1.25]) cyl(g, 0.055, 0.065, 1.95, beam, [x, 0.98, 1.98], undefined, 8);
-  const lean = rbox(g, 2.95, 0.045, 0.95, MAT.planks, [0, 2.06, 1.62], [0.23, 0, 0], 0.01);
+  // a lean-to porch over the shopfront, posts at the plaza edge; the
+  // sign hangs on the wall above it, clear of the porch roof
+  for (const x of [-3.0, 3.0]) cyl(g, 0.07, 0.085, 2.95, beam, [x, 1.48, 4.15], undefined, 8);
+  const lean = rbox(g, 6.7, 0.06, 1.65, MAT.planks, [0, 3.08, 3.5], [0.22, 0, 0], 0.01);
   g.updateMatrixWorld(true);
   {
     const pos = new THREE.Vector3();
     const quat = new THREE.Quaternion();
     lean.getWorldPosition(pos);
     lean.getWorldQuaternion(quat);
-    pos.y += 0.07;
-    snowables.roofs.push({ pos, rot: new THREE.Euler().setFromQuaternion(quat), size: [2.95, 0.95] });
+    pos.y += 0.08;
+    snowables.roofs.push({ pos, rot: new THREE.Euler().setFromQuaternion(quat), size: [6.7, 1.65] });
   }
   signUnit(g, anim, 'hardware', shop);
-  hangingUnit(g, anim, 'hardware', shop, 1.25, 1.88, 1.98);
-  lanternUnit(g, anim, -1.25, 1.72, 2.0);
+  hangingUnit(g, anim, 'hardware', shop, 3.0, 2.85, 4.15);
+  lanternUnit(g, anim, -3.0, 2.55, 4.2, [-1.5, 1.6, 2.2]);
 
-  roofUnit(g, snowables, { ridgeY: 3.45, halfSpan: 1.65, len: 3.3, gableMat: plaster, trimMat: beam });
-  // ridge beam ends poking through the gables, and a king post in each
+  roofUnit(g, snowables, { gableMat: plaster, trimMat: beam });
   for (const s of [-1, 1]) {
-    rbox(g, 0.3, 0.12, 0.12, beam, [s * 1.5, 3.4, 0]);
-    rbox(g, 0.09, 0.95, 0.09, beam, [s * 1.36, 2.85, 0]);
+    rbox(g, 0.4, 0.14, 0.14, beam, [s * (SHOP_DIM.w / 2 + 0.25), SHOP_DIM.ridge - 0.08, 0]);
+    rbox(g, 0.11, 1.9, 0.11, beam, [s * (SHOP_DIM.w / 2 + 0.02), (SHOP_DIM.wallTop + SHOP_DIM.ridge) / 2, 0]);
   }
 
   // the yard: plank stacks, a sawbuck with a log, firewood, crates, a barrel
-  const yard = group(g, [-2.15, 0, 0.7], 0.1);
-  for (let i = 0; i < 5; i += 1) rbox(yard, 0.95, 0.04, 0.16, MAT.planks, [0, 0.04 + i * 0.042, (i % 2) * 0.03], [0, (i - 2) * 0.03, 0], 0.008);
-  for (let i = 0; i < 3; i += 1) rbox(yard, 0.95, 0.04, 0.16, MAT.planks, [0.15, 0.26 + i * 0.042, 0.05], [0, 0.12, 0], 0.008);
-  const buck = group(yard, [-0.15, 0, 0.85], 0.4);
-  for (const dx of [-0.3, 0.3]) for (const s of [-1, 1]) rbox(buck, 0.06, 0.55, 0.06, beam, [dx, 0.24, s * 0.1], [s * 0.5, 0, 0]);
-  cyl(buck, 0.09, 0.1, 0.85, MAT.bark, [0, 0.52, 0], [0, 0, Math.PI / 2], 10);
-  const saw = group(buck, [0.1, 0.58, 0.14], 0.3);
-  own(box(saw, 0.5, 0.11, 0.008, std(0xb9c0c8, { metal: 0.85, rough: 0.3 }), [0, 0, 0], [0.2, 0, -0.15]));
-  rbox(saw, 0.09, 0.13, 0.03, MAT.darkWood, [-0.3, -0.01, 0], [0.2, 0, -0.15], 0.01);
-  const woodpile = group(g, [-1.62, 0, -0.75], 0.05);
-  for (let row = 0; row < 3; row += 1) for (let i = 0; i < 4 - row; i += 1) {
-    cyl(woodpile, 0.07, 0.07, 0.55, MAT.bark, [(i - (3 - row) / 2) * 0.15, 0.07 + row * 0.12, 0], [Math.PI / 2, 0, 0], 8);
+  const yard = group(g, [-4.5, 0, 1.4], 0.1);
+  for (let i = 0; i < 6; i += 1) rbox(yard, 1.6, 0.05, 0.22, MAT.planks, [0, 0.05 + i * 0.052, (i % 2) * 0.04], [0, (i - 2) * 0.03, 0], 0.008);
+  for (let i = 0; i < 4; i += 1) rbox(yard, 1.6, 0.05, 0.22, MAT.planks, [0.2, 0.38 + i * 0.052, 0.06], [0, 0.12, 0], 0.008);
+  const buck = group(yard, [-0.2, 0, 1.3], 0.4);
+  for (const dx of [-0.4, 0.4]) for (const s of [-1, 1]) rbox(buck, 0.07, 0.65, 0.07, beam, [dx, 0.28, s * 0.12], [s * 0.5, 0, 0]);
+  cyl(buck, 0.11, 0.12, 1.1, MAT.bark, [0, 0.62, 0], [0, 0, Math.PI / 2], 10);
+  const saw = group(buck, [0.12, 0.69, 0.16], 0.3);
+  own(box(saw, 0.55, 0.12, 0.008, std(0xb9c0c8, { metal: 0.85, rough: 0.3 }), [0, 0, 0], [0.2, 0, -0.15]));
+  rbox(saw, 0.1, 0.14, 0.03, MAT.darkWood, [-0.33, -0.01, 0], [0.2, 0, -0.15], 0.01);
+  const woodpile = group(g, [-3.85, 0, -1.6], 0.05);
+  for (let row = 0; row < 4; row += 1) for (let i = 0; i < 5 - row; i += 1) {
+    cyl(woodpile, 0.08, 0.08, 0.7, MAT.bark, [(i - (4 - row) / 2) * 0.17, 0.08 + row * 0.14, 0], [Math.PI / 2, 0, 0], 8);
   }
   const crate = (x, z, y, ry) => {
     const c = group(g, [x, y, z], ry);
-    rbox(c, 0.5, 0.36, 0.5, MAT.planks, [0, 0.18, 0], [0, 0, 0], 0.015);
-    for (const yy of [0.06, 0.3]) rbox(c, 0.54, 0.05, 0.54, MAT.darkWood, [0, yy, 0]);
+    rbox(c, 0.62, 0.44, 0.62, MAT.planks, [0, 0.22, 0], [0, 0, 0], 0.015);
+    for (const yy of [0.07, 0.37]) rbox(c, 0.66, 0.06, 0.66, MAT.darkWood, [0, yy, 0]);
     return c;
   };
-  crate(-1.85, 1.75, 0, 0.2);
-  crate(-1.8, 1.72, 0.37, -0.15);
-  const barrel = group(g, [1.8, 0, 1.5]);
-  cyl(barrel, 0.24, 0.24, 0.55, MAT.wood, [0, 0.28, 0], undefined, 14);
-  for (const y of [0.1, 0.46]) torus(barrel, 0.245, 0.012, MAT.iron, [0, y, 0], [Math.PI / 2, 0, 0]);
-  snowables.mounds.push({ parent: barrel, p: [0, 0.57, 0], s: [0.2, 0.06, 0.2] });
-  snowables.mounds.push({ parent: g, p: [-1.82, 0.78, 1.74], s: [0.22, 0.06, 0.22] });
-  // a ladder leaning by the door
-  const ladder = group(g, [1.55, 0, 1.62], -0.15);
-  for (const dx of [-0.16, 0.16]) rbox(ladder, 0.05, 2.3, 0.04, MAT.wood, [dx, 1.05, 0], [-0.28, 0, 0]);
-  for (let i = 0; i < 6; i += 1) {
-    const h = -0.85 + i * 0.34;
-    cyl(ladder, 0.018, 0.018, 0.32, MAT.wood, [0, 1.05 + h * Math.cos(0.28), -h * Math.sin(0.28)], [0, 0, Math.PI / 2], 6);
+  crate(-4.1, 3.4, 0, 0.2);
+  crate(-4.05, 3.36, 0.45, -0.15);
+  const barrel = group(g, [4.05, 0, 3.2]);
+  cyl(barrel, 0.28, 0.28, 0.66, MAT.wood, [0, 0.33, 0], undefined, 14);
+  for (const y of [0.12, 0.55]) torus(barrel, 0.285, 0.013, MAT.iron, [0, y, 0], [Math.PI / 2, 0, 0]);
+  snowables.mounds.push({ parent: barrel, p: [0, 0.68, 0], s: [0.23, 0.06, 0.23] });
+  snowables.mounds.push({ parent: g, p: [-4.05, 0.93, 3.36], s: [0.26, 0.06, 0.26] });
+  // a ladder leaning by the door, up toward the porch roof
+  const ladder = group(g, [3.55, 0, 3.5], -0.15);
+  for (const dx of [-0.19, 0.19]) rbox(ladder, 0.055, 3.4, 0.045, MAT.wood, [dx, 1.55, 0], [-0.28, 0, 0]);
+  for (let i = 0; i < 8; i += 1) {
+    const h = -1.3 + i * 0.37;
+    cyl(ladder, 0.02, 0.02, 0.38, MAT.wood, [0, 1.55 + h * Math.cos(0.28), -h * Math.sin(0.28)], [0, 0, Math.PI / 2], 6);
   }
   return g;
 }
@@ -501,196 +547,207 @@ function buildSeed(scene, snowables, anim) {
   const frame = own(std(shop.trim, { map: TEX.wood, rough: 0.7 }));
   const brick = own(std(0xa06048, { map: TEX.stone, rough: 0.95, bump: 2 }));
   const glass = paneMaterial(anim, { side: THREE.DoubleSide });
+  const { eaveY, ridgeY, halfSpan } = GLASSHOUSE;
+  const F = SHOP_DIM.front;
 
   footing(g);
-  // a low brick base, then glass to the eaves
-  box(g, 2.7, 0.37, 0.08, brick, [0, 0.365, -1.2]);
-  for (const s of [-1, 1]) box(g, 0.08, 0.37, 2.4, brick, [s * 1.35, 0.365, 0]);
-  box(g, 1.9, 0.37, 0.08, brick, [-0.4, 0.365, 1.2]);
-  box(g, 0.25, 0.37, 0.08, brick, [1.225, 0.365, 1.2]);
-  box(g, 0.55, 0.3, 0.08, brick, [0.825, 2.05, 1.2]); // over the door
+  // a brick base a metre high, then glass to the eaves
+  box(g, SHOP_DIM.w, 0.82, 0.1, brick, [0, 0.59, -F]);
+  for (const s of [-1, 1]) box(g, 0.1, 0.82, SHOP_DIM.d, brick, [s * (SHOP_DIM.w / 2), 0.59, 0]);
+  box(g, 4.5, 0.82, 0.1, brick, [-1.05, 0.59, F]);
+  box(g, 1.1, 0.82, 0.1, brick, [2.75, 0.59, F]);
+  box(g, 1.0, eaveY - 2.08, 0.1, brick, [1.7, (eaveY + 2.08) / 2, F]); // over the door
   // glass panes with green frame bars, front, sides and back
   const glassWall = (w, x, z, ry) => {
     const s = group(g, [x, 0, z], ry);
-    own(add(s, new THREE.PlaneGeometry(w, 1.75), glass, [0, 1.425, 0], [0, 0, 0], false));
-    for (const y of [0.55, 1.42, 2.3]) rbox(s, w + 0.06, 0.06, 0.07, frame, [0, y, 0]);
-    const bars = Math.max(2, Math.round(w / 0.55));
-    for (let i = 0; i <= bars; i += 1) rbox(s, 0.055, 1.8, 0.07, frame, [-w / 2 + (i * w) / bars, 1.425, 0]);
+    const h = eaveY - 1.0;
+    own(add(s, new THREE.PlaneGeometry(w, h), glass, [0, 1.0 + h / 2, 0], [0, 0, 0], false));
+    for (const y of [1.0, 2.35, 3.7, eaveY]) rbox(s, w + 0.06, 0.07, 0.08, frame, [0, y, 0]);
+    const bars = Math.max(2, Math.round(w / 0.85));
+    for (let i = 0; i <= bars; i += 1) rbox(s, 0.065, h + 0.05, 0.08, frame, [-w / 2 + (i * w) / bars, 1.0 + h / 2, 0]);
     return s;
   };
-  glassWall(1.85, -0.425, 1.2, 0); // front, left of the door
-  glassWall(0.25, 1.225, 1.2, 0);
-  glassWall(2.7, 0, -1.2, Math.PI);
-  glassWall(2.4, -1.35, 0, Math.PI / 2);
-  glassWall(2.4, 1.35, 0, -Math.PI / 2);
-  for (const s of [-1, 1]) rbox(g, 0.11, 2.2, 0.11, frame, [s * 1.35, 1.28, 1.2], [0, 0, 0], 0.02);
+  glassWall(4.5, -1.05, F, 0); // front, left of the door
+  glassWall(1.1, 2.75, F, 0);
+  glassWall(SHOP_DIM.w, 0, -F, Math.PI);
+  glassWall(SHOP_DIM.d, -(SHOP_DIM.w / 2), 0, Math.PI / 2);
+  glassWall(SHOP_DIM.d, SHOP_DIM.w / 2, 0, -Math.PI / 2);
+  for (const s of [-1, 1]) rbox(g, 0.14, eaveY - 0.18, 0.14, frame, [s * (SHOP_DIM.w / 2), (eaveY + 0.18) / 2, F], [0, 0, 0], 0.02);
 
-  counterUnit(g, 0.15, 1.36);
+  counterUnit(g, -0.4, F + 0.22);
   doorUnit(g, shop, glass, 'glass');
   signUnit(g, anim, 'garden', shop);
-  const post = group(g, [1.75, 0, 1.8]);
-  cyl(post, 0.04, 0.05, 2.1, frame, [0, 1.05, 0], undefined, 8);
-  hangingUnit(post, anim, 'garden', shop, 0, 2.05, 0);
-  lanternUnit(g, anim, 1.24, 1.95, 1.34, [0, 1.6, 0], 3.6);
+  const post = group(g, [4.1, 0, 3.9]);
+  cyl(post, 0.05, 0.06, 2.6, frame, [0, 1.3, 0], undefined, 8);
+  hangingUnit(post, anim, 'garden', shop, 0, 2.55, 0);
+  lanternUnit(g, anim, 2.55, 2.4, F + 0.18, [0, 1.8, 0], 3.6);
 
   // a glass roof: two slopes of panes in green rafters, no snow caps —
-  // the warmth inside melts it off
-  const { eaveY, ridgeY, halfSpan } = GLASSHOUSE;
+  // the warmth inside melts it off (the frame and sign still carry snow)
   const pitch = Math.atan2(ridgeY - eaveY, halfSpan);
-  const panelLen = Math.hypot(halfSpan, ridgeY - eaveY) + 0.08;
+  const panelLen = Math.hypot(halfSpan, ridgeY - eaveY) + 0.1;
   for (const s of [-1, 1]) {
     const slope = group(g, [0, (eaveY + ridgeY) / 2, s * halfSpan / 2], 0);
     slope.rotation.x = s * pitch;
-    own(add(slope, new THREE.PlaneGeometry(2.95, panelLen), glass, [0, 0, 0], [-Math.PI / 2, 0, 0], false));
-    for (let i = 0; i <= 5; i += 1) rbox(slope, 0.055, 0.05, panelLen, frame, [-1.45 + i * 0.58, 0.01, 0]);
-    for (const zz of [-panelLen / 2, 0, panelLen / 2]) rbox(slope, 2.95, 0.05, 0.055, frame, [0, 0.01, zz]);
+    own(add(slope, new THREE.PlaneGeometry(SHOP_DIM.w + 0.3, panelLen), glass, [0, 0, 0], [-Math.PI / 2, 0, 0], false));
+    for (let i = 0; i <= 8; i += 1) rbox(slope, 0.065, 0.06, panelLen, frame, [-(SHOP_DIM.w / 2 + 0.15) + i * ((SHOP_DIM.w + 0.3) / 8), 0.01, 0]);
+    for (const zz of [-panelLen / 2, -panelLen / 6, panelLen / 6, panelLen / 2]) rbox(slope, SHOP_DIM.w + 0.3, 0.06, 0.065, frame, [0, 0.01, zz]);
   }
-  rbox(g, 2.95, 0.07, 0.14, frame, [0, ridgeY + 0.02, 0], [0, 0, 0], 0.02);
-  // glass gable triangles
+  rbox(g, SHOP_DIM.w + 0.3, 0.08, 0.16, frame, [0, ridgeY + 0.02, 0], [0, 0, 0], 0.02);
   const tri = new THREE.Shape();
-  tri.moveTo(-1.2, 0); tri.lineTo(1.2, 0); tri.lineTo(0, ridgeY - eaveY);
+  tri.moveTo(-F, 0); tri.lineTo(F, 0); tri.lineTo(0, ridgeY - eaveY);
   for (const s of [-1, 1]) {
-    const t = own(add(g, new THREE.ShapeGeometry(tri), glass, [s * 1.35, eaveY, 0], [0, s * Math.PI / 2, 0], false));
+    const t = own(add(g, new THREE.ShapeGeometry(tri), glass, [s * (SHOP_DIM.w / 2), eaveY, 0], [0, s * Math.PI / 2, 0], false));
     t.castShadow = false;
-    rbox(g, 0.06, ridgeY - eaveY, 0.06, frame, [s * 1.35, eaveY + (ridgeY - eaveY) / 2, 0]);
+    rbox(g, 0.07, ridgeY - eaveY, 0.07, frame, [s * (SHOP_DIM.w / 2), eaveY + (ridgeY - eaveY) / 2, 0]);
   }
 
-  // inside: benches of pots under the glass, the seed rack up front
-  const benchIn = (x, z) => {
+  // inside: long benches of pots under the glass, seed racks up front
+  const benchIn = (x, z, len = 3.4) => {
     const b = group(g, [x, 0, z]);
-    rbox(b, 1.5, 0.05, 0.55, MAT.planks, [0, 0.62, 0]);
-    for (const dx of [-0.65, 0.65]) for (const dz of [-0.2, 0.2]) rbox(b, 0.06, 0.62, 0.06, MAT.darkWood, [dx, 0.31, dz]);
-    rbox(b, 1.5, 0.04, 0.5, MAT.planks, [0, 0.22, 0]);
+    rbox(b, len, 0.05, 0.7, MAT.planks, [0, 0.72, 0]);
+    for (const dx of [-len / 2 + 0.2, 0, len / 2 - 0.2]) for (const dz of [-0.26, 0.26]) rbox(b, 0.07, 0.72, 0.07, MAT.darkWood, [dx, 0.36, dz]);
+    rbox(b, len, 0.04, 0.62, MAT.planks, [0, 0.26, 0]);
     return b;
   };
-  const front = benchIn(-0.35, 0.72);
-  seedRack(front, [-0.35, 0.65, 0.05]);
-  labelJar(front, [0.45, 0.65, 0.05]);
-  pot(front, [0.05, 0.65, 0.02], 0.5);
-  own(ball(front, 0.09, std(0x5f8a3a, { rough: 0.8 }), [0.05, 0.95, 0.02], [1.2, 0.7, 1.2], 8));
-  const back = benchIn(0.1, -0.55);
-  soilAndBulbs(back, [-0.3, 0.65, 0]);
-  pot(back, [0.45, 0.65, 0], 0.42);
-  wateringCan(back, [0.65, 0.65, -0.05], 2.6, 0.4);
-  seedRack(back, [-0.55, 0.24, 0.02]);
+  const front = benchIn(-1.2, 1.9);
+  seedRack(front, [-1.2, 0.75, 0.05]);
+  labelJar(front, [0.2, 0.75, 0.05]);
+  pot(front, [-0.4, 0.75, 0.02], 0.6);
+  own(ball(front, 0.11, std(0x5f8a3a, { rough: 0.8 }), [-0.4, 1.12, 0.02], [1.2, 0.7, 1.2], 8));
+  pot(front, [1.1, 0.75, 0.0], 0.5);
+  own(ball(front, 0.09, std(0x6a9a44, { rough: 0.8 }), [1.1, 1.05, 0.0], [1.2, 0.7, 1.2], 8));
+  const back = benchIn(0.2, -1.5);
+  soilAndBulbs(back, [-0.9, 0.75, 0]);
+  pot(back, [0.4, 0.75, 0], 0.5);
+  wateringCan(back, [1.2, 0.75, -0.05], 2.6, 0.45);
+  seedRack(back, [-1.3, 0.29, 0.02]);
+  const side = benchIn(2.55, -0.2, 2.2);
+  side.rotation.y = Math.PI / 2;
+  pot(side, [-0.6, 0.75, 0], 0.55);
+  own(ball(side, 0.1, std(0x5f8a3a, { rough: 0.85 }), [-0.6, 1.08, 0], [1.2, 0.75, 1.2], 8));
+  labelJar(side, [0.5, 0.75, 0]);
 
   // outside: plant benches flanking the front, pots and soil by the door
   const benchOut = (x, z, ry) => {
     const b = group(g, [x, 0, z], ry);
-    rbox(b, 1.3, 0.05, 0.5, MAT.planks, [0, 0.5, 0]);
-    for (const dx of [-0.55, 0.55]) for (const dz of [-0.18, 0.18]) rbox(b, 0.06, 0.5, 0.06, MAT.darkWood, [dx, 0.25, dz]);
-    const blooms = [0xe8746a, 0xf2e6d8, 0xc78adf];
-    [-0.42, 0, 0.42].forEach((dx, i) => {
-      pot(b, [dx, 0.53, 0], 0.55);
-      own(ball(b, 0.13, std(0x5f8a3a, { rough: 0.85 }), [dx, 0.88, 0], [1.2, 0.8, 1.2], 9));
-      own(ball(b, 0.04, std(blooms[i % 3], { rough: 0.5 }), [dx + 0.08, 0.97, 0.05], undefined, 7));
+    rbox(b, 2.0, 0.06, 0.62, MAT.planks, [0, 0.56, 0]);
+    for (const dx of [-0.85, 0.85]) for (const dz of [-0.22, 0.22]) rbox(b, 0.07, 0.56, 0.07, MAT.darkWood, [dx, 0.28, dz]);
+    const blooms = [0xe8746a, 0xf2e6d8, 0xc78adf, 0xe8b84a];
+    [-0.72, -0.24, 0.24, 0.72].forEach((dx, i) => {
+      pot(b, [dx, 0.59, 0], 0.6);
+      own(ball(b, 0.15, std(0x5f8a3a, { rough: 0.85 }), [dx, 0.98, 0], [1.2, 0.8, 1.2], 9));
+      own(ball(b, 0.045, std(blooms[i % 4], { rough: 0.5 }), [dx + 0.09, 1.08, 0.05], undefined, 7));
     });
-    snowables.mounds.push({ parent: b, p: [0, 0.56, 0], s: [0.55, 0.05, 0.2] });
+    snowables.mounds.push({ parent: b, p: [0, 0.62, 0], s: [0.85, 0.05, 0.24] });
     return b;
   };
-  benchOut(-2.05, 1.5, 0.06);
-  benchOut(2.05, 1.5, -0.06);
-  for (let i = 0; i < 3; i += 1) pot(g, [1.62, i * 0.16, 1.15], 0.7 - i * 0.06);
-  soilAndBulbs(g, [-1.7, 0, 1.35]);
-  wateringCan(g, [1.55, 0, 0.75], -2.2, 0.8);
+  benchOut(-4.35, 3.3, 0.06);
+  benchOut(4.35, 3.3, -0.06);
+  for (let i = 0; i < 3; i += 1) pot(g, [3.85, i * 0.19, 2.6], 0.8 - i * 0.07);
+  soilAndBulbs(g, [-3.95, 0, 2.9]);
+  wateringCan(g, [3.7, 0, 1.7], -2.2, 0.9);
   return g;
 }
 
-// ---- Ink & Paper: the cottage bookshop ---------------------------------------
+// ---- Ink & Paper: the two-storey bookshop ------------------------------------
 function buildInk(scene, snowables, anim) {
   const shop = SHOPS.books;
   const g = shopGroup(scene, 'books');
   const wall = own(std(shop.wall, { map: TEX.clapboard, rough: 0.85, bump: 1.5 }));
   const cream = own(std(0xe8dcc0, { map: TEX.wood, rough: 0.75 }));
   const paneMat = paneMaterial(anim);
+  const F = SHOP_DIM.front;
 
   footing(g);
-  box(g, 2.7, 2.2, 0.08, wall, [0, 1.28, -1.2]);
-  for (const s of [-1, 1]) box(g, 0.08, 2.2, 2.4, wall, [s * 1.35, 1.28, 0]);
+  shellWalls(g, wall);
   frontWall(g, wall, cream);
+  upperWindows(g, cream, paneMat, snowables);
 
-  // the bay window: three glass sides under its own little cap roof
-  const bay = group(g, [-0.47, 0, 0]);
-  rbox(bay, 1.3, 0.07, 0.55, cream, [0, 0.52, 1.4], [0, 0, 0], 0.015); // bay sill
-  rbox(bay, 0.78, 0.05, 0.3, MAT.darkWood, [0, 0.58, 1.38]); // display shelf inside
+  // the bay window: three glass sides under its own cap roof, sized
+  // to the shop window it fronts
+  const bay = group(g, [SHOP_DIM.window.x, 0, 0]);
+  rbox(bay, 3.0, 0.08, 0.85, cream, [0, 0.62, F + 0.32], [0, 0, 0], 0.015); // bay sill
+  rbox(bay, 2.2, 0.05, 0.45, MAT.darkWood, [0, 0.72, F + 0.3]); // display shelf inside
   const bayPane = (x1, z1, x2, z2) => {
     const dx = x2 - x1;
     const dz = z2 - z1;
     const len = Math.hypot(dx, dz);
-    const mid = [(x1 + x2) / 2, 1.15, (z1 + z2) / 2];
+    const mid = [(x1 + x2) / 2, 1.65, (z1 + z2) / 2];
     const ry = Math.atan2(-dz, dx);
-    own(add(bay, new THREE.PlaneGeometry(len, 1.2), paneMat, mid, [0, ry, 0], false));
-    for (const y of [0.55, 1.15, 1.75]) rbox(bay, len + 0.04, 0.05, 0.06, cream, [mid[0], y, mid[2]], [0, ry, 0], 0.01);
-    for (const t of [0, 0.5, 1]) rbox(bay, 0.05, 1.24, 0.06, cream, [x1 + dx * t, 1.15, z1 + dz * t], [0, ry, 0], 0.01);
+    own(add(bay, new THREE.PlaneGeometry(len, 1.9), paneMat, mid, [0, ry, 0], false));
+    for (const y of [0.7, 1.65, 2.6]) rbox(bay, len + 0.04, 0.06, 0.07, cream, [mid[0], y, mid[2]], [0, ry, 0], 0.01);
+    for (const t of [0, 0.33, 0.67, 1]) rbox(bay, 0.06, 1.96, 0.07, cream, [x1 + dx * t, 1.65, z1 + dz * t], [0, ry, 0], 0.01);
   };
-  bayPane(-0.36, 1.62, 0.36, 1.62);
-  bayPane(-0.55, 1.2, -0.36, 1.62);
-  bayPane(0.36, 1.62, 0.55, 1.2);
-  const cap = rbox(bay, 1.42, 0.05, 0.66, MAT.shingles, [0, 1.9, 1.38], [0.42, 0, 0], 0.015);
-  rbox(bay, 1.42, 0.09, 0.03, cream, [0, 1.79, 1.68]);
+  bayPane(-1.05, F + 0.72, 1.05, F + 0.72);
+  bayPane(-1.3, F, -1.05, F + 0.72);
+  bayPane(1.05, F + 0.72, 1.3, F);
+  const cap = rbox(bay, 3.2, 0.06, 1.05, MAT.shingles, [0, 2.82, F + 0.3], [0.4, 0, 0], 0.015);
+  rbox(bay, 3.2, 0.11, 0.035, cream, [0, 2.68, F + 0.78]);
   g.updateMatrixWorld(true);
   {
     const pos = new THREE.Vector3();
     const quat = new THREE.Quaternion();
     cap.getWorldPosition(pos);
     cap.getWorldQuaternion(quat);
-    pos.y += 0.06;
-    snowables.roofs.push({ pos, rot: new THREE.Euler().setFromQuaternion(quat), size: [1.42, 0.66] });
+    pos.y += 0.07;
+    snowables.roofs.push({ pos, rot: new THREE.Euler().setFromQuaternion(quat), size: [3.2, 1.05] });
   }
-  // books on the bay shelf, the rest on the shelves inside
-  bookRow(bay, [-0.18, 0.61, 1.38], 5);
-  openBook(bay, [0.22, 0.61, 1.4]);
+  bookRow(bay, [-0.55, 0.75, F + 0.3], 7);
+  openBook(bay, [0.45, 0.75, F + 0.34]);
   interiorUnit(g, 'books');
 
   // the counter serves through the bay front
-  counterUnit(g, -0.47, 1.78);
+  counterUnit(g, SHOP_DIM.window.x, F + 0.95);
   doorUnit(g, shop, paneMat, 'panel');
-  // a small striped awning over the door only
+  // a striped awning over the door only
   const awnTex = awningTexture(shop);
-  const awn = own(add(g, new THREE.BoxGeometry(0.95, 0.03, 0.5), new THREE.MeshStandardMaterial({ map: awnTex, roughness: 0.95, side: THREE.DoubleSide }), [0.825, 2.02, 1.42], [0.32, 0, 0]));
+  const awn = own(add(g, new THREE.BoxGeometry(1.7, 0.035, 0.75), new THREE.MeshStandardMaterial({ map: awnTex, roughness: 0.95, side: THREE.DoubleSide }), [SHOP_DIM.door.x, 2.32, F + 0.32], [0.32, 0, 0]));
   awn.castShadow = true;
-  own(add(g, new THREE.BoxGeometry(0.95, 0.12, 0.02), new THREE.MeshStandardMaterial({ map: awnTex, roughness: 0.95, side: THREE.DoubleSide }), [0.825, 1.9, 1.64], [0, 0, 0]));
+  own(add(g, new THREE.BoxGeometry(1.7, 0.16, 0.025), new THREE.MeshStandardMaterial({ map: awnTex, roughness: 0.95, side: THREE.DoubleSide }), [SHOP_DIM.door.x, 2.16, F + 0.66], [0, 0, 0]));
+  snowables.mounds.push({ parent: g, p: [SHOP_DIM.door.x, 2.42, F + 0.3], s: [0.7, 0.05, 0.3] });
   signUnit(g, anim, 'books', shop);
-  hangingUnit(g, anim, 'books', shop, 1.32, 2.3, 1.45);
-  lanternUnit(g, anim, 1.24, 1.95, 1.34);
+  hangingUnit(g, anim, 'books', shop, 3.35, 2.9, F + 0.35);
+  lanternUnit(g, anim, 2.55, 2.4, F + 0.18);
 
-  roofUnit(g, snowables, { ridgeY: 3.35, halfSpan: 1.55, len: 3.1, gableMat: wall, trimMat: cream });
+  roofUnit(g, snowables, { gableMat: wall, trimMat: cream });
   // a brick chimney and a round attic window in the front gable
-  const chimney = group(g, [-0.85, 0, -0.55]);
-  rbox(chimney, 0.42, 1.7, 0.42, own(std(0x9a5a44, { map: TEX.stone, rough: 0.95, bump: 2 })), [0, 3.3, 0], [0, 0, 0], 0.02);
-  rbox(chimney, 0.52, 0.09, 0.52, MAT.stone, [0, 4.18, 0]);
-  cyl(chimney, 0.09, 0.11, 0.22, MAT.terracotta, [0, 4.3, 0], undefined, 10);
-  snowables.mounds.push({ parent: chimney, p: [0, 4.24, 0], s: [0.2, 0.05, 0.2] });
-  const attic = group(g, [0, 2.72, 1.24]);
-  torus(attic, 0.17, 0.035, cream, [0, 0, 0], [0, 0, 0]);
-  own(add(attic, new THREE.CircleGeometry(0.16, 20), paneMat, [0, 0, -0.01], [0, 0, 0], false));
-  rbox(attic, 0.03, 0.32, 0.02, cream, [0, 0, 0.005]);
-  rbox(attic, 0.32, 0.03, 0.02, cream, [0, 0, 0.005]);
+  const chimney = group(g, [-2.0, 0, -1.2]);
+  rbox(chimney, 0.55, 2.6, 0.55, own(std(0x9a5a44, { map: TEX.stone, rough: 0.95, bump: 2 })), [0, 6.4, 0], [0, 0, 0], 0.02);
+  rbox(chimney, 0.68, 0.1, 0.68, MAT.stone, [0, 7.72, 0]);
+  cyl(chimney, 0.11, 0.13, 0.26, MAT.terracotta, [0, 7.88, 0], undefined, 10);
+  snowables.mounds.push({ parent: chimney, p: [0, 7.79, 0], s: [0.26, 0.05, 0.26] });
+  const attic = group(g, [0, 6.15, F + 0.06]);
+  torus(attic, 0.24, 0.045, cream, [0, 0, 0], [0, 0, 0]);
+  own(add(attic, new THREE.CircleGeometry(0.23, 20), paneMat, [0, 0, -0.01], [0, 0, 0], false));
+  rbox(attic, 0.04, 0.46, 0.02, cream, [0, 0, 0.005]);
+  rbox(attic, 0.46, 0.04, 0.02, cream, [0, 0, 0.005]);
 
   // flower boxes under the bay, and the book cart by the door
-  for (const dx of [-0.32, 0.32]) {
-    const fb = group(g, [-0.47 + dx, 0.42, 1.66]);
-    rbox(fb, 0.5, 0.14, 0.16, MAT.darkWood, [0, 0, 0], [0, 0, 0], 0.015);
-    for (let i = 0; i < 4; i += 1) {
-      own(ball(fb, 0.055, std(0x5f8a3a, { rough: 0.85 }), [-0.18 + i * 0.12, 0.1, 0], [1.1, 0.7, 1.1], 7));
-      own(ball(fb, 0.028, std([0xe8746a, 0xf2e6d8, 0xc78adf][i % 3], { rough: 0.5 }), [-0.18 + i * 0.12, 0.15, 0.03], undefined, 6));
+  for (const dx of [-0.75, 0.75]) {
+    const fb = group(g, [SHOP_DIM.window.x + dx, 0.48, F + 0.82]);
+    rbox(fb, 1.15, 0.17, 0.2, MAT.darkWood, [0, 0, 0], [0, 0, 0], 0.015);
+    for (let i = 0; i < 6; i += 1) {
+      own(ball(fb, 0.065, std(0x5f8a3a, { rough: 0.85 }), [-0.45 + i * 0.18, 0.12, 0], [1.1, 0.7, 1.1], 7));
+      own(ball(fb, 0.032, std([0xe8746a, 0xf2e6d8, 0xc78adf][i % 3], { rough: 0.5 }), [-0.45 + i * 0.18, 0.18, 0.04], undefined, 6));
     }
+    snowables.mounds.push({ parent: fb, p: [0, 0.13, 0], s: [0.45, 0.04, 0.08] });
   }
-  const cart = group(g, [2.05, 0, 1.55], -0.35);
-  rbox(cart, 1.15, 0.06, 0.62, MAT.planks, [0, 0.52, 0], [0, 0, 0], 0.015);
+  const cart = group(g, [4.35, 0, 3.5], -0.35);
+  rbox(cart, 1.5, 0.06, 0.8, MAT.planks, [0, 0.62, 0], [0, 0, 0], 0.015);
   for (const s of [-1, 1]) {
-    rbox(cart, 1.15, 0.16, 0.04, MAT.darkWood, [0, 0.62, s * 0.3]);
-    const wheel = group(cart, [s * 0.1, 0.3, s * 0.36]);
-    torus(wheel, 0.3, 0.025, MAT.darkWood, [0, 0, 0], [0, 0, 0]);
-    for (let i = 0; i < 3; i += 1) cyl(wheel, 0.014, 0.014, 0.58, MAT.darkWood, [0, 0, 0], [0, 0, (i * Math.PI) / 3], 5);
-    ball(wheel, 0.045, MAT.brass, [0, 0, 0], undefined, 8);
+    rbox(cart, 1.5, 0.2, 0.05, MAT.darkWood, [0, 0.74, s * 0.38]);
+    const wheel = group(cart, [s * 0.12, 0.36, s * 0.45]);
+    torus(wheel, 0.36, 0.03, MAT.darkWood, [0, 0, 0], [0, 0, 0]);
+    for (let i = 0; i < 3; i += 1) cyl(wheel, 0.016, 0.016, 0.7, MAT.darkWood, [0, 0, 0], [0, 0, (i * Math.PI) / 3], 5);
+    ball(wheel, 0.05, MAT.brass, [0, 0, 0], undefined, 8);
   }
-  for (const s of [-1, 1]) cyl(cart, 0.02, 0.02, 0.7, MAT.darkWood, [0.72, 0.42, s * 0.22], [0, 0, 1.1], 6);
-  bookRow(cart, [-0.25, 0.55, 0], 5);
-  bookRow(cart, [0.3, 0.55, 0.05], 4);
-  for (const dx of [-0.5, 0.5]) cyl(cart, 0.02, 0.02, 0.62, MAT.darkWood, [dx, 0.85, 0], undefined, 6);
-  rbox(cart, 1.25, 0.03, 0.72, own(std(0x9a3b34, { map: TEX.weave, rough: 1 })), [0, 1.18, 0], [0.08, 0, 0], 0.01);
-  snowables.mounds.push({ parent: cart, p: [0, 1.22, 0], s: [0.5, 0.05, 0.28] });
+  for (const s of [-1, 1]) cyl(cart, 0.022, 0.022, 0.85, MAT.darkWood, [0.92, 0.5, s * 0.27], [0, 0, 1.1], 6);
+  bookRow(cart, [-0.35, 0.65, 0], 6);
+  bookRow(cart, [0.4, 0.65, 0.06], 5);
+  for (const dx of [-0.65, 0.65]) cyl(cart, 0.022, 0.022, 0.75, MAT.darkWood, [dx, 1.0, 0], undefined, 6);
+  rbox(cart, 1.6, 0.035, 0.9, own(std(0x9a3b34, { map: TEX.weave, rough: 1 })), [0, 1.4, 0], [0.08, 0, 0], 0.01);
+  snowables.mounds.push({ parent: cart, p: [0, 1.45, 0], s: [0.65, 0.05, 0.35] });
   return g;
 }
 
@@ -801,11 +858,11 @@ function buildTrail(scene, snowables, anim) {
   snowables.paths.push(apronMat);
   // stepping stones from the plaza to each counter
   for (const id of SHOP_IDS) {
-    const [cx, cz] = SHOPS[id].at;
-    for (let i = 0; i < 3; i += 1) {
-      const t = (i + 1) / 4;
-      const st = add(g, new THREE.CylinderGeometry(0.2 + (i % 2) * 0.04, 0.23, 0.05, 9), MAT.rock,
-        [-4 + (cx - 0.15 + 4) * t, 0.025, 22.8 + (cz - 1.92 - 22.8) * t], [0, i * 1.3, 0]);
+    const [sx, sz] = shopSpotPos(id, 'counter');
+    for (let i = 0; i < 4; i += 1) {
+      const t = (i + 1) / 5;
+      const st = add(g, new THREE.CylinderGeometry(0.22 + (i % 2) * 0.04, 0.25, 0.05, 9), MAT.rock,
+        [-4 + (sx + 4) * t, 0.025, 22.8 + (sz - 22.8) * t], [0, i * 1.3, 0]);
       st.scale.z = 0.8;
     }
   }
@@ -813,15 +870,16 @@ function buildTrail(scene, snowables, anim) {
   trailSign(scene, anim);
   lampPost(scene, anim, -5.3, 9.5, 0.4);
   lampPost(scene, anim, -2.7, 17, -2.6);
-  lampPost(scene, anim, -6.6, 22.6, 0.9);
+  lampPost(scene, anim, -9.5, 22.4, 0.9);
+  lampPost(scene, anim, 1.5, 22.4, -2.2);
   // a bench at the plaza edge, facing the shops
-  const bench = group(scene, [-6.6, 0, 23.6], Math.PI + 0.15);
+  const bench = group(scene, [-8.6, 0, 23.2], Math.PI + 0.15);
   rbox(bench, 1.9, 0.12, 0.66, MAT.wood, [0, 0.56, 0]);
   rbox(bench, 1.9, 0.03, 0.04, MAT.darkWood, [0, 0.625, 0]);
   for (const x of [-0.74, 0.74]) for (const z of [-0.2, 0.2]) rbox(bench, 0.12, 0.56, 0.12, MAT.darkWood, [x, 0.27, z], [z * 0.35, 0, x * -0.12]);
   snowables.mounds.push({ parent: bench, p: [-0.62, 0.62, 0], s: [0.3, 0.07, 0.3] });
-  // low anchors in the meadow foreground, so the Shops view's lower
-  // frame has something to hold onto in snow and after dark
+  // low anchors in the meadow foreground, so the walk down the trail
+  // has something to hold onto in snow and after dark
   for (const [x, z, s] of [[-7.6, 15.5, 0.5], [-0.6, 18.5, 0.42], [-8.2, 20.6, 0.36], [0.4, 15.2, 0.3]]) {
     snowables.mounds.push({ parent: scene, p: [x, 0.02, z], s: [s, s * 0.22, s * 0.8] });
   }

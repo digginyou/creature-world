@@ -64,9 +64,9 @@ export const NODES = {
   // the trail south: from the front of the house, across the library path,
   // over the meadow to the shops clearing
   frontYard: [-4, 1.7], trailX: [-4, 4.95], trailMid: [-4.05, 11], trailEnd: [-4, 17.5], plaza: [-4, 22.8],
-  timberN: [-8.6, 24.4], seedN: [-4, 25.6], inkN: [0.6, 24.4],
+  timberN: [-13.8, 25.2], seedN: [-4, 25.8], inkN: [5.8, 25.2],
   // the road east from the shops clearing into Winterpeg
-  roadN: [6, 24.3], roadW: [10, 30], mainA: [26, 30], mainB: [50, 30], mainC: [74, 30], mainD: [102, 30], mainE: [116, 30],
+  roadN: [10.6, 24.2], roadW: [11, 30], mainA: [26, 30], mainB: [50, 30], mainC: [74, 30], mainD: [102, 30], mainE: [116, 30],
   cafeN: [44, 24.2], bakeryN: [56, 24.2], cinemaN: [48, 35.6], postN: [94, 35.8],
   plazaN: [74, 37.5], plazaC: [74, 44], benchN: [70, 47.5], clockN: [80, 36.8],
   wA: [2.4, 2.6], wB: [-1, 5.0], wC: [-8, 4.8], wD: [-16, 4.7], wE: [-24, 3.8], libDoor: [-29.0, 2.2], libFloor: [-29.4, -0.8], libChair: [-27.0, -1.7],

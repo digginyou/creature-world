@@ -1,217 +1,140 @@
-// Hands on the camera: pointer, wheel, pinch and keyboard input,
-// translated into the orbit brain's language (orbit.js). One finger
-// or left-drag orbits, wheel and pinch zoom toward the cursor,
-// right-drag, middle-drag, two fingers and WASD pan, double-tap
-// glides the target to the tapped ground.
-import * as orbit from './orbit.js';
+// Hands on the visitor (Dec 23): first-person exploring and the
+// Follow camera share one input language. Drag looks (around the
+// world in Explore, around Noodle in Follow), WASD/arrows walk,
+// Shift hurries, and on touch screens a left-thumb joystick walks
+// while the right thumb drags to look. There is no zoom: wheel and
+// pinch do nothing, on purpose — the world is walked, not orbited.
+import { look } from './firstPerson.js';
+import { followLook } from './followCam.js';
 
-const TRACKED_KEYS = new Set([
-  'w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright',
-  'q', 'e', '+', '=', '-', '_', 'pageup', 'pagedown', 'shift',
-]);
+const MOVE_KEYS = {
+  w: 'forward', arrowup: 'forward',
+  s: 'back', arrowdown: 'back',
+  a: 'left', arrowleft: 'left',
+  d: 'right', arrowright: 'right',
+};
 
-export function makeControls({ canvas, state, fov, rayAt, onInput, onTap, onDoubleTap }) {
+export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput, joystick = null }) {
   const pointers = new Map();
   const keys = new Set();
-  let mode = null; // 'rotate' | 'pan' | 'pinch'
-  let last = { x: 0, y: 0, t: 0 };
-  let pinch = null; // { dist, mid: {x,y}, startMid: {x,y}, panned }
+  let joyPointer = null;
+  let joyVec = { x: 0, y: 0 };
   let downInfo = null;
-  let lastTap = null;
-  let maxPointers = 0;
-  let panReported = false; // a pan counts once it actually moves
-  let keyPanReported = false;
-  const anchorPoint = { x: 0, y: 0, z: 0 };
-  const keyDelta = { x: 0, y: 0, z: 0 };
 
-  // a full-width drag sweeps about 107 degrees, whatever the screen
-  // (140 was twitchy: a short drag swung the view a quarter turn)
-  const radPerPx = () => 1.87 / Math.min(2560, Math.max(300, canvas.clientWidth || innerWidth));
   const setCursor = (c) => { canvas.style.cursor = c; };
   setCursor('grab');
-
-  // any fresh gesture cancels a flight and tells the page what kind
-  // of input it was (panning breaks follow; orbiting does not)
-  function beginInput(kind) {
-    orbit.cancelFlight(state);
-    onInput?.(kind);
-  }
-
-  function anchorAt(x, y) {
-    const r = rayAt(x, y);
-    // anchor on the scene point under the cursor (a wall, the
-    // ground): the target-plane anchor floats below the terrain
-    // for a low cursor, and zooming out then marches the target
-    // up and away tick after tick (round 4)
-    return r ? orbit.sceneAnchor(state, r.origin, r.dir, anchorPoint) : null;
-  }
-
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  // no zooming out, ever: swallow wheel and pinch gestures
+  canvas.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+
+  const joyCenter = () => {
+    const r = joystick.base.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, radius: r.width / 2 };
+  };
+  const setKnob = () => {
+    if (!joystick) return;
+    joystick.knob.style.transform = `translate(calc(-50% + ${joyVec.x * 34}px), calc(-50% + ${joyVec.y * 34}px))`;
+    joystick.base.classList.toggle('active', joyPointer !== null);
+  };
+  const joyFromEvent = (e) => {
+    const c = joyCenter();
+    let dx = (e.clientX - c.x) / c.radius;
+    let dy = (e.clientY - c.y) / c.radius;
+    const m = Math.hypot(dx, dy);
+    if (m > 1) { dx /= m; dy /= m; }
+    if (Math.hypot(dx, dy) < 0.14) { dx = 0; dy = 0; } // dead zone
+    joyVec = { x: dx, y: dy };
+    setKnob();
+  };
 
   canvas.addEventListener('pointerdown', (e) => {
-    if (e.button === 1) e.preventDefault(); // no middle-click autoscroll
+    if (e.button === 1) e.preventDefault();
     try { canvas.setPointerCapture(e.pointerId); } catch { /* already gone */ }
+    // the left thumb walks: a touch starting on/near the joystick in
+    // Explore mode drives it; every other drag looks
+    if (joystick && getMode() === 'explore' && e.pointerType === 'touch' && joyPointer === null) {
+      const c = joyCenter();
+      if (Math.hypot(e.clientX - c.x, e.clientY - c.y) < c.radius * 1.9) {
+        joyPointer = e.pointerId;
+        joyFromEvent(e);
+        onInput?.('move');
+        return;
+      }
+    }
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    maxPointers = Math.max(maxPointers, pointers.size);
     if (pointers.size === 1) {
-      mode = e.button === 2 || e.button === 1 || e.ctrlKey || e.metaKey ? 'pan' : 'rotate';
-      downInfo = { x: e.clientX, y: e.clientY, t: performance.now(), button: e.button };
-      last.x = e.clientX; last.y = e.clientY; last.t = e.timeStamp;
-      state.dragging = true;
-      panReported = false;
-      // grabbing the camera stops a flight; a pan is only reported
-      // (and only breaks follow) once the pointer actually moves
-      if (mode === 'pan') orbit.cancelFlight(state);
-      else beginInput(mode);
-      setCursor(mode === 'pan' ? 'move' : 'grabbing');
-    } else if (pointers.size === 2) {
-      mode = 'pinch';
-      const [a, b] = [...pointers.values()];
-      pinch = {
-        dist: Math.hypot(a.x - b.x, a.y - b.y),
-        mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
-        startMid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
-        panned: false,
-      };
-      state.dragging = true;
+      downInfo = { x: e.clientX, y: e.clientY, t: performance.now(), button: e.button, moved: 0 };
       setCursor('grabbing');
     }
   });
 
   canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerId === joyPointer) { joyFromEvent(e); return; }
     const p = pointers.get(e.pointerId);
     if (!p) return;
+    const dx = e.clientX - p.x;
+    const dy = e.clientY - p.y;
     p.x = e.clientX;
     p.y = e.clientY;
-    const dt = Math.min(0.1, Math.max(0.001, (e.timeStamp - last.t) / 1000));
-    if (mode === 'pinch' && pointers.size === 2) {
-      const [a, b] = [...pointers.values()];
-      const dist = Math.hypot(a.x - b.x, a.y - b.y);
-      const midX = (a.x + b.x) / 2;
-      const midY = (a.y + b.y) / 2;
-      if (dist > 0 && pinch.dist > 0) {
-        orbit.zoomAt(state, pinch.dist / dist, anchorAt(midX, midY));
-      }
-      const mdx = midX - pinch.mid.x;
-      const mdy = midY - pinch.mid.y;
-      if (mdx || mdy) orbit.panByPixels(state, mdx, mdy, canvas.clientHeight, fov, dt);
-      // a real two-finger drag is a pan, and panning breaks follow;
-      // a pinch-zoom should not. Fingers report one at a time, so
-      // judge by net midpoint displacement, not the path taken
-      if (!pinch.panned && Math.hypot(midX - pinch.startMid.x, midY - pinch.startMid.y) > 28) {
-        pinch.panned = true;
-        beginInput('pan');
-      }
-      pinch.dist = dist;
-      pinch.mid.x = midX;
-      pinch.mid.y = midY;
-      last.t = e.timeStamp;
-      return;
-    }
-    const dx = e.clientX - last.x;
-    const dy = e.clientY - last.y;
-    last.x = e.clientX; last.y = e.clientY; last.t = e.timeStamp;
     if (!dx && !dy) return;
-    if (mode === 'rotate') {
-      const rpp = radPerPx();
-      orbit.rotateBy(state, -dx * rpp, -dy * rpp, dt);
-    } else if (mode === 'pan') {
-      if (!panReported) { panReported = true; beginInput('pan'); }
-      orbit.panByPixels(state, dx, dy, canvas.clientHeight, fov, dt);
-    }
+    if (downInfo) downInfo.moved += Math.hypot(dx, dy);
+    // a second finger is a pinch attempt: no zoom, so it just rests
+    if (pointers.size > 1) return;
+    onInput?.('look');
+    if (getMode() === 'follow') followLook(follow, dx, dy);
+    else look(visitor, dx, dy);
   });
 
   function release(e) {
-    if (!pointers.delete(e.pointerId)) return;
-    if (pointers.size === 1 && mode === 'pinch') {
-      // one finger lifted mid-pinch: carry on orbiting with the
-      // other, from where it is — no jump
-      const [p] = [...pointers.values()];
-      mode = 'rotate';
-      last.x = p.x; last.y = p.y; last.t = e.timeStamp;
-      pinch = null;
+    if (e.pointerId === joyPointer) {
+      joyPointer = null;
+      joyVec = { x: 0, y: 0 };
+      setKnob();
       return;
     }
+    if (!pointers.delete(e.pointerId)) return;
     if (pointers.size > 0) return;
-    state.dragging = false;
-    orbit.endDrag(state, e.timeStamp - last.t);
     setCursor('grab');
-    const wasTap = downInfo && maxPointers === 1 && downInfo.button === 0
-      && performance.now() - downInfo.t < 350
-      && Math.hypot(e.clientX - downInfo.x, e.clientY - downInfo.y) < 10;
-    if (wasTap) {
-      const now = performance.now();
-      if (lastTap && now - lastTap.t < 350 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 32) {
-        lastTap = null;
-        onDoubleTap?.(e.clientX, e.clientY);
-      } else {
-        lastTap = { x: e.clientX, y: e.clientY, t: now };
-        onTap?.(e.clientX, e.clientY);
-      }
-    }
+    const wasTap = downInfo && downInfo.button === 0
+      && performance.now() - downInfo.t < 400
+      && downInfo.moved < 12
+      && Math.hypot(e.clientX - downInfo.x, e.clientY - downInfo.y) < 12;
+    if (wasTap) onTap?.(e.clientX, e.clientY);
     downInfo = null;
-    maxPointers = 0;
-    mode = null;
-    pinch = null;
   }
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
 
-  canvas.addEventListener('wheel', (e) => {
-    e.preventDefault(); // the page must not zoom; the world does
-    beginInput('zoom');
-    const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1;
-    // ctrl+wheel is a trackpad pinch: small deltas, same gesture
-    // Dec 22: a notch of wheel now moves ~17% (was ~12%) and the
-    // per-event clamp tightened 1.7→1.45, so zoom answers the hand
-    // without one big scroll lurching across the town
-    const scale = Math.exp(e.deltaY * unit * (e.ctrlKey ? 0.011 : 0.0016));
-    orbit.zoomAt(state, Math.min(1.45, Math.max(0.69, scale)), anchorAt(e.clientX, e.clientY));
-  }, { passive: false });
-
   addEventListener('keydown', (e) => {
     if (e.target?.closest?.('input, textarea, select')) return;
     const k = e.key.toLowerCase();
-    if (!TRACKED_KEYS.has(k)) return;
-    if (k.startsWith('arrow')) e.preventDefault();
-    if (!keys.has(k)) {
+    if (MOVE_KEYS[k]) {
+      if (k.startsWith('arrow')) e.preventDefault();
+      if (!keys.has(k)) onInput?.('move');
       keys.add(k);
-      // pan keys report on their first actual move in updateKeys,
-      // so a tap too quick to move anything breaks nothing
-      if (['q', 'e'].includes(k)) beginInput('rotate');
-      else if (['+', '=', '-', '_', 'pageup', 'pagedown'].includes(k)) beginInput('zoom');
-    }
+    } else if (k === 'shift') keys.add(k);
   });
-  addEventListener('keyup', (e) => {
-    keys.delete(e.key.toLowerCase());
-    if (![...keys].some((k) => ['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k))) keyPanReported = false;
-  });
-  addEventListener('blur', () => { keys.clear(); keyPanReported = false; });
+  addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+  addEventListener('blur', () => { keys.clear(); joyVec = { x: 0, y: 0 }; joyPointer = null; setKnob(); });
 
-  // held keys move the goal a little each frame; called by the frame loop
-  function updateKeys(dt) {
-    if (!keys.size || !(dt > 0)) return;
-    const az = state.goal.azimuth;
-    const fwdX = -Math.sin(az), fwdZ = -Math.cos(az);
-    const rightX = Math.cos(az), rightZ = -Math.sin(az);
-    const along = (keys.has('w') || keys.has('arrowup') ? 1 : 0) - (keys.has('s') || keys.has('arrowdown') ? 1 : 0);
-    const across = (keys.has('d') || keys.has('arrowright') ? 1 : 0) - (keys.has('a') || keys.has('arrowleft') ? 1 : 0);
-    if (along || across) {
-      if (!keyPanReported) { keyPanReported = true; beginInput('pan'); }
-      // about a screen-height a second at the target's depth
-      const speed = state.goal.radius * 0.85 * (keys.has('shift') ? 2.4 : 1); // Dec 22: 0.6→0.85, keys keep up
-      const norm = Math.hypot(along, across) || 1;
-      keyDelta.x = ((fwdX * along + rightX * across) / norm) * speed * dt;
-      keyDelta.y = 0;
-      keyDelta.z = ((fwdZ * along + rightZ * across) / norm) * speed * dt;
-      orbit.panWorld(state, keyDelta);
+  // the walk vector for this frame: keys and joystick together,
+  // clamped to a circle so diagonals are not faster
+  function input() {
+    let forward = 0;
+    let strafe = 0;
+    for (const k of keys) {
+      if (MOVE_KEYS[k] === 'forward') forward += 1;
+      else if (MOVE_KEYS[k] === 'back') forward -= 1;
+      else if (MOVE_KEYS[k] === 'right') strafe += 1;
+      else if (MOVE_KEYS[k] === 'left') strafe -= 1;
     }
-    const turn = (keys.has('q') ? 1 : 0) - (keys.has('e') ? 1 : 0);
-    if (turn) orbit.rotateBy(state, turn * 2.4 * dt, 0, 0); // Dec 22: 1.9→2.4 rad/s
-    const zoom = (keys.has('+') || keys.has('=') || keys.has('pageup') ? 1 : 0)
-      - (keys.has('-') || keys.has('_') || keys.has('pagedown') ? 1 : 0);
-    if (zoom) orbit.zoomAt(state, Math.exp(-zoom * 2.6 * dt), null); // Dec 22: 1.9→2.6/s
+    forward += -joyVec.y;
+    strafe += joyVec.x;
+    const m = Math.hypot(forward, strafe);
+    if (m > 1) { forward /= m; strafe /= m; }
+    const joyPush = Math.hypot(joyVec.x, joyVec.y);
+    return { forward, strafe, fast: keys.has('shift') || joyPush > 0.92 };
   }
 
-  return { updateKeys };
+  return { input };
 }

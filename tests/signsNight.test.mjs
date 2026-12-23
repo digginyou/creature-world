@@ -97,16 +97,12 @@ test('the glasshouse sign clears the roof slope that washed it out', () => {
 });
 
 // ---- the smoke plume vs the Seed & Soil sign -------------------------------
+// Dec 23: the visitor stands on the plaza at eye level facing the
+// glasshouse sign; the cottage chimney smoke must not hang across it.
 
-const VIEW = { eye: [-3.7, 5.6, 10], look: [-3.7, 2.0, 25], fit: [7.4, 2.4] };
-const FOV = 36;
+const EYE = [-4, 1.7, 21.6];
+const FOV = 62;
 const tanV = Math.tan((FOV * Math.PI) / 360);
-function pulledEye(aspect) {
-  const need = Math.max(VIEW.fit[0] / (tanV * aspect), VIEW.fit[1] / tanV);
-  const dist = Math.hypot(VIEW.eye[0] - VIEW.look[0], VIEW.eye[1] - VIEW.look[1], VIEW.eye[2] - VIEW.look[2]);
-  const narrow = Math.max(1, Math.min(4.5, need / dist));
-  return VIEW.look.map((v, i) => v + (VIEW.eye[i] - v) * narrow);
-}
 function project(eye, look, aspect, p) {
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -126,11 +122,11 @@ function project(eye, look, aspect, p) {
 test('the chimney smoke never hangs across the Seed & Soil sign', () => {
   const SCREENS = { phone: [390, 844], tablet: [1024, 768], desktop: [1920, 959] };
   for (const [label, aspect] of [['phone', 390 / 844], ['tablet', 4 / 3], ['desktop', 1920 / 959]]) {
-    const eye = pulledEye(aspect);
+    const eye = EYE;
     const [W, H] = SCREENS[label];
     const c = signWorld('garden');
     const pts = [];
-    for (const dx of [-1.21, 1.21]) for (const dy of [-0.25, 0.25]) pts.push(project(eye, VIEW.look, aspect, [c[0] + dx, c[1] + dy, c[2]]));
+    for (const dx of [-SIGN_BACKING.w / 2, SIGN_BACKING.w / 2]) for (const dy of [-SIGN_BACKING.h / 2 - 0.06, SIGN_BACKING.h / 2 + 0.06]) pts.push(project(eye, c, aspect, [c[0] + dx, c[1] + dy, c[2]]));
     const rect = {
       left: Math.min(...pts.map((p) => ((p[0] + 1) / 2) * W)),
       right: Math.max(...pts.map((p) => ((p[0] + 1) / 2) * W)),
@@ -142,7 +138,7 @@ test('the chimney smoke never hangs across the Seed & Soil sign', () => {
         for (let i = 0; i < PUFFS; i += 3) {
           for (const t of [0, 1.57, 3.14, 4.71]) {
             const s = puffState(age, drift, i, t);
-            const [nx, ny, zc] = project(eye, VIEW.look, aspect, [s.x, s.y, s.z]);
+            const [nx, ny, zc] = project(eye, c, aspect, [s.x, s.y, s.z]);
             if (zc <= 0) continue; // behind the camera: not in the frame
             const px = ((nx + 1) / 2) * W;
             const py = ((1 - ny) / 2) * H;

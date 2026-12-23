@@ -1,0 +1,141 @@
+// The visitor on foot: first-person eye-level exploring (Dec 23, at the
+// user's direction — no zooming out, no overview). Pure maths, no
+// three.js, shared by the page and the tests like terrain.js.
+//
+// Conventions: yaw 0 faces north (-z), matching a THREE camera with
+// rotation order 'YXZ' and rotation.y = yaw. Forward is
+// (-sin yaw, -cos yaw) in xz. Pitch positive looks up.
+
+export const EYE = 1.7;
+export const BODY_R = 0.35;
+export const WALK_SPEED = 3.4;
+export const FAST_SPEED = 6.8;
+// the explorable world: cottage, library, park, shops and Winterpeg,
+// with meadow and treeline margin — not off into the hills
+export const BOUNDS = { x0: -48, x1: 132, z0: -34, z1: 66 };
+
+export function createVisitor(x = -4, z = 21.8, yaw = Math.PI, pitch = 0) {
+  return { x, z, yaw, pitch, vx: 0, vz: 0, bob: 0, speed: 0 };
+}
+
+export const forwardOf = (yaw) => [-Math.sin(yaw), -Math.cos(yaw)];
+export const rightOf = (yaw) => [Math.cos(yaw), -Math.sin(yaw)];
+
+// yaw that faces from one xz point toward another
+export const yawToward = (x, z, tx, tz) => Math.atan2(-(tx - x), -(tz - z));
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+// drag-look: pixels to radians, same gain mouse and touch so the
+// world turns the same way on web and phone
+export const LOOK_GAIN = 0.0026;
+export function look(v, dxPx, dyPx) {
+  v.yaw -= dxPx * LOOK_GAIN;
+  v.pitch = clamp(v.pitch - dyPx * LOOK_GAIN, -1.35, 1.35);
+  return v;
+}
+
+// circle-vs-AABB push-out, iterated so corners settle; the push is
+// along the shallowest axis, which is what makes walls slide instead
+// of stick. Only boxes crossing body height count: headers, roofs
+// and floors never block a walker.
+export function resolveCollisions(v, blockers, groundY = 0) {
+  const lo = groundY + 0.25;
+  const hi = groundY + EYE + 0.05;
+  for (let pass = 0; pass < 3; pass += 1) {
+    let moved = false;
+    for (const b of blockers) {
+      if (b.y1 <= lo || b.y0 >= hi) continue;
+      const x0 = b.x0 - BODY_R; const x1 = b.x1 + BODY_R;
+      const z0 = b.z0 - BODY_R; const z1 = b.z1 + BODY_R;
+      if (v.x <= x0 || v.x >= x1 || v.z <= z0 || v.z >= z1) continue;
+      const pushW = v.x - x0; const pushE = x1 - v.x;
+      const pushN = v.z - z0; const pushS = z1 - v.z;
+      const m = Math.min(pushW, pushE, pushN, pushS);
+      if (m === pushW) v.x = x0;
+      else if (m === pushE) v.x = x1;
+      else if (m === pushN) v.z = z0;
+      else v.z = z1;
+      moved = true;
+    }
+    if (!moved) break;
+  }
+  v.x = clamp(v.x, BOUNDS.x0, BOUNDS.x1);
+  v.z = clamp(v.z, BOUNDS.z0, BOUNDS.z1);
+  return v;
+}
+
+// one step of walking. input: { forward, strafe, fast } with
+// forward/strafe in -1..1 relative to facing. Acceleration is damped
+// (frame-rate independent) so starts and stops feel like feet, not
+// a teleporting camera; substeps keep fast walking from tunnelling
+// through thin walls on slow frames.
+export function stepVisitor(v, input, dt, blockers, groundY = 0) {
+  if (!(dt > 0)) return v;
+  const [fx, fz] = forwardOf(v.yaw);
+  const [rx, rz] = rightOf(v.yaw);
+  let ix = fx * (input.forward ?? 0) + rx * (input.strafe ?? 0);
+  let iz = fz * (input.forward ?? 0) + rz * (input.strafe ?? 0);
+  const mag = Math.hypot(ix, iz);
+  if (mag > 1) { ix /= mag; iz /= mag; }
+  const top = input.fast ? FAST_SPEED : WALK_SPEED;
+  const k = 1 - Math.exp(-9 * dt);
+  v.vx += (ix * top - v.vx) * k;
+  v.vz += (iz * top - v.vz) * k;
+  const steps = Math.max(1, Math.ceil(dt / 0.04));
+  const h = dt / steps;
+  for (let i = 0; i < steps; i += 1) {
+    v.x += v.vx * h;
+    v.z += v.vz * h;
+    resolveCollisions(v, blockers, groundY);
+  }
+  v.speed = Math.hypot(v.vx, v.vz);
+  v.bob += v.speed * dt * 1.9;
+  return v;
+}
+
+// subtle head-bob, scaled by speed so standing still is still
+export const bobOffset = (v) => Math.sin(v.bob * 2) * 0.028 * Math.min(1, v.speed / WALK_SPEED);
+
+// where Explore teleports arrive, on foot and facing the place.
+// (No location buttons in the UI any more — these serve ?view=
+// links and tests; Follow/Explore are the only two buttons.)
+export const TELEPORTS = {
+  home: { x: 2.7, z: -2.2, face: [-2, -3.5] }, // the porch, facing the cottage door
+  workbench: { x: -1.15, z: -2.7, face: [-2.55, -6.0] },
+  shelves: { x: -6.7, z: -2.6, face: [-6.7, -7.5] },
+  library: { x: -30.7, z: 2.8, face: [-30.7, -4] },
+  garden: { x: 2.9, z: 0.4, face: [6.5, -3.5] },
+  park: { x: 14.4, z: 1.8, face: [16.6, -2.2] },
+  shops: { x: -4, z: 21.6, face: [-4, 29] },
+  town: { x: 12, z: 30, face: [40, 30] },
+  plaza: { x: 68, z: 42, face: [74, 44] },
+  woods: { x: -20, z: 8, face: [-34, -4] },
+  grove: { x: 8, z: -10, face: [-3, -14] },
+  build: { x: -16.5, z: 4, face: [-17, -4] },
+  world: { x: -4, z: 21.6, face: [-4, 29] },
+  overview: { x: 12, z: 30, face: [40, 30] },
+  examine: { x: -6.7, z: -2.6, face: [-6.7, -7.5] },
+  examineLow: { x: -6.7, z: -2.6, face: [-6.7, -7.5] },
+};
+
+export function teleport(v, name, blockers = []) {
+  const t = TELEPORTS[name];
+  if (!t) return false;
+  v.x = t.x; v.z = t.z;
+  v.yaw = yawToward(t.x, t.z, t.face[0], t.face[1]);
+  v.pitch = 0; v.vx = 0; v.vz = 0;
+  resolveCollisions(v, blockers, 0);
+  return true;
+}
+
+// which mood/lighting zone the visitor stands in
+export function zoneAt(x, z) {
+  if (x > -14.4 && x < 0.4 && z > -8.4 && z < 0.4) return 'home';
+  if (x > -36.4 && x < -25 && z > -8.4 && z < 0.4) return 'library';
+  if (x > 6 && x < 132 && z > 8 && z < 66) return 'town';
+  if (x > -20 && x < 12.5 && z > 19.5 && z < 35.5) return 'shops';
+  if (x > 8.5 && z > -16 && z < 9) return 'park';
+  if (x > 0.4 && x < 10 && z > -8 && z < 4) return 'garden';
+  return 'world';
+}

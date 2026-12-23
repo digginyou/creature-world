@@ -1,15 +1,14 @@
 // The buildings' solid geometry, as axis-aligned boxes: outer walls
 // (with their real openings), the cottage's partitions with doorways,
-// and the furniture a camera must never end up inside. Pure data, no
-// three.js — orbit.js keeps the rendered camera out of these boxes
-// while the target is indoors, and the camera-path tests assert
+// and the furniture nobody should end up inside. Pure data, no
+// three.js — since Dec 23 these boxes are the visitor's collision
+// world (firstPerson.js slides the walker along them) and the
+// Follow camera's pull-in test (followCam.js), and the tests assert
 // against the same boxes. Coordinates are read off house.js,
 // publicLibrary.js, collection.js and shopData.js; boxes are the
-// real geometry, and orbit.js expands them by its safety margin.
-//
-// A building engages the indoor clamp while the target stands inside
-// its footprint (depth > 0) below its top; the south side of both
-// dollhouse buildings is open, so no wall box closes it.
+// real geometry. The south side of both dollhouse buildings is
+// open, so no wall box closes it — a visitor can walk in that way,
+// the way the old camera looked in.
 
 import { townBlockers } from './townLayout.js';
 
@@ -116,21 +115,26 @@ export const BUILDINGS = [
   {
     id: 'shops',
     indoor: false,
-    // the three shops: targets stand on the plaza in front of them,
-    // and an orbiting camera stops at a shop's face instead of
-    // ending up inside the building
-    footprint: { minX: -13, maxX: 5, minZ: 22.5, maxZ: 33, topY: 8 },
+    // the three shops at town scale (Dec 23): he and the visitor
+    // stand on the plaza in front of them; the boxes are the real
+    // buildings (6.6 wide, ridge 7.3) plus Timber's porch and
+    // Ink's bay, so nobody walks through a shopfront
+    footprint: { minX: -19.5, maxX: 12, minZ: 20, maxZ: 35, topY: 9 },
     blockers: [
-      B(-11.2, -6.0, 0, 5.2, 25.2, 29.2), // Timber & Tack
-      B(-6.2, -1.8, 0, 3.4, 26.6, 30.2), // Seed & Soil glasshouse
-      B(-1.6, 2.8, 0, 5.0, 25.2, 29.0), // Ink & Paper
+      B(-17.1, -10.5, 0, 7.3, 26.8, 32.4), // Timber & Tack
+      B(-16.9, -16.7, 0, 3.0, 25.35, 25.55), // porch posts
+      B(-10.9, -10.7, 0, 3.0, 25.35, 25.55),
+      B(-17.15, -10.45, 2.85, 3.35, 25.25, 26.9), // lean-to porch roof
+      B(-7.3, -0.7, 0, 6.9, 27.4, 33.0), // Seed & Soil glasshouse
+      B(2.5, 9.1, 0, 7.3, 26.8, 32.4), // Ink & Paper
+      B(5.6, 9.0, 0, 2.9, 25.95, 26.85), // its bay window
     ],
   },
   {
     id: 'town',
     indoor: false,
-    // Winterpeg: he stands on streets and the plaza, and an orbiting
-    // camera stops at a building's face instead of ending up inside it.
+    // Winterpeg: he and the visitor stand on streets and the plaza,
+    // and nobody walks through a building's face.
     // The boxes come from the same layout town.js builds from.
     footprint: { minX: 8, maxX: 128, minZ: 8, maxZ: 60, topY: 18 },
     blockers: townBlockers(),

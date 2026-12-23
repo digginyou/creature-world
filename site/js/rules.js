@@ -28,3 +28,64 @@ export function nextEnergy(energy, asleep) {
 export function outdoorPlanting(weather, time) {
   return time.month >= 5 && time.month <= 9 && (weather?.temp ?? 0) > 5;
 }
+
+// ---- his needs (Dec 23): hunger, happiness, curiosity ---------------------
+// 0-100 each. Hunger high means very hungry; happiness and curiosity
+// high mean full of them. Energy keeps its own dynamics above.
+// Shared by the brain (which evolves them) and the page (which shows
+// the meters), so the numbers mean the same thing in both places.
+export const DEFAULT_NEEDS = { hunger: 35, happiness: 65, curiosity: 70 };
+const clamp100 = (v, d) => (Number.isFinite(Number(v)) ? Math.max(0, Math.min(100, Math.round(Number(v)))) : d);
+
+export function cleanNeeds(needs) {
+  const n = needs && typeof needs === 'object' ? needs : {};
+  return {
+    hunger: clamp100(n.hunger, DEFAULT_NEEDS.hunger),
+    happiness: clamp100(n.happiness, DEFAULT_NEEDS.happiness),
+    curiosity: clamp100(n.curiosity, DEFAULT_NEEDS.curiosity),
+  };
+}
+
+const EATING = /\b(eat|eating|cook|cooking|breakfast|lunch|dinner|supper|snack|soup|tea|toast|porridge|cafe|café|bakery|pastry|bun|meal|kitchen)\b/i;
+const COMFORT = /\b(rest|nap|sit|sitting|bench|fire|warm|window|daydream|sketch|tidy)\b/i;
+
+// one decision stretch of needs. Events the caller knows about (a
+// gift arrived, a creation finished, a book was read) nudge
+// happiness/curiosity; place and activity do the rest.
+export function nextNeeds(needs, { location = 'home', activity = '', asleep = false, weather = null, gift = false, finished = false, read = false } = {}) {
+  const n = cleanNeeds(needs);
+  const act = String(activity);
+  if (asleep) {
+    n.hunger += 2;
+    n.happiness += 1;
+    n.curiosity -= 1;
+  } else {
+    n.hunger += 6;
+    if (EATING.test(act)) n.hunger -= 48;
+    else if (location === 'town' && /cafe|café|bakery|crumb/i.test(act)) n.hunger -= 30;
+    // happiness drifts toward a contented middle, place and weather push it
+    n.happiness += Math.sign(58 - n.happiness) * Math.min(2, Math.abs(58 - n.happiness));
+    if (location === 'park' || location === 'garden') n.happiness += weather?.sky === 'clear' ? 7 : 3;
+    if (location === 'town') n.happiness += 5;
+    if (location === 'shops') n.happiness += 4;
+    if (COMFORT.test(act)) n.happiness += 4;
+    if (weather?.alerts?.length) n.happiness -= 5;
+    if (n.hunger > 85) n.happiness -= 4;
+    // curiosity feeds on new places and reading, fades with routine
+    if (location === 'town' || location === 'library') n.curiosity += 7;
+    else if (location === 'park' || location === 'garden' || location === 'shops') n.curiosity += 4;
+    else if (location === 'home' || location === 'workbench') n.curiosity -= 4;
+    if (read) n.curiosity += 6;
+  }
+  if (gift) { n.happiness += 10; n.curiosity += 5; }
+  if (finished) { n.happiness += 12; n.curiosity += 3; }
+  return cleanNeeds(n);
+}
+
+export function needsLine(needs) {
+  const n = cleanNeeds(needs);
+  const hungerWord = n.hunger >= 80 ? 'very hungry' : n.hunger >= 60 ? 'hungry' : n.hunger >= 35 ? 'peckish' : 'well fed';
+  const happyWord = n.happiness >= 75 ? 'cheerful' : n.happiness >= 50 ? 'content' : n.happiness >= 30 ? 'a bit flat' : 'unhappy';
+  const curiousWord = n.curiosity >= 75 ? 'burning with curiosity' : n.curiosity >= 50 ? 'curious' : n.curiosity >= 30 ? 'mildly interested' : 'bored';
+  return `Hunger ${n.hunger}/100 (${hungerWord}). Happiness ${n.happiness}/100 (${happyWord}). Curiosity ${n.curiosity}/100 (${curiousWord}).`;
+}

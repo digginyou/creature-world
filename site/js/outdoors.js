@@ -274,6 +274,12 @@ function greenery(scene, uniforms, quality, snowables) {
   snowables.hide.push({ mesh: leaves, depth: 0.05, season: 'litter' });
 }
 
+// trunk boxes for the visitor's collision world (Dec 23): filled by
+// trees() below with exactly the trees that survive the scatter
+// filters, so nobody walks through a trunk that is really there
+export const TREE_BLOCKERS = [];
+const trunkBox = (x, z, r) => ({ x0: x - r, x1: x + r, y0: 0, y1: 6, z0: z - r, z1: z + r });
+
 function trees(scene, uniforms, quality, snowables) {
   const low = quality === 'low';
   const near = [0, 1, 2, 3].map((i) => growTree({ seed: 100 + i, levels: low ? 3 : 4, sides: 7 }));
@@ -292,6 +298,7 @@ function trees(scene, uniforms, quality, snowables) {
   const big = [[12.3, -3.6, 0.85], [13.4, -9.4, 0.7], [23.0, -4.4, 0.95], [21.8, -10.8, 0.75], [34.0, -1.6, 0.7], [15.2, -13.5, 0.6], [32.4, 10.8, 0.5]];
   const giant = ([x, z, thick], n) => {
     if (nearStream(x, z, 2.6)) return;
+    TREE_BLOCKERS.push(trunkBox(x, z, thick * 0.55));
     const g = group(scene, [x, 0, z]);
     const tree = growTree({ seed: 300 + n, height: r(8, 10), trunk: thick * 0.75, levels: low ? 4 : 5, sides: 10 });
     add(g, tree.geometry, MAT.bark);
@@ -389,6 +396,7 @@ function trees(scene, uniforms, quality, snowables) {
   }
   [...near, ...far].forEach((tree, i) => {
     const kept = placed[i].filter((t) => !inShops(t.p[0], t.p[2]) && !inShopView(t.p[0], t.p[2]) && !nearTrail(t.p[0], t.p[2], 2.2));
+    for (const t of kept) TREE_BLOCKERS.push(trunkBox(t.p[0], t.p[2], 0.22 * (t.s ?? 1)));
     if (kept.length) instances(scene, tree.geometry, MAT.bark, kept);
   });
 
@@ -403,7 +411,10 @@ function trees(scene, uniforms, quality, snowables) {
   for (const [x, y, z, s] of spruce) {
     const mine = [];
     for (let k = 0; k < (z < -32 ? 3 : 4); k += 1) mine.push({ p: [x, y + (1.1 + k * 0.95) * s, z], s: [s * (1.45 - k * 0.28), s * 1.1, s * (1.45 - k * 0.28)], r: [0, r(0, 6), 0], c: choose([0x2f4a32, 0x39563a, 0x28402c], R) });
-    if (!inShops(x, z) && !inShopView(x, z) && !nearTrail(x, z, 2.2)) tiers.push(...mine);
+    if (!inShops(x, z) && !inShopView(x, z) && !nearTrail(x, z, 2.2)) {
+      tiers.push(...mine);
+      TREE_BLOCKERS.push(trunkBox(x, z, 0.2 * s));
+    }
   }
   const pines = instances(scene, boughGeometry(), std(0xffffff, { rough: 0.95, flatShading: true, side: THREE.DoubleSide }), tiers);
   snowables.pines.push(pines.material);

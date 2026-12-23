@@ -56,7 +56,7 @@ export function plainCreationName(kind, parts = []) {
 export function newWorld(now = new Date()) {
   return {
     born: now.toISOString(), updatedAt: now.toISOString(), lastDecisionAt: null, ticks: 0,
-    name: null, energy: 80,
+    name: null, energy: 80, needs: { hunger: 35, happiness: 65, curiosity: 70 },
     weather: null,
     now: { location: 'library', activity: 'reading', thought: 'Where am I? Oh. Books. Good start.', say: 'Hello? ...I live here now, apparently.', mood: 'curious', source: 'instinct' },
     nextCuriosity: 'Winnipeg',
@@ -152,6 +152,23 @@ export function stripSentences(text, matches) {
 
 // The keeper renamed him (2026-12-20): Button is Noodle now. Applied inside
 // the wake so it can never race a scheduled state write.
+// Needs migration (Dec 23): worlds saved before hunger/happiness/
+// curiosity existed gain sensible defaults inside the wake, like the
+// rename below, so it can never race a scheduled state write. A
+// partial or corrupt needs object is cleaned field by field.
+export function ensureNeeds(state) {
+  const n = state.needs;
+  const ok = n && typeof n === 'object'
+    && ['hunger', 'happiness', 'curiosity'].every((k) => Number.isFinite(Number(n[k])) && n[k] >= 0 && n[k] <= 100);
+  if (ok) return { state, changed: false };
+  const next = structuredClone(state);
+  const d = { hunger: 35, happiness: 65, curiosity: 70 };
+  next.needs = Object.fromEntries(Object.keys(d).map((k) => [
+    k, Number.isFinite(Number(n?.[k])) ? Math.max(0, Math.min(100, Math.round(Number(n[k])))) : d[k],
+  ]));
+  return { state: next, changed: true };
+}
+
 export function renameCreature(state) {
   if (state.name !== 'Button') return { state, changed: false };
   const next = structuredClone(state);

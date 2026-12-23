@@ -10,7 +10,7 @@ import { buildHouse } from './house.js';
 import { buildPublicLibrary } from './publicLibrary.js';
 import { makeRenovation } from './renovation.js';
 import { makeGrove } from './grove.js';
-import { buildOutdoors } from './outdoors.js';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js';
 import { buildShops } from './shops.js';
 import { buildTown } from './town.js';
 import { makeSky, winnipegNow } from './sky.js';
@@ -21,8 +21,11 @@ import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, work
 import { dangerOutside, INDOORS } from './rules.js';
 import { makeUI } from './ui.js';
 import { resolveTier, rememberTier } from './quality.js';
-import * as orbit from './orbit.js';
 import { makeControls } from './controls.js';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js';
+import { createFollow, stepFollow, framingFor } from './followCam.js';
+import { BUILDINGS } from './interiors.js';
+import { groundHeight } from './terrain.js';
 
 const canvas = document.getElementById('scene');
 const params = new URLSearchParams(location.search);
@@ -46,45 +49,21 @@ const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 1200);
-// the damped orbit brain (orbit.js); flyTo('world', true) below puts
-// it somewhere real before the first frame
-const cam = orbit.createOrbit({ target: { x: 8, y: 1.2, z: -4 }, azimuth: 0, polar: 1, radius: 30 });
-
-const VIEWS = {
-  world: { eye: [34, 30, 88], look: [28, 0, 10], fit: [95, 42] },
-  home: { eye: [-4.6, 3.1, 2.4], look: [-6.7, 1.25, -5.6] },
-  examine: { eye: [-7.6, 3.75, -5.9], look: [-7.5, 3.6, -7.6] },
-  examineLow: { eye: [-6.2, 3.0, -6.1], look: [-6.4, 2.6, -7.6] },
-  grove: { eye: [11, 5.5, -24], look: [-3, 1.5, -12.5] },
-  library: { eye: [-29.6, 3.3, 8.6], look: [-30.9, 1.6, -4.2] },
-  build: { eye: [-16.4, 3.6, 8.2], look: [-17.0, 1.7, -4.0] },
-  woods: { eye: [-25.5, 4.2, 15], look: [-36.5, 2.2, -3.5] },
-  overview: { eye: [30, 54, 112], look: [30, 0, 12], fit: [125, 58] },
-  town: { eye: [22, 17, 64], look: [68, 2, 32], fit: [52, 16] },
-  // inside the bench room, south-east of him: the old eye sat west of the
-  // partition and watched the bench through its wall. The orbit limits
-  // keep the camera in the clear cone whatever the visitor drags.
-  workbench: { eye: [-1.4, 2.3, -0.6], look: [-2.55, 1.18, -6.3], fit: [1.4, 1.05], orbit: { minAz: -0.2, maxAz: 0.3, minPolar: 1.12, maxPolar: 1.48, minDist: 2.5, maxDist: 9.5 } },
-  shelves: { eye: [-6.7, 3.55, -2.3], look: [-6.7, 3.65, -7.5], fit: [2.45, 1.5] },
-  garden: { eye: [7.4, 2.7, 6.2], look: [5.6, 0.95, -3.4] },
-  park: { eye: [22.2, 3.4, 4.8], look: [16.0, 0.8, -4.6] },
-  // framed a touch lower and closer than first built, so all three signs
-  // clear the status card in the screen's top-left corner
-  shops: { eye: [-3.7, 5.6, 10], look: [-3.7, 2.0, 25], fit: [7.4, 2.4] },
-};
+// Dec 23, at the user's direction: no orbiting, no zooming out.
+// Two ways to be in the world — Follow Noodle (a cinematic camera
+// locked to him, framing by what he is doing) and Explore (first
+// person, eye-level, walking). Follow is where visitors land.
+const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.08, 1200);
+camera.rotation.order = 'YXZ';
+const visitor = createVisitor();
+const follow = createFollow();
+// the collision world: every building box plus the tree trunks,
+// built once the world stands (trees fill TREE_BLOCKERS as they plant)
+let blockers = [];
 const MOOD = {
   world: { exposure: 0.95, sun: 1, env: 0.18, fill: 1 },
   home: { exposure: 0.95, sun: 0.16, env: 0.1, fill: 0.37 },
-  examine: { exposure: 0.98, sun: 0.2, env: 0.25, fill: 0.7 },
-  examineLow: { exposure: 0.98, sun: 0.2, env: 0.25, fill: 0.7 },
-  grove: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
   library: { exposure: 0.95, sun: 0.45, env: 0.2, fill: 0.6 },
-  build: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
-  woods: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
-  overview: { exposure: 0.95, sun: 1, env: 0.18, fill: 1 },
-  workbench: { exposure: 0.95, sun: 0.12, env: 0.08, fill: 0.34 },
-  shelves: { exposure: 0.95, sun: 0.12, env: 0.09, fill: 0.36 },
   garden: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
   park: { exposure: 0.92, sun: 1.35, env: 0.07, fill: 0.45 },
   shops: { exposure: 0.95, sun: 1.15, env: 0.15, fill: 0.7 },
@@ -100,6 +79,7 @@ buildPublicLibrary(scene, anim, snowables);
 buildOutdoors(scene, { quality, uniforms, snowables, anim });
 buildShops(scene, snowables, anim);
 buildTown(scene, anim);
+blockers = [...BUILDINGS.flatMap((b) => b.blockers), ...TREE_BLOCKERS];
 const sky = makeSky(scene, renderer, snowables, quality);
 const creature = makeCreature();
 scene.add(creature.root);
@@ -134,8 +114,8 @@ composer.addPass(grade);
 
 let world = null;
 let preview = null;
-let view = 'world';
-let following = true;
+let mode = 'follow'; // 'follow' | 'explore'
+let zone = 'world';
 let sky_state = { night: 0, weather: null };
 const mood = { ...MOOD.world };
 let waveUntil = 0;
@@ -151,10 +131,7 @@ let thoughtIndex = 0;
 let thoughtLines = [];
 
 const ui = makeUI({
-  onView: (name) => {
-    following = name === 'follow';
-    flyTo(following ? spotView() : name);
-  },
+  onMode: (name) => setMode(name),
   onPreview: (name) => {
     preview = name;
     refresh();
@@ -170,47 +147,36 @@ const ui = makeUI({
 });
 document.getElementById('quality').value = tier;
 
-function spotView() {
-  const spot = SPOTS[walker.target];
-  if (!spot) return 'world';
-  return spot.view ?? spot.group ?? 'world';
+// Follow <-> Explore. Explore starts on foot where the Follow
+// camera was hovering; Follow glides back to him from wherever the
+// visitor stands (the follow damping does the travelling).
+function setMode(name) {
+  if (name !== 'follow' && name !== 'explore') return;
+  if (name === 'explore' && mode !== 'explore') {
+    visitor.x = camera.position.x;
+    visitor.z = camera.position.z;
+    const dir = new THREE.Vector3();
+    camera.getWorldDirection(dir);
+    visitor.yaw = Math.atan2(-dir.x, -dir.z);
+    visitor.pitch = Math.asin(Math.max(-1, Math.min(1, dir.y)));
+    visitor.vx = 0;
+    visitor.vz = 0;
+    resolveCollisions(visitor, blockers, groundHeight(visitor.x, visitor.z));
+  }
+  mode = name;
+  ui.setMode(mode);
+  document.body.classList.toggle('exploring', mode === 'explore');
 }
 
-// some views fence the orbit in (the workbench, so the camera can never
-// swing behind the partition wall); the fence goes up when the flight
-// lands, so it never fights the flight itself
-let pendingFence = null;
-
-function flyTo(name, instant = false) {
-  view = name;
-  ui.setView(following ? 'follow' : name);
-  const { eye, look, fit, orbit: fence } = VIEWS[name];
-  const to = new THREE.Vector3(...look);
-  const from = new THREE.Vector3(...eye);
-  let narrow = Math.max(1, Math.min(2.1, 1.35 / camera.aspect));
-  if (fit) {
-    // pull back far enough that the whole subject fits, even in portrait:
-    // the cabinet is wider than a phone's horizontal field of view up close
-    const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
-    const need = Math.max(fit[0] / (tanV * camera.aspect), fit[1] / tanV);
-    narrow = Math.max(1, Math.min(4.5, need / from.distanceTo(to)));
-  }
-  from.sub(to).multiplyScalar(narrow).add(to);
-  const dest = {
-    target: { x: to.x, y: to.y, z: to.z },
-    ...orbit.sphericalFromOffset({ x: from.x - to.x, y: from.y - to.y, z: from.z - to.z }),
-  };
-  if (instant) {
-    pendingFence = null;
-    orbit.setFence(cam, fence ?? null);
-    orbit.setInstant(cam, dest);
-    return;
-  }
-  orbit.setFence(cam, null);
-  pendingFence = fence ?? null;
-  const travel = Math.hypot(dest.target.x - cam.cur.target.x, dest.target.y - cam.cur.target.y, dest.target.z - cam.cur.target.z)
-    + Math.abs(dest.radius - cam.cur.radius);
-  orbit.flyTo(cam, dest, Math.min(1.6, Math.max(0.8, 0.7 + travel * 0.015)));
+// ?view= links still land somewhere sensible (testing, old links):
+// they drop the visitor on foot at that place in Explore mode.
+// No location buttons exist in the UI any more.
+function goView(name, instant = false) {
+  if (name === 'follow') { setMode('follow'); return; }
+  if (!TELEPORTS[name]) return;
+  teleport(visitor, name, blockers);
+  if (mode !== 'explore') { mode = 'explore'; ui.setMode(mode); document.body.classList.add('exploring'); }
+  if (instant) placeExploreCamera(0);
 }
 
 const PREVIEWS = {
@@ -271,7 +237,6 @@ function refresh() {
   // a new room means a walk; a new corner of the same room is the potter's business
   if (!walker.target || SPOTS[walker.target]?.group !== SPOTS[main]?.group) {
     walker.go(main);
-    if (following) flyTo(spotView());
   }
   ui.render(world, { preview, weather: sky_state.weather });
 }
@@ -334,34 +299,16 @@ function poke() {
 
 const ray = new THREE.Raycaster();
 const rayNdc = new THREE.Vector2();
-const rayResult = { origin: { x: 0, y: 0, z: 0 }, dir: { x: 0, y: 0, z: 0 } };
-const rayAt = (x, y) => {
-  rayNdc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
-  ray.setFromCamera(rayNdc, camera);
-  rayResult.origin.x = camera.position.x;
-  rayResult.origin.y = camera.position.y;
-  rayResult.origin.z = camera.position.z;
-  rayResult.dir.x = ray.ray.direction.x;
-  rayResult.dir.y = ray.ray.direction.y;
-  rayResult.dir.z = ray.ray.direction.z;
-  return rayResult;
-};
 const controls = makeControls({
   canvas,
-  state: cam,
-  fov: camera.fov,
-  rayAt,
-  onInput: (kind) => {
-    lastInput = performance.now();
-    if (pendingFence) { orbit.setFence(cam, pendingFence); pendingFence = null; }
-    // panning away from him means not following him any more; the
-    // Follow button lights again only when tapped
-    if (kind === 'pan' && following) {
-      following = false;
-      view = spotView();
-      ui.setView(view);
-    }
+  visitor,
+  follow,
+  getMode: () => mode,
+  joystick: {
+    base: document.getElementById('joystick'),
+    knob: document.getElementById('joystickKnob'),
   },
+  onInput: () => { lastInput = performance.now(); },
   onTap: (x, y) => {
     rayNdc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
     ray.setFromCamera(rayNdc, camera);
@@ -369,35 +316,6 @@ const controls = makeControls({
     let hit = ray.intersectObjects(belongings.clickable, true)[0]?.object;
     while (hit && !hit.userData.info) hit = hit.parent;
     if (hit) ui.card(hit.userData.info);
-  },
-  onDoubleTap: (x, y) => {
-    const r = rayAt(x, y);
-    const point = orbit.planePoint(r.origin, r.dir, 0) ?? orbit.rayAnchor(cam, r.origin, r.dir);
-    if (!point) return;
-    // focusing somewhere else is a deliberate move away from him,
-    // like a pan: follow lets go until Follow is tapped again
-    if (following) {
-      following = false;
-      view = spotView();
-      ui.setView(view);
-    }
-    if (cam.fence) {
-      // inside a fenced view (the workbench) the clear cone was
-      // verified for this target, so a focus glide stays on the
-      // bench plane and moves only a little from it
-      const t = cam.cur.target;
-      const benchPoint = orbit.planePoint(r.origin, r.dir, t.y) ?? point;
-      const d = Math.hypot(benchPoint.x - t.x, benchPoint.z - t.z);
-      if (d > 0.5) {
-        benchPoint.x = t.x + ((benchPoint.x - t.x) / d) * 0.5;
-        benchPoint.z = t.z + ((benchPoint.z - t.z) / d) * 0.5;
-      }
-      benchPoint.y = t.y;
-      orbit.focusFlight(cam, benchPoint, 0.8);
-      return;
-    }
-    pendingFence = null;
-    orbit.focusFlight(cam, point, 0.8);
   },
 });
 
@@ -412,9 +330,6 @@ addEventListener('resize', resize);
 let clock = 0;
 let last = performance.now();
 const head = new THREE.Vector3();
-const followPoint = { x: 0, y: 0, z: 0 };
-const camOpts = { followTarget: null, idleRotate: false, subjectVisible: false };
-const camPos = { x: 0, y: 0, z: 0 };
 
 let lastInput = performance.now();
 for (const type of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart']) addEventListener(type, () => { lastInput = performance.now(); }, { passive: true });
@@ -460,14 +375,18 @@ function watchFrame(seconds) {
   }
 }
 
+function placeExploreCamera(dt) {
+  const ground = groundHeight(visitor.x, visitor.z);
+  camera.position.set(visitor.x, ground + EYE + bobOffset(visitor), visitor.z);
+  camera.rotation.set(visitor.pitch, visitor.yaw, 0);
+}
+
 function frame(now) {
-  const busy = !orbit.settled(cam) || now - lastInput < 2500;
+  const busy = now - lastInput < 2500 || walker.walking || visitor.speed > 0.05;
   if (now - last < (busy ? 12 : 20)) { requestAnimationFrame(frame); return; }
   frameNo += 1;
   const rawDt = (now - last) / 1000;
-  // the orbit brain substeps internally, so hand it the real frame
-  // time (capped only against tab-switch gaps): capping at 0.05
-  // made the camera lag and flings over-travel on slow devices
+  // cap only against tab-switch gaps; walking substeps internally
   const dt = Math.min(0.25, rawDt);
   last = now;
   clock += dt;
@@ -506,7 +425,6 @@ function frame(now) {
     if (decision.go) walker.go(decision.go);
     if (decision.stretch) stretchUntil = clock + 1.8;
     potterUntil = decision.until;
-    if (following && spotView() !== view) flyTo(spotView());
   }
 
   // his thoughts drift up where visitors can read them, quieter than speech
@@ -521,32 +439,31 @@ function frame(now) {
     }
   }
 
-  // the camera: held keys first, then one damped step. Following
-  // means following — the goal target keeps up with him while he
-  // walks, and the orbit rides along; a flight outranks following
-  // until it lands. The Overview drifts slowly when left alone.
-  controls.updateKeys(dt);
-  camOpts.followTarget = null;
-  if (following) {
+  // the camera. Follow: locked to him, framing by activity, drag
+  // offsets the angle. Explore: the visitor walks at eye level,
+  // collision-sliding along the same boxes the tests assert.
+  if (mode === 'follow') {
     creature.root.getWorldPosition(head);
-    followPoint.x = head.x;
-    followPoint.y = head.y + 0.85;
-    followPoint.z = head.z;
-    camOpts.followTarget = followPoint;
+    const framing = framingFor({
+      spot: walker.target, group: spot.group, pose,
+      walking, location: world?.now.location,
+    });
+    stepFollow(follow, {
+      target: { x: head.x, y: head.y, z: head.z },
+      face: creature.root.rotation.y,
+      framing, dt, blockers,
+    });
+    camera.position.set(follow.pos.x, follow.pos.y, follow.pos.z);
+    camera.lookAt(follow.look.x, follow.look.y, follow.look.z);
+    zone = spot.group === 'workbench' ? 'home' : (MOOD[spot.group] ? spot.group : 'world');
+  } else {
+    stepVisitor(visitor, controls.input(), dt, blockers, groundHeight(visitor.x, visitor.z));
+    placeExploreCamera(dt);
+    zone = zoneAt(visitor.x, visitor.z);
   }
-  camOpts.idleRotate = view === 'overview' && !following && now - lastInput > 20_000;
-  // the subject must stay framed while following and in the Shops
-  // view (round 5 I2/I5); indoor targets are subjects at any
-  // radius inside orbit.js itself
-  camOpts.subjectVisible = following || view === 'shops';
-  const camEvents = orbit.step(cam, dt, camOpts);
-  if (camEvents.flightEnded && pendingFence) { orbit.setFence(cam, pendingFence); pendingFence = null; }
-  orbit.cameraPosition(cam, camPos);
-  camera.position.set(camPos.x, camPos.y, camPos.z);
-  camera.lookAt(cam.cur.target.x, cam.cur.target.y, cam.cur.target.z);
   if (debugcamOverlay) updateDebugcam(dt);
 
-  const goal = MOOD[view];
+  const goal = MOOD[zone] ?? MOOD.world;
   const k = 1 - Math.exp(-dt * 2.5);
   for (const key of Object.keys(mood)) mood[key] += (goal[key] - mood[key]) * k;
   renderer.toneMappingExposure = mood.exposure + (renderer.flash ?? 0) * 0.6;
@@ -574,19 +491,22 @@ function frame(now) {
   belongings.update(clock, dt, work);
 
   grade.uniforms.time.value = clock % 10;
-  grade.uniforms.warmth.value = view === 'garden' || view === 'world' ? 0.08 : view === 'park' || view === 'shops' ? 0.55 : 0.4;
-  grade.uniforms.vignette.value = view === 'garden' || view === 'world' ? 0.3 : 0.62;
+  grade.uniforms.warmth.value = zone === 'garden' || zone === 'world' ? 0.08 : zone === 'park' || zone === 'shops' ? 0.55 : 0.4;
+  grade.uniforms.vignette.value = zone === 'garden' || zone === 'world' ? 0.3 : 0.62;
   if (frameNo % 60 === 0) renderer.shadowMap.needsUpdate = true;
   composer.render();
   watchFrame(rawDt);
 
   creature.head.getWorldPosition(head);
   head.y += 0.72;
+  const camDir = new THREE.Vector3();
+  camera.getWorldDirection(camDir);
+  const inFront = camDir.dot(head.clone().sub(camera.position)) > 0.5;
   head.project(camera);
   const bubbleX = ((head.x + 1) / 2) * innerWidth;
   const bubbleY = ((1 - head.y) / 2) * innerHeight;
-  ui.placeBubble(bubbleX, bubbleY, head.z < 1);
-  ui.placeThought(bubbleX, bubbleY - 86, head.z < 1);
+  ui.placeBubble(bubbleX, bubbleY, inFront && head.z < 1);
+  ui.placeThought(bubbleX, bubbleY - 86, inFront && head.z < 1);
   requestAnimationFrame(frame);
 }
 
@@ -599,13 +519,23 @@ sky.apply = (...args) => {
 };
 
 walker.teleport('library');
-flyTo('world', true);
 refresh();
 await load();
 if (walker.target) {
   walker.teleport(mainSpot());
-  following = !params.get('view');
-  flyTo(params.get('view') && VIEWS[params.get('view')] ? params.get('view') : spotView(), true);
+  // visitors land on Follow Noodle; ?view= drops them on foot instead
+  const startView = params.get('view');
+  if (startView && TELEPORTS[startView]) goView(startView, true);
+  else {
+    setMode('follow');
+    creature.root.getWorldPosition(head);
+    const framing = framingFor({ spot: walker.target, group: SPOTS[walker.target]?.group, pose: 'idle', walking: false, location: world?.now.location });
+    // start already framed on him, no glide across the world
+    stepFollow(follow, { target: { x: head.x, y: head.y, z: head.z }, face: creature.root.rotation.y, framing, dt: 5, blockers });
+    follow.pos = { ...follow.pos };
+    camera.position.set(follow.pos.x, follow.pos.y, follow.pos.z);
+    camera.lookAt(follow.look.x, follow.look.y, follow.look.z);
+  }
 }
 if (PREVIEWS[params.get('preview')]) { preview = params.get('preview'); refresh(); walker.teleport(mainSpot()); }
 setInterval(load, 20_000);
@@ -619,12 +549,8 @@ if (params.has('debug')) {
   window.__camera = camera;
   window.__THREE = THREE;
 }
-// ?debugcam: the orbit brain's live state, for camera verification.
-// Round 5 adds an on-screen overlay (top-right, monospace) so a
-// screenshot during a gesture carries the numbers that explain it:
-// view, following, target, camera, goal/current/render spherical,
-// distance, deflection mode, terrain and sightline clearances,
-// crest clearance, settled, dt.
+// ?debugcam: the camera's live state, for verification — mode,
+// framing, visitor and follow positions, zone, pose and work gate.
 let debugcamOverlay = null;
 function workLines(f) {
   const atWorkSpot = walker.target === 'workbench' || walker.target === 'renoStand';
@@ -638,24 +564,13 @@ function workLines(f) {
   ];
 }
 function updateDebugcam(dt) {
-  const d = orbit.cameraDiagnostics(cam, dt);
   const f = (v, n = 2) => (v === null || v === undefined ? '  -  ' : v.toFixed(n));
-  const vec = (v) => `(${f(v.x)}, ${f(v.y)}, ${f(v.z)})`;
-  const sph = (s) => s ? `az ${f(s.azimuth, 3)} pol ${f(s.polar, 3)} r ${f(s.radius)}` : '-';
   debugcamOverlay.textContent = [
-    `view ${view} following ${following} subject ${d.subjectVisible}`,
-    `target ${vec(d.target)}`,
-    `camPos ${vec(d.camPos)}`,
-    `goal   ${sph(d.goal)}`,
-    `cur    ${sph(d.cur)}`,
-    `render az ${f(d.render?.az, 3)} pol ${f(d.render?.pol, 3)} r ${f(d.render?.r)}`,
-    `dist ${f(d.dist)} userR ${f(d.userRadius)} deflect ${d.deflectMode} (${f(d.deflect.az, 3)}, ${f(d.deflect.pol, 3)})`,
-    `terrainClear ${f(d.terrainClear)} sightMin ${f(d.sightMin)} crestClear ${f(d.crestClear)} crestGround ${f(d.crestGround)}`,
-    `settled ${d.settled} flight ${Boolean(cam.flight)} dt ${f(d.dt, 3)}`,
-    `pose ${currentPose} target ${walker.target} main ${mainSpot()} walking ${walker.walking} frame ${frameNo} clock ${f(clock, 1)}`,
-    // the work line always renders at the bench/reno spots while he
-    // tinkers: diagnostics when work is engaged, the gate's reason
-    // when it is not — one screenshot settles which (bench round 5)
+    `mode ${mode} zone ${zone} framing ${follow.framing}`,
+    `camPos (${f(camera.position.x)}, ${f(camera.position.y)}, ${f(camera.position.z)})`,
+    `visitor (${f(visitor.x)}, ${f(visitor.z)}) yaw ${f(visitor.yaw, 3)} pitch ${f(visitor.pitch, 3)} speed ${f(visitor.speed)}`,
+    `follow pos (${f(follow.pos.x)}, ${f(follow.pos.y)}, ${f(follow.pos.z)}) look (${f(follow.look.x)}, ${f(follow.look.y)}, ${f(follow.look.z)}) userAz ${f(follow.userAz, 3)}`,
+    `pose ${currentPose} target ${walker.target} main ${mainSpot()} walking ${walker.walking} frame ${frameNo} clock ${f(clock, 1)} dt ${f(dt, 3)}`,
     ...workLines(f),
   ].join('\n');
 }
@@ -666,35 +581,20 @@ if (params.has('debugcam')) {
     + 'background:rgba(8,10,14,.82);color:#cfe8c8;font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;'
     + 'pointer-events:none;white-space:pre;border:1px solid rgba(207,232,200,.35);border-radius:6px;max-width:92vw;';
   document.body.append(debugcamOverlay);
-  window.__camState = () => {
-    const d = orbit.cameraDiagnostics(cam, 0);
-    return {
-      view, following,
-      cur: { target: { ...cam.cur.target }, azimuth: cam.cur.azimuth, polar: cam.cur.polar, radius: cam.cur.radius },
-      goal: { target: { ...cam.goal.target }, azimuth: cam.goal.azimuth, polar: cam.goal.polar, radius: cam.goal.radius },
-      render: d.render,
-      vel: { azimuth: cam.vel.azimuth, polar: cam.vel.polar },
-      deflect: { ...cam.deflect },
-      deflectMode: d.deflectMode,
-      camPos: d.camPos,
-      dist: d.dist,
-      userRadius: d.userRadius,
-      terrainClear: d.terrainClear,
-      sightMin: d.sightMin,
-      crestClear: d.crestClear,
-      crestGround: d.crestGround,
-      subjectVisible: d.subjectVisible,
-      work: currentGate.work
-        ? { active: true, kind: currentGate.work.kind, source: currentGate.work.source ?? currentGate.work.kind, ...(currentWorkDiag ?? {}) }
-        : { active: false, reason: currentGate.reason },
-      settled: orbit.settled(cam),
-      flight: Boolean(cam.flight),
-      fence: cam.fence,
-    };
-  };
+  window.__camState = () => ({
+    mode, zone, framing: follow.framing,
+    camPos: { x: camera.position.x, y: camera.position.y, z: camera.position.z },
+    visitor: { x: visitor.x, z: visitor.z, yaw: visitor.yaw, pitch: visitor.pitch, speed: visitor.speed },
+    follow: { pos: { ...follow.pos }, look: { ...follow.look }, userAz: follow.userAz, userPitch: follow.userPitch },
+    work: currentGate.work
+      ? { active: true, kind: currentGate.work.kind, source: currentGate.work.source ?? currentGate.work.kind, ...(currentWorkDiag ?? {}) }
+      : { active: false, reason: currentGate.reason },
+  });
 }
 window.__world = {
-  flyTo: (v) => { following = false; flyTo(v, true); },
+  flyTo: (v) => goView(v, true), // legacy name: teleports on foot
+  setMode,
+  get mode() { return mode; },
   walker,
   snapshot: () => ({ ticks: world?.ticks, updatedAt: world?.updatedAt, fetchedAt: world?.weather?.fetchedAt, snowDepth: world?.weather?.snowDepth, target: walker.target, walking: walker.walking, pose: currentPose, activity: world?.now.activity }),
   // what the frame actually costs: draw calls, triangles, lights, programs

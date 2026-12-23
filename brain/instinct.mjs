@@ -1,5 +1,6 @@
 // A small built-in mind, so he keeps living if Gemini is unreachable.
 import { GOODS, outstandingNeeds, sellableFinds, sellableCrafts } from '../site/js/shopData.js';
+import { cleanNeeds } from '../site/js/rules.js';
 
 const pickFrom = (list, rand) => list[Math.floor(rand() * list.length)];
 
@@ -93,6 +94,23 @@ export function instinct({ state, allowed, reason, weather, rand = Math.random }
   }
   const errand = shopErrand({ state, allowed, rand });
   if (errand) return errand;
+  // needs steer instinct too: hunger first, then curiosity, then comfort
+  const needs = cleanNeeds(state.needs);
+  const goTo = (location, activity, thought, say, mood = 'curious') => ({
+    location, activity, thought, say, mood, nextCuriosity: pickFrom(TOPICS, rand),
+  });
+  if (needs.hunger >= 72 && allowed.includes('home')) {
+    return goTo('home', 'cooking soup', 'My stomach is filing a formal complaint. Soup. Immediately. I am a creature of simple, urgent needs.', 'Soup o’clock!', 'hungry');
+  }
+  if (needs.curiosity >= 78) {
+    if (allowed.includes('town')) return goTo('town', 'strolling Main Street', 'Winterpeg is out there being interesting without me. Unacceptable. I must go and look at all of it.', 'To town!');
+    if (allowed.includes('library')) return goTo('library', 'reading', 'My brain itches. Only a book can scratch it. A big one, with facts.', 'Books. Now.');
+  }
+  if (needs.happiness <= 32) {
+    if (allowed.includes('park')) return goTo('park', 'sitting on the bench', 'A bit flat today. The bench and the pond have never once made it worse.', 'Bench time.', 'wistful');
+    if (allowed.includes('garden')) return goTo('garden', 'inspecting the garden', 'The plants are doing their best. So am I. We are a team.', 'Hello, plants.', 'wistful');
+    if (allowed.includes('home')) return goTo('home', 'looking out the window', 'Warm inside, weather outside. That is the correct arrangement and I will defend it.', 'Cozy. Defended.', 'wistful');
+  }
   const options = allowed.filter((l) => l !== state.now.location);
   const location = pickFrom(options.length ? options : allowed, rand);
   let [activity, thought, say] = pickFrom(MOMENTS[location], rand);

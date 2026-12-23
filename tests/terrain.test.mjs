@@ -5,10 +5,10 @@ import { SHOPS, SHOP_IDS } from '../site/js/shopData.js';
 
 // The land used to end at straight edges: the grass stopped at the
 // meadow rectangles and the hills creased along the flat's border, so
-// from the Shops and Overview cameras the world read as a floating
-// platform. The hills now ease in and the grass feathers out; these
-// tests hold both to account, and check the ground plane itself never
-// runs out inside the frame.
+// the world read as a floating platform. The hills now ease in and
+// the grass feathers out; these tests hold both to account, and
+// check the ground plane itself never runs out inside an eye-level
+// frame (Dec 23: the visitor walks, FOV 62).
 
 test('the ground is flat where he lives and rises beyond', () => {
   for (const [x, z] of [[-4, -4], [16, -4], [-4, 27], [0, 0], [-30, 2]]) {
@@ -69,7 +69,7 @@ test('the grass feathers out instead of ending at a straight edge', () => {
   assert.ok(meadowDensity(33, 0) > 0.3, 'grass crosses the eastern crease');
 });
 
-const FOV = 36;
+const FOV = 62;
 const tanV = Math.tan((FOV * Math.PI) / 360);
 function frameRays(eye, look, aspect) {
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -91,26 +91,18 @@ function frameRays(eye, look, aspect) {
   return rays;
 }
 
-test('the ground never runs out inside the Shops or Overview frames', () => {
-  const shopsView = { eye: [-3.7, 5.6, 10], look: [-3.7, 2.0, 25], fit: [7.4, 2.4] };
-  const pulled = (aspect) => {
-    const need = Math.max(shopsView.fit[0] / (tanV * aspect), shopsView.fit[1] / tanV);
-    const dist = Math.hypot(shopsView.eye[0] - shopsView.look[0], shopsView.eye[1] - shopsView.look[1], shopsView.eye[2] - shopsView.look[2]);
-    const narrow = Math.max(1, Math.min(4.5, need / dist));
-    return shopsView.look.map((v, i) => v + (shopsView.eye[i] - v) * narrow);
-  };
+test('the ground never runs out inside eye-level frames', () => {
   const cameras = [
-    ['shops desktop', pulled(1920 / 959), shopsView.look, 1920 / 959],
-    ['shops phone', pulled(390 / 844), shopsView.look, 390 / 844],
-    ['overview desktop', [-4, 31, 60], [-4, 0, -5], 1920 / 959],
-    ['overview phone', [-4, 31, 60], [-4, 0, -5], 390 / 844],
+    ['plaza desktop', [-4, 1.7, 18], [-4, 2.4, 29], 1920 / 959],
+    ['plaza phone', [-4, 1.7, 18], [-4, 2.4, 29], 390 / 844],
+    ['town gate desktop', [12, 1.7, 30], [60, 2, 30], 1920 / 959],
+    ['town gate phone', [12, 1.7, 30], [60, 2, 30], 390 / 844],
+    ['porch looking south', [2.7, 1.7, -2.2], [-4, 1.2, 24], 16 / 9],
+    ['meadow looking north', [-4, 1.7, 14], [-7, 2.5, -4], 390 / 844],
   ];
   for (const [label, eye, look, aspect] of cameras) {
     for (const dir of frameRays(eye, look, aspect)) {
       if (dir[1] >= -0.01) continue; // at or above the horizon: sky, which is fine
-      // march the ray against the real land: the hills rise to meet it,
-      // so the ground must catch every downward ray well inside the
-      // plane's edge — no frame ray may run off the world
       let hit = null;
       for (let t = 0.5; t < 400; t += 0.5) {
         const x = eye[0] + dir[0] * t;
@@ -131,47 +123,29 @@ test('the ground never runs out inside the Shops or Overview frames', () => {
   }
 });
 
-test('the Shops ground holds at orbit and zoom extremes', () => {
-  const view = { eye: [-3.7, 5.6, 10], look: [-3.7, 2.0, 25], fit: [7.4, 2.4] };
-  const pulled = (aspect) => {
-    const need = Math.max(view.fit[0] / (tanV * aspect), view.fit[1] / tanV);
-    const dist = Math.hypot(view.eye[0] - view.look[0], view.eye[1] - view.look[1], view.eye[2] - view.look[2]);
-    const narrow = Math.max(1, Math.min(4.5, need / dist));
-    return view.look.map((v, i) => v + (view.eye[i] - v) * narrow);
-  };
-  // swing the eye around the look point the way a visitor dragging the
-  // orbit would: sideways, lower and higher, zoomed in and out
-  const orbited = (eye, az, lift, zoom) => {
-    const d = [eye[0] - view.look[0], (eye[1] - view.look[1]) * lift, eye[2] - view.look[2]];
-    const cos = Math.cos(az);
-    const sin = Math.sin(az);
-    return [
-      view.look[0] + (d[0] * cos + d[2] * sin) * zoom,
-      Math.max(0.6, view.look[1] + d[1] * zoom),
-      view.look[2] + (-d[0] * sin + d[2] * cos) * zoom,
-    ];
-  };
-  const cameras = [];
-  for (const [label, aspect] of [['phone', 390 / 844], ['tablet', 4 / 3], ['desktop', 1920 / 959]]) {
-    const eye = pulled(aspect);
-    for (const az of [-0.55, 0.55]) for (const lift of [0.55, 1.5]) for (const zoom of [0.45, 1.7]) {
-      cameras.push([`${label} az${az} lift${lift} zoom${zoom}`, orbited(eye, az, lift, zoom), aspect]);
-    }
-  }
-  for (const [label, eye, aspect] of cameras) {
-    for (const dir of frameRays(eye, view.look, aspect)) {
-      if (dir[1] >= -0.01) continue;
-      let hit = null;
-      for (let t = 0.5; t < 400; t += 0.5) {
-        const x = eye[0] + dir[0] * t;
-        const y = eye[1] + dir[1] * t;
-        const z = eye[2] + dir[2] * t;
-        if (x < GROUND_BOUNDS.x0 || x > GROUND_BOUNDS.x1 || z < GROUND_BOUNDS.z0 || z > GROUND_BOUNDS.z1) break;
-        if (y <= groundHeight(x, z)) { hit = [x, z]; break; }
+test('the ground holds from every corner of the explorable world', () => {
+  // eye level at the bounds, looking back across the world in each
+  // direction a visitor might turn: downward rays meet ground
+  const spots = [
+    [-46, -32], [130, -32], [-46, 64], [130, 64], [60, 64], [-46, 20], [130, 20],
+  ];
+  for (const [x, z] of spots) {
+    for (const [label, aspect] of [['phone', 390 / 844], ['desktop', 1920 / 959]]) {
+      for (let a = 0; a < 8; a += 1) {
+        const look = [x + Math.sin(a * Math.PI / 4) * 20, 1.2, z + Math.cos(a * Math.PI / 4) * 20];
+        for (const dir of frameRays([x, 1.7 + groundHeight(x, z), z], look, aspect)) {
+          if (dir[1] >= -0.01) continue;
+          let hit = null;
+          for (let t = 0.5; t < 500; t += 0.5) {
+            const hx = x + dir[0] * t;
+            const hy = 1.7 + groundHeight(x, z) + dir[1] * t;
+            const hz = z + dir[2] * t;
+            if (hx < GROUND_BOUNDS.x0 || hx > GROUND_BOUNDS.x1 || hz < GROUND_BOUNDS.z0 || hz > GROUND_BOUNDS.z1) break;
+            if (hy <= groundHeight(hx, hz)) { hit = [hx, hz]; break; }
+          }
+          assert.ok(hit, `${label} at (${x},${z}) heading ${a}: ray meets the ground`);
+        }
       }
-      assert.ok(hit, `${label}: frame ray [${dir.map((v) => v.toFixed(2))}] meets the ground`);
-      assert.ok(hit[0] > GROUND_BOUNDS.x0 + 4 && hit[0] < GROUND_BOUNDS.x1 - 4 && hit[1] > GROUND_BOUNDS.z0 + 4 && hit[1] < GROUND_BOUNDS.z1 - 4,
-        `${label}: ground meets the ray at (${hit[0].toFixed(1)}, ${hit[1].toFixed(1)}), clear of the plane's edge`);
     }
   }
 });

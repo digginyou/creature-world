@@ -1,31 +1,41 @@
-// The three little shops at the end of the trail from his front door, and
+// The three shops at the end of the trail from his front door, and
 // the small economy around them. Shared by the brain (Node) and the 3D
 // page, like growth.js and rules.js.
+//
+// Rebuilt Dec 23 at town scale (the user's call: the old shops were
+// puny next to Winterpeg). One proportion system everywhere now:
+// door 1.9, floor 2.5, two storeys 5.6 with the footing, ridge ~7.3
+// — the same numbers the town buildings use (floors*2.5+0.6).
+export const SHOP_DIM = {
+  w: 6.6, d: 5.6, front: 2.8, wallTop: 5.18, ridge: 7.3,
+  window: { x: -1.5, w: 2.6, y0: 0.7, y1: 2.6 },
+  door: { x: 1.7, w: 1.0, h: 1.9 },
+};
 
-// each shop is its own building around a little clearing south of the
+// each shop is its own building around the clearing south of the
 // meadow, fronts facing north up the trail; `at` is the building centre
 export const SHOPS = {
-  hardware: { name: 'Timber & Tack', trade: 'hardware and craft supplies', at: [-8.6, 27], wall: 0x9a4a38, trim: 0x5a2e20, awning: ['#b8503c', '#f3ead8'], sign: '#3a2418' },
-  garden: { name: 'Seed & Soil', trade: 'garden supplies', at: [-4, 28.4], wall: 0x5f7a44, trim: 0x35482a, awning: ['#5f7a44', '#f3ead8'], sign: '#2e4224' },
-  books: { name: 'Ink & Paper', trade: 'books and paper goods', at: [0.6, 27], wall: 0x3f5a78, trim: 0x24364a, awning: ['#3f5a78', '#e8dcc0'], sign: '#1d2c3e' },
+  hardware: { name: 'Timber & Tack', trade: 'hardware and craft supplies', at: [-13.8, 29.6], wall: 0x9a4a38, trim: 0x5a2e20, awning: ['#b8503c', '#f3ead8'], sign: '#3a2418' },
+  garden: { name: 'Seed & Soil', trade: 'garden supplies', at: [-4, 30.2], wall: 0x5f7a44, trim: 0x35482a, awning: ['#5f7a44', '#f3ead8'], sign: '#2e4224' },
+  books: { name: 'Ink & Paper', trade: 'books and paper goods', at: [5.8, 29.6], wall: 0x3f5a78, trim: 0x24364a, awning: ['#3f5a78', '#e8dcc0'], sign: '#1d2c3e' },
 };
 export const SHOP_IDS = Object.keys(SHOPS);
 
 // where each shop's big sign hangs, in building-local terms (the buildings
 // face north, so world x = centre x - local x, world z = centre z - local z).
-// The bookshop's sign sits a touch west and low so the Shops camera keeps
-// it clear of the status card in the corner of the screen.
+// Centred over the shopfront, between the ground-floor windows and the
+// upper storey, where a visitor on foot reads it from the plaza.
 export const SIGN_AT = {
-  hardware: { x: 0, y: 1.93, z: 2.09 },
-  // the glasshouse sign hangs on the eave, proud of the glass and the
-  // roof slope: mounted flat on the glass it sat half behind the
-  // glowing roof panes and washed out after dark
-  garden: { x: 0, y: 2.5, z: 1.58 },
-  books: { x: 0.3, y: 2.18, z: 1.26 },
+  hardware: { x: 0, y: 3.75, z: 2.88 },
+  // the glasshouse sign hangs on the eave fascia, proud of the glass
+  // and the roof slope: mounted flat on the glass it sat half behind
+  // the glowing roof panes and washed out after dark
+  garden: { x: 0, y: 5.35, z: 3.22 },
+  books: { x: 0, y: 3.65, z: 2.88 },
 };
 // the glasshouse's front geometry, shared with the tests: the glass
 // plane, the eave the roof slopes up from, and the ridge
-export const GLASSHOUSE = { glassZ: 1.2, eaveY: 2.3, ridgeY: 3.12, halfSpan: 1.5 };
+export const GLASSHOUSE = { glassZ: 2.8, eaveY: 5.0, ridgeY: 6.9, halfSpan: 3.1 };
 // the roof slope's height above a building-local z on the front slope
 export const roofSlopeY = (z) => GLASSHOUSE.eaveY
   + ((GLASSHOUSE.halfSpan - z) * (GLASSHOUSE.ridgeY - GLASSHOUSE.eaveY)) / GLASSHOUSE.halfSpan;
@@ -36,21 +46,21 @@ export const signWorld = (id) => {
 };
 
 // how the signs are lettered and lit, shared with the tests: a big
-// board texture so the lettering stays crisp from the Shops camera, a
+// board texture so the lettering stays crisp from the plaza, a
 // warm emissive so the letters glow after dark (the sign material rides
 // the pane curve in main.js: faint by day, bright at night), and a
 // little lamp over each sign washing its face
 export const SIGN_STYLE = {
-  canvasW: 1024, canvasH: 170, namePx: 118, tradePx: 54,
-  emissive: 0xffe9c4, boardW: 2.3, boardH: 0.38,
-  lampBase: 2.4, lampDist: 4.5, lampDecay: 2, lampUp: 0.32, lampOut: 0.55,
+  canvasW: 1350, canvasH: 270, namePx: 150, tradePx: 64,
+  emissive: 0xffe9c4, boardW: 4.0, boardH: 0.8,
+  lampBase: 3.2, lampDist: 7, lampDecay: 2, lampUp: 0.55, lampOut: 0.8,
 };
 // the solid board behind the glasshouse sign, so it reads against dark
 // wood instead of the shop's own glowing glass (offsets from the sign's
 // centre, building-local: dz is toward the glass). It frames the sign
 // board with a real margin on every side, and its back stands clear of
 // the roof slope's front edge (z = GLASSHOUSE.halfSpan)
-export const SIGN_BACKING = { w: 2.7, h: 0.72, dz: -0.055, t: 0.04 };
+export const SIGN_BACKING = { w: 4.5, h: 1.15, dz: -0.06, t: 0.05 };
 export const signLampWorld = (id) => {
   const [x, y, z] = signWorld(id);
   // the buildings face north, so out in front of the face is -z in world
@@ -59,7 +69,7 @@ export const signLampWorld = (id) => {
 
 // the plaza apron in front of the shops, and how its dirt feathers into
 // the meadow instead of ending at a straight rectangle edge
-export const APRON = { cx: -4, cz: 23.7, w: 18.5, d: 7, feather: 1.4 };
+export const APRON = { cx: -4, cz: 24.4, w: 31, d: 6.6, feather: 1.5 };
 export function apronAlpha(x, z) {
   const dx = Math.abs(x - APRON.cx) - (APRON.w / 2 - APRON.feather);
   const dz = Math.abs(z - APRON.cz) - (APRON.d / 2 - APRON.feather);
@@ -71,17 +81,18 @@ export function apronAlpha(x, z) {
 }
 
 // where he stands to browse a window or trade at a counter: the buildings
-// face north, so the window (local x -0.47) stands east of centre and the
-// counter shelf (local x 0.15, or the bookshop bay at -0.47) west of it
+// face north, so the shop window (local x -1.5) stands east of centre
+// and the counter shelf (local x -0.4, or the bookshop bay at -1.5)
+// just west of it; both a comfortable step back from the glass
 export function shopSpotPos(id, kind) {
   const [cx, cz] = SHOPS[id].at;
-  if (kind === 'counter') return id === 'books' ? [cx + 0.47, cz - 2.2] : [cx - 0.15, cz - 1.92];
-  return [cx + 0.47, cz - 1.92];
+  if (kind === 'counter') return id === 'books' ? [cx + 1.5, cz - 4.15] : [cx + 0.4, cz - 3.7];
+  return [cx + 1.5, cz - 3.7];
 }
 
 // the trail: straight away from the front of the house, across the meadow
 // to the shops clearing
-export const TRAIL = [[-4, 0.6], [-4.05, 3], [-3.95, 6], [-4.1, 9.5], [-4, 13], [-4.05, 16.5], [-4, 20], [-4, 23.2]];
+export const TRAIL = [[-4, 0.6], [-4.05, 3], [-3.95, 6], [-4.1, 9.5], [-4, 13], [-4.05, 16.5], [-4, 20], [-4, 22.8]];
 function segDist(x, z, [ax, az], [bx, bz]) {
   const dx = bx - ax;
   const dz = bz - az;
@@ -91,11 +102,12 @@ function segDist(x, z, [ax, az], [bx, bz]) {
 export const nearTrail = (x, z, d = 1) => TRAIL.some((p, i) => i > 0 && segDist(x, z, TRAIL[i - 1], p) < d);
 
 // the clearing the shops stand in, so the wild scatter keeps out of it
-export const SHOPS_CLEARING = { x0: -13.5, x1: 5.5, z0: 20.5, z1: 32.5 };
+export const SHOPS_CLEARING = { x0: -19.5, x1: 12, z0: 20, z1: 35 };
 export const inShops = (x, z) => x > SHOPS_CLEARING.x0 && x < SHOPS_CLEARING.x1 && z > SHOPS_CLEARING.z0 && z < SHOPS_CLEARING.z1;
-// the Shops camera looks south down the trail; its corridor (including the
-// portrait pullback over the house) stays clear of trees
-export const inShopView = (x, z) => x > -8.5 && x < 0.5 && z > -24 && z < 33;
+// the trail corridor stays clear of trees so the walk south to the
+// shops (and the view down it) is open; scatter exclusion only, now
+// that the visitor walks instead of orbiting
+export const inShopView = (x, z) => x > -8.5 && x < 0.5 && z > -2 && z < 24;
 
 // kind 'supply' goods land in his supplies; kind 'hobby' goods change his life a little
 export const GOODS = {

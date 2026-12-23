@@ -1,5 +1,5 @@
 // One half hour of his life: decide, apply the rules, remember.
-import { allowedLocations, nextEnergy, outdoorPlanting, dangerOutside } from '../site/js/rules.js';
+import { allowedLocations, nextEnergy, outdoorPlanting, dangerOutside, cleanNeeds, nextNeeds, needsLine } from '../site/js/rules.js';
 import { snowpackAfter } from './weather.mjs';
 import { LIMITS, FIND_KINDS, CREATION_KINDS, BANNED_CREATION_WORDS, creationKindFor, creationKindSpec, plainCreationName, text, color, cleanParts } from './state.mjs';
 import { STRUCTURES, buildable, activeProjects, RENO, RENO_STAGES, GROVE, WOOD_PER_TREE, WOOD_PER_POINT, groveSize } from '../site/js/growth.js';
@@ -209,7 +209,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
   const lines = [
     `Winnipeg, ${time.weekday} ${time.date} ${time.clock} (${time.season}).`,
     `Weather: ${weather?.summary ?? 'unknown'}.${weather?.alerts?.length ? ` ALERTS: ${weather.alerts.join(', ')}.` : ''}`,
-    `Your name: ${state.name ?? 'you have not named yourself yet (add "name")'}. Energy: ${state.energy}/100.`,
+    `Your name: ${state.name ?? 'you have not named yourself yet (add "name")'}. Energy: ${state.energy}/100. ${needsLine(state.needs)} Let your needs steer you: very hungry means go home and cook/eat (or peer in the café and bakery windows in town); burning curiosity means town, the library or somewhere new; unhappy means comfort — the park bench, the garden, a warm corner, something you love.`,
     `You may only be in: ${allowed.join(', ')}.${reason ? ` Why: ${reason}.` : ''}`,
     `You were in the ${state.now.location}, ${state.now.activity}.`,
     state.self ? `Who you are now (you wrote this about yourself while asleep): ${state.self}` : 'You are still working out who you are. Notice what you like and dislike.',
@@ -507,6 +507,15 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
     }
   }
 
+  // his needs evolve with the stretch he just chose; finishing
+  // something or reading something lifts him
+  const finishedSomething = (next.structures?.length ?? 0) > (state.structures?.length ?? 0)
+    || next.inventions.some((i) => i.progress >= 100) && !state.inventions.some((i) => i.progress >= 100 && i.id === next.inventions.find((x) => x.progress >= 100)?.id);
+  next.needs = nextNeeds(cleanNeeds(state.needs), {
+    location, activity: next.now.activity, asleep, weather,
+    finished: finishedSomething,
+    read: (next.books?.length ?? 0) > (state.books?.length ?? 0),
+  });
   next.journal.push({ at: stamp, clock: `${time.date} ${time.clock}`, location, text: next.now.thought, weather: weather?.summary ?? 'unknown', source: effectiveSource });
   for (const key of ['books', 'inventions', 'finds', 'journal', 'projects', 'milestones', 'ledger']) next[key] = (next[key] ?? []).slice(-LIMITS[key]);
   return next;

@@ -2,6 +2,7 @@ import { RENO, RENO_STAGES } from './growth.js';
 import { GOODS, SHOPS } from './shopData.js';
 import { placeBubbleBox } from './bubblePlace.js';
 import { bubbleSeconds } from './bubbleTime.js';
+import { meterRows } from './needsMeter.js';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -15,7 +16,7 @@ function el(tag, className, text) {
 const safeLink = (url) => typeof url === 'string' && url.startsWith('https://en.wikipedia.org/');
 const when = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winnipeg', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
 
-export function makeUI({ onView, onPreview, onPoke, onQuality }) {
+export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
   let bubbleUntil = 0;
   let bubbleBox = null; // measured once per line of speech, not once per frame
   let thoughtUntil = 0;
@@ -72,21 +73,21 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
     wake();
   }
 
-  for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => onView(button.dataset.view));
+  for (const button of document.querySelectorAll('[data-mode]')) button.addEventListener('click', () => onMode(button.dataset.mode));
   // a small controls hint, worded for the pointer at hand; once
   // dismissed it stays dismissed
   {
     const hint = $('controlsHint');
     let dismissed = false;
-    try { dismissed = localStorage.getItem('cw-controls-hint') === 'off'; } catch { /* private mode */ }
+    try { dismissed = localStorage.getItem('cw-controls-hint-v2') === 'off'; } catch { /* private mode */ }
     if (hint && !dismissed) {
       $('controlsHintText').textContent = matchMedia('(pointer: coarse)').matches
-        ? 'Drag to look around · Pinch to zoom · Two fingers to move · Double-tap to focus'
-        : 'Drag to orbit · Scroll to zoom · Right-drag or WASD to pan · Double-click to focus';
+        ? 'Follow Noodle: drag to look around him · Explore: left thumb walks, right thumb looks'
+        : 'Follow Noodle: drag to look around him · Explore: WASD walks, drag looks, Shift hurries';
       hint.hidden = false;
       const dismissHint = () => {
         hint.hidden = true;
-        try { localStorage.setItem('cw-controls-hint', 'off'); } catch { /* private mode */ }
+        try { localStorage.setItem('cw-controls-hint-v2', 'off'); } catch { /* private mode */ }
       };
       $('controlsHintClose').addEventListener('click', dismissHint);
       setTimeout(dismissHint, 9000);
@@ -246,7 +247,21 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
       const alerts = (weather?.alerts ?? []).join(', ');
       $('alert').hidden = !alerts;
       $('alert').textContent = alerts ? `Weather warning: ${alerts}` : '';
-      $('energy').value = next.energy;
+      // his needs at a glance: Hunger, Energy, Happy, Curious
+      const needsBox = $('needs');
+      if (needsBox) {
+        needsBox.replaceChildren(...meterRows(next).map((row) => {
+          const cell = el('div', `need ${row.level}`);
+          cell.title = `${row.label}: ${row.value}/100`;
+          cell.append(el('span', 'need-icon', row.icon));
+          const track = el('span', 'need-track');
+          const fill = el('span', 'need-fill');
+          fill.style.width = `${row.value}%`;
+          track.append(fill);
+          cell.append(track, el('span', 'need-label', row.label));
+          return cell;
+        }));
+      }
       const mind = next.now.source === 'gemini' ? 'Gemini' : next.mindProblem ? 'instinct (Gemini unreachable)' : 'instinct';
       $('updated').textContent = next.ticks ? `Last lived ${when(next.updatedAt)} · mind: ${mind}` : 'Waiting for his first half hour';
       $('updated').title = next.mindProblem ?? '';
@@ -314,8 +329,8 @@ export function makeUI({ onView, onPreview, onPoke, onQuality }) {
       if (safeLink(info.url)) $('cardLink').href = info.url;
       $('card').hidden = false;
     },
-    setView(name) {
-      for (const button of document.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed', String(button.dataset.view === name));
+    setMode(name) {
+      for (const button of document.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === name));
     },
     problem(message) {
       $('updated').textContent = message;

@@ -8,7 +8,8 @@ import { processMail } from './mail.mjs';
 import { lookUp } from './library.mjs';
 import { think, redact } from './gemini.mjs';
 import { instinct } from './instinct.mjs';
-import { newWorld, wipeOddInventions, renameCreature } from './state.mjs';
+import { newWorld, wipeOddInventions, renameCreature, ensureNeeds } from './state.mjs';
+import { nextNeeds } from '../site/js/rules.js';
 import { SYSTEM, buildPrompt, buildReflection, applyReflection, needsReflection, applyDecision, allowedLocations, maxStay, currentStay, shapeDay, echo } from './mind.mjs';
 
 export const STATE_FILE = fileURLToPath(new URL('../site/state/world.json', import.meta.url));
@@ -61,6 +62,12 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     await save(file, state);
     log(`Odd inventions wiped: ${wipe.report.inventions} inventions, ${wipe.report.journalRemoved} journal entries, ${wipe.report.milestonesRemoved} milestones, ${wipe.report.findsReset} treasures back on the shelf.`);
   }
+  const needsReady = ensureNeeds(state);
+  if (needsReady.changed) {
+    state = needsReady.state;
+    await save(file, state);
+    log('His needs woke up: hunger, happiness and curiosity are being kept now.');
+  }
   const renamed = renameCreature(state);
   if (renamed.changed) {
     state = renamed.state;
@@ -92,6 +99,8 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     if (mail.delivered.length) {
       state = mail.state;
       mailDelivered = true;
+      // a visitor's gift or note lifts him right away, mid-stretch or not
+      state = { ...state, needs: nextNeeds(state.needs, { gift: true }) };
     }
   } catch (error) {
     log(`::warning::Mailbox unavailable (${error.message}); trying again next wake-up.`);

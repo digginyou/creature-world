@@ -15,7 +15,7 @@
   </script>
 </head>
 <body>
-  <canvas id="scene" aria-label="His 3D world. Drag to look around, tap him or his things."></canvas>
+  <canvas id="scene" aria-label="His 3D world. Follow Noodle, or explore on foot: drag to look, walk with WASD or the joystick, tap him or his things."></canvas>
   <div id="loading">Lighting the candles…</div>
   <div id="bubble" role="status"></div>
   <div id="thoughtBubble" aria-hidden="true"></div>
@@ -26,11 +26,11 @@
       <button id="statusToggle" aria-expanded="false" aria-label="Show more about Noodle">▾</button>
     </div>
     <p id="doing"></p>
+    <div id="needs" aria-label="How Noodle is doing: hunger, energy, happiness and curiosity"></div>
     <div id="statusDetails">
       <p id="thought"></p>
       <p id="weather"></p>
       <p id="alert" hidden></p>
-      <label class="energy">Energy <meter id="energy" min="0" max="100" low="25" high="60" optimum="90" value="80"></meter></label>
       <p id="updated"></p>
     </div>
   </header>
@@ -64,21 +64,12 @@
 
   <div id="controlsHint" hidden><span id="controlsHintText"></span><button id="controlsHintClose" aria-label="Dismiss controls hint">✕</button></div>
 
-  <nav aria-label="Places">
-    <button data-view="follow" aria-pressed="true">Follow him</button>
-    <button data-view="world">Whole world</button>
-    <button data-view="overview">Overview</button>
-    <button data-view="home">Home</button>
-    <button data-view="library">Library</button>
-    <button data-view="build">Build site</button>
-    <button data-view="woods">Woods</button>
-    <button data-view="workbench">Workbench</button>
-    <button data-view="shelves">Shelves</button>
-    <button data-view="garden">Garden</button>
-    <button data-view="park">Park</button>
-    <button data-view="shops">Shops</button>
-    <button data-view="town">Town</button>
+  <nav aria-label="Ways to be in his world">
+    <button data-mode="follow" aria-pressed="true">Follow Noodle</button>
+    <button data-mode="explore" aria-pressed="false">Explore</button>
   </nav>
+
+  <div id="joystick" aria-hidden="true"><div id="joystickKnob"></div></div>
 
   <section id="guestForm" aria-label="Leave Noodle a note or a small gift" hidden>
     <button id="closeGuests" aria-label="Close">✕</button>
