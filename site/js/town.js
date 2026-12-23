@@ -245,11 +245,12 @@ function signTexture(text) {
 // a signpost blade: cream board, dark letters, and a bold arrow at
 // the pointed end — the blade itself is cut to a point in geometry,
 // so it reads as pointing even before the letters resolve
-function bladeTexture(text, mirrored = false) {
+function bladeTexture(text, arrowLeft = false) {
   return canvasTexture(640, 96, (g) => {
-    // the back face is painted as a mirror image, so it reads
-    // correctly (arrow still at the tip) from the other side
-    if (mirrored) { g.translate(640, 0); g.scale(-1, 1); }
+    // the back face's texture runs toward the post, so its arrow
+    // is painted at the texture's left end (the tip side) with the
+    // text after it; lettering itself is never mirrored
+    const textX = arrowLeft ? 150 : 26;
     g.fillStyle = '#2e2419';
     g.fillRect(0, 0, 640, 96);
     g.strokeStyle = '#ffbe66';
@@ -259,13 +260,20 @@ function bladeTexture(text, mirrored = false) {
     g.font = '700 50px Georgia, serif';
     g.textAlign = 'left';
     g.textBaseline = 'middle';
-    g.fillText(text, 26, 52, 470);
+    g.fillText(text, textX, 52, 440);
     // arrow shaft and head at the tip end, amber so it reads in fog
     g.fillStyle = '#ffbe66';
-    g.fillRect(512, 42, 62, 12);
-    g.beginPath();
-    g.moveTo(574, 22); g.lineTo(622, 48); g.lineTo(574, 74); g.closePath();
-    g.fill();
+    if (arrowLeft) {
+      g.fillRect(66, 42, 62, 12);
+      g.beginPath();
+      g.moveTo(66, 22); g.lineTo(18, 48); g.lineTo(66, 74); g.closePath();
+      g.fill();
+    } else {
+      g.fillRect(512, 42, 62, 12);
+      g.beginPath();
+      g.moveTo(574, 22); g.lineTo(622, 48); g.lineTo(574, 74); g.closePath();
+      g.fill();
+    }
   });
 }
 
@@ -492,7 +500,7 @@ export function buildTown(scene, anim) {
       box(caps, 2.9, 0.1, 0.14, SNOW, cxp, y + 0.3, czp, ry);
       // lettered faces, both sides
       for (const sideSign of [1, -1]) {
-        const tex = bladeTexture(blade.text); // both faces lettered the same way: each plane is rotated to face its side, so no mirroring (live-checked Dec 22)
+        const tex = bladeTexture(blade.text, sideSign < 0); // back face: arrow at the tip end of its texture (live-checked Dec 22)
         const mesh = new THREE.Mesh(
           new THREE.PlaneGeometry(3.3, 0.5),
           // a whisper of emissive from the same texture keeps the
