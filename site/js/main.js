@@ -23,7 +23,7 @@ import { makeUI } from './ui.js';
 import { resolveTier, rememberTier } from './quality.js';
 import { makeControls } from './controls.js';
 import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js';
-import { createFollow, stepFollow, framingFor } from './followCam.js';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261223b';
 import { BUILDINGS } from './interiors.js';
 import { groundHeight } from './terrain.js';
 

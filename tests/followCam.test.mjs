@@ -116,3 +116,22 @@ test('portrait aspect stands the camera back, bounded', () => {
   assert.ok(dPort > dLand + 0.5, `portrait bench ${dPort.toFixed(2)} > landscape ${dLand.toFixed(2)}`);
   assert.ok(dPort < 4.5, 'still a close bench shot, not an overview');
 });
+
+test('page-load sequence lands wide on sleeping Noodle (live check 2026-12-23)', () => {
+  // Exactly what main.js does on load: createFollow() default, one
+  // dt=5 snap with the idle-pose framing, then per-frame steps.
+  // The 02:31 live check showed pos (-5.34, 2.07, -7.40) — that is
+  // the pre-fix pull-in arithmetic to the centimetre, i.e. the
+  // checker browser ran a cached followCam.js; with current code
+  // and the real BUILDINGS blocker set the shot settles wide.
+  const spot = SPOTS.sleep;
+  const target = { x: spot.pos[0], y: spot.pos[1], z: spot.pos[2] };
+  const f = createFollow();
+  const idle = framingFor({ spot: 'sleep', group: 'home', pose: 'idle', walking: false, location: 'home' });
+  stepFollow(f, { target, face: spot.face, framing: idle, dt: 5, blockers, aspect: 0.46 });
+  const framing = framingFor({ spot: 'sleep', group: 'home', pose: 'sleep' });
+  for (let i = 0; i < 600; i += 1) stepFollow(f, { target, face: spot.face, framing, dt: 1 / 60, blockers, aspect: 0.46 });
+  const dist = Math.hypot(f.pos.x - target.x, f.pos.z - target.z);
+  assert.ok(dist >= 4.5 && dist <= 5.4 + 0.01, `wide sleep shot on load (${dist.toFixed(2)} m)`);
+  assert.ok(f.pos.z > target.z, 'camera on the open side of the bed');
+});
