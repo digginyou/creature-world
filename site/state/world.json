@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T07:10:16.296Z",
- "lastDecisionAt": "2026-12-23T07:10:16.296Z",
- "ticks": 434,
+ "updatedAt": "2026-12-23T07:55:30.729Z",
+ "lastDecisionAt": "2026-12-23T07:55:30.729Z",
+ "ticks": 435,
  "name": "Noodle",
- "energy": 79,
+ "energy": 88,
  "needs": {
-  "hunger": 37,
-  "happiness": 66,
-  "curiosity": 69
+  "hunger": 39,
+  "happiness": 67,
+  "curiosity": 68
  },
  "weather": {
   "temp": -8.8,
@@ -20,19 +20,19 @@
   "snowfall": 0,
   "code": 3,
   "aqi": 49,
-  "cloud": 100,
+  "cloud": 97,
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -9°C (feels -14°C), wind 10 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-23T07:45:20.715Z",
+  "fetchedAt": "2026-12-23T07:55:31.937Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... no, YOU are a small potato...",
+  "thought": "zzz... five more winters...",
   "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
@@ -1588,14 +1588,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-10T16:07:13.130Z",
-   "clock": "2026-12-10 11:07",
-   "location": "workbench",
-   "text": "Sorted by size, then by personality.",
-   "weather": "cloudy, -5°C (feels -8°C), wind 3 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-10T16:37:28.361Z",
    "clock": "2026-12-10 11:37",
@@ -4828,6 +4820,14 @@
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
    "weather": "cloudy, -10°C (feels -15°C), wind 9 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-23T07:55:30.729Z",
+   "clock": "2026-12-23 02:55",
+   "location": "home",
+   "text": "zzz... five more winters...",
+   "weather": "cloudy, -9°C (feels -14°C), wind 10 km/h",
    "source": "instinct"
   }
  ],
