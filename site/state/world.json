@@ -11,10 +11,10 @@
   "curiosity": 66
  },
  "weather": {
-  "temp": -10.1,
-  "feels": -15.9,
-  "wind": 16.2,
-  "gust": 34.6,
+  "temp": -10.7,
+  "feels": -16.3,
+  "wind": 14.8,
+  "gust": 29.9,
   "visibility": 9700,
   "snowDepth": 0.032,
   "snowfall": 0,
@@ -24,9 +24,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -10°C (feels -16°C), wind 16 km/h",
+  "summary": "cloudy, -11°C (feels -16°C), wind 15 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-23T09:30:19.943Z",
+  "fetchedAt": "2026-12-23T09:35:37.592Z",
   "stale": false
  },
  "now": {
