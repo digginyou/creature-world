@@ -1,21 +1,21 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T08:45:17.434Z",
- "lastDecisionAt": "2026-12-23T08:45:17.434Z",
- "ticks": 436,
+ "updatedAt": "2026-12-23T09:30:19.037Z",
+ "lastDecisionAt": "2026-12-23T09:30:19.037Z",
+ "ticks": 437,
  "name": "Noodle",
- "energy": 97,
+ "energy": 100,
  "needs": {
-  "hunger": 41,
-  "happiness": 68,
-  "curiosity": 67
+  "hunger": 43,
+  "happiness": 69,
+  "curiosity": 66
  },
  "weather": {
-  "temp": -10.5,
-  "feels": -16,
-  "wind": 14.5,
-  "gust": 27.4,
-  "visibility": 15200,
+  "temp": -10.1,
+  "feels": -15.9,
+  "wind": 16.2,
+  "gust": 34.6,
+  "visibility": 9700,
   "snowDepth": 0.032,
   "snowfall": 0,
   "code": 3,
@@ -24,15 +24,15 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -10°C (feels -16°C), wind 15 km/h",
+  "summary": "cloudy, -10°C (feels -16°C), wind 16 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-23T09:15:21.859Z",
+  "fetchedAt": "2026-12-23T09:30:19.943Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... no, YOU are a small potato...",
+  "thought": "zzz... the gears are made of cheese...",
   "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
@@ -1588,14 +1588,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-10T17:18:02.660Z",
-   "clock": "2026-12-10 12:18",
-   "location": "workbench",
-   "text": "My thermodynamic rebel is taking shape. It has an ice shard heart and a pinecone spine. If the room gets even one degree warmer, I will hold it personally responsible.",
-   "weather": "cloudy, -3°C (feels -6°C), wind 4 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-10T17:37:22.726Z",
    "clock": "2026-12-10 12:37",
@@ -4828,6 +4820,14 @@
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
    "weather": "cloudy, -10°C (feels -15°C), wind 12 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-23T09:30:19.037Z",
+   "clock": "2026-12-23 04:30",
+   "location": "home",
+   "text": "zzz... the gears are made of cheese...",
+   "weather": "cloudy, -10°C (feels -16°C), wind 16 km/h",
    "source": "instinct"
   }
  ],
