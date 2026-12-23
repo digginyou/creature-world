@@ -1,27 +1,27 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T04:00:18.339Z",
- "lastDecisionAt": "2026-12-23T04:00:18.339Z",
- "ticks": 430,
+ "updatedAt": "2026-12-23T04:45:18.969Z",
+ "lastDecisionAt": "2026-12-23T04:45:18.969Z",
+ "ticks": 431,
  "name": "Noodle",
- "energy": 43,
+ "energy": 52,
  "weather": {
   "temp": -8.8,
-  "feels": -13.3,
-  "wind": 7.5,
-  "gust": 18.4,
-  "visibility": 17700,
+  "feels": -13.4,
+  "wind": 8.2,
+  "gust": 19.8,
+  "visibility": 17000,
   "snowDepth": 0.032,
   "snowfall": 0,
   "code": 0,
   "aqi": 50,
-  "cloud": 1,
+  "cloud": 2,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
   "summary": "clear, -9°C (feels -13°C), wind 8 km/h",
-  "seedSnowpack": 0.0284,
-  "fetchedAt": "2026-12-23T04:15:18.351Z",
+  "seedSnowpack": 0.0279,
+  "fetchedAt": "2026-12-23T04:45:19.684Z",
   "stale": false
  },
  "now": {
@@ -1583,14 +1583,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-10T13:07:16.364Z",
-   "clock": "2026-12-10 08:07",
-   "location": "park",
-   "text": "I have successfully defended my ground to zero birds. Now my long, thin legs demand fresh outdoor air and shiny objects to judge.",
-   "weather": "cloudy, -3°C (feels -7°C), wind 5 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-10T13:37:18.924Z",
    "clock": "2026-12-10 08:37",
@@ -4822,6 +4814,14 @@
    "text": "A visitor returned with yet another gripping architectural critique, this time suggesting my floor-bound teddy bear is suffering from existential solitude. I must remember to check if his cotton stuffing requires emotional counseling.",
    "source": "mail",
    "weather": "clear, -9°C (feels -13°C), wind 8 km/h"
+  },
+  {
+   "at": "2026-12-23T04:45:18.969Z",
+   "clock": "2026-12-22 23:45",
+   "location": "home",
+   "text": "zzz... no, YOU are a small potato...",
+   "weather": "clear, -9°C (feels -13°C), wind 8 km/h",
+   "source": "instinct"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and timber grain. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of wood harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
