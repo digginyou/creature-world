@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T10:20:34.727Z",
- "lastDecisionAt": "2026-12-23T10:20:34.727Z",
- "ticks": 438,
+ "updatedAt": "2026-12-23T11:05:34.884Z",
+ "lastDecisionAt": "2026-12-23T11:05:34.884Z",
+ "ticks": 439,
  "name": "Noodle",
- "energy": 100,
+ "energy": 97,
  "needs": {
-  "hunger": 45,
-  "happiness": 70,
-  "curiosity": 65
+  "hunger": 51,
+  "happiness": 71,
+  "curiosity": 69
  },
  "weather": {
   "temp": -11.7,
@@ -26,18 +26,18 @@
   "alerts": [],
   "summary": "cloudy, -12°C (feels -17°C), wind 10 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-23T11:00:17.245Z",
+  "fetchedAt": "2026-12-23T11:05:35.704Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "sleeping",
-  "thought": "zzz... no, YOU are a small potato...",
-  "say": "mmnh... library is closed...",
-  "mood": "sleepy",
-  "source": "instinct"
+  "location": "park",
+  "activity": "walking, observing winter trees",
+  "thought": "The frost makes the branches look like they are wearing rigid, see-through armor. If a tree stands perfectly still for long enough, does it eventually forget how to be wood and start believing it is actually a giant, bark-covered icicle?",
+  "say": "Do you suppose trees dream of being sculptures during these long, silent months?",
+  "mood": "curious",
+  "source": "gemini"
  },
- "nextCuriosity": "Thermodynamic equilibrium of cedar planks",
+ "nextCuriosity": "how trees manage internal water movement during freezing te…",
  "books": [
   {
    "id": "book-2",
@@ -1093,14 +1093,6 @@
  ],
  "finds": [
   {
-   "id": "find-52",
-   "at": "2026-12-10T19:07:17.633Z",
-   "name": "a pebble with a nap",
-   "kind": "stone",
-   "color": "#7a7570",
-   "note": "It looks sleepy."
-  },
-  {
    "id": "find-59",
    "at": "2026-12-10T22:37:18.049Z",
    "name": "a pine needle of low moral standing",
@@ -1584,18 +1576,18 @@
    "kind": "stone",
    "color": "#7c8288",
    "note": "Refuses to roll downhill because it prefers higher social standing."
+  },
+  {
+   "id": "find-440",
+   "at": "2026-12-23T11:05:34.884Z",
+   "name": "a jagged frost-shard",
+   "kind": "iceshard",
+   "color": "#e0ffff",
+   "note": "It is surprisingly sharp and seems to be judging my posture."
   }
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-10T18:07:20.190Z",
-   "clock": "2026-12-10 13:07",
-   "location": "park",
-   "text": "My pockets are currently housing a very serious acorn, a shrug-shaped leaf, some bent wire, and a rusty washer. They are having a silent committee meeting about structural engineering.",
-   "weather": "clear, -1°C (feels -5°C), wind 7 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-10T18:37:24.554Z",
    "clock": "2026-12-10 13:37",
@@ -4829,6 +4821,14 @@
    "text": "zzz... no, YOU are a small potato...",
    "weather": "cloudy, -11°C (feels -17°C), wind 15 km/h",
    "source": "instinct"
+  },
+  {
+   "at": "2026-12-23T11:05:34.884Z",
+   "clock": "2026-12-23 06:05",
+   "location": "park",
+   "text": "The frost makes the branches look like they are wearing rigid, see-through armor. If a tree stands perfectly still for long enough, does it eventually forget how to be wood and start believing it is actually a giant, bark-covered icicle?",
+   "weather": "cloudy, -12°C (feels -17°C), wind 10 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and timber grain. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of wood harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -4907,7 +4907,7 @@
    "name": "feed the neighborhood",
    "why": "A bird feeder allows me to negotiate avian alliances through tactical bribery.",
    "builds": "feeder",
-   "progress": 58,
+   "progress": 63,
    "startedAt": "2026-12-19T13:25:49.089Z",
    "needs": {
     "plank": 1,
@@ -4917,7 +4917,7 @@
     "string": 1,
     "plank": 1
    },
-   "note": "Nailed the roof ridge of the bird feeder straight and true."
+   "note": "Found a perfect spot in the park to visualize where the finished feeder should hang, thinking about the best wind-resistant angles."
   },
   {
    "id": "project-357",
@@ -5544,9 +5544,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Why does sawdust always settle inside my vest pockets?",
-  "If I stare at this screw long enough, it might simply turn out of politeness.",
-  "Please do not unscrew my left knee.",
   "My porcelain dome is not a chime.",
   "Dust is just furniture that lost its ambition.",
   "My elbows click like cheap ballpoint pens.",
@@ -5557,7 +5554,10 @@
   "I am ninety percent lint and ten percent pure stubbornness.",
   "Please do not measure my forehead with a square.",
   "My long fingers are strictly licensed for right-angle enforcement.",
-  "That noise is just my porcelain bones adjusting to humidity."
+  "That noise is just my porcelain bones adjusting to humidity.",
+  "I am not currently accepting visitors for tea.",
+  "My hands are long for grasping, not for tickling.",
+  "Careful, my coat is made of serious business."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
