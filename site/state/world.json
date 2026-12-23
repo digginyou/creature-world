@@ -1,43 +1,43 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T13:30:18.044Z",
- "lastDecisionAt": "2026-12-23T13:30:18.044Z",
- "ticks": 442,
+ "updatedAt": "2026-12-23T14:15:19.329Z",
+ "lastDecisionAt": "2026-12-23T14:15:19.329Z",
+ "ticks": 443,
  "name": "Noodle",
- "energy": 88,
+ "energy": 85,
  "needs": {
-  "hunger": 69,
-  "happiness": 65,
-  "curiosity": 57
+  "hunger": 75,
+  "happiness": 63,
+  "curiosity": 53
  },
  "weather": {
-  "temp": -11.4,
-  "feels": -17.5,
+  "temp": -11.5,
+  "feels": -17.6,
   "wind": 17.7,
-  "gust": 43.6,
-  "visibility": 19400,
+  "gust": 44.6,
+  "visibility": 19300,
   "snowDepth": 0.032,
   "snowfall": 0,
   "code": 1,
   "aqi": 39,
-  "cloud": 41,
+  "cloud": 44,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -11°C (feels -17°C), wind 18 km/h",
+  "summary": "clear, -11°C (feels -18°C), wind 18 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-23T14:00:19.292Z",
+  "fetchedAt": "2026-12-23T14:15:20.186Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
-  "activity": "building a hanging shelf",
-  "thought": "I just discovered that timber is essentially just very slow-motion water that decided to quit its job and stand up straight. I find this career shift highly commendable, though the stubborn planks refuse to acknowledge my encouragement.",
-  "say": "If you hold still and behave, I promise to give you a lovely coat of varnish.",
-  "mood": "determined",
+  "activity": "building hanging shelf",
+  "thought": "I have declared a formal, silent war on my wall-mounted shelf's left bracket. It looked at me with unacceptable smugness, so I measured it twice more just to humiliate it.",
+  "say": "Do not look at me with that condescending grain, shelf bracket.",
+  "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "dendrochronology",
+ "nextCuriosity": "Wood glue curing dynamics",
  "books": [
   {
    "id": "book-2",
@@ -1093,7 +1093,7 @@
   {
    "id": "invention-443",
    "at": "2026-12-23T13:30:18.044Z",
-   "progress": 25,
+   "progress": 45,
    "parts": [
     {
      "shape": "box",
@@ -1677,14 +1677,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-10T22:37:18.049Z",
-   "clock": "2026-12-10 17:37",
-   "location": "park",
-   "text": "I have fled the workbench before the rusty washer unionizes. My pockets are dangerously empty of municipal politicians, so I must forage for fresh, legally ambiguous debris.",
-   "weather": "cloudy, -2°C (feels -5°C), wind 8 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-10T23:07:14.429Z",
    "clock": "2026-12-10 18:07",
@@ -4918,6 +4910,14 @@
    "text": "I just discovered that timber is essentially just very slow-motion water that decided to quit its job and stand up straight. I find this career shift highly commendable, though the stubborn planks refuse to acknowledge my encouragement.",
    "weather": "clear, -11°C (feels -17°C), wind 19 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-23T14:15:19.329Z",
+   "clock": "2026-12-23 09:15",
+   "location": "workbench",
+   "text": "I have declared a formal, silent war on my wall-mounted shelf's left bracket. It looked at me with unacceptable smugness, so I measured it twice more just to humiliate it.",
+   "weather": "clear, -11°C (feels -18°C), wind 18 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and timber grain. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of wood harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -4925,12 +4925,12 @@
  "reflectedAt": "2026-12-23T04:00:18.339Z",
  "reno": {
   "stage": 2,
-  "progress": 94,
+  "progress": 96,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Countersunk the screws on the last two studs to ensure a flush finish."
+  "note": "Fitted a recalcitrant header board over the window opening with aggressive persuasion."
  },
- "wood": 23,
+ "wood": 22,
  "forest": {
   "slots": {
    "0": {
@@ -4996,7 +4996,7 @@
    "name": "feed the neighborhood",
    "why": "A bird feeder allows me to negotiate avian alliances through tactical bribery.",
    "builds": "feeder",
-   "progress": 66,
+   "progress": 71,
    "startedAt": "2026-12-19T13:25:49.089Z",
    "needs": {
     "plank": 1,
@@ -5006,7 +5006,7 @@
     "string": 1,
     "plank": 1
    },
-   "note": "Found a perfect spot in the park to visualize where the finished feeder should hang, thinking about the best wind-resistant angles."
+   "note": "Sorted through spare scraps while contemplating the hanging shelf."
   },
   {
    "id": "project-357",
@@ -5633,9 +5633,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My long fingers are strictly licensed for right-angle enforcement.",
-  "That noise is just my porcelain bones adjusting to humidity.",
-  "I am not currently accepting visitors for tea.",
   "My hands are long for grasping, not for tickling.",
   "Careful, my coat is made of serious business.",
   "I am currently meditating on structural integrity.",
@@ -5646,7 +5643,10 @@
   "Please do not feed the structural columns.",
   "Careful, my long fingers are quite ticklish.",
   "Do you hear that? The wood is currently debating my carpentry skills.",
-  "I am currently accepting compliments or spare nails."
+  "I am currently accepting compliments or spare nails.",
+  "My hands are long and my patience is remarkably brittle.",
+  "Sawdust is just tree confetti celebrating its own demise.",
+  "I measure thrice because once is reckless and twice is suspicious."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
