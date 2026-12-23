@@ -2,6 +2,8 @@
 import { growTree } from './trees.js';
 import { GROVE } from './growth.js';
 import { inShops, inShopView, nearTrail } from './shopData.js';
+import { PATH, STREAM, POND, BRIDGES, deckLift } from './crossings.js?v=20261223c';
+import { clearOfTown } from './townLayout.js?v=20261223c';
 import { groundHeight, meadowDensity, SNOW_BLEND_GLSL } from './terrain.js';
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose } from './kit.js';
 
@@ -11,8 +13,8 @@ const RW = rng(8801);
 const withWest = (fn) => { const keep = R; R = RW; try { fn(); } finally { R = keep; } };
 const r = (a, b) => between(a, b, R);
 
-// Dirt path from the porch, past the garden, into the park.
-export const PATH = [[1.2, -2.25], [2.8, -1.2], [4.0, 1.2], [6.5, 2.9], [10, 3.0], [13.5, 2.0], [16.5, 0.2], [18.5, -2.5], [18.8, -6], [17.5, -10], [18.5, -15], [17, -22]];
+// Dirt path from the porch, past the garden, into the park
+// (geometry in crossings.js, shared with the bridge decks).
 const pathCurve = new THREE.CatmullRomCurve3(PATH.map(([x, z]) => new THREE.Vector3(x, 0, z)));
 const pathSamples = pathCurve.getPoints(160);
 export const nearPath = (x, z, d = 1.1) => pathSamples.some((p) => (p.x - x) ** 2 + (p.z - z) ** 2 < d * d);
@@ -24,13 +26,8 @@ const libraryCurve = new THREE.CatmullRomCurve3(LIBRARY_PATH.map(([x, z]) => new
 const librarySamples = libraryCurve.getPoints(160);
 export const nearLibraryPath = (x, z, d = 1) => librarySamples.some((p) => (p.x - x) ** 2 + (p.z - z) ** 2 < d * d);
 
-// A long stream comes down out of the western woods, runs the whole way behind
-// the house, and empties into the pond by his bench.
-const STREAM = [
-  [-52, -19.6], [-40, -19.2], [-29, -18.9], [-19, -18.5], [-13, -17.2], [-7, -16.4], [-1, -16.8], [5, -15.6], [10, -14.2],
-  [14.5, -12.4], [18.2, -10.2], [20.4, -8.4], [19.2, -6.9], [16.6, -6.1], [14.4, -5.2],
-];
-export const POND = [13.6, -4.6, 1.9];
+// The stream behind the house and the pond by his bench
+// (geometry in crossings.js).
 const streamCurve = new THREE.CatmullRomCurve3(STREAM.map(([x, z]) => new THREE.Vector3(x, 0, z)));
 const streamSamples = streamCurve.getPoints(220);
 export const nearStream = (x, z, d = 1.5) =>
@@ -238,7 +235,7 @@ function greenery(scene, uniforms, quality, snowables) {
     const z = rO(-44, 58);
     const density = meadowDensity(x, z);
     if (density >= 1 || RO() > density) continue;
-    if (inHouse(x, z) || inBed(x, z) || inLibraryGrounds(x, z) || nearPath(x, z, 0.85) || nearLibraryPath(x, z, 0.85) || nearStream(x, z, 1.3) || inShops(x, z) || nearTrail(x, z, 0.85)) continue;
+    if (inHouse(x, z) || inBed(x, z) || inLibraryGrounds(x, z) || nearPath(x, z, 0.85) || nearLibraryPath(x, z, 0.85) || nearStream(x, z, 1.3) || inShops(x, z) || nearTrail(x, z, 0.85) || !clearOfTown(x, z, 0.3)) continue;
     const y = groundHeight(x, z);
     const cx = rO(0.7, 1.35);
     for (let k = 0; k < 3; k += 1) tufts.push({ p: [x + rO(-0.09, 0.09), y, z + rO(-0.09, 0.09)], r: [rO(-0.35, 0.35), rO(0, 6), rO(-0.35, 0.35)], s: [1, cx * rO(0.5, 1.1), 1], c: choose([0x7f9a4a, 0x9db35c, 0x67823b, 0xaebd68], RO) });
@@ -297,6 +294,7 @@ function trees(scene, uniforms, quality, snowables) {
   // seven old giants near the trail, each with its own branching crown
   const big = [[12.3, -3.6, 0.85], [13.4, -9.4, 0.7], [23.0, -4.4, 0.95], [21.8, -10.8, 0.75], [34.0, -1.6, 0.7], [15.2, -13.5, 0.6], [32.4, 10.8, 0.5]];
   const giant = ([x, z, thick], n) => {
+    if (!clearOfTown(x, z, 3)) return;
     if (nearStream(x, z, 2.6)) return;
     TREE_BLOCKERS.push(trunkBox(x, z, thick * 0.55));
     const g = group(scene, [x, 0, z]);
@@ -311,6 +309,7 @@ function trees(scene, uniforms, quality, snowables) {
   big.forEach(giant);
 
   const plant = (x, ground, z, s) => {
+    if (!clearOfTown(x, z, 1.6 * s)) return;
     const isNear = x > 8 && z > -14;
     const idx = Math.floor(R() * 4);
     const tree = (isNear ? near : far)[idx];
@@ -325,6 +324,7 @@ function trees(scene, uniforms, quality, snowables) {
     for (const t of tree.tips) hang(x + (t.x * cos + t.z * sin) * s, ground + t.y * s, z + (-t.x * sin + t.z * cos) * s, per, size, s);
   };
   const addTree = (x, z, s) => {
+    if (!clearOfTown(x, z, 1.6 * s)) return;
     if (nearStream(x, z, 2.2) || inHouse(x, z) || nearGrove(x, z, 3.2) || inLibraryGrounds(x, z) || nearLibraryPath(x, z, 2.2)) return;
     const ground = groundHeight(x, z);
     if (R() < 0.42) spruce.push([x, ground, z, s]);
@@ -373,9 +373,9 @@ function trees(scene, uniforms, quality, snowables) {
     let guard = 0;
     while (south < southWant && guard < southWant * 6) {
       guard += 1;
-      const x = r(-58, 48);
-      const z = r(38, 68);
-      const band = 0.3 + 0.7 * Math.sin(Math.PI * Math.min(1, (z - 38) / 30));
+      const x = r(-72, 62);
+      const z = r(38, 80);
+      const band = 0.3 + 0.7 * Math.sin(Math.PI * Math.min(1, (z - 38) / 42));
       if (RT() > band) continue;
       addTree(x, z, r(1.0, 1.8));
       south += 1;
@@ -385,7 +385,7 @@ function trees(scene, uniforms, quality, snowables) {
     guard = 0;
     while (east < eastWant && guard < eastWant * 6) {
       guard += 1;
-      const x = r(46, 80);
+      const x = r(46, 96);
       const z = r(-26, 36);
       if (RT() > 0.55) continue;
       addTree(x, z, r(1.0, 1.7));
@@ -395,12 +395,12 @@ function trees(scene, uniforms, quality, snowables) {
     R = keepR;
   }
   [...near, ...far].forEach((tree, i) => {
-    const kept = placed[i].filter((t) => !inShops(t.p[0], t.p[2]) && !inShopView(t.p[0], t.p[2]) && !nearTrail(t.p[0], t.p[2], 2.2));
+    const kept = placed[i].filter((t) => !inShops(t.p[0], t.p[2]) && !inShopView(t.p[0], t.p[2]) && !nearTrail(t.p[0], t.p[2], 2.2) && clearOfTown(t.p[0], t.p[2], 1.6 * (t.s ?? 1)));
     for (const t of kept) TREE_BLOCKERS.push(trunkBox(t.p[0], t.p[2], 0.22 * (t.s ?? 1)));
     if (kept.length) instances(scene, tree.geometry, MAT.bark, kept);
   });
 
-  const canopyLeaves = leaves.filter((l) => !inShops(l.p[0], l.p[2]) && !inShopView(l.p[0], l.p[2]) && !nearTrail(l.p[0], l.p[2], 2.2));
+  const canopyLeaves = leaves.filter((l) => !inShops(l.p[0], l.p[2]) && !inShopView(l.p[0], l.p[2]) && !nearTrail(l.p[0], l.p[2], 2.2) && clearOfTown(l.p[0], l.p[2], 0));
   const canopy = instances(scene, leafGeometry(), swayMaterial(std(0xffffff, { rough: 0.8, side: THREE.DoubleSide }), uniforms, 0.09), canopyLeaves);
   canopy.userData.total = canopyLeaves.length;
   snowables.canopy.push(canopy);
@@ -411,7 +411,7 @@ function trees(scene, uniforms, quality, snowables) {
   for (const [x, y, z, s] of spruce) {
     const mine = [];
     for (let k = 0; k < (z < -32 ? 3 : 4); k += 1) mine.push({ p: [x, y + (1.1 + k * 0.95) * s, z], s: [s * (1.45 - k * 0.28), s * 1.1, s * (1.45 - k * 0.28)], r: [0, r(0, 6), 0], c: choose([0x2f4a32, 0x39563a, 0x28402c], R) });
-    if (!inShops(x, z) && !inShopView(x, z) && !nearTrail(x, z, 2.2)) {
+    if (!inShops(x, z) && !inShopView(x, z) && !nearTrail(x, z, 2.2) && clearOfTown(x, z, 1.6 * s)) {
       tiers.push(...mine);
       TREE_BLOCKERS.push(trunkBox(x, z, 0.2 * s));
     }
@@ -585,33 +585,35 @@ function waterMaterial() {
   return new THREE.MeshPhysicalMaterial({ map, color: 0xffffff, roughness: 0.06, metalness: 0.05, transparent: true, opacity: 0.86, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.6, side: THREE.DoubleSide });
 }
 
-function bridge(scene) {
-  // find where the trail meets the stream and span it
-  let best = [1e9, 0];
-  pathSamples.forEach((p, i) => streamSamples.forEach((s) => {
-    const d = (p.x - s.x) ** 2 + (p.z - s.z) ** 2;
-    if (d < best[0]) best = [d, i];
-  }));
-  const at = pathSamples[best[1]];
-  const tan = pathCurve.getTangent(best[1] / (pathSamples.length - 1));
-  const g = group(scene, [at.x, 0, at.z], Math.atan2(tan.x, tan.z));
-  const lift = (z) => 0.2 + 0.2 * (1 - (z / 1.9) ** 2);
-  for (let k = 0; k <= 12; k += 1) {
-    const z = -1.8 + k * 0.3;
-    rbox(g, 1.5, 0.07, 0.27, k % 2 ? MAT.wood : MAT.darkWood, [0, lift(z), z], [Math.sin(z * 0.9) * 0.18, 0, 0], 0.02);
-  }
-  for (const x of [-0.62, 0.62]) {
-    for (let k = 0; k < 12; k += 1) {
-      const z0 = -1.8 + k * 0.3;
-      rbox(g, 0.1, 0.1, 0.34, MAT.darkWood, [x, lift(z0 + 0.15) - 0.07, z0 + 0.15], [Math.atan2(lift(z0 + 0.3) - lift(z0), 0.3) * -1, 0, 0], 0.02);
+// A wooden footbridge at each place the park path crosses the creek
+// (crossings.js finds both; the stream loops back across the path, so
+// one span was never enough). Deck profile is deckLift from
+// crossings.js, the same numbers Explore walks on.
+function bridge(scene, snowables) {
+  const snowMat = std(0xe8eef4, { rough: 0.9 });
+  for (const b of BRIDGES) {
+    const g = group(scene, [b.x, 0, b.z], b.angle);
+    for (let k = 0; k <= 12; k += 1) {
+      const z = -1.8 + k * 0.3;
+      rbox(g, 1.5, 0.07, 0.27, k % 2 ? MAT.wood : MAT.darkWood, [0, deckLift(z), z], [Math.sin(z * 0.9) * 0.18, 0, 0], 0.02);
+      const cap = rbox(g, 1.44, 0.035, 0.24, snowMat, [0, deckLift(z) + 0.05, z], [Math.sin(z * 0.9) * 0.18, 0, 0], 0.015);
+      snowables.caps.push(cap);
     }
-    for (const z of [-1.7, -0.6, 0.6, 1.7]) rbox(g, 0.1, 0.62, 0.1, MAT.darkWood, [x * 1.08, lift(z) + 0.28, z], [0, 0, 0], 0.03);
-    for (let k = 0; k < 6; k += 1) {
-      const z0 = -1.7 + k * 0.567;
-      rbox(g, 0.07, 0.07, 0.62, MAT.wood, [x * 1.08, lift(z0 + 0.28) + 0.5, z0 + 0.28], [-Math.atan2(lift(z0 + 0.567) - lift(z0), 0.567), 0, 0], 0.02);
+    for (const x of [-0.62, 0.62]) {
+      for (let k = 0; k < 12; k += 1) {
+        const z0 = -1.8 + k * 0.3;
+        rbox(g, 0.1, 0.1, 0.34, MAT.darkWood, [x, deckLift(z0 + 0.15) - 0.07, z0 + 0.15], [Math.atan2(deckLift(z0 + 0.3) - deckLift(z0), 0.3) * -1, 0, 0], 0.02);
+      }
+      for (const z of [-1.7, -0.6, 0.6, 1.7]) rbox(g, 0.1, 0.62, 0.1, MAT.darkWood, [x * 1.08, deckLift(z) + 0.28, z], [0, 0, 0], 0.03);
+      for (let k = 0; k < 6; k += 1) {
+        const z0 = -1.7 + k * 0.567;
+        rbox(g, 0.07, 0.07, 0.62, MAT.wood, [x * 1.08, deckLift(z0 + 0.28) + 0.5, z0 + 0.28], [-Math.atan2(deckLift(z0 + 0.567) - deckLift(z0), 0.567), 0, 0], 0.02);
+        const railCap = rbox(g, 0.09, 0.03, 0.6, snowMat, [x * 1.08, deckLift(z0 + 0.28) + 0.55, z0 + 0.28], [-Math.atan2(deckLift(z0 + 0.567) - deckLift(z0), 0.567), 0, 0], 0.012);
+        snowables.caps.push(railCap);
+      }
     }
+    for (const z of [-2.0, 2.0]) rbox(g, 2.0, 0.34, 0.7, MAT.stone, [0, 0.1, z], [0, 0, 0], 0.08);
   }
-  for (const z of [-2.0, 2.0]) rbox(g, 2.0, 0.34, 0.7, MAT.stone, [0, 0.1, z], [0, 0, 0], 0.08);
 }
 
 function stream(scene, uniforms, snowables, anim) {
@@ -682,7 +684,7 @@ function stream(scene, uniforms, snowables, anim) {
   const flowerMesh = instances(g, new THREE.DodecahedronGeometry(1, 0), std(0xffffff, { rough: 0.5 }), blooms, { shadow: false });
   snowables.hide.push({ mesh: reedMesh, depth: 0.05 }, { mesh: flowerMesh, depth: 0.01, cold: true, season: 'bloom' });
   snowables.seasonal.push({ mesh: reedMesh, kind: 'grass' });
-  bridge(scene);
+  bridge(scene, snowables);
 
   // flowing water; it stills and whitens when it is properly cold
   anim.updates.push((t, dt, weather) => {

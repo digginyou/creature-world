@@ -37,6 +37,34 @@ export function roadRects() {
   ];
 }
 
+// Every street surface a wild tree must keep out of (Dec 23): the
+// carriageways, the connector road from the shops (two boxes in
+// town.js, the second rotated — bounded here), and the plaza paving.
+// The wild treelines predate Winterpeg and were never told about it:
+// the southern band planted 8 trunks in the x=38 cross street and the
+// eastern fringe 14 in Main Street itself.
+export function streetRects() {
+  return [
+    ...roadRects(),
+    { x0: -5, x1: 12, z0: 22.6, z1: 25.8 }, // connector, east along the shops apron
+    { x0: 9, x1: 18, z0: 23.5, z1: 32 }, // connector curving south to Main
+    { x0: 63, x1: 85, z0: 36, z1: 53 }, // plaza paving
+  ];
+}
+
+// The built town as one keep-out rectangle for wild scatter: apron,
+// buildings, sidewalks and streets together. Street trees planted by
+// townTrees() are exempt by design (planting strip); everything wild
+// stays outside, canopy included, so no trunk or crown overhangs a
+// street. Margins: west edge clears Main Street's start (x=6) by a
+// canopy, south edge clears the cross streets' ends (z=58).
+export const TOWN_CLEAR = { x0: 3, x1: 128, z0: 8, z1: 62 };
+export function clearOfTown(x, z, rad = 0) {
+  const dx = Math.max(TOWN_CLEAR.x0 - x, 0, x - TOWN_CLEAR.x1);
+  const dz = Math.max(TOWN_CLEAR.z0 - z, 0, z - TOWN_CLEAR.z1);
+  return Math.hypot(dx, dz) > rad;
+}
+
 const NAMED = [
   { x: 44, side: -1, sign: "MABEL'S CAFÉ", floors: 2, w: 7.6 },
   { x: 56, side: -1, sign: 'THE DAILY CRUMB', floors: 2, w: 7.2 },

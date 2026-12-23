@@ -10,7 +10,8 @@ import { buildHouse } from './house.js';
 import { buildPublicLibrary } from './publicLibrary.js';
 import { makeRenovation } from './renovation.js';
 import { makeGrove } from './grove.js';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261223c';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261223c';
 import { buildShops } from './shops.js';
 import { buildTown } from './town.js';
 import { makeSky, winnipegNow } from './sky.js';
@@ -23,7 +24,7 @@ import { makeUI } from './ui.js';
 import { resolveTier, rememberTier } from './quality.js';
 import { makeControls } from './controls.js';
 import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261223b';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261223c';
 import { BUILDINGS } from './interiors.js';
 import { groundHeight } from './terrain.js';
 
@@ -79,7 +80,7 @@ buildPublicLibrary(scene, anim, snowables);
 buildOutdoors(scene, { quality, uniforms, snowables, anim });
 buildShops(scene, snowables, anim);
 buildTown(scene, anim);
-blockers = [...BUILDINGS.flatMap((b) => b.blockers), ...TREE_BLOCKERS];
+blockers = [...BUILDINGS.flatMap((b) => b.blockers), ...TREE_BLOCKERS, ...bridgeBlockers()];
 const sky = makeSky(scene, renderer, snowables, quality);
 const creature = makeCreature();
 scene.add(creature.root);
@@ -161,7 +162,7 @@ function setMode(name) {
     visitor.pitch = Math.asin(Math.max(-1, Math.min(1, dir.y)));
     visitor.vx = 0;
     visitor.vz = 0;
-    resolveCollisions(visitor, blockers, groundHeight(visitor.x, visitor.z));
+    resolveCollisions(visitor, blockers, visitorGround(visitor.x, visitor.z));
   }
   mode = name;
   ui.setMode(mode);
@@ -375,8 +376,12 @@ function watchFrame(seconds) {
   }
 }
 
+// the ground under the visitor's feet: terrain, or a bridge deck
+// where the park path crosses the creek
+const visitorGround = (x, z) => Math.max(groundHeight(x, z), deckHeight(x, z) ?? -Infinity);
+
 function placeExploreCamera(dt) {
-  const ground = groundHeight(visitor.x, visitor.z);
+  const ground = visitorGround(visitor.x, visitor.z);
   camera.position.set(visitor.x, ground + EYE + bobOffset(visitor), visitor.z);
   camera.rotation.set(visitor.pitch, visitor.yaw, 0);
 }
@@ -457,7 +462,7 @@ function frame(now) {
     camera.lookAt(follow.look.x, follow.look.y, follow.look.z);
     zone = spot.group === 'workbench' ? 'home' : (MOOD[spot.group] ? spot.group : 'world');
   } else {
-    stepVisitor(visitor, controls.input(), dt, blockers, groundHeight(visitor.x, visitor.z));
+    stepVisitor(visitor, controls.input(), dt, blockers, visitorGround(visitor.x, visitor.z));
     placeExploreCamera(dt);
     zone = zoneAt(visitor.x, visitor.z);
   }

@@ -6,7 +6,7 @@
 // where he buys and sells.
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture, instances, rng } from './kit.js';
 import { SHOPS, SHOP_IDS, SHOP_DIM, SIGN_AT, SIGN_STYLE, SIGN_BACKING, GLASSHOUSE, APRON, apronAlpha, TRAIL, shopSpotPos } from './shopData.js';
-import { pot, wateringCan } from './outdoors.js';
+import { pot, wateringCan } from './outdoors.js?v=20261223c';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 const R = rng(7331);

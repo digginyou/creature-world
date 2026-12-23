@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng, canvasTexture } from './kit.js';
-import { townLayout, townTrees, SIGNPOSTS, MAIN_Z, CROSS, TOWN_X0, TOWN_X1, MAIN_HALF, CROSS_HALF } from './townLayout.js';
+import { townLayout, townTrees, SIGNPOSTS, MAIN_Z, CROSS, TOWN_X0, TOWN_X1, MAIN_HALF, CROSS_HALF } from './townLayout.js?v=20261223c';
 import { snowCover, capsVisible } from './snowCover.js';
 
 // layout comes from townLayout.js (shared with the camera's blockers);
