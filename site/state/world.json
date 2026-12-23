@@ -1,47 +1,43 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T16:40:54.640Z",
- "lastDecisionAt": "2026-12-23T16:40:54.640Z",
- "ticks": 446,
+ "updatedAt": "2026-12-23T17:30:18.538Z",
+ "lastDecisionAt": "2026-12-23T17:30:18.538Z",
+ "ticks": 447,
  "name": "Noodle",
- "energy": 76,
+ "energy": 73,
  "needs": {
-  "hunger": 45,
-  "happiness": 74,
-  "curiosity": 68
+  "hunger": 51,
+  "happiness": 72,
+  "curiosity": 64
  },
  "weather": {
-  "temp": -11.3,
-  "feels": -17.3,
-  "wind": 17.1,
-  "gust": 37.1,
-  "visibility": 18000,
+  "temp": -10.8,
+  "feels": -16.6,
+  "wind": 16.1,
+  "gust": 34.9,
+  "visibility": 17900,
   "snowDepth": 0.032,
   "snowfall": 0,
   "code": 3,
   "aqi": 33,
-  "cloud": 94,
+  "cloud": 85,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -11°C (feels -17°C), wind 17 km/h",
+  "summary": "cloudy, -11°C (feels -17°C), wind 16 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-23T17:15:19.766Z",
+  "fetchedAt": "2026-12-23T17:30:19.885Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying bolt of fabric",
-  "thought": "The building needs a bolt of fabric. To the shops, before I improvise something regrettable.",
-  "say": "One of those, please!",
-  "mood": "curious",
-  "source": "instinct",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  }
+  "location": "home",
+  "activity": "unpacks the fabric parcel",
+  "thought": "I cannot stop wondering if a right angle is simply a circle that gave up halfway through its ambitions. Anyway, my fabric has arrived safely.",
+  "say": "At last, the fabric is home and legally ours.",
+  "mood": "calm",
+  "source": "gemini"
  },
- "nextCuriosity": "Northern lights",
+ "nextCuriosity": "Right angles in nature",
  "books": [
   {
    "id": "book-2",
@@ -1570,14 +1566,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T00:37:14.959Z",
-   "clock": "2026-12-10 19:37",
-   "location": "library",
-   "text": "My porcelain brow is so smooth it lacks the aerodynamic drag of forehead wrinkles. If I register my left stitched ear as a tanker, I can sail across the tea table tax-free.",
-   "weather": "cloudy, -4°C (feels -9°C), wind 12 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T01:07:14.734Z",
    "clock": "2026-12-10 20:07",
@@ -4811,6 +4799,14 @@
    "text": "The building needs a bolt of fabric. To the shops, before I improvise something regrettable.",
    "weather": "cloudy, -11°C (feels -17°C), wind 15 km/h",
    "source": "instinct"
+  },
+  {
+   "at": "2026-12-23T17:30:18.538Z",
+   "clock": "2026-12-23 12:30",
+   "location": "home",
+   "text": "I cannot stop wondering if a right angle is simply a circle that gave up halfway through its ambitions. Anyway, my fabric has arrived safely.",
+   "weather": "cloudy, -11°C (feels -17°C), wind 16 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and timber grain. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of wood harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -4818,12 +4814,12 @@
  "reflectedAt": "2026-12-23T04:00:18.339Z",
  "reno": {
   "stage": 2,
-  "progress": 96,
+  "progress": 97,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted a recalcitrant header board over the window opening with aggressive persuasion."
+  "note": "Screwed down the final corner stud with profound ceremony."
  },
- "wood": 22,
+ "wood": 21.5,
  "forest": {
   "slots": {
    "0": {
@@ -5345,7 +5341,8 @@
   "screws": 0,
   "paint": 0,
   "string": 0,
-  "plank": 0
+  "plank": 0,
+  "fabric": 1
  },
  "ledger": [
   {
@@ -5538,20 +5535,12 @@
    "clock": "2026-12-23 11:40"
   }
  ],
- "parcel": {
-  "items": [
-   "fabric"
-  ],
-  "at": "2026-12-23T16:40:54.640Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "The hammer is simply a very heavy question.",
-  "Please do not feed the structural columns.",
-  "Careful, my long fingers are quite ticklish.",
   "Do you hear that? The wood is currently debating my carpentry skills.",
   "I am currently accepting compliments or spare nails.",
   "My hands are long and my patience is remarkably brittle.",
@@ -5562,8 +5551,11 @@
   "My hands are long, but my tolerance is remarkably short today.",
   "My stomach is currently filing a formal grievance.",
   "Butter is the highest form of architecture.",
-  "Why does window glass taste like nothing?"
+  "Why does window glass taste like nothing?",
+  "My long fingers are strictly decorative.",
+  "The floorboards are gossiping again.",
+  "I require three more minutes of silence."
  ],
- "mindProblem": "gemini-3.1-flash-lite: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+ "mindProblem": null,
  "noProjectTicks": 0
 }
