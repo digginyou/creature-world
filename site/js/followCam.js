@@ -92,10 +92,59 @@ export function segmentBlockerT(a, b, blockers, margin = 0.28) {
   return best;
 }
 
+// portrait screens crop the sides of every shot, so the camera
+// stands a little further back as the aspect narrows — bounded, and
+// never past the widest framing, so it can't become an overview
+export function aspectDist(dist, aspect = 1.6) {
+  const scale = clamp(1.12 / Math.max(0.4, aspect), 1, 1.3);
+  return Math.min(5.4, dist * scale);
+}
+
+// Where the shot can actually stand. The director's angle is tried
+// first; when a wall would pull it in hard (the bedroom: sleep-wide
+// wants 5.4 m behind him, the back wall allows ~1.7 m, and he fills
+// the frame cropped), the camera swings around him toward the open
+// side of the room instead of accepting the close-up. Candidates are
+// scored by the distance they really achieve, minus a penalty for
+// straying from the director's angle and from where the camera
+// already is (so the choice doesn't flip frame to frame).
+const SWING = [0, 0.45, -0.45, 0.9, -0.9, 1.35, -1.35, 1.8, -1.8, 2.25, -2.25, 2.7, -2.7, Math.PI];
+export function clearShot(target, face, framing, userAz, userPitch, blockers, aspect, curAz = null) {
+  const eff = { ...framing, dist: aspectDist(framing.dist, aspect) };
+  const look = { x: target.x, y: target.y + framing.lookH, z: target.z };
+  let best = null;
+  for (const off of SWING) {
+    // the visitor's drag offset rides on top of whichever base angle
+    // wins, so dragging still looks around him from the open side
+    const want = desiredPos(target, face, eff, userAz + off, userPitch);
+    const t = segmentBlockerT(look, want, blockers);
+    const keep = t === null ? 1 : Math.max(0.32, t * 0.88);
+    const achieved = keep * eff.dist;
+    let score = achieved - 0.55 * Math.abs(off);
+    if (curAz !== null) {
+      let d = Math.abs((framing.az + userAz + off) - curAz) % (Math.PI * 2);
+      if (d > Math.PI) d = Math.PI * 2 - d;
+      score -= 0.35 * d;
+    }
+    if (!best || score > best.score) best = { want, keep, achieved, off, score };
+    if (off === 0 && keep >= 0.85) break; // director's shot is clear; don't wander
+  }
+  const want = { ...best.want };
+  if (best.keep < 1) {
+    want.x = look.x + (want.x - look.x) * best.keep;
+    want.z = look.z + (want.z - look.z) * best.keep;
+    // still pulled in: climb as it closes, so the shot looks down on
+    // him and the bed/workpiece instead of cropping at his arm
+    const climb = (1 - best.keep) * 1.6;
+    want.y = look.y + (want.y - look.y) * best.keep + climb;
+  }
+  return { want, look, keep: best.keep, achieved: best.achieved, swing: best.off };
+}
+
 // one frame of follow: ease toward the framing (smooth transitions
-// when his activity changes), pull in when a wall crosses the shot,
-// and keep the look point on him.
-export function stepFollow(f, { target, face, framing, dt, blockers = [] }) {
+// when his activity changes), swing to the open side when a wall
+// crosses the shot, and keep the look point on him.
+export function stepFollow(f, { target, face, framing, dt, blockers = [], aspect = 1.6 }) {
   if (framing.name !== f.framing) {
     f.framing = framing.name;
     // a new shot eases the visitor's offset back toward the
@@ -103,17 +152,12 @@ export function stepFollow(f, { target, face, framing, dt, blockers = [] }) {
     f.userAz *= 0.35;
     f.userPitch *= 0.35;
   }
-  const want = desiredPos(target, face, framing, f.userAz, f.userPitch);
-  const lookWant = { x: target.x, y: target.y + framing.lookH, z: target.z };
-  // never let the shot pass through a wall: stop short of the first
-  // blocker between him and the desired camera spot
-  const t = segmentBlockerT(lookWant, want, blockers);
-  if (t !== null) {
-    const keep = Math.max(0.32, t * 0.88);
-    want.x = lookWant.x + (want.x - lookWant.x) * keep;
-    want.y = lookWant.y + (want.y - lookWant.y) * keep;
-    want.z = lookWant.z + (want.z - lookWant.z) * keep;
-  }
+  // current camera angle around him, in the same az terms, for the
+  // anti-flip penalty
+  const backX = -Math.sin(face); const backZ = -Math.cos(face);
+  const cx = f.pos.x - target.x; const cz = f.pos.z - target.z;
+  const curAz = Math.atan2(backX * cz - backZ * cx, backX * cx + backZ * cz);
+  const { want, look: lookWant } = clearShot(target, face, framing, f.userAz, f.userPitch, blockers, aspect, curAz);
   const lambda = 3.4;
   f.pos.x = damp(f.pos.x, want.x, lambda, dt);
   f.pos.y = damp(f.pos.y, want.y, lambda, dt);

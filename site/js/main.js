@@ -451,7 +451,7 @@ function frame(now) {
     stepFollow(follow, {
       target: { x: head.x, y: head.y, z: head.z },
       face: creature.root.rotation.y,
-      framing, dt, blockers,
+      framing, dt, blockers, aspect: camera.aspect,
     });
     camera.position.set(follow.pos.x, follow.pos.y, follow.pos.z);
     camera.lookAt(follow.look.x, follow.look.y, follow.look.z);
@@ -531,7 +531,7 @@ if (walker.target) {
     creature.root.getWorldPosition(head);
     const framing = framingFor({ spot: walker.target, group: SPOTS[walker.target]?.group, pose: 'idle', walking: false, location: world?.now.location });
     // start already framed on him, no glide across the world
-    stepFollow(follow, { target: { x: head.x, y: head.y, z: head.z }, face: creature.root.rotation.y, framing, dt: 5, blockers });
+    stepFollow(follow, { target: { x: head.x, y: head.y, z: head.z }, face: creature.root.rotation.y, framing, dt: 5, blockers, aspect: camera.aspect });
     follow.pos = { ...follow.pos };
     camera.position.set(follow.pos.x, follow.pos.y, follow.pos.z);
     camera.lookAt(follow.look.x, follow.look.y, follow.look.z);

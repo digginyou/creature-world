@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { framingFor, createFollow, stepFollow, followLook, desiredPos, segmentBlockerT } from '../site/js/followCam.js';
+import { framingFor, createFollow, stepFollow, followLook, desiredPos, segmentBlockerT, aspectDist, clearShot } from '../site/js/followCam.js';
 import { SPOTS } from '../site/js/nav.js';
 import { BUILDINGS } from '../site/js/interiors.js';
 
@@ -68,4 +68,51 @@ test('segmentBlockerT finds the first wall crossing', () => {
   const t = segmentBlockerT({ x: 0, y: 1.5, z: 0 }, { x: 0, y: 1.5, z: 5 }, wall, 0);
   assert.ok(Math.abs(t - 0.4) < 0.01, `hits at t=${t}`);
   assert.equal(segmentBlockerT({ x: 3, y: 1.5, z: 0 }, { x: 3, y: 1.5, z: 5 }, wall, 0), null);
+});
+
+test('sleeping follow swings to the open side instead of cropping (live flaw 2026-12-23)', () => {
+  // portrait phone, he is asleep in bed; the director angle wants
+  // 5.4 m behind him but the bedroom back wall allows ~1.7 m, which
+  // framed only his arm/blanket. The shot must swing to the open
+  // (south) side and keep a wide distance, in portrait and landscape.
+  const spot = SPOTS.sleep;
+  const target = { x: spot.pos[0], y: spot.pos[1], z: spot.pos[2] };
+  const framing = framingFor({ spot: 'sleep', group: 'home', pose: 'sleep' });
+  for (const aspect of [0.5, 1.6]) {
+    const f = createFollow(target.x, 2, target.z + 3);
+    for (let i = 0; i < 600; i += 1) {
+      stepFollow(f, { target, face: spot.face, framing, dt: 1 / 60, blockers, aspect });
+    }
+    const dist = Math.hypot(f.pos.x - target.x, f.pos.z - target.z);
+    assert.ok(dist >= 4.5, `aspect ${aspect}: wide sleep shot, not cropped (${dist.toFixed(2)} m)`);
+    assert.ok(dist <= 5.4 + 0.01, `aspect ${aspect}: never past max framing (${dist.toFixed(2)} m)`);
+    assert.ok(f.pos.z > target.z, `aspect ${aspect}: camera on the open side of the bed`);
+    for (const b of blockers) {
+      const inside = f.pos.x > b.x0 && f.pos.x < b.x1 && f.pos.y > b.y0 && f.pos.y < b.y1 && f.pos.z > b.z0 && f.pos.z < b.z1;
+      assert.ok(!inside, `aspect ${aspect}: sleep camera inside a blocker`);
+    }
+  }
+  const shot = clearShot(target, spot.face, framing, 0, 0, blockers, 0.5);
+  assert.ok(Math.abs(shot.swing) > 1.5, `director angle abandoned for open side (swing ${shot.swing.toFixed(2)})`);
+  assert.equal(shot.keep, 1, 'open-side shot is fully clear, no pull-in');
+});
+
+test('portrait aspect stands the camera back, bounded', () => {
+  assert.equal(aspectDist(2.7, 1.6), 2.7, 'landscape unchanged');
+  assert.ok(aspectDist(2.7, 0.5) > 3.3 && aspectDist(2.7, 0.5) <= 3.52, 'portrait bench shot steps back');
+  assert.equal(aspectDist(5.4, 0.5), 5.4, 'widest framing never exceeds 5.4 m');
+  // bench in portrait: further than landscape, still close, not inside geometry
+  const spot = SPOTS.workbench;
+  const target = { x: spot.pos[0], y: spot.pos[1], z: spot.pos[2] };
+  const framing = framingFor({ spot: 'workbench', group: 'workbench', pose: 'tinker' });
+  const settle = (aspect) => {
+    const f = createFollow(target.x, 2, target.z + 3);
+    for (let i = 0; i < 600; i += 1) stepFollow(f, { target, face: spot.face, framing, dt: 1 / 60, blockers, aspect });
+    return f;
+  };
+  const land = settle(1.6); const port = settle(0.5);
+  const dLand = Math.hypot(land.pos.x - target.x, land.pos.z - target.z);
+  const dPort = Math.hypot(port.pos.x - target.x, port.pos.z - target.z);
+  assert.ok(dPort > dLand + 0.5, `portrait bench ${dPort.toFixed(2)} > landscape ${dLand.toFixed(2)}`);
+  assert.ok(dPort < 4.5, 'still a close bench shot, not an overview');
 });
