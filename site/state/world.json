@@ -1,38 +1,38 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T07:55:30.729Z",
- "lastDecisionAt": "2026-12-23T07:55:30.729Z",
- "ticks": 435,
+ "updatedAt": "2026-12-23T08:45:17.434Z",
+ "lastDecisionAt": "2026-12-23T08:45:17.434Z",
+ "ticks": 436,
  "name": "Noodle",
- "energy": 88,
+ "energy": 97,
  "needs": {
-  "hunger": 39,
-  "happiness": 67,
-  "curiosity": 68
+  "hunger": 41,
+  "happiness": 68,
+  "curiosity": 67
  },
  "weather": {
-  "temp": -9.8,
-  "feels": -14.9,
-  "wind": 11.8,
-  "gust": 26.3,
-  "visibility": 14900,
+  "temp": -10.4,
+  "feels": -15.5,
+  "wind": 12.1,
+  "gust": 22.3,
+  "visibility": 15200,
   "snowDepth": 0.032,
   "snowfall": 0,
   "code": 3,
   "aqi": 48,
-  "cloud": 100,
+  "cloud": 90,
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -10°C (feels -15°C), wind 12 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-23T08:30:18.271Z",
+  "fetchedAt": "2026-12-23T08:45:18.241Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... five more winters...",
+  "thought": "zzz... no, YOU are a small potato...",
   "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
@@ -1588,14 +1588,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-10T16:37:28.361Z",
-   "clock": "2026-12-10 11:37",
-   "location": "garden",
-   "text": "I asked the plants how they are. They are playing it cool.",
-   "weather": "foggy, -4°C (feels -8°C), wind 3 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-10T17:18:02.660Z",
    "clock": "2026-12-10 12:18",
@@ -4828,6 +4820,14 @@
    "location": "home",
    "text": "zzz... five more winters...",
    "weather": "cloudy, -9°C (feels -14°C), wind 10 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-23T08:45:17.434Z",
+   "clock": "2026-12-23 03:45",
+   "location": "home",
+   "text": "zzz... no, YOU are a small potato...",
+   "weather": "cloudy, -10°C (feels -15°C), wind 12 km/h",
    "source": "instinct"
   }
  ],
