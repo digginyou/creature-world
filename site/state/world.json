@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T21:36:00.751Z",
- "lastDecisionAt": "2026-12-23T21:36:00.751Z",
- "ticks": 452,
+ "updatedAt": "2026-12-23T22:25:36.270Z",
+ "lastDecisionAt": "2026-12-23T22:25:36.270Z",
+ "ticks": 453,
  "name": "Noodle",
- "energy": 58,
+ "energy": 55,
  "needs": {
-  "hunger": 81,
-  "happiness": 62,
-  "curiosity": 44
+  "hunger": 87,
+  "happiness": 60,
+  "curiosity": 48
  },
  "weather": {
   "temp": -12.1,
@@ -27,17 +27,21 @@
   "summary": "cloudy, -12°C (feels -18°C), wind 16 km/h",
   "seedSnowpack": 0.0279,
   "fetchedAt": "2026-12-23T22:15:16.061Z",
-  "stale": false
+  "stale": true
  },
  "now": {
-  "location": "workbench",
-  "activity": "building a wooden candle holder",
-  "thought": "I just dropped a single finishing nail and the resulting clatter was so deafeningly tragic I briefly considered drafting a formal apology to the local acoustics.",
-  "say": "That nail fell with the scandalous audacity of a collapsing opera house!",
-  "mood": "dramatic",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buying glass and material",
+  "thought": "I have devised an infallible administrative protocol for purchasing window panes: I shall stare intensely at the merchant until the universe simply surrenders the glass to my persistence.",
+  "say": "One single fragile sheet of atmospheric barrier, please.",
+  "mood": "determined",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "browse"
+  }
  },
- "nextCuriosity": "ISO 3000 standards",
+ "nextCuriosity": "ISO 216 paper sizes",
  "books": [
   {
    "id": "book-2",
@@ -1680,14 +1684,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T03:37:13.245Z",
-   "clock": "2026-12-10 22:37",
-   "location": "home",
-   "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, -4°C (feels -8°C), wind 14 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-11T04:07:17.230Z",
    "clock": "2026-12-10 23:07",
@@ -4921,6 +4917,14 @@
    "text": "I just dropped a single finishing nail and the resulting clatter was so deafeningly tragic I briefly considered drafting a formal apology to the local acoustics.",
    "weather": "cloudy, -11°C (feels -16°C), wind 16 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-23T22:25:36.270Z",
+   "clock": "2026-12-23 17:25",
+   "location": "shops",
+   "text": "I have devised an infallible administrative protocol for purchasing window panes: I shall stare intensely at the merchant until the universe simply surrenders the glass to my persistence.",
+   "weather": "cloudy, -12°C (feels -18°C), wind 16 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and timber grain. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of wood harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -5660,9 +5664,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "The wind outside is merely auditioning for a play about drafts.",
-  "I trust the furniture implicitly, but the ceiling remains a gossip.",
-  "I am currently vibrating at the frequency of a very confused splinter.",
   "Do you have a permit to be that loud with your silence?",
   "My hands are busy; please consult the nearest inanimate object for grievances.",
   "My elbows are currently operating at a ninety-degree disadvantage.",
@@ -5673,7 +5674,10 @@
   "Please consult my left toe for complaints.",
   "Do not look at my sawdust piles.",
   "I am auditing this timber.",
-  "The square refuses to cooperate."
+  "The square refuses to cooperate.",
+  "My pockets are currently filled with aggressively sharp winter thoughts.",
+  "Coins are just tiny metal shields against reality.",
+  "Do not trust a shop door that squeaks in B-flat."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
