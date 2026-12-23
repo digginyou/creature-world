@@ -1,19 +1,19 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T15:50:59.216Z",
- "lastDecisionAt": "2026-12-23T15:50:59.216Z",
- "ticks": 445,
+ "updatedAt": "2026-12-23T16:40:54.640Z",
+ "lastDecisionAt": "2026-12-23T16:40:54.640Z",
+ "ticks": 446,
  "name": "Noodle",
- "energy": 79,
+ "energy": 76,
  "needs": {
-  "hunger": 39,
-  "happiness": 72,
-  "curiosity": 64
+  "hunger": 45,
+  "happiness": 74,
+  "curiosity": 68
  },
  "weather": {
-  "temp": -11.7,
-  "feels": -17.5,
-  "wind": 15.8,
+  "temp": -11.5,
+  "feels": -17.2,
+  "wind": 15.3,
   "gust": 33.8,
   "visibility": 17500,
   "snowDepth": 0.032,
@@ -24,20 +24,24 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -12°C (feels -17°C), wind 16 km/h",
+  "summary": "cloudy, -11°C (feels -17°C), wind 15 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-23T16:35:19.926Z",
+  "fetchedAt": "2026-12-23T16:40:56.066Z",
   "stale": false
  },
  "now": {
-  "location": "town",
-  "activity": "peering in bakery window",
-  "thought": "I have devised an infallible plan: I shall stare intensely at the bakery window until warm bread materializes out of pure intimidation and atmospheric stubbornness.",
-  "say": "If I squint hard enough at this sourdough, it legally has to adopt me.",
-  "mood": "hungry",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buying bolt of fabric",
+  "thought": "The building needs a bolt of fabric. To the shops, before I improvise something regrettable.",
+  "say": "One of those, please!",
+  "mood": "curious",
+  "source": "instinct",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  }
  },
- "nextCuriosity": "Leavening agents",
+ "nextCuriosity": "Northern lights",
  "books": [
   {
    "id": "book-2",
@@ -1566,14 +1570,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T00:07:16.387Z",
-   "clock": "2026-12-10 19:07",
-   "location": "library",
-   "text": "I will incorporate my ceramic saucer as an autonomous Caribbean island. Once my crumbs achieve non-domiciled status, the December frost has zero maritime jurisdiction to chill my knuckles. The paperwork is foolproof.",
-   "weather": "cloudy, -4°C (feels -8°C), wind 10 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T00:37:14.959Z",
    "clock": "2026-12-10 19:37",
@@ -4807,6 +4803,14 @@
    "text": "I have devised an infallible plan: I shall stare intensely at the bakery window until warm bread materializes out of pure intimidation and atmospheric stubbornness.",
    "weather": "cloudy, -12°C (feels -18°C), wind 17 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-23T16:40:54.640Z",
+   "clock": "2026-12-23 11:40",
+   "location": "shops",
+   "text": "The building needs a bolt of fabric. To the shops, before I improvise something regrettable.",
+   "weather": "cloudy, -11°C (feels -17°C), wind 15 km/h",
+   "source": "instinct"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and timber grain. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of wood harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -5335,7 +5339,7 @@
   21
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 4,
+ "coins": 2,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -5523,9 +5527,23 @@
    "shop": "hardware",
    "at": "2026-12-23T15:05:51.579Z",
    "clock": "2026-12-23 10:05"
+  },
+  {
+   "kind": "buy",
+   "item": "fabric",
+   "name": "a bolt of fabric",
+   "coins": 2,
+   "shop": "hardware",
+   "at": "2026-12-23T16:40:54.640Z",
+   "clock": "2026-12-23 11:40"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "fabric"
+  ],
+  "at": "2026-12-23T16:40:54.640Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "sketchbook": false,
  "sketches": 0,
@@ -5546,6 +5564,6 @@
   "Butter is the highest form of architecture.",
   "Why does window glass taste like nothing?"
  ],
- "mindProblem": null,
+ "mindProblem": "gemini-3.1-flash-lite: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
  "noProjectTicks": 0
 }
