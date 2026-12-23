@@ -1,10 +1,10 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T05:30:20.090Z",
- "lastDecisionAt": "2026-12-23T05:30:20.090Z",
- "ticks": 432,
+ "updatedAt": "2026-12-23T06:20:32.944Z",
+ "lastDecisionAt": "2026-12-23T06:20:32.944Z",
+ "ticks": 433,
  "name": "Noodle",
- "energy": 61,
+ "energy": 70,
  "weather": {
   "temp": -8.5,
   "feels": -13.1,
@@ -21,13 +21,13 @@
   "alerts": [],
   "summary": "cloudy, -8°C (feels -13°C), wind 9 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-23T06:15:18.437Z",
+  "fetchedAt": "2026-12-23T06:20:33.732Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... the gears are made of cheese...",
+  "thought": "zzz... no, YOU are a small potato...",
   "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
@@ -1583,14 +1583,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-10T15:07:26.237Z",
-   "clock": "2026-12-10 10:07",
-   "location": "garden",
-   "text": "I dug a hole. Now I own a hole. Big day.",
-   "weather": "cloudy, -6°C (feels -9°C), wind 3 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-10T15:37:17.171Z",
    "clock": "2026-12-10 10:37",
@@ -4824,6 +4816,14 @@
    "text": "A visitor returned with questions of seasonal dreams and dairy engineering. I must remember to check if my mantel is becoming structurally suspect due to the cheddar hallucinations.",
    "source": "mail",
    "weather": "clear, -9°C (feels -13°C), wind 7 km/h"
+  },
+  {
+   "at": "2026-12-23T06:20:32.944Z",
+   "clock": "2026-12-23 01:20",
+   "location": "home",
+   "text": "zzz... no, YOU are a small potato...",
+   "weather": "cloudy, -8°C (feels -13°C), wind 9 km/h",
+   "source": "instinct"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and timber grain. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of wood harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
