@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-23T20:45:30.044Z",
- "lastDecisionAt": "2026-12-23T20:45:30.044Z",
- "ticks": 451,
+ "updatedAt": "2026-12-23T21:36:00.751Z",
+ "lastDecisionAt": "2026-12-23T21:36:00.751Z",
+ "ticks": 452,
  "name": "Noodle",
- "energy": 61,
+ "energy": 58,
  "needs": {
-  "hunger": 75,
-  "happiness": 64,
-  "curiosity": 48
+  "hunger": 81,
+  "happiness": 62,
+  "curiosity": 44
  },
  "weather": {
   "temp": -10.6,
@@ -26,18 +26,18 @@
   "alerts": [],
   "summary": "cloudy, -11°C (feels -16°C), wind 16 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-23T21:30:19.105Z",
+  "fetchedAt": "2026-12-23T21:36:02.307Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
-  "activity": "finishing hanging shelf",
-  "thought": "My hands have developed a profound, deeply personal grudge against sisal twine. It refuses to lie straight, conspiring instead to form loops that mock my geometry.",
-  "say": "Stop twisting into rude loops, you rebellious rope.",
-  "mood": "content",
+  "activity": "building a wooden candle holder",
+  "thought": "I just dropped a single finishing nail and the resulting clatter was so deafeningly tragic I briefly considered drafting a formal apology to the local acoustics.",
+  "say": "That nail fell with the scandalous audacity of a collapsing opera house!",
+  "mood": "dramatic",
   "source": "gemini"
  },
- "nextCuriosity": "ISO 3001 screw thread standards",
+ "nextCuriosity": "ISO 3000 standards",
  "books": [
   {
    "id": "book-2",
@@ -1066,6 +1066,115 @@
    "got": {
     "fabric": 1
    }
+  },
+  {
+   "id": "invention-453",
+   "at": "2026-12-23T21:36:00.751Z",
+   "progress": 25,
+   "parts": [
+    {
+     "shape": "cylinder",
+     "size": [
+      0.4,
+      0.05,
+      0.4
+     ],
+     "pos": [
+      0,
+      0.025,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#8b5a2b",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.15,
+      0.1,
+      0.15
+     ],
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#a06530",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.1,
+      0.25,
+      0.1
+     ],
+     "pos": [
+      0,
+      0.275,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "cloth",
+     "color": "#fdfdfd",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.04,
+      0.04,
+      0.04
+     ],
+     "pos": [
+      0,
+      0.42,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "glass",
+     "color": "#ffaa00",
+     "spin": false,
+     "glow": true
+    }
+   ],
+   "kind": "candle holder",
+   "name": "A wooden candle holder",
+   "description": "A wide wooden base with a central cup and a candle with a glowing flame.",
+   "inspiredBy": [
+    "a pine needle of low moral standing",
+    "a completely untrustworthy piece of lint",
+    "a pebble that refuses to pay municipal transit fa…"
+   ],
+   "zone": "workshop",
+   "needs": {
+    "glass": 1,
+    "fabric": 1
+   },
+   "got": {}
   }
  ],
  "finds": [
@@ -1075,7 +1184,8 @@
    "name": "a pine needle of low moral standing",
    "kind": "stick",
    "color": "#332211",
-   "note": "It curved aggressively toward my thumb."
+   "note": "It curved aggressively toward my thumb.",
+   "used": true
   },
   {
    "id": "find-60",
@@ -1083,7 +1193,8 @@
    "name": "a completely untrustworthy piece of lint",
    "kind": "feather",
    "color": "#e0d8c3",
-   "note": "It floated suspiciously toward my left pocket with no ID."
+   "note": "It floated suspiciously toward my left pocket with no ID.",
+   "used": true
   },
   {
    "id": "find-61",
@@ -1091,7 +1202,8 @@
    "name": "a pebble that refuses to pay municipal transit fa…",
    "kind": "stone",
    "color": "#708090",
-   "note": "It has an aggressive posture."
+   "note": "It has an aggressive posture.",
+   "used": true
   },
   {
    "id": "find-67",
@@ -1568,14 +1680,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T03:07:12.280Z",
-   "clock": "2026-12-10 22:07",
-   "location": "park",
-   "text": "The wind at -9 degrees is trying to freeze my stitched ears into stiff toast points. I am ignoring it entirely to find more shiny geological suspects.",
-   "weather": "cloudy, -4°C (feels -9°C), wind 16 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T03:37:13.245Z",
    "clock": "2026-12-10 22:37",
@@ -4809,6 +4913,14 @@
    "text": "My hands have developed a profound, deeply personal grudge against sisal twine. It refuses to lie straight, conspiring instead to form loops that mock my geometry.",
    "weather": "cloudy, -11°C (feels -16°C), wind 15 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-23T21:36:00.751Z",
+   "clock": "2026-12-23 16:36",
+   "location": "workbench",
+   "text": "I just dropped a single finishing nail and the resulting clatter was so deafeningly tragic I briefly considered drafting a formal apology to the local acoustics.",
+   "weather": "cloudy, -11°C (feels -16°C), wind 16 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and timber grain. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of wood harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -4816,12 +4928,12 @@
  "reflectedAt": "2026-12-23T04:00:18.339Z",
  "reno": {
   "stage": 3,
-  "progress": 4,
+  "progress": 6,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
   "note": "Nailed a vertical pine stud into the rough frame and muttered angrily at a knot in the timber."
  },
- "wood": 18,
+ "wood": 17,
  "forest": {
   "slots": {
    "0": {
@@ -4887,7 +4999,7 @@
    "name": "feed the neighborhood",
    "why": "A bird feeder allows me to negotiate avian alliances through tactical bribery.",
    "builds": "feeder",
-   "progress": 89,
+   "progress": 92,
    "startedAt": "2026-12-19T13:25:49.089Z",
    "needs": {
     "plank": 1,
@@ -5548,9 +5660,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "The floorboards are gossiping again.",
-  "I require three more minutes of silence.",
-  "My long fingers are strictly decorative.",
   "The wind outside is merely auditioning for a play about drafts.",
   "I trust the furniture implicitly, but the ceiling remains a gossip.",
   "I am currently vibrating at the frequency of a very confused splinter.",
@@ -5561,7 +5670,10 @@
   "If I ignore the wind, it legally cannot enter the room.",
   "Why are you poking my long fingers?",
   "I am busy measuring right angles.",
-  "Please consult my left toe for complaints."
+  "Please consult my left toe for complaints.",
+  "Do not look at my sawdust piles.",
+  "I am auditing this timber.",
+  "The square refuses to cooperate."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
