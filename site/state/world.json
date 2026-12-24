@@ -1,68 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T19:15:16.352Z",
- "lastDecisionAt": "2026-12-24T19:15:16.352Z",
- "ticks": 479,
+ "updatedAt": "2026-12-24T20:05:19.688Z",
+ "lastDecisionAt": "2026-12-24T20:05:19.688Z",
+ "ticks": 480,
  "name": "Noodle",
- "energy": 67,
+ "energy": 64,
  "needs": {
-  "hunger": 6,
-  "happiness": 87,
-  "curiosity": 57
+  "hunger": 12,
+  "happiness": 85,
+  "curiosity": 70
  },
  "personality": {
   "traits": {
    "bravery": 38.16,
    "tidiness": 67.35,
-   "pride": 58.56,
+   "pride": 58.6,
    "sentimentality": 73.8,
    "mischief": 46,
-   "sociability": 62.3
+   "sociability": 62.27
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 39.8,
+    "strength": 39.7,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.9,
+    "strength": 38.8,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -35.8,
+    "strength": -35.7,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 31.8,
+    "strength": 31.7,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 28.9,
+    "strength": 29.9,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -27.5,
+    "strength": -27.4,
     "kind": "home"
    },
    {
     "thing": "parting with treasures",
-    "strength": -7.6,
+    "strength": -7.5,
     "kind": "activity"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 2.9,
+    "strength": 2.8,
     "kind": "place"
    },
    {
     "thing": "spinning porcelain top",
-    "strength": 2.1,
+    "strength": 2,
     "kind": "thing"
    }
   ],
@@ -82,10 +82,10 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -11.3,
-  "feels": -18.5,
-  "wind": 25.3,
-  "gust": 50.4,
+  "temp": -11.2,
+  "feels": -18.3,
+  "wind": 24.7,
+  "gust": 51.1,
   "visibility": 17900,
   "snowDepth": 0.0319,
   "snowfall": 0,
@@ -97,18 +97,18 @@
   "alerts": [],
   "summary": "cloudy, -11°C (feels -18°C), wind 25 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T19:30:16.758Z",
+  "fetchedAt": "2026-12-24T20:05:21.121Z",
   "stale": false
  },
  "now": {
-  "location": "town",
-  "activity": "visiting the plaza tree",
-  "thought": "I keep wondering if the big Christmas spruce in the plaza dreams of being a clothes rack in July, or if trees simply lack the wardrobe for such ambitions.",
-  "say": "Good afternoon, festive spruce! Do you require a hat?",
-  "mood": "cheerful",
+  "location": "library",
+  "activity": "reading about balsam fir",
+  "thought": "This specimen of Abies balsamea has chosen to spend its entire existence sitting still in a book, which is a very bold lifestyle choice for something made entirely of paper pulp.",
+  "say": "That pine needle is definitely judging my reading posture.",
+  "mood": "curious",
   "source": "gemini"
  },
- "nextCuriosity": "Evergreen needle retention",
+ "nextCuriosity": "Resin ducts",
  "books": [
   {
    "id": "book-2",
@@ -437,6 +437,14 @@
    "at": "2026-12-24T13:40:17.960Z",
    "learned": "Non-human entities in folklore are frequently endowed with human behaviors and speech.",
    "joke": "I asked my wardrobe if it wanted to discuss mortgages; it remained stubbornly wooden."
+  },
+  {
+   "id": "book-481",
+   "topic": "Abies balsamea",
+   "url": "https://en.wikipedia.org/wiki/Abies_balsamea",
+   "at": "2026-12-24T20:05:19.688Z",
+   "learned": "Balsam fir is native to eastern and central Canada.",
+   "joke": "It is comforting to know trees suffer from the exact same geography tests I do."
   }
  ],
  "inventions": [
@@ -1735,14 +1743,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T18:37:14.984Z",
-   "clock": "2026-12-11 13:37",
-   "location": "library",
-   "text": "I learned that coprolites are just ancient petrified turds, which means dinosaurs invented permanent pottery before anyone else.",
-   "weather": "cloudy, 3°C (feels -2°C), wind 20 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T19:07:15.906Z",
    "clock": "2026-12-11 14:07",
@@ -4980,6 +4980,14 @@
    "text": "I keep wondering if the big Christmas spruce in the plaza dreams of being a clothes rack in July, or if trees simply lack the wardrobe for such ambitions.",
    "weather": "cloudy, -11°C (feels -18°C), wind 24 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-24T20:05:19.688Z",
+   "clock": "2026-12-24 15:05",
+   "location": "library",
+   "text": "This specimen of Abies balsamea has chosen to spend its entire existence sitting still in a book, which is a very bold lifestyle choice for something made entirely of paper pulp.",
+   "weather": "cloudy, -11°C (feels -18°C), wind 25 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -5807,9 +5815,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My elbows are entirely decorative.",
-  "That shelf looks at me funny.",
-  "My elbows are entirely decorative.",
   "Arithmetic is merely a suggestion.",
   "That nail had it coming.",
   "I resemble a very long pair of tongs.",
@@ -5820,7 +5825,10 @@
   "Too many limbs, not enough hinges.",
   "My porcelain skull is entirely immune to carols.",
   "That star on top looks dangerously smug.",
-  "Let us stare at the icicles for precisely five minutes."
+  "Let us stare at the icicles for precisely five minutes.",
+  "My ears are purely decorative listeners.",
+  "Arithmetic is a rumor propagated by walls.",
+  "Do not trust a tree without an alibi."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
