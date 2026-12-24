@@ -1,69 +1,64 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T20:05:19.688Z",
- "lastDecisionAt": "2026-12-24T20:05:19.688Z",
- "ticks": 480,
+ "updatedAt": "2026-12-24T20:50:33.648Z",
+ "lastDecisionAt": "2026-12-24T20:50:33.648Z",
+ "ticks": 481,
  "name": "Noodle",
- "energy": 64,
+ "energy": 61,
  "needs": {
-  "hunger": 12,
-  "happiness": 85,
-  "curiosity": 70
+  "hunger": 18,
+  "happiness": 83,
+  "curiosity": 83
  },
  "personality": {
   "traits": {
    "bravery": 38.16,
    "tidiness": 67.35,
-   "pride": 58.6,
+   "pride": 58.64,
    "sentimentality": 73.8,
    "mischief": 46,
-   "sociability": 62.27
+   "sociability": 62.24
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 39.7,
+    "strength": 39.6,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.8,
+    "strength": 38.7,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -35.7,
+    "strength": -35.6,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 31.7,
+    "strength": 31.6,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 29.9,
+    "strength": 30.9,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -27.4,
+    "strength": -27.3,
     "kind": "home"
    },
    {
     "thing": "parting with treasures",
-    "strength": -7.5,
+    "strength": -7.4,
     "kind": "activity"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 2.8,
+    "strength": 2.7,
     "kind": "place"
-   },
-   {
-    "thing": "spinning porcelain top",
-    "strength": 2,
-    "kind": "thing"
    }
   ],
   "quirks": [
@@ -97,18 +92,18 @@
   "alerts": [],
   "summary": "cloudy, -11°C (feels -18°C), wind 24 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T20:45:17.679Z",
+  "fetchedAt": "2026-12-24T20:50:34.248Z",
   "stale": false
  },
  "now": {
   "location": "library",
-  "activity": "reading about balsam fir",
-  "thought": "This specimen of Abies balsamea has chosen to spend its entire existence sitting still in a book, which is a very bold lifestyle choice for something made entirely of paper pulp.",
-  "say": "That pine needle is definitely judging my reading posture.",
+  "activity": "reading about resin canals",
+  "thought": "I read that resin canals act as internal plumbing, which implies trees have very complicated basements they never mention.",
+  "say": "I wonder if my floorboards secrete pine-scented syrup when I stomp too hard.",
   "mood": "curious",
   "source": "gemini"
  },
- "nextCuriosity": "Resin ducts",
+ "nextCuriosity": "Cellulose",
  "books": [
   {
    "id": "book-2",
@@ -445,6 +440,14 @@
    "at": "2026-12-24T20:05:19.688Z",
    "learned": "Balsam fir is native to eastern and central Canada.",
    "joke": "It is comforting to know trees suffer from the exact same geography tests I do."
+  },
+  {
+   "id": "book-482",
+   "topic": "Resin canal",
+   "url": "https://en.wikipedia.org/wiki/Resin_canal",
+   "at": "2026-12-24T20:50:33.648Z",
+   "learned": "Resin canals are intercellular spaces surrounded by epithelial cells that secrete resin.",
+   "joke": "It is terribly polite of the tree to build its own plumbing right into the woodwork."
   }
  ],
  "inventions": [
@@ -1743,14 +1746,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T19:07:15.906Z",
-   "clock": "2026-12-11 14:07",
-   "location": "library",
-   "text": "I am locked in a silent staring contest with a 1794 French army division over a lizard skull, and my long porcelain fingers refuse to blink first.",
-   "weather": "cloudy, 3°C (feels -2°C), wind 19 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T19:37:15.089Z",
    "clock": "2026-12-11 14:37",
@@ -4988,6 +4983,14 @@
    "text": "This specimen of Abies balsamea has chosen to spend its entire existence sitting still in a book, which is a very bold lifestyle choice for something made entirely of paper pulp.",
    "weather": "cloudy, -11°C (feels -18°C), wind 25 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-24T20:50:33.648Z",
+   "clock": "2026-12-24 15:50",
+   "location": "library",
+   "text": "I read that resin canals act as internal plumbing, which implies trees have very complicated basements they never mention.",
+   "weather": "cloudy, -11°C (feels -18°C), wind 24 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -5815,9 +5818,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Arithmetic is merely a suggestion.",
-  "That nail had it coming.",
-  "I resemble a very long pair of tongs.",
   "My knees are singing an old folk song.",
   "Please do not touch my header board.",
   "Porcelain takes a polish, but not advice.",
@@ -5828,7 +5828,10 @@
   "Let us stare at the icicles for precisely five minutes.",
   "My ears are purely decorative listeners.",
   "Arithmetic is a rumor propagated by walls.",
-  "Do not trust a tree without an alibi."
+  "Do not trust a tree without an alibi.",
+  "My fingers are far too long for polite applause.",
+  "Porcelain heads do not collect lint, thankfully.",
+  "That chair looks terribly comfortable for a stack of wood."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
