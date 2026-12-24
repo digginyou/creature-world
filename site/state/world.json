@@ -1,53 +1,53 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T02:30:31.466Z",
- "lastDecisionAt": "2026-12-24T02:30:31.466Z",
- "ticks": 458,
+ "updatedAt": "2026-12-24T03:20:33.328Z",
+ "lastDecisionAt": "2026-12-24T03:20:33.328Z",
+ "ticks": 459,
  "name": "Noodle",
- "energy": 40,
+ "energy": 37,
  "needs": {
-  "hunger": 6,
-  "happiness": 70,
-  "curiosity": 39
+  "hunger": 12,
+  "happiness": 68,
+  "curiosity": 35
  },
  "personality": {
   "traits": {
    "bravery": 38,
-   "tidiness": 67,
-   "pride": 58,
+   "tidiness": 67.07,
+   "pride": 58.06,
    "sentimentality": 74,
    "mischief": 46,
-   "sociability": 62
+   "sociability": 61.97
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 42,
+    "strength": 41.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38,
+    "strength": 37.9,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -38,
+    "strength": -37.9,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 34,
+    "strength": 33.9,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 30,
+    "strength": 29.9,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -22,
+    "strength": -23.5,
     "kind": "home"
    }
   ],
@@ -64,7 +64,7 @@
   "selfConcept": "I am Noodle: deeply sentimental; everything has a story, and likes things in their places. I have learned I love making things by hand and gifts and letters from visitors. I could do without blizzards.",
   "lastRealizationTick": null,
   "realizationsSeen": [],
-  "lastSelfConceptAt": null
+  "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
   "temp": -13,
@@ -82,22 +82,18 @@
   "alerts": [],
   "summary": "cloudy, -13°C (feels -19°C), wind 18 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T03:15:18.196Z",
+  "fetchedAt": "2026-12-24T03:20:34.140Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying glass and fabric",
-  "thought": "I learned that glass is actually just melted sand that forgot it was a beach, which explains why windows always look slightly wet when it rains.",
-  "say": "Excuse me, I require transparent sand and one bolt of woven sheep fiber.",
-  "mood": "hopeful",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  }
+  "location": "home",
+  "activity": "unpacking fabric and measuring",
+  "thought": "My newly arrived bolt of fabric has declared itself the rightful governor of the sofa. I shall negotiate with the textile through the medium of quiet geometry.",
+  "say": "Cloth is simply furniture that hasn't made up its mind yet.",
+  "mood": "content",
+  "source": "gemini"
  },
- "nextCuriosity": "Glass blowing techniques",
+ "nextCuriosity": "warp and weft tension",
  "books": [
   {
    "id": "book-2",
@@ -1740,14 +1736,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T06:37:12.654Z",
-   "clock": "2026-12-11 01:37",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -4°C (feels -9°C), wind 15 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-11T07:07:15.915Z",
    "clock": "2026-12-11 02:07",
@@ -4981,6 +4969,14 @@
    "text": "I learned that glass is actually just melted sand that forgot it was a beach, which explains why windows always look slightly wet when it rains.",
    "weather": "cloudy, -11°C (feels -18°C), wind 19 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-24T03:20:33.328Z",
+   "clock": "2026-12-23 22:20",
+   "location": "home",
+   "text": "My newly arrived bolt of fabric has declared itself the rightful governor of the sofa. I shall negotiate with the textile through the medium of quiet geometry.",
+   "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and timber grain. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of wood harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -4988,12 +4984,12 @@
  "reflectedAt": "2026-12-23T04:00:18.339Z",
  "reno": {
   "stage": 3,
-  "progress": 13,
+  "progress": 16,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Measured and installed three vertical pine studs with precise verticality."
+  "note": "Fitted horizontal header boards above the doorway frame with level and square."
  },
- "wood": 13.5,
+ "wood": 12,
  "forest": {
   "slots": {
    "0": {
@@ -5536,7 +5532,7 @@
   "paint": 0,
   "string": 0,
   "plank": 0,
-  "fabric": 0
+  "fabric": 1
  },
  "ledger": [
   {
@@ -5738,20 +5734,12 @@
    "clock": "2026-12-23 21:30"
   }
  ],
- "parcel": {
-  "items": [
-   "fabric"
-  ],
-  "at": "2026-12-24T02:30:31.466Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My stitched ears heard that.",
-  "Please do not examine my joints.",
-  "I am mostly knuckles and persistence.",
   "My fingers are longer than common sense requires.",
   "Sawdust is just tree dandruff.",
   "Right angles are a polite suggestion.",
@@ -5762,7 +5750,10 @@
   "Dust is just wood that decided to leave.",
   "My fingers are simply too long for standard coins.",
   "Do you carry lint brush attachments for beetles?",
-  "I measure my worth in square centimeters of pine."
+  "I measure my worth in square centimeters of pine.",
+  "My fingers are ninety percent lint.",
+  "The tea kettle is glaring at me.",
+  "Right angles build character."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
