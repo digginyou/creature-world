@@ -6,49 +6,54 @@
  "name": "Noodle",
  "energy": 55,
  "needs": {
-  "hunger": 16,
-  "happiness": 70,
-  "curiosity": 33
+  "hunger": 22,
+  "happiness": 78,
+  "curiosity": 34
  },
  "personality": {
   "traits": {
    "bravery": 38,
    "tidiness": 67.07,
    "pride": 58.06,
-   "sentimentality": 74,
+   "sentimentality": 74.13,
    "mischief": 46,
-   "sociability": 61.97
+   "sociability": 62.18
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 41.7,
+    "strength": 41.6,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.7,
+    "strength": 40.7,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -37.7,
+    "strength": -37.6,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 33.7,
+    "strength": 33.6,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 29.7,
+    "strength": 29.6,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -23.3,
+    "strength": -23.2,
     "kind": "home"
+   },
+   {
+    "thing": "spinning porcelain top",
+    "strength": 3.9,
+    "kind": "thing"
    }
   ],
   "quirks": [
@@ -1736,14 +1741,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T08:07:15.212Z",
-   "clock": "2026-12-11 03:07",
-   "location": "home",
-   "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, -3°C (feels -9°C), wind 17 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-11T08:37:14.976Z",
    "clock": "2026-12-11 03:37",
@@ -4977,6 +4974,16 @@
    "text": "zzz... five more winters...",
    "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h",
    "source": "instinct"
+  },
+  {
+   "at": "2026-12-24T05:10:18.951Z",
+   "clock": "2026-12-24 00:10",
+   "location": "home",
+   "activity": "Reading his mail",
+   "thought": "Ryf brought a spinning porcelain top today, which immediately commenced a dizzying career as the most exciting resident of Shelf Sector Three.",
+   "text": "Ryf brought a spinning porcelain top today, which immediately commenced a dizzying career as the most exciting resident of Shelf Sector Three.",
+   "source": "mail",
+   "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -5222,10 +5229,11 @@
   {
    "name": "Ryf",
    "firstAt": "2026-12-14T07:05:16.277Z",
-   "lastAt": "2026-12-14T07:05:16.277Z",
-   "visits": 1,
+   "lastAt": "2026-12-24T05:10:18.951Z",
+   "visits": 2,
    "items": [
-    "a simple question"
+    "a simple question",
+    "spinning porcelain top"
    ]
   },
   {
@@ -5407,6 +5415,14 @@
    "reply": "Welcome back, a visitor, and thank you for your deeply lactose-based inquiry; my winter dreams are exclusively about finding a snowdrift shaped like a very tall, stubborn piece of Gouda.",
    "at": "2026-12-23T05:45:18.176Z",
    "issue": 21
+  },
+  {
+   "name": "Ryf",
+   "message": "Hello noodle I hope you enjoy this.",
+   "item": "spinning porcelain top",
+   "reply": "Welcome back, Ryf, and thank you for this spinning porcelain top; I have already inspected it from four rigorous angles and can confirm it is entirely too glamorous to be trusted near the edge of the shelf.",
+   "at": "2026-12-24T05:10:18.951Z",
+   "issue": 22
   }
  ],
  "gifts": [
@@ -5499,6 +5515,15 @@
    "from": "a visitor",
    "at": "2026-12-22T04:35:34.075Z",
    "note": "For listening to the world without the burden of having to feed it."
+  },
+  {
+   "id": "gift-22",
+   "name": "spinning porcelain top",
+   "kind": "gift",
+   "color": "#7a4f2c",
+   "from": "Ryf",
+   "at": "2026-12-24T05:10:18.951Z",
+   "note": "Spins with dangerous enthusiasm; keep away from the biscuits."
   }
  ],
  "processedMail": [
@@ -5522,7 +5547,8 @@
   18,
   19,
   20,
-  21
+  21,
+  22
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
  "coins": 0,
