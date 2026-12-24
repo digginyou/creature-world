@@ -7,8 +7,8 @@
 // and come down after Jan 2. Outside it, nothing here is built and
 // the brain says nothing about it. ?season=christmas forces it on
 // for verification; ?season=off forces it off.
-import { SHOPS, SHOP_DIM, shopLocal } from './shopData.js?v=20261224e';
-import { townLayout, MAIN_Z, ELM_Z, MARKET_Z, MARKET_STALLS, POND, CROSS, PARK } from './townLayout.js?v=20261224e';
+import { SHOPS, SHOP_DIM, shopLocal } from './shopData.js?v=20261224f';
+import { townLayout, MAIN_Z, ELM_Z, MARKET_Z, MARKET_STALLS, POND, CROSS, PARK } from './townLayout.js?v=20261224f';
 
 // {month, day} in Winnipeg time (sky.js winnipegNow, brain time)
 export function isChristmas({ month, day } = {}) {
@@ -57,6 +57,13 @@ export const LIGHT_SPANS = [
   { a: [67, 3.9, 38.5], b: [81, 3.9, 38.5], sag: 0.5 },
   { a: [67, 3.9, 49.5], b: [CHRISTMAS_TREE.x, 7.6, CHRISTMAS_TREE.z], sag: 0.4 },
   { a: [81, 3.9, 49.5], b: [CHRISTMAS_TREE.x, 7.6, CHRISTMAS_TREE.z], sag: 0.4 },
+  // over the grand library courtyard, lamp to lamp across the walkway
+  { a: [130.9, 3.3, 57], b: [137.1, 3.3, 57], sag: 0.35 },
+  { a: [130.9, 3.3, 62], b: [137.1, 3.3, 62], sag: 0.35 },
+  { a: [118.6, 3.3, 54.6], b: [130.9, 3.3, 57], sag: 0.4 },
+  { a: [149.4, 3.3, 54.6], b: [137.1, 3.3, 57], sag: 0.4 },
+  { a: [118.6, 3.3, 63.2], b: [130.9, 3.3, 62], sag: 0.35 },
+  { a: [149.4, 3.3, 63.2], b: [137.1, 3.3, 62], sag: 0.35 },
 ];
 
 // Town-wide lights (Dec 24, later the same day): string lights
@@ -80,6 +87,7 @@ export const TOWN_LIGHT_SPANS = (() => {
   for (const cx of CROSS) {
     for (const z of [18, 48, 82, 110]) {
       if (cx === 230 && z === 82) continue; // Centennial Park, no street there
+      if (cx === 134 && z === 48) continue; // library grounds, no street there
       spans.push({
         street: `Cross Street x=${cx}`,
         a: [cx - 5.9, 5.4, z], b: [cx + 5.9, 5.4, z], sag: 0.75,
@@ -119,6 +127,9 @@ export const BOW_LAMPS = (() => {
     if (i % 2 === 0) { out.push([x, ELM_Z - 5.9]); out.push([x + 3, MARKET_Z - 6.6]); }
     if (i % 2 === 1) { out.push([x + 6.5, ELM_Z + 5.9]); out.push([x + 9.5, MARKET_Z + 6.6]); }
   }
+  // the library courtyard lamps wear garland bows too
+  out.push([130.9, 57], [137.1, 57], [130.9, 62], [137.1, 62],
+    [118.6, 54.6], [149.4, 54.6], [118.6, 63.2], [149.4, 63.2]);
   return out;
 })();
 
@@ -142,8 +153,8 @@ export const WREATHS = (() => {
     out.push({ x: s.cx - s.w / 4, y: 1.45, z: front + s.face * 0.16, face: [0, s.face], r: 0.32, where: sign });
   }
   // the grand library's doors: a wreath each side of the portico
-  out.push({ x: 19.9, y: 2.1, z: 22.85, face: [0, 1], r: 0.42, where: 'Winterpeg Public Library' });
-  out.push({ x: 24.1, y: 2.1, z: 22.85, face: [0, 1], r: 0.42, where: 'Winterpeg Public Library' });
+  out.push({ x: 131.9, y: 2.1, z: 53.35, face: [0, 1], r: 0.42, where: 'Winterpeg Public Library' });
+  out.push({ x: 136.1, y: 2.1, z: 53.35, face: [0, 1], r: 0.42, where: 'Winterpeg Public Library' });
   // the cottage east wall, beside the doorway (house.js: door at
   // z -3.1..-1.4 on x~0.2, porch posts at x 1.28)
   out.push({ x: 0.34, y: 1.78, z: -3.55, face: [1, 0], r: 0.36, where: 'cottage' });

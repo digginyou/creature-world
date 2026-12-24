@@ -1,12 +1,17 @@
-// The grand library (Dec 24): Winterpeg's big public library, moved
-// into town on the old Winterpeg Books lot and built grand — two
+// The grand library (Dec 24): Winterpeg's big public library, built
+// grand in the centre of town (moved there the same day from Main
+// Street's west block — too close to Noodle's home) — two
 // storeys, loft galleries of reading nooks, a wide central staircase,
 // a big fireplace on the left as you enter, and (in season) a lit
 // Christmas tree in the centre of the hall. Noodle's little personal
 // library inside his cottage is untouched. The old standalone site
 // west of the cottage becomes a reading garden (below).
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose } from './kit.js?v=20261224e';
-import { GRAND, READING_NOOKS, BOOK_RUNS, stairY } from './grandLibraryData.js?v=20261224e';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose } from './kit.js?v=20261224f';
+import {
+  GRAND_LOCAL as GRAND, LIBRARY_OFFSET, READING_NOOKS, BOOK_RUNS, stairY,
+  COURTYARD, WALKWAY, COURTYARD_TREES, COURTYARD_LAMPS, COURTYARD_BENCHES,
+  COURTYARD_FOUNTAINS, COURTYARD_HEDGES,
+} from './grandLibraryData.js?v=20261224f';
 
 const R = rng(20261224);
 const r = (a, b) => between(a, b, R);
@@ -94,7 +99,7 @@ function tallWindow(g, anim, x, z, ry, w = 1.7, h = 4.6, y = 3.4) {
 
 export function buildGrandLibrary(scene, anim, snowables, { christmas = false } = {}) {
   const { x0, x1, z0, z1, cx, wallH: H, floorY: F, loftY: L } = GRAND;
-  const g = group(scene, [0, 0, 0]);
+  const g = group(scene, [LIBRARY_OFFSET.x, 0, LIBRARY_OFFSET.z]);
   const books = [];
   const W = x1 - x0; const D = z1 - z0;
 
@@ -120,7 +125,7 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
   for (const s of [-1, 1]) {
     const roof = box(g, W + 1.4, 0.18, roofLen, MAT.shingles,
       [cx, (H + GRAND.ridgeH) / 2 + 0.25, (z0 + z1) / 2 + s * (D / 4 + 0.3)], [s * roofAng, 0, 0]);
-    snowables.roofs.push({ pos: roof.position.clone().add(new THREE.Vector3(0, 0.14, 0)), rot: roof.rotation.clone(), size: [W + 1.2, roofLen] });
+    snowables.roofs.push({ pos: roof.position.clone().add(new THREE.Vector3(LIBRARY_OFFSET.x, 0.14, LIBRARY_OFFSET.z)), rot: roof.rotation.clone(), size: [W + 1.2, roofLen] });
   }
   box(g, W + 1.5, 0.3, 0.5, stoneTrim, [cx, GRAND.ridgeH + 0.32, (z0 + z1) / 2]);
   // gable triangles (east/west) as rotated boxes clipped by eye
@@ -134,7 +139,7 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
   }
   box(g, 8.6, 0.5, 2.6, stoneTrim, [cx, 6.15, z1 + 1.2]);
   const ped = box(g, 8.6, 0.35, 2.8, MAT.shingles, [cx, 6.85, z1 + 1.2], [0.32, 0, 0]);
-  snowables.roofs.push({ pos: ped.position.clone().add(new THREE.Vector3(0, 0.12, 0)), rot: ped.rotation.clone(), size: [8.4, 2.8] });
+  snowables.roofs.push({ pos: ped.position.clone().add(new THREE.Vector3(LIBRARY_OFFSET.x, 0.12, LIBRARY_OFFSET.z)), rot: ped.rotation.clone(), size: [8.4, 2.8] });
   box(g, 7.6, 1.1, 0.24, panel, [cx, 7.35, z1 + 0.32]);
   const sign = add(g, new THREE.PlaneGeometry(7.3, 1.02),
     new THREE.MeshStandardMaterial({ map: signTexture(), roughness: 0.6 }), [cx, 7.35, z1 + 0.46], [0, 0, 0], false);
@@ -157,55 +162,107 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
     tallWindow(g, anim, x1 + 0.22, wz, Math.PI / 2);
   }
 
-  // --- loft galleries + railings + balusters ---
-  for (const rect of [{ x0, x1, z0, z1: 8.2 }, { x0, x1: 10.7, z0: 8.2, z1: 20.2 }, { x0: 33.3, x1, z0: 8.2, z1: 20.2 }]) {
+  // --- loft galleries: the enlarged walk-around loop (deep north,
+  // wide sides, south over the doors), railings on every open edge
+  // with gaps only at the stair mouth ---
+  for (const rect of [
+    { x0, x1: 16.5, z0, z1: 9.5 }, { x0: 27.5, x1, z0, z1: 9.5 },
+    { x0: 16.5, x1: 27.5, z0, z1: 7.2 },
+    { x0, x1: 12.0, z0: 9.5, z1: 19.7 }, { x0: 32.0, x1, z0: 9.5, z1: 19.7 },
+    { x0, x1, z0: 19.7, z1 },
+  ]) {
     box(g, rect.x1 - rect.x0, 0.28, rect.z1 - rect.z0, floorWood,
       [(rect.x0 + rect.x1) / 2, L - 0.14, (rect.z0 + rect.z1) / 2]);
     box(g, rect.x1 - rect.x0, 0.16, rect.z1 - rect.z0, panel,
       [(rect.x0 + rect.x1) / 2, L - 0.36, (rect.z0 + rect.z1) / 2]);
   }
-  const rail = (rx0, rx1, rz0, rz1) => {
+  // carpet runner round the loop so the circulation reads clearly
+  for (const [rx, rz, rw, rd] of [
+    [13.5, 8.6, 11, 1.5], [30.5, 8.6, 11, 1.5], // north gallery
+    [10.9, 14.6, 1.5, 10.2], [33.1, 14.6, 1.5, 10.2], // side galleries
+    [22, 20.35, 24, 1.3], // south gallery
+  ]) box(g, rw, 0.035, rd, velvet, [rx, L + 0.02, rz]);
+  const rail = (rx0, rx1, rz0, rz1, baseY = L) => {
     const alongX = (rx1 - rx0) > (rz1 - rz0);
     const len = alongX ? rx1 - rx0 : rz1 - rz0;
     const mx = (rx0 + rx1) / 2; const mz = (rz0 + rz1) / 2;
-    if (alongX) rbox(g, len, 0.1, 0.16, MAT.darkWood, [mx, L + 1.02, mz], [0, 0, 0], 0.03);
-    else rbox(g, 0.16, 0.1, len, MAT.darkWood, [mx, L + 1.02, mz], [0, 0, 0], 0.03);
+    if (alongX) rbox(g, len, 0.1, 0.16, MAT.darkWood, [mx, baseY + 1.02, mz], [0, 0, 0], 0.03);
+    else rbox(g, 0.16, 0.1, len, MAT.darkWood, [mx, baseY + 1.02, mz], [0, 0, 0], 0.03);
     const balusters = [];
     for (let u = 0.3; u < len - 0.2; u += 0.42) {
-      balusters.push({ p: alongX ? [rx0 + u, L + 0.5, mz] : [mx, L + 0.5, rz0 + u], s: [0.07, 1.0, 0.07] });
+      balusters.push({ p: alongX ? [rx0 + u, baseY + 0.5, mz] : [mx, baseY + 0.5, rz0 + u], s: [0.07, 1.0, 0.07] });
     }
     instances(g, new THREE.BoxGeometry(1, 1, 1), panel, balusters);
   };
-  rail(10.7, 19.0, 8.05, 8.35); rail(25.0, 33.3, 8.05, 8.35);
-  rail(10.55, 10.85, 8.2, 20.2); rail(33.15, 33.45, 8.2, 20.2);
-  // gallery support columns
-  for (const [px, pz] of [[10.7, 8.2], [33.3, 8.2], [10.7, 14], [33.3, 14], [10.7, 20.2], [33.3, 20.2], [15, 8.2], [29, 8.2]]) {
+  rail(12.0, 16.5, 9.35, 9.65); rail(27.5, 32.0, 9.35, 9.65); // north edge, stair mouth open
+  rail(11.85, 12.15, 9.5, 19.7); rail(31.85, 32.15, 9.5, 19.7); // side inner edges
+  rail(12.0, 32.0, 19.55, 19.85); // south gallery north edge
+  // gallery support columns at the loop's inner corners and edges
+  for (const [px, pz] of [[12.0, 9.5], [32.0, 9.5], [12.0, 14.6], [32.0, 14.6],
+    [12.0, 19.7], [32.0, 19.7], [16.5, 9.5], [27.5, 9.5]]) {
     cyl(g, 0.17, 0.2, L - F, panel, [px, (L + F) / 2, pz], [0, 0, 0], 12);
     box(g, 0.55, 0.22, 0.55, MAT.darkWood, [px, L - 0.45, pz]);
   }
 
-  // --- the grand staircase: wide, carpeted, balustraded ---
+  // --- the grand staircase, rebuilt truly grand: a wide central
+  // flight rises to a landing, then splits into two flights up to
+  // the north gallery. Carpet runner, newel posts with ball finials,
+  // balustrades along every flight edge following its slope.
+  // (The old single flight's handrails were rotated -slope, tilting
+  // them the wrong way; slope rails here use +slope so they rise
+  // toward the north with the steps.) ---
   const { stair } = GRAND;
-  const steps = 18;
-  for (let i = 0; i < steps; i += 1) {
-    const z = stair.zBottom - ((i + 0.5) * (stair.zBottom - stair.zTop)) / steps;
-    const y = stairY(z);
-    box(g, stair.x1 - stair.x0, 0.16, (stair.zBottom - stair.zTop) / steps + 0.06,
-      floorWood, [cx, y - 0.08, z]);
-    box(g, 3.4, 0.05, (stair.zBottom - stair.zTop) / steps + 0.02,
-      velvet, [cx, y + 0.015, z]);
-  }
-  // solid stringers + handrails following the slope
-  const slope = Math.atan2(L - F, stair.zBottom - stair.zTop);
-  const railLen = Math.hypot(stair.zBottom - stair.zTop, L - F) + 0.8;
-  for (const sx of [stair.x0 + 0.12, stair.x1 - 0.12]) {
-    box(g, 0.24, 0.9, railLen, panel, [sx, (F + L) / 2 - 0.1, (stair.zTop + stair.zBottom) / 2], [-slope, 0, 0]);
-    rbox(g, 0.2, 0.12, railLen, MAT.darkWood, [sx, (F + L) / 2 + 0.95, (stair.zTop + stair.zBottom) / 2], [-slope, 0, 0], 0.04);
-    ball(g, 0.17, MAT.darkWood, [sx, F + 1.12, stair.zBottom + 0.15]);
-    cyl(g, 0.11, 0.14, 1.1, panel, [sx, F + 0.55, stair.zBottom + 0.15], [0, 0, 0], 10);
-    ball(g, 0.17, MAT.darkWood, [sx, L + 1.12, stair.zTop - 0.15]);
-    cyl(g, 0.11, 0.14, 1.1, panel, [sx, L + 0.55, stair.zTop - 0.15], [0, 0, 0], 10);
-  }
+  const flight = (f, yBottom, yTop, steps) => {
+    for (let i = 0; i < steps; i += 1) {
+      const z = f.zBottom - ((i + 0.5) * (f.zBottom - f.zTop)) / steps;
+      const y = yBottom + ((f.zBottom - z) / (f.zBottom - f.zTop)) * (yTop - yBottom);
+      box(g, f.x1 - f.x0, 0.16, (f.zBottom - f.zTop) / steps + 0.06,
+        floorWood, [(f.x0 + f.x1) / 2, y - 0.08, z]);
+      box(g, Math.min(3.2, (f.x1 - f.x0) - 0.7), 0.05, (f.zBottom - f.zTop) / steps + 0.02,
+        velvet, [(f.x0 + f.x1) / 2, y + 0.015, z]);
+    }
+    // solid stringers + handrails + balusters along both edges
+    const slope = Math.atan2(yTop - yBottom, f.zBottom - f.zTop);
+    const railLen = Math.hypot(f.zBottom - f.zTop, yTop - yBottom) + 0.7;
+    const balusters = [];
+    for (const sx of [f.x0 + 0.12, f.x1 - 0.12]) {
+      box(g, 0.24, 0.85, railLen, panel,
+        [sx, (yBottom + yTop) / 2 - 0.12, (f.zTop + f.zBottom) / 2], [slope, 0, 0]);
+      rbox(g, 0.2, 0.12, railLen, MAT.darkWood,
+        [sx, (yBottom + yTop) / 2 + 0.95, (f.zTop + f.zBottom) / 2], [slope, 0, 0], 0.04);
+      for (let u = 0.25; u < 1; u += 0.09) {
+        const z = f.zBottom - u * (f.zBottom - f.zTop);
+        const y = yBottom + u * (yTop - yBottom);
+        balusters.push({ p: [sx, y + 0.48, z], s: [0.07, 0.95, 0.07] });
+      }
+    }
+    instances(g, new THREE.BoxGeometry(1, 1, 1), panel, balusters);
+  };
+  const newel = (x, y, z) => {
+    cyl(g, 0.13, 0.17, 1.15, panel, [x, y + 0.57, z], [0, 0, 0], 12);
+    box(g, 0.4, 0.18, 0.4, MAT.darkWood, [x, y + 0.09, z]);
+    ball(g, 0.19, MAT.darkWood, [x, y + 1.28, z]);
+  };
+  flight(stair.lower, F, stair.landing.y, 11);
+  // landing platform with carpet, rails on its south/side edges
+  box(g, stair.landing.x1 - stair.landing.x0, 0.3, stair.landing.z1 - stair.landing.z0,
+    floorWood, [cx, stair.landing.y - 0.15, (stair.landing.z0 + stair.landing.z1) / 2]);
+  box(g, stair.landing.x1 - stair.landing.x0 - 0.6, 0.04, stair.landing.z1 - stair.landing.z0 - 0.3,
+    velvet, [cx, stair.landing.y + 0.02, (stair.landing.z0 + stair.landing.z1) / 2]);
+  rail(16.5, 19.5, 11.25, 11.55, stair.landing.y);
+  rail(24.5, 27.5, 11.25, 11.55, stair.landing.y);
+  rail(16.35, 16.65, 10.0, 11.4, stair.landing.y);
+  rail(27.35, 27.65, 10.0, 11.4, stair.landing.y);
+  flight(stair.upperW, stair.landing.y, L, 13);
+  flight(stair.upperE, stair.landing.y, L, 13);
+  // newel posts: foot of the central flight, landing corners, tops
+  newel(stair.lower.x0 + 0.12, F, stair.lower.zBottom + 0.18);
+  newel(stair.lower.x1 - 0.12, F, stair.lower.zBottom + 0.18);
+  newel(16.62, stair.landing.y, 11.4); newel(27.38, stair.landing.y, 11.4);
+  newel(stair.upperW.x0 + 0.12, L, stair.upperW.zTop - 0.15);
+  newel(stair.upperW.x1 - 0.12, L, stair.upperW.zTop - 0.15);
+  newel(stair.upperE.x0 + 0.12, L, stair.upperE.zTop - 0.15);
+  newel(stair.upperE.x1 - 0.12, L, stair.upperE.zTop - 0.15);
 
   // --- shelves everywhere (BOOK_RUNS) ---
   const runAt = {
@@ -213,8 +270,9 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
     'west-ground': [8.0, 14.1, F, false], 'east-ground': [36.0, 14.1, F, false],
     'front-west': [13.1, 22.0, F, true], 'front-east': [30.9, 22.0, F, true],
     'stacks-a': [11.5, 13.6, F, false], 'stacks-b': [32.5, 13.6, F, false],
-    'north-loft-west': [13.15, 6.0, L, true], 'north-loft-east': [30.85, 6.0, L, true],
-    'west-loft': [8.0, 14.4, L, false], 'east-loft': [36.0, 14.4, L, false],
+    'north-loft-west': [13.65, 6.0, L, true], 'north-loft-east': [30.35, 6.0, L, true],
+    'west-loft': [8.0, 14.95, L, false], 'east-loft': [36.0, 14.95, L, false],
+    'south-loft-west': [13.1, 22.0, L, true], 'south-loft-east': [30.9, 22.0, L, true],
   };
   for (const run of BOOK_RUNS) {
     const [sx, sz, sy, alongX] = runAt[run.id];
@@ -290,11 +348,12 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
   }
 
   // --- reading nooks upstairs: alcoves between shelf dividers,
-  // each with armchair or window seat, lamp, side table ---
+  // each with armchair or window seat and a bracket lamp (no tables) ---
   for (const nook of READING_NOOKS) {
-    const north = nook.z < 8.2;
-    const ry = north ? 0 : (nook.x < cx ? Math.PI / 2 : -Math.PI / 2);
-    const n = group(g, [nook.x, L, nook.z], ry);
+    const lz = nook.z - LIBRARY_OFFSET.z;
+    const lx = nook.x - LIBRARY_OFFSET.x;
+    const ry = lz < 9.5 ? 0 : lz > 19.7 ? Math.PI : (lx < cx ? Math.PI / 2 : -Math.PI / 2);
+    const n = group(g, [nook.x - LIBRARY_OFFSET.x, L, nook.z - LIBRARY_OFFSET.z], ry);
     // alcove cheeks: shelf dividers either side, architrave above;
     // divider spines are one instanced mesh per nook
     const dividerBooks = [];
@@ -323,11 +382,11 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
     } else {
       armchair(n, 0, 0, -0.55, 0, R() < 0.5 ? velvet : leather);
     }
-    // side table + lamp + a book waiting
-    cyl(n, 0.34, 0.3, 0.06, MAT.darkWood, [0.95, 0.62, -0.5], [0, 0, 0], 14);
-    cyl(n, 0.05, 0.07, 0.6, panel, [0.95, 0.31, -0.5], [0, 0, 0], 10);
-    tableLamp(n, anim, 0.95, 0.65, -0.5);
-    box(n, 0.34, 0.05, 0.26, std(choose(BOOK_COLOURS, R), { rough: 0.8 }), [0.82, 0.68, -0.28], [0, 0.4, 0]);
+    // no tables upstairs: the lamp sits on a shelf bracket in the
+    // divider, a book waits on the seat
+    box(n, 0.5, 0.07, 0.5, MAT.darkWood, [1.08, 0.98, -0.5]);
+    tableLamp(n, anim, 1.08, 1.02, -0.5);
+    box(n, 0.34, 0.05, 0.26, std(choose(BOOK_COLOURS, R), { rough: 0.8 }), [0.35, 0.72, -0.35], [0, 0.4, 0]);
     cyl(n, 0.95, 0.95, 0.04, velvet, [0, 0.03, -0.2], [0, 0, 0], 20); // nook rug
   }
 
@@ -402,6 +461,128 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
   let meshes = 0;
   g.traverse((o) => { if (o.isMesh) meshes += 1; });
   return { group: g, books: books.length, meshes, tree: treeStats, bookMesh };
+}
+
+
+// The library courtyard (Dec 24, centre-of-town move): a big paved
+// court in front of the portico, a walkway from Elm Avenue's
+// sidewalk to the doors, rows of smaller ornamental trees, low
+// hedges, benches, lamps and twin fountains flanking the walkway.
+// In season the trees carry lights and string lights cross the court
+// (christmasData spans); garland bows hang on the courtyard lamps.
+export function buildLibraryCourtyard(scene, anim, snowables, { christmas = false } = {}) {
+  const g = group(scene, [0, 0, 0]);
+  const cx = (COURTYARD.x0 + COURTYARD.x1) / 2;
+  const cz = (COURTYARD.z0 + COURTYARD.z1) / 2;
+  const cw = COURTYARD.x1 - COURTYARD.x0;
+  const cd = COURTYARD.z1 - COURTYARD.z0;
+  // paved court, snow-dusted; the walkway lighter and bordered
+  box(g, cw, 0.09, cd, std(0xa89c86, { map: TEX.stone, rough: 0.95 }), [cx, 0.045, cz]);
+  box(g, WALKWAY.x1 - WALKWAY.x0, 0.12, WALKWAY.z1 - WALKWAY.z0,
+    std(0xc4b89c, { map: TEX.stone, rough: 0.9 }), [cx, 0.06, cz]);
+  for (const s of [-1, 1]) {
+    box(g, 0.22, 0.16, cd, MAT.stone, [cx + s * ((WALKWAY.x1 - WALKWAY.x0) / 2 + 0.11), 0.08, cz]);
+  }
+  for (let z = COURTYARD.z0 + 0.8; z < COURTYARD.z1; z += 1.6) {
+    box(g, WALKWAY.x1 - WALKWAY.x0 - 0.3, 0.025, 0.09, MAT.stone, [cx, 0.125, z]);
+  }
+  // snow dusting patches off the walkway
+  const dust = [];
+  for (let i = 0; i < 26; i += 1) {
+    const x = r(COURTYARD.x0 + 1, COURTYARD.x1 - 1);
+    if (Math.abs(x - cx) < 2.8) continue;
+    dust.push({ p: [x, 0.1, r(COURTYARD.z0 + 0.7, COURTYARD.z1 - 0.7)], s: [r(1.2, 2.6), 0.035, r(0.8, 1.8)] });
+  }
+  instances(g, new THREE.BoxGeometry(1, 1, 1), std(0xe8eef2, { rough: 0.92 }), dust, { shadow: false });
+  // planting beds along the facade and round the tree rows
+  for (const [bx0, bx1] of [[118.5, 130.5], [137.5, 149.5]]) {
+    box(g, bx1 - bx0, 0.3, 1.1, MAT.soil, [(bx0 + bx1) / 2, 0.15, 54.35]);
+  }
+  // hedges with snow resting on top
+  const hedgeMat = std(0x2f5a3c, { map: TEX.weave, rough: 0.95 });
+  for (const h of COURTYARD_HEDGES) {
+    const hw = h.x1 - h.x0; const hd = h.z1 - h.z0;
+    rbox(g, hw, 0.72, hd, hedgeMat, [(h.x0 + h.x1) / 2, 0.42, (h.z0 + h.z1) / 2], [0, 0, 0], 0.12);
+    const cap = box(g, hw, 0.09, hd, std(0xe8eef2, { rough: 0.9 }),
+      [(h.x0 + h.x1) / 2, 0.82, (h.z0 + h.z1) / 2]);
+    snowables.caps.push(cap);
+  }
+  // smaller ornamental trees, snow-capped; lit in season
+  const greens = [0x2f5a3c, 0x35684a, 0x2a4f36];
+  const bulbs = [];
+  const ornaments = [];
+  for (const [i, t] of COURTYARD_TREES.entries()) {
+    const tree = group(g, [t.x, 0, t.z]);
+    cyl(tree, 0.09, 0.13, 1.15, MAT.bark, [0, 0.57, 0], [0, 0, 0], 8);
+    cyl(tree, 0.62, 0.72, 0.18, MAT.soil, [0, 0.09, 0], [0, 0, 0], 14);
+    for (let tier = 0; tier < 3; tier += 1) {
+      const rad = t.r * (1.25 - tier * 0.34);
+      const y = 1.25 + tier * 0.72 * t.s + 0.35;
+      add(tree, new THREE.ConeGeometry(rad, 1.25, 12),
+        std(greens[(i + tier) % 3], { map: TEX.weave, rough: 0.95 }), [0, y, 0]);
+      const cap = add(tree, new THREE.ConeGeometry(rad * 0.8, 0.42, 12),
+        std(0xe8eef2, { rough: 0.9 }), [0, y + 0.34, 0]);
+      cap.castShadow = false;
+      snowables.caps.push(cap);
+    }
+    if (christmas) {
+      for (let k = 0; k < 22; k += 1) {
+        const f = R();
+        const a = R() * Math.PI * 2;
+        const rad = t.r * (1.2 - f * 0.75);
+        const item = { p: [t.x + Math.cos(a) * rad, 1.15 + f * 2.0, t.z + Math.sin(a) * rad], s: r(0.06, 0.1) };
+        if (k % 2) bulbs.push({ ...item, c: choose([0xffc070, 0xff8a6a, 0xffe9a8], R) });
+        else ornaments.push({ ...item, c: choose([0xb83a3a, 0xc9a15a, 0x35506a], R) });
+      }
+    }
+  }
+  if (christmas) {
+    instances(g, new THREE.SphereGeometry(0.5, 8, 6),
+      std(0xffffff, { rough: 0.35, metal: 0.4 }), ornaments, { shadow: false });
+    const bulbMesh = instances(g, new THREE.SphereGeometry(0.5, 8, 6),
+      std(0x000000, { emissive: 0xffffff, emissiveIntensity: 0.45, rough: 0.4 }), bulbs, { shadow: false });
+    (anim.bulbs ??= []).push(bulbMesh.material);
+  }
+  // benches facing the walkway and fountains
+  for (const b of COURTYARD_BENCHES) {
+    const bench = group(g, [b.x, 0, b.z], b.ry);
+    rbox(bench, 2.1, 0.12, 0.55, MAT.darkWood, [0, 0.48, 0], [0, 0, 0], 0.03);
+    rbox(bench, 2.1, 0.52, 0.1, MAT.darkWood, [0, 0.86, -0.28], [-0.15, 0, 0], 0.03);
+    for (const s of [-0.9, 0.9]) box(bench, 0.12, 0.48, 0.5, MAT.iron, [s, 0.24, 0]);
+    const cap = box(bench, 2.15, 0.07, 0.58, std(0xe8eef2, { rough: 0.9 }), [0, 0.58, 0]);
+    snowables.caps.push(cap);
+  }
+  // twin fountains, iced over in winter
+  for (const f of COURTYARD_FOUNTAINS) {
+    const fg = group(g, [f.x, 0, f.z]);
+    cyl(fg, f.r, f.r + 0.12, 0.62, MAT.stone, [0, 0.31, 0], [0, 0, 0], 20);
+    cyl(fg, f.r - 0.14, f.r - 0.14, 0.08, std(0xbcd4de, { rough: 0.25 }), [0, 0.6, 0], [0, 0, 0], 20);
+    cyl(fg, 0.16, 0.24, 0.85, MAT.stone, [0, 0.95, 0], [0, 0, 0], 12);
+    cyl(fg, 0.52, 0.34, 0.2, MAT.stone, [0, 1.42, 0], [0, 0, 0], 16);
+    ball(fg, 0.17, MAT.stone, [0, 1.66, 0]);
+    const rim = add(fg, new THREE.TorusGeometry(f.r - 0.02, 0.07, 8, 24),
+      std(0xe8eef2, { rough: 0.9 }), [0, 0.64, 0], [Math.PI / 2, 0, 0]);
+    rim.castShadow = false;
+    snowables.caps.push(rim);
+  }
+  // lamps along the walkway and at the corners, warm after dark
+  for (const [i, [lx, lz]] of COURTYARD_LAMPS.entries()) {
+    cyl(g, 0.055, 0.085, 3.0, MAT.iron, [lx, 1.5, lz], [0, 0, 0], 10);
+    cyl(g, 0.3, 0.2, 0.22, MAT.iron, [lx, 3.28, lz], [0, 0, 0], 10);
+    const globe = ball(g, 0.21,
+      std(0xf3e3bd, { emissive: 0xffc070, emissiveIntensity: 0.55, rough: 0.4 }), [lx, 3.05, lz]);
+    anim.panes.push(globe.material);
+    glow(g, 1.5, [lx, 3.05, lz], 0xffc070, 0.4);
+    if (i < 4) { // real light only along the walkway
+      const light = new THREE.PointLight(0xffc98a, 9, 11, 1.7);
+      light.position.set(lx, 3.05, lz);
+      g.add(light);
+      anim.lamps.push({ light, base: 9 });
+    }
+  }
+  let meshes = 0;
+  g.traverse((o) => { if (o.isMesh) meshes += 1; });
+  return { group: g, meshes, trees: COURTYARD_TREES.length };
 }
 
 // The old standalone library site west of the cottage, now a reading

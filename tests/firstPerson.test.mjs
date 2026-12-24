@@ -91,7 +91,7 @@ test('every ?view= teleport lands clear of blockers, facing its place', () => {
 
 test('zones follow the visitor for lighting mood', () => {
   assert.equal(zoneAt(-7, -4), 'home');
-  assert.equal(zoneAt(22, 14), 'library'); // the grand library in town (Dec 24)
+  assert.equal(zoneAt(134, 44.5), 'library'); // the grand library, centre of town (Dec 24)
   assert.equal(zoneAt(-4, 24), 'park'); // the old clearing is a meadow garden now
   assert.equal(zoneAt(194, 19.6), 'shops'); // inside Timber & Tack
   assert.equal(zoneAt(96, 86), 'shops'); // inside Seed & Soil

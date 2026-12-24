@@ -22,8 +22,8 @@
 // rect grows from 118x54 to 254x108: 4.3x the footprint, ~3.7x the
 // buildings.
 
-import { SHOPS, SHOP_DIM } from './shopData.js?v=20261224e';
-import { LIBRARY_LOT, onLibraryLot } from './grandLibraryData.js?v=20261224e';
+import { SHOPS, SHOP_DIM } from './shopData.js?v=20261224f';
+import { LIBRARY_LOT, onLibraryLot } from './grandLibraryData.js?v=20261224f';
 
 function rng(seed = 1) {
   let s = seed >>> 0;
@@ -84,7 +84,11 @@ export function roadRects() {
     { x0: TOWN_X0, x1: TOWN_X1, z0: MAIN_Z - MAIN_HALF, z1: MAIN_Z + MAIN_HALF },
     { x0: 14, x1: 256, z0: ELM_Z - ELM_HALF, z1: ELM_Z + ELM_HALF },
     { x0: 14, x1: 256, z0: MARKET_Z - MARKET_HALF, z1: MARKET_Z + MARKET_HALF },
-    ...CROSS.filter((cx) => cx !== 230).map((cx) => ({ x0: cx - CROSS_HALF, x1: cx + CROSS_HALF, z0: 12, z1: 110 })),
+    ...CROSS.filter((cx) => cx !== 230 && cx !== 134).map((cx) => ({ x0: cx - CROSS_HALF, x1: cx + CROSS_HALF, z0: 12, z1: 110 })),
+    // the x=134 cross street gives way to the grand library and its
+    // courtyard between Main Street and Elm Avenue (centre of town)
+    { x0: 134 - CROSS_HALF, x1: 134 + CROSS_HALF, z0: 12, z1: MAIN_Z + MAIN_HALF },
+    { x0: 134 - CROSS_HALF, x1: 134 + CROSS_HALF, z0: ELM_Z - ELM_HALF, z1: 110 },
     // the x=230 cross street gives way to Centennial Park between
     // Elm Avenue and Market Street
     { x0: 230 - CROSS_HALF, x1: 230 + CROSS_HALF, z0: 12, z1: ELM_Z + ELM_HALF },
@@ -104,6 +108,7 @@ export function streetRects() {
     { x0: -5, x1: 12, z0: 22.6, z1: 25.8 }, // connector, east along the shops apron
     { x0: 9, x1: 18, z0: 23.5, z1: 32 }, // connector curving south to Main
     { x0: 63, x1: 85, z0: 36, z1: 53 }, // plaza paving
+    { x0: 116.5, x1: 151.5, z0: 34.8, z1: 64.4 }, // grand library + courtyard, centre of town
     { ...PARK }, // Centennial Park: green, paths and pond, no wild trees
   ];
 }
@@ -271,10 +276,11 @@ export function townLayout() {
   // between any two buildings anywhere in town.
   const kept = [];
   for (const s of specs) {
-    // the grand library's lot (Dec 24) is reserved: the old
-    // Winterpeg Books named place and every generic row give way.
-    // Filtering here, after generation, keeps the seeded stream —
+    // the grand library's centre-of-town lot (Dec 24) is reserved;
+    // filtering here, after generation, keeps the seeded stream —
     // and every other building in the old core — exactly as it was.
+    // (Its first west-block lot is a town row again: Winterpeg
+    // Books and the north-side houses stand there once more.)
     if (onLibraryLot(s.cx, s.cz, s.w, s.d)) continue;
     const clash = kept.some((k) => Math.abs(s.cx - k.cx) < (s.w + k.w) / 2 + 0.55
       && Math.abs(s.cz - k.cz) < (s.d + k.d) / 2 + 0.55);
@@ -314,7 +320,7 @@ function newDistricts(existing) {
     return s;
   };
   const place = (s) => {
-    const clash = onShopLot(s.cx, s.cz, s.w, s.d)
+    const clash = onShopLot(s.cx, s.cz, s.w, s.d) || onLibraryLot(s.cx, s.cz, s.w, s.d)
       || [...existing, ...out].some((k) => Math.abs(s.cx - k.cx) < (s.w + k.w) / 2 + 0.55
       && Math.abs(s.cz - k.cz) < (s.d + k.d) / 2 + 0.55);
     if (!clash) out.push(dress(s));
@@ -431,7 +437,7 @@ export function townTrees() {
   const spots = [[44, 24.2], [56, 24.2], [48, 35.6], [94, 35.8],
     [142, 24.2], [170, 35.8], [194, 24.2], [218, 35.8], [220, 24.2],
     [52, 90.4], [74, 101.6], [121, 101.6], [223, 74.8], [212.5, 81],
-    [194, 24.2], [98, 90.4], [150, 73.2]]; // the three shops' fronts
+    [194, 24.2], [98, 90.4], [150, 73.2], [134, 63]]; // shops' fronts + library walkway
   const clear = (x, z, rad) => {
     for (const road of roadRects()) {
       const dx = Math.max(road.x0 - x, 0, x - road.x1);
@@ -525,7 +531,7 @@ export const SIGNPOSTS = [
     blades: [
       { text: 'Home & Meadow', dir: [-1, -0.25] },
       { text: 'Main Street', dir: [1, 0] },
-      { text: 'Public Library', dir: [1, -0.35] },
+      { text: 'Public Library', dir: [1, 0.3] }, // centre of town, off Elm Avenue
       { text: 'Hotel Winterpeg', dir: [1, 0.3] },
     ],
   },
@@ -544,7 +550,7 @@ export const SIGNPOSTS = [
       { text: 'Fountain', dir: [0.85, 0.65] },
       { text: 'Clock Tower', dir: [1, 0.12] },
       { text: 'Main Street', dir: [0.1, -1] },
-      { text: 'Prairie Flowers', dir: [0.45, -0.9] },
+      { text: 'Public Library', dir: [1, 0.3] },
     ],
   },
   {
@@ -561,7 +567,7 @@ export const SIGNPOSTS = [
     blades: [
       { text: 'Willow Diner', dir: [1, -0.35] },
       { text: 'North Star Grocery', dir: [1, 0.1] },
-      { text: 'Market Street', dir: [0.35, 1] },
+      { text: 'Public Library', dir: [0.35, 1] },
       { text: 'Plaza & Fountain', dir: [-1, 0.3] },
     ],
   },
@@ -595,7 +601,7 @@ export const SIGNPOSTS = [
   {
     x: 129.5, z: 63.1, // Elm Avenue, where the south town begins
     blades: [
-      { text: 'Market Street', dir: [0.2, 1] },
+      { text: 'Public Library', dir: [0.15, -1] },
       { text: 'Willow Diner', dir: [0.5, -1] },
       { text: 'Ink & Paper', dir: [1, 0.35] },
       { text: 'Plaza & Fountain', dir: [-0.85, -0.6] },
@@ -611,7 +617,7 @@ export function townBlockers() {
     z0: s.cz - s.d / 2 - 0.12, z1: s.cz + s.d / 2 + 0.12,
   }));
   boxes.push({ x0: 81.8, x1: 86.2, y0: 0, y1: 17.4, z0: 36.8, z1: 41.2 }); // clock tower
-  boxes.push({ x0: 117, x1: 123, y0: 0, y1: 12.3, z0: 47, z1: 53 }); // water tower
+  boxes.push({ x0: 153, x1: 159, y0: 0, y1: 12.3, z0: 41, z1: 47 }); // water tower
   boxes.push({ x0: 71.4, x1: 76.6, y0: 0, y1: 2.0, z0: 41.4, z1: 46.6 }); // fountain
   for (const t of townTrees()) {
     boxes.push({ x0: t.x - 1.15 * t.s, x1: t.x + 1.15 * t.s, y0: 1.9 * t.s, y1: 5.6 * t.s, z0: t.z - 1.15 * t.s, z1: t.z + 1.15 * t.s }); // canopy

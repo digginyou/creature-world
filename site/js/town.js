@@ -5,13 +5,13 @@
 // A whole town for about twenty draw calls.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng, canvasTexture } from './kit.js?v=20261224e';
+import { rng, canvasTexture } from './kit.js?v=20261224f';
 import {
   townLayout, townTrees, SIGNPOSTS, MAIN_Z, ELM_Z, MARKET_Z, CROSS,
   TOWN_X0, TOWN_X1, MAIN_HALF, CROSS_HALF, ELM_HALF, MARKET_HALF,
   PARK, POND, LOOKOUT, MARKET_STALLS, yardFence,
-} from './townLayout.js?v=20261224e';
-import { snowCover, capsVisible } from './snowCover.js?v=20261224e';
+} from './townLayout.js?v=20261224f';
+import { snowCover, capsVisible } from './snowCover.js?v=20261224f';
 
 // layout comes from townLayout.js (shared with the camera's blockers);
 // this stream only picks colours, windows and other dressing
@@ -306,6 +306,11 @@ export function buildTown(scene, anim) {
       // the x=230 street stops at Centennial Park and resumes south of it
       box(roads, CROSS_HALF * 2, 0.05, 59.6, 0x3d4249, cx, 0.03, 41.8);
       box(roads, CROSS_HALF * 2, 0.05, 18.2, 0x3d4249, cx, 0.03, 100.9);
+    } else if (cx === 134) {
+      // the x=134 street gives way to the grand library and its
+      // courtyard between Main Street and Elm Avenue
+      box(roads, CROSS_HALF * 2, 0.05, 22.2, 0x3d4249, cx, 0.03, 23.1);
+      box(roads, CROSS_HALF * 2, 0.05, 45.6, 0x3d4249, cx, 0.03, 87.2);
     } else {
       box(roads, CROSS_HALF * 2, 0.05, 98, 0x3d4249, cx, 0.03, 61);
     }
@@ -319,7 +324,7 @@ export function buildTown(scene, anim) {
   box(roads, 242, 0.07, 3.0, 0x9aa0a3, 135, 0.04, MARKET_Z - 6.0);
   box(roads, 242, 0.07, 3.0, 0x9aa0a3, 135, 0.04, MARKET_Z + 6.0);
   for (const cx of CROSS) {
-    const segs = cx === 230 ? [[41.8, 59.6], [100.9, 18.2]] : [[61, 98]];
+    const segs = cx === 230 ? [[41.8, 59.6], [100.9, 18.2]] : cx === 134 ? [[23.1, 22.2], [87.2, 45.6]] : [[61, 98]];
     for (const [cz, len] of segs) {
       box(roads, 2.4, 0.07, len, 0x969ca0, cx - 4.8, 0.04, cz);
       box(roads, 2.4, 0.07, len, 0x969ca0, cx + 4.8, 0.04, cz);
@@ -335,6 +340,9 @@ export function buildTown(scene, anim) {
   for (const cx of CROSS) {
     for (const [streetZ, off, len] of [[MAIN_Z, 6.4, 7.4], [ELM_Z, 5.6, 5.8], [MARKET_Z, 6.2, 7.0]]) {
       for (let i = -2; i <= 2; i += 1) box(roads, 0.55, 0.06, len, 0xe8e2cc, cx + i * 1.05, 0.055, streetZ - off);
+      // no crosswalk into the library's back wall south of Main at x=134;
+      // the Elm Avenue crossing feeds the courtyard walkway instead
+      if (cx === 134 && streetZ === MAIN_Z) continue;
       for (let i = -2; i <= 2; i += 1) box(roads, 0.55, 0.06, len, 0xe8e2cc, cx + i * 1.05, 0.055, streetZ + off);
     }
   }
@@ -486,9 +494,10 @@ export function buildTown(scene, anim) {
     scene.add(clockMesh);
   }
 
-  // --- water tower at the east end ---
+  // --- water tower, east of the library (moved Dec 24: its old
+  // (120,50) lot is inside the centre-of-town library now) ---
   {
-    const wx = 120; const wz = 50;
+    const wx = 156; const wz = 44;
     for (const [lx, lz] of [[-1.6, -1.6], [1.6, -1.6], [-1.6, 1.6], [1.6, 1.6]]) {
       cyl(solid, 0.14, 0.14, 7.5, 0x6a6f76, wx + lx * 0.8, 3.75, wz + lz * 0.8, 6, 0, lz * 0.06, -lx * 0.06);
     }

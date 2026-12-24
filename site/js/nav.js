@@ -1,5 +1,5 @@
 // Where he goes and how he walks there, indoors and out.
-import { shopSpotPos, shopSpotFace, shopDoor } from './shopData.js?v=20261224e';
+import { shopSpotPos, shopSpotFace, shopDoor } from './shopData.js?v=20261224f';
 
 // inside a shop: browse mid-room facing the back shelves, counter
 // facing the till. The node is the door, so routes walk him in
@@ -24,18 +24,19 @@ export const SPOTS = {
   homeShelf: { pos: [-7.8, 0, -6.0], face: Math.PI - 0.3, node: 'bedside', pose: 'browse', group: 'home', view: 'shelves' },
   // at the renovation sawhorse in the bedroom front, facing the timber
   renoStand: { pos: [-6.85, 0, -0.05], face: Math.PI, node: 'bedside', pose: 'tinker', group: 'home', view: 'home' },
-  // the grand library in Winterpeg (Dec 24): reading tables, stacks,
+  // the grand library in the centre of Winterpeg (Dec 24): reading tables, stacks,
   // fireside (left as you enter), the centre tree, and upstairs
   // reading nooks in the loft galleries. His little personal library
   // at home is homeShelf/homeTable, untouched.
-  library: { pos: [28.5, 0.72, 14.85], face: Math.PI, node: 'libHall', pose: 'read', seated: true, group: 'library', view: 'library' },
-  libTable: { pos: [15.5, 0.72, 18.35], face: Math.PI, node: 'libHallW', pose: 'read', seated: true, group: 'library', view: 'library' },
-  libShelf: { pos: [12.7, 0.22, 13.6], face: -Math.PI / 2, node: 'libStacks', pose: 'browse', group: 'library', view: 'library' },
-  libFire: { pos: [12.6, 0.72, 14.5], face: -Math.PI / 2, node: 'libFireN', pose: 'think', seated: true, group: 'library', view: 'library' },
-  libTree: { pos: [22, 0.22, 18.7], face: Math.PI, node: 'libTreeN', pose: 'look', group: 'library', view: 'library' },
-  libNook: { pos: [15.2, 4.32, 6.9], face: 0.25, node: 'libLoftN', pose: 'read', seated: true, group: 'library', view: 'library' },
-  libNookW: { pos: [9.1, 4.32, 15.2], face: Math.PI / 2, node: 'libLoftW', pose: 'read', seated: true, group: 'library', view: 'library' },
-  libWindow: { pos: [34.9, 4.32, 15.2], face: -Math.PI / 2, node: 'libLoftE', pose: 'look', seated: true, group: 'library', view: 'library' },
+  library: { pos: [140.5, 0.72, 45.35], face: Math.PI, node: 'libHall', pose: 'read', seated: true, group: 'library', view: 'library' },
+  libTable: { pos: [127.5, 0.72, 48.85], face: Math.PI, node: 'libHallW', pose: 'read', seated: true, group: 'library', view: 'library' },
+  libShelf: { pos: [124.7, 0.22, 44.1], face: -Math.PI / 2, node: 'libStacks', pose: 'browse', group: 'library', view: 'library' },
+  libFire: { pos: [124.6, 0.72, 45.0], face: -Math.PI / 2, node: 'libFireN', pose: 'think', seated: true, group: 'library', view: 'library' },
+  libTree: { pos: [134, 0.22, 49.7], face: Math.PI, node: 'libTreeN', pose: 'look', group: 'library', view: 'library' },
+  libNook: { pos: [126.8, 4.32, 37.4], face: 0.25, node: 'libLoftN', pose: 'read', seated: true, group: 'library', view: 'library' },
+  libNookW: { pos: [121.3, 4.32, 44.4], face: Math.PI / 2, node: 'libLoftW', pose: 'read', seated: true, group: 'library', view: 'library' },
+  libWindow: { pos: [146.7, 4.32, 44.4], face: -Math.PI / 2, node: 'libLoftE', pose: 'look', seated: true, group: 'library', view: 'library' },
+  libNookS: { pos: [134, 4.32, 51.6], face: Math.PI, node: 'libLoftS', pose: 'read', seated: true, group: 'library', view: 'library' },
   workbench: { pos: [-2.2, 0.52, -5.38], face: Math.PI + 0.62, node: 'benchFloor', pose: 'tinker', seated: true, group: 'workbench' },
   benchPace: { pos: [-3.4, 0, -3.1], face: 2.9, node: 'benchFloor', pose: 'think', group: 'workbench' },
   garden: { pos: [6.6, -0.02, -4.25], face: 0.12, node: 'gardenBack', pose: 'garden', group: 'garden' },
@@ -114,13 +115,17 @@ export const NODES = {
   schoolN: [52, 90.4], hallN: [74, 101.6], arenaN: [121, 101.6],
   parkGate2: [212.5, 81], pondN: [223, 74.8], lookoutN: [238.8, 108],
   wA: [2.4, 2.6], wB: [-1, 5.0], wC: [-8, 4.8], wD: [-16, 4.7], wE: [-24, 3.8], readingGarden: [-29.0, 1.8],
-  // grand library: door, hall, fireside, stacks, the grand stair
+  // grand library, centre of town: courtyard walkway from Elm Avenue,
+  // door, hall, fireside, stacks, the grand stair
   // (nodes carry their height up the ramp) and the loft nooks
-  libDoorOut: [22, 24.9], libDoorIn: [22, 21.0], libHall: [24.6, 18.9], libTreeN: [22, 18.7],
-  libHallW: [15.5, 19.2], libStacks: [12.7, 13.6], libFireN: [14.0, 14.5],
-  libStairBottom: [22, 12.6], libStairMid: [22, 9.25, 2.02], libStairTop: [22, 7.3, 3.82],
-  libLoftN: [15.2, 7.7, 3.82], libLoftNW: [9.7, 7.7, 3.82], libLoftW: [9.7, 15.2, 3.82],
-  libLoftNE: [34.3, 7.7, 3.82], libLoftE: [34.3, 15.2, 3.82],
+  libWalk: [134, 63.6], libDoorOut: [134, 56.4], libDoorIn: [134, 51.5], libHall: [136.6, 49.4], libTreeN: [134, 49.7],
+  libHallW: [127.5, 49.7], libStacks: [124.7, 44.1], libFireN: [126.0, 45.0],
+  libStairBottom: [134, 44.6], libStairMid: [134, 41.2, 1.95],
+  libStairTop: [130.25, 38.1, 3.82], libStairTopE: [137.75, 38.1, 3.82],
+  libTopStripW: [130.25, 37.45, 3.82], libTopStripE: [137.75, 37.45, 3.82],
+  libLoftN: [126.8, 39.4, 3.82], libLoftNW: [122.9, 39.6, 3.82], libLoftW: [122.9, 45.1, 3.82],
+  libLoftNE: [141.2, 39.4, 3.82], libLoftE: [145.1, 45.1, 3.82],
+  libLoftSW: [122.9, 50.85, 3.82], libLoftS: [134, 50.85, 3.82], libLoftSE: [145.1, 50.85, 3.82],
 };
 export const EDGES = [
   ['libraryFloor', 'hallW'], ['hallW', 'bedside'], ['hallW', 'hallM'], ['bedside', 'hallM'], ['hallM', 'hallE'], ['hallM', 'benchFloor'],
@@ -141,8 +146,8 @@ export const EDGES = [
   ['e134', 'e158'], ['e158', 'e182'], ['e182', 'e206'], ['e206', 'e230'], ['e230', 'elmE'],
   ['marketW', 'k38'], ['k38', 'k62'], ['k62', 'k86'], ['k86', 'k110'], ['k110', 'k134'],
   ['k134', 'k158'], ['k158', 'k182'], ['k182', 'k206'], ['k206', 'k230'], ['k230', 'marketE'],
-  ['m38', 'e38'], ['m62', 'e62'], ['m86', 'e86'], ['m110', 'e110'], ['m134', 'e134'],
-  ['m158', 'e158'], ['m182', 'e182'], ['m206', 'e206'], ['m230', 'e230'],
+  ['m38', 'e38'], ['m62', 'e62'], ['m86', 'e86'], ['m110', 'e110'],
+  ['m158', 'e158'], ['m182', 'e182'], ['m206', 'e206'], ['m230', 'e230'], // no m134-e134: library grounds
   ['e38', 'k38'], ['e62', 'k62'], ['e86', 'k86'], ['e110', 'k110'], ['e134', 'k134'],
   ['e158', 'k158'], ['e182', 'k182'], ['e206', 'k206'],
   ['m134', 'dinerN'], ['m158', 'groceryN'], ['m182', 'timberDoor'], ['m206', 'timberDoor'],
@@ -153,13 +158,14 @@ export const EDGES = [
   ['e206', 'parkGate2'], ['parkGate2', 'pondN'], ['e230', 'pondN'],
   ['marketE', 'lookoutN'],
   ['gardenGate', 'wA'], ['wA', 'wB'], ['wB', 'wC'], ['wC', 'wD'], ['wD', 'wE'], ['wE', 'readingGarden'],
-  ['roadW', 'libDoorOut'], ['mainA', 'libDoorOut'], ['libDoorOut', 'libDoorIn'],
+  ['e134', 'libWalk'], ['libWalk', 'libDoorOut'], ['libDoorOut', 'libDoorIn'],
   ['libDoorIn', 'libTreeN'], ['libDoorIn', 'libHall'], ['libDoorIn', 'libHallW'],
   ['libHall', 'libTreeN'], ['libHallW', 'libFireN'], ['libHallW', 'libStacks'],
   ['libFireN', 'libStacks'], ['libTreeN', 'libStairBottom'],
-  ['libStairBottom', 'libStairMid'], ['libStairMid', 'libStairTop'],
-  ['libStairTop', 'libLoftN'], ['libLoftN', 'libLoftNW'], ['libLoftNW', 'libLoftW'],
-  ['libStairTop', 'libLoftNE'], ['libLoftNE', 'libLoftE'],
+  ['libStairBottom', 'libStairMid'], ['libStairMid', 'libStairTop'], ['libStairMid', 'libStairTopE'],
+  ['libStairTop', 'libTopStripW'], ['libTopStripW', 'libLoftN'], ['libLoftN', 'libLoftNW'], ['libLoftNW', 'libLoftW'],
+  ['libStairTopE', 'libTopStripE'], ['libTopStripE', 'libLoftNE'], ['libLoftNE', 'libLoftE'],
+  ['libLoftW', 'libLoftSW'], ['libLoftSW', 'libLoftS'], ['libLoftS', 'libLoftSE'], ['libLoftSE', 'libLoftE'],
 ];
 
 export function route(from, to) {

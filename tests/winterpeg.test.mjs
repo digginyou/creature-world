@@ -57,11 +57,11 @@ test('buildings have breathing room and do not repeat cookie-cutter', () => {
 test('signposts stand clear of the roads and every blade points somewhere real', () => {
   assert.ok(SIGNPOSTS.length >= 9);
   const places = {
-    'Home & Meadow': [-4, 24], 'Main Street': null, 'Public Library': [22, 22],
+    'Home & Meadow': [-4, 24], 'Main Street': null, 'Public Library': [134, 53],
     'Hotel Winterpeg': [24, 37], "Mabel's Café": [44, 22], 'Starlight Cinema': [48, 37],
     'Plaza & Fountain': [74, 44], 'Post Office': [94, 37], Fountain: [74, 44],
     'Clock Tower': [84, 39], 'Prairie Flowers': [70, 22],
-    'The Velvet Antler': [100, 22], 'Water Tower': [120, 50],
+    'The Velvet Antler': [100, 22], 'Water Tower': [156, 44],
     'Willow Diner': [142, 22], 'North Star Grocery': [170, 38],
     'Market Street': [96, 96], 'Timber & Tack': [194, 22], 'Seed & Soil': [96, 88], 'Ink & Paper': [150, 74],
     'Centennial Park': [222, 81], 'Winterpeg Chapel': [220, 22],
