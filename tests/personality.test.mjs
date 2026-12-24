@@ -9,6 +9,7 @@ import { buildPrompt, buildReflection, applyDecision } from '../brain/mind.mjs';
 import { instinct, traitFlavor } from '../brain/instinct.mjs';
 import { processMail, instinctReply } from '../brain/mail.mjs';
 import { aboutNoodle } from '../site/js/ui.js';
+import { readFileSync } from 'node:fs';
 
 const TIME = { weekday: 'Wednesday', date: 'Dec 23', clock: '10:00', season: 'winter', hour: 10, month: 12 };
 const ALL = ['home', 'library', 'workbench', 'garden', 'park', 'shops', 'town'];
@@ -269,28 +270,39 @@ test('mail carries personality into the Gemini prompt, the fallback reply and hi
 test('aboutNoodle shapes the diary section and survives missing or corrupt state', () => {
   const about = aboutNoodle(newWorld());
   assert.deepEqual(about.traits.map((t) => t.label), ['Bravery', 'Tidiness', 'Pride', 'Sentimentality', 'Mischief', 'Sociability']);
-  assert.deepEqual(about.traits.map((t) => t.value), TRAITS.map((t) => DEFAULT_TRAITS[t]));
+  assert.deepEqual(about.traits.map((t) => t.fill), TRAITS.map((t) => DEFAULT_TRAITS[t]));
   assert.equal(about.dominant, 'sentimentality');
   assert.match(about.traits[3].descriptor, /deeply sentimental/);
-  assert.ok(about.likes.every((l) => l.strength > 0) && about.likes.length >= 4);
-  assert.ok(about.dislikes.every((l) => l.strength < 0) && about.dislikes.some((l) => l.thing === 'blizzards'));
+  assert.ok(about.likes.length >= 4 && about.likes.every((l) => !('strength' in l)));
+  assert.ok(about.dislikes.every((l) => !('strength' in l)) && about.dislikes.some((l) => l.thing === 'blizzards'));
   assert.ok(about.quirks.length >= 1 && about.catchphrases.length >= 1);
   assert.match(about.selfConcept, /^I am Noodle:/);
   // pre-migration and corrupt states render as the seeded Noodle
   for (const state of [{}, null, { personality: 'nope' }, { personality: { traits: { bravery: 'x' }, likes: [null, { thing: 'mud', strength: -500 }] } }]) {
     const shaped = aboutNoodle(state);
     assert.equal(shaped.traits.length, 6);
-    assert.ok(shaped.traits.every((t) => t.value >= 0 && t.value <= 100 && t.descriptor));
+    assert.ok(shaped.traits.every((t) => t.fill >= 0 && t.fill <= 100 && t.descriptor && !('value' in t)));
     assert.ok(shaped.selfConcept.length > 0);
   }
   const corrupt = aboutNoodle({ personality: { traits: { bravery: 250 }, likes: [{ thing: 'mud', strength: -500 }] } });
-  assert.equal(corrupt.traits[0].value, 100);
-  assert.deepEqual(corrupt.dislikes, [{ thing: 'mud', strength: -100, kind: 'thing' }]);
+  assert.equal(corrupt.traits[0].fill, 100);
+  assert.deepEqual(corrupt.dislikes, [{ thing: 'mud', kind: 'thing' }]);
   // the UI mirror and the brain defaults agree
   const brain = defaultPersonality();
-  assert.deepEqual(about.traits.map((t) => t.value), TRAITS.map((t) => brain.traits[t]));
+  assert.deepEqual(about.traits.map((t) => t.fill), TRAITS.map((t) => brain.traits[t]));
   assert.deepEqual(about.likes.map((l) => l.thing), brain.likes.filter((l) => l.strength > 0).map((l) => l.thing));
   assert.deepEqual(about.quirks, brain.quirks);
   assert.deepEqual(about.catchphrases, brain.catchphrases);
   assert.equal(about.selfConcept, brain.selfConcept);
+});
+
+test('about display hides raw numbers entirely (user, Dec 23)', () => {
+  const about = aboutNoodle(newWorld());
+  // no score/weight fields, and no +/- weight or /100 strings in any display text
+  for (const t of about.traits) assert.ok(!('value' in t) && !/\d/.test(`${t.label} ${t.descriptor}`));
+  for (const l of [...about.likes, ...about.dislikes]) assert.ok(!('strength' in l) && !/^[+-]\d/.test(l.thing));
+  const ui = readFileSync(new URL('../site/js/ui.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(ui, /about-trait-value|about-strength|\/100 —|\+\$\{item\.strength\}/);
+  const css = readFileSync(new URL('../site/style.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /about-trait-value|about-strength/);
 });

@@ -53,7 +53,8 @@ export function aboutNoodle(state) {
   const traits = ABOUT_TRAITS.map(([key, label, words]) => {
     const raw = Number(traitsIn[key]);
     const value = Number.isFinite(raw) ? Math.max(0, Math.min(100, Math.round(raw))) : ABOUT_DEFAULT_TRAITS[key];
-    return { key, label, value, band: aboutBand(value), descriptor: words[aboutBand(value)] };
+    // raw scores stay internal: the diary shows the bar and the words, never the number (user, Dec 23)
+    return { key, label, fill: value, band: aboutBand(value), descriptor: words[aboutBand(value)] };
   });
   const rawLikes = Array.isArray(p.likes) ? p.likes : ABOUT_DEFAULT_LIKES;
   const cleaned = rawLikes
@@ -67,12 +68,12 @@ export function aboutNoodle(state) {
     .slice(0, 24);
   const stringList = (list, max) => (Array.isArray(list)
     ? [...new Set(list.map((v) => aboutText(v, 140)).filter(Boolean))].slice(0, max) : []);
-  const dominant = traits.reduce((best, t) => (t.value > best.value ? t : best), traits[0]);
+  const dominant = traits.reduce((best, t) => (t.fill > best.fill ? t : best), traits[0]);
   return {
     traits,
     dominant: dominant.key,
-    likes: cleaned.filter((l) => l.strength > 0),
-    dislikes: cleaned.filter((l) => l.strength < 0),
+    likes: cleaned.filter((l) => l.strength > 0).map(({ thing, kind }) => ({ thing, kind })),
+    dislikes: cleaned.filter((l) => l.strength < 0).map(({ thing, kind }) => ({ thing, kind })),
     quirks: stringList(p.quirks, 8).length ? stringList(p.quirks, 8) : [...ABOUT_DEFAULT_QUIRKS],
     catchphrases: stringList(p.catchphrases, 5).length ? stringList(p.catchphrases, 5) : [...ABOUT_DEFAULT_CATCHPHRASES],
     selfConcept: aboutText(p.selfConcept, 340) || ABOUT_DEFAULT_SELF,
@@ -262,13 +263,13 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
     const bars = el('div', 'about-traits');
     for (const trait of about.traits) {
       const row = el('div', `about-trait${trait.key === about.dominant ? ' dominant' : ''}`);
-      row.title = `${trait.label}: ${trait.value}/100 — ${trait.descriptor}`;
+      row.title = `${trait.label} — ${trait.descriptor}`;
       row.append(el('span', 'about-trait-label', trait.label));
       const track = el('span', 'about-track');
       const fill = el('span', 'about-fill');
-      fill.style.width = `${trait.value}%`;
+      fill.style.width = `${trait.fill}%`;
       track.append(fill);
-      row.append(track, el('span', 'about-trait-value', String(trait.value)));
+      row.append(track);
       row.append(el('span', 'about-trait-words', trait.descriptor));
       bars.append(row);
     }
@@ -279,7 +280,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
       const ul = el('ul', 'about-feelings');
       for (const item of items) {
         const row = el('li');
-        row.append(el('span', '', item.thing), el('span', 'about-strength', item.strength > 0 ? `+${item.strength}` : String(item.strength)));
+        row.append(el('span', '', item.thing));
         ul.append(row);
       }
       li.append(ul);
