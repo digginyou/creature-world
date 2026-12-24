@@ -30,13 +30,15 @@ function rig(mode = 'explore') {
   const follow = createFollow();
   const taps = [];
   const joystick = { base: new FakeEl(), knob: new FakeEl() };
+  let clock = 0;
   const controls = makeControls({
     canvas, visitor, follow, joystick,
     getMode: () => mode,
     onTap: (x, y) => taps.push([x, y]),
     onInput: () => {},
+    now: () => clock,
   });
-  return { canvas, visitor, follow, taps, controls, joystick };
+  return { canvas, visitor, follow, taps, controls, joystick, tick: (ms) => { clock += ms; } };
 }
 const pointer = (id, x, y, extra = {}) => ({
   pointerId: id, clientX: x, clientY: y, button: 0, pointerType: 'mouse',
@@ -136,4 +138,71 @@ test('WASD walks by physical code even when e.key is unusable (desktop report De
   emitWindow('keydown', { code: 'KeyW', key: 'w', target: { closest: (sel) => (sel.includes('select') ? {} : null) }, preventDefault() {} });
   assert.equal(controls.input().forward, 1, 'select focus still walks');
   emitWindow('keyup', { code: 'KeyW', key: 'w' });
+});
+
+test('hold mouse still in Explore walks forward; drag steers; release stops', async () => {
+  const { canvas, visitor, taps, controls, tick } = rig('explore');
+  const { stepVisitor } = await import('../site/js/firstPerson.js');
+  canvas.emit('pointerdown', pointer(1, 400, 300));
+  tick(200);
+  assert.equal(controls.input().forward, 0, 'not yet: hold threshold not reached');
+  tick(100); // 300 ms held still
+  assert.equal(controls.input().forward, 1, 'hold engages the walk');
+  const z0 = visitor.z;
+  for (let i = 0; i < 60; i += 1) stepVisitor(visitor, controls.input(), 1 / 60, [], 0);
+  assert.ok(z0 - visitor.z > 2, `mouse-hold displaced forward: ${(z0 - visitor.z).toFixed(2)} m`);
+  // dragging while holding steers and keeps walking
+  canvas.emit('pointermove', pointer(1, 500, 300));
+  assert.ok(visitor.yaw < -0.2, 'drag steers while holding');
+  assert.equal(controls.input().forward, 1, 'still walking after steering drag');
+  // Shift hurries the mouse walk too
+  emitWindow('keydown', { code: 'ShiftLeft', key: 'Shift', target: {}, preventDefault() {} });
+  assert.equal(controls.input().fast, true, 'Shift hurries mouse-hold');
+  emitWindow('keyup', { code: 'ShiftLeft', key: 'Shift' });
+  canvas.emit('pointerup', pointer(1, 500, 300));
+  assert.equal(controls.input().forward, 0, 'release stops the walk');
+  assert.equal(taps.length, 0, 'a hold-walk release is not a tap/poke');
+});
+
+test('quick click still pokes; drag-look never becomes a walk', () => {
+  const { canvas, visitor, taps, controls, tick } = rig('explore');
+  canvas.emit('pointerdown', pointer(1, 400, 300));
+  tick(120);
+  canvas.emit('pointerup', pointer(1, 401, 300));
+  assert.deepEqual(taps, [[401, 300]], 'quick still click pokes');
+  // press and drag at once: a look, however long it lasts
+  canvas.emit('pointerdown', pointer(2, 400, 300));
+  canvas.emit('pointermove', pointer(2, 460, 300));
+  tick(1000);
+  assert.equal(controls.input().forward, 0, 'drag-look does not engage walk');
+  assert.ok(visitor.yaw < -0.1, 'drag still looked');
+  canvas.emit('pointerup', pointer(2, 460, 300));
+  assert.equal(taps.length, 1, 'drag release is not a tap');
+});
+
+test('hold does not walk in Follow, on touch, or after blur', () => {
+  const followRig = rig('follow');
+  followRig.canvas.emit('pointerdown', pointer(1, 400, 300));
+  followRig.tick(1000);
+  assert.equal(followRig.controls.input().forward, 0, 'Follow hold never walks');
+  followRig.canvas.emit('pointerup', pointer(1, 400, 300));
+
+  const { canvas, controls, tick } = rig('explore');
+  // touch press away from the joystick: drag-look only, no hold-walk
+  canvas.emit('pointerdown', pointer(1, 600, 300, { pointerType: 'touch' }));
+  tick(1000);
+  assert.equal(controls.input().forward, 0, 'touch hold does not walk');
+  canvas.emit('pointerup', pointer(1, 600, 300, { pointerType: 'touch' }));
+  // mouse hold engaged, then window blur stops it
+  canvas.emit('pointerdown', pointer(2, 400, 300));
+  tick(300);
+  assert.equal(controls.input().forward, 1, 'mouse hold walking');
+  emitWindow('blur', {});
+  assert.equal(controls.input().forward, 0, 'blur stops the walk');
+  canvas.emit('pointerup', pointer(2, 400, 300));
+  // right-button hold never walks
+  canvas.emit('pointerdown', pointer(3, 400, 300, { button: 2 }));
+  tick(1000);
+  assert.equal(controls.input().forward, 0, 'right-button hold does not walk');
+  canvas.emit('pointerup', pointer(3, 400, 300, { button: 2 }));
 });

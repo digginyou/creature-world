@@ -2,10 +2,14 @@
 // Follow camera share one input language. Drag looks (around the
 // world in Explore, around Noodle in Follow), WASD/arrows walk,
 // Shift hurries, and on touch screens a left-thumb joystick walks
-// while the right thumb drags to look. There is no zoom: wheel and
-// pinch do nothing, on purpose — the world is walked, not orbited.
-import { look } from './firstPerson.js?v=20261223h';
-import { followLook } from './followCam.js?v=20261223h';
+// while the right thumb drags to look. On desktop the mouse alone
+// suffices too: press and hold still a beat in Explore and the
+// visitor walks toward where they face, dragging to steer; a quick
+// click still pokes, a drag still just looks. There is no zoom:
+// wheel and pinch do nothing, on purpose — the world is walked,
+// not orbited.
+import { look } from './firstPerson.js?v=20261223i';
+import { followLook } from './followCam.js?v=20261223i';
 
 // Physical key codes first (KeyW is the W position on any layout,
 // dead-key/IME-proof), e.key as fallback. Dec 23: arrows walked on
@@ -34,12 +38,21 @@ function keyId(e) {
 }
 const moveOf = (id) => MOVE_CODES[id] ?? MOVE_KEYS[id];
 
-export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput, joystick = null }) {
+// hold-mouse-to-walk: press and hold still this long in Explore and
+// the walk engages; movement before the threshold means the press
+// was a drag-look, and never engages
+export const HOLD_WALK_MS = 250;
+export const HOLD_WALK_MAX_MOVE = 12; // px, same stillness as a tap
+
+export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput, joystick = null, now = () => performance.now() }) {
   const pointers = new Map();
   const keys = new Set();
   let joyPointer = null;
   let joyVec = { x: 0, y: 0 };
   let downInfo = null;
+  // mouse hold-walk candidate: { id, t, engaged } — mouse only, so
+  // touch keeps joystick + drag-look exactly as before
+  let holdWalk = null;
 
   const setCursor = (c) => { canvas.style.cursor = c; };
   setCursor('grab');
@@ -83,8 +96,13 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
     }
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.size === 1) {
-      downInfo = { x: e.clientX, y: e.clientY, t: performance.now(), button: e.button, moved: 0 };
+      downInfo = { x: e.clientX, y: e.clientY, t: now(), button: e.button, moved: 0 };
       setCursor('grabbing');
+      // a still mouse press in Explore may become a walk; in Follow
+      // the camera stays locked to Noodle and hold never walks
+      if (e.pointerType === 'mouse' && e.button === 0 && getMode() === 'explore') {
+        holdWalk = { id: e.pointerId, t: now(), engaged: false };
+      }
     }
   });
 
@@ -113,10 +131,12 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
       return;
     }
     if (!pointers.delete(e.pointerId)) return;
+    const wasHoldWalk = holdWalk?.engaged && holdWalk.id === e.pointerId;
+    if (holdWalk?.id === e.pointerId) holdWalk = null; // release stops the walk
     if (pointers.size > 0) return;
     setCursor('grab');
-    const wasTap = downInfo && downInfo.button === 0
-      && performance.now() - downInfo.t < 400
+    const wasTap = downInfo && downInfo.button === 0 && !wasHoldWalk
+      && now() - downInfo.t < 400
       && downInfo.moved < 12
       && Math.hypot(e.clientX - downInfo.x, e.clientY - downInfo.y) < 12;
     if (wasTap) onTap?.(e.clientX, e.clientY);
@@ -144,13 +164,30 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
     const dir = id && moveOf(id);
     if (dir) for (const k of [...keys]) if (moveOf(k) === dir) keys.delete(k);
   });
-  addEventListener('blur', () => { keys.clear(); joyVec = { x: 0, y: 0 }; joyPointer = null; setKnob(); });
+  addEventListener('blur', () => { keys.clear(); joyVec = { x: 0, y: 0 }; joyPointer = null; holdWalk = null; setKnob(); });
 
-  // the walk vector for this frame: keys and joystick together,
-  // clamped to a circle so diagonals are not faster
+  // is the mouse hold walking this frame? Engages once the press
+  // has been held still past the threshold; after that, dragging
+  // steers (drag-look keeps running) and only release/blur stops.
+  function holdWalking() {
+    if (!holdWalk || getMode() !== 'explore') return false;
+    if (!holdWalk.engaged) {
+      const still = (downInfo?.moved ?? 0) < HOLD_WALK_MAX_MOVE;
+      if (!still) { holdWalk = null; return false; } // it was a drag-look
+      if (now() - holdWalk.t < HOLD_WALK_MS) return false;
+      holdWalk.engaged = true;
+      onInput?.('move');
+    }
+    return true;
+  }
+
+  // the walk vector for this frame: keys, joystick and mouse-hold
+  // together, clamped to a circle so diagonals are not faster.
+  // Shift hurries whichever of them is walking.
   function input() {
     let forward = 0;
     let strafe = 0;
+    if (holdWalking()) forward += 1;
     for (const k of keys) {
       if (moveOf(k) === 'forward') forward += 1;
       else if (moveOf(k) === 'back') forward -= 1;

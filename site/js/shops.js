@@ -4,9 +4,9 @@
 // Soil the glasshouse, Ink & Paper the bookshop. Each has a readable
 // sign, a shop window full of small real goods, and a serving counter
 // where he buys and sells.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture, instances, rng } from './kit.js?v=20261223h';
-import { SHOPS, SHOP_IDS, SHOP_DIM, SIGN_AT, SIGN_STYLE, SIGN_BACKING, GLASSHOUSE, APRON, apronAlpha, TRAIL, shopSpotPos } from './shopData.js?v=20261223h';
-import { pot, wateringCan } from './outdoors.js?v=20261223h';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture, instances, rng } from './kit.js?v=20261223i';
+import { SHOPS, SHOP_IDS, SHOP_DIM, SIGN_AT, SIGN_STYLE, SIGN_BACKING, GLASSHOUSE, APRON, apronAlpha, TRAIL, shopSpotPos } from './shopData.js?v=20261223i';
+import { pot, wateringCan } from './outdoors.js?v=20261223i';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 const R = rng(7331);

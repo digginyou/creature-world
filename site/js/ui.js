@@ -1,8 +1,8 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261223h';
-import { GOODS, SHOPS } from './shopData.js?v=20261223h';
-import { placeBubbleBox } from './bubblePlace.js?v=20261223h';
-import { bubbleSeconds } from './bubbleTime.js?v=20261223h';
-import { meterRows } from './needsMeter.js?v=20261223h';
+import { RENO, RENO_STAGES } from './growth.js?v=20261223i';
+import { GOODS, SHOPS } from './shopData.js?v=20261223i';
+import { placeBubbleBox } from './bubblePlace.js?v=20261223i';
+import { bubbleSeconds } from './bubbleTime.js?v=20261223i';
+import { meterRows } from './needsMeter.js?v=20261223i';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -146,15 +146,15 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
   {
     const hint = $('controlsHint');
     let dismissed = false;
-    try { dismissed = localStorage.getItem('cw-controls-hint-v2') === 'off'; } catch { /* private mode */ }
+    try { dismissed = localStorage.getItem('cw-controls-hint-v3') === 'off'; } catch { /* private mode */ }
     if (hint && !dismissed) {
       $('controlsHintText').textContent = matchMedia('(pointer: coarse)').matches
         ? 'Follow Noodle: drag to look around him · Explore: left thumb walks, right thumb looks'
-        : 'Follow Noodle: drag to look around him · Explore: WASD walks, drag looks, Shift hurries';
+        : 'Explore: hold mouse to walk, drag to look · WASD/arrows too, Shift hurries · Follow Noodle: drag looks around him';
       hint.hidden = false;
       const dismissHint = () => {
         hint.hidden = true;
-        try { localStorage.setItem('cw-controls-hint-v2', 'off'); } catch { /* private mode */ }
+        try { localStorage.setItem('cw-controls-hint-v3', 'off'); } catch { /* private mode */ }
       };
       $('controlsHintClose').addEventListener('click', dismissHint);
       setTimeout(dismissHint, 9000);
