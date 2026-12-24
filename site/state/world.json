@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T16:05:19.681Z",
- "lastDecisionAt": "2026-12-24T16:05:19.681Z",
- "ticks": 475,
+ "updatedAt": "2026-12-24T16:50:33.247Z",
+ "lastDecisionAt": "2026-12-24T16:50:33.247Z",
+ "ticks": 476,
  "name": "Noodle",
- "energy": 79,
+ "energy": 76,
  "needs": {
-  "hunger": 30,
-  "happiness": 87,
-  "curiosity": 59
+  "hunger": 36,
+  "happiness": 85,
+  "curiosity": 55
  },
  "personality": {
   "traits": {
    "bravery": 38,
-   "tidiness": 67.14,
-   "pride": 58.38,
+   "tidiness": 67.21,
+   "pride": 58.44,
    "sentimentality": 73.8,
    "mischief": 46,
-   "sociability": 62.33
+   "sociability": 62.3
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 40.2,
+    "strength": 40.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.3,
+    "strength": 39.2,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -36.2,
+    "strength": -36.1,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 32.2,
+    "strength": 32.1,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 29.3,
+    "strength": 29.2,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -23.4,
+    "strength": -24.8,
     "kind": "home"
    },
    {
     "thing": "parting with treasures",
-    "strength": -8,
+    "strength": -7.9,
     "kind": "activity"
    },
    {
     "thing": "spinning porcelain top",
-    "strength": 2.5,
+    "strength": 2.4,
     "kind": "thing"
    }
   ],
@@ -92,22 +92,18 @@
   "alerts": [],
   "summary": "cloudy, -11°C (feels -18°C), wind 21 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T16:45:18.529Z",
+  "fetchedAt": "2026-12-24T16:50:34.021Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying glass for building",
-  "thought": "I have engaged in a fierce staring contest with a pane of glass at Timber & Tack. It refuses to blink, but my coins have more persuasive arguments.",
-  "say": "I require one rectangle of transparent crispness, and I brought exact metal disks.",
-  "mood": "cheerful",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  }
+  "location": "home",
+  "activity": "unboxing glass and framing",
+  "thought": "This single pane of glass carries itself with the unbearable smugness of a diamond tiara. I shall nail it into place before it starts charging me rent.",
+  "say": "Do not look at me with such transparent judgment.",
+  "mood": "proud",
+  "source": "gemini"
  },
- "nextCuriosity": "Thermal conductivity of glass",
+ "nextCuriosity": "Plate glass manufacturing",
  "books": [
   {
    "id": "book-2",
@@ -1734,14 +1730,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T15:37:15.719Z",
-   "clock": "2026-12-11 10:37",
-   "location": "park",
-   "text": "I have just narrowly escaped being aggressively stared at by a frozen puddle. The betrayal is profound. My very soul feels structurally compromised by the moisture levels.",
-   "weather": "cloudy, 0°C (feels -5°C), wind 20 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T16:37:17.968Z",
    "clock": "2026-12-11 11:37",
@@ -4977,6 +4965,14 @@
    "text": "I have engaged in a fierce staring contest with a pane of glass at Timber & Tack. It refuses to blink, but my coins have more persuasive arguments.",
    "weather": "cloudy, -11°C (feels -17°C), wind 21 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-24T16:50:33.247Z",
+   "clock": "2026-12-24 11:50",
+   "location": "home",
+   "text": "This single pane of glass carries itself with the unbearable smugness of a diamond tiara. I shall nail it into place before it starts charging me rent.",
+   "weather": "cloudy, -11°C (feels -18°C), wind 21 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -4984,12 +4980,12 @@
  "reflectedAt": "2026-12-24T04:05:38.036Z",
  "reno": {
   "stage": 3,
-  "progress": 17,
+  "progress": 20,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Nailed vertical studs into the header frame with steady taps and zero mercy."
+  "note": "Fitted the glass pane into the header frame with frantic whispers and four finishing nails."
  },
- "wood": 11.5,
+ "wood": 10,
  "forest": {
   "slots": {
    "0": {
@@ -5546,7 +5542,7 @@
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
  "coins": 0,
  "supplies": {
-  "glass": 0,
+  "glass": 1,
   "screws": 0,
   "paint": 0,
   "string": 0,
@@ -5789,20 +5785,12 @@
    "clock": "2026-12-24 11:05"
   }
  ],
- "parcel": {
-  "items": [
-   "glass"
-  ],
-  "at": "2026-12-24T16:05:19.681Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My hands are long, but my patience is measured in nails.",
-  "Is it supposed to vibrate like that?",
-  "My porcelain skull does not retain moisture.",
   "Drafts are merely wind with an attitude problem.",
   "I have counted my elbows and found them deficient.",
   "Please do not knock on my forehead.",
@@ -5813,7 +5801,10 @@
   "I measured thrice for spite.",
   "Watch me calculate wrong on purpose.",
   "My elbows are entirely decorative.",
-  "That shelf looks at me funny."
+  "That shelf looks at me funny.",
+  "My elbows are entirely decorative.",
+  "Arithmetic is merely a suggestion.",
+  "That nail had it coming."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
