@@ -12,7 +12,7 @@ export const WALK_SPEED = 3.4;
 export const FAST_SPEED = 6.8;
 // the explorable world: cottage, library, park, shops and Winterpeg,
 // with meadow and treeline margin — not off into the hills
-export const BOUNDS = { x0: -48, x1: 132, z0: -34, z1: 66 };
+export const BOUNDS = { x0: -48, x1: 268, z0: -34, z1: 126 }; // east/south edges follow the quadrupled town
 
 export function createVisitor(x = -4, z = 21.8, yaw = Math.PI, pitch = 0) {
   return { x, z, yaw, pitch, vx: 0, vz: 0, bob: 0, speed: 0 };
@@ -110,6 +110,10 @@ export const TELEPORTS = {
   shops: { x: -4, z: 21.6, face: [-4, 29] },
   town: { x: 12, z: 30, face: [40, 30] },
   plaza: { x: 68, z: 42, face: [74, 44] },
+  eastTown: { x: 188, z: 30, face: [220, 30] },
+  market: { x: 96, z: 96, face: [121, 103] },
+  parkSquare: { x: 212.5, z: 81, face: [223, 81] },
+  lookout: { x: 238.8, z: 108, face: [248, 108] },
   woods: { x: -20, z: 8, face: [-34, -4] },
   grove: { x: 8, z: -10, face: [-3, -14] },
   build: { x: -16.5, z: 4, face: [-17, -4] },
@@ -133,7 +137,7 @@ export function teleport(v, name, blockers = []) {
 export function zoneAt(x, z) {
   if (x > -14.4 && x < 0.4 && z > -8.4 && z < 0.4) return 'home';
   if (x > -36.4 && x < -25 && z > -8.4 && z < 0.4) return 'library';
-  if (x > 6 && x < 132 && z > 8 && z < 66) return 'town';
+  if (x > 6 && x < 268 && z > 8 && z < 126) return 'town';
   if (x > -20 && x < 12.5 && z > 19.5 && z < 35.5) return 'shops';
   if (x > 8.5 && z > -16 && z < 9) return 'park';
   if (x > 0.4 && x < 10 && z > -8 && z < 4) return 'garden';

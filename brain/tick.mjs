@@ -8,7 +8,7 @@ import { processMail } from './mail.mjs';
 import { lookUp } from './library.mjs';
 import { think, redact } from './gemini.mjs';
 import { instinct } from './instinct.mjs';
-import { newWorld, wipeOddInventions, renameCreature, ensureNeeds } from './state.mjs';
+import { newWorld, wipeOddInventions, renameCreature, ensureNeeds, ensurePersonality } from './state.mjs';
 import { nextNeeds } from '../site/js/rules.js';
 import { SYSTEM, buildPrompt, buildReflection, applyReflection, needsReflection, applyDecision, allowedLocations, maxStay, currentStay, shapeDay, echo } from './mind.mjs';
 
@@ -67,6 +67,12 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     state = needsReady.state;
     await save(file, state);
     log('His needs woke up: hunger, happiness and curiosity are being kept now.');
+  }
+  const personalityReady = ensurePersonality(state, now);
+  if (personalityReady.changed) {
+    state = personalityReady.state;
+    await save(file, state);
+    log('His personality woke up: traits, likes, quirks and a sense of himself are being kept now.');
   }
   const renamed = renameCreature(state);
   if (renamed.changed) {

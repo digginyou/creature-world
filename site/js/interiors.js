@@ -10,7 +10,7 @@
 // open, so no wall box closes it — a visitor can walk in that way,
 // the way the old camera looked in.
 
-import { townBlockers } from './townLayout.js?v=20261223c';
+import { townBlockers } from './townLayout.js?v=20261223d';
 
 const B = (x0, x1, y0, y1, z0, z1) => ({ x0, x1, y0, y1, z0, z1 });
 
@@ -136,7 +136,7 @@ export const BUILDINGS = [
     // Winterpeg: he and the visitor stand on streets and the plaza,
     // and nobody walks through a building's face.
     // The boxes come from the same layout town.js builds from.
-    footprint: { minX: 8, maxX: 128, minZ: 8, maxZ: 60, topY: 18 },
+    footprint: { minX: 8, maxX: 264, minZ: 8, maxZ: 122, topY: 18 }, // the quadrupled town
     blockers: townBlockers(),
   },
 ];

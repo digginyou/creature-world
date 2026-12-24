@@ -4,6 +4,7 @@
 // reads the new ones, puts gifts in his world, remembers the visitor, and replies.
 import { think } from './gemini.mjs';
 import { localTime } from './weather.mjs';
+import { personalityLine, cleanPersonality, evolvePersonality, dominantTrait } from './state.mjs';
 
 export const MAIL_PREFIX = 'For Noodle:';
 // The live guest-book worker still files under the old name until it is
@@ -105,7 +106,16 @@ export function parseIssue(issue) {
 
 const pick = (list, seed) => list[Math.abs(seed) % list.length];
 
-export function instinctReply({ name, item, kind, returning = false, seed = 0 }) {
+const TRAIT_REPLY_LINES = {
+  bravery: ' New visitors are my favourite kind of expedition.',
+  tidiness: ' It has been assigned a place, a shelf, and a small sense of order.',
+  pride: ' I shall show it to the furniture. They are a tough crowd and they will love it.',
+  sentimentality: ' It is already part of the house now. That is how gifts work here.',
+  mischief: ' The squirrel has been notified and is pretending not to care.',
+  sociability: ' Write again whenever you like. The mailbox and I are both excellent listeners.',
+};
+
+export function instinctReply({ name, item, kind, returning = false, seed = 0, personality = null }) {
   const thing = item ? `the ${item.replace(/^(a|an|the)\s+/i, '')}` : null;
   const byKind = {
     teddy: [`${name}! A bear! He has already judged my posture and found it wanting. We are keeping him.`, `A bear, ${name}. Finally, someone in this house with worse posture than mine. He stays.`],
@@ -123,7 +133,13 @@ export function instinctReply({ name, item, kind, returning = false, seed = 0 })
     : [`Read it twice, ${name}. Once for the words, once for the courage it took to send them to a creature my size.`,
       `${name}, your note arrived safely. I have read it aloud to the furniture. The furniture approves.`,
       `A note from ${name}! I shall keep it with the important papers. There are two important papers. Now three.`];
-  const reply = pick(byKind[kind] ?? generic, seed);
+  let reply = pick(byKind[kind] ?? generic, seed);
+  // his dominant trait colours about one reply in three, never all of them
+  if (personality && Math.abs(seed) % 3 === 0) {
+    const p = cleanPersonality(personality);
+    const trait = dominantTrait(p);
+    if (p.traits[trait] >= 55) reply += TRAIT_REPLY_LINES[trait];
+  }
   const returningLine = returning ? ` And ${name} came back — the rug remembered first, but I remembered loudest.` : '';
   const journal = thing
     ? `${name} left me ${item.replace(/^(a|an|the)\s+/i, 'a ')}. I have inspected it thoroughly and assigned it a place of honour.${returningLine}`
@@ -139,8 +155,10 @@ const DECLINES = [
 
 const MAIL_SYSTEM = `You are Noodle, a small porcelain creature living alone in a tiny Winnipeg world. You are hilarious: dry, literal, innocent, specific, a little dramatic, always kind and all-ages. Visitors leave you notes and small gifts. You reply to every visitor warmly and funnily, thank them by name, and notice something specific about what they brought or wrote. Never ask for personal information, never include links, never repeat a joke you have used before.`;
 
-async function geminiReply({ key, fetchImpl, name, item, kind, message, returning, recentReplies }) {
-  const prompt = `A visitor named ${name}${returning ? ' (who has visited before — welcome them back warmly)' : ''} left you ${item ? `a gift: "${item}"` : 'a note'}${message ? ` with this message: "${message}"` : ''}.
+async function geminiReply({ key, fetchImpl, name, item, kind, message, returning, recentReplies, personality }) {
+  const prompt = `${personalityLine(personality)}
+
+A visitor named ${name}${returning ? ' (who has visited before — welcome them back warmly)' : ''} left you ${item ? `a gift: "${item}"` : 'a note'}${message ? ` with this message: "${message}"` : ''}.
 
 Recent replies you have already given (do not reuse their jokes): ${recentReplies.join(' | ') || 'none yet'}.
 
@@ -180,6 +198,7 @@ export async function processMail(state, { fetchImpl = fetch, now = new Date(), 
   if (!Array.isArray(issues)) return { state, delivered: [] };
 
   const next = structuredClone(state);
+  next.personality = cleanPersonality(state.personality);
   next.visitors ??= [];
   next.guestbook ??= [];
   next.gifts ??= [];
@@ -212,9 +231,10 @@ export async function processMail(state, { fetchImpl = fetch, now = new Date(), 
         words = await geminiReply({
           key: env.GEMINI_API_KEY, fetchImpl, name: mail.name, item: mail.item, kind,
           message: mail.message, returning, recentReplies: next.guestbook.slice(-4).map((g) => g.reply),
+          personality: next.personality,
         });
       } catch {
-        words = instinctReply({ name: mail.name, item: mail.item, kind, returning, seed: mail.number });
+        words = instinctReply({ name: mail.name, item: mail.item, kind, returning, seed: mail.number, personality: next.personality });
       }
       if (mail.item) {
         visitor.items.push(mail.item);
@@ -228,6 +248,20 @@ export async function processMail(state, { fetchImpl = fetch, now = new Date(), 
         at: stamp, clock: `${time.date} ${time.clock}`, location: next.now.location, activity: 'Reading his mail',
         thought: words.journal, text: words.journal, source: 'mail', weather: next.weather?.summary ?? 'unknown',
       });
+      // a visitor changes him a little: sociability and sentimentality
+      // drift up, and the gift itself becomes a learned like
+      const evolved = evolvePersonality(next.personality, {
+        mail: true, gift: Boolean(mail.item), returningVisitor: returning,
+        giftThing: mail.item || null, tick: next.ticks ?? 0, now,
+      });
+      next.personality = evolved.personality;
+      if (evolved.realization) {
+        next.journal.push({
+          at: stamp, clock: `${time.date} ${time.clock}`, location: next.now.location,
+          thought: evolved.realization, text: evolved.realization, source: 'realization',
+          weather: next.weather?.summary ?? 'unknown',
+        });
+      }
     }
     next.guestbook.push(entry);
     delivered.push(entry);

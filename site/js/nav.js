@@ -55,6 +55,23 @@ export const SPOTS = {
   postOffice: { pos: [94, 0, 35.8], face: 0, node: 'postN', pose: 'examine', group: 'town', view: 'town' },
   mainStroll2: { pos: [102, 0, 30], face: -1.2, node: 'mainD', pose: 'look', group: 'town', view: 'town' },
   townPlaza: { pos: [68, 0, 42], face: 0.4, node: 'plazaC', pose: 'look', group: 'town', view: 'town' },
+  // the Dec 23 expansion: east Main Street, Elm Avenue, Market
+  // Street, Centennial Park and the lookout. Window spots face the
+  // named front across its sidewalk, like the old core's.
+  dinerWindow: { pos: [142, 0, 24.2], face: Math.PI, node: 'dinerN', pose: 'browse', group: 'town', view: 'town' },
+  groceryWindow: { pos: [170, 0, 35.8], face: 0, node: 'groceryN', pose: 'browse', group: 'town', view: 'town' },
+  townHardware: { pos: [194, 0, 24.2], face: Math.PI, node: 'hardwareTownN', pose: 'examine', group: 'town', view: 'town' },
+  apartmentsFront: { pos: [218, 0, 35.8], face: 0, node: 'apartmentsN', pose: 'look', group: 'town', view: 'town' },
+  chapelFront: { pos: [220, 0, 24.2], face: Math.PI, node: 'chapelN', pose: 'think', group: 'town', view: 'town' },
+  mainStrollEast: { pos: [202, 0, 30], face: 1.2, node: 'm206', pose: 'look', group: 'town', view: 'town' },
+  elmStroll: { pos: [150, 0, 68], face: -1.2, node: 'e158', pose: 'look', group: 'town', view: 'town' },
+  schoolFront: { pos: [52, 0, 90.4], face: Math.PI, node: 'schoolN', pose: 'look', group: 'town', view: 'town' },
+  communityHall: { pos: [74, 0, 101.6], face: 0, node: 'hallN', pose: 'look', group: 'town', view: 'town' },
+  arenaFront: { pos: [121, 0, 101.6], face: 0, node: 'arenaN', pose: 'examine', group: 'town', view: 'town' },
+  marketStroll: { pos: [96, 0, 96], face: 1.2, node: 'k86', pose: 'browse', group: 'town', view: 'town' },
+  parkSquare: { pos: [212.5, 0, 81], face: Math.PI / 2, node: 'parkGate2', pose: 'look', group: 'town', view: 'town' },
+  parkPond: { pos: [223, 0.3, 74.8], face: 0, node: 'pondN', pose: 'sit', seated: true, group: 'town', view: 'town' },
+  lookoutSpot: { pos: [238.8, 0, 108], face: Math.PI / 2, node: 'lookoutN', pose: 'look', group: 'town', view: 'town' },
 };
 
 export const NODES = {
@@ -69,6 +86,19 @@ export const NODES = {
   roadN: [10.6, 24.2], roadW: [11, 30], mainA: [26, 30], mainB: [50, 30], mainC: [74, 30], mainD: [102, 30], mainE: [116, 30],
   cafeN: [44, 24.2], bakeryN: [56, 24.2], cinemaN: [48, 35.6], postN: [94, 35.8],
   plazaN: [74, 37.5], plazaC: [74, 44], benchN: [70, 47.5], clockN: [80, 36.8],
+  // every cross street's intersections with Main, Elm and Market, so
+  // routes follow the streets instead of cutting through blocks.
+  // (x=230 stops at the park: no Elm-Market leg on that street.)
+  m38: [38, 30], m62: [62, 30], m86: [86, 30], m110: [110, 30], m134: [134, 30],
+  m158: [158, 30], m182: [182, 30], m206: [206, 30], m230: [230, 30], mainEnd: [250, 30],
+  e38: [38, 68], e62: [62, 68], e86: [86, 68], e110: [110, 68], e134: [134, 68],
+  e158: [158, 68], e182: [182, 68], e206: [206, 68], e230: [230, 68], elmW: [20, 68], elmE: [248, 68],
+  k38: [38, 96], k62: [62, 96], k86: [86, 96], k110: [110, 96], k134: [134, 96],
+  k158: [158, 96], k182: [182, 96], k206: [206, 96], k230: [230, 96], marketW: [20, 96], marketE: [248, 96],
+  dinerN: [142, 24.2], groceryN: [170, 35.8], hardwareTownN: [194, 24.2],
+  apartmentsN: [218, 35.8], chapelN: [220, 24.2],
+  schoolN: [52, 90.4], hallN: [74, 101.6], arenaN: [121, 101.6],
+  parkGate2: [212.5, 81], pondN: [223, 74.8], lookoutN: [238.8, 108],
   wA: [2.4, 2.6], wB: [-1, 5.0], wC: [-8, 4.8], wD: [-16, 4.7], wE: [-24, 3.8], libDoor: [-29.0, 2.2], libFloor: [-29.4, -0.8], libChair: [-27.0, -1.7],
   libTableN: [-31.0, -1.9], libShelfN: [-30.7, -6.2], libFireN: [-28.6, -5.2], libWindowN: [-34.6, -4.6],
 };
@@ -83,6 +113,23 @@ export const EDGES = [
   ['plaza', 'roadN'], ['roadN', 'roadW'], ['roadW', 'mainA'], ['mainA', 'mainB'], ['mainB', 'mainC'], ['mainC', 'mainD'], ['mainD', 'mainE'],
   ['mainB', 'cafeN'], ['mainB', 'bakeryN'], ['mainB', 'cinemaN'], ['mainD', 'postN'],
   ['mainC', 'plazaN'], ['plazaN', 'plazaC'], ['plazaC', 'benchN'], ['plazaN', 'clockN'], ['plazaC', 'clockN'],
+  // the expansion grid: Main Street east, Elm Avenue, Market Street
+  ['mainA', 'm38'], ['m38', 'mainB'], ['mainB', 'm62'], ['m62', 'mainC'], ['mainC', 'm86'],
+  ['m86', 'mainD'], ['mainD', 'm110'], ['m110', 'mainE'], ['mainE', 'm134'], ['m134', 'm158'],
+  ['m158', 'm182'], ['m182', 'm206'], ['m206', 'm230'], ['m230', 'mainEnd'],
+  ['elmW', 'e38'], ['e38', 'e62'], ['e62', 'e86'], ['e86', 'e110'], ['e110', 'e134'],
+  ['e134', 'e158'], ['e158', 'e182'], ['e182', 'e206'], ['e206', 'e230'], ['e230', 'elmE'],
+  ['marketW', 'k38'], ['k38', 'k62'], ['k62', 'k86'], ['k86', 'k110'], ['k110', 'k134'],
+  ['k134', 'k158'], ['k158', 'k182'], ['k182', 'k206'], ['k206', 'k230'], ['k230', 'marketE'],
+  ['m38', 'e38'], ['m62', 'e62'], ['m86', 'e86'], ['m110', 'e110'], ['m134', 'e134'],
+  ['m158', 'e158'], ['m182', 'e182'], ['m206', 'e206'], ['m230', 'e230'],
+  ['e38', 'k38'], ['e62', 'k62'], ['e86', 'k86'], ['e110', 'k110'], ['e134', 'k134'],
+  ['e158', 'k158'], ['e182', 'k182'], ['e206', 'k206'],
+  ['m134', 'dinerN'], ['m158', 'groceryN'], ['m182', 'hardwareTownN'],
+  ['m206', 'apartmentsN'], ['m230', 'chapelN'],
+  ['k62', 'schoolN'], ['k62', 'hallN'], ['k110', 'arenaN'],
+  ['e206', 'parkGate2'], ['parkGate2', 'pondN'], ['e230', 'pondN'],
+  ['marketE', 'lookoutN'],
   ['gardenGate', 'wA'], ['wA', 'wB'], ['wB', 'wC'], ['wC', 'wD'], ['wD', 'wE'], ['wE', 'libDoor'], ['libDoor', 'libFloor'], ['libFloor', 'libChair'],
   ['libFloor', 'libTableN'], ['libTableN', 'libShelfN'], ['libChair', 'libFireN'], ['libFireN', 'libTableN'], ['libTableN', 'libWindowN'], ['libWindowN', 'libShelfN'],
 ];

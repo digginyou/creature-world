@@ -1,7 +1,7 @@
 // One half hour of his life: decide, apply the rules, remember.
 import { allowedLocations, nextEnergy, outdoorPlanting, dangerOutside, cleanNeeds, nextNeeds, needsLine } from '../site/js/rules.js';
 import { snowpackAfter } from './weather.mjs';
-import { LIMITS, FIND_KINDS, CREATION_KINDS, BANNED_CREATION_WORDS, creationKindFor, creationKindSpec, plainCreationName, text, color, cleanParts } from './state.mjs';
+import { LIMITS, FIND_KINDS, CREATION_KINDS, BANNED_CREATION_WORDS, creationKindFor, creationKindSpec, plainCreationName, text, color, cleanParts, personalityLine, cleanPersonality, evolvePersonality } from './state.mjs';
 import { STRUCTURES, buildable, activeProjects, RENO, RENO_STAGES, GROVE, WOOD_PER_TREE, WOOD_PER_POINT, groveSize } from '../site/js/growth.js';
 import { objectForFindName } from '../site/js/findObject.js';
 import { GOODS, SHOPS, STRUCTURE_NEEDS, creationNeeds, outstandingNeeds, consumeNeeds, applyShop, deliverParcel, sellableFinds, sellableCrafts, suppliesText, needsText, catalogText } from '../site/js/shopData.js';
@@ -11,8 +11,8 @@ const OUTDOORS = ['garden', 'park', 'shops', 'town'];
 
 // How many half hours in a row he may stay. With nice weather he is pulled outside;
 // when the weather keeps him in, reading or building can run long, but never all day.
-export const MAX_STAY = { library: 2, home: 3, garden: 4, park: 4, workbench: 5, shops: 2, town: 3 };
-export const INDOOR_MAX_STAY = { library: 8, home: 4, workbench: 8, shops: 2, town: 3 };
+export const MAX_STAY = { library: 2, home: 3, garden: 4, park: 4, workbench: 5, shops: 2, town: 5 };
+export const INDOOR_MAX_STAY = { library: 8, home: 4, workbench: 8, shops: 2, town: 4 };
 export const maxStay = (place, canGoOut) => (canGoOut ? MAX_STAY[place] : INDOOR_MAX_STAY[place]) ?? 2;
 
 export function currentStay(journal) {
@@ -173,6 +173,7 @@ export function buildReflection({ state, time }) {
   return [
     `It is bedtime in Winnipeg (${time.weekday} ${time.date}). You are about to sleep and your mind sorts the day.`,
     `Who you thought you were: ${state.self ?? 'nobody in particular yet'}`,
+    personalityLine(state.personality),
     `Your life so far: ${state.story || 'it has only just begun'}`,
     `Creations you have finished at the workbench (${state.inventions.filter((i) => i.progress >= 100).length}): ${state.inventions.filter((i) => i.progress >= 100).slice(-6).map((i) => i.name).join('; ') || 'none'}.`,
     `Things you have built: ${finished}. Active projects: ${activeProjects(state).map((p) => `${p.name} (${p.progress}%)`).join(', ') || 'none'}.`,
@@ -214,6 +215,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     `You were in the ${state.now.location}, ${state.now.activity}.`,
     state.self ? `Who you are now (you wrote this about yourself while asleep): ${state.self}` : 'You are still working out who you are. Notice what you like and dislike.',
     state.story ? `Your life so far: ${state.story}` : '',
+    personalityLine(state.personality),
     projectLines(state, allowed),
     renoLine(state),
     woodLine(state),
@@ -237,7 +239,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     `Treasures from outside not yet used in anything: ${unused.map((f) => f.name).join(', ') || 'none'}.`,
     unused.length >= 3 && !project ? `SPARK: your treasures are starting to give you an idea. At the workbench you can now make something real from 2-4 of them: a useful or lovely thing for your home or garden, built from their materials. List their names in "inspiredBy".` : '',
     !unused.length || unused.length < 3 ? 'You cannot begin a new creation until you have collected at least 3 unused treasures. Go outside, explore, and pick things up.' : '',
-    `Ideas by place: workbench = begin a new creation or finish your unfinished one; garden = plant, water, dig, find things (outdoor planting only in the growing season); park = walk the trail, cross the little bridge, sit on the bench by the pond, and ALWAYS pick up something interesting ("find"), also in the garden; home = tidy, look out the window, water the windowsill pots, sketch in your sketchbook if you have one; library = learn something new, but not every time; shops = browse the windows, buy supplies your building needs, sell a surplus treasure or a finished creation, or treat yourself to a hobby purchase; town = walk down the road to Winterpeg, the little town east of the shops: stroll Main Street, peer in the café and bakery windows, read the cinema marquee, sit by the fountain in the plaza, listen for the clock tower bell, post a letter at the post office. Town is for wandering and looking, not for buying supplies.`,
+    `Ideas by place: workbench = begin a new creation or finish your unfinished one; garden = plant, water, dig, find things (outdoor planting only in the growing season); park = walk the trail, cross the little bridge, sit on the bench by the pond, and ALWAYS pick up something interesting ("find"), also in the garden; home = tidy, look out the window, water the windowsill pots, sketch in your sketchbook if you have one; library = learn something new, but not every time; shops = browse the windows, buy supplies your building needs, sell a surplus treasure or a finished creation, or treat yourself to a hobby purchase; town = walk down the road to Winterpeg, the town east of the shops, now four times the size it was: stroll Main Street past the café, bakery and cinema to the Willow Diner, grocery, hardware store, apartments and chapel on the east end; wander Elm Avenue's front gardens; browse the Market Street stalls, workshops, school, community hall and arena; sit by the fountain or the skating pond in Centennial Park; climb to the East Lookout at sunset. Town is for wandering and looking, not for buying supplies.`,
   ].filter(Boolean);
   if (book) lines.push(`The library book you have open, about "${book.title}":\n<book>\n${book.extract}\n</book>`);
   lines.push(`
@@ -265,6 +267,18 @@ Optional, only when it fits where you are:
 
 export function applyDecision({ state, decision, weather, time, allowed, reason, book, source, now = new Date(), rand = Math.random }) {
   const next = structuredClone(state);
+  // personality exists even in a state that predates it, and the counters
+  // below are how this stretch's experiences are recognised afterwards
+  next.personality = cleanPersonality(state.personality);
+  const before = {
+    structures: state.structures?.length ?? 0,
+    finishedCreations: (state.inventions ?? []).filter((i) => i.progress >= 100).length,
+    renoStage: state.reno?.stage ?? null, renoDone: Boolean(state.reno?.doneAt),
+    renoProgress: state.reno?.progress ?? 0,
+    ledger: state.ledger?.length ?? 0,
+    books: state.books?.length ?? 0,
+    finds: state.finds?.length ?? 0,
+  };
   const asleep = reason === 'bedtime' || reason === 'exhausted';
   let d = decision && typeof decision === 'object' ? decision : {};
   let effectiveSource = source;
@@ -509,14 +523,36 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
 
   // his needs evolve with the stretch he just chose; finishing
   // something or reading something lifts him
-  const finishedSomething = (next.structures?.length ?? 0) > (state.structures?.length ?? 0)
-    || next.inventions.some((i) => i.progress >= 100) && !state.inventions.some((i) => i.progress >= 100 && i.id === next.inventions.find((x) => x.progress >= 100)?.id);
+  const finishedSomething = (next.structures?.length ?? 0) > before.structures
+    || next.inventions.filter((i) => i.progress >= 100).length > before.finishedCreations
+    || (next.reno && before.renoStage !== null && (next.reno.stage > before.renoStage || (next.reno.doneAt && !before.renoDone)));
+  const readSomething = (next.books?.length ?? 0) > before.books;
   next.needs = nextNeeds(cleanNeeds(state.needs), {
     location, activity: next.now.activity, asleep, weather,
     finished: finishedSomething,
-    read: (next.books?.length ?? 0) > (state.books?.length ?? 0),
+    read: readSomething,
   });
+  // who he is becoming drifts with what this stretch actually held:
+  // finishing, town, reno mess, trades, finds, weather (see state.mjs)
+  const newTrades = (next.ledger ?? []).slice(before.ledger);
+  const evolved = evolvePersonality(next.personality, {
+    location, activity: next.now.activity, asleep, weather,
+    needsBefore: cleanNeeds(state.needs),
+    finished: finishedSomething, read: readSomething,
+    found: (next.finds?.length ?? 0) > before.finds,
+    renoWork: Boolean(next.reno && !next.reno.doneAt && next.reno.stage >= 1
+      && (location === 'home' || location === 'workbench')
+      && (next.reno.progress !== before.renoProgress || next.reno.stage !== before.renoStage)),
+    soldTreasure: newTrades.some((l) => l.kind === 'sell' && l.item === 'find'),
+    soldCraft: newTrades.some((l) => l.kind === 'sell' && l.item === 'craft'),
+    boughtTreat: newTrades.some((l) => l.kind === 'buy' && GOODS[l.item]?.kind === 'hobby'),
+    tick: next.ticks, now,
+  });
+  next.personality = evolved.personality;
   next.journal.push({ at: stamp, clock: `${time.date} ${time.clock}`, location, text: next.now.thought, weather: weather?.summary ?? 'unknown', source: effectiveSource });
+  if (evolved.realization) {
+    next.journal.push({ at: stamp, clock: `${time.date} ${time.clock}`, location, text: evolved.realization, weather: weather?.summary ?? 'unknown', source: 'realization' });
+  }
   for (const key of ['books', 'inventions', 'finds', 'journal', 'projects', 'milestones', 'ledger']) next[key] = (next[key] ?? []).slice(-LIMITS[key]);
   return next;
 }

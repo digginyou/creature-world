@@ -54,8 +54,10 @@ export function makeSky(scene, renderer, snowables, quality) {
   sun.castShadow = true;
   const size = quality === 'low' ? 1024 : 2048;
   sun.shadow.mapSize.set(size, size);
-  // wide enough to cover Winterpeg as well as the cottage clearing
-  Object.assign(sun.shadow.camera, { left: -70, right: 140, top: 75, bottom: -55, near: 5, far: 280 });
+  // wide enough to cover the quadrupled Winterpeg (x to 260, z to
+  // 118) as well as the cottage clearing; the same 2048 map spread
+  // wider softens shadows a little, which the snow forgives
+  Object.assign(sun.shadow.camera, { left: -90, right: 285, top: 150, bottom: -95, near: 5, far: 460 });
   sun.shadow.bias = -0.0003;
   sun.shadow.normalBias = 0.04;
   sun.target.position.set(-5, 0, -3);

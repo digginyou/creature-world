@@ -16,7 +16,7 @@ const rectDist = (x, z, b) => Math.hypot(
 
 test('no street tree stands in a street, canopy included', () => {
   const trees = townTrees();
-  assert.ok(trees.length >= 20, `expected a planted town, got ${trees.length} trees`);
+  assert.ok(trees.length >= 100, `expected a planted town, got ${trees.length} trees`);
   for (const t of trees) {
     for (const road of roadRects()) {
       assert.ok(rectDist(t.x, t.z, road) >= t.r,
@@ -27,7 +27,7 @@ test('no street tree stands in a street, canopy included', () => {
 
 test('buildings have breathing room and do not repeat cookie-cutter', () => {
   const specs = townLayout();
-  assert.ok(specs.length >= 34, `expected a real town, got ${specs.length}`);
+  assert.ok(specs.length >= 120, `expected the quadrupled town, got ${specs.length}`);
   for (let i = 0; i < specs.length; i += 1) {
     for (let j = i + 1; j < specs.length; j += 1) {
       const a = specs[i]; const b = specs[j];
@@ -35,10 +35,16 @@ test('buildings have breathing room and do not repeat cookie-cutter', () => {
       const dz = Math.max(Math.abs(a.cz - b.cz) - (a.d + b.d) / 2, 0);
       assert.ok(Math.hypot(dx, dz) >= 0.5, `buildings crowd near ${a.cx.toFixed(1)},${a.cz.toFixed(1)}`);
     }
-    // fronts clear the widened carriageways
-    if (specs[i].axis === 'z') {
+    // fronts clear the widened carriageways: Main Street for the
+    // old core, and each expansion building's own street
+    if (specs[i].axis === 'z' && !specs[i].kind) {
       assert.ok(Math.abs(specs[i].cz - MAIN_Z) - specs[i].d / 2 >= MAIN_HALF + 2.4,
         `building at ${specs[i].cx.toFixed(1)} fronts too close to Main Street`);
+    }
+    if (specs[i].street != null) {
+      const half = specs[i].street === 68 ? 3.6 : 4.2;
+      assert.ok(Math.abs(specs[i].cz - specs[i].street) - specs[i].d / 2 >= half + 2.4,
+        `building at ${specs[i].cx.toFixed(1)},${specs[i].cz.toFixed(1)} fronts too close to its street`);
     }
   }
   assert.ok(new Set(specs.map((s) => s.floors)).size >= 4, 'heights vary 1-4 floors');
@@ -49,13 +55,19 @@ test('buildings have breathing room and do not repeat cookie-cutter', () => {
 });
 
 test('signposts stand clear of the roads and every blade points somewhere real', () => {
-  assert.ok(SIGNPOSTS.length >= 4);
+  assert.ok(SIGNPOSTS.length >= 9);
   const places = {
     'Shops & Home': [-4, 24], 'Main Street': null, 'Winterpeg Books': [20, 22],
     'Hotel Winterpeg': [24, 37], "Mabel's Café": [44, 22], 'Starlight Cinema': [48, 37],
     'Plaza & Fountain': [74, 44], 'Post Office': [94, 37], Fountain: [74, 44],
     'Clock Tower': [84, 39], 'Prairie Flowers': [70, 22],
     'The Velvet Antler': [100, 22], 'Water Tower': [120, 50],
+    'Willow Diner': [142, 22], 'North Star Grocery': [170, 38],
+    'Market Street': [96, 96], 'Winterpeg Hardware': [194, 22],
+    'Centennial Park': [222, 81], 'Winterpeg Chapel': [220, 22],
+    'Community Hall': [74, 104], 'Winterpeg Arena': [121, 104],
+    'Winterpeg School': [52, 88], 'Skating Pond': [223, 81],
+    'East Lookout': [248, 108],
   };
   for (const post of SIGNPOSTS) {
     for (const road of roadRects()) {
@@ -95,7 +107,7 @@ test('web bubbles linger; touch bubbles keep the old feel', () => {
 test('the visitor can walk the whole town, and walking answers fast', () => {
   // Dec 23: the orbit camera is gone; its roaming bounds became the
   // visitor's world bounds, which must still cover all of Winterpeg
-  assert.ok(BOUNDS.x1 >= 124 && BOUNDS.z1 >= 53, 'visitor bounds cover Winterpeg');
+  assert.ok(BOUNDS.x1 >= 260 && BOUNDS.z1 >= 118, 'visitor bounds cover the quadrupled Winterpeg');
   assert.ok(BOUNDS.x0 <= -40 && BOUNDS.z0 <= -30, 'and the cottage, library and woods');
   // half a second of walking reaches most of full speed (no laggy glide)
   const v = createVisitor(100, 44, -Math.PI / 2);

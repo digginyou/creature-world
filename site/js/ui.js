@@ -13,6 +13,72 @@ function el(tag, className, text) {
   return node;
 }
 
+// ---- About Noodle -----------------------------------------------------------
+// The diary's personality section, shaped by a pure function so tests can
+// hold it. The site cannot import brain/state.mjs, so the trait labels,
+// band descriptors and seeded defaults are mirrored here — keep them in
+// step with brain/state.mjs (DEFAULT_TRAITS / TRAIT_WORDS /
+// defaultPersonality). A state saved before personality existed, or a
+// corrupt one, still renders as the seeded Noodle rather than breaking.
+const ABOUT_TRAITS = [
+  ['bravery', 'Bravery', ['very cautious, happiest on known paths', 'cautious, but curiosity keeps winning', 'quietly brave', 'bold — first through any new door']],
+  ['tidiness', 'Tidiness', ['happily messy', 'tidy in bursts, then a glorious relapse', 'likes things in their places', 'fiercely tidy; would label his labels']],
+  ['pride', 'Pride', ['self-deprecating about his work', 'pleased when a thing he made works', 'proud of his handiwork and keen to show it', 'grandly proud; accepts applause from the furniture']],
+  ['sentimentality', 'Sentimentality', ['unsentimental; things are just things', 'keeps the odd keepsake', 'sentimental about gifts, treasures and letters', 'deeply sentimental; everything has a story']],
+  ['mischief', 'Mischief', ['earnest; rarely teases', 'a gentle tease', 'mischievous in a kind way', 'a tiny menace, kindly meant']],
+  ['sociability', 'Sociability', ['solitary; recharges alone', 'friendly in small doses', 'sociable; loves mail, visitors and shop counters', 'thrives on company and an audience']],
+];
+const ABOUT_DEFAULT_TRAITS = { bravery: 38, tidiness: 67, pride: 58, sentimentality: 74, mischief: 46, sociability: 62 };
+const ABOUT_DEFAULT_LIKES = [
+  { thing: 'making things by hand', strength: 42, kind: 'activity' },
+  { thing: 'gifts and letters from visitors', strength: 38, kind: 'people' },
+  { thing: 'blizzards', strength: -38, kind: 'weather' },
+  { thing: 'hot soup on a cold day', strength: 34, kind: 'food' },
+  { thing: 'the library', strength: 30, kind: 'place' },
+  { thing: 'reno dust on everything', strength: -22, kind: 'home' },
+];
+const ABOUT_DEFAULT_QUIRKS = [
+  'Names leftover screws and gears, then feels guilty about selling treasures.',
+  'Inspects every gift from four angles before assigning it a place of honour.',
+  'Counts his coins twice, in case arithmetic has changed its mind.',
+];
+const ABOUT_DEFAULT_CATCHPHRASES = ['For science.', 'Well now.', 'Barely, but with style.'];
+const ABOUT_DEFAULT_SELF = 'I am Noodle: deeply sentimental; everything has a story, and likes things in their places. I have learned I love making things by hand and gifts and letters from visitors. I could do without blizzards.';
+const aboutBand = (v) => (v >= 70 ? 3 : v >= 45 ? 2 : v >= 25 ? 1 : 0);
+const aboutText = (v, max) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '');
+
+export function aboutNoodle(state) {
+  const p = state?.personality && typeof state.personality === 'object' ? state.personality : {};
+  const traitsIn = p.traits && typeof p.traits === 'object' ? p.traits : {};
+  const traits = ABOUT_TRAITS.map(([key, label, words]) => {
+    const raw = Number(traitsIn[key]);
+    const value = Number.isFinite(raw) ? Math.max(0, Math.min(100, Math.round(raw))) : ABOUT_DEFAULT_TRAITS[key];
+    return { key, label, value, band: aboutBand(value), descriptor: words[aboutBand(value)] };
+  });
+  const rawLikes = Array.isArray(p.likes) ? p.likes : ABOUT_DEFAULT_LIKES;
+  const cleaned = rawLikes
+    .filter((l) => l && typeof l === 'object' && aboutText(l.thing, 60) && Number.isFinite(Number(l.strength)) && Number(l.strength) !== 0)
+    .map((l) => ({
+      thing: aboutText(l.thing, 60),
+      strength: Math.max(-100, Math.min(100, Math.round(Number(l.strength)))),
+      kind: aboutText(l.kind, 20) || 'thing',
+    }))
+    .sort((a, b) => Math.abs(b.strength) - Math.abs(a.strength))
+    .slice(0, 24);
+  const stringList = (list, max) => (Array.isArray(list)
+    ? [...new Set(list.map((v) => aboutText(v, 140)).filter(Boolean))].slice(0, max) : []);
+  const dominant = traits.reduce((best, t) => (t.value > best.value ? t : best), traits[0]);
+  return {
+    traits,
+    dominant: dominant.key,
+    likes: cleaned.filter((l) => l.strength > 0),
+    dislikes: cleaned.filter((l) => l.strength < 0),
+    quirks: stringList(p.quirks, 8).length ? stringList(p.quirks, 8) : [...ABOUT_DEFAULT_QUIRKS],
+    catchphrases: stringList(p.catchphrases, 5).length ? stringList(p.catchphrases, 5) : [...ABOUT_DEFAULT_CATCHPHRASES],
+    selfConcept: aboutText(p.selfConcept, 340) || ABOUT_DEFAULT_SELF,
+  };
+}
+
 const safeLink = (url) => typeof url === 'string' && url.startsWith('https://en.wikipedia.org/');
 const when = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winnipeg', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
 
@@ -185,6 +251,53 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
     return li;
   }
 
+  // About Noodle: who he is becoming, at the top of his diary's Him tab.
+  // Rebuilt on every state poll (render -> list), so it moves as he does.
+  function aboutEntry() {
+    const about = aboutNoodle(world);
+    const li = el('li', 'about-noodle');
+    li.append(el('small', '', 'about noodle · who he is becoming'));
+    li.append(el('strong', '', 'About Noodle'));
+    if (about.selfConcept) li.append(el('p', 'about-self', about.selfConcept));
+    const bars = el('div', 'about-traits');
+    for (const trait of about.traits) {
+      const row = el('div', `about-trait${trait.key === about.dominant ? ' dominant' : ''}`);
+      row.title = `${trait.label}: ${trait.value}/100 — ${trait.descriptor}`;
+      row.append(el('span', 'about-trait-label', trait.label));
+      const track = el('span', 'about-track');
+      const fill = el('span', 'about-fill');
+      fill.style.width = `${trait.value}%`;
+      track.append(fill);
+      row.append(track, el('span', 'about-trait-value', String(trait.value)));
+      row.append(el('span', 'about-trait-words', trait.descriptor));
+      bars.append(row);
+    }
+    li.append(bars);
+    const feelings = (title, items) => {
+      if (!items.length) return;
+      li.append(el('p', 'about-heading', title));
+      const ul = el('ul', 'about-feelings');
+      for (const item of items) {
+        const row = el('li');
+        row.append(el('span', '', item.thing), el('span', 'about-strength', item.strength > 0 ? `+${item.strength}` : String(item.strength)));
+        ul.append(row);
+      }
+      li.append(ul);
+    };
+    feelings('He has learned he likes', about.likes);
+    feelings('He could do without', about.dislikes);
+    if (about.quirks.length) {
+      li.append(el('p', 'about-heading', 'Quirks'));
+      const ul = el('ul', 'about-quirks');
+      for (const quirk of about.quirks) ul.append(el('li', '', quirk));
+      li.append(ul);
+    }
+    if (about.catchphrases.length) {
+      li.append(el('p', 'about-catchphrases', `He says, now and then: ${about.catchphrases.map((c) => `“${c}”`).join(' · ')}`));
+    }
+    return li;
+  }
+
   function list() {
     if (!world) return;
     const rows = {
@@ -193,6 +306,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
         const active = (world.projects ?? []).filter((p) => !p.doneAt);
         const built = [...(world.structures ?? [])].reverse();
         return [
+          aboutEntry(),
           world.self ? entry('Who he is now', world.self, 'rewritten each night while he sleeps') : null,
           world.story ? entry('His story so far', world.story, 'what he remembers') : null,
           world.forest?.felled ? entry('Lumber and seedlings', `${world.forest.felled} spruce felled for the building, and every one replaced with a seedling.`, `${Math.round(world.wood ?? 0)} planks in stock`) : null,

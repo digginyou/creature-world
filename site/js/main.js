@@ -10,23 +10,23 @@ import { buildHouse } from './house.js';
 import { buildPublicLibrary } from './publicLibrary.js';
 import { makeRenovation } from './renovation.js';
 import { makeGrove } from './grove.js';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261223c';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261223c';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261223d';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261223d';
 import { buildShops } from './shops.js';
-import { buildTown } from './town.js';
-import { makeSky, winnipegNow } from './sky.js';
+import { buildTown } from './town.js?v=20261223d';
+import { makeSky, winnipegNow } from './sky.js?v=20261223d';
 import { makeCreature } from './creature.js';
 import { makeBelongings } from './belongings.js';
-import { makeWalker, SPOTS } from './nav.js';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js';
-import { dangerOutside, INDOORS } from './rules.js';
-import { makeUI } from './ui.js';
+import { makeWalker, SPOTS } from './nav.js?v=20261223d';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261223d';
+import { dangerOutside, INDOORS } from './rules.js?v=20261223d';
+import { makeUI } from './ui.js?v=20261223d';
 import { resolveTier, rememberTier } from './quality.js';
 import { makeControls } from './controls.js';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261223c';
-import { BUILDINGS } from './interiors.js';
-import { groundHeight } from './terrain.js';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js?v=20261223d';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261223d';
+import { BUILDINGS } from './interiors.js?v=20261223d';
+import { groundHeight } from './terrain.js?v=20261223d';
 
 const canvas = document.getElementById('scene');
 const params = new URLSearchParams(location.search);
@@ -214,7 +214,9 @@ const GROUPS = {
   garden: ['garden', 'gardenMid', 'gardenFront'],
   park: ['park', 'parkGate', 'parkPath'],
   shops: ['plaza', 'hardwareWindow', 'hardwareCounter', 'gardenWindow', 'gardenCounter', 'bookWindow', 'bookCounter'],
-  town: ['townGate', 'mainStroll', 'cafeWindow', 'bakeryWindow', 'cinemaFront', 'townFountain', 'townBench', 'clockTower', 'postOffice', 'mainStroll2', 'townPlaza'],
+  town: ['townGate', 'mainStroll', 'cafeWindow', 'bakeryWindow', 'cinemaFront', 'townFountain', 'townBench', 'clockTower', 'postOffice', 'mainStroll2', 'townPlaza',
+    'dinerWindow', 'groceryWindow', 'townHardware', 'apartmentsFront', 'chapelFront', 'mainStrollEast', 'elmStroll',
+    'schoolFront', 'communityHall', 'arenaFront', 'marketStroll', 'parkSquare', 'parkPond', 'lookoutSpot'],
 };
 
 function buildThoughts() {

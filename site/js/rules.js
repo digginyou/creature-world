@@ -62,7 +62,7 @@ export function nextNeeds(needs, { location = 'home', activity = '', asleep = fa
   } else {
     n.hunger += 6;
     if (EATING.test(act)) n.hunger -= 48;
-    else if (location === 'town' && /cafe|café|bakery|crumb/i.test(act)) n.hunger -= 30;
+    else if (location === 'town' && /cafe|café|bakery|crumb|diner|grocery|pancakes/i.test(act)) n.hunger -= 30;
     // happiness drifts toward a contented middle, place and weather push it
     n.happiness += Math.sign(58 - n.happiness) * Math.min(2, Math.abs(58 - n.happiness));
     if (location === 'park' || location === 'garden') n.happiness += weather?.sky === 'clear' ? 7 : 3;

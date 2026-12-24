@@ -9,6 +9,18 @@
 // sidewalks with real gaps and varied setbacks/heights/roofs, street
 // trees stand in the planting strip clear of the carriageway (canopy
 // included), and signposts carry pointed blades that actually point.
+//
+// Dec 23 evening, the user's directive: "expand town map to quadruple
+// the size." The old core (x 6-124, z 10-64, 37 buildings) is laid out
+// by the original stream untouched; the new districts are appended by
+// a second seeded stream so nothing already standing moves. Main
+// Street runs east to x=236 through a residential east end (houses,
+// yards, fences), and two southern avenues — Elm Avenue (z=68) and
+// Market Street (z=96, workshops and stalls) — carry the town south
+// to z=118, with Centennial Park and its skating pond in the
+// south-east and a lookout beyond Market Street's east end. The built
+// rect grows from 118x54 to 254x108: 4.3x the footprint, ~3.7x the
+// buildings.
 
 function rng(seed = 1) {
   let s = seed >>> 0;
@@ -19,21 +31,47 @@ function rng(seed = 1) {
 }
 
 export const MAIN_Z = 30;
-export const CROSS = [38, 62, 86, 110];
+export const ELM_Z = 68; // the southern residential avenue
+export const MARKET_Z = 96; // workshops, stalls, school, hall, arena
+export const OLD_CROSS = [38, 62, 86, 110];
+export const CROSS = [...OLD_CROSS, 134, 158, 182, 206, 230];
 export const TOWN_X0 = 6;
-export const TOWN_X1 = 124;
+export const TOWN_X1 = 260;
+export const TOWN_Z0 = 10;
+export const TOWN_Z1 = 118;
+// the built town before the Dec 23 expansion, and as it now stands:
+// the area ratio of these two rects is the "quadruple" measure
+export const OLD_TOWN_RECT = { x0: 6, x1: 124, z0: 10, z1: 64 };
+export const TOWN_RECT = { x0: TOWN_X0, x1: TOWN_X1, z0: TOWN_Z0, z1: TOWN_Z1 };
+export const rectArea = (r) => (r.x1 - r.x0) * (r.z1 - r.z0);
+// Centennial Park, its skating pond, and the east lookout
+export const PARK = { x0: 210, x1: 234, z0: 72, z1: 90 };
+export const POND = { x: 223, z: 81, rx: 8.5, rz: 4.6 };
+export const LOOKOUT = { x: 248, z: 108 };
+// market stalls along Market Street's north sidewalk
+export const MARKET_STALLS = [24, 44, 64, 84, 104, 128, 148, 168, 188];
 // half-widths of the carriageways and how far building fronts sit
 // from the street centre line (road + sidewalk + planting strip)
 export const MAIN_HALF = 4.2;
 export const CROSS_HALF = 3.6;
+export const ELM_HALF = 3.6;
+export const MARKET_HALF = 4.2;
 export const MAIN_FRONT = 7.2;
 export const CROSS_FRONT = 6.6;
+export const ELM_FRONT = 6.6;
+export const MARKET_FRONT = 7.2;
 
 // the carriageways as rectangles, for tree/signpost clearance tests
 export function roadRects() {
   return [
     { x0: TOWN_X0, x1: TOWN_X1, z0: MAIN_Z - MAIN_HALF, z1: MAIN_Z + MAIN_HALF },
-    ...CROSS.map((cx) => ({ x0: cx - CROSS_HALF, x1: cx + CROSS_HALF, z0: 12, z1: 58 })),
+    { x0: 14, x1: 256, z0: ELM_Z - ELM_HALF, z1: ELM_Z + ELM_HALF },
+    { x0: 14, x1: 256, z0: MARKET_Z - MARKET_HALF, z1: MARKET_Z + MARKET_HALF },
+    ...CROSS.filter((cx) => cx !== 230).map((cx) => ({ x0: cx - CROSS_HALF, x1: cx + CROSS_HALF, z0: 12, z1: 110 })),
+    // the x=230 cross street gives way to Centennial Park between
+    // Elm Avenue and Market Street
+    { x0: 230 - CROSS_HALF, x1: 230 + CROSS_HALF, z0: 12, z1: ELM_Z + ELM_HALF },
+    { x0: 230 - CROSS_HALF, x1: 230 + CROSS_HALF, z0: MARKET_Z - MARKET_HALF, z1: 110 },
   ];
 }
 
@@ -49,6 +87,7 @@ export function streetRects() {
     { x0: -5, x1: 12, z0: 22.6, z1: 25.8 }, // connector, east along the shops apron
     { x0: 9, x1: 18, z0: 23.5, z1: 32 }, // connector curving south to Main
     { x0: 63, x1: 85, z0: 36, z1: 53 }, // plaza paving
+    { ...PARK }, // Centennial Park: green, paths and pond, no wild trees
   ];
 }
 
@@ -57,8 +96,9 @@ export function streetRects() {
 // townTrees() are exempt by design (planting strip); everything wild
 // stays outside, canopy included, so no trunk or crown overhangs a
 // street. Margins: west edge clears Main Street's start (x=6) by a
-// canopy, south edge clears the cross streets' ends (z=58).
-export const TOWN_CLEAR = { x0: 3, x1: 128, z0: 8, z1: 62 };
+// canopy, south edge clears the cross streets' ends (z=110) and the
+// south back row, east edge clears Main Street's end (x=236).
+export const TOWN_CLEAR = { x0: 3, x1: 264, z0: 8, z1: 122 };
 export function clearOfTown(x, z, rad = 0) {
   const dx = Math.max(TOWN_CLEAR.x0 - x, 0, x - TOWN_CLEAR.x1);
   const dz = Math.max(TOWN_CLEAR.z0 - z, 0, z - TOWN_CLEAR.z1);
@@ -147,8 +187,10 @@ export function townLayout() {
   }
 
   // cross-street rows: houses and smaller blocks facing the side
-  // streets, two deep on each side, spaced wider than before
-  for (const cx of CROSS) {
+  // streets, two deep on each side, spaced wider than before.
+  // OLD_CROSS only: the new cross streets get their rows from the
+  // expansion stream below, so the old core never reshuffles.
+  for (const cx of OLD_CROSS) {
     for (const side of [-1, 1]) {
       for (const depth of [9.9, 17.6]) {
         for (let z = 13.5; z < 56; z += between(7.0, 9.0)) {
@@ -206,7 +248,143 @@ export function townLayout() {
       && Math.abs(s.cz - k.cz) < (s.d + k.d) / 2 + 0.55);
     if (!clash) kept.push(s);
   }
-  return kept;
+  return [...kept, ...newDistricts(kept)];
+}
+
+// The Dec 23 expansion districts, from their own seeded stream: the
+// east residential end of Main Street, Elm Avenue and Market Street
+// to the south, and the back rows behind them. Named places stand at
+// exact lots first and the generic rows step around them (and around
+// every cross street) the same way the old Main Street rows do.
+const NAMED_NEW = [
+  { x: 142, street: MAIN_Z, front: MAIN_FRONT, side: -1, sign: 'WILLOW DINER', floors: 2, w: 8.4, d: 7.0, shop: true, kind: 'diner' },
+  { x: 170, street: MAIN_Z, front: MAIN_FRONT, side: 1, sign: 'NORTH STAR GROCERY', floors: 2, w: 9.0, d: 7.6, shop: true, kind: 'grocery' },
+  { x: 194, street: MAIN_Z, front: MAIN_FRONT, side: -1, sign: 'WINTERPEG HARDWARE', floors: 2, w: 8.6, d: 7.2, shop: true, kind: 'hardware' },
+  { x: 218, street: MAIN_Z, front: MAIN_FRONT, side: 1, sign: 'MAPLE APARTMENTS', floors: 4, w: 10.5, d: 8.0, shop: false, kind: 'apartments' },
+  { x: 220, street: MAIN_Z, front: MAIN_FRONT, side: -1, sign: 'WINTERPEG CHAPEL', floors: 1, w: 7.2, d: 7.0, shop: false, kind: 'chapel', roof: 'pitched' },
+  { x: 29, street: MARKET_Z, front: MARKET_FRONT, side: -1, sign: 'ELM & IRON WORKSHOPS', floors: 1, w: 9.0, d: 7.0, shop: false, kind: 'workshop', roof: 'flat' },
+  { x: 52, street: MARKET_Z, front: MARKET_FRONT, side: -1, sign: 'WINTERPEG SCHOOL', floors: 2, w: 11.0, d: 8.0, shop: false, kind: 'school' },
+  { x: 74, street: MARKET_Z, front: MARKET_FRONT, side: 1, sign: 'COMMUNITY HALL', floors: 2, w: 9.6, d: 7.6, shop: false, kind: 'hall' },
+  { x: 121, street: MARKET_Z, front: MARKET_FRONT, side: 1, sign: 'WINTERPEG ARENA', floors: 2, w: 13.0, d: 9.0, shop: false, kind: 'arena', roof: 'gable' },
+];
+
+function newDistricts(existing) {
+  const r = rng(20261223);
+  const between = (a, b) => a + (b - a) * r();
+  const pick = (list) => list[Math.floor(r() * list.length)];
+  const out = [];
+  let lastTone = -1;
+  const dress = (s) => {
+    s.roof = s.roof ?? (s.house ? pick(['pitched', 'gable', 'hip'])
+      : s.kind === 'workshop' ? pick(['flat', 'flat', 'pitched']) : pick(ROOFS));
+    // never the same wall tone as the neighbour just placed
+    s.tone = (lastTone + 1 + Math.floor(r() * 10)) % 12;
+    lastTone = s.tone;
+    return s;
+  };
+  const place = (s) => {
+    const clash = [...existing, ...out].some((k) => Math.abs(s.cx - k.cx) < (s.w + k.w) / 2 + 0.55
+      && Math.abs(s.cz - k.cz) < (s.d + k.d) / 2 + 0.55);
+    if (!clash) out.push(dress(s));
+    return !clash;
+  };
+
+  for (const n of NAMED_NEW) {
+    const setback = between(0.1, 0.6);
+    place({
+      cx: n.x, cz: n.street + n.side * (n.front + setback + n.d / 2),
+      w: n.w, d: n.d, face: -n.side, axis: 'z', floors: n.floors,
+      shop: n.shop, sign: n.sign, cinema: false, house: false,
+      kind: n.kind, roof: n.roof ?? null, setback,
+      street: n.street, side: n.side, front: n.front,
+    });
+  }
+
+  // one generic row fronting an east-west street. kindMix decides
+  // house / shop / workshop per lot; yards (lawn + picket fence) go
+  // to houses where yard is set, with a deeper setback to hold them.
+  const row = ({ x0, x1, street, side, front, houseP, shopP, yard = false, gap = [1.1, 1.9] }) => {
+    let x = x0 + between(0, 1.4);
+    while (x < x1 - 4.4) {
+      const w = between(4.2, 6.4);
+      const cx = x + w / 2;
+      const cross = CROSS.find((c) => Math.abs(cx - c) < w / 2 + 5.6);
+      if (cross !== undefined) { x = cross + 5.7; continue; }
+      const namedLot = NAMED_NEW.find((n) => n.street === street && n.side === side
+        && x < n.x + n.w / 2 + 1.1 && x + w > n.x - n.w / 2 - 1.1);
+      if (namedLot) { x = namedLot.x + namedLot.w / 2 + between(1.2, 2.0); continue; }
+      // the lookout platform keeps its lot on Market Street's south side
+      if (street === MARKET_Z && side === 1 && x < LOOKOUT.x + 9 && x + w > LOOKOUT.x - 9.5) {
+        x = LOOKOUT.x + 9.1; continue;
+      }
+      if (cx + w / 2 > x1) break;
+      const roll = r();
+      const house = roll < houseP;
+      const shop = !house && roll < houseP + shopP;
+      const kind = house ? 'house' : shop ? 'shop' : 'workshop';
+      const d = house ? between(4.4, 5.8) : between(5.6, 7.4);
+      const hasYard = house && yard;
+      const setback = hasYard ? between(1.4, 2.8) : between(0, 1.6);
+      const floors = house ? (r() < 0.55 ? 1 : 2)
+        : kind === 'workshop' ? (r() < 0.6 ? 1 : 2)
+          : (r() < 0.5 ? 2 : r() < 0.8 ? 3 : 1);
+      place({
+        cx, cz: street + side * (front + setback + d / 2), w, d,
+        face: -side, axis: 'z', floors, shop, sign: null, cinema: false,
+        house, kind, yard: hasYard, setback, street, side, front,
+      });
+      x += w + between(gap[0], gap[1]);
+    }
+  };
+
+  // a back row of houses on a garden lane, facing the given way
+  const backRow = ({ x0, x1, cz, face, yard = false }) => {
+    let x = x0 + between(0, 2);
+    while (x < x1 - 4.4) {
+      const w = between(4.4, 5.9);
+      const cx = x + w / 2;
+      const cross = CROSS.find((c) => Math.abs(cx - c) < w / 2 + 5.2);
+      if (cross !== undefined) { x = cross + 5.3; continue; }
+      if (cx + w / 2 > x1) break;
+      const d = between(4.2, 5.4);
+      place({
+        cx, cz: cz + between(-0.8, 0.8), w, d, face, axis: 'z',
+        floors: r() < 0.55 ? 1 : 2, shop: false, sign: null, cinema: false,
+        house: true, kind: 'house', yard, setback: between(0, 1.2),
+        street: null, side: -face, front: null,
+      });
+      x += w + between(1.7, 3.0);
+    }
+  };
+
+  // east residential: Main Street east of the old core, houses with
+  // yards and fences among a few shops, both sides
+  row({ x0: 127, x1: 255, street: MAIN_Z, side: -1, front: MAIN_FRONT, houseP: 0.66, shopP: 0.34, yard: true });
+  row({ x0: 127, x1: 255, street: MAIN_Z, side: 1, front: MAIN_FRONT, houseP: 0.66, shopP: 0.34, yard: true });
+  backRow({ x0: 129, x1: 254, cz: 12.6, face: 1 }); // north back row, east
+  backRow({ x0: 129, x1: 254, cz: 50.5, face: 1, yard: true }); // garden-lane row between Main and Elm, east
+  // Elm Avenue: houses south of the old core and east, yards east;
+  // the south row pauses for Centennial Park and resumes beyond it
+  row({ x0: 127, x1: 255, street: ELM_Z, side: -1, front: ELM_FRONT, houseP: 0.85, shopP: 0.15, yard: true });
+  row({ x0: 16, x1: 207, street: ELM_Z, side: 1, front: ELM_FRONT, houseP: 0.8, shopP: 0.2, yard: true });
+  row({ x0: 238, x1: 255, street: ELM_Z, side: 1, front: ELM_FRONT, houseP: 0.85, shopP: 0.15, yard: true });
+  // Market Street: workshops and shops, stalls on the north sidewalk
+  row({ x0: 16, x1: 207, street: MARKET_Z, side: -1, front: MARKET_FRONT, houseP: 0.12, shopP: 0.43, gap: [1.2, 2.0] });
+  row({ x0: 238, x1: 255, street: MARKET_Z, side: -1, front: MARKET_FRONT, houseP: 0.3, shopP: 0.4, gap: [1.2, 2.0] });
+  row({ x0: 16, x1: 255, street: MARKET_Z, side: 1, front: MARKET_FRONT, houseP: 0.12, shopP: 0.43, gap: [1.2, 2.0] });
+  backRow({ x0: 24, x1: 204, cz: 81.6, face: 1 }); // lane houses in the Elm/Market block interiors
+  backRow({ x0: 20, x1: 252, cz: 114.6, face: -1 }); // south back row
+  return out;
+}
+
+// a yard house's front fence line (with a gate gap at the middle),
+// shared by town.js which draws it and townBlockers which collides
+export function yardFence(s) {
+  if (!s.yard) return null;
+  const z = s.street != null
+    ? s.street + s.side * (s.front + 0.15)
+    : s.cz + s.face * (s.d / 2 + 1.9);
+  return { z, x0: s.cx - s.w / 2 - 0.6, x1: s.cx + s.w / 2 + 0.6, gateHalf: 0.55 };
 }
 
 // Street trees as data too, so the camera can be kept out of their
@@ -218,7 +396,9 @@ export function townTrees() {
   const r = rng(777);
   const between = (a, b) => a + r() * (b - a);
   const buildings = townLayout();
-  const spots = [[44, 24.2], [56, 24.2], [48, 35.6], [94, 35.8]];
+  const spots = [[44, 24.2], [56, 24.2], [48, 35.6], [94, 35.8],
+    [142, 24.2], [170, 35.8], [194, 24.2], [218, 35.8], [220, 24.2],
+    [52, 90.4], [74, 101.6], [121, 101.6], [223, 74.8], [212.5, 81]];
   const clear = (x, z, rad) => {
     for (const road of roadRects()) {
       const dx = Math.max(road.x0 - x, 0, x - road.x1);
@@ -242,7 +422,7 @@ export function townTrees() {
     plant(x, MAIN_Z - 6.35, between(0.8, 1.12));
     if (r() < 0.85) plant(x + between(-2.4, 2.4), MAIN_Z + 6.35, between(0.8, 1.08));
   }
-  for (const cx of CROSS) {
+  for (const cx of OLD_CROSS) {
     for (const side of [-1, 1]) {
       for (let z = 16; z < 54; z += between(8, 11)) {
         if (Math.abs(z - MAIN_Z) < 8.4) continue;
@@ -252,6 +432,51 @@ export function townTrees() {
     }
   }
   plant(70.5, 38.4, 1.2); // clear of the plaza signpost blades plant(80, 50.5, 1.15); plant(66, 50.5, 1.0); plant(82.5, 43, 1.05);
+
+  // the expansion districts, planted from their own stream so the
+  // old town's trees stand exactly where they did. Same rule: whole
+  // canopy clear of every carriageway, plus clear of signposts,
+  // market stalls and the skating pond.
+  const r2 = rng(31337);
+  const between2 = (a, b) => a + r2() * (b - a);
+  const plantNew = (x, z, s) => {
+    const rad = 1.15 * s;
+    if (!clear(x, z, rad)) return;
+    if (SIGNPOSTS.some((p) => Math.hypot(x - p.x, z - p.z) < rad + 2.2)) return;
+    if (MARKET_STALLS.some((sx) => Math.abs(x - sx) < 2.6 && Math.abs(z - 90.7) < 2.4)) return;
+    const pondD = ((x - POND.x) / (POND.rx + rad)) ** 2 + ((z - POND.z) / (POND.rz + rad)) ** 2;
+    if (pondD < 1) return;
+    trees.push({ x, z, s, r: rad });
+  };
+  // Main Street east, both planting strips
+  for (let x = 126; x < 254; x += between2(7, 10.5)) {
+    if (CROSS.some((cx) => Math.abs(cx - x) < 5.6)) continue;
+    plantNew(x, MAIN_Z - 6.35, between2(0.8, 1.12));
+    if (r2() < 0.85) plantNew(x + between2(-2.4, 2.4), MAIN_Z + 6.35, between2(0.8, 1.08));
+  }
+  // Elm Avenue and Market Street planting strips
+  for (let x = 19; x < 254; x += between2(8, 11.5)) {
+    if (CROSS.some((cx) => Math.abs(cx - x) < 5.6)) continue;
+    plantNew(x, ELM_Z - 4.9, between2(0.7, 0.9));
+    if (!(x > PARK.x0 - 3 && x < PARK.x1 + 3)) plantNew(x + between2(-2, 2), ELM_Z + 4.9, between2(0.7, 0.9));
+    plantNew(x + between2(-2, 2), MARKET_Z - 5.7, between2(0.72, 0.95));
+    plantNew(x, MARKET_Z + 5.7, between2(0.72, 0.95));
+  }
+  // cross streets south of Main, and the new ones north of it too
+  for (const cx of CROSS) {
+    for (const side of [-1, 1]) {
+      for (let z = 15; z < 107; z += between2(9, 12.5)) {
+        if (Math.abs(z - MAIN_Z) < 8.4 || Math.abs(z - ELM_Z) < 7.2 || Math.abs(z - MARKET_Z) < 7.8) continue;
+        if (cx <= 110 && z < 56) continue; // the old core already planted these
+        const x = cx + side * 5.85;
+        if (x > PARK.x0 - 1 && x < PARK.x1 + 1 && z > PARK.z0 - 1 && z < PARK.z1 + 1) continue;
+        plantNew(x, z + between2(-1, 1), between2(0.72, 0.98));
+      }
+    }
+  }
+  // Centennial Park shade trees, clear of pond and paths
+  for (const [x, z, s] of [[214, 74.6, 1.15], [231.5, 74.8, 1.05], [214, 87.6, 1.1],
+    [231.5, 87.4, 1.2], [218, 87.8, 0.95], [228, 74.4, 0.9]]) plantNew(x, z, s);
   return trees;
 }
 
@@ -296,6 +521,51 @@ export const SIGNPOSTS = [
       { text: 'Plaza & Fountain', dir: [-1, 0.35] },
     ],
   },
+  {
+    x: 126.5, z: 35.9, // where the old core meets the east end
+    blades: [
+      { text: 'Willow Diner', dir: [1, -0.35] },
+      { text: 'North Star Grocery', dir: [1, 0.1] },
+      { text: 'Market Street', dir: [0.35, 1] },
+      { text: 'Plaza & Fountain', dir: [-1, 0.3] },
+    ],
+  },
+  {
+    x: 177.5, z: 24.4, // east Main Street, before the hardware corner
+    blades: [
+      { text: 'Winterpeg Hardware', dir: [1, -0.1] },
+      { text: 'Centennial Park', dir: [0.85, 0.75] },
+      { text: 'Winterpeg Chapel', dir: [1, -0.25] },
+      { text: "Mabel's Café", dir: [-1, 0.05] },
+    ],
+  },
+  {
+    x: 81.5, z: 90.3, // Market Street by the hall corner
+    blades: [
+      { text: 'Community Hall', dir: [-0.5, 0.85] },
+      { text: 'Winterpeg Arena', dir: [1, 0.3] },
+      { text: 'Winterpeg School', dir: [-1, -0.1] },
+      { text: 'Main Street', dir: [0.15, -1] },
+    ],
+  },
+  {
+    x: 210.5, z: 101.7, // Market Street at the park's south-west corner
+    blades: [
+      { text: 'Centennial Park', dir: [0.7, -0.85] },
+      { text: 'Skating Pond', dir: [0.85, -0.7] },
+      { text: 'East Lookout', dir: [1, 0.2] },
+      { text: 'Winterpeg Arena', dir: [-1, -0.05] },
+    ],
+  },
+  {
+    x: 129.5, z: 63.1, // Elm Avenue, where the south town begins
+    blades: [
+      { text: 'Market Street', dir: [0.2, 1] },
+      { text: 'Willow Diner', dir: [0.5, -1] },
+      { text: 'Centennial Park', dir: [1, 0.25] },
+      { text: 'Plaza & Fountain', dir: [-0.85, -0.6] },
+    ],
+  },
 ];
 
 // axis-aligned solid boxes for the camera, in interiors.js terms
@@ -314,6 +584,22 @@ export function townBlockers() {
   }
   for (const p of SIGNPOSTS) {
     boxes.push({ x0: p.x - 0.18, x1: p.x + 0.18, y0: 0, y1: 3.4, z0: p.z - 0.18, z1: p.z + 0.18 }); // signpost
+  }
+  // the skating pond, the lookout platform, the market stalls and
+  // the park entrance sign are solid too
+  boxes.push({ x0: POND.x - POND.rx, x1: POND.x + POND.rx, y0: 0, y1: 0.55, z0: POND.z - POND.rz, z1: POND.z + POND.rz });
+  boxes.push({ x0: LOOKOUT.x - 3.5, x1: LOOKOUT.x + 3.5, y0: 0, y1: 4.6, z0: LOOKOUT.z - 3.5, z1: LOOKOUT.z + 3.5 });
+  boxes.push({ x0: LOOKOUT.x - 7.7, x1: LOOKOUT.x - 3.5, y0: 0, y1: 4.4, z0: LOOKOUT.z - 1.3, z1: LOOKOUT.z + 1.3 }); // its stairs
+  for (const sx of MARKET_STALLS) {
+    boxes.push({ x0: sx - 1.7, x1: sx + 1.7, y0: 0, y1: 2.5, z0: MARKET_Z - 6.1, z1: MARKET_Z - 4.5 });
+  }
+  boxes.push({ x0: 210.7, x1: 213.3, y0: 0, y1: 2.6, z0: 75.2, z1: 75.7 }); // park sign
+  // yard fences, with the gate gap left walkable
+  for (const s of townLayout()) {
+    const f = yardFence(s);
+    if (!f) continue;
+    boxes.push({ x0: f.x0, x1: s.cx - f.gateHalf, y0: 0, y1: 1.0, z0: f.z - 0.09, z1: f.z + 0.09 });
+    boxes.push({ x0: s.cx + f.gateHalf, x1: f.x1, y0: 0, y1: 1.0, z0: f.z - 0.09, z1: f.z + 0.09 });
   }
   return boxes;
 }

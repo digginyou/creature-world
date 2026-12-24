@@ -54,6 +54,29 @@ function treelines() {
     if (clearOfTown(x, z, 1.6 * s)) planted.push([x, z, s]);
     east += 1;
   }
+  // the Dec 23 bands beyond the quadrupled town's south/east edges
+  let south2 = 0;
+  guard = 0;
+  while (south2 < 110 && guard < 110 * 6) {
+    guard += 1;
+    const x = r(-30, 272);
+    const z = r(124, 162);
+    if (RT() > 0.75) continue;
+    const s = r(1.0, 1.8);
+    if (clearOfTown(x, z, 1.6 * s)) planted.push([x, z, s]);
+    south2 += 1;
+  }
+  let east2 = 0;
+  guard = 0;
+  while (east2 < 85 && guard < 85 * 6) {
+    guard += 1;
+    const x = r(266, 302);
+    const z = r(-26, 124);
+    if (RT() > 0.6) continue;
+    const s = r(1.0, 1.7);
+    if (clearOfTown(x, z, 1.6 * s)) planted.push([x, z, s]);
+    east2 += 1;
+  }
   return planted;
 }
 
@@ -78,8 +101,11 @@ test('town keep-out covers streets, connector and plaza with canopy margin', () 
     }
   }
   assert.ok(clearOfTown(-20, 50, 2.5), 'west woods still plantable');
-  assert.ok(clearOfTown(60, 70, 2.5), 'south of town still plantable');
+  assert.ok(clearOfTown(60, 132, 2.5), 'south of the bigger town still plantable');
   assert.ok(clearOfTown(60, 0, 2.5), 'north of town still plantable');
+  assert.ok(clearOfTown(274, 60, 2.5), 'east of the bigger town still plantable');
+  assert.ok(!clearOfTown(150, 68, 0), 'Elm Avenue is inside the keep-out');
+  assert.ok(!clearOfTown(222, 81, 0), 'Centennial Park is inside the keep-out');
 });
 
 test('both creek crossings of the park path have a bridge', () => {

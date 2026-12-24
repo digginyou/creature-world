@@ -7,7 +7,9 @@
 // rectangle east of the park so Main Street runs level
 export const hillOut = (x, z) => Math.min(
   Math.max(0, x - 33, -52 - x, -z - 22, z - 36),
-  Math.max(0, x - 134, 12 - x, 10 - z, z - 64),
+  // Winterpeg's flat, quadrupled Dec 23: east to the lookout and
+  // south past Market Street, so every new street runs level
+  Math.max(0, x - 268, 12 - x, 10 - z, z - 126),
 );
 
 // the hills ease in instead of creasing along the flat's straight edges:

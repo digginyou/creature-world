@@ -1,6 +1,7 @@
 // A small built-in mind, so he keeps living if Gemini is unreachable.
 import { GOODS, outstandingNeeds, sellableFinds, sellableCrafts } from '../site/js/shopData.js';
 import { cleanNeeds } from '../site/js/rules.js';
+import { cleanPersonality, dominantTrait } from './state.mjs';
 
 const pickFrom = (list, rand) => list[Math.floor(rand() * list.length)];
 
@@ -36,8 +37,59 @@ const MOMENTS = {
     ['watching the fountain', 'The fountain throws water up and catches it. Show-off. I respect it.', 'Splish. Splash. Poetry.'],
     ['reading the cinema marquee', 'The marquee promises a film. The film is not about me. Yet.', 'Tonight! A picture! Probably!'],
     ['listening for the clock bell', 'The clock tower tells the time by hitting it. Efficient.', 'Ding. That is the whole announcement.'],
+    ['pancakes at the Willow Diner, window seat', 'The diner window fogs up. Somewhere in there, pancakes are happening.', 'Window seat. People-watching. Pancakes.'],
+    ['browsing the market stalls', 'I have smelled everything twice. Quality control is my burden.', 'Stalls! Smells! Decisions!'],
+    ['testing the skating pond ice with one careful foot', 'One foot says yes. The other foot has filed a complaint.', 'Careful. Careful. Science.'],
+    ['sunset from the East Lookout', 'The whole town lit up below. I checked. All of it.', 'Look at that. My town.'],
+    ['strolling Elm Avenue, rating front gardens', 'That garden gets full marks. That one gets a stern nod.', 'Elm Avenue. Very leafy. Very judged.'],
   ],
 };
+
+// When Gemini is unreachable his dominant trait still speaks: a flavour
+// moment in that trait's voice, and a pull toward the places it loves.
+// (Needs and errands above still win; this only shapes the free choice.)
+const TRAIT_MOMENTS = {
+  bravery: [
+    ['I have never stood exactly here before. Historic. The ground is honoured.', 'New ground! Mine, briefly!'],
+    ['Somewhere past the familiar is where the interesting lives. I checked. Twice.', 'Onward. The ears have agreed.'],
+  ],
+  tidiness: [
+    ['I sorted that by size, then by how much it annoys me. A perfect system.', 'Everything in its place. Including me.'],
+    ['A tidy corner is a small country with good laws. I am its mayor.', 'Sorted. Labelled. Smug.'],
+  ],
+  pride: [
+    ['I made that. With these arms. The arms have been informed and are insufferable.', 'Handmade! By me! Obviously!'],
+    ['If the furniture could applaud, it would. I can tell by the silence.', 'Take a bow, me.'],
+  ],
+  sentimentality: [
+    ['This one was a gift. Everything here remembers somebody. That is the whole point of a house.', 'Kept. Obviously kept.'],
+    ['I have assigned this a place of honour. The other objects understand. Mostly.', 'Mine, and meant.'],
+  ],
+  mischief: [
+    ['I have hidden one small thing from myself. Future me is going to be furious. Delightful.', 'Heh. No further questions.'],
+    ['The squirrel started it. I am merely finishing it, with dignity and a little dance.', 'Your move, squirrel.'],
+  ],
+  sociability: [
+    ['I wonder who might write today. The mailbox and I have an understanding. It is mostly hope.', 'Any letters? Any?'],
+    ['Company improves a day the way soup improves a cold one. Scientifically. Probably.', 'Visitors make the house bigger.'],
+  ],
+};
+const TRAIT_PLACES = {
+  bravery: ['town', 'park', 'shops'],
+  tidiness: ['home', 'workbench'],
+  pride: ['workbench', 'shops'],
+  sentimentality: ['home', 'garden'],
+  mischief: ['park', 'town', 'shops'],
+  sociability: ['shops', 'town', 'park'],
+};
+
+export function traitFlavor(personality, rand = Math.random) {
+  const p = cleanPersonality(personality);
+  const trait = dominantTrait(p);
+  if (p.traits[trait] < 55) return null;
+  const [thought, say] = pickFrom(TRAIT_MOMENTS[trait], rand);
+  return { trait, thought, say };
+}
 
 const TOPICS = ['Northern lights', 'Prairie crocus', 'Clockwork', 'Red River of the North', 'Snowflake', 'Octopus', 'Candle', 'Honey bee', 'Moon', 'Cheese', 'Wind chill', 'Gear', 'Mycorrhiza', 'Black-capped chickadee', 'Origami'];
 
@@ -112,8 +164,19 @@ export function instinct({ state, allowed, reason, weather, rand = Math.random }
     if (allowed.includes('home')) return goTo('home', 'looking out the window', 'Warm inside, weather outside. That is the correct arrangement and I will defend it.', 'Cozy. Defended.', 'wistful');
   }
   const options = allowed.filter((l) => l !== state.now.location);
-  const location = pickFrom(options.length ? options : allowed, rand);
+  const pool = options.length ? options : allowed;
+  // his dominant trait pulls the free choice toward its places, often
+  // enough to be visible, never so often he becomes a metronome
+  const personality = cleanPersonality(state.personality);
+  const dominant = dominantTrait(personality);
+  const preferred = personality.traits[dominant] >= 60
+    ? TRAIT_PLACES[dominant].filter((l) => pool.includes(l)) : [];
+  const location = preferred.length && rand() < 0.55 ? preferred[0] : pickFrom(pool, rand);
   let [activity, thought, say] = pickFrom(MOMENTS[location], rand);
+  if (rand() < 0.45) {
+    const flavor = traitFlavor(personality, rand);
+    if (flavor) { thought = flavor.thought; say = flavor.say; }
+  }
   if (reason && weather?.alerts?.length) {
     thought = `A ${weather.alerts[0]} out there. I have reviewed the options and chosen "inside".`;
     say = 'Nope. Absolutely not. My ears would leave without me.';

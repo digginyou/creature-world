@@ -2,9 +2,9 @@
 import { growTree } from './trees.js';
 import { GROVE } from './growth.js';
 import { inShops, inShopView, nearTrail } from './shopData.js';
-import { PATH, STREAM, POND, BRIDGES, deckLift } from './crossings.js?v=20261223c';
-import { clearOfTown } from './townLayout.js?v=20261223c';
-import { groundHeight, meadowDensity, SNOW_BLEND_GLSL } from './terrain.js';
+import { PATH, STREAM, POND, BRIDGES, deckLift } from './crossings.js?v=20261223d';
+import { clearOfTown } from './townLayout.js?v=20261223d';
+import { groundHeight, meadowDensity, SNOW_BLEND_GLSL } from './terrain.js?v=20261223d';
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose } from './kit.js';
 
 let R = rng(49);
@@ -390,6 +390,32 @@ function trees(scene, uniforms, quality, snowables) {
       if (RT() > 0.55) continue;
       addTree(x, z, r(1.0, 1.7));
       east += 1;
+    }
+    // Dec 23: Winterpeg quadrupled east and south, swallowing most
+    // of the two bands above (clearOfTown rejects them). Plant the
+    // treelines again beyond the new edges so the town still sits
+    // in wooded country instead of on a bare plain.
+    const south2Want = low ? 45 : 110;
+    let south2 = 0;
+    guard = 0;
+    while (south2 < south2Want && guard < south2Want * 6) {
+      guard += 1;
+      const x = r(-30, 272);
+      const z = r(124, 162);
+      if (RT() > 0.75) continue;
+      addTree(x, z, r(1.0, 1.8));
+      south2 += 1;
+    }
+    const east2Want = low ? 35 : 85;
+    let east2 = 0;
+    guard = 0;
+    while (east2 < east2Want && guard < east2Want * 6) {
+      guard += 1;
+      const x = r(266, 302);
+      const z = r(-26, 124);
+      if (RT() > 0.6) continue;
+      addTree(x, z, r(1.0, 1.7));
+      east2 += 1;
     }
   } finally {
     R = keepR;
