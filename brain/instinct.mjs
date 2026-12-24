@@ -1,6 +1,7 @@
 // A small built-in mind, so he keeps living if Gemini is unreachable.
 import { GOODS, outstandingNeeds, sellableFinds, sellableCrafts } from '../site/js/shopData.js';
 import { cleanNeeds } from '../site/js/rules.js';
+import { isChristmas } from '../site/js/christmasData.js';
 import { cleanPersonality, dominantTrait } from './state.mjs';
 
 const pickFrom = (list, rand) => list[Math.floor(rand() * list.length)];
@@ -136,7 +137,25 @@ function shopErrand({ state, allowed, rand }) {
   return null;
 }
 
-export function instinct({ state, allowed, reason, weather, rand = Math.random }) {
+// in season, town and home moments sometimes notice the dressing
+const CHRISTMAS_MOMENTS = {
+  town: [
+    ['standing under the plaza Christmas tree', 'The tree is wearing lights and does not seem embarrassed. I respect the confidence.', 'Look at it. LOOK at it.'],
+    ['counting the ornaments on the plaza tree', 'I counted the ornaments twice and got two numbers. The tree is keeping secrets.', 'One, two... many. Many ornaments.'],
+    ['following the string lights down Main Street', 'Somebody hung a whole sky of small warm suns over the street. Winterpeg is showing off.', 'Lights! All the way down!'],
+    ['browsing the garlanded market stalls', 'The stalls are wearing garlands. Even the cabbages look festive. The cabbages are thrilled.', 'Festive stalls. Quality checked.'],
+    ['watching the skating pond lanterns', 'Lanterns around the pond, ice in the middle. The pond has dressed for dinner.', 'Lanterns. Ice. Very fancy.'],
+  ],
+  home: [
+    ['admiring his little Christmas tree', 'My tree is small but it has a star and strong opinions. We get along.', 'My tree. Mine. Lit.'],
+    ['looking at the wreath by his door', 'A wreath by my door. The house looks like it knows a secret now.', 'Wreath. Very official.'],
+  ],
+  shops: [
+    ['admiring the wreath on the shop door', 'Even the shop doors are wearing wreaths. Nobody told me there was a dress code.', 'A wreath! On a door!'],
+  ],
+};
+
+export function instinct({ state, allowed, reason, weather, time = null, rand = Math.random }) {
   const asleep = reason === 'bedtime' || reason === 'exhausted';
   if (asleep) {
     return {
@@ -156,7 +175,10 @@ export function instinct({ state, allowed, reason, weather, rand = Math.random }
     return goTo('home', 'cooking soup', 'My stomach is filing a formal complaint. Soup. Immediately. I am a creature of simple, urgent needs.', 'Soup o’clock!', 'hungry');
   }
   if (needs.curiosity >= 78) {
-    if (allowed.includes('town')) return goTo('town', 'strolling Main Street', 'Winterpeg is out there being interesting without me. Unacceptable. I must go and look at all of it.', 'To town!');
+    if (allowed.includes('town')) {
+      if (time && isChristmas(time)) return goTo('town', 'standing under the plaza Christmas tree', 'There is a tree in the plaza wearing a hundred lights and I am not there looking at it. Unacceptable.', 'To the tree!');
+      return goTo('town', 'strolling Main Street', 'Winterpeg is out there being interesting without me. Unacceptable. I must go and look at all of it.', 'To town!');
+    }
     if (allowed.includes('library')) return goTo('library', 'reading', 'My brain itches. Only a book can scratch it. A big one, with facts.', 'Books. Now.');
   }
   if (needs.happiness <= 32) {
@@ -174,6 +196,9 @@ export function instinct({ state, allowed, reason, weather, rand = Math.random }
     ? TRAIT_PLACES[dominant].filter((l) => pool.includes(l)) : [];
   const location = preferred.length && rand() < 0.55 ? preferred[0] : pickFrom(pool, rand);
   let [activity, thought, say] = pickFrom(MOMENTS[location], rand);
+  if (time && isChristmas(time) && CHRISTMAS_MOMENTS[location] && rand() < 0.45) {
+    [activity, thought, say] = pickFrom(CHRISTMAS_MOMENTS[location], rand);
+  }
   if (rand() < 0.45) {
     const flavor = traitFlavor(personality, rand);
     if (flavor) { thought = flavor.thought; say = flavor.say; }

@@ -15,7 +15,7 @@ export function localTime(date = new Date()) {
   const month = Number(parts.month);
   const season = month <= 3 || month === 12 ? 'winter' : month <= 5 ? 'spring' : month <= 8 ? 'summer' : 'autumn';
   return {
-    month, season, weekday: parts.weekday,
+    month, day: Number(parts.day), year: Number(parts.year), season, weekday: parts.weekday,
     hour: Number(parts.hour), minute: Number(parts.minute),
     date: `${parts.year}-${parts.month}-${parts.day}`,
     clock: `${parts.hour}:${parts.minute}`,

@@ -1,5 +1,5 @@
 // Where he goes and how he walks there, indoors and out.
-import { shopSpotPos, shopSpotFace, shopDoor } from './shopData.js?v=20261224a';
+import { shopSpotPos, shopSpotFace, shopDoor } from './shopData.js?v=20261224b';
 
 // inside a shop: browse mid-room facing the back shelves, counter
 // facing the till. The node is the door, so routes walk him in
@@ -59,6 +59,9 @@ export const SPOTS = {
   postOffice: { pos: [94, 0, 35.8], face: 0, node: 'postN', pose: 'examine', group: 'town', view: 'town' },
   mainStroll2: { pos: [102, 0, 30], face: -1.2, node: 'mainD', pose: 'look', group: 'town', view: 'town' },
   townPlaza: { pos: [68, 0, 42], face: 0.4, node: 'plazaC', pose: 'look', group: 'town', view: 'town' },
+  // east of the plaza Christmas tree, facing it (Dec 24; the spot
+  // exists year-round, the brain only sends him in season)
+  christmasTree: { pos: [72.2, 0, 50.5], face: -Math.PI / 2, node: 'treeN', pose: 'look', group: 'town', view: 'town' },
   // the Dec 23 expansion: east Main Street, Elm Avenue, Market
   // Street, Centennial Park and the lookout. Window spots face the
   // named front across its sidewalk, like the old core's.
@@ -89,7 +92,7 @@ export const NODES = {
   // the road east from the clearing garden into Winterpeg
   roadN: [10.6, 24.2], roadW: [11, 30], mainA: [26, 30], mainB: [50, 30], mainC: [74, 30], mainD: [102, 30], mainE: [116, 30],
   cafeN: [44, 24.2], bakeryN: [56, 24.2], cinemaN: [48, 35.6], postN: [94, 35.8],
-  plazaN: [74, 37.5], plazaC: [74, 44], benchN: [70, 47.5], clockN: [80, 36.8],
+  plazaN: [74, 37.5], plazaC: [74, 44], benchN: [70, 47.5], clockN: [80, 36.8], treeN: [72.2, 50.5],
   // every cross street's intersections with Main, Elm and Market, so
   // routes follow the streets instead of cutting through blocks.
   // (x=230 stops at the park: no Elm-Market leg on that street.)
@@ -116,6 +119,7 @@ export const EDGES = [
   ['plaza', 'roadN'], ['roadN', 'roadW'], ['roadW', 'mainA'], ['mainA', 'mainB'], ['mainB', 'mainC'], ['mainC', 'mainD'], ['mainD', 'mainE'],
   ['mainB', 'cafeN'], ['mainB', 'bakeryN'], ['mainB', 'cinemaN'], ['mainD', 'postN'],
   ['mainC', 'plazaN'], ['plazaN', 'plazaC'], ['plazaC', 'benchN'], ['plazaN', 'clockN'], ['plazaC', 'clockN'],
+  ['benchN', 'treeN'],
   // the expansion grid: Main Street east, Elm Avenue, Market Street
   ['mainA', 'm38'], ['m38', 'mainB'], ['mainB', 'm62'], ['m62', 'mainC'], ['mainC', 'm86'],
   ['m86', 'mainD'], ['mainD', 'm110'], ['m110', 'mainE'], ['mainE', 'm134'], ['m134', 'm158'],

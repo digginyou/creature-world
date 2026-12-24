@@ -6,7 +6,7 @@
 // rotation order 'YXZ' and rotation.y = yaw. Forward is
 // (-sin yaw, -cos yaw) in xz. Pitch positive looks up.
 
-import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224a';
+import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224b';
 
 export const EYE = 1.7;
 export const BODY_R = 0.35;
@@ -115,6 +115,7 @@ export const TELEPORTS = {
   ink: { x: 150, z: 72.0, face: [150, 77.4] }, // Ink & Paper front, Elm Avenue
   town: { x: 12, z: 30, face: [40, 30] },
   plaza: { x: 68, z: 42, face: [74, 44] },
+  christmas: { x: 74, z: 38.6, face: [68.5, 50.5] }, // across the plaza to the Christmas tree
   eastTown: { x: 190, z: 73.2, face: [225, 53] }, // Elm Ave south sidewalk, NE across the street to the yard houses
   market: { x: 96, z: 96, face: [121, 103] },
   parkSquare: { x: 212.5, z: 81, face: [223, 81] },

@@ -6,29 +6,31 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261224a';
-import { buildPublicLibrary } from './publicLibrary.js?v=20261224a';
-import { makeRenovation } from './renovation.js?v=20261224a';
-import { makeGrove } from './grove.js?v=20261224a';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224a';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224a';
-import { lookoutGround } from './townLayout.js?v=20261224a';
-import { shopFloorY } from './shopData.js?v=20261224a';
-import { buildShops } from './shops.js?v=20261224a';
-import { buildTown } from './town.js?v=20261224a';
-import { makeSky, winnipegNow } from './sky.js?v=20261224a';
-import { makeCreature } from './creature.js?v=20261224a';
-import { makeBelongings } from './belongings.js?v=20261224a';
-import { makeWalker, SPOTS } from './nav.js?v=20261224a';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224a';
-import { dangerOutside, INDOORS } from './rules.js?v=20261224a';
-import { makeUI } from './ui.js?v=20261224a';
-import { resolveTier, rememberTier } from './quality.js?v=20261224a';
-import { makeControls } from './controls.js?v=20261224a';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js?v=20261224a';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224a';
-import { BUILDINGS } from './interiors.js?v=20261224a';
-import { groundHeight } from './terrain.js?v=20261224a';
+import { buildHouse } from './house.js?v=20261224b';
+import { buildPublicLibrary } from './publicLibrary.js?v=20261224b';
+import { makeRenovation } from './renovation.js?v=20261224b';
+import { makeGrove } from './grove.js?v=20261224b';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224b';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224b';
+import { lookoutGround } from './townLayout.js?v=20261224b';
+import { shopFloorY } from './shopData.js?v=20261224b';
+import { buildShops } from './shops.js?v=20261224b';
+import { buildTown } from './town.js?v=20261224b';
+import { buildChristmas } from './christmas.js?v=20261224b';
+import { isChristmas, christmasBlockers } from './christmasData.js?v=20261224b';
+import { makeSky, winnipegNow } from './sky.js?v=20261224b';
+import { makeCreature } from './creature.js?v=20261224b';
+import { makeBelongings } from './belongings.js?v=20261224b';
+import { makeWalker, SPOTS } from './nav.js?v=20261224b';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224b';
+import { dangerOutside, INDOORS } from './rules.js?v=20261224b';
+import { makeUI } from './ui.js?v=20261224b';
+import { resolveTier, rememberTier } from './quality.js?v=20261224b';
+import { makeControls } from './controls.js?v=20261224b';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js?v=20261224b';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224b';
+import { BUILDINGS } from './interiors.js?v=20261224b';
+import { groundHeight } from './terrain.js?v=20261224b';
 
 const canvas = document.getElementById('scene');
 const params = new URLSearchParams(location.search);
@@ -82,7 +84,16 @@ buildPublicLibrary(scene, anim, snowables);
 buildOutdoors(scene, { quality, uniforms, snowables, anim });
 buildShops(scene, snowables, anim);
 buildTown(scene, anim);
-blockers = [...BUILDINGS.flatMap((b) => b.blockers), ...TREE_BLOCKERS, ...bridgeBlockers()];
+// Christmas in Winterpeg (Dec 24): decorations stand Dec 1-Jan 2
+// Winnipeg time; ?season=christmas forces them for verification,
+// ?season=off hides them. The tree trunk joins the collision
+// world only while the tree stands.
+const seasonParam = params.get('season');
+const christmasOn = seasonParam === 'christmas' ? true
+  : seasonParam === 'off' ? false : isChristmas(winnipegNow());
+if (christmasOn) buildChristmas(scene, anim);
+blockers = [...BUILDINGS.flatMap((b) => b.blockers), ...TREE_BLOCKERS, ...bridgeBlockers(),
+  ...(christmasOn ? christmasBlockers() : [])];
 const sky = makeSky(scene, renderer, snowables, quality);
 const creature = makeCreature();
 scene.add(creature.root);

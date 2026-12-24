@@ -17,7 +17,7 @@ export function activityPose(activity) {
   if (/plant|water|garden|weed|seed|dig|harvest/.test(a)) return 'garden';
   if (/browse|shelf|search|hunt for|look for|window|shop|goods/.test(a)) return 'browse';
   if (/think|ponder|wonder|decide|remember|dream/.test(a)) return 'think';
-  if (/watch|look|gaze|stargaz|bird/.test(a)) return 'look';
+  if (/watch|look|gaze|stargaz|bird|christmas|lights|wreath|garland/.test(a)) return 'look';
   return null;
 }
 
@@ -57,6 +57,7 @@ export function mainSpotFor(base, activity, shop, reno = null) {
     if (/caf|coffee|tea|cocoa/.test(a)) return 'cafeWindow';
     if (/bak|bread|crumb|bun|pastry|muffin/.test(a)) return 'bakeryWindow';
     if (/cinema|movie|film|picture|marquee/.test(a)) return 'cinemaFront';
+    if (/christmas tree|tree lighting|plaza tree|the big tree|ornaments/.test(a)) return 'christmasTree';
     if (/fountain|plaza|splash|coin/.test(a)) return 'townFountain';
     if (/clock|tower|bell|chime/.test(a)) return 'clockTower';
     if (/post|mail|letter|parcel|stamp/.test(a)) return 'postOffice';

@@ -198,7 +198,7 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
       log(`::warning::Gemini unavailable, running on instinct: ${problem}`);
     }
   }
-  decision ??= instinct({ state, allowed, reason, weather });
+  decision ??= instinct({ state, allowed, reason, weather, time });
 
   // once a night, before sleeping: he reflects on the day and rewrites who he is
   let remembered = state;

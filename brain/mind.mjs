@@ -6,6 +6,7 @@ import { STRUCTURES, buildable, activeProjects, RENO, RENO_STAGES, GROVE, WOOD_P
 import { objectForFindName } from '../site/js/findObject.js';
 import { GOODS, SHOPS, STRUCTURE_NEEDS, creationNeeds, outstandingNeeds, consumeNeeds, applyShop, deliverParcel, sellableFinds, sellableCrafts, suppliesText, needsText, catalogText } from '../site/js/shopData.js';
 import { instinct } from './instinct.mjs';
+import { isChristmas, christmasSeasonYear } from '../site/js/christmasData.js';
 
 const OUTDOORS = ['garden', 'park', 'shops', 'town'];
 
@@ -199,6 +200,16 @@ export function applyReflection(state, reply, now = new Date()) {
 
 export const needsReflection = (state, now = new Date()) => !state.reflectedAt || now - new Date(state.reflectedAt) > 14 * 3600e3;
 
+// Christmas in Winterpeg (Dec 1-Jan 2): he notices, nobody scripts
+// him. The first town/shops visit of the season is journal-worthy.
+export function christmasLine(state, time) {
+  const seen = state.christmasSeenYear === christmasSeasonYear(time);
+  const dayNote = time.month === 12 && time.day === 24 ? ' It is Christmas Eve.'
+    : time.month === 12 && time.day === 25 ? ' It is Christmas Day.'
+    : time.month === 12 && time.day === 26 ? ' It is Boxing Day.' : '';
+  return `CHRISTMAS IN WINTERPEG: the town is dressed for Christmas.${dayNote} A big spruce stands lit in the plaza by the fountain, star on top, parcels at its base; string lights sag across Main Street; the market stalls wear garlands; wreaths hang on the shop doors, the café and the bakery; lanterns ring the skating pond; candles glow in house windows. Your own cottage has a wreath by the door, a garland on the porch and a small lit tree inside by the window.${seen ? '' : ' You have not seen the plaza tree yet this year — when you next go to town, standing under it would be just the thing.'} It is all there to be noticed, not a task: let your mood and curiosity decide.`;
+}
+
 export function buildPrompt({ state, weather, time, allowed, reason, book, stuck = null, stay = null, dayNote = null, echoNote = '' }) {
   const tired = tiredWords(state.journal);
   const project = state.inventions.find((i) => i.progress < 100);
@@ -220,6 +231,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     renoLine(state),
     woodLine(state),
     shopLines(state, allowed),
+    isChristmas(time) ? christmasLine(state, time) : '',
     `Books read: ${state.books.slice(-12).map((b) => b.topic).join(', ') || 'none'}.`,
     `Creations you have made: ${state.inventions.slice(-8).map((i) => `${i.name} (${i.progress}%)`).join(', ') || 'none'}.`,
     project ? `Unfinished creation: "${project.name}": ${project.description}` : 'No unfinished creation.',
@@ -284,7 +296,7 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
   let effectiveSource = source;
   // The rules win: a choice outside the allowed places is replaced entirely.
   if (!allowed.includes(d.location) || asleep) {
-    const safe = instinct({ state, allowed, reason, weather, rand });
+    const safe = instinct({ state, allowed, reason, weather, time, rand });
     d = asleep ? safe : { ...safe, quips: d.quips, nextCuriosity: d.nextCuriosity };
     effectiveSource = 'instinct'; // the entry below is instinct's, even when Gemini answered
   }
@@ -320,6 +332,16 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
   if (!state.shopsOpenedAt && !asleep) {
     next.shopsOpenedAt = stamp;
     next.milestones.push({ at: stamp, clock: `${time.date} ${time.clock}`, text: 'Shops opened at the end of the trail' });
+  }
+  // Christmas first sighting: once a season, the first town/shops
+  // stretch in the window marks the tree seen (journal + milestone)
+  const xmasYear = christmasSeasonYear(time);
+  const firstSighting = Boolean(xmasYear && !asleep
+    && state.christmasSeenYear !== xmasYear
+    && (location === 'town' || location === 'shops'));
+  if (firstSighting) {
+    next.christmasSeenYear = xmasYear;
+    next.milestones.push({ at: stamp, clock: `${time.date} ${time.clock}`, text: 'Saw the plaza Christmas tree lit for the first time this year' });
   }
   // home again with a parcel: unpack before anything else, so new supplies are usable at once
   if (next.parcel?.items?.length && ['home', 'workbench', 'garden', 'library'].includes(location)) {
@@ -531,6 +553,7 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
     location, activity: next.now.activity, asleep, weather,
     finished: finishedSomething,
     read: readSomething,
+    christmas: isChristmas(time),
   });
   // who he is becoming drifts with what this stretch actually held:
   // finishing, town, reno mess, trades, finds, weather (see state.mjs)

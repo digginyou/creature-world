@@ -52,7 +52,7 @@ const COMFORT = /\b(rest|nap|sit|sitting|bench|fire|warm|window|daydream|sketch|
 // one decision stretch of needs. Events the caller knows about (a
 // gift arrived, a creation finished, a book was read) nudge
 // happiness/curiosity; place and activity do the rest.
-export function nextNeeds(needs, { location = 'home', activity = '', asleep = false, weather = null, gift = false, finished = false, read = false } = {}) {
+export function nextNeeds(needs, { location = 'home', activity = '', asleep = false, weather = null, gift = false, finished = false, read = false, christmas = false } = {}) {
   const n = cleanNeeds(needs);
   const act = String(activity);
   if (asleep) {
@@ -76,6 +76,12 @@ export function nextNeeds(needs, { location = 'home', activity = '', asleep = fa
     else if (location === 'park' || location === 'garden' || location === 'shops') n.curiosity += 4;
     else if (location === 'home' || location === 'workbench') n.curiosity -= 4;
     if (read) n.curiosity += 6;
+    // Christmas in Winterpeg: the tree, the lights and the dressed
+    // market lift him a little extra (Dec 24) — a nudge, not a script
+    if (christmas && location === 'town') { n.happiness += 3; n.curiosity += 3; }
+    if (christmas && /christmas|tree lighting|wreath|garland|string lights/.test(act.toLowerCase())) {
+      n.happiness += 4; n.curiosity += 2;
+    }
   }
   if (gift) { n.happiness += 10; n.curiosity += 5; }
   if (finished) { n.happiness += 12; n.curiosity += 3; }
