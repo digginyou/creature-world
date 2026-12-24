@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T20:50:33.648Z",
- "lastDecisionAt": "2026-12-24T20:50:33.648Z",
- "ticks": 481,
+ "updatedAt": "2026-12-24T21:35:36.353Z",
+ "lastDecisionAt": "2026-12-24T21:35:36.353Z",
+ "ticks": 482,
  "name": "Noodle",
- "energy": 61,
+ "energy": 58,
  "needs": {
-  "hunger": 18,
-  "happiness": 83,
-  "curiosity": 83
+  "hunger": 24,
+  "happiness": 81,
+  "curiosity": 96
  },
  "personality": {
   "traits": {
    "bravery": 38.16,
    "tidiness": 67.35,
-   "pride": 58.64,
+   "pride": 58.68,
    "sentimentality": 73.8,
    "mischief": 46,
-   "sociability": 62.24
+   "sociability": 62.21
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 39.6,
+    "strength": 39.5,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.7,
+    "strength": 38.6,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -35.6,
+    "strength": -35.5,
     "kind": "weather"
    },
    {
-    "thing": "hot soup on a cold day",
-    "strength": 31.6,
-    "kind": "food"
-   },
-   {
     "thing": "the library",
-    "strength": 30.9,
+    "strength": 31.8,
     "kind": "place"
    },
    {
+    "thing": "hot soup on a cold day",
+    "strength": 31.5,
+    "kind": "food"
+   },
+   {
     "thing": "reno dust on everything",
-    "strength": -27.3,
+    "strength": -27.2,
     "kind": "home"
    },
    {
     "thing": "parting with treasures",
-    "strength": -7.4,
+    "strength": -7.3,
     "kind": "activity"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 2.7,
+    "strength": 2.6,
     "kind": "place"
    }
   ],
@@ -77,8 +77,8 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -11.6,
-  "feels": -18.5,
+  "temp": -11.9,
+  "feels": -18.8,
   "wind": 23.1,
   "gust": 53.6,
   "visibility": 18000,
@@ -90,20 +90,20 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -12°C (feels -18°C), wind 23 km/h",
+  "summary": "cloudy, -12°C (feels -19°C), wind 23 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T21:30:18.631Z",
+  "fetchedAt": "2026-12-24T21:35:37.152Z",
   "stale": false
  },
  "now": {
   "location": "library",
-  "activity": "reading about resin canals",
-  "thought": "I read that resin canals act as internal plumbing, which implies trees have very complicated basements they never mention.",
-  "say": "I wonder if my floorboards secrete pine-scented syrup when I stomp too hard.",
+  "activity": "reading about cellulose chains",
+  "thought": "Cellulose is proof that trees are secretly just thousands of microscopic folded sweaters trying very hard to hold up the sky.",
+  "say": "That is a great many tiny glucose shirts.",
   "mood": "curious",
   "source": "gemini"
  },
- "nextCuriosity": "Cellulose",
+ "nextCuriosity": "algae biofilms",
  "books": [
   {
    "id": "book-2",
@@ -448,6 +448,14 @@
    "at": "2026-12-24T20:50:33.648Z",
    "learned": "Resin canals are intercellular spaces surrounded by epithelial cells that secrete resin.",
    "joke": "It is terribly polite of the tree to build its own plumbing right into the woodwork."
+  },
+  {
+   "id": "book-483",
+   "topic": "Cellulose",
+   "url": "https://en.wikipedia.org/wiki/Cellulose",
+   "at": "2026-12-24T21:35:36.353Z",
+   "learned": "Cellulose consists of a linear chain of thousands of linked D-glucose units and is the most abundant organic polymer on Earth.",
+   "joke": "I tried wearing a cotton shirt once and felt entirely too structurally significant for public transit."
   }
  ],
  "inventions": [
@@ -1746,14 +1754,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T19:37:15.089Z",
-   "clock": "2026-12-11 14:37",
-   "location": "workbench",
-   "text": "I just placed the calcified raindrop on the lens and it wobbled for an entire millisecond. The sheer insolence of this stationary object trying to be kinetic has left me absolutely shaken to my very structural seams.",
-   "weather": "cloudy, 3°C (feels -2°C), wind 20 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T21:07:22.086Z",
    "clock": "2026-12-11 16:07",
@@ -4991,6 +4991,14 @@
    "text": "I read that resin canals act as internal plumbing, which implies trees have very complicated basements they never mention.",
    "weather": "cloudy, -11°C (feels -18°C), wind 24 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-24T21:35:36.353Z",
+   "clock": "2026-12-24 16:35",
+   "location": "library",
+   "text": "Cellulose is proof that trees are secretly just thousands of microscopic folded sweaters trying very hard to hold up the sky.",
+   "weather": "cloudy, -12°C (feels -19°C), wind 23 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -5818,9 +5826,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My knees are singing an old folk song.",
-  "Please do not touch my header board.",
-  "Porcelain takes a polish, but not advice.",
   "My ears are stitched shut for a reason.",
   "Too many limbs, not enough hinges.",
   "My porcelain skull is entirely immune to carols.",
@@ -5831,7 +5836,10 @@
   "Do not trust a tree without an alibi.",
   "My fingers are far too long for polite applause.",
   "Porcelain heads do not collect lint, thankfully.",
-  "That chair looks terribly comfortable for a stack of wood."
+  "That chair looks terribly comfortable for a stack of wood.",
+  "I am consulting the cellulose.",
+  "Too many beta bonds.",
+  "My pockets are full of lint."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
