@@ -114,6 +114,10 @@ nav button { padding: 7px 18px; font-size: 14.5px; }
 @media (pointer: coarse) {
   body.exploring #joystick { display: block; }
 }
+/* desktop (Dec 24): same circle, dragging it looks around */
+@media (pointer: fine) {
+  #joystick { display: block; }
+}
 @media (max-width: 700px) {
   .need-label { font-size: 9.5px; }
 }

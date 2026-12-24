@@ -6,32 +6,32 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261224g';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261224g';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224g';
-import { makeRenovation } from './renovation.js?v=20261224g';
-import { makeGrove } from './grove.js?v=20261224g';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224g';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224g';
-import { lookoutGround } from './townLayout.js?v=20261224g';
-import { shopFloorY } from './shopData.js?v=20261224g';
-import { buildShops } from './shops.js?v=20261224g';
-import { buildTown } from './town.js?v=20261224g';
-import { buildChristmas } from './christmas.js?v=20261224g';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224g';
-import { makeSky, winnipegNow } from './sky.js?v=20261224g';
-import { makeCreature } from './creature.js?v=20261224g';
-import { makeBelongings } from './belongings.js?v=20261224g';
-import { makeWalker, SPOTS } from './nav.js?v=20261224g';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224g';
-import { dangerOutside, INDOORS } from './rules.js?v=20261224g';
-import { makeUI } from './ui.js?v=20261224g';
-import { resolveTier, rememberTier } from './quality.js?v=20261224g';
-import { makeControls } from './controls.js?v=20261224g';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js?v=20261224g';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224g';
-import { BUILDINGS } from './interiors.js?v=20261224g';
-import { groundHeight } from './terrain.js?v=20261224g';
+import { buildHouse } from './house.js?v=20261224h';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261224h';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224h';
+import { makeRenovation } from './renovation.js?v=20261224h';
+import { makeGrove } from './grove.js?v=20261224h';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224h';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224h';
+import { lookoutGround } from './townLayout.js?v=20261224h';
+import { shopFloorY } from './shopData.js?v=20261224h';
+import { buildShops } from './shops.js?v=20261224h';
+import { buildTown } from './town.js?v=20261224h';
+import { buildChristmas } from './christmas.js?v=20261224h';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224h';
+import { makeSky, winnipegNow } from './sky.js?v=20261224h';
+import { makeCreature } from './creature.js?v=20261224h';
+import { makeBelongings } from './belongings.js?v=20261224h';
+import { makeWalker, SPOTS } from './nav.js?v=20261224h';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224h';
+import { dangerOutside, INDOORS } from './rules.js?v=20261224h';
+import { makeUI } from './ui.js?v=20261224h';
+import { resolveTier, rememberTier } from './quality.js?v=20261224h';
+import { makeControls } from './controls.js?v=20261224h';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261224h';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224h';
+import { BUILDINGS } from './interiors.js?v=20261224h';
+import { groundHeight } from './terrain.js?v=20261224h';
 
 const canvas = document.getElementById('scene');
 const params = new URLSearchParams(location.search);
@@ -59,7 +59,7 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 // Two ways to be in the world — Follow Noodle (a cinematic camera
 // locked to him, framing by what he is doing) and Explore (first
 // person, eye-level, walking). Follow is where visitors land.
-const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.08, 1200);
+const camera = new THREE.PerspectiveCamera(CAMERA_FOV, innerWidth / innerHeight, 0.08, 1200);
 camera.rotation.order = 'YXZ';
 const visitor = createVisitor();
 const follow = createFollow();
@@ -475,6 +475,7 @@ function frame(now) {
   // the camera. Follow: locked to him, framing by activity, drag
   // offsets the angle. Explore: the visitor walks at eye level,
   // collision-sliding along the same boxes the tests assert.
+  controls.update(dt);
   if (mode === 'follow') {
     creature.root.getWorldPosition(head);
     const framing = framingFor({

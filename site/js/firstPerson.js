@@ -6,9 +6,11 @@
 // rotation order 'YXZ' and rotation.y = yaw. Forward is
 // (-sin yaw, -cos yaw) in xz. Pitch positive looks up.
 
-import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224g';
+import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224h';
 
 export const EYE = 1.7;
+// Dec 24 user: wider field of view, less clunky (was 62)
+export const CAMERA_FOV = 75;
 export const BODY_R = 0.35;
 export const WALK_SPEED = 3.4;
 export const FAST_SPEED = 6.8;
@@ -81,7 +83,7 @@ export function stepVisitor(v, input, dt, blockers, groundY = 0) {
   const mag = Math.hypot(ix, iz);
   if (mag > 1) { ix /= mag; iz /= mag; }
   const top = input.fast ? FAST_SPEED : WALK_SPEED;
-  const k = 1 - Math.exp(-9 * dt);
+  const k = 1 - Math.exp(-7 * dt); // gentler accel (Dec 24 anti-clunk)
   v.vx += (ix * top - v.vx) * k;
   v.vz += (iz * top - v.vz) * k;
   const steps = Math.max(1, Math.ceil(dt / 0.04));
@@ -97,7 +99,7 @@ export function stepVisitor(v, input, dt, blockers, groundY = 0) {
 }
 
 // subtle head-bob, scaled by speed so standing still is still
-export const bobOffset = (v) => Math.sin(v.bob * 2) * 0.028 * Math.min(1, v.speed / WALK_SPEED);
+export const bobOffset = (v) => Math.sin(v.bob * 2) * 0.02 * Math.min(1, v.speed / WALK_SPEED);
 
 // where Explore teleports arrive, on foot and facing the place.
 // (No location buttons in the UI any more — these serve ?view=
@@ -108,7 +110,7 @@ export const TELEPORTS = {
   shelves: { x: -6.7, z: -2.6, face: [-6.7, -7.5] },
   library: { x: 134, z: 63.6, face: [134, 53] }, // courtyard walkway, facing the grand doors
   libraryInside: { x: 134, z: 51.1, face: [134, 45], y: 0.22 }, // just inside the doors: tree centre, fireplace left
-  libraryLoft: { x: 121.0, z: 41.5, face: [134, 48], y: 3.82 }, // deep loft west wing, over the stacks, facing the hall
+  libraryLoft: { x: 134, z: 37.9, face: [134, 45], y: 3.82 }, // north loft gallery over the hall
   garden: { x: 2.9, z: 0.4, face: [6.5, -3.5] },
   park: { x: 14.4, z: 1.8, face: [16.6, -2.2] },
   shops: { x: 194, z: 25.6, face: [194, 19.6] }, // Timber & Tack front, east Main Street

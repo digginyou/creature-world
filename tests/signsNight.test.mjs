@@ -102,7 +102,7 @@ test('the glasshouse sign clears the roof slope that washed it out', () => {
 // glasshouse sign; the cottage chimney smoke must not hang across it.
 
 const EYE = [-4, 1.7, 21.6];
-const FOV = 62;
+const FOV = 75; // CAMERA_FOV Dec 24
 const tanV = Math.tan((FOV * Math.PI) / 360);
 function project(eye, look, aspect, p) {
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];

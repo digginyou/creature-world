@@ -8,7 +8,7 @@ import { SHOPS, SHOP_IDS } from '../site/js/shopData.js';
 // the world read as a floating platform. The hills now ease in and
 // the grass feathers out; these tests hold both to account, and
 // check the ground plane itself never runs out inside an eye-level
-// frame (Dec 23: the visitor walks, FOV 62).
+// frame (Dec 23: the visitor walks, FOV 75).
 
 test('the ground is flat where he lives and rises beyond', () => {
   for (const [x, z] of [[-4, -4], [16, -4], [-4, 27], [0, 0], [-30, 2]]) {
@@ -69,7 +69,7 @@ test('the grass feathers out instead of ending at a straight edge', () => {
   assert.ok(meadowDensity(33, 0) > 0.3, 'grass crosses the eastern crease');
 });
 
-const FOV = 62;
+const FOV = 75; // CAMERA_FOV Dec 24
 const tanV = Math.tan((FOV * Math.PI) / 360);
 function frameRays(eye, look, aspect) {
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];

@@ -171,3 +171,10 @@ export function stepFollow(f, { target, face, framing, dt, blockers = [], aspect
   f.look.z = damp(f.look.z, lookWant.z, 7, dt);
   return f;
 }
+
+// joystick-look rates (desktop circle, Dec 24): proportional turn
+export function followLookRate(f, x, y, dt) {
+  f.userAz = clamp(f.userAz - x * 1.6 * dt, -2.4, 2.4);
+  f.userPitch = clamp(f.userPitch - y * 1.1 * dt, -0.55, 0.85);
+  return f;
+}
