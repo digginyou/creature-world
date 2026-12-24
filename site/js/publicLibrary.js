@@ -1,8 +1,8 @@
 // The library, west of the cottage. Like the cottage it is cut open at the front so
 // the whole room can be seen: big windows, a stone hearth, a loft ladder, window
 // seats and a long reading table. It adds a single soft light and nothing else.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose } from './kit.js?v=20261224c';
-import { candle } from './house.js?v=20261224c';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose } from './kit.js?v=20261224d';
+import { candle } from './house.js?v=20261224d';
 
 const R = rng(77);
 const r = (a, b) => between(a, b, R);

@@ -5,8 +5,8 @@
 // Christmas tree in the centre of the hall. Noodle's little personal
 // library inside his cottage is untouched. The old standalone site
 // west of the cottage becomes a reading garden (below).
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose } from './kit.js?v=20261224c';
-import { GRAND, READING_NOOKS, BOOK_RUNS, stairY } from './grandLibraryData.js?v=20261224c';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose } from './kit.js?v=20261224d';
+import { GRAND, READING_NOOKS, BOOK_RUNS, stairY } from './grandLibraryData.js?v=20261224d';
 
 const R = rng(20261224);
 const r = (a, b) => between(a, b, R);
@@ -263,11 +263,13 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
   const flame = ball(fp, 0.42, new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 2.4, 0.7) }),
     [x0 + 1.4, 0.85, GRAND.fireplace.z], [0.8, 1.9, 1.6], 14);
   flame.castShadow = false;
-  glow(fp, 2.6, [x0 + 1.8, 1.0, GRAND.fireplace.z], 0xff9040, 0.5);
+  const halo = glow(fp, 2.6, [x0 + 1.8, 1.0, GRAND.fireplace.z], 0xff9040, 0.5);
   const fireLight = new THREE.PointLight(0xff9040, 26, 15, 1.7);
   fireLight.position.set(x0 + 2.4, 1.4, GRAND.fireplace.z);
   fp.add(fireLight);
-  anim.flames.push({ light: fireLight, flame });
+  // main.js frame loop drives every flame's halo + light base:
+  // the entry MUST carry halo (missing it crashed the loop -> black canvas)
+  anim.flames.push({ light: fireLight, flame, halo, base: 26, haloBase: 0.5 });
   // mantel dressing: clock, candlesticks, framed picture above
   rbox(fp, 0.16, 0.55, 0.7, MAT.darkWood, [x0 + 1.55, 2.55, GRAND.fireplace.z], [0, 0, 0], 0.03);
   cyl(fp, 0.2, 0.2, 0.05, MAT.bone, [x0 + 1.65, 2.62, GRAND.fireplace.z], [0, 0, Math.PI / 2], 18);

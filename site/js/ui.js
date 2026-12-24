@@ -1,8 +1,8 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261224c';
-import { GOODS, SHOPS } from './shopData.js?v=20261224c';
-import { placeBubbleBox } from './bubblePlace.js?v=20261224c';
-import { bubbleSeconds } from './bubbleTime.js?v=20261224c';
-import { meterRows } from './needsMeter.js?v=20261224c';
+import { RENO, RENO_STAGES } from './growth.js?v=20261224d';
+import { GOODS, SHOPS } from './shopData.js?v=20261224d';
+import { placeBubbleBox } from './bubblePlace.js?v=20261224d';
+import { bubbleSeconds } from './bubbleTime.js?v=20261224d';
+import { meterRows } from './needsMeter.js?v=20261224d';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
