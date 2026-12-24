@@ -23,8 +23,8 @@ import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, work
 import { dangerOutside, INDOORS } from './rules.js?v=20261223f';
 import { makeUI } from './ui.js?v=20261223f';
 import { resolveTier, rememberTier } from './quality.js';
-import { makeControls } from './controls.js';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js?v=20261223f';
+import { makeControls } from './controls.js?v=20261223g';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js?v=20261223g';
 import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261223f';
 import { BUILDINGS } from './interiors.js?v=20261223f';
 import { groundHeight } from './terrain.js?v=20261223f';

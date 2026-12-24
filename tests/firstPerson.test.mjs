@@ -4,7 +4,7 @@ import {
   createVisitor, stepVisitor, look, teleport, TELEPORTS, BOUNDS, BODY_R, EYE, zoneAt,
 } from '../site/js/firstPerson.js';
 import { BUILDINGS } from '../site/js/interiors.js';
-import { townLayout, lookoutGround, LOOKOUT, LOOKOUT_DECK, roadRects, townTrees } from '../site/js/townLayout.js';
+import { townLayout, lookoutGround, LOOKOUT, LOOKOUT_DECK, roadRects, townTrees, yardFence } from '../site/js/townLayout.js';
 import { SHOP_DIM, SHOPS, SIGN_AT, SIGN_STYLE, signWorld } from '../site/js/shopData.js';
 
 const blockers = BUILDINGS.flatMap((b) => b.blockers);
@@ -119,18 +119,44 @@ test('the shops stand at town proportions (Dec 23 rescale)', () => {
 });
 
 
-test('eastTown preset frames the east residential houses and yards', () => {
+test('eastTown preset frames east residential houses and yards at portrait aspect', () => {
   const t = TELEPORTS.eastTown;
   const v = createVisitor();
   teleport(v, 'eastTown', blockers, 0);
+  assert.ok(Math.abs(v.x - t.x) < 0.01 && Math.abs(v.z - t.z) < 0.01,
+    `eastTown spawn is not ejected by a blocker: ${v.x}, ${v.z}`);
+  // On the Elm Avenue sidewalk, not in the carriageway or its centre:
+  // every road rect clears the visitor's body.
+  for (const road of roadRects()) {
+    const inside = v.x > road.x0 - BODY_R && v.x < road.x1 + BODY_R
+      && v.z > road.z0 - BODY_R && v.z < road.z1 + BODY_R;
+    assert.ok(!inside, `eastTown spawn stands in a street at ${v.x}, ${v.z}`);
+  }
   const [fx, fz] = [-Math.sin(v.yaw), -Math.cos(v.yaw)];
-  // yard houses within 45 m and inside a ~55 degree half-cone of facing
-  const framed = townLayout().filter((b) => b.house && b.yard).filter((b) => {
-    const dx = b.cx - t.x; const dz = b.cz - t.z;
+  // The page camera is 62 degrees vertical (main.js). At phone
+  // portrait aspect 0.46 the horizontal half-angle is only
+  // atan(tan(31deg) * 0.46) = 15.45 degrees — the old ~55 degree
+  // half-cone test passed a spawn that framed no houses on a phone.
+  const portraitHalf = Math.atan(Math.tan((62 / 2) * Math.PI / 180) * 0.46);
+  const inPortraitCone = (x, z, maxDist) => {
+    const dx = x - t.x; const dz = z - t.z;
     const d = Math.hypot(dx, dz);
-    return d < 45 && (dx * fx + dz * fz) / d > 0.57;
-  });
-  assert.ok(framed.length >= 3, `eastTown frames ${framed.length} yard houses`);
+    return d >= 10 && d <= maxDist
+      && Math.acos((dx * fx + dz * fz) / d) <= portraitHalf;
+  };
+  const yardHouses = townLayout().filter((b) => b.house && b.yard);
+  const framed = yardHouses.filter((b) => inPortraitCone(b.cx, b.cz, 55));
+  const near = yardHouses.filter((b) => inPortraitCone(b.cx, b.cz, 45));
+  assert.ok(framed.length >= 3,
+    `eastTown frames ${framed.length} yard houses in the portrait cone`);
+  assert.ok(near.length >= 3,
+    `eastTown frames ${near.length} yard houses within 45 m at portrait aspect`);
+  // Their front fence lines (the yards themselves) are in frame too.
+  const fences = yardHouses
+    .map((b) => yardFence(b))
+    .filter((f) => f && inPortraitCone((f.x0 + f.x1) / 2, f.z, 55));
+  assert.ok(fences.length >= 3,
+    `eastTown frames ${fences.length} yard fence lines in the portrait cone`);
 });
 
 test('lookout preset stands on the deck facing back over town', () => {

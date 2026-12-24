@@ -110,7 +110,7 @@ export const TELEPORTS = {
   shops: { x: -4, z: 21.6, face: [-4, 29] },
   town: { x: 12, z: 30, face: [40, 30] },
   plaza: { x: 68, z: 42, face: [74, 44] },
-  eastTown: { x: 206, z: 68, face: [224, 80] }, // Elm Ave crossroads, facing the yard houses
+  eastTown: { x: 190, z: 73.2, face: [225, 53] }, // Elm Ave south sidewalk, NE across the street to the yard houses
   market: { x: 96, z: 96, face: [121, 103] },
   parkSquare: { x: 212.5, z: 81, face: [223, 81] },
   lookout: { x: 249.5, z: 108, face: [190, 72] }, // on the deck, back over town
