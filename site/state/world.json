@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T16:50:33.247Z",
- "lastDecisionAt": "2026-12-24T16:50:33.247Z",
- "ticks": 476,
+ "updatedAt": "2026-12-24T17:40:15.820Z",
+ "lastDecisionAt": "2026-12-24T17:40:15.820Z",
+ "ticks": 477,
  "name": "Noodle",
- "energy": 76,
+ "energy": 73,
  "needs": {
-  "hunger": 36,
-  "happiness": 85,
-  "curiosity": 55
+  "hunger": 0,
+  "happiness": 83,
+  "curiosity": 51
  },
  "personality": {
   "traits": {
    "bravery": 38,
-   "tidiness": 67.21,
-   "pride": 58.44,
+   "tidiness": 67.28,
+   "pride": 58.5,
    "sentimentality": 73.8,
    "mischief": 46,
-   "sociability": 62.3
+   "sociability": 62.27
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 40.1,
+    "strength": 40,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.2,
+    "strength": 39.1,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -36.1,
+    "strength": -36,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 32.1,
+    "strength": 32,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 29.2,
+    "strength": 29.1,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -24.8,
+    "strength": -26.2,
     "kind": "home"
    },
    {
     "thing": "parting with treasures",
-    "strength": -7.9,
+    "strength": -7.8,
     "kind": "activity"
    },
    {
     "thing": "spinning porcelain top",
-    "strength": 2.4,
+    "strength": 2.3,
     "kind": "thing"
    }
   ],
@@ -77,11 +77,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -10.4,
-  "feels": -17.4,
-  "wind": 23.9,
-  "gust": 47.9,
-  "visibility": 22100,
+  "temp": -10,
+  "feels": -17.1,
+  "wind": 24.2,
+  "gust": 46.1,
+  "visibility": 24100,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 3,
@@ -92,18 +92,18 @@
   "alerts": [],
   "summary": "cloudy, -10°C (feels -17°C), wind 24 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T17:15:19.766Z",
+  "fetchedAt": "2026-12-24T17:40:16.533Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "unboxing glass and framing",
-  "thought": "This single pane of glass carries itself with the unbearable smugness of a diamond tiara. I shall nail it into place before it starts charging me rent.",
-  "say": "Do not look at me with such transparent judgment.",
-  "mood": "proud",
+  "activity": "framing kitchen and bathroom",
+  "thought": "I am engineering a doorway so precise that even a ghost must adjust its posture to walk through. My header board is supported entirely by my unwavering confidence.",
+  "say": "My measuring tape and I are currently speaking different languages.",
+  "mood": "focused",
   "source": "gemini"
  },
- "nextCuriosity": "Plate glass manufacturing",
+ "nextCuriosity": "Plumb line physics",
  "books": [
   {
    "id": "book-2",
@@ -1730,14 +1730,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T16:37:17.968Z",
-   "clock": "2026-12-11 11:37",
-   "location": "park",
-   "text": "My arms are so long that when I swing them, I effectively generate my own weather system. My porcelain head feels like a fragile, shiny egg being carried through a giant, icy refrigerator. At least my stitched ears don't get frostbite.",
-   "weather": "clear, 1°C (feels -4°C), wind 22 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T17:07:15.533Z",
    "clock": "2026-12-11 12:07",
@@ -4973,6 +4965,14 @@
    "text": "This single pane of glass carries itself with the unbearable smugness of a diamond tiara. I shall nail it into place before it starts charging me rent.",
    "weather": "cloudy, -11°C (feels -18°C), wind 21 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-24T17:40:15.820Z",
+   "clock": "2026-12-24 12:40",
+   "location": "home",
+   "text": "I am engineering a doorway so precise that even a ghost must adjust its posture to walk through. My header board is supported entirely by my unwavering confidence.",
+   "weather": "cloudy, -10°C (feels -17°C), wind 24 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -4980,12 +4980,12 @@
  "reflectedAt": "2026-12-24T04:05:38.036Z",
  "reno": {
   "stage": 3,
-  "progress": 20,
+  "progress": 22,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted the glass pane into the header frame with frantic whispers and four finishing nails."
+  "note": "Nailed two fresh studs into the partition and squared the header with a stubborn spirit level."
  },
- "wood": 10,
+ "wood": 9,
  "forest": {
   "slots": {
    "0": {
@@ -5791,9 +5791,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Drafts are merely wind with an attitude problem.",
-  "I have counted my elbows and found them deficient.",
-  "Please do not knock on my forehead.",
   "I am sixty percent pine and forty percent opinions.",
   "That is a very loud hypothesis.",
   "My hinges are authentic.",
@@ -5804,7 +5801,10 @@
   "That shelf looks at me funny.",
   "My elbows are entirely decorative.",
   "Arithmetic is merely a suggestion.",
-  "That nail had it coming."
+  "That nail had it coming.",
+  "I resemble a very long pair of tongs.",
+  "My knees are singing an old folk song.",
+  "Please do not touch my header board."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
