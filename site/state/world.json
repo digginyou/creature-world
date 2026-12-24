@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T22:20:50.277Z",
- "lastDecisionAt": "2026-12-24T22:20:50.277Z",
- "ticks": 483,
+ "updatedAt": "2026-12-24T23:10:18.073Z",
+ "lastDecisionAt": "2026-12-24T23:10:18.073Z",
+ "ticks": 484,
  "name": "Noodle",
- "energy": 55,
+ "energy": 52,
  "needs": {
-  "hunger": 30,
-  "happiness": 79,
-  "curiosity": 100
+  "hunger": 0,
+  "happiness": 77,
+  "curiosity": 96
  },
  "personality": {
   "traits": {
    "bravery": 38.16,
-   "tidiness": 67.35,
-   "pride": 58.72,
+   "tidiness": 67.42,
+   "pride": 58.78,
    "sentimentality": 73.8,
    "mischief": 46,
-   "sociability": 62.18
+   "sociability": 62.15
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 39.4,
+    "strength": 39.3,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.5,
+    "strength": 38.4,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -35.4,
+    "strength": -35.3,
     "kind": "weather"
    },
    {
     "thing": "the library",
-    "strength": 32.7,
+    "strength": 32.6,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 31.4,
+    "strength": 31.3,
     "kind": "food"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -27.1,
+    "strength": -28.5,
     "kind": "home"
    },
    {
     "thing": "parting with treasures",
-    "strength": -7.2,
+    "strength": -7.1,
     "kind": "activity"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 2.5,
+    "strength": 2.4,
     "kind": "place"
    }
   ],
@@ -92,18 +92,18 @@
   "alerts": [],
   "summary": "clear, -13°C (feels -19°C), wind 19 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T23:00:31.514Z",
+  "fetchedAt": "2026-12-24T23:10:18.881Z",
   "stale": false
  },
  "now": {
-  "location": "library",
-  "activity": "reading about microbial biofilms",
-  "thought": "I am convinced the local frost on my windowpane has formed an organized urban metropolis behind my back, complete with tiny snow-plazas and microscopic bakeries.",
-  "say": "Excuse me, biofilm, are you paying municipal taxes for this slimy housing estate?",
-  "mood": "curious",
+  "location": "home",
+  "activity": "working on kitchen wall",
+  "thought": "The kitchen partition wall has declared total war on my spirit, demanding three more shims and an apology for looking at it sideways.",
+  "say": "If this stud moves one millimeter left, I am legally changing my name.",
+  "mood": "focused",
   "source": "gemini"
  },
- "nextCuriosity": "Extremophiles",
+ "nextCuriosity": "Plumb lines",
  "books": [
   {
    "id": "book-2",
@@ -1762,14 +1762,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T21:37:15.780Z",
-   "clock": "2026-12-11 16:37",
-   "location": "workbench",
-   "text": "This subject requires immediate mechanical translation. I am forging a cylinder out of pure stubborn relics to mail complaints directly to the horizon.",
-   "weather": "cloudy, 3°C (feels -2°C), wind 20 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T22:07:23.075Z",
    "clock": "2026-12-11 17:07",
@@ -5007,6 +4999,14 @@
    "text": "I am convinced the local frost on my windowpane has formed an organized urban metropolis behind my back, complete with tiny snow-plazas and microscopic bakeries.",
    "weather": "clear, -13°C (feels -19°C), wind 21 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-24T23:10:18.073Z",
+   "clock": "2026-12-24 18:10",
+   "location": "home",
+   "text": "The kitchen partition wall has declared total war on my spirit, demanding three more shims and an apology for looking at it sideways.",
+   "weather": "clear, -13°C (feels -19°C), wind 19 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -5014,12 +5014,12 @@
  "reflectedAt": "2026-12-24T04:05:38.036Z",
  "reno": {
   "stage": 3,
-  "progress": 24,
+  "progress": 26,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Nailed the final corner post of the partition, leveling it twice because my left arm is longer than my right."
+  "note": "Fitted a header above the new doorway, squaring it until the bubble in the level gave up and stayed dead center."
  },
- "wood": 8,
+ "wood": 7,
  "forest": {
   "slots": {
    "0": {
@@ -5834,9 +5834,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "That star on top looks dangerously smug.",
-  "Let us stare at the icicles for precisely five minutes.",
-  "My ears are purely decorative listeners.",
   "Arithmetic is a rumor propagated by walls.",
   "Do not trust a tree without an alibi.",
   "My fingers are far too long for polite applause.",
@@ -5847,7 +5844,10 @@
   "My pockets are full of lint.",
   "Please do not fold my fingers.",
   "Porcelain takes time to boil.",
-  "My hat is invisible."
+  "My hat is invisible.",
+  "My left arm is a rogue measuring tape.",
+  "Wood glue solves ninety percent of existential dread.",
+  "That nail asked for it."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
