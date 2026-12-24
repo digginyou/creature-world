@@ -47,10 +47,10 @@ export function mainSpotFor(base, activity, shop, reno = null) {
   if (base === 'shops') {
     // the brain says which shop and whether he traded; the words are the fallback
     const spotName = (id, kind) => `${id === 'books' ? 'book' : id}${kind}`;
-    if (shop?.id) return spotName(shop.id, shop.action === 'buy' || shop.action === 'sell' ? 'Counter' : 'Window');
+    if (shop?.id) return spotName(shop.id, shop.action === 'buy' || shop.action === 'sell' ? 'Counter' : 'Browse');
     const a = (activity ?? '').toLowerCase();
     const id = /garden|seed|soil|pot|bulb/.test(a) ? 'garden' : /book|ink|paper|sketch|pencil/.test(a) ? 'books' : 'hardware';
-    return /buy|sell|pay|counter/.test(a) ? spotName(id, 'Counter') : /browse|window|shop|look/.test(a) ? spotName(id, 'Window') : 'plaza';
+    return /buy|sell|pay|counter/.test(a) ? spotName(id, 'Counter') : spotName(id, 'Browse');
   }
   if (base === 'town') {
     const a = (activity ?? '').toLowerCase();
@@ -62,7 +62,9 @@ export function mainSpotFor(base, activity, shop, reno = null) {
     if (/post|mail|letter|parcel|stamp/.test(a)) return 'postOffice';
     if (/diner|pancake|breakfast|lunch|burger|pie/.test(a)) return 'dinerWindow';
     if (/grocer|groceries|milk|supermarket|produce/.test(a)) return 'groceryWindow';
-    if (/hardware|tools|nails|screws|hinge/.test(a)) return 'townHardware';
+    if (/timber|tack|hardware|tools|nails|screws|hinge/.test(a)) return 'hardwareBrowse';
+    if (/seed|soil|garden centre|garden center/.test(a)) return 'gardenBrowse';
+    if (/ink|paper|bookshop/.test(a)) return 'bookBrowse';
     if (/apartment|neighbours|neighbors|balcon/.test(a)) return 'apartmentsFront';
     if (/chapel|church|quiet|prayer|hymn/.test(a)) return 'chapelFront';
     if (/school|class|lesson|playground|teacher/.test(a)) return 'schoolFront';

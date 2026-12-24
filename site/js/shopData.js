@@ -1,6 +1,8 @@
-// The three shops at the end of the trail from his front door, and
-// the small economy around them. Shared by the brain (Node) and the 3D
-// page, like growth.js and rules.js.
+// The three shops Noodle shops at, and the small economy around
+// them. Shared by the brain (Node) and the 3D page, like growth.js
+// and rules.js. Dec 23 late, the user's call: the shops moved off
+// the meadow clearing into scattered lots across Winterpeg, with
+// real doors and stocked interiors visitors can walk into.
 //
 // Rebuilt Dec 23 at town scale (the user's call: the old shops were
 // puny next to Winterpeg). One proportion system everywhere now:
@@ -12,12 +14,17 @@ export const SHOP_DIM = {
   door: { x: 1.7, w: 1.0, h: 1.9 },
 };
 
-// each shop is its own building around the clearing south of the
-// meadow, fronts facing north up the trail; `at` is the building centre
+// each shop stands on its own scattered Winterpeg lot (seeded by
+// hand from the layout data so streets, signposts and nav stay
+// valid): Timber & Tack took the old Winterpeg Hardware lot on east
+// Main Street, Seed & Soil sits on Market Street among the stalls
+// and workshops, Ink & Paper on Elm Avenue's residential edge.
+// `at` is the building centre; `face` is the unit vector the
+// shopfront (local +z) points along, toward its street.
 export const SHOPS = {
-  hardware: { name: 'Timber & Tack', trade: 'hardware and craft supplies', at: [-13.8, 29.6], wall: 0x9a4a38, trim: 0x5a2e20, awning: ['#b8503c', '#f3ead8'], sign: '#3a2418' },
-  garden: { name: 'Seed & Soil', trade: 'garden supplies', at: [-4, 30.2], wall: 0x5f7a44, trim: 0x35482a, awning: ['#5f7a44', '#f3ead8'], sign: '#2e4224' },
-  books: { name: 'Ink & Paper', trade: 'books and paper goods', at: [5.8, 29.6], wall: 0x3f5a78, trim: 0x24364a, awning: ['#3f5a78', '#e8dcc0'], sign: '#1d2c3e' },
+  hardware: { name: 'Timber & Tack', trade: 'hardware and craft supplies', at: [194, 19.6], face: [0, 1], district: 'east Main Street', wall: 0x9a4a38, trim: 0x5a2e20, awning: ['#b8503c', '#f3ead8'], sign: '#3a2418' },
+  garden: { name: 'Seed & Soil', trade: 'garden supplies', at: [96, 86.0], face: [0, 1], district: 'Market Street', wall: 0x5f7a44, trim: 0x35482a, awning: ['#5f7a44', '#f3ead8'], sign: '#2e4224' },
+  books: { name: 'Ink & Paper', trade: 'books and paper goods', at: [150, 77.4], face: [0, -1], district: 'Elm Avenue', wall: 0x3f5a78, trim: 0x24364a, awning: ['#3f5a78', '#e8dcc0'], sign: '#1d2c3e' },
 };
 export const SHOP_IDS = Object.keys(SHOPS);
 
@@ -39,10 +46,27 @@ export const GLASSHOUSE = { glassZ: 2.8, eaveY: 5.0, ridgeY: 6.9, halfSpan: 3.1 
 // the roof slope's height above a building-local z on the front slope
 export const roofSlopeY = (z) => GLASSHOUSE.eaveY
   + ((GLASSHOUSE.halfSpan - z) * (GLASSHOUSE.ridgeY - GLASSHOUSE.eaveY)) / GLASSHOUSE.halfSpan;
+// building-local (lx across the front, lz out of the front) to world.
+// Local +z maps onto the shop's face vector; local +x is its right
+// hand when facing out of the door... in three.js terms the group
+// rotation is atan2(face.x, face.z), so local +x lands on
+// (face.z, -face.x).
+export function shopLocal(id, lx, lz) {
+  const { at: [cx, cz], face: [fx, fz] } = SHOPS[id];
+  return [cx + lx * fz + lz * fx, cz - lx * fx + lz * fz];
+}
+export const shopRotation = (id) => Math.atan2(SHOPS[id].face[0], SHOPS[id].face[1]);
+// world direction a creature at a local spot faces, as a nav `face`
+// angle (0 = south/+z, PI = north): local facing (dx, dz) rotated
+// into the world the same way shopLocal rotates points.
+export function shopFacing(id, dx, dz) {
+  const [fx, fz] = SHOPS[id].face;
+  return Math.atan2(dx * fz + dz * fx, -dx * fx + dz * fz);
+}
 export const signWorld = (id) => {
-  const [cx, cz] = SHOPS[id].at;
   const s = SIGN_AT[id];
-  return [cx - s.x, s.y, cz - s.z];
+  const [x, z] = shopLocal(id, s.x, s.z);
+  return [x, s.y, z];
 };
 
 // how the signs are lettered and lit, shared with the tests: a big
@@ -62,37 +86,140 @@ export const SIGN_STYLE = {
 // the roof slope's front edge (z = GLASSHOUSE.halfSpan)
 export const SIGN_BACKING = { w: 4.5, h: 1.15, dz: -0.06, t: 0.05 };
 export const signLampWorld = (id) => {
-  const [x, y, z] = signWorld(id);
-  // the buildings face north, so out in front of the face is -z in world
-  return [x, y + SIGN_STYLE.lampUp, z - SIGN_STYLE.lampOut];
+  const s = SIGN_AT[id];
+  const [x, z] = shopLocal(id, s.x, s.z + SIGN_STYLE.lampOut);
+  return [x, s.y + SIGN_STYLE.lampUp, z];
 };
 
-// the plaza apron in front of the shops, and how its dirt feathers into
-// the meadow instead of ending at a straight rectangle edge
-export const APRON = { cx: -4, cz: 24.4, w: 31, d: 6.6, feather: 1.5 };
+// the old clearing's garden apron: the shops left for town, and the
+// clearing became a meadow garden on the way there. Its dirt feathers
+// into the meadow instead of ending at a straight rectangle edge
+export const APRON = { cx: -4, cz: 25.5, w: 17, d: 8.5, feather: 1.8 };
 export function apronAlpha(x, z) {
   const dx = Math.abs(x - APRON.cx) - (APRON.w / 2 - APRON.feather);
   const dz = Math.abs(z - APRON.cz) - (APRON.d / 2 - APRON.feather);
   const t = Math.max(dx, dz) / APRON.feather;
   if (t <= 0) return 1;
-  if (t >= 1) return 0;
+  if (t >= 1 - 1e-9) return 0;
   const s = 1 - t;
   return s * s * (3 - 2 * s);
 }
 
-// where he stands to browse a window or trade at a counter: the buildings
-// face north, so the shop window (local x -1.5) stands east of centre
-// and the counter shelf (local x -0.4, or the bookshop bay at -1.5)
-// just west of it; both a comfortable step back from the glass
+// where he stands: outside the window, inside browsing the shelves,
+// or inside at the counter trading. Local spots: the window is at
+// local x -1.5, the door at local x 1.7, the counter inside under
+// the window, the browse spot mid-room facing the back shelves.
+export const SHOP_LOCAL_SPOTS = {
+  window: { at: [-1.5, 4.1], look: [0, -1] },
+  door: { at: [1.7, 4.0], look: [0, -1] },
+  browse: { at: [0.1, 0.35], look: [0, -1] },
+  counter: { at: [-0.9, 1.05], look: [0, 1] },
+};
 export function shopSpotPos(id, kind) {
-  const [cx, cz] = SHOPS[id].at;
-  if (kind === 'counter') return id === 'books' ? [cx + 1.5, cz - 4.15] : [cx + 0.4, cz - 3.7];
-  return [cx + 1.5, cz - 3.7];
+  const spot = SHOP_LOCAL_SPOTS[kind] ?? SHOP_LOCAL_SPOTS.browse;
+  return shopLocal(id, spot.at[0], spot.at[1]);
+}
+export function shopSpotFace(id, kind) {
+  const spot = SHOP_LOCAL_SPOTS[kind] ?? SHOP_LOCAL_SPOTS.browse;
+  return shopFacing(id, spot.look[0], spot.look[1]);
+}
+// the door opening in world terms, for nav nodes and tests: centre
+// of the gap, just outside and just inside the threshold
+export const shopDoor = (id) => ({
+  outside: shopLocal(id, SHOP_DIM.door.x, SHOP_DIM.front + 1.1),
+  threshold: shopLocal(id, SHOP_DIM.door.x, SHOP_DIM.front),
+  inside: shopLocal(id, SHOP_DIM.door.x, SHOP_DIM.front - 1.0),
+});
+// is a world point inside this shop's walls (the interior floor)?
+export function inShopInterior(id, x, z) {
+  const { at: [cx, cz], face: [fx, fz] } = SHOPS[id];
+  const dx = x - cx;
+  const dz = z - cz;
+  const lx = dx * fz - dz * fx;
+  const lz = dx * fx + dz * fz;
+  return Math.abs(lx) < SHOP_DIM.w / 2 && Math.abs(lz) < SHOP_DIM.front;
+}
+export const shopFloorY = (x, z) => (SHOP_IDS.some((id) => inShopInterior(id, x, z)) ? 0.22 : null);
+
+// collision boxes for one shop: walls with the real door gap (and
+// the window counted solid), the counter, shelf runs and centre
+// table — the same boxes the visitor slides along and the Follow
+// camera pulls in against. Local boxes rotated to world AABBs
+// (every shop faces a cardinal direction, so they stay exact).
+export function shopBlockers(id) {
+  const F = SHOP_DIM.front;
+  const W = SHOP_DIM.w / 2;
+  const local = [
+    // back and side walls
+    [-W, W, 0, 5.2, -F - 0.06, -F + 0.06],
+    [-W - 0.06, -W + 0.06, 0, 5.2, -F, F],
+    [W - 0.06, W + 0.06, 0, 5.2, -F, F],
+    // front wall pieces around window (x -2.8..-0.2) and door (1.2..2.2)
+    [-W, -2.8, 0, 5.2, F - 0.06, F + 0.06],
+    [-0.2, 1.2, 0, 5.2, F - 0.06, F + 0.06],
+    [2.2, W, 0, 5.2, F - 0.06, F + 0.06],
+    [-2.8, -0.2, 0, 0.7, F - 0.06, F + 0.06], // under the window
+    [-2.8, -0.2, 2.6, 5.2, F - 0.06, F + 0.06], // over the window
+    [1.2, 2.2, 2.08, 5.2, F - 0.06, F + 0.06], // door header
+    // interior furniture: counter under the window, back shelf run,
+    // side shelf runs, centre table (kept clear of the door path)
+    [-2.7, 0.1, 0, 1.05, 1.72, 2.28],
+    [-3.0, 2.2, 0, 2.3, -2.62, -2.18],
+    [-3.12, -2.68, 0, 2.3, -2.18, 0.9],
+    [2.68, 3.12, 0, 2.3, -2.18, 0.2],
+    [-0.95, 0.75, 0, 0.92, -0.85, 0.05],
+  ];
+  if (id === 'hardware') local.push(
+    [-3.12, -2.88, 0, 3.0, 4.03, 4.27], [2.88, 3.12, 0, 3.0, 4.03, 4.27], // porch posts
+    [-3.35, 3.35, 2.8, 3.4, 2.7, 4.35], // lean-to porch roof
+  );
+  if (id === 'books') local.push([-2.85, -0.15, 0, 2.75, F, F + 0.78]); // bay window
+  if (id === 'garden') local.push(
+    [-5.4, -3.3, 0, 1.25, 2.95, 3.65], [3.3, 5.4, 0, 1.25, 2.95, 3.65], // plant benches
+  );
+  return local.map(([lx0, lx1, y0, y1, lz0, lz1]) => {
+    const corners = [shopLocal(id, lx0, lz0), shopLocal(id, lx0, lz1), shopLocal(id, lx1, lz0), shopLocal(id, lx1, lz1)];
+    const xs = corners.map((c) => c[0]);
+    const zs = corners.map((c) => c[1]);
+    return { x0: Math.min(...xs), x1: Math.max(...xs), y0, y1, z0: Math.min(...zs), z1: Math.max(...zs) };
+  });
 }
 
-// the trail: straight away from the front of the house, across the meadow
-// to the shops clearing
-export const TRAIL = [[-4, 0.6], [-4.05, 3], [-3.95, 6], [-4.1, 9.5], [-4, 13], [-4.05, 16.5], [-4, 20], [-4, 22.8]];
+// the stocked interior, as data: every display line the builder
+// puts on shelves/counters/tables, so tests can count the goods
+// and the diary's price list stays honest. `goods` ties a display
+// to the economy item it sells (price tag from GOODS).
+export const INTERIOR_DISPLAY = {
+  hardware: [
+    { item: 'plank stacks', n: 14, goods: 'plank' }, { item: 'paint pots', n: 12, goods: 'paint' },
+    { item: 'nail tins', n: 8, goods: 'nails' }, { item: 'screw packets', n: 8, goods: 'screws' },
+    { item: 'hinges', n: 6, goods: 'hinges' }, { item: 'glass panes', n: 5, goods: 'glass' },
+    { item: 'sandpaper sheets', n: 9, goods: 'sandpaper' }, { item: 'glue bottles', n: 7, goods: 'glue' },
+    { item: 'fabric bolts', n: 6, goods: 'fabric' }, { item: 'string balls', n: 8, goods: 'string' },
+    { item: 'hammers', n: 5 }, { item: 'hand saws', n: 4 }, { item: 'rope coils', n: 5 },
+    { item: 'screwdriver jars', n: 3 }, { item: 'toolboxes', n: 3 }, { item: 'buckets', n: 4 },
+  ],
+  garden: [
+    { item: 'seed packets', n: 24, goods: 'seeds' }, { item: 'terracotta pots', n: 16, goods: 'pot' },
+    { item: 'soil bags', n: 8, goods: 'soil' }, { item: 'bulb crates', n: 5, goods: 'bulbs' },
+    { item: 'plant labels', n: 12, goods: 'labels' }, { item: 'potted plants', n: 14, goods: 'plant' },
+    { item: 'watering cans', n: 5 }, { item: 'trowels', n: 6 }, { item: 'flowering pots', n: 10 },
+    { item: 'herb pots', n: 8 }, { item: 'seed trays', n: 6 },
+  ],
+  books: [
+    { item: 'shelf books', n: 72, goods: 'book' }, { item: 'sketchbooks', n: 10, goods: 'sketchbook' },
+    { item: 'ink bottles', n: 12, goods: 'ink' }, { item: 'paper stacks', n: 10, goods: 'paper' },
+    { item: 'pencil bundles', n: 10, goods: 'pencils' }, { item: 'ribbon bookmarks', n: 8, goods: 'bookmark' },
+    { item: 'envelopes', n: 14 }, { item: 'notebooks', n: 12 }, { item: 'open display books', n: 4 },
+    { item: 'book cart books', n: 11 },
+  ],
+};
+export const interiorItemCount = (id) => INTERIOR_DISPLAY[id].reduce((sum, d) => sum + d.n, 0);
+
+// the trail: straight away from the front of the house, across the
+// meadow through the old clearing garden, then east along the
+// connector road to the Winterpeg gate — the way to the shops now
+export const TRAIL = [[-4, 0.6], [-4.05, 3], [-3.95, 6], [-4.1, 9.5], [-4, 13], [-4.05, 16.5], [-4, 20], [-4, 22.8], [0, 23.6], [6, 24.2], [10.6, 24.2], [12, 27], [12.5, 30]];
 function segDist(x, z, [ax, az], [bx, bz]) {
   const dx = bx - ax;
   const dz = bz - az;
@@ -101,8 +228,9 @@ function segDist(x, z, [ax, az], [bx, bz]) {
 }
 export const nearTrail = (x, z, d = 1) => TRAIL.some((p, i) => i > 0 && segDist(x, z, TRAIL[i - 1], p) < d);
 
-// the clearing the shops stand in, so the wild scatter keeps out of it
-export const SHOPS_CLEARING = { x0: -19.5, x1: 12, z0: 20, z1: 35 };
+// the old clearing, now a meadow garden, so the wild scatter keeps
+// out of its beds and paths
+export const SHOPS_CLEARING = { x0: -14, x1: 8, z0: 19.5, z1: 31 };
 export const inShops = (x, z) => x > SHOPS_CLEARING.x0 && x < SHOPS_CLEARING.x1 && z > SHOPS_CLEARING.z0 && z < SHOPS_CLEARING.z1;
 // the trail corridor stays clear of trees so the walk south to the
 // shops (and the view down it) is open; scatter exclusion only, now

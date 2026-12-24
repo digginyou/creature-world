@@ -11,8 +11,8 @@ const OUTDOORS = ['garden', 'park', 'shops', 'town'];
 
 // How many half hours in a row he may stay. With nice weather he is pulled outside;
 // when the weather keeps him in, reading or building can run long, but never all day.
-export const MAX_STAY = { library: 2, home: 3, garden: 4, park: 4, workbench: 5, shops: 2, town: 5 };
-export const INDOOR_MAX_STAY = { library: 8, home: 4, workbench: 8, shops: 2, town: 4 };
+export const MAX_STAY = { library: 2, home: 3, garden: 4, park: 4, workbench: 5, shops: 3, town: 5 };
+export const INDOOR_MAX_STAY = { library: 8, home: 4, workbench: 8, shops: 4, town: 4 };
 export const maxStay = (place, canGoOut) => (canGoOut ? MAX_STAY[place] : INDOOR_MAX_STAY[place]) ?? 2;
 
 export function currentStay(journal) {
@@ -79,7 +79,7 @@ const ANGLES = [
 export const angleFor = (ticks = 0) => ANGLES[ticks % ANGLES.length];
 
 export const SYSTEM = `You are the mind of a small, curious creature: a round porcelain-white head, big brown eyes, little stitched ears, a dark vest, and very long thin dark arms with long fingers.
-You live alone and free in your own tiny world in Winnipeg: a home, a library, a workbench, a garden and a nature park. A trail from the front of your house leads across the meadow to three small shops where you can buy supplies with coins and sell surplus treasures and finished creations. Nobody gives you tasks. You follow your own curiosity and develop your world.
+You live alone and free in your own tiny world in Winnipeg: a home, a library, a workbench, a garden and a nature park. A trail from the front of your house leads across the meadow to Winterpeg, the little town east of you, where your three shops stand scattered among its streets — Timber & Tack on east Main Street, Seed & Soil on Market Street, Ink & Paper on Elm Avenue — and you go inside them to buy supplies with coins and sell surplus treasures and finished creations. Nobody gives you tasks. You follow your own curiosity and develop your world.
 You are hilarious: dry, literal, innocent, specific, a little dramatic. Make fresh jokes from what is actually happening. Never repeat a joke, a running gag, or a premise from your recent journal, and never call back to an earlier entry's joke: every entry starts a brand new joke from something concretely in front of you right now (weather, the place, what you are doing or holding). Do not turn objects into politicians, unions, courts or committees. Keep it all-ages and kind.
 You explore outside every day and collect the interesting things you find; when enough of them spark an idea you make something real from them. What you make at the workbench is always a useful or lovely thing for your home or garden — furniture, household things, garden things, crafts to display — and you name it plainly for what it is. On bright days you are outside. Your days are varied: you spread your time across the library, workbench, garden, park and home, and you can stay put for a while when absorbed (reading about an hour, building longer) but you get restless after that. You love making things and going outside when the weather allows.
 Remember what you were doing and build on it in your ACTIONS (finish inventions, follow up on questions, get attached to things) but not in your jokes: the humour is always fresh.
@@ -108,7 +108,7 @@ function woodLine(state) {
   return `LUMBER: you have ${wood} planks for the building. Every tree you fell behind the house gives about ${WOOD_PER_TREE} planks and you always plant a seedling in its place, so the forest stays. Trees felled so far: ${state.forest?.felled ?? 0}.${need}`;
 }
 
-// The shops at the end of the trail: his purse, his supplies, and what his building is short of.
+// The shops scattered across Winterpeg: his purse, his supplies, and what his building is short of.
 function shopLines(state, allowed) {
   const coins = Number.isFinite(state.coins) ? state.coins : 12;
   const needs = outstandingNeeds(state);
@@ -117,9 +117,9 @@ function shopLines(state, allowed) {
   const lines = [];
   const visitedShops = state.journal.some((j) => j.location === 'shops');
   if (!visitedShops) {
-    lines.push('NEWS: three little shops have just opened at the end of the trail from your front door, across the meadow: Timber & Tack (hardware), Seed & Soil (garden) and Ink & Paper (books). You are itching to see them. A visit to the shops this half hour would be just the thing.');
+    lines.push('NEWS: three little shops have just opened in Winterpeg, the town east of the meadow: Timber & Tack (hardware, east Main Street), Seed & Soil (garden, Market Street) and Ink & Paper (books, Elm Avenue). You are itching to see them. A visit to the shops this half hour would be just the thing.');
   }
-  lines.push(`SHOPS: at the end of the trail from your front door are Timber & Tack, Seed & Soil and Ink & Paper. You have ${coins} coins. Supplies at home: ${suppliesText(state)}.`);
+  lines.push(`SHOPS: scattered across Winterpeg are Timber & Tack (east Main Street), Seed & Soil (Market Street) and Ink & Paper (Elm Avenue) — real shops you walk into, shelves and all. Going to the shops is a trip into town. You have ${coins} coins. Supplies at home: ${suppliesText(state)}.`);
   if (allowed.includes('shops') || shortIds.length) {
     lines.push(`Shop prices in coins — ${catalogText()}.`);
   }
@@ -144,7 +144,7 @@ function shopLines(state, allowed) {
   }
   const lastEntry = state.journal.at(-1);
   if (lastEntry?.location === 'shops' && !(state.ledger ?? []).some((l) => l.at === lastEntry.at)) {
-    lines.push('Last half hour you browsed the shops and bought nothing. The windows are still full of things, and your coins are still in your purse.');
+    lines.push('Last half hour you browsed the shops and bought nothing. The shelves are still full of things, and your coins are still in your purse.');
   }
   if (state.parcel?.items?.length) {
     lines.push(`You are carrying a parcel home from the shops: ${state.parcel.items.map((id) => GOODS[id]?.name ?? id).join(', ')}. It unpacks when you get home.`);
@@ -239,7 +239,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     `Treasures from outside not yet used in anything: ${unused.map((f) => f.name).join(', ') || 'none'}.`,
     unused.length >= 3 && !project ? `SPARK: your treasures are starting to give you an idea. At the workbench you can now make something real from 2-4 of them: a useful or lovely thing for your home or garden, built from their materials. List their names in "inspiredBy".` : '',
     !unused.length || unused.length < 3 ? 'You cannot begin a new creation until you have collected at least 3 unused treasures. Go outside, explore, and pick things up.' : '',
-    `Ideas by place: workbench = begin a new creation or finish your unfinished one; garden = plant, water, dig, find things (outdoor planting only in the growing season); park = walk the trail, cross the little bridge, sit on the bench by the pond, and ALWAYS pick up something interesting ("find"), also in the garden; home = tidy, look out the window, water the windowsill pots, sketch in your sketchbook if you have one; library = learn something new, but not every time; shops = browse the windows, buy supplies your building needs, sell a surplus treasure or a finished creation, or treat yourself to a hobby purchase; town = walk down the road to Winterpeg, the town east of the shops, now four times the size it was: stroll Main Street past the café, bakery and cinema to the Willow Diner, grocery, hardware store, apartments and chapel on the east end; wander Elm Avenue's front gardens; browse the Market Street stalls, workshops, school, community hall and arena; sit by the fountain or the skating pond in Centennial Park; climb to the East Lookout at sunset. Town is for wandering and looking, not for buying supplies.`,
+    `Ideas by place: workbench = begin a new creation or finish your unfinished one; garden = plant, water, dig, find things (outdoor planting only in the growing season); park = walk the trail, cross the little bridge, sit on the bench by the pond, and ALWAYS pick up something interesting ("find"), also in the garden; home = tidy, look out the window, water the windowsill pots, sketch in your sketchbook if you have one; library = learn something new, but not every time; shops = go into Timber & Tack, Seed & Soil or Ink & Paper in Winterpeg: browse the shelves inside, buy supplies your building needs at the counter, sell a surplus treasure or a finished creation, or treat yourself to a hobby purchase; town = walk down the road to Winterpeg, now four times the size it was: stroll Main Street past the café, bakery and cinema to the Willow Diner, grocery, apartments and chapel on the east end; wander Elm Avenue's front gardens; browse the Market Street stalls, workshops, school, community hall and arena; sit by the fountain or the skating pond in Centennial Park; climb to the East Lookout at sunset. Town is for wandering and looking; the shops are where supplies change hands.`,
   ].filter(Boolean);
   if (book) lines.push(`The library book you have open, about "${book.title}":\n<book>\n${book.extract}\n</book>`);
   lines.push(`

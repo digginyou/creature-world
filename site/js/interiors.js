@@ -10,7 +10,8 @@
 // open, so no wall box closes it — a visitor can walk in that way,
 // the way the old camera looked in.
 
-import { townBlockers } from './townLayout.js?v=20261223i';
+import { townBlockers } from './townLayout.js?v=20261223j';
+import { SHOPS, SHOP_IDS, SHOP_DIM, shopBlockers } from './shopData.js?v=20261223j';
 
 const B = (x0, x1, y0, y1, z0, z1) => ({ x0, x1, y0, y1, z0, z1 });
 
@@ -112,24 +113,21 @@ export const BUILDINGS = [
       B(-30.3, -29.7, 0, 3.6, -7.2, -6.7),
     ],
   },
-  {
-    id: 'shops',
-    indoor: false,
-    // the three shops at town scale (Dec 23): he and the visitor
-    // stand on the plaza in front of them; the boxes are the real
-    // buildings (6.6 wide, ridge 7.3) plus Timber's porch and
-    // Ink's bay, so nobody walks through a shopfront
-    footprint: { minX: -19.5, maxX: 12, minZ: 20, maxZ: 35, topY: 9 },
-    blockers: [
-      B(-17.1, -10.5, 0, 7.3, 26.8, 32.4), // Timber & Tack
-      B(-16.9, -16.7, 0, 3.0, 25.35, 25.55), // porch posts
-      B(-10.9, -10.7, 0, 3.0, 25.35, 25.55),
-      B(-17.15, -10.45, 2.85, 3.35, 25.25, 26.9), // lean-to porch roof
-      B(-7.3, -0.7, 0, 6.9, 27.4, 33.0), // Seed & Soil glasshouse
-      B(2.5, 9.1, 0, 7.3, 26.8, 32.4), // Ink & Paper
-      B(5.6, 9.0, 0, 2.9, 25.95, 26.85), // its bay window
-    ],
-  },
+  // Noodle's three shops on their Winterpeg lots: enterable, with
+  // wall boxes around the real door gap and furniture boxes inside
+  // (shopData.shopBlockers, shared with the tests)
+  ...SHOP_IDS.map((id) => {
+    const [cx, cz] = SHOPS[id].at;
+    return {
+      id: `shop-${id}`,
+      indoor: true,
+      footprint: {
+        minX: cx - SHOP_DIM.w / 2, maxX: cx + SHOP_DIM.w / 2,
+        minZ: cz - SHOP_DIM.front, maxZ: cz + SHOP_DIM.front, topY: 7.3,
+      },
+      blockers: shopBlockers(id),
+    };
+  }),
   {
     id: 'town',
     indoor: false,

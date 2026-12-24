@@ -1,14 +1,19 @@
 // Where he goes and how he walks there, indoors and out.
-import { shopSpotPos } from './shopData.js?v=20261223i';
+import { shopSpotPos, shopSpotFace, shopDoor } from './shopData.js?v=20261223j';
 
+// inside a shop: browse mid-room facing the back shelves, counter
+// facing the till. The node is the door, so routes walk him in
+// through the real opening.
 const shopSpot = (id, kind, pose) => {
   const [x, z] = shopSpotPos(id, kind);
   return {
-    pos: [x, 0, z], face: 0,
-    node: id === 'hardware' ? 'timberN' : id === 'garden' ? 'seedN' : 'inkN',
-    pose, group: 'shops', view: 'shops',
+    pos: [x, 0.22, z], face: shopSpotFace(id, kind),
+    node: id === 'hardware' ? 'timberIn' : id === 'garden' ? 'seedIn' : 'inkIn',
+    pose, group: 'town', view: 'town',
   };
 };
+const doorNode = (id) => shopDoor(id).outside;
+const insideNode = (id) => shopDoor(id).inside;
 
 export const SPOTS = {
   // where his root sits for each activity, and which way he faces (radians, 0 = toward the viewer)
@@ -32,15 +37,14 @@ export const SPOTS = {
   park: { pos: [16.45, 0.3, -2.32], face: -2.39, node: 'parkBench', pose: 'sit', seated: true, group: 'park' },
   parkGate: { pos: [15.5, 0, 1.0], face: -1.2, node: 'parkEntry', pose: 'look', group: 'park' },
   parkPath: { pos: [11.5, 0, 2.8], face: 1.4, node: 'pathC', pose: 'look', group: 'park' },
-  // down the trail from the front of the house: the clearing in front of
-  // the three shops. Window spots face the goods; counter spots face the
-  // serving counter.
-  plaza: { pos: [-4, 0, 23.4], face: 0.15, node: 'plaza', pose: 'look', group: 'shops', view: 'shops' },
-  hardwareWindow: shopSpot('hardware', 'window', 'browse'),
+  // the old clearing is a meadow garden now; the shops themselves
+  // stand scattered across Winterpeg, entered through their doors
+  plaza: { pos: [-4, 0, 23.4], face: 0.15, node: 'plaza', pose: 'look', group: 'park', view: 'park' },
+  hardwareBrowse: shopSpot('hardware', 'browse', 'browse'),
   hardwareCounter: shopSpot('hardware', 'counter', 'examine'),
-  gardenWindow: shopSpot('garden', 'window', 'browse'),
+  gardenBrowse: shopSpot('garden', 'browse', 'browse'),
   gardenCounter: shopSpot('garden', 'counter', 'examine'),
-  bookWindow: shopSpot('books', 'window', 'browse'),
+  bookBrowse: shopSpot('books', 'browse', 'browse'),
   bookCounter: shopSpot('books', 'counter', 'examine'),
   // Winterpeg, the town down the road east of the shops: Main Street,
   // its shop windows, the fountain plaza and the clock tower
@@ -60,7 +64,6 @@ export const SPOTS = {
   // named front across its sidewalk, like the old core's.
   dinerWindow: { pos: [142, 0, 24.2], face: Math.PI, node: 'dinerN', pose: 'browse', group: 'town', view: 'town' },
   groceryWindow: { pos: [170, 0, 35.8], face: 0, node: 'groceryN', pose: 'browse', group: 'town', view: 'town' },
-  townHardware: { pos: [194, 0, 24.2], face: Math.PI, node: 'hardwareTownN', pose: 'examine', group: 'town', view: 'town' },
   apartmentsFront: { pos: [218, 0, 35.8], face: 0, node: 'apartmentsN', pose: 'look', group: 'town', view: 'town' },
   chapelFront: { pos: [220, 0, 24.2], face: Math.PI, node: 'chapelN', pose: 'think', group: 'town', view: 'town' },
   mainStrollEast: { pos: [202, 0, 30], face: 1.2, node: 'm206', pose: 'look', group: 'town', view: 'town' },
@@ -79,10 +82,11 @@ export const NODES = {
   benchFloor: [-2.5, -3.9], hallE: [-2.2, -2.25], door: [0.2, -2.25], porch: [1.7, -2.2],
   gardenGate: [2.7, -0.8], gardenMid: [5.2, -2.6], gardenBack: [3.0, -4.35], pathA: [4.0, 1.4], pathB: [7, 3.0], pathC: [11.5, 2.8], parkEntry: [15.5, 1.0], parkBench: [16.8, -1.1],
   // the trail south: from the front of the house, across the library path,
-  // over the meadow to the shops clearing
+  // over the meadow through the old clearing garden
   frontYard: [-4, 1.7], trailX: [-4, 4.95], trailMid: [-4.05, 11], trailEnd: [-4, 17.5], plaza: [-4, 22.8],
-  timberN: [-13.8, 25.2], seedN: [-4, 25.8], inkN: [5.8, 25.2],
-  // the road east from the shops clearing into Winterpeg
+  timberDoor: doorNode('hardware'), seedDoor: doorNode('garden'), inkDoor: doorNode('books'),
+  timberIn: insideNode('hardware'), seedIn: insideNode('garden'), inkIn: insideNode('books'),
+  // the road east from the clearing garden into Winterpeg
   roadN: [10.6, 24.2], roadW: [11, 30], mainA: [26, 30], mainB: [50, 30], mainC: [74, 30], mainD: [102, 30], mainE: [116, 30],
   cafeN: [44, 24.2], bakeryN: [56, 24.2], cinemaN: [48, 35.6], postN: [94, 35.8],
   plazaN: [74, 37.5], plazaC: [74, 44], benchN: [70, 47.5], clockN: [80, 36.8],
@@ -95,7 +99,7 @@ export const NODES = {
   e158: [158, 68], e182: [182, 68], e206: [206, 68], e230: [230, 68], elmW: [20, 68], elmE: [248, 68],
   k38: [38, 96], k62: [62, 96], k86: [86, 96], k110: [110, 96], k134: [134, 96],
   k158: [158, 96], k182: [182, 96], k206: [206, 96], k230: [230, 96], marketW: [20, 96], marketE: [248, 96],
-  dinerN: [142, 24.2], groceryN: [170, 35.8], hardwareTownN: [194, 24.2],
+  dinerN: [142, 24.2], groceryN: [170, 35.8],
   apartmentsN: [218, 35.8], chapelN: [220, 24.2],
   schoolN: [52, 90.4], hallN: [74, 101.6], arenaN: [121, 101.6],
   parkGate2: [212.5, 81], pondN: [223, 74.8], lookoutN: [238.8, 108],
@@ -109,7 +113,6 @@ export const EDGES = [
   ['gardenGate', 'gardenMid'], ['gardenMid', 'gardenBack'],
   ['pathA', 'pathB'], ['pathB', 'pathC'], ['pathC', 'parkEntry'], ['parkEntry', 'parkBench'],
   ['wB', 'frontYard'], ['frontYard', 'trailX'], ['trailX', 'wC'], ['trailX', 'trailMid'], ['trailMid', 'trailEnd'], ['trailEnd', 'plaza'],
-  ['plaza', 'timberN'], ['plaza', 'seedN'], ['plaza', 'inkN'], ['timberN', 'seedN'], ['seedN', 'inkN'],
   ['plaza', 'roadN'], ['roadN', 'roadW'], ['roadW', 'mainA'], ['mainA', 'mainB'], ['mainB', 'mainC'], ['mainC', 'mainD'], ['mainD', 'mainE'],
   ['mainB', 'cafeN'], ['mainB', 'bakeryN'], ['mainB', 'cinemaN'], ['mainD', 'postN'],
   ['mainC', 'plazaN'], ['plazaN', 'plazaC'], ['plazaC', 'benchN'], ['plazaN', 'clockN'], ['plazaC', 'clockN'],
@@ -125,7 +128,9 @@ export const EDGES = [
   ['m158', 'e158'], ['m182', 'e182'], ['m206', 'e206'], ['m230', 'e230'],
   ['e38', 'k38'], ['e62', 'k62'], ['e86', 'k86'], ['e110', 'k110'], ['e134', 'k134'],
   ['e158', 'k158'], ['e182', 'k182'], ['e206', 'k206'],
-  ['m134', 'dinerN'], ['m158', 'groceryN'], ['m182', 'hardwareTownN'],
+  ['m134', 'dinerN'], ['m158', 'groceryN'], ['m182', 'timberDoor'], ['m206', 'timberDoor'],
+  ['k86', 'seedDoor'], ['k110', 'seedDoor'], ['e134', 'inkDoor'], ['e158', 'inkDoor'],
+  ['timberDoor', 'timberIn'], ['seedDoor', 'seedIn'], ['inkDoor', 'inkIn'],
   ['m206', 'apartmentsN'], ['m230', 'chapelN'],
   ['k62', 'schoolN'], ['k62', 'hallN'], ['k110', 'arenaN'],
   ['e206', 'parkGate2'], ['parkGate2', 'pondN'], ['e230', 'pondN'],
@@ -180,7 +185,7 @@ export function makeWalker(creature) {
     queue = nodes.map((n) => [NODES[n][0], NODES[n][2] ?? 0, NODES[n][1]]);
     // hop down from beds, stools and benches first
     if (!queue.length || here.y > 0.1) queue.unshift([here.x, 0, here.z + (here.y > 0.1 ? 0.5 : 0)]);
-    queue.push([SPOTS[name].pos[0], 0, SPOTS[name].pos[2]]);
+    queue.push([SPOTS[name].pos[0], SPOTS[name].pos[1] ?? 0, SPOTS[name].pos[2]]);
     target = name;
     creature.root.rotation.set(0, creature.root.rotation.y, 0, 'XYZ');
   }

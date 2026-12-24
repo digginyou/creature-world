@@ -28,9 +28,10 @@ const MOMENTS = {
     ['sitting on the bench', 'The bench and I are not speaking. It is a comfortable silence.', 'A squirrel judged me. Fair.'],
   ],
   shops: [
-    ['browsing the windows', 'The paint pots are arranged by colour. Somebody here understands me.', 'Just looking. Very hard.'],
-    ['reading the signs', 'Timber and Tack. Seed and Soil. Ink and Paper. Poetry, all of it.', 'Three shops. Three whole shops.'],
-    ['counting his coins', 'I have counted my coins twice. The total refuses to grow. Rude.', 'Coins. Mine. For now.'],
+    ['browsing the shelves inside', 'The paint pots are arranged by colour. Somebody here understands me.', 'Just looking. Very hard.'],
+    ['reading the price board', 'Timber and Tack. Seed and Soil. Ink and Paper. Poetry, all of it.', 'Three shops. Three whole shops.'],
+    ['counting his coins at the counter', 'I have counted my coins twice. The total refuses to grow. Rude.', 'Coins. Mine. For now.'],
+    ['pushing open the shop door', 'The bell over the door announced me. I am officially a customer.', 'Ding. That is me arriving.'],
   ],
   town: [
     ['strolling Main Street', 'Winterpeg has a whole street. I have walked it twice. It is still there.', 'A town! With buildings! Plural!'],
@@ -109,7 +110,7 @@ function shopErrand({ state, allowed, rand }) {
   const coins = Number.isFinite(state.coins) ? state.coins : 12;
   const go = (shop, activity, thought, say) => ({ location: 'shops', activity, thought, say, mood: 'curious', nextCuriosity: pickFrom(TOPICS, rand), shop });
   if (!state.journal.some((j) => j.location === 'shops')) {
-    return go({ at: 'hardware' }, 'exploring the new shops', 'Shops! Real shops, at the end of my own trail! I must inspect every window immediately.', 'Shops! Actual shops!');
+    return go({ at: 'hardware' }, 'exploring the new shops', 'Shops! Real shops, in a real town! I must inspect every shelf immediately.', 'Shops! Actual shops!');
   }
   const needs = outstandingNeeds(state);
   const short = Object.keys(needs)

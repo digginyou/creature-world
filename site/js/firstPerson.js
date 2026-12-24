@@ -6,6 +6,8 @@
 // rotation order 'YXZ' and rotation.y = yaw. Forward is
 // (-sin yaw, -cos yaw) in xz. Pitch positive looks up.
 
+import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261223j';
+
 export const EYE = 1.7;
 export const BODY_R = 0.35;
 export const WALK_SPEED = 3.4;
@@ -107,7 +109,10 @@ export const TELEPORTS = {
   library: { x: -30.7, z: 2.8, face: [-30.7, -4] },
   garden: { x: 2.9, z: 0.4, face: [6.5, -3.5] },
   park: { x: 14.4, z: 1.8, face: [16.6, -2.2] },
-  shops: { x: -4, z: 21.6, face: [-4, 29] },
+  shops: { x: 194, z: 25.6, face: [194, 19.6] }, // Timber & Tack front, east Main Street
+  timber: { x: 194, z: 25.6, face: [194, 19.6] },
+  seed: { x: 96, z: 91.6, face: [96, 86] }, // Seed & Soil front, Market Street
+  ink: { x: 150, z: 72.0, face: [150, 77.4] }, // Ink & Paper front, Elm Avenue
   town: { x: 12, z: 30, face: [40, 30] },
   plaza: { x: 68, z: 42, face: [74, 44] },
   eastTown: { x: 190, z: 73.2, face: [225, 53] }, // Elm Ave south sidewalk, NE across the street to the yard houses
@@ -117,7 +122,7 @@ export const TELEPORTS = {
   woods: { x: -20, z: 8, face: [-34, -4] },
   grove: { x: 8, z: -10, face: [-3, -14] },
   build: { x: -16.5, z: 4, face: [-17, -4] },
-  world: { x: -4, z: 21.6, face: [-4, 29] },
+  world: { x: 12, z: 30, face: [40, 30] },
   overview: { x: 12, z: 30, face: [40, 30] },
   examine: { x: -6.7, z: -2.6, face: [-6.7, -7.5] },
   examineLow: { x: -6.7, z: -2.6, face: [-6.7, -7.5] },
@@ -139,9 +144,10 @@ export function teleport(v, name, blockers = [], groundY = 0) {
 export function zoneAt(x, z) {
   if (x > -14.4 && x < 0.4 && z > -8.4 && z < 0.4) return 'home';
   if (x > -36.4 && x < -25 && z > -8.4 && z < 0.4) return 'library';
+  if (SHOP_IDS.some((id) => inShopInterior(id, x, z))) return 'shops';
   if (x > 6 && x < 268 && z > 8 && z < 126) return 'town';
-  if (x > -20 && x < 12.5 && z > 19.5 && z < 35.5) return 'shops';
   if (x > 8.5 && z > -16 && z < 9) return 'park';
+  if (x > -14 && x < 8 && z > 19.5 && z < 31) return 'park'; // the old clearing, a meadow garden
   if (x > 0.4 && x < 10 && z > -8 && z < 4) return 'garden';
   return 'world';
 }

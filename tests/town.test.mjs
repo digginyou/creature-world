@@ -14,10 +14,11 @@ test('the town layout is deterministic and substantial', () => {
   const a = townLayout();
   const b = townLayout();
   assert.deepEqual(a, b);
-  assert.ok(a.length >= 120 && a.length <= 160, `expected the quadrupled town, got ${a.length} buildings`);
+  // 117 town buildings + Noodle's 3 shops (Dec 23 late: they moved in)
+  assert.ok(a.length >= 115 && a.length <= 160, `expected the quadrupled town, got ${a.length} buildings`);
   const signs = a.map((s) => s.sign).filter(Boolean);
   for (const want of ["MABEL'S CAFÉ", 'THE DAILY CRUMB', 'STARLIGHT CINEMA', 'POST OFFICE',
-    'WILLOW DINER', 'NORTH STAR GROCERY', 'WINTERPEG HARDWARE', 'MAPLE APARTMENTS',
+    'WILLOW DINER', 'NORTH STAR GROCERY', 'MAPLE APARTMENTS',
     'WINTERPEG CHAPEL', 'WINTERPEG SCHOOL', 'COMMUNITY HALL', 'WINTERPEG ARENA']) {
     assert.ok(signs.includes(want), `missing ${want}`);
   }
@@ -91,7 +92,9 @@ test('the brain may choose the town, and its words land on town spots', () => {
   assert.equal(mainSpotFor('town', 'exploring', null), 'mainStroll');
   assert.equal(mainSpotFor('town', 'pancakes at the diner', null), 'dinerWindow');
   assert.equal(mainSpotFor('town', 'buying milk at the grocery', null), 'groceryWindow');
-  assert.equal(mainSpotFor('town', 'looking at tools in the hardware store', null), 'townHardware');
+  assert.equal(mainSpotFor('town', 'looking at tools in the hardware store', null), 'hardwareBrowse');
+  assert.equal(mainSpotFor('town', 'buying seeds at Seed and Soil', null), 'gardenBrowse');
+  assert.equal(mainSpotFor('town', 'at Ink and Paper choosing a notebook', null), 'bookBrowse');
   assert.equal(mainSpotFor('town', 'watching hockey at the arena', null), 'arenaFront');
   assert.equal(mainSpotFor('town', 'skating on the pond', null), 'parkPond');
   assert.equal(mainSpotFor('town', 'browsing the market stalls', null), 'marketStroll');

@@ -22,6 +22,8 @@
 // rect grows from 118x54 to 254x108: 4.3x the footprint, ~3.7x the
 // buildings.
 
+import { SHOPS, SHOP_DIM } from './shopData.js?v=20261223j';
+
 function rng(seed = 1) {
   let s = seed >>> 0;
   return () => {
@@ -118,6 +120,16 @@ export function clearOfTown(x, z, rad = 0) {
   const dz = Math.max(TOWN_CLEAR.z0 - z, 0, z - TOWN_CLEAR.z1);
   return Math.hypot(dx, dz) > rad;
 }
+
+// Noodle's three shops stand on scattered town lots (Dec 23 late);
+// shops.js builds them, so the generic rows reserve their ground.
+// Footprint plus a breathing margin, in world axes (all three face
+// a cardinal direction).
+export const SHOP_LOTS = Object.entries(SHOPS).map(([id, shop]) => ({
+  id, cx: shop.at[0], cz: shop.at[1], w: SHOP_DIM.w + 1.6, d: SHOP_DIM.d + 2.6,
+}));
+export const onShopLot = (cx, cz, w, d) => SHOP_LOTS.some((lot) =>
+  Math.abs(cx - lot.cx) < (w + lot.w) / 2 && Math.abs(cz - lot.cz) < (d + lot.d) / 2);
 
 const NAMED = [
   { x: 44, side: -1, sign: "MABEL'S CAFÉ", floors: 2, w: 7.6 },
@@ -273,7 +285,6 @@ export function townLayout() {
 const NAMED_NEW = [
   { x: 142, street: MAIN_Z, front: MAIN_FRONT, side: -1, sign: 'WILLOW DINER', floors: 2, w: 8.4, d: 7.0, shop: true, kind: 'diner' },
   { x: 170, street: MAIN_Z, front: MAIN_FRONT, side: 1, sign: 'NORTH STAR GROCERY', floors: 2, w: 9.0, d: 7.6, shop: true, kind: 'grocery' },
-  { x: 194, street: MAIN_Z, front: MAIN_FRONT, side: -1, sign: 'WINTERPEG HARDWARE', floors: 2, w: 8.6, d: 7.2, shop: true, kind: 'hardware' },
   { x: 218, street: MAIN_Z, front: MAIN_FRONT, side: 1, sign: 'MAPLE APARTMENTS', floors: 4, w: 10.5, d: 8.0, shop: false, kind: 'apartments' },
   { x: 220, street: MAIN_Z, front: MAIN_FRONT, side: -1, sign: 'WINTERPEG CHAPEL', floors: 1, w: 7.2, d: 7.0, shop: false, kind: 'chapel', roof: 'pitched' },
   { x: 29, street: MARKET_Z, front: MARKET_FRONT, side: -1, sign: 'ELM & IRON WORKSHOPS', floors: 1, w: 9.0, d: 7.0, shop: false, kind: 'workshop', roof: 'flat' },
@@ -297,7 +308,8 @@ function newDistricts(existing) {
     return s;
   };
   const place = (s) => {
-    const clash = [...existing, ...out].some((k) => Math.abs(s.cx - k.cx) < (s.w + k.w) / 2 + 0.55
+    const clash = onShopLot(s.cx, s.cz, s.w, s.d)
+      || [...existing, ...out].some((k) => Math.abs(s.cx - k.cx) < (s.w + k.w) / 2 + 0.55
       && Math.abs(s.cz - k.cz) < (s.d + k.d) / 2 + 0.55);
     if (!clash) out.push(dress(s));
     return !clash;
@@ -412,7 +424,8 @@ export function townTrees() {
   const buildings = townLayout();
   const spots = [[44, 24.2], [56, 24.2], [48, 35.6], [94, 35.8],
     [142, 24.2], [170, 35.8], [194, 24.2], [218, 35.8], [220, 24.2],
-    [52, 90.4], [74, 101.6], [121, 101.6], [223, 74.8], [212.5, 81]];
+    [52, 90.4], [74, 101.6], [121, 101.6], [223, 74.8], [212.5, 81],
+    [194, 24.2], [98, 90.4], [150, 73.2]]; // the three shops' fronts
   const clear = (x, z, rad) => {
     for (const road of roadRects()) {
       const dx = Math.max(road.x0 - x, 0, x - road.x1);
@@ -502,7 +515,7 @@ export const SIGNPOSTS = [
   {
     x: 16.8, z: 24.4, // the town gate, north sidewalk, clear of the gate tree
     blades: [
-      { text: 'Shops & Home', dir: [-1, -0.25] },
+      { text: 'Home & Meadow', dir: [-1, -0.25] },
       { text: 'Main Street', dir: [1, 0] },
       { text: 'Winterpeg Books', dir: [1, -0.15] },
       { text: 'Hotel Winterpeg', dir: [1, 0.3] },
@@ -547,7 +560,7 @@ export const SIGNPOSTS = [
   {
     x: 177.5, z: 24.4, // east Main Street, before the hardware corner
     blades: [
-      { text: 'Winterpeg Hardware', dir: [1, -0.1] },
+      { text: 'Timber & Tack', dir: [1, -0.1] },
       { text: 'Centennial Park', dir: [0.85, 0.75] },
       { text: 'Winterpeg Chapel', dir: [1, -0.25] },
       { text: "Mabel's Café", dir: [-1, 0.05] },
@@ -557,7 +570,7 @@ export const SIGNPOSTS = [
     x: 81.5, z: 90.3, // Market Street by the hall corner
     blades: [
       { text: 'Community Hall', dir: [-0.5, 0.85] },
-      { text: 'Winterpeg Arena', dir: [1, 0.3] },
+      { text: 'Seed & Soil', dir: [1, -0.05] },
       { text: 'Winterpeg School', dir: [-1, -0.1] },
       { text: 'Main Street', dir: [0.15, -1] },
     ],
@@ -576,7 +589,7 @@ export const SIGNPOSTS = [
     blades: [
       { text: 'Market Street', dir: [0.2, 1] },
       { text: 'Willow Diner', dir: [0.5, -1] },
-      { text: 'Centennial Park', dir: [1, 0.25] },
+      { text: 'Ink & Paper', dir: [1, 0.35] },
       { text: 'Plaza & Fountain', dir: [-0.85, -0.6] },
     ],
   },

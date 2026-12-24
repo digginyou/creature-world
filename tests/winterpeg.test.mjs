@@ -27,7 +27,7 @@ test('no street tree stands in a street, canopy included', () => {
 
 test('buildings have breathing room and do not repeat cookie-cutter', () => {
   const specs = townLayout();
-  assert.ok(specs.length >= 120, `expected the quadrupled town, got ${specs.length}`);
+  assert.ok(specs.length >= 115, `expected the quadrupled town, got ${specs.length}`);
   for (let i = 0; i < specs.length; i += 1) {
     for (let j = i + 1; j < specs.length; j += 1) {
       const a = specs[i]; const b = specs[j];
@@ -57,13 +57,13 @@ test('buildings have breathing room and do not repeat cookie-cutter', () => {
 test('signposts stand clear of the roads and every blade points somewhere real', () => {
   assert.ok(SIGNPOSTS.length >= 9);
   const places = {
-    'Shops & Home': [-4, 24], 'Main Street': null, 'Winterpeg Books': [20, 22],
+    'Home & Meadow': [-4, 24], 'Main Street': null, 'Winterpeg Books': [20, 22],
     'Hotel Winterpeg': [24, 37], "Mabel's Café": [44, 22], 'Starlight Cinema': [48, 37],
     'Plaza & Fountain': [74, 44], 'Post Office': [94, 37], Fountain: [74, 44],
     'Clock Tower': [84, 39], 'Prairie Flowers': [70, 22],
     'The Velvet Antler': [100, 22], 'Water Tower': [120, 50],
     'Willow Diner': [142, 22], 'North Star Grocery': [170, 38],
-    'Market Street': [96, 96], 'Winterpeg Hardware': [194, 22],
+    'Market Street': [96, 96], 'Timber & Tack': [194, 22], 'Seed & Soil': [96, 88], 'Ink & Paper': [150, 74],
     'Centennial Park': [222, 81], 'Winterpeg Chapel': [220, 22],
     'Community Hall': [74, 104], 'Winterpeg Arena': [121, 104],
     'Winterpeg School': [52, 88], 'Skating Pond': [223, 81],

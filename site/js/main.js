@@ -6,28 +6,29 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261223i';
-import { buildPublicLibrary } from './publicLibrary.js?v=20261223i';
-import { makeRenovation } from './renovation.js?v=20261223i';
-import { makeGrove } from './grove.js?v=20261223i';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261223i';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261223i';
-import { lookoutGround } from './townLayout.js?v=20261223i';
-import { buildShops } from './shops.js?v=20261223i';
-import { buildTown } from './town.js?v=20261223i';
-import { makeSky, winnipegNow } from './sky.js?v=20261223i';
-import { makeCreature } from './creature.js?v=20261223i';
-import { makeBelongings } from './belongings.js?v=20261223i';
-import { makeWalker, SPOTS } from './nav.js?v=20261223i';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261223i';
-import { dangerOutside, INDOORS } from './rules.js?v=20261223i';
-import { makeUI } from './ui.js?v=20261223i';
-import { resolveTier, rememberTier } from './quality.js?v=20261223i';
-import { makeControls } from './controls.js?v=20261223i';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js?v=20261223i';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261223i';
-import { BUILDINGS } from './interiors.js?v=20261223i';
-import { groundHeight } from './terrain.js?v=20261223i';
+import { buildHouse } from './house.js?v=20261223j';
+import { buildPublicLibrary } from './publicLibrary.js?v=20261223j';
+import { makeRenovation } from './renovation.js?v=20261223j';
+import { makeGrove } from './grove.js?v=20261223j';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261223j';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261223j';
+import { lookoutGround } from './townLayout.js?v=20261223j';
+import { shopFloorY } from './shopData.js?v=20261223j';
+import { buildShops } from './shops.js?v=20261223j';
+import { buildTown } from './town.js?v=20261223j';
+import { makeSky, winnipegNow } from './sky.js?v=20261223j';
+import { makeCreature } from './creature.js?v=20261223j';
+import { makeBelongings } from './belongings.js?v=20261223j';
+import { makeWalker, SPOTS } from './nav.js?v=20261223j';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261223j';
+import { dangerOutside, INDOORS } from './rules.js?v=20261223j';
+import { makeUI } from './ui.js?v=20261223j';
+import { resolveTier, rememberTier } from './quality.js?v=20261223j';
+import { makeControls } from './controls.js?v=20261223j';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js?v=20261223j';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261223j';
+import { BUILDINGS } from './interiors.js?v=20261223j';
+import { groundHeight } from './terrain.js?v=20261223j';
 
 const canvas = document.getElementById('scene');
 const params = new URLSearchParams(location.search);
@@ -213,10 +214,9 @@ const GROUPS = {
   home: ['home', 'homeTable', 'homeShelf', 'homeWindow', 'renoStand'],
   workbench: ['workbench', 'benchPace'],
   garden: ['garden', 'gardenMid', 'gardenFront'],
-  park: ['park', 'parkGate', 'parkPath'],
-  shops: ['plaza', 'hardwareWindow', 'hardwareCounter', 'gardenWindow', 'gardenCounter', 'bookWindow', 'bookCounter'],
+  park: ['park', 'parkGate', 'parkPath', 'plaza'],
   town: ['townGate', 'mainStroll', 'cafeWindow', 'bakeryWindow', 'cinemaFront', 'townFountain', 'townBench', 'clockTower', 'postOffice', 'mainStroll2', 'townPlaza',
-    'dinerWindow', 'groceryWindow', 'townHardware', 'apartmentsFront', 'chapelFront', 'mainStrollEast', 'elmStroll',
+    'dinerWindow', 'groceryWindow', 'hardwareBrowse', 'hardwareCounter', 'gardenBrowse', 'gardenCounter', 'bookBrowse', 'bookCounter', 'apartmentsFront', 'chapelFront', 'mainStrollEast', 'elmStroll',
     'schoolFront', 'communityHall', 'arenaFront', 'marketStroll', 'parkSquare', 'parkPond', 'lookoutSpot'],
 };
 
@@ -381,7 +381,7 @@ function watchFrame(seconds) {
 
 // the ground under the visitor's feet: terrain, or a bridge deck
 // where the park path crosses the creek
-const visitorGround = (x, z) => Math.max(groundHeight(x, z), deckHeight(x, z) ?? -Infinity, lookoutGround(x, z) ?? -Infinity);
+const visitorGround = (x, z) => Math.max(groundHeight(x, z), deckHeight(x, z) ?? -Infinity, lookoutGround(x, z) ?? -Infinity, shopFloorY(x, z) ?? -Infinity);
 
 function placeExploreCamera(dt) {
   const ground = visitorGround(visitor.x, visitor.z);

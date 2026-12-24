@@ -36,15 +36,16 @@ test('each sign lamp sits in front of the face and washes it', () => {
   for (const id of SHOP_IDS) {
     const c = signWorld(id);
     const lamp = signLampWorld(id);
-    // in front of the face (north of it) and above its centre
-    assert.ok(lamp[2] < c[2] - 0.3, `${id}: lamp stands out from the face`);
+    // in front of the face, along the shop's facing, above its centre
+    const [fx, fz] = SHOPS[id].face;
+    assert.ok((lamp[0] - c[0]) * fx + (lamp[2] - c[2]) * fz > 0.3, `${id}: lamp stands out from the face`);
     assert.ok(lamp[1] > c[1], `${id}: lamp hangs above the sign centre`);
     const d = Math.hypot(lamp[0] - c[0], lamp[1] - c[1], lamp[2] - c[2]);
     const irradiance = SIGN_STYLE.lampBase / d ** SIGN_STYLE.lampDecay;
     assert.ok(irradiance >= 1.0, `${id}: lamp washes the face at ${irradiance.toFixed(2)}`);
-    // the face points north (0,0,-1); the lamp must be well inside its
-    // hemisphere or the wash misses the lettering
-    const facing = (c[2] - lamp[2]) / d;
+    // the lamp must sit well inside the face's hemisphere or the wash
+    // misses the lettering
+    const facing = ((lamp[0] - c[0]) * fx + (lamp[2] - c[2]) * fz) / d;
     assert.ok(facing >= 0.4, `${id}: lamp faces the sign squarely (${facing.toFixed(2)})`);
     assert.ok(d < SIGN_STYLE.lampDist, `${id}: sign centre inside the lamp's reach`);
   }

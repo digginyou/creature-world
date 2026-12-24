@@ -1,12 +1,15 @@
-// Three shops at the end of the trail from his front door, each its
-// own two-storey building around a clearing at Winterpeg's scale
-// (rebuilt Dec 23): Timber & Tack the timber-frame workshop, Seed &
-// Soil the glasshouse, Ink & Paper the bookshop. Each has a readable
-// sign, a shop window full of small real goods, and a serving counter
-// where he buys and sells.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture, instances, rng } from './kit.js?v=20261223i';
-import { SHOPS, SHOP_IDS, SHOP_DIM, SIGN_AT, SIGN_STYLE, SIGN_BACKING, GLASSHOUSE, APRON, apronAlpha, TRAIL, shopSpotPos } from './shopData.js?v=20261223i';
-import { pot, wateringCan } from './outdoors.js?v=20261223i';
+// Noodle's three shops on their scattered Winterpeg lots (moved
+// Dec 23 late at the user's call): Timber & Tack the timber-frame
+// workshop on east Main Street, Seed & Soil the glasshouse on
+// Market Street, Ink & Paper the bookshop on Elm Avenue. Each has
+// a readable sign, a real door standing ajar, and a stocked
+// interior visitors and Noodle walk into — shelves, counter and
+// centre table full of the goods the economy sells, price board
+// by the till. The old clearing is a meadow garden on the trail
+// into town.
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture, instances, rng } from './kit.js?v=20261223j';
+import { SHOPS, SHOP_IDS, SHOP_DIM, SIGN_AT, SIGN_STYLE, SIGN_BACKING, GLASSHOUSE, APRON, apronAlpha, TRAIL, shopSpotPos, shopRotation, GOODS, GOODS_IDS } from './shopData.js?v=20261223j';
+import { pot, wateringCan } from './outdoors.js?v=20261223j';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 const R = rng(7331);
@@ -232,7 +235,11 @@ function counterUnit(g, x, z) {
 // door height as the town and the cottage), with its OPEN sign
 function doorUnit(g, shop, paneMat, style) {
   const { x: dx0, w } = SHOP_DIM.door;
-  const door = group(g, [dx0, 0, SHOP_DIM.front]);
+  // the slab stands ajar on its hinge, swung into the shop, so the
+  // doorway is a real opening visitors walk through
+  const hinge = group(g, [dx0 - w / 2, 0, SHOP_DIM.front]);
+  hinge.rotation.y = 0.95;
+  const door = group(hinge, [w / 2, 0, 0]);
   if (style === 'ledged') {
     for (const dx of [-0.33, 0, 0.33]) rbox(door, 0.31, 1.9, 0.06, MAT.darkWood, [dx, 1.13, 0], [0, 0, 0], 0.01);
     for (const y of [0.45, 1.8]) rbox(door, 1.0, 0.14, 0.07, MAT.darkWood, [0, y, 0.01]);
@@ -441,16 +448,192 @@ function shellWalls(g, wallMat) {
   for (const s of [-1, 1]) box(g, 0.1, h, SHOP_DIM.d, wallMat, [s * (SHOP_DIM.w / 2), cy, 0]);
 }
 
+
+// ---- stocked interiors -------------------------------------------------------
+// Shelf runs, centre table and counter matching shopBlockers(), filled
+// with the goods INTERIOR_DISPLAY lists. Bulk smalls (books, packets,
+// pots, cans) are instanced so a stocked shop stays a handful of draw
+// calls; hero pieces reuse the window-goods builders at real size.
+const TINTS = [0xb03a2e, 0x3a5a8a, 0xd9a83a, 0x5f8a3a, 0x9a7ac8, 0xe8dcc0, 0x6d3326, 0x2c4a6e];
+function shelfRun(g, x, z, ry, len) {
+  const s = group(g, [x, 0, z], ry);
+  for (const dx of [-len / 2 + 0.06, len / 2 - 0.06]) rbox(s, 0.08, 2.3, 0.42, MAT.darkWood, [dx, 1.37, 0]);
+  for (const y of [0.32, 0.92, 1.52, 2.12]) rbox(s, len, 0.05, 0.44, MAT.planks, [0, y, 0]);
+  rbox(s, len, 2.3, 0.04, MAT.darkWood, [0, 1.37, -0.21]);
+  return s;
+}
+function centreTable(g) {
+  const t = group(g, [-0.1, 0, -0.4]);
+  rbox(t, 1.7, 0.06, 0.9, MAT.planks, [0, 0.88, 0], [0, 0, 0], 0.01);
+  rbox(t, 1.55, 0.04, 0.78, MAT.planks, [0, 0.3, 0]);
+  for (const dx of [-0.76, 0.76]) for (const dz of [-0.36, 0.36]) rbox(t, 0.08, 0.88, 0.08, MAT.darkWood, [dx, 0.44, dz]);
+  return t;
+}
+function priceBoard(g, id) {
+  const goods = GOODS_IDS.filter((k) => GOODS[k].shop === id);
+  const tex = canvasTexture(512, 640, (c, w, h) => {
+    c.fillStyle = '#2e2419'; c.fillRect(0, 0, w, h);
+    c.strokeStyle = '#f0e2c2'; c.lineWidth = 6; c.strokeRect(14, 14, w - 28, h - 28);
+    c.fillStyle = '#fff6e2'; c.textAlign = 'center';
+    c.font = 'bold 54px Georgia, serif';
+    c.fillText(SHOPS[id].name, w / 2, 84);
+    c.font = '40px Georgia, serif'; c.textAlign = 'left';
+    goods.forEach((k, i) => {
+      const y = 168 + i * 52;
+      c.fillStyle = '#eed9a8';
+      c.fillText(GOODS[k].name.replace(/^an? /, ''), 48, y);
+      c.textAlign = 'right';
+      c.fillText(`${GOODS[k].price}c`, w - 48, y);
+      c.textAlign = 'left';
+    });
+  });
+  const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9, emissive: 0xffe9c4, emissiveMap: tex, emissiveIntensity: 0.08 });
+  own(add(g, new THREE.PlaneGeometry(0.85, 1.06), mat, [0.62, 1.72, SHOP_DIM.front - 0.08], [0, Math.PI, 0], false));
+  rbox(g, 0.95, 1.16, 0.04, MAT.darkWood, [0.62, 1.72, SHOP_DIM.front - 0.04]);
+}
+function hangingLamps(g, anim) {
+  for (const [x, z] of [[-1.4, 0.4], [1.2, -0.9]]) {
+    cyl(g, 0.012, 0.012, 0.5, MAT.iron, [x, 2.55, z], undefined, 5);
+    own(cyl(g, 0.07, 0.09, 0.14, new THREE.MeshStandardMaterial({ color: 0xffd58a, emissive: 0xffb85a, emissiveIntensity: 1.5, transparent: true, opacity: 0.92 }), [x, 2.24, z], undefined, 8));
+    own(add(g, new THREE.ConeGeometry(0.13, 0.09, 8), MAT.iron, [x, 2.35, z]));
+    const glowMesh = glow(g, 1.1, [x, 2.24, z], 0xffc070, 0.5);
+    const light = new THREE.PointLight(0xffc27a, 0, 7, 1.7);
+    light.position.set(x, 2.2, z);
+    g.add(light);
+    anim.night.push({ light, base: 2.6, mesh: glowMesh });
+  }
+}
+function tagRow(g, x, y, z, n, ry = 0) {
+  const tags = [];
+  for (let i = 0; i < n; i += 1) tags.push({ p: [x + (i - (n - 1) / 2) * 0.42, y, z], s: [0.16, 0.09, 0.01], r: [0, ry, 0], c: 0xf3ead8 });
+  instances(g, new THREE.BoxGeometry(1, 1, 1), std(0xffffff, { rough: 0.9 }), tags, { shadow: false });
+}
+const boxInstances = (g, list) => instances(g, new THREE.BoxGeometry(1, 1, 1), std(0xffffff, { rough: 0.8 }), list, { shadow: false });
+const cylInstances = (g, list) => instances(g, new THREE.CylinderGeometry(0.5, 0.5, 1, 10), std(0xffffff, { rough: 0.6 }), list, { shadow: false });
+
+function stockedInterior(g, anim, id) {
+  const F = SHOP_DIM.front;
+  // ceiling + beams over the ground floor (the glasshouse keeps its glass)
+  if (id !== 'garden') {
+    box(g, SHOP_DIM.w, 0.08, SHOP_DIM.d, MAT.planks, [0, 2.84, 0]);
+    for (const z of [-1.9, -0.4, 1.1]) rbox(g, SHOP_DIM.w, 0.14, 0.12, MAT.darkWood, [0, 2.74, z]);
+  }
+  // warm rug in the middle of the floor, clear of the door path
+  own(box(g, 2.6, 0.02, 2.2, std(id === 'books' ? 0x5b2430 : id === 'garden' ? 0x4a6a3a : 0x7a4a2c, { map: TEX.weave, rough: 1 }), [-0.4, 0.235, -0.2]));
+  hangingLamps(g, anim);
+  priceBoard(g, id);
+  const back = shelfRun(g, -0.4, -2.4, 0, 5.2);
+  const left = shelfRun(g, -2.9, -0.65, Math.PI / 2, 3.0);
+  const right = shelfRun(g, 2.9, -1.0, -Math.PI / 2, 2.4);
+  const table = centreTable(g);
+  tagRow(g, -0.4, 0.98, -2.14, 6);
+  tagRow(g, -0.4, 1.58, -2.14, 6);
+  const levels = [0.35, 0.95, 1.55, 2.15];
+  if (id === 'hardware') {
+    // planks leaning and stacked, paint cans and tins in rows
+    const planks = [];
+    for (let i = 0; i < 14; i += 1) planks.push({ p: [-2.2 + (i % 7) * 0.24, 0.55 + Math.floor(i / 7) * 0.62, -2.42], s: [0.18, 1.05, 0.05], r: [0.18, 0, 0], c: 0xc9a06a });
+    boxInstances(g, planks);
+    const cans = [];
+    for (let i = 0; i < 20; i += 1) cans.push({ p: [0.1 + (i % 10) * 0.21, levels[1 + Math.floor(i / 10)] + 0.09, -2.4], s: [0.15, 0.18, 0.15], c: TINTS[i % TINTS.length] });
+    cylInstances(g, cans);
+    paintPots(back, [-1.9, 1.55, 0.02]); nailTin(back, [-1.1, 1.55, 0.02]); hinge(back, [-0.3, 1.55, 0.02]);
+    glassPane(back, [1.15, 0.35, 0.05]); glassPane(back, [1.75, 0.35, 0.02]);
+    stringAndGlue(table, [-0.55, 0.91, -0.1]); fabricRoll(table, [0.25, 0.91, 0.05]); plankStack(table, [0.45, 0.32, 0]);
+    // hammers and saws on the left run, rope coils and buckets right
+    const hammers = [];
+    for (let i = 0; i < 5; i += 1) hammers.push({ p: [-2.88, 1.25, -1.7 + i * 0.42], s: [0.05, 0.42, 0.05], r: [0, 0, 0.12], c: 0x8a6a44 });
+    boxInstances(g, hammers);
+    const heads = [];
+    for (let i = 0; i < 5; i += 1) heads.push({ p: [-2.86, 1.48, -1.7 + i * 0.42], s: [0.07, 0.09, 0.2], c: 0x3a3f46 });
+    boxInstances(g, heads);
+    for (let i = 0; i < 4; i += 1) {
+      own(box(left, 0.5, 0.11, 0.01, std(0xb9c0c8, { metal: 0.85, rough: 0.3 }), [-0.8 + i * 0.5, 0.62, 0.05], [0, 0, -0.18]));
+      rbox(left, 0.1, 0.14, 0.03, MAT.darkWood, [-1.05 + i * 0.5, 0.6, 0.05], [0, 0, -0.18], 0.01);
+    }
+    for (let i = 0; i < 5; i += 1) torus(right, 0.14, 0.045, std(0xc9b285, { rough: 1 }), [-0.8 + i * 0.4, 1.72, 0.02], [0.2, 0, 0]);
+    const buckets = [];
+    for (let i = 0; i < 4; i += 1) buckets.push({ p: [2.88, 0.52, -1.8 + i * 0.45], s: [0.34, 0.34, 0.34], c: 0x8a929c });
+    cylInstances(g, buckets);
+    for (let i = 0; i < 3; i += 1) {
+      rbox(right, 0.52, 0.24, 0.26, std(TINTS[i], { rough: 0.6 }), [-0.6 + i * 0.62, 1.07, 0], [0, 0.05, 0], 0.02);
+      rbox(right, 0.3, 0.05, 0.06, MAT.darkWood, [-0.6 + i * 0.62, 1.22, 0]);
+    }
+    nailTin(table, [-0.1, 0.91, 0.18]); paintPots(table, [0.55, 0.91, -0.22]);
+  } else if (id === 'garden') {
+    const packets = [];
+    for (let i = 0; i < 24; i += 1) packets.push({ p: [-2.35 + (i % 12) * 0.19, levels[2 + Math.floor(i / 12)] + 0.11, -2.36], s: [0.15, 0.22, 0.02], r: [-0.1, 0, 0], c: TINTS[i % TINTS.length] });
+    boxInstances(g, packets);
+    const pots = [];
+    for (let i = 0; i < 16; i += 1) pots.push({ p: [-2.88, levels[Math.floor(i / 8)] + 0.11, -1.75 + (i % 8) * 0.34], s: [0.24, 0.22, 0.24], c: 0xb06a48 });
+    cylInstances(g, pots);
+    const plants = [];
+    for (let i = 0; i < 14; i += 1) plants.push({ p: [-1.9 + (i % 7) * 0.42, levels[1] + 0.2, -2.4 + Math.floor(i / 7) * 0.02], s: [0.3, 0.34, 0.3], c: i % 3 ? 0x5f8a3a : 0x7fae5a });
+    instances(g, new THREE.SphereGeometry(0.5, 8, 6), std(0xffffff, { rough: 0.9 }), plants, { shadow: false });
+    const plantPots = [];
+    for (let i = 0; i < 14; i += 1) plantPots.push({ p: [-1.9 + (i % 7) * 0.42, levels[1] + 0.02, -2.4], s: [0.2, 0.16, 0.2], c: 0xb06a48 });
+    cylInstances(g, plantPots);
+    seedRack(table, [-0.5, 0.91, -0.05]); labelJar(table, [0.25, 0.91, 0.1]);
+    soilAndBulbs(back, [1.55, 0.35, 0.02]); soilAndBulbs(right, [-0.5, 0.35, 0.02]);
+    for (let i = 0; i < 5; i += 1) wateringCan(g, [2.82, levels[1], -1.75 + i * 0.42], -Math.PI / 2, 0.42);
+    const trowels = [];
+    for (let i = 0; i < 6; i += 1) trowels.push({ p: [0.45 + i * 0.09, 0.95, -0.28], s: [0.05, 0.02, 0.3], r: [0, i * 0.2, 0], c: 0x8a929c });
+    boxInstances(table, trowels);
+    const trays = [];
+    for (let i = 0; i < 6; i += 1) trays.push({ p: [-0.6 + (i % 3) * 0.55, 0.38 + Math.floor(i / 3) * 0.02, 0.05], s: [0.48, 0.06, 0.34], c: 0x3a3f46 });
+    boxInstances(table, trays);
+    for (let i = 0; i < 4; i += 1) {
+      pot(right, [-0.75 + i * 0.5, 1.55, 0.02], 0.55);
+      own(ball(right, 0.12, std(TINTS[i], { rough: 0.6 }), [-0.75 + i * 0.5, 1.98, 0.02], [1.1, 0.75, 1.1], 8));
+    }
+  } else {
+    // bookcases: instanced spines filling back and side runs
+    const books = [];
+    for (const y of levels) {
+      let x = -2.85;
+      while (x < 1.9) {
+        const w = 0.05 + ((books.length * 37) % 4) * 0.014;
+        const h = 0.34 + ((books.length * 53) % 5) * 0.035;
+        books.push({ p: [x + w / 2, y + h / 2, -2.42], s: [w, h, 0.24], c: BOOK_TINTS[books.length % BOOK_TINTS.length] });
+        x += w + 0.012;
+      }
+    }
+    for (const y of levels.slice(0, 3)) {
+      let z = -2.0;
+      while (z < 0.55) {
+        const w = 0.05 + ((books.length * 41) % 4) * 0.014;
+        const h = 0.34 + ((books.length * 59) % 5) * 0.035;
+        books.push({ p: [-2.9, y + h / 2, z + w / 2], s: [0.24, h, w], c: BOOK_TINTS[books.length % BOOK_TINTS.length] });
+        z += w + 0.012;
+      }
+    }
+    boxInstances(g, books);
+    const notebooks = [];
+    for (let i = 0; i < 12; i += 1) notebooks.push({ p: [2.88, levels[1 + Math.floor(i / 6)] + 0.16, -1.75 + (i % 6) * 0.3], s: [0.05, 0.32, 0.24], c: TINTS[i % TINTS.length] });
+    boxInstances(g, notebooks);
+    const envelopes = [];
+    for (let i = 0; i < 14; i += 1) envelopes.push({ p: [-0.65 + (i % 7) * 0.19, 0.93 + Math.floor(i / 7) * 0.012, 0.22], s: [0.17, 0.008, 0.11], r: [0, (i % 3 - 1) * 0.15, 0], c: 0xf3ead8 });
+    boxInstances(table, envelopes);
+    inkAndPaper(table, [-0.55, 0.91, -0.18]); sketchbookDisplay(table, [0.35, 0.91, -0.05]);
+    openBook(table, [0.1, 0.32, 0.05]); bookRow(table, [-0.55, 0.32, -0.05], 7);
+    for (let i = 0; i < 4; i += 1) openBook(right, [-0.75 + i * 0.5, 1.55, 0.02]);
+    const ribbons = [];
+    for (let i = 0; i < 8; i += 1) ribbons.push({ p: [2.86, 1.72, -1.7 + i * 0.2], s: [0.02, 0.34, 0.05], c: TINTS[i % TINTS.length] });
+    boxInstances(g, ribbons);
+  }
+  return { back, left, right, table };
+}
+
 // ---- Timber & Tack: the timber-frame workshop -------------------------------
 function shopGroup(scene, id) {
   const [x, z] = SHOPS[id].at;
-  return group(scene, [x, 0, z], Math.PI); // fronts face north, up the trail
+  return group(scene, [x, 0, z], shopRotation(id)); // front toward its street
 }
 
 function buildTimber(scene, snowables, anim) {
   const shop = SHOPS.hardware;
   const g = shopGroup(scene, 'hardware');
-  const plaster = own(std(0xd9c4a3, { map: TEX.clapboard, rough: 0.9, bump: 1.2 }));
+  const plaster = own(std(0xd9c4a3, { map: TEX.clapboard, rough: 0.9, bump: 1.2, side: THREE.DoubleSide }));
   const beam = own(std(0x4a3220, { map: TEX.wood, rough: 0.8 }));
   const paneMat = paneMaterial(anim);
 
@@ -475,10 +658,10 @@ function buildTimber(scene, snowables, anim) {
 
   windowUnit(g, beam, paneMat);
   upperWindows(g, beam, paneMat, snowables);
-  counterUnit(g, -0.4, SHOP_DIM.front + 0.22);
+  counterUnit(g, -1.3, 2.0);
   doorUnit(g, shop, paneMat, 'ledged');
   interiorUnit(g, 'hardware');
-  plankStack(g, [0.6, 1.72, 2.25]);
+  stockedInterior(g, anim, 'hardware');
 
   // a lean-to porch over the shopfront, posts at the plaza edge; the
   // sign hangs on the wall above it, clear of the porch roof
@@ -504,7 +687,7 @@ function buildTimber(scene, snowables, anim) {
   }
 
   // the yard: plank stacks, a sawbuck with a log, firewood, crates, a barrel
-  const yard = group(g, [-4.5, 0, 1.4], 0.1);
+  const yard = group(g, [-4.15, 0, 3.6], 0.1);
   for (let i = 0; i < 6; i += 1) rbox(yard, 1.6, 0.05, 0.22, MAT.planks, [0, 0.05 + i * 0.052, (i % 2) * 0.04], [0, (i - 2) * 0.03, 0], 0.008);
   for (let i = 0; i < 4; i += 1) rbox(yard, 1.6, 0.05, 0.22, MAT.planks, [0.2, 0.38 + i * 0.052, 0.06], [0, 0.12, 0], 0.008);
   const buck = group(yard, [-0.2, 0, 1.3], 0.4);
@@ -513,7 +696,7 @@ function buildTimber(scene, snowables, anim) {
   const saw = group(buck, [0.12, 0.69, 0.16], 0.3);
   own(box(saw, 0.55, 0.12, 0.008, std(0xb9c0c8, { metal: 0.85, rough: 0.3 }), [0, 0, 0], [0.2, 0, -0.15]));
   rbox(saw, 0.1, 0.14, 0.03, MAT.darkWood, [-0.33, -0.01, 0], [0.2, 0, -0.15], 0.01);
-  const woodpile = group(g, [-3.85, 0, -1.6], 0.05);
+  const woodpile = group(g, [3.95, 0, 1.2], 0.05);
   for (let row = 0; row < 4; row += 1) for (let i = 0; i < 5 - row; i += 1) {
     cyl(woodpile, 0.08, 0.08, 0.7, MAT.bark, [(i - (4 - row) / 2) * 0.17, 0.08 + row * 0.14, 0], [Math.PI / 2, 0, 0], 8);
   }
@@ -523,13 +706,13 @@ function buildTimber(scene, snowables, anim) {
     for (const yy of [0.07, 0.37]) rbox(c, 0.66, 0.06, 0.66, MAT.darkWood, [0, yy, 0]);
     return c;
   };
-  crate(-4.1, 3.4, 0, 0.2);
-  crate(-4.05, 3.36, 0.45, -0.15);
+  crate(-3.95, 4.35, 0, 0.2);
+  crate(-3.9, 4.3, 0.45, -0.15);
   const barrel = group(g, [4.05, 0, 3.2]);
   cyl(barrel, 0.28, 0.28, 0.66, MAT.wood, [0, 0.33, 0], undefined, 14);
   for (const y of [0.12, 0.55]) torus(barrel, 0.285, 0.013, MAT.iron, [0, y, 0], [Math.PI / 2, 0, 0]);
   snowables.mounds.push({ parent: barrel, p: [0, 0.68, 0], s: [0.23, 0.06, 0.23] });
-  snowables.mounds.push({ parent: g, p: [-4.05, 0.93, 3.36], s: [0.26, 0.06, 0.26] });
+  snowables.mounds.push({ parent: g, p: [-3.9, 0.93, 4.3], s: [0.26, 0.06, 0.26] });
   // a ladder leaning by the door, up toward the porch roof
   const ladder = group(g, [3.55, 0, 3.5], -0.15);
   for (const dx of [-0.19, 0.19]) rbox(ladder, 0.055, 3.4, 0.045, MAT.wood, [dx, 1.55, 0], [-0.28, 0, 0]);
@@ -545,7 +728,7 @@ function buildSeed(scene, snowables, anim) {
   const shop = SHOPS.garden;
   const g = shopGroup(scene, 'garden');
   const frame = own(std(shop.trim, { map: TEX.wood, rough: 0.7 }));
-  const brick = own(std(0xa06048, { map: TEX.stone, rough: 0.95, bump: 2 }));
+  const brick = own(std(0xa06048, { map: TEX.stone, rough: 0.95, bump: 2, side: THREE.DoubleSide }));
   const glass = paneMaterial(anim, { side: THREE.DoubleSide });
   const { eaveY, ridgeY, halfSpan } = GLASSHOUSE;
   const F = SHOP_DIM.front;
@@ -602,32 +785,7 @@ function buildSeed(scene, snowables, anim) {
     rbox(g, 0.07, ridgeY - eaveY, 0.07, frame, [s * (SHOP_DIM.w / 2), eaveY + (ridgeY - eaveY) / 2, 0]);
   }
 
-  // inside: long benches of pots under the glass, seed racks up front
-  const benchIn = (x, z, len = 3.4) => {
-    const b = group(g, [x, 0, z]);
-    rbox(b, len, 0.05, 0.7, MAT.planks, [0, 0.72, 0]);
-    for (const dx of [-len / 2 + 0.2, 0, len / 2 - 0.2]) for (const dz of [-0.26, 0.26]) rbox(b, 0.07, 0.72, 0.07, MAT.darkWood, [dx, 0.36, dz]);
-    rbox(b, len, 0.04, 0.62, MAT.planks, [0, 0.26, 0]);
-    return b;
-  };
-  const front = benchIn(-1.2, 1.9);
-  seedRack(front, [-1.2, 0.75, 0.05]);
-  labelJar(front, [0.2, 0.75, 0.05]);
-  pot(front, [-0.4, 0.75, 0.02], 0.6);
-  own(ball(front, 0.11, std(0x5f8a3a, { rough: 0.8 }), [-0.4, 1.12, 0.02], [1.2, 0.7, 1.2], 8));
-  pot(front, [1.1, 0.75, 0.0], 0.5);
-  own(ball(front, 0.09, std(0x6a9a44, { rough: 0.8 }), [1.1, 1.05, 0.0], [1.2, 0.7, 1.2], 8));
-  const back = benchIn(0.2, -1.5);
-  soilAndBulbs(back, [-0.9, 0.75, 0]);
-  pot(back, [0.4, 0.75, 0], 0.5);
-  wateringCan(back, [1.2, 0.75, -0.05], 2.6, 0.45);
-  seedRack(back, [-1.3, 0.29, 0.02]);
-  const side = benchIn(2.55, -0.2, 2.2);
-  side.rotation.y = Math.PI / 2;
-  pot(side, [-0.6, 0.75, 0], 0.55);
-  own(ball(side, 0.1, std(0x5f8a3a, { rough: 0.85 }), [-0.6, 1.08, 0], [1.2, 0.75, 1.2], 8));
-  labelJar(side, [0.5, 0.75, 0]);
-
+  stockedInterior(g, anim, 'garden');
   // outside: plant benches flanking the front, pots and soil by the door
   const benchOut = (x, z, ry) => {
     const b = group(g, [x, 0, z], ry);
@@ -654,7 +812,7 @@ function buildSeed(scene, snowables, anim) {
 function buildInk(scene, snowables, anim) {
   const shop = SHOPS.books;
   const g = shopGroup(scene, 'books');
-  const wall = own(std(shop.wall, { map: TEX.clapboard, rough: 0.85, bump: 1.5 }));
+  const wall = own(std(shop.wall, { map: TEX.clapboard, rough: 0.85, bump: 1.5, side: THREE.DoubleSide }));
   const cream = own(std(0xe8dcc0, { map: TEX.wood, rough: 0.75 }));
   const paneMat = paneMaterial(anim);
   const F = SHOP_DIM.front;
@@ -696,9 +854,10 @@ function buildInk(scene, snowables, anim) {
   bookRow(bay, [-0.55, 0.75, F + 0.3], 7);
   openBook(bay, [0.45, 0.75, F + 0.34]);
   interiorUnit(g, 'books');
+  stockedInterior(g, anim, 'books');
 
-  // the counter serves through the bay front
-  counterUnit(g, SHOP_DIM.window.x, F + 0.95);
+  // the counter stands inside, under the bay window
+  counterUnit(g, SHOP_DIM.window.x, 2.0);
   doorUnit(g, shop, paneMat, 'panel');
   // a striped awning over the door only
   const awnTex = awningTexture(shop);
@@ -807,7 +966,7 @@ function trailSign(scene, anim) {
     rbox(arrow, 0.06, 0.05, 0.3, MAT.darkWood, [0, 0, dir * 0.08]);
     own(add(arrow, new THREE.ConeGeometry(0.07, 0.16, 4), MAT.darkWood, [0, 0, dir * 0.3], [dir * Math.PI / 2, 0, 0]));
   };
-  board('Shops', 1.38, 1); // south, down the trail
+  board('Winterpeg', 1.38, 1); // south, then east to town
   board('Home', 0.92, -1); // north, back to the house
 }
 
@@ -835,7 +994,7 @@ function buildTrail(scene, snowables, anim) {
   });
   instances(g, new THREE.DodecahedronGeometry(1, 0), std(0xffffff, { rough: 0.95 }), stones, { shadow: false });
 
-  // the plaza apron in front of the shops, its dirt feathering into the
+  // the garden apron where the shops used to stand, its dirt feathering into the
   // meadow at every edge instead of ending at a straight line
   const apronMat = MAT.dirt.clone();
   apronMat.side = THREE.DoubleSide;
@@ -856,28 +1015,29 @@ function buildTrail(scene, snowables, anim) {
   apron.renderOrder = 1;
   apron.receiveShadow = true;
   snowables.paths.push(apronMat);
-  // stepping stones from the plaza to each counter
-  for (const id of SHOP_IDS) {
-    const [sx, sz] = shopSpotPos(id, 'counter');
-    for (let i = 0; i < 4; i += 1) {
-      const t = (i + 1) / 5;
-      const st = add(g, new THREE.CylinderGeometry(0.22 + (i % 2) * 0.04, 0.25, 0.05, 9), MAT.rock,
-        [-4 + (sx + 4) * t, 0.025, 22.8 + (sz - 22.8) * t], [0, i * 1.3, 0]);
-      st.scale.z = 0.8;
-    }
-  }
-
   trailSign(scene, anim);
   lampPost(scene, anim, -5.3, 9.5, 0.4);
   lampPost(scene, anim, -2.7, 17, -2.6);
   lampPost(scene, anim, -9.5, 22.4, 0.9);
   lampPost(scene, anim, 1.5, 22.4, -2.2);
-  // a bench at the plaza edge, facing the shops
+  // a bench at the garden edge, facing the beds
   const bench = group(scene, [-8.6, 0, 23.2], Math.PI + 0.15);
   rbox(bench, 1.9, 0.12, 0.66, MAT.wood, [0, 0.56, 0]);
   rbox(bench, 1.9, 0.03, 0.04, MAT.darkWood, [0, 0.625, 0]);
   for (const x of [-0.74, 0.74]) for (const z of [-0.2, 0.2]) rbox(bench, 0.12, 0.56, 0.12, MAT.darkWood, [x, 0.27, z], [z * 0.35, 0, x * -0.12]);
   snowables.mounds.push({ parent: bench, p: [-0.62, 0.62, 0], s: [0.3, 0.07, 0.3] });
+  // the old shops clearing is a meadow garden now: raised beds where
+  // the shopfronts stood, dormant under the snow, waiting for spring
+  for (const [bx, bz] of [[-11.5, 27.5], [-7.5, 27.5], [-3.5, 27.5], [0.5, 27.5], [-9.5, 24.6], [-1.5, 24.6]]) {
+    const bed = group(scene, [bx, 0, bz], 0);
+    rbox(bed, 3.2, 0.34, 1.3, MAT.darkWood, [0, 0.17, 0]);
+    rbox(bed, 3.0, 0.1, 1.1, std(0x4a3826, { rough: 1 }), [0, 0.36, 0]);
+    for (let i = 0; i < 5; i += 1) {
+      const sx = -1.2 + i * 0.6;
+      rbox(bed, 0.05, 0.42, 0.05, MAT.wood, [sx, 0.55, 0], [0.12, 0, 0.06]);
+      snowables.mounds.push({ parent: bed, p: [sx, 0.44, 0], s: [0.24, 0.06, 0.4] });
+    }
+  }
   // low anchors in the meadow foreground, so the walk down the trail
   // has something to hold onto in snow and after dark
   for (const [x, z, s] of [[-7.6, 15.5, 0.5], [-0.6, 18.5, 0.42], [-8.2, 20.6, 0.36], [0.4, 15.2, 0.3]]) {

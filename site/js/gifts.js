@@ -1,6 +1,6 @@
 // Gifts visitors leave him, built from what they wrote: a teddy gets fur, stitches
 // and a bow; a mug gets coffee. Every gift is generated from its name and colour.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, canvasTexture, rng } from './kit.js?v=20261223i';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, canvasTexture, rng } from './kit.js?v=20261223j';
 
 const mix = (hex, other, k) => new THREE.Color(hex).lerp(new THREE.Color(other), k);
 const own = (mesh) => { mesh.userData.ownMaterial = true; return mesh; };

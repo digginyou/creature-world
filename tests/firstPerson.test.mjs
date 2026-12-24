@@ -50,9 +50,10 @@ test('walls stop the visitor and slide instead of sticking', () => {
 });
 
 test('the visitor cannot walk through the shops, cottage walls, or town', () => {
-  // straight at Timber & Tack's front from the plaza
-  const v = walk(createVisitor(-13.8, 22, Math.PI), { forward: 1 }, 4);
-  assert.ok(v.z <= 26.8 - BODY_R + 0.02, `stopped at the shopfront: z=${v.z}`);
+  // straight at Timber & Tack's window wall from Main Street (the
+  // door gap is east of the window; the window wall stops him)
+  const v = walk(createVisitor(192.5, 26, 0), { forward: 1 }, 4);
+  assert.ok(v.z >= 22.4 + BODY_R - 0.02, `stopped at the shopfront: z=${v.z}`);
   // straight at the cottage back wall from inside
   const c = walk(createVisitor(-7, -3, 0), { forward: 1 }, 4);
   assert.ok(c.z >= -7.98 + BODY_R - 0.02 || c.x < -9.4 || c.x > -4.6, `inside stays inside: ${c.x}, ${c.z}`);
@@ -91,7 +92,10 @@ test('every ?view= teleport lands clear of blockers, facing its place', () => {
 test('zones follow the visitor for lighting mood', () => {
   assert.equal(zoneAt(-7, -4), 'home');
   assert.equal(zoneAt(-30, -4), 'library');
-  assert.equal(zoneAt(-4, 24), 'shops');
+  assert.equal(zoneAt(-4, 24), 'park'); // the old clearing is a meadow garden now
+  assert.equal(zoneAt(194, 19.6), 'shops'); // inside Timber & Tack
+  assert.equal(zoneAt(96, 86), 'shops'); // inside Seed & Soil
+  assert.equal(zoneAt(150, 77.4), 'shops'); // inside Ink & Paper
   assert.equal(zoneAt(60, 30), 'town');
   assert.equal(zoneAt(16, 0), 'park');
 });
@@ -102,18 +106,23 @@ test('the shops stand at town proportions (Dec 23 rescale)', () => {
   assert.ok(SHOP_DIM.wallTop >= 5.0 && SHOP_DIM.wallTop <= 5.8, `two storeys to the eave: ${SHOP_DIM.wallTop}`);
   assert.ok(SHOP_DIM.ridge >= 6.5 && SHOP_DIM.ridge <= 8.5, `ridge ${SHOP_DIM.ridge}`);
   assert.equal(SHOP_DIM.door.h, 1.9, 'the same 1.9 door as town and cottage');
-  // three distinct buildings with real gaps, fronts on one plaza line
-  const centres = Object.values(SHOPS).map((s) => s.at).sort((a, b) => a[0] - b[0]);
-  for (let i = 1; i < centres.length; i += 1) {
-    const gap = (centres[i][0] - SHOP_DIM.w / 2) - (centres[i - 1][0] + SHOP_DIM.w / 2);
-    assert.ok(gap >= 2.5, `gap between shops ${gap.toFixed(1)} — separate buildings, walkable between`);
+  // three distinct buildings scattered across town districts
+  const centres = Object.values(SHOPS).map((s) => s.at);
+  for (let i = 0; i < centres.length; i += 1) {
+    for (let j = i + 1; j < centres.length; j += 1) {
+      const d = Math.hypot(centres[i][0] - centres[j][0], centres[i][1] - centres[j][1]);
+      assert.ok(d >= 40, `shops scattered, not clustered (${d.toFixed(0)} apart)`);
+    }
   }
   for (const [id, shop] of Object.entries(SHOPS)) {
     const [sx, sy, sz] = signWorld(id);
-    assert.ok(Math.abs(sx - shop.at[0]) < 0.01, `${id} sign centred over the shopfront`);
+    // sign centred over the shopfront, proud of the front wall
+    const along = (sx - shop.at[0]) * shop.face[0] + (sz - shop.at[1]) * shop.face[1];
+    const across = (sx - shop.at[0]) * shop.face[1] - (sz - shop.at[1]) * shop.face[0];
+    assert.ok(Math.abs(across) < 0.01, `${id} sign centred over the shopfront`);
     assert.ok(sy > 3 && sy < SHOP_DIM.ridge, `${id} sign on the building face at ${sy}`);
-    assert.ok(sz < shop.at[1] - SHOP_DIM.front + 0.4, `${id} sign proud of the front wall`);
-    assert.ok(SIGN_STYLE.boardW >= 4, 'sign board readable from the plaza');
+    assert.ok(along > SHOP_DIM.front - 0.4, `${id} sign proud of the front wall`);
+    assert.ok(SIGN_STYLE.boardW >= 4, 'sign board readable from the street');
     assert.ok(SIGN_AT[id].y - SIGN_STYLE.boardH / 2 > 2.6, `${id} sign clears the shop window`);
   }
 });

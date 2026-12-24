@@ -11,8 +11,9 @@ test('framing follows what he is doing', () => {
   assert.equal(framingFor({ spot: 'sleep', group: 'home', pose: 'sleep' }).name, 'sleep-wide');
   assert.equal(framingFor({ spot: 'library', group: 'library', pose: 'read' }).name, 'over-shoulder');
   assert.equal(framingFor({ spot: 'mainStroll', group: 'town', walking: true }).name, 'town-track');
-  assert.equal(framingFor({ spot: 'plaza', group: 'shops', walking: true }).name, 'trailing');
-  assert.equal(framingFor({ spot: 'hardwareCounter', group: 'shops' }).name, 'counter');
+  assert.equal(framingFor({ spot: 'plaza', group: 'park', walking: true }).name, 'trailing');
+  assert.equal(framingFor({ spot: 'hardwareCounter', group: 'town' }).name, 'shop-inside');
+  assert.equal(framingFor({ spot: 'bookBrowse', group: 'town' }).name, 'shop-inside');
   assert.ok(framingFor({ spot: 'workbench', pose: 'tinker' }).dist < framingFor({ spot: 'sleep', pose: 'sleep' }).dist,
     'bench work is closer than sleeping');
   for (const spot of Object.keys(SPOTS)) {
