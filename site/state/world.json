@@ -1,59 +1,64 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T10:30:19.466Z",
- "lastDecisionAt": "2026-12-24T10:30:19.466Z",
- "ticks": 468,
+ "updatedAt": "2026-12-24T11:20:44.258Z",
+ "lastDecisionAt": "2026-12-24T11:20:44.258Z",
+ "ticks": 469,
  "name": "Noodle",
- "energy": 100,
+ "energy": 97,
  "needs": {
-  "hunger": 36,
-  "happiness": 85,
-  "curiosity": 27
+  "hunger": 42,
+  "happiness": 87,
+  "curiosity": 31
  },
  "personality": {
   "traits": {
    "bravery": 38,
    "tidiness": 67.07,
-   "pride": 58.06,
-   "sentimentality": 74.13,
+   "pride": 58.12,
+   "sentimentality": 74.02,
    "mischief": 46,
-   "sociability": 62.18
+   "sociability": 62.24
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 40.9,
+    "strength": 40.8,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40,
+    "strength": 39.9,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -36.9,
+    "strength": -36.8,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 32.9,
+    "strength": 32.8,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 28.9,
+    "strength": 28.8,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -22.5,
+    "strength": -22.4,
     "kind": "home"
    },
    {
     "thing": "spinning porcelain top",
-    "strength": 3.2,
+    "strength": 3.1,
     "kind": "thing"
+   },
+   {
+    "thing": "parting with treasures",
+    "strength": -2.9,
+    "kind": "activity"
    }
   ],
   "quirks": [
@@ -87,18 +92,22 @@
   "alerts": [],
   "summary": "clear, -12°C (feels -19°C), wind 20 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T11:15:17.147Z",
+  "fetchedAt": "2026-12-24T11:20:45.656Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "sleeping",
-  "thought": "zzz... five more winters...",
-  "say": "mmnh... library is closed...",
-  "mood": "sleepy",
-  "source": "instinct"
+  "location": "shops",
+  "activity": "selling arrogant sand grain",
+  "thought": "I have devised an infallible economic strategy: I shall part with a notoriously arrogant sand grain so gravity may fund my architectural glazing. Commerce is merely physics with receipts.",
+  "say": "One must finance the headers through rigorous mineral liquidation.",
+  "mood": "proud",
+  "source": "gemini",
+  "shop": {
+   "id": "books",
+   "action": "sell"
+  }
  },
- "nextCuriosity": "warp and weft tension",
+ "nextCuriosity": "Thermal conductivity of glass panes",
  "books": [
   {
    "id": "book-2",
@@ -1294,14 +1303,6 @@
    "used": true
   },
   {
-   "id": "find-85",
-   "at": "2026-12-11T11:37:17.810Z",
-   "name": "arrogant sand grain",
-   "kind": "stone",
-   "color": "#c4a482",
-   "note": "Exudes extreme condescension."
-  },
-  {
    "id": "find-91",
    "at": "2026-12-11T14:37:16.888Z",
    "name": "a pinecone with opinions",
@@ -1741,14 +1742,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T12:07:15.965Z",
-   "clock": "2026-12-11 07:07",
-   "location": "park",
-   "text": "I shall construct a sophisticated aerodynamic pulley system out of yarn to personally hoist the grey clouds higher so they stop slouching over my park.",
-   "weather": "cloudy, -1°C (feels -6°C), wind 19 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T12:37:15.257Z",
    "clock": "2026-12-11 07:37",
@@ -4984,6 +4977,14 @@
    "text": "zzz... five more winters...",
    "weather": "clear, -12°C (feels -18°C), wind 19 km/h",
    "source": "instinct"
+  },
+  {
+   "at": "2026-12-24T11:20:44.258Z",
+   "clock": "2026-12-24 06:20",
+   "location": "shops",
+   "text": "I have devised an infallible economic strategy: I shall part with a notoriously arrogant sand grain so gravity may fund my architectural glazing. Commerce is merely physics with receipts.",
+   "weather": "clear, -12°C (feels -19°C), wind 20 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -5551,7 +5552,7 @@
   22
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 0,
+ "coins": 1,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -5758,6 +5759,15 @@
    "shop": "hardware",
    "at": "2026-12-24T02:30:31.466Z",
    "clock": "2026-12-23 21:30"
+  },
+  {
+   "kind": "sell",
+   "item": "find",
+   "name": "arrogant sand grain",
+   "coins": 1,
+   "shop": "books",
+   "at": "2026-12-24T11:20:44.258Z",
+   "clock": "2026-12-24 06:20"
   }
  ],
  "parcel": null,
@@ -5766,9 +5776,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My fingers are longer than common sense requires.",
-  "Sawdust is just tree dandruff.",
-  "Right angles are a polite suggestion.",
   "My long fingers prefer tea to timber.",
   "Do not look at the ceiling joists.",
   "That is quite enough math for today.",
@@ -5779,7 +5786,10 @@
   "I measure my worth in square centimeters of pine.",
   "My fingers are ninety percent lint.",
   "The tea kettle is glaring at me.",
-  "Right angles build character."
+  "Right angles build character.",
+  "My arithmetic is bulletproof.",
+  "Show me the ledger.",
+  "That pebble had opinions."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
