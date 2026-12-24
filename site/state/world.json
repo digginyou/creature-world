@@ -10,23 +10,79 @@
   "happiness": 70,
   "curiosity": 39
  },
+ "personality": {
+  "traits": {
+   "bravery": 38,
+   "tidiness": 67,
+   "pride": 58,
+   "sentimentality": 74,
+   "mischief": 46,
+   "sociability": 62
+  },
+  "likes": [
+   {
+    "thing": "making things by hand",
+    "strength": 42,
+    "kind": "activity"
+   },
+   {
+    "thing": "gifts and letters from visitors",
+    "strength": 38,
+    "kind": "people"
+   },
+   {
+    "thing": "blizzards",
+    "strength": -38,
+    "kind": "weather"
+   },
+   {
+    "thing": "hot soup on a cold day",
+    "strength": 34,
+    "kind": "food"
+   },
+   {
+    "thing": "the library",
+    "strength": 30,
+    "kind": "place"
+   },
+   {
+    "thing": "reno dust on everything",
+    "strength": -22,
+    "kind": "home"
+   }
+  ],
+  "quirks": [
+   "Names leftover screws and gears, then feels guilty about selling treasures.",
+   "Inspects every gift from four angles before assigning it a place of honour.",
+   "Counts his coins twice, in case arithmetic has changed its mind."
+  ],
+  "catchphrases": [
+   "For science.",
+   "Well now.",
+   "Barely, but with style."
+  ],
+  "selfConcept": "I am Noodle: deeply sentimental; everything has a story, and likes things in their places. I have learned I love making things by hand and gifts and letters from visitors. I could do without blizzards.",
+  "lastRealizationTick": null,
+  "realizationsSeen": [],
+  "lastSelfConceptAt": null
+ },
  "weather": {
-  "temp": -12.9,
-  "feels": -18.8,
-  "wind": 15.5,
-  "gust": 32.4,
-  "visibility": 18000,
+  "temp": -13,
+  "feels": -19,
+  "wind": 16.8,
+  "gust": 33.1,
+  "visibility": 18200,
   "snowDepth": 0.0319,
   "snowfall": 0,
-  "code": 3,
+  "code": 2,
   "aqi": 32,
-  "cloud": 88,
+  "cloud": 78,
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -13°C (feels -19°C), wind 16 km/h",
+  "summary": "cloudy, -13°C (feels -19°C), wind 17 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T02:35:39.676Z",
+  "fetchedAt": "2026-12-24T02:45:17.461Z",
   "stale": false
  },
  "now": {
