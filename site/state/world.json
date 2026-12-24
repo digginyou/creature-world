@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T03:20:33.328Z",
- "lastDecisionAt": "2026-12-24T03:20:33.328Z",
- "ticks": 459,
+ "updatedAt": "2026-12-24T04:05:38.036Z",
+ "lastDecisionAt": "2026-12-24T04:05:38.036Z",
+ "ticks": 460,
  "name": "Noodle",
- "energy": 37,
+ "energy": 46,
  "needs": {
-  "hunger": 12,
-  "happiness": 68,
-  "curiosity": 35
+  "hunger": 14,
+  "happiness": 69,
+  "curiosity": 34
  },
  "personality": {
   "traits": {
@@ -22,32 +22,32 @@
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 41.9,
+    "strength": 41.8,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.9,
+    "strength": 37.8,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -37.9,
+    "strength": -37.8,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 33.9,
+    "strength": 33.8,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 29.9,
+    "strength": 29.8,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -23.5,
+    "strength": -23.4,
     "kind": "home"
    }
   ],
@@ -82,16 +82,16 @@
   "alerts": [],
   "summary": "cloudy, -13°C (feels -19°C), wind 18 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T04:00:33.986Z",
+  "fetchedAt": "2026-12-24T04:05:38.981Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "unpacking fabric and measuring",
-  "thought": "My newly arrived bolt of fabric has declared itself the rightful governor of the sofa. I shall negotiate with the textile through the medium of quiet geometry.",
-  "say": "Cloth is simply furniture that hasn't made up its mind yet.",
-  "mood": "content",
-  "source": "gemini"
+  "activity": "sleeping",
+  "thought": "zzz... the gears are made of cheese...",
+  "say": "mmnh... library is closed...",
+  "mood": "sleepy",
+  "source": "instinct"
  },
  "nextCuriosity": "warp and weft tension",
  "books": [
@@ -1736,14 +1736,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T07:07:15.915Z",
-   "clock": "2026-12-11 02:07",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -4°C (feels -9°C), wind 17 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-11T07:37:14.641Z",
    "clock": "2026-12-11 02:37",
@@ -4977,11 +4969,19 @@
    "text": "My newly arrived bolt of fabric has declared itself the rightful governor of the sofa. I shall negotiate with the textile through the medium of quiet geometry.",
    "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-24T04:05:38.036Z",
+   "clock": "2026-12-23 23:05",
+   "location": "home",
+   "text": "zzz... the gears are made of cheese...",
+   "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h",
+   "source": "instinct"
   }
  ],
- "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and timber grain. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of wood harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
- "story": "In my Winnipeg home, I divided my days between wandering trails, visiting shops, and studying at the library about frost heaving, thermal expansion, capillary action, and pneumatic cylinders. Outside, I collected treasures including an orphan mitten, sarcastic icicles, frosty pinecones, and a pebble with a stubborn frown. At my workbench, I completed a small wooden toolbox, a bird feeder, a wooden candle holder, a three-legged stool, and a wooden shelf, alongside erecting a signpost, a birdhouse, and a trail lamppost. I traded items at the shops for coins, planks, and string, while advancing my efforts to feed the neighborhood and crafting a pinwheel.",
- "reflectedAt": "2026-12-23T04:00:18.339Z",
+ "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
+ "story": "I live in Winnipeg, dividing my days between studying frost heaving and thermal expansion at the library, wandering nature parks, and trading at the shops. I have collected treasures including a sarcastic icicle, frosty pinecones, and a haughty pebble. At my workbench, I completed a small wooden toolbox, candle holder, three-legged stool, wooden shelf, and a wall-mounted hanging shelf, alongside building a signpost, birdhouse, trail lamppost, and a neighborhood feeding spot.",
+ "reflectedAt": "2026-12-24T04:05:38.036Z",
  "reno": {
   "stage": 3,
   "progress": 16,
