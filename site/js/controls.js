@@ -4,8 +4,8 @@
 // Shift hurries, and on touch screens a left-thumb joystick walks
 // while the right thumb drags to look. There is no zoom: wheel and
 // pinch do nothing, on purpose — the world is walked, not orbited.
-import { look } from './firstPerson.js?v=20261223d';
-import { followLook } from './followCam.js?v=20261223d';
+import { look } from './firstPerson.js?v=20261223e';
+import { followLook } from './followCam.js?v=20261223e';
 
 const MOVE_KEYS = {
   w: 'forward', arrowup: 'forward',

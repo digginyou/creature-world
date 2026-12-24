@@ -48,6 +48,20 @@ export const rectArea = (r) => (r.x1 - r.x0) * (r.z1 - r.z0);
 export const PARK = { x0: 210, x1: 234, z0: 72, z1: 90 };
 export const POND = { x: 223, z: 81, rx: 8.5, rz: 4.6 };
 export const LOOKOUT = { x: 248, z: 108 };
+// the lookout deck (town.js builds it): 7.2 square, top at 4.7 with
+// snow to ~4.82, stairs down the west side. Explore stands on it.
+export const LOOKOUT_DECK = { half: 3.6, top: 4.82, stairX0: 240.2, stairX1: 244.4, stairHalf: 1.1 };
+// deck/stair surface height at a world point, or null off the timber
+export function lookoutGround(x, z) {
+  if (Math.abs(x - LOOKOUT.x) <= LOOKOUT_DECK.half && Math.abs(z - LOOKOUT.z) <= LOOKOUT_DECK.half) {
+    return LOOKOUT_DECK.top;
+  }
+  if (x >= LOOKOUT_DECK.stairX0 && x < LOOKOUT_DECK.stairX1 && Math.abs(z - LOOKOUT.z) <= LOOKOUT_DECK.stairHalf) {
+    const t = (x - LOOKOUT_DECK.stairX0) / (LOOKOUT_DECK.stairX1 - LOOKOUT_DECK.stairX0);
+    return 0.35 + t * (LOOKOUT_DECK.top - 0.35);
+  }
+  return null;
+}
 // market stalls along Market Street's north sidewalk
 export const MARKET_STALLS = [24, 44, 64, 84, 104, 128, 148, 168, 188];
 // half-widths of the carriageways and how far building fronts sit
@@ -590,6 +604,11 @@ export function townBlockers() {
   boxes.push({ x0: POND.x - POND.rx, x1: POND.x + POND.rx, y0: 0, y1: 0.55, z0: POND.z - POND.rz, z1: POND.z + POND.rz });
   boxes.push({ x0: LOOKOUT.x - 3.5, x1: LOOKOUT.x + 3.5, y0: 0, y1: 4.6, z0: LOOKOUT.z - 3.5, z1: LOOKOUT.z + 3.5 });
   boxes.push({ x0: LOOKOUT.x - 7.7, x1: LOOKOUT.x - 3.5, y0: 0, y1: 4.4, z0: LOOKOUT.z - 1.3, z1: LOOKOUT.z + 1.3 }); // its stairs
+  // deck railings (north, south, east; west is the stair opening) so
+  // a visitor on the deck can't walk off the edge
+  boxes.push({ x0: LOOKOUT.x - 3.6, x1: LOOKOUT.x + 3.6, y0: 4.7, y1: 5.8, z0: LOOKOUT.z - 3.65, z1: LOOKOUT.z - 3.4 });
+  boxes.push({ x0: LOOKOUT.x - 3.6, x1: LOOKOUT.x + 3.6, y0: 4.7, y1: 5.8, z0: LOOKOUT.z + 3.4, z1: LOOKOUT.z + 3.65 });
+  boxes.push({ x0: LOOKOUT.x + 3.4, x1: LOOKOUT.x + 3.65, y0: 4.7, y1: 5.8, z0: LOOKOUT.z - 3.6, z1: LOOKOUT.z + 3.6 });
   for (const sx of MARKET_STALLS) {
     boxes.push({ x0: sx - 1.7, x1: sx + 1.7, y0: 0, y1: 2.5, z0: MARKET_Z - 6.1, z1: MARKET_Z - 4.5 });
   }

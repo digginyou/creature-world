@@ -110,10 +110,10 @@ export const TELEPORTS = {
   shops: { x: -4, z: 21.6, face: [-4, 29] },
   town: { x: 12, z: 30, face: [40, 30] },
   plaza: { x: 68, z: 42, face: [74, 44] },
-  eastTown: { x: 188, z: 30, face: [220, 30] },
+  eastTown: { x: 206, z: 68, face: [224, 80] }, // Elm Ave crossroads, facing the yard houses
   market: { x: 96, z: 96, face: [121, 103] },
   parkSquare: { x: 212.5, z: 81, face: [223, 81] },
-  lookout: { x: 238.8, z: 108, face: [248, 108] },
+  lookout: { x: 249.5, z: 108, face: [190, 72] }, // on the deck, back over town
   woods: { x: -20, z: 8, face: [-34, -4] },
   grove: { x: 8, z: -10, face: [-3, -14] },
   build: { x: -16.5, z: 4, face: [-17, -4] },
@@ -123,13 +123,15 @@ export const TELEPORTS = {
   examineLow: { x: -6.7, z: -2.6, face: [-6.7, -7.5] },
 };
 
-export function teleport(v, name, blockers = []) {
+export function teleport(v, name, blockers = [], groundY = 0) {
   const t = TELEPORTS[name];
   if (!t) return false;
   v.x = t.x; v.z = t.z;
   v.yaw = yawToward(t.x, t.z, t.face[0], t.face[1]);
   v.pitch = 0; v.vx = 0; v.vz = 0;
-  resolveCollisions(v, blockers, 0);
+  // ground-aware: the lookout spawn stands on its deck, and the
+  // platform box below must not eject it
+  resolveCollisions(v, blockers, groundY);
   return true;
 }
 

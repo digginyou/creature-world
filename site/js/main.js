@@ -10,23 +10,24 @@ import { buildHouse } from './house.js';
 import { buildPublicLibrary } from './publicLibrary.js';
 import { makeRenovation } from './renovation.js';
 import { makeGrove } from './grove.js';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261223d';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261223d';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261223e';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261223e';
+import { lookoutGround } from './townLayout.js?v=20261223e';
 import { buildShops } from './shops.js';
-import { buildTown } from './town.js?v=20261223d';
-import { makeSky, winnipegNow } from './sky.js?v=20261223d';
+import { buildTown } from './town.js?v=20261223e';
+import { makeSky, winnipegNow } from './sky.js?v=20261223e';
 import { makeCreature } from './creature.js';
 import { makeBelongings } from './belongings.js';
-import { makeWalker, SPOTS } from './nav.js?v=20261223d';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261223d';
-import { dangerOutside, INDOORS } from './rules.js?v=20261223d';
-import { makeUI } from './ui.js?v=20261223d';
+import { makeWalker, SPOTS } from './nav.js?v=20261223e';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261223e';
+import { dangerOutside, INDOORS } from './rules.js?v=20261223e';
+import { makeUI } from './ui.js?v=20261223e';
 import { resolveTier, rememberTier } from './quality.js';
 import { makeControls } from './controls.js';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js?v=20261223d';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261223d';
-import { BUILDINGS } from './interiors.js?v=20261223d';
-import { groundHeight } from './terrain.js?v=20261223d';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js?v=20261223e';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261223e';
+import { BUILDINGS } from './interiors.js?v=20261223e';
+import { groundHeight } from './terrain.js?v=20261223e';
 
 const canvas = document.getElementById('scene');
 const params = new URLSearchParams(location.search);
@@ -175,7 +176,7 @@ function setMode(name) {
 function goView(name, instant = false) {
   if (name === 'follow') { setMode('follow'); return; }
   if (!TELEPORTS[name]) return;
-  teleport(visitor, name, blockers);
+  teleport(visitor, name, blockers, visitorGround(TELEPORTS[name].x, TELEPORTS[name].z));
   if (mode !== 'explore') { mode = 'explore'; ui.setMode(mode); document.body.classList.add('exploring'); }
   if (instant) placeExploreCamera(0);
 }
@@ -380,7 +381,7 @@ function watchFrame(seconds) {
 
 // the ground under the visitor's feet: terrain, or a bridge deck
 // where the park path crosses the creek
-const visitorGround = (x, z) => Math.max(groundHeight(x, z), deckHeight(x, z) ?? -Infinity);
+const visitorGround = (x, z) => Math.max(groundHeight(x, z), deckHeight(x, z) ?? -Infinity, lookoutGround(x, z) ?? -Infinity);
 
 function placeExploreCamera(dt) {
   const ground = visitorGround(visitor.x, visitor.z);

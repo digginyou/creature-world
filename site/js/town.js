@@ -10,7 +10,7 @@ import {
   townLayout, townTrees, SIGNPOSTS, MAIN_Z, ELM_Z, MARKET_Z, CROSS,
   TOWN_X0, TOWN_X1, MAIN_HALF, CROSS_HALF, ELM_HALF, MARKET_HALF,
   PARK, POND, LOOKOUT, MARKET_STALLS, yardFence,
-} from './townLayout.js?v=20261223d';
+} from './townLayout.js?v=20261223e';
 import { snowCover, capsVisible } from './snowCover.js';
 
 // layout comes from townLayout.js (shared with the camera's blockers);

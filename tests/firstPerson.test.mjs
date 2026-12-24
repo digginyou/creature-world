@@ -4,6 +4,7 @@ import {
   createVisitor, stepVisitor, look, teleport, TELEPORTS, BOUNDS, BODY_R, EYE, zoneAt,
 } from '../site/js/firstPerson.js';
 import { BUILDINGS } from '../site/js/interiors.js';
+import { townLayout, lookoutGround, LOOKOUT, LOOKOUT_DECK, roadRects, townTrees } from '../site/js/townLayout.js';
 import { SHOP_DIM, SHOPS, SIGN_AT, SIGN_STYLE, signWorld } from '../site/js/shopData.js';
 
 const blockers = BUILDINGS.flatMap((b) => b.blockers);
@@ -70,9 +71,12 @@ test('world bounds keep the visitor in the explorable world', () => {
 test('every ?view= teleport lands clear of blockers, facing its place', () => {
   for (const [name, t] of Object.entries(TELEPORTS)) {
     const v = createVisitor();
-    assert.ok(teleport(v, name, blockers), `${name} teleports`);
+    const ground = lookoutGround(t.x, t.z) ?? 0;
+    assert.ok(teleport(v, name, blockers, ground), `${name} teleports`);
+    assert.ok(Math.abs(v.x - t.x) < 0.01 && Math.abs(v.z - t.z) < 0.01,
+      `${name} lands at its spawn, not ejected: ${v.x}, ${v.z}`);
     for (const b of blockers) {
-      if (b.y1 <= 0.25 || b.y0 >= EYE + 0.05) continue;
+      if (b.y1 <= ground + 0.25 || b.y0 >= ground + EYE + 0.05) continue;
       const inside = v.x > b.x0 - BODY_R + 0.01 && v.x < b.x1 + BODY_R - 0.01
         && v.z > b.z0 - BODY_R + 0.01 && v.z < b.z1 + BODY_R - 0.01;
       assert.ok(!inside, `${name} lands inside a blocker at ${v.x.toFixed(2)}, ${v.z.toFixed(2)}`);
@@ -111,5 +115,48 @@ test('the shops stand at town proportions (Dec 23 rescale)', () => {
     assert.ok(sz < shop.at[1] - SHOP_DIM.front + 0.4, `${id} sign proud of the front wall`);
     assert.ok(SIGN_STYLE.boardW >= 4, 'sign board readable from the plaza');
     assert.ok(SIGN_AT[id].y - SIGN_STYLE.boardH / 2 > 2.6, `${id} sign clears the shop window`);
+  }
+});
+
+
+test('eastTown preset frames the east residential houses and yards', () => {
+  const t = TELEPORTS.eastTown;
+  const v = createVisitor();
+  teleport(v, 'eastTown', blockers, 0);
+  const [fx, fz] = [-Math.sin(v.yaw), -Math.cos(v.yaw)];
+  // yard houses within 45 m and inside a ~55 degree half-cone of facing
+  const framed = townLayout().filter((b) => b.house && b.yard).filter((b) => {
+    const dx = b.cx - t.x; const dz = b.cz - t.z;
+    const d = Math.hypot(dx, dz);
+    return d < 45 && (dx * fx + dz * fz) / d > 0.57;
+  });
+  assert.ok(framed.length >= 3, `eastTown frames ${framed.length} yard houses`);
+});
+
+test('lookout preset stands on the deck facing back over town', () => {
+  const t = TELEPORTS.lookout;
+  assert.equal(lookoutGround(t.x, t.z), LOOKOUT_DECK.top, 'spawn ground is the deck top');
+  assert.ok(Math.abs(t.x - LOOKOUT.x) <= LOOKOUT_DECK.half
+    && Math.abs(t.z - LOOKOUT.z) <= LOOKOUT_DECK.half, 'spawn is on the deck');
+  const v = createVisitor();
+  teleport(v, 'lookout', blockers, lookoutGround(t.x, t.z));
+  assert.ok(Math.abs(v.x - t.x) < 0.01, 'platform box does not eject the deck spawn');
+  const [fx] = [-Math.sin(v.yaw), -Math.cos(v.yaw)];
+  assert.ok(fx < -0.5, `faces west back over town: fx=${fx.toFixed(2)}`);
+  // stairs ramp down westward; off the timber is null
+  const mid = lookoutGround(242.3, LOOKOUT.z);
+  assert.ok(mid > 1 && mid < LOOKOUT_DECK.top, `stair ramp height ${mid}`);
+  assert.equal(lookoutGround(LOOKOUT.x, LOOKOUT.z + 10), null);
+  // railing stops a deck walker at the east edge
+  const w = createVisitor(t.x, t.z, -Math.PI / 2); // facing east
+  for (let i = 0; i < 180; i += 1) stepVisitor(w, { forward: 1 }, 1 / 60, blockers, LOOKOUT_DECK.top);
+  assert.ok(w.x < LOOKOUT.x + LOOKOUT_DECK.half, `railing holds: x=${w.x.toFixed(2)}`);
+});
+
+test('east-end street pines are canopy-clear of Main Street', () => {
+  const main = roadRects()[0];
+  for (const t of townTrees().filter((t) => t.x > 230 && Math.abs(t.z - 30) < 10)) {
+    const dz = Math.max(main.z0 - t.z, 0, t.z - main.z1);
+    assert.ok(dz > t.r, `pine at ${t.x.toFixed(1)},${t.z} canopy clears carriageway`);
   }
 });

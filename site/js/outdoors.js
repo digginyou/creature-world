@@ -2,9 +2,9 @@
 import { growTree } from './trees.js';
 import { GROVE } from './growth.js';
 import { inShops, inShopView, nearTrail } from './shopData.js';
-import { PATH, STREAM, POND, BRIDGES, deckLift } from './crossings.js?v=20261223d';
-import { clearOfTown } from './townLayout.js?v=20261223d';
-import { groundHeight, meadowDensity, SNOW_BLEND_GLSL } from './terrain.js?v=20261223d';
+import { PATH, STREAM, POND, BRIDGES, deckLift } from './crossings.js?v=20261223e';
+import { clearOfTown } from './townLayout.js?v=20261223e';
+import { groundHeight, meadowDensity, SNOW_BLEND_GLSL } from './terrain.js?v=20261223e';
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose } from './kit.js';
 
 let R = rng(49);
