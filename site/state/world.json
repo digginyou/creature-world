@@ -1,63 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T18:25:26.234Z",
- "lastDecisionAt": "2026-12-24T18:25:26.234Z",
- "ticks": 478,
+ "updatedAt": "2026-12-24T19:15:16.352Z",
+ "lastDecisionAt": "2026-12-24T19:15:16.352Z",
+ "ticks": 479,
  "name": "Noodle",
- "energy": 70,
+ "energy": 67,
  "needs": {
-  "hunger": 0,
-  "happiness": 81,
-  "curiosity": 47
+  "hunger": 6,
+  "happiness": 87,
+  "curiosity": 57
  },
  "personality": {
   "traits": {
-   "bravery": 38,
+   "bravery": 38.16,
    "tidiness": 67.35,
    "pride": 58.56,
    "sentimentality": 73.8,
    "mischief": 46,
-   "sociability": 62.24
+   "sociability": 62.3
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 39.9,
+    "strength": 39.8,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39,
+    "strength": 38.9,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -35.9,
+    "strength": -35.8,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 31.9,
+    "strength": 31.8,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 29,
+    "strength": 28.9,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -27.6,
+    "strength": -27.5,
     "kind": "home"
    },
    {
     "thing": "parting with treasures",
-    "strength": -7.7,
+    "strength": -7.6,
     "kind": "activity"
    },
    {
+    "thing": "Winterpeg Main Street",
+    "strength": 2.9,
+    "kind": "place"
+   },
+   {
     "thing": "spinning porcelain top",
-    "strength": 2.2,
+    "strength": 2.1,
     "kind": "thing"
    }
   ],
@@ -77,11 +82,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -10.1,
-  "feels": -17,
-  "wind": 23.7,
-  "gust": 45.4,
-  "visibility": 18300,
+  "temp": -11.3,
+  "feels": -18.3,
+  "wind": 24,
+  "gust": 46.1,
+  "visibility": 18500,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 3,
@@ -90,20 +95,20 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -10°C (feels -17°C), wind 24 km/h",
+  "summary": "cloudy, -11°C (feels -18°C), wind 24 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T19:00:17.732Z",
+  "fetchedAt": "2026-12-24T19:15:16.898Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "framing kitchen and bathroom",
-  "thought": "My porcelain head wobbles slightly if I reach too high. I nailed a stud while trying not to let my stitched ears get pinched by the framing.",
-  "say": "Long arms are excellent for holding two studs at once.",
-  "mood": "thoughtful",
+  "location": "town",
+  "activity": "visiting the plaza tree",
+  "thought": "I keep wondering if the big Christmas spruce in the plaza dreams of being a clothes rack in July, or if trees simply lack the wardrobe for such ambitions.",
+  "say": "Good afternoon, festive spruce! Do you require a hat?",
+  "mood": "cheerful",
   "source": "gemini"
  },
- "nextCuriosity": "Human posture",
+ "nextCuriosity": "Evergreen needle retention",
  "books": [
   {
    "id": "book-2",
@@ -1730,14 +1735,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T18:07:17.720Z",
-   "clock": "2026-12-11 13:07",
-   "location": "park",
-   "text": "I found a fossilized shadow by the path. I am trying to figure out which bird lost it, but the beak impression looks terribly blurry.",
-   "weather": "clear, 3°C (feels -3°C), wind 20 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T18:37:14.984Z",
    "clock": "2026-12-11 13:37",
@@ -4975,6 +4972,14 @@
    "text": "The 50 coins came down off the shelf and went into my jar where money belongs. 50 coins. The shelf is pretending not to miss them.",
    "source": "mail",
    "weather": "cloudy, -10°C (feels -17°C), wind 24 km/h"
+  },
+  {
+   "at": "2026-12-24T19:15:16.352Z",
+   "clock": "2026-12-24 14:15",
+   "location": "town",
+   "text": "I keep wondering if the big Christmas spruce in the plaza dreams of being a clothes rack in July, or if trees simply lack the wardrobe for such ambitions.",
+   "weather": "cloudy, -11°C (feels -18°C), wind 24 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -5182,6 +5187,11 @@
    "at": "2026-12-24T00:55:14.387Z",
    "clock": "2026-12-23 19:55",
    "text": "Finished building: feed the neighborhood"
+  },
+  {
+   "at": "2026-12-24T19:15:16.352Z",
+   "clock": "2026-12-24 14:15",
+   "text": "Saw the plaza Christmas tree lit for the first time this year"
   }
  ],
  "snowpack": 0.0319,
@@ -5797,9 +5807,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Do not touch my studs.",
-  "I measured thrice for spite.",
-  "Watch me calculate wrong on purpose.",
   "My elbows are entirely decorative.",
   "That shelf looks at me funny.",
   "My elbows are entirely decorative.",
@@ -5810,8 +5817,12 @@
   "Please do not touch my header board.",
   "Porcelain takes a polish, but not advice.",
   "My ears are stitched shut for a reason.",
-  "Too many limbs, not enough hinges."
+  "Too many limbs, not enough hinges.",
+  "My porcelain skull is entirely immune to carols.",
+  "That star on top looks dangerously smug.",
+  "Let us stare at the icicles for precisely five minutes."
  ],
  "mindProblem": null,
- "noProjectTicks": 0
+ "noProjectTicks": 0,
+ "christmasSeenYear": 2026
 }
