@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T05:40:18.621Z",
- "lastDecisionAt": "2026-12-24T05:40:18.621Z",
- "ticks": 462,
+ "updatedAt": "2026-12-24T06:30:16.914Z",
+ "lastDecisionAt": "2026-12-24T06:30:16.914Z",
+ "ticks": 463,
  "name": "Noodle",
- "energy": 64,
+ "energy": 73,
  "needs": {
-  "hunger": 24,
-  "happiness": 79,
-  "curiosity": 33
+  "hunger": 26,
+  "happiness": 80,
+  "curiosity": 32
  },
  "personality": {
   "traits": {
@@ -22,37 +22,37 @@
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 41.5,
+    "strength": 41.4,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.6,
+    "strength": 40.5,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -37.5,
+    "strength": -37.4,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 33.5,
+    "strength": 33.4,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 29.5,
+    "strength": 29.4,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -23.1,
+    "strength": -23,
     "kind": "home"
    },
    {
     "thing": "spinning porcelain top",
-    "strength": 3.8,
+    "strength": 3.7,
     "kind": "thing"
    }
   ],
@@ -72,11 +72,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -11.8,
+  "temp": -11.7,
   "feels": -18.4,
-  "wind": 20.9,
-  "gust": 47.9,
-  "visibility": 18000,
+  "wind": 21.7,
+  "gust": 49.3,
+  "visibility": 18100,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 3,
@@ -85,9 +85,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -12°C (feels -18°C), wind 21 km/h",
+  "summary": "cloudy, -12°C (feels -18°C), wind 22 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T06:00:15.791Z",
+  "fetchedAt": "2026-12-24T06:30:17.778Z",
   "stale": false
  },
  "now": {
@@ -1741,14 +1741,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T09:07:19.338Z",
-   "clock": "2026-12-11 04:07",
-   "location": "home",
-   "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, -2°C (feels -8°C), wind 17 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-11T09:37:16.963Z",
    "clock": "2026-12-11 04:37",
@@ -4983,6 +4975,14 @@
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
    "weather": "cloudy, -12°C (feels -18°C), wind 18 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-24T06:30:16.914Z",
+   "clock": "2026-12-24 01:30",
+   "location": "home",
+   "text": "zzz... no, YOU are a small potato...",
+   "weather": "cloudy, -12°C (feels -18°C), wind 22 km/h",
    "source": "instinct"
   }
  ],
