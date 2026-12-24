@@ -2,7 +2,7 @@
 // Hunger, Energy, Happy, Curious — one row each, 0-100, with a
 // level word for colour. Hunger is the odd one out (high is bad);
 // its level flips so "good" always means the same colour.
-import { cleanNeeds } from './rules.js?v=20261223e';
+import { cleanNeeds } from './rules.js?v=20261223h';
 
 const level = (v, invert = false) => {
   const good = invert ? 100 - v : v;

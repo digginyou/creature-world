@@ -1,8 +1,8 @@
-import { RENO, RENO_STAGES } from './growth.js';
-import { GOODS, SHOPS } from './shopData.js';
-import { placeBubbleBox } from './bubblePlace.js';
-import { bubbleSeconds } from './bubbleTime.js';
-import { meterRows } from './needsMeter.js';
+import { RENO, RENO_STAGES } from './growth.js?v=20261223h';
+import { GOODS, SHOPS } from './shopData.js?v=20261223h';
+import { placeBubbleBox } from './bubblePlace.js?v=20261223h';
+import { bubbleSeconds } from './bubbleTime.js?v=20261223h';
+import { meterRows } from './needsMeter.js?v=20261223h';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -140,7 +140,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
     wake();
   }
 
-  for (const button of document.querySelectorAll('[data-mode]')) button.addEventListener('click', () => onMode(button.dataset.mode));
+  for (const button of document.querySelectorAll('[data-mode]')) button.addEventListener('click', () => { onMode(button.dataset.mode); button.blur(); });
   // a small controls hint, worded for the pointer at hand; once
   // dismissed it stays dismissed
   {
@@ -160,7 +160,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
       setTimeout(dismissHint, 9000);
     }
   }
-  $('preview').addEventListener('change', (e) => onPreview(e.target.value || null));
+  $('preview').addEventListener('change', (e) => { onPreview(e.target.value || null); e.target.blur(); });
   $('quality').addEventListener('change', (e) => onQuality(e.target.value));
   $('poke').addEventListener('click', onPoke);
   $('openDiary').addEventListener('click', () => {

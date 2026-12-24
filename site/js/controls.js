@@ -4,15 +4,35 @@
 // Shift hurries, and on touch screens a left-thumb joystick walks
 // while the right thumb drags to look. There is no zoom: wheel and
 // pinch do nothing, on purpose — the world is walked, not orbited.
-import { look } from './firstPerson.js?v=20261223g';
-import { followLook } from './followCam.js?v=20261223e';
+import { look } from './firstPerson.js?v=20261223h';
+import { followLook } from './followCam.js?v=20261223h';
 
+// Physical key codes first (KeyW is the W position on any layout,
+// dead-key/IME-proof), e.key as fallback. Dec 23: arrows walked on
+// desktop but WASD did not — e.key letter values are the fragile
+// path (layout, IME composition, dead keys), e.code is not.
+const MOVE_CODES = {
+  KeyW: 'forward', ArrowUp: 'forward',
+  KeyS: 'back', ArrowDown: 'back',
+  KeyA: 'left', ArrowLeft: 'left',
+  KeyD: 'right', ArrowRight: 'right',
+};
 const MOVE_KEYS = {
   w: 'forward', arrowup: 'forward',
   s: 'back', arrowdown: 'back',
   a: 'left', arrowleft: 'left',
   d: 'right', arrowright: 'right',
 };
+// canonical held-key id for an event, or null. Shift included.
+function keyId(e) {
+  if (e.code && MOVE_CODES[e.code]) return e.code;
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') return 'shift';
+  const k = (e.key ?? '').toLowerCase();
+  if (MOVE_KEYS[k]) return k;
+  if (k === 'shift') return 'shift';
+  return null;
+}
+const moveOf = (id) => MOVE_CODES[id] ?? MOVE_KEYS[id];
 
 export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput, joystick = null }) {
   const pointers = new Map();
@@ -106,15 +126,24 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
   canvas.addEventListener('pointercancel', release);
 
   addEventListener('keydown', (e) => {
-    if (e.target?.closest?.('input, textarea, select')) return;
-    const k = e.key.toLowerCase();
-    if (MOVE_KEYS[k]) {
-      if (k.startsWith('arrow')) e.preventDefault();
-      if (!keys.has(k)) onInput?.('move');
-      keys.add(k);
-    } else if (k === 'shift') keys.add(k);
+    // typing in the gift form keeps its keys; a focused button or
+    // menu select must not swallow walking (desktop focus trap)
+    if (e.target?.closest?.('input, textarea, [contenteditable]')) return;
+    const id = keyId(e);
+    if (!id) return;
+    if (moveOf(id)) {
+      if (id.startsWith('Arrow') || id.startsWith('arrow')) e.preventDefault();
+      if (!keys.has(id)) onInput?.('move');
+    }
+    keys.add(id);
   });
-  addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+  addEventListener('keyup', (e) => {
+    const id = keyId(e);
+    if (id) keys.delete(id);
+    // stuck-key safety: also drop any alias of the same direction
+    const dir = id && moveOf(id);
+    if (dir) for (const k of [...keys]) if (moveOf(k) === dir) keys.delete(k);
+  });
   addEventListener('blur', () => { keys.clear(); joyVec = { x: 0, y: 0 }; joyPointer = null; setKnob(); });
 
   // the walk vector for this frame: keys and joystick together,
@@ -123,10 +152,10 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
     let forward = 0;
     let strafe = 0;
     for (const k of keys) {
-      if (MOVE_KEYS[k] === 'forward') forward += 1;
-      else if (MOVE_KEYS[k] === 'back') forward -= 1;
-      else if (MOVE_KEYS[k] === 'right') strafe += 1;
-      else if (MOVE_KEYS[k] === 'left') strafe -= 1;
+      if (moveOf(k) === 'forward') forward += 1;
+      else if (moveOf(k) === 'back') forward -= 1;
+      else if (moveOf(k) === 'right') strafe += 1;
+      else if (moveOf(k) === 'left') strafe -= 1;
     }
     forward += -joyVec.y;
     strafe += joyVec.x;

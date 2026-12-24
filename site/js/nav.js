@@ -1,5 +1,5 @@
 // Where he goes and how he walks there, indoors and out.
-import { shopSpotPos } from './shopData.js';
+import { shopSpotPos } from './shopData.js?v=20261223h';
 
 const shopSpot = (id, kind, pose) => {
   const [x, z] = shopSpotPos(id, kind);

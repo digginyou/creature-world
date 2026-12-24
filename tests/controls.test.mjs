@@ -109,3 +109,31 @@ test('wheel is swallowed: no zooming out', () => {
   assert.ok(prevented, 'wheel default prevented');
   assert.equal(visitor.yaw, 0);
 });
+
+test('WASD walks by physical code even when e.key is unusable (desktop report Dec 23)', async () => {
+  const { controls, visitor } = rig('explore');
+  const { stepVisitor } = await import('../site/js/firstPerson.js');
+  // code-only events: e.key dead/IME/layout-mangled, arrows fine —
+  // the exact desktop failure shape
+  emitWindow('keydown', { code: 'KeyW', key: 'Dead', target: {}, preventDefault() {} });
+  assert.equal(controls.input().forward, 1, 'KeyW walks');
+  const z0 = visitor.z;
+  for (let i = 0; i < 60; i += 1) stepVisitor(visitor, controls.input(), 1 / 60, [], 0);
+  assert.ok(z0 - visitor.z > 2, `visitor displaced forward: ${(z0 - visitor.z).toFixed(2)} m`);
+  emitWindow('keyup', { code: 'KeyW', key: 'Dead' });
+  assert.equal(controls.input().forward, 0, 'keyup by code stops');
+  for (const [code, axis, sign] of [['KeyA', 'strafe', -1], ['KeyD', 'strafe', 1], ['KeyS', 'forward', -1]]) {
+    emitWindow('keydown', { code, target: {}, preventDefault() {} });
+    assert.equal(controls.input()[axis], sign, `${code} walks`);
+    emitWindow('keyup', { code });
+    assert.equal(controls.input()[axis], 0, `${code} release stops`);
+  }
+  // alias safety: down by key, up by code (and vice versa) never sticks
+  emitWindow('keydown', { key: 'w', target: {}, preventDefault() {} });
+  emitWindow('keyup', { code: 'KeyW', key: 'w' });
+  assert.equal(controls.input().forward, 0, 'no stuck forward');
+  // a focused menu select/button does not swallow walking
+  emitWindow('keydown', { code: 'KeyW', key: 'w', target: { closest: (sel) => (sel.includes('select') ? {} : null) }, preventDefault() {} });
+  assert.equal(controls.input().forward, 1, 'select focus still walks');
+  emitWindow('keyup', { code: 'KeyW', key: 'w' });
+});
