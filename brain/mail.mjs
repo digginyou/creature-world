@@ -5,6 +5,7 @@
 import { think } from './gemini.mjs';
 import { localTime } from './weather.mjs';
 import { personalityLine, cleanPersonality, evolvePersonality, dominantTrait } from './state.mjs';
+import { parseMoneyGift, creditCoinGift, migrateShelfCoins, coinGiftLine } from './coinGifts.mjs';
 
 export const MAIL_PREFIX = 'For Noodle:';
 // The live guest-book worker still files under the old name until it is
@@ -124,6 +125,7 @@ export function instinctReply({ name, item, kind, returning = false, seed = 0, p
     treat: [`${name}, a treat! I shall eat it slowly, like a scholar. A scholar with crumbs.`, `A treat from ${name}. Morale is up 400%. The crumbs have formed a small parade.`],
     hat: [`${name}, a hat! My ears have filed a formal thank-you.`, `A hat, ${name}. I look distinguished. The mirror agreed twice.`],
     car: [`${name}, a car! Winnipeg traffic has been notified. All three cars are nervous.`, `A car from ${name}. I shall drive it in a circle and call it a commute.`],
+    coins: [`${name}, coins! Into the jar they go. The jar has been practising its clink.`, `Coins from ${name}. My purse just stood up straighter.`],
     letter: [`${name}, a letter! I read it three times. The third time was just showing off.`, `A letter, ${name}. It is now the most important document in the house. The blueprints understand.`],
   };
   const generic = thing
@@ -155,12 +157,12 @@ const DECLINES = [
 
 const MAIL_SYSTEM = `You are Noodle, a small porcelain creature living alone in a tiny Winnipeg world. You are hilarious: dry, literal, innocent, specific, a little dramatic, always kind and all-ages. Visitors leave you notes and small gifts. You reply to every visitor warmly and funnily, thank them by name, and notice something specific about what they brought or wrote. Never ask for personal information, never include links, never repeat a joke you have used before.`;
 
-async function geminiReply({ key, fetchImpl, name, item, kind, message, returning, recentReplies, personality }) {
+async function geminiReply({ key, fetchImpl, name, item, kind, message, returning, recentReplies, personality, coinLine = '' }) {
   const prompt = `${personalityLine(personality)}
 
 A visitor named ${name}${returning ? ' (who has visited before — welcome them back warmly)' : ''} left you ${item ? `a gift: "${item}"` : 'a note'}${message ? ` with this message: "${message}"` : ''}.
 
-Recent replies you have already given (do not reuse their jokes): ${recentReplies.join(' | ') || 'none yet'}.
+${coinLine ? `The money went into your coin jar, not on a shelf: "${coinLine}" Mention the jar kindly. ` : ''}Recent replies you have already given (do not reuse their jokes): ${recentReplies.join(' | ') || 'none yet'}.
 
 Reply with ONLY a JSON object:
 {"reply": "your spoken reply to ${name}, 1-2 sentences, funny and warm, thanking them by name and noticing something specific about the ${item ? 'gift' : 'message'}",
@@ -197,7 +199,10 @@ export async function processMail(state, { fetchImpl = fetch, now = new Date(), 
   const issues = await res.json();
   if (!Array.isArray(issues)) return { state, delivered: [] };
 
-  const next = structuredClone(state);
+  // money that reached the shelf before the Dec 24 rule goes into the
+  // purse first, once, in this same write
+  const migrated = migrateShelfCoins(state, now);
+  const next = structuredClone(migrated.state);
   next.personality = cleanPersonality(state.personality);
   next.visitors ??= [];
   next.guestbook ??= [];
@@ -225,25 +230,37 @@ export async function processMail(state, { fetchImpl = fetch, now = new Date(), 
       }
       visitor.visits += 1;
       visitor.lastAt = stamp;
-      const kind = mail.item ? giftKind(mail.item) : null;
+      const money = parseMoneyGift(mail.item, mail.message);
+      const coin = money ? creditCoinGift(next, money.offered, now) : null;
+      const coinLine = coin ? coinGiftLine(coin) : '';
+      const kind = money?.fromItem ? 'coins' : (mail.item ? giftKind(mail.item) : null);
       let words;
       try {
         words = await geminiReply({
           key: env.GEMINI_API_KEY, fetchImpl, name: mail.name, item: mail.item, kind,
           message: mail.message, returning, recentReplies: next.guestbook.slice(-4).map((g) => g.reply),
-          personality: next.personality,
+          personality: next.personality, coinLine,
         });
       } catch {
         words = instinctReply({ name: mail.name, item: mail.item, kind, returning, seed: mail.number, personality: next.personality });
       }
+      if (coin) {
+        if (coin.excess > 0 ? !/fountain/i.test(words.reply) : !/jar|fountain/i.test(words.reply)) words.reply = trimToFit(`${words.reply} ${coinLine}`, 420);
+        words.journal = trimToFit(`${words.journal} ${coinLine}`, 520);
+        if (coin.credited > 0) {
+          next.ledger = [...(next.ledger ?? []), {
+            kind: 'gift', name: mail.item || 'coins in a letter', coins: coin.credited, shop: null, at: stamp,
+          }].slice(-60);
+        }
+      }
       if (mail.item) {
         visitor.items.push(mail.item);
-        next.gifts.push({
+        if (!money?.fromItem) next.gifts.push({
           id: `gift-${mail.number}`, name: mail.item, kind, color: giftColor(mail.item, mail.name),
           from: mail.name, at: stamp, note: words.note || `From ${mail.name}.`,
         });
       }
-      entry = { name: mail.name, message: mail.message, item: mail.item || null, reply: words.reply, at: stamp, issue: mail.number };
+      entry = { name: mail.name, message: mail.message, item: mail.item || null, reply: words.reply, at: stamp, issue: mail.number, ...(coin ? { coinsCredited: coin.credited, coinsExcess: coin.excess } : {}) };
       next.journal.push({
         at: stamp, clock: `${time.date} ${time.clock}`, location: next.now.location, activity: 'Reading his mail',
         thought: words.journal, text: words.journal, source: 'mail', weather: next.weather?.summary ?? 'unknown',

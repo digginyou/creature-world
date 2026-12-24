@@ -5,6 +5,7 @@ import { readFile, writeFile, rename } from 'node:fs/promises';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { fetchWeather, localTime, snowpackAfter } from './weather.mjs';
 import { processMail } from './mail.mjs';
+import { migrateShelfCoins } from './coinGifts.mjs';
 import { lookUp } from './library.mjs';
 import { think, redact } from './gemini.mjs';
 import { instinct } from './instinct.mjs';
@@ -73,6 +74,24 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     state = personalityReady.state;
     await save(file, state);
     log('His personality woke up: traits, likes, quirks and a sense of himself are being kept now.');
+  }
+  // Dec 24 rule: gifted money belongs in his purse, capped. Coins that
+  // reached the shelf before the rule convert once, inside the wake.
+  const shelfCoins = migrateShelfCoins(state, now);
+  if (shelfCoins.changed) {
+    state = shelfCoins.state;
+    if (shelfCoins.credited > 0) {
+      const t = localTime(now);
+      state.journal = [...(state.journal ?? []), {
+        at: now.toISOString(), clock: `${t.date} ${t.clock}`, location: state.now?.location ?? 'home',
+        activity: 'Counting his coins',
+        thought: `The ${shelfCoins.removed.join(', ')} came down off the shelf and went into my jar where money belongs. ${shelfCoins.credited} coins. The shelf is pretending not to miss them.`,
+        text: `The ${shelfCoins.removed.join(', ')} came down off the shelf and went into my jar where money belongs. ${shelfCoins.credited} coins. The shelf is pretending not to miss them.`,
+        source: 'mail', weather: state.weather?.summary ?? 'unknown',
+      }].slice(-400);
+    }
+    await save(file, state);
+    log(`Shelf coins converted: ${shelfCoins.credited} coins into his purse (${shelfCoins.removed.join(', ') || 'none on the shelf'}).`);
   }
   const renamed = renameCreature(state);
   if (renamed.changed) {

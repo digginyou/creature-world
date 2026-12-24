@@ -1,8 +1,8 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261223j';
-import { GOODS, SHOPS } from './shopData.js?v=20261223j';
-import { placeBubbleBox } from './bubblePlace.js?v=20261223j';
-import { bubbleSeconds } from './bubbleTime.js?v=20261223j';
-import { meterRows } from './needsMeter.js?v=20261223j';
+import { RENO, RENO_STAGES } from './growth.js?v=20261224a';
+import { GOODS, SHOPS } from './shopData.js?v=20261224a';
+import { placeBubbleBox } from './bubblePlace.js?v=20261224a';
+import { bubbleSeconds } from './bubbleTime.js?v=20261224a';
+import { meterRows } from './needsMeter.js?v=20261224a';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -324,7 +324,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
       ],
       guests: () => [...(world.guestbook ?? [])].reverse().map((g) => entry(
         g.item ? `${g.name} brought ${g.item}` : `${g.name} wrote`,
-        [g.message ? `"${g.message}"` : '', `Noodle: "${g.reply}"`].filter(Boolean).join(' — '),
+        [g.message ? `"${g.message}"` : '', Number.isFinite(g.coinsCredited) ? `${g.coinsCredited} coin${g.coinsCredited === 1 ? '' : 's'} into his jar${g.coinsExcess ? `, the rest to the town fountain` : ''}.` : '', `Noodle: "${g.reply}"`].filter(Boolean).join(' — '),
         when(g.at),
       )),
       shops: () => {
@@ -342,9 +342,9 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
           world.sketchbook ? entry('His sketchbook', `${world.sketches ?? 0} sketches so far.`, 'bought at Ink & Paper') : null,
           world.bookmark ? entry('His ribbon bookmark', 'He is very proud of it.', 'bought at Ink & Paper') : null,
           ...trades.map((l) => entry(
-            l.kind === 'buy' ? `Bought ${l.name}` : `Sold ${l.name}`,
+            l.kind === 'buy' ? `Bought ${l.name}` : l.kind === 'gift' ? `Gifted ${l.name}` : `Sold ${l.name}`,
             `${l.coins} coin${l.coins === 1 ? '' : 's'}`,
-            `${SHOPS[l.shop]?.name ?? 'the shops'} · ${when(l.at)}`,
+            `${l.kind === 'gift' ? 'into his jar' : (SHOPS[l.shop]?.name ?? 'the shops')} · ${when(l.at)}`,
           )),
         ].filter(Boolean);
       },

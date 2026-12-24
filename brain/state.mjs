@@ -69,6 +69,7 @@ export function newWorld(now = new Date()) {
     oddInventionsWipedAt: null, // set once the odd-invention era is wiped from his memory
     // the shops at the end of the trail: his purse, his supplies, what he traded, and the parcel he is carrying home
     coins: 12, supplies: {}, ledger: [], parcel: null, shopsOpenedAt: null,
+    coinGifts: null, // mailbox money: daily credited total + shelf-coins migration flag (brain/coinGifts.mjs)
     sketchbook: false, sketches: 0, bookmark: false,
     quips: [
       'I poked it. For science.',

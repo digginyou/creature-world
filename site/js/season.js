@@ -1,5 +1,5 @@
 // What the year looks like in Winnipeg, by calendar day. Evergreens ignore all of this.
-import { THREE } from './kit.js?v=20261223j';
+import { THREE } from './kit.js?v=20261224a';
 
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const ramp = (d, a, b) => clamp((d - a) / (b - a));
