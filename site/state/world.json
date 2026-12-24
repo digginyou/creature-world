@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T08:50:53.512Z",
- "lastDecisionAt": "2026-12-24T08:50:53.512Z",
- "ticks": 466,
+ "updatedAt": "2026-12-24T09:40:35.717Z",
+ "lastDecisionAt": "2026-12-24T09:40:35.717Z",
+ "ticks": 467,
  "name": "Noodle",
  "energy": 100,
  "needs": {
-  "hunger": 32,
-  "happiness": 83,
-  "curiosity": 29
+  "hunger": 34,
+  "happiness": 84,
+  "curiosity": 28
  },
  "personality": {
   "traits": {
@@ -22,37 +22,37 @@
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 41.1,
+    "strength": 41,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.2,
+    "strength": 40.1,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -37.1,
+    "strength": -37,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 33.1,
+    "strength": 33,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 29.1,
+    "strength": 29,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -22.7,
+    "strength": -22.6,
     "kind": "home"
    },
    {
     "thing": "spinning porcelain top",
-    "strength": 3.4,
+    "strength": 3.3,
     "kind": "thing"
    }
   ],
@@ -87,7 +87,7 @@
   "alerts": [],
   "summary": "clear, -12°C (feels -18°C), wind 20 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T09:35:40.938Z",
+  "fetchedAt": "2026-12-24T09:40:36.475Z",
   "stale": false
  },
  "now": {
@@ -1741,14 +1741,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T11:07:13.977Z",
-   "clock": "2026-12-11 06:07",
-   "location": "park",
-   "text": "The wind at 19 km/h is clearly personal. It keeps trying to untie my stitches, so I am glaring back at the atmosphere until it lowers its tone.",
-   "weather": "cloudy, -2°C (feels -7°C), wind 19 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T11:37:17.810Z",
    "clock": "2026-12-11 06:37",
@@ -4983,6 +4975,14 @@
    "location": "home",
    "text": "zzz... five more winters...",
    "weather": "cloudy, -12°C (feels -18°C), wind 21 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-24T09:40:35.717Z",
+   "clock": "2026-12-24 04:40",
+   "location": "home",
+   "text": "zzz... five more winters...",
+   "weather": "clear, -12°C (feels -18°C), wind 20 km/h",
    "source": "instinct"
   }
  ],
