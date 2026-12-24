@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T12:55:17.374Z",
- "lastDecisionAt": "2026-12-24T12:55:17.374Z",
- "ticks": 471,
+ "updatedAt": "2026-12-24T13:40:17.960Z",
+ "lastDecisionAt": "2026-12-24T13:40:17.960Z",
+ "ticks": 472,
  "name": "Noodle",
- "energy": 91,
+ "energy": 88,
  "needs": {
-  "hunger": 54,
-  "happiness": 91,
-  "curiosity": 39
+  "hunger": 60,
+  "happiness": 89,
+  "curiosity": 52
  },
  "personality": {
   "traits": {
    "bravery": 38,
    "tidiness": 67.07,
-   "pride": 58.24,
+   "pride": 58.28,
    "sentimentality": 73.8,
    "mischief": 46,
-   "sociability": 62.36
+   "sociability": 62.33
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 40.6,
+    "strength": 40.5,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.7,
+    "strength": 39.6,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -36.6,
+    "strength": -36.5,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 32.6,
+    "strength": 32.5,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 28.6,
+    "strength": 29.6,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -22.2,
+    "strength": -22.1,
     "kind": "home"
    },
    {
     "thing": "parting with treasures",
-    "strength": -8.4,
+    "strength": -8.3,
     "kind": "activity"
    },
    {
     "thing": "spinning porcelain top",
-    "strength": 2.9,
+    "strength": 2.8,
     "kind": "thing"
    }
   ],
@@ -92,22 +92,18 @@
   "alerts": [],
   "summary": "cloudy, -13°C (feels -19°C), wind 21 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T13:30:19.604Z",
+  "fetchedAt": "2026-12-24T13:40:18.707Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "selling the pinecone",
-  "thought": "I traded my deeply critical pinecone for a coin today. It seemed quite offended by the transaction, but if it wanted to stay, it should have learned to be less judgemental about the way I hold my tools. Why do things possess opinions?",
-  "say": "Do you accept payment in stubbornness, or only in metal coins?",
-  "mood": "cheerful",
-  "source": "gemini",
-  "shop": {
-   "id": "books",
-   "action": "sell"
-  }
+  "location": "library",
+  "activity": "reading about personified furniture",
+  "thought": "Documentary observation: The specimen sits in a drafty room, glaring at a book as though the sentences owe it money. Ambient temperature remains entirely uncooperative.",
+  "say": "If this chair begins offering unsolicited life advice, I am burning the library.",
+  "mood": "curious",
+  "source": "gemini"
  },
- "nextCuriosity": "Why inanimate objects sometimes seem to have personalities",
+ "nextCuriosity": "Chair ergonomics",
  "books": [
   {
    "id": "book-2",
@@ -428,6 +424,14 @@
    "at": "2026-12-22T16:35:17.884Z",
    "learned": "A pneumatic cylinder uses compressed gas to push things in a straight line.",
    "joke": "It is comforting to know that air can be put to work instead of just loitering around the ceiling."
+  },
+  {
+   "id": "book-473",
+   "topic": "Anthropomorphism",
+   "url": "https://en.wikipedia.org/wiki/Anthropomorphism",
+   "at": "2026-12-24T13:40:17.960Z",
+   "learned": "Non-human entities in folklore are frequently endowed with human behaviors and speech.",
+   "joke": "I asked my wardrobe if it wanted to discuss mortgages; it remained stubbornly wooden."
   }
  ],
  "inventions": [
@@ -1726,14 +1730,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T13:37:15.328Z",
-   "clock": "2026-12-11 08:37",
-   "location": "workbench",
-   "text": "The documentary subject appears to be gluing moss to brass while questioning the structural integrity of gravity. It is a thrilling lifestyle.",
-   "weather": "clear, -1°C (feels -6°C), wind 17 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T14:07:15.988Z",
    "clock": "2026-12-11 09:07",
@@ -4969,6 +4965,14 @@
    "text": "I traded my deeply critical pinecone for a coin today. It seemed quite offended by the transaction, but if it wanted to stay, it should have learned to be less judgemental about the way I hold my tools. Why do things possess opinions?",
    "weather": "cloudy, -11°C (feels -18°C), wind 21 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-24T13:40:17.960Z",
+   "clock": "2026-12-24 08:40",
+   "location": "library",
+   "text": "Documentary observation: The specimen sits in a drafty room, glaring at a book as though the sentences owe it money. Ambient temperature remains entirely uncooperative.",
+   "weather": "cloudy, -13°C (feels -19°C), wind 21 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -5778,9 +5782,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "The saw is plotting an uprising against my left kneecap.",
-  "Dust is just wood that decided to leave.",
-  "My fingers are simply too long for standard coins.",
   "Do you carry lint brush attachments for beetles?",
   "I measure my worth in square centimeters of pine.",
   "My fingers are ninety percent lint.",
@@ -5791,7 +5792,10 @@
   "That pebble had opinions.",
   "Careful, that is structural! Mostly.",
   "My hands are long, but my patience is measured in nails.",
-  "Is it supposed to vibrate like that?"
+  "Is it supposed to vibrate like that?",
+  "My porcelain skull does not retain moisture.",
+  "Drafts are merely wind with an attitude problem.",
+  "I have counted my elbows and found them deficient."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
