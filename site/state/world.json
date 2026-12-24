@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T04:05:38.036Z",
- "lastDecisionAt": "2026-12-24T04:05:38.036Z",
- "ticks": 460,
+ "updatedAt": "2026-12-24T04:55:16.788Z",
+ "lastDecisionAt": "2026-12-24T04:55:16.788Z",
+ "ticks": 461,
  "name": "Noodle",
- "energy": 46,
+ "energy": 55,
  "needs": {
-  "hunger": 14,
-  "happiness": 69,
-  "curiosity": 34
+  "hunger": 16,
+  "happiness": 70,
+  "curiosity": 33
  },
  "personality": {
   "traits": {
@@ -22,32 +22,32 @@
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 41.8,
+    "strength": 41.7,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.8,
+    "strength": 37.7,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -37.8,
+    "strength": -37.7,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 33.8,
+    "strength": 33.7,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 29.8,
+    "strength": 29.7,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -23.4,
+    "strength": -23.3,
     "kind": "home"
    }
   ],
@@ -68,10 +68,10 @@
  },
  "weather": {
   "temp": -13.2,
-  "feels": -19.5,
-  "wind": 18.4,
-  "gust": 31,
-  "visibility": 19100,
+  "feels": -19.4,
+  "wind": 17.8,
+  "gust": 29.9,
+  "visibility": 18800,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 3,
@@ -82,13 +82,13 @@
   "alerts": [],
   "summary": "cloudy, -13°C (feels -19°C), wind 18 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T04:35:36.462Z",
+  "fetchedAt": "2026-12-24T04:55:17.363Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... the gears are made of cheese...",
+  "thought": "zzz... five more winters...",
   "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
@@ -1736,14 +1736,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T07:37:14.641Z",
-   "clock": "2026-12-11 02:37",
-   "location": "home",
-   "text": "zzz... five more winters...",
-   "weather": "cloudy, -3°C (feels -9°C), wind 17 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-11T08:07:15.212Z",
    "clock": "2026-12-11 03:07",
@@ -4975,6 +4967,14 @@
    "clock": "2026-12-23 23:05",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
+   "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-24T04:55:16.788Z",
+   "clock": "2026-12-23 23:55",
+   "location": "home",
+   "text": "zzz... five more winters...",
    "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h",
    "source": "instinct"
   }
