@@ -1,21 +1,21 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T01:40:31.278Z",
- "lastDecisionAt": "2026-12-24T01:40:31.278Z",
- "ticks": 457,
+ "updatedAt": "2026-12-24T02:30:31.466Z",
+ "lastDecisionAt": "2026-12-24T02:30:31.466Z",
+ "ticks": 458,
  "name": "Noodle",
- "energy": 43,
+ "energy": 40,
  "needs": {
-  "hunger": 0,
-  "happiness": 68,
-  "curiosity": 35
+  "hunger": 6,
+  "happiness": 70,
+  "curiosity": 39
  },
  "weather": {
-  "temp": -12.2,
-  "feels": -18.5,
-  "wind": 19.1,
-  "gust": 45.7,
-  "visibility": 17300,
+  "temp": -11.4,
+  "feels": -17.7,
+  "wind": 19,
+  "gust": 45,
+  "visibility": 18000,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 3,
@@ -24,20 +24,24 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -12°C (feels -18°C), wind 19 km/h",
+  "summary": "cloudy, -11°C (feels -18°C), wind 19 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T02:00:18.735Z",
+  "fetchedAt": "2026-12-24T02:30:32.481Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "framing kitchen wall studs",
-  "thought": "I am currently constructing a vertical wooden obstacle course for future drywall. Every stud I nail into place stares back with mild architectural judgment.",
-  "say": "If this header sags one millimeter, the doorway shall henceforth be negotiated only by crawling.",
-  "mood": "determined",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buying glass and fabric",
+  "thought": "I learned that glass is actually just melted sand that forgot it was a beach, which explains why windows always look slightly wet when it rains.",
+  "say": "Excuse me, I require transparent sand and one bolt of woven sheep fiber.",
+  "mood": "hopeful",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  }
  },
- "nextCuriosity": "Mortise and tenon joinery",
+ "nextCuriosity": "Glass blowing techniques",
  "books": [
   {
    "id": "book-2",
@@ -1680,14 +1684,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T06:07:13.977Z",
-   "clock": "2026-12-11 01:07",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -4°C (feels -8°C), wind 15 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-11T06:37:12.654Z",
    "clock": "2026-12-11 01:37",
@@ -4921,6 +4917,14 @@
    "text": "I am currently constructing a vertical wooden obstacle course for future drywall. Every stud I nail into place stares back with mild architectural judgment.",
    "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-24T02:30:31.466Z",
+   "clock": "2026-12-23 21:30",
+   "location": "shops",
+   "text": "I learned that glass is actually just melted sand that forgot it was a beach, which explains why windows always look slightly wet when it rains.",
+   "weather": "cloudy, -11°C (feels -18°C), wind 19 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am a pale-domed creature of quiet habits, increasingly devoted to the patient discipline of true right angles and timber grain. Sudden drops in atmospheric pressure deeply offend me, as do planks that twist when left alone in the dark. I believe every piece of wood harbors a secret stubbornness that can only be soothed with steady nails and courteous carpentry. With each project, I am growing into a determined architect of indoor warmth, learning to coax stiff timber into dependable shelter against the prairie frost.",
@@ -5469,7 +5473,7 @@
   21
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 2,
+ "coins": 0,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -5667,17 +5671,28 @@
    "shop": "hardware",
    "at": "2026-12-23T16:40:54.640Z",
    "clock": "2026-12-23 11:40"
+  },
+  {
+   "kind": "buy",
+   "item": "fabric",
+   "name": "a bolt of fabric",
+   "coins": 2,
+   "shop": "hardware",
+   "at": "2026-12-24T02:30:31.466Z",
+   "clock": "2026-12-23 21:30"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "fabric"
+  ],
+  "at": "2026-12-24T02:30:31.466Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My pockets are currently filled with aggressively sharp winter thoughts.",
-  "Coins are just tiny metal shields against reality.",
-  "Do not trust a shop door that squeaks in B-flat.",
   "My stitched ears heard that.",
   "Please do not examine my joints.",
   "I am mostly knuckles and persistence.",
@@ -5688,7 +5703,10 @@
   "Do not look at the ceiling joists.",
   "That is quite enough math for today.",
   "The saw is plotting an uprising against my left kneecap.",
-  "Dust is just wood that decided to leave."
+  "Dust is just wood that decided to leave.",
+  "My fingers are simply too long for standard coins.",
+  "Do you carry lint brush attachments for beetles?",
+  "I measure my worth in square centimeters of pine."
  ],
  "mindProblem": null,
  "noProjectTicks": 0
