@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T09:40:35.717Z",
- "lastDecisionAt": "2026-12-24T09:40:35.717Z",
- "ticks": 467,
+ "updatedAt": "2026-12-24T10:30:19.466Z",
+ "lastDecisionAt": "2026-12-24T10:30:19.466Z",
+ "ticks": 468,
  "name": "Noodle",
  "energy": 100,
  "needs": {
-  "hunger": 34,
-  "happiness": 84,
-  "curiosity": 28
+  "hunger": 36,
+  "happiness": 85,
+  "curiosity": 27
  },
  "personality": {
   "traits": {
@@ -22,37 +22,37 @@
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 41,
+    "strength": 40.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.1,
+    "strength": 40,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -37,
+    "strength": -36.9,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 33,
+    "strength": 32.9,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 29,
+    "strength": 28.9,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -22.6,
+    "strength": -22.5,
     "kind": "home"
    },
    {
     "thing": "spinning porcelain top",
-    "strength": 3.3,
+    "strength": 3.2,
     "kind": "thing"
    }
   ],
@@ -72,22 +72,22 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -11.8,
+  "temp": -11.9,
   "feels": -18.2,
-  "wind": 19.1,
-  "gust": 44.6,
-  "visibility": 18500,
+  "wind": 18.7,
+  "gust": 43.2,
+  "visibility": 17500,
   "snowDepth": 0.0319,
   "snowfall": 0,
-  "code": 0,
+  "code": 1,
   "aqi": 33,
-  "cloud": 18,
+  "cloud": 24,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
   "summary": "clear, -12°C (feels -18°C), wind 19 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T10:15:18.964Z",
+  "fetchedAt": "2026-12-24T10:30:20.084Z",
   "stale": false
  },
  "now": {
@@ -1741,14 +1741,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T11:37:17.810Z",
-   "clock": "2026-12-11 06:37",
-   "location": "park",
-   "text": "A microscopic grain of sand on the path just looked at me with immense horizontal arrogance. I have had to sit down to recover from its sheer gall.",
-   "weather": "cloudy, -1°C (feels -6°C), wind 19 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T12:07:15.965Z",
    "clock": "2026-12-11 07:07",
@@ -4983,6 +4975,14 @@
    "location": "home",
    "text": "zzz... five more winters...",
    "weather": "clear, -12°C (feels -18°C), wind 20 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-24T10:30:19.466Z",
+   "clock": "2026-12-24 05:30",
+   "location": "home",
+   "text": "zzz... five more winters...",
+   "weather": "clear, -12°C (feels -18°C), wind 19 km/h",
    "source": "instinct"
   }
  ],
