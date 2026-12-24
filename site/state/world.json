@@ -1,64 +1,64 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T11:20:44.258Z",
- "lastDecisionAt": "2026-12-24T11:20:44.258Z",
- "ticks": 469,
+ "updatedAt": "2026-12-24T12:10:15.757Z",
+ "lastDecisionAt": "2026-12-24T12:10:15.757Z",
+ "ticks": 470,
  "name": "Noodle",
- "energy": 97,
+ "energy": 94,
  "needs": {
-  "hunger": 42,
-  "happiness": 87,
-  "curiosity": 31
+  "hunger": 48,
+  "happiness": 89,
+  "curiosity": 35
  },
  "personality": {
   "traits": {
    "bravery": 38,
    "tidiness": 67.07,
-   "pride": 58.12,
-   "sentimentality": 74.02,
+   "pride": 58.18,
+   "sentimentality": 73.91,
    "mischief": 46,
-   "sociability": 62.24
+   "sociability": 62.3
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 40.8,
+    "strength": 40.7,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.9,
+    "strength": 39.8,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -36.8,
+    "strength": -36.7,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 32.8,
+    "strength": 32.7,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 28.8,
+    "strength": 28.7,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -22.4,
+    "strength": -22.3,
     "kind": "home"
    },
    {
-    "thing": "spinning porcelain top",
-    "strength": 3.1,
-    "kind": "thing"
+    "thing": "parting with treasures",
+    "strength": -5.7,
+    "kind": "activity"
    },
    {
-    "thing": "parting with treasures",
-    "strength": -2.9,
-    "kind": "activity"
+    "thing": "spinning porcelain top",
+    "strength": 3,
+    "kind": "thing"
    }
   ],
   "quirks": [
@@ -79,35 +79,35 @@
  "weather": {
   "temp": -12,
   "feels": -18.6,
-  "wind": 20.5,
-  "gust": 50.4,
-  "visibility": 18400,
+  "wind": 20.8,
+  "gust": 49.7,
+  "visibility": 18500,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 1,
   "aqi": 33,
-  "cloud": 43,
+  "cloud": 38,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
   "summary": "clear, -12°C (feels -19°C), wind 21 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T11:45:15.568Z",
+  "fetchedAt": "2026-12-24T12:10:16.374Z",
   "stale": false
  },
  "now": {
   "location": "shops",
-  "activity": "selling arrogant sand grain",
-  "thought": "I have devised an infallible economic strategy: I shall part with a notoriously arrogant sand grain so gravity may fund my architectural glazing. Commerce is merely physics with receipts.",
-  "say": "One must finance the headers through rigorous mineral liquidation.",
-  "mood": "proud",
-  "source": "gemini",
+  "activity": "selling a treasure",
+  "thought": "Short of coins and shorter of supplies. a pinecone with opinions must find a new home.",
+  "say": "It is a good one. Probably.",
+  "mood": "curious",
+  "source": "instinct",
   "shop": {
    "id": "books",
    "action": "sell"
   }
  },
- "nextCuriosity": "Thermal conductivity of glass panes",
+ "nextCuriosity": "Cheese",
  "books": [
   {
    "id": "book-2",
@@ -1303,14 +1303,6 @@
    "used": true
   },
   {
-   "id": "find-91",
-   "at": "2026-12-11T14:37:16.888Z",
-   "name": "a pinecone with opinions",
-   "kind": "acorn",
-   "color": "#5c4033",
-   "note": "It leans noticeably to the political left."
-  },
-  {
    "id": "find-92",
    "at": "2026-12-11T15:07:24.218Z",
    "name": "defiant icicle",
@@ -1742,14 +1734,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T12:37:15.257Z",
-   "clock": "2026-12-11 07:37",
-   "location": "home",
-   "text": "I made the bed. Then I got in it. Now it is unmade. Science is a circle.",
-   "weather": "clear, 0°C (feels -6°C), wind 18 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-11T13:07:23.147Z",
    "clock": "2026-12-11 08:07",
@@ -4985,6 +4969,14 @@
    "text": "I have devised an infallible economic strategy: I shall part with a notoriously arrogant sand grain so gravity may fund my architectural glazing. Commerce is merely physics with receipts.",
    "weather": "clear, -12°C (feels -19°C), wind 20 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-24T12:10:15.757Z",
+   "clock": "2026-12-24 07:10",
+   "location": "shops",
+   "text": "Short of coins and shorter of supplies. a pinecone with opinions must find a new home.",
+   "weather": "clear, -12°C (feels -19°C), wind 21 km/h",
+   "source": "instinct"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -5552,7 +5544,7 @@
   22
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 1,
+ "coins": 2,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -5768,6 +5760,15 @@
    "shop": "books",
    "at": "2026-12-24T11:20:44.258Z",
    "clock": "2026-12-24 06:20"
+  },
+  {
+   "kind": "sell",
+   "item": "find",
+   "name": "a pinecone with opinions",
+   "coins": 1,
+   "shop": "books",
+   "at": "2026-12-24T12:10:15.757Z",
+   "clock": "2026-12-24 07:10"
   }
  ],
  "parcel": null,
@@ -5791,6 +5792,6 @@
   "Show me the ledger.",
   "That pebble had opinions."
  ],
- "mindProblem": null,
+ "mindProblem": "The operation was aborted due to timeout",
  "noProjectTicks": 0
 }
