@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T08:05:39.146Z",
- "lastDecisionAt": "2026-12-24T08:05:39.146Z",
- "ticks": 465,
+ "updatedAt": "2026-12-24T08:50:53.512Z",
+ "lastDecisionAt": "2026-12-24T08:50:53.512Z",
+ "ticks": 466,
  "name": "Noodle",
- "energy": 91,
+ "energy": 100,
  "needs": {
-  "hunger": 30,
-  "happiness": 82,
-  "curiosity": 30
+  "hunger": 32,
+  "happiness": 83,
+  "curiosity": 29
  },
  "personality": {
   "traits": {
@@ -22,37 +22,37 @@
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 41.2,
+    "strength": 41.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.3,
+    "strength": 40.2,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -37.2,
+    "strength": -37.1,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 33.2,
+    "strength": 33.1,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 29.2,
+    "strength": 29.1,
     "kind": "place"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -22.8,
+    "strength": -22.7,
     "kind": "home"
    },
    {
     "thing": "spinning porcelain top",
-    "strength": 3.5,
+    "strength": 3.4,
     "kind": "thing"
    }
   ],
@@ -87,13 +87,13 @@
   "alerts": [],
   "summary": "cloudy, -12°C (feels -18°C), wind 21 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T08:45:16.681Z",
+  "fetchedAt": "2026-12-24T08:50:55.080Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... no, YOU are a small potato...",
+  "thought": "zzz... five more winters...",
   "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
@@ -1741,14 +1741,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T10:37:14.905Z",
-   "clock": "2026-12-11 05:37",
-   "location": "home",
-   "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, -2°C (feels -7°C), wind 17 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-11T11:07:13.977Z",
    "clock": "2026-12-11 06:07",
@@ -4983,6 +4975,14 @@
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
    "weather": "cloudy, -13°C (feels -19°C), wind 19 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-24T08:50:53.512Z",
+   "clock": "2026-12-24 03:50",
+   "location": "home",
+   "text": "zzz... five more winters...",
+   "weather": "cloudy, -12°C (feels -18°C), wind 21 km/h",
    "source": "instinct"
   }
  ],
