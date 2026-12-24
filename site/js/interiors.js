@@ -5,13 +5,14 @@
 // world (firstPerson.js slides the walker along them) and the
 // Follow camera's pull-in test (followCam.js), and the tests assert
 // against the same boxes. Coordinates are read off house.js,
-// publicLibrary.js, collection.js and shopData.js; boxes are the
+// grandLibraryData.js, collection.js and shopData.js; boxes are the
 // real geometry. The south side of both dollhouse buildings is
 // open, so no wall box closes it — a visitor can walk in that way,
 // the way the old camera looked in.
 
-import { townBlockers } from './townLayout.js?v=20261224b';
-import { SHOPS, SHOP_IDS, SHOP_DIM, shopBlockers } from './shopData.js?v=20261224b';
+import { townBlockers } from './townLayout.js?v=20261224c';
+import { GRAND, grandLibraryBlockers } from './grandLibraryData.js?v=20261224c';
+import { SHOPS, SHOP_IDS, SHOP_DIM, shopBlockers } from './shopData.js?v=20261224c';
 
 const B = (x0, x1, y0, y1, z0, z1) => ({ x0, x1, y0, y1, z0, z1 });
 
@@ -72,45 +73,26 @@ export const BUILDINGS = [
     ],
   },
   {
+    // the grand library in Winterpeg (Dec 24): walls with the real
+    // door gap, fireplace left, loft galleries and reading nooks,
+    // grand stair balustrades — boxes from grandLibraryData, the
+    // same data the builder and tests use. The centre Christmas
+    // tree's blocker joins in season via main.js.
     id: 'library',
     indoor: true,
-    footprint: { minX: -36, maxX: -25.4, minZ: -8.1, maxZ: 0.05, topY: 4.6 },
+    footprint: { minX: GRAND.x0, maxX: GRAND.x1, minZ: GRAND.z0, maxZ: GRAND.z1, topY: GRAND.ridgeH },
+    blockers: grandLibraryBlockers(),
+  },
+  {
+    // the old standalone library site: a reading garden now
+    id: 'reading-garden',
+    indoor: false,
+    footprint: { minX: -36, maxX: -25.4, minZ: -8.1, maxZ: 0.05, topY: 1.6 },
     blockers: [
-      // walls (windows count as solid: the camera stays in the room),
-      // the open front's posts and header beam, floor and beams
-      B(-36.2, -25.2, 0, 4.6, -8.28, -7.92),
-      B(-36.18, -35.82, 0, 4.6, -8.28, 0.2),
-      B(-25.58, -25.22, 0, 4.6, -8.28, 0.2),
-      B(-36.2, -25.2, 4.42, 4.85, -0.28, 0.12),
-      B(-36.1, -35.7, 0, 4.9, -0.28, 0.12),
-      B(-25.7, -25.3, 0, 4.9, -0.28, 0.12),
-      B(-36.3, -25.1, -2, 0.02, -8.3, 0.3),
-      // the back roof slope and the ceiling beams under it
-      B(-36.3, -25.1, 4.55, 9, -8.3, -6.1),
-      B(-36.3, -25.1, 5.65, 9, -6.1, -4.0),
-      B(-34.74, -34.46, 4.33, 4.67, -8.3, 0.3),
-      B(-32.34, -32.06, 4.33, 4.67, -8.3, 0.3),
-      B(-29.94, -29.66, 4.33, 4.67, -8.3, 0.3),
-      B(-27.54, -27.26, 4.33, 4.67, -8.3, 0.3),
-      B(-26.14, -25.86, 4.33, 4.67, -8.3, 0.3),
-      // bookcases along the walls
-      B(-31.8, -29.6, 0, 3.8, -7.9, -7.3),
-      B(-35.85, -35.15, 0, 3.7, -2.6, -0.2),
-      B(-35.85, -35.15, 0, 3.7, -7.85, -6.45),
-      B(-26.25, -25.55, 0, 3.7, -2.3, -0.3),
-      B(-26.25, -25.55, 0, 3.7, -7.85, -6.35),
-      // hearth, window seats, armchairs, tables, desk, chandelier, ladder
-      B(-26.35, -25.5, 0, 3.35, -5.9, -2.5),
-      B(-35.9, -35.1, 0, 0.65, -6.8, -2.4),
-      B(-35.05, -31.75, 0, 0.65, -7.95, -7.25),
-      B(-28.6, -27.4, 0, 1.3, -6.1, -4.8),
-      B(-28.6, -27.4, 0, 1.3, -3.6, -2.3),
-      B(-28.5, -27.5, 0, 0.6, -4.7, -3.7),
-      B(-32.95, -29.05, 0, 0.95, -4.1, -2.7),
-      B(-32.4, -29.6, 0, 1.15, -4.65, -2.15),
-      B(-35.2, -32.8, 0, 1.1, -1.45, -0.5),
-      B(-31.65, -30.35, 3.4, 3.9, -4.05, -2.75),
-      B(-30.3, -29.7, 0, 3.6, -7.2, -6.7),
+      B(-36.2, -25.2, -2, 0.18, -8.3, 0.3), // foundation slab
+      B(-36.2, -32.8, 0, 0.85, -7.3, -5.7), B(-28.7, -25.3, 0, 0.85, -7.3, -5.7),
+      B(-36.2, -32.8, 0, 0.85, -2.3, -0.7), B(-28.7, -25.3, 0, 0.85, -2.3, -0.7),
+      B(-31.9, -29.5, 0, 1.1, -7.6, -6.8), B(-31.9, -29.5, 0, 1.1, -1.2, -0.4),
     ],
   },
   // Noodle's three shops on their Winterpeg lots: enterable, with

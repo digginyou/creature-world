@@ -5,12 +5,12 @@
 // window (christmasData.js); outside it this file never runs.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng } from './kit.js?v=20261224b';
+import { rng } from './kit.js?v=20261224c';
 import {
-  CHRISTMAS_TREE, LIGHT_SPANS, BOW_LAMPS, WREATHS, CANDLE_WINDOWS,
+  CHRISTMAS_TREE, LIGHT_SPANS, TOWN_LIGHT_SPANS, YARD_TREES, BOW_LAMPS, WREATHS, CANDLE_WINDOWS,
   POND_LANTERNS, PARK_TREES, COTTAGE,
-} from './christmasData.js?v=20261224b';
-import { capsVisible } from './snowCover.js?v=20261224b';
+} from './christmasData.js?v=20261224c';
+import { capsVisible } from './snowCover.js?v=20261224c';
 
 const r = rng(1225);
 const pick = (list) => list[Math.floor(r() * list.length)];
@@ -186,6 +186,18 @@ export function buildChristmas(scene, anim) {
 
   // strings across Main Street, the market stalls and the plaza
   for (const span of LIGHT_SPANS) stringLights(span.a, span.b, span.sag);
+  // town-wide (Dec 24): across every street in Winterpeg. Wider
+  // bulb spacing keeps the merged glow mesh phone-sane; poles at
+  // each end carry the spans where no building stands.
+  for (const span of TOWN_LIGHT_SPANS) {
+    stringLights(span.a, span.b, span.sag, 1.05);
+    for (const end of [span.a, span.b]) {
+      cyl(solid, 0.055, 0.075, end[1], 0x3a3430, end[0], end[1] / 2, end[2], 6);
+      ball(glow, 0.07, 0xffd9a0, end[0], end[1] + 0.05, end[2], 6);
+    }
+  }
+  // lit trees in front yards across town
+  for (const [tx, tz] of YARD_TREES) spruce(tx, tz, 2.6 + r() * 0.9, {});
   // garlands along the market stall canopies' front edge
   for (const span of LIGHT_SPANS.slice(14, 23)) {
     stringLights([span.a[0], span.a[1] - 0.32, span.a[2] + 0.95],

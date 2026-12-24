@@ -15,7 +15,7 @@ export function activityPose(activity) {
   if (/draft|writ|sketch|draw|plan|blueprint|design|note/.test(a)) return 'write';
   if (/examin|investigat|inspect|peer|buy|sell|pay|counter|till|coins|trading/.test(a)) return 'examine';
   if (/plant|water|garden|weed|seed|dig|harvest/.test(a)) return 'garden';
-  if (/browse|shelf|search|hunt for|look for|window|shop|goods/.test(a)) return 'browse';
+  if (/brows|shelf|search|hunt for|look for|window|shop|goods/.test(a)) return 'browse';
   if (/think|ponder|wonder|decide|remember|dream/.test(a)) return 'think';
   if (/watch|look|gaze|stargaz|bird|christmas|lights|wreath|garland/.test(a)) return 'look';
   return null;
@@ -38,7 +38,14 @@ export function baseForHome(activity) {
 // bedroom, where the timber and tools are
 export function mainSpotFor(base, activity, shop, reno = null) {
   const pose = activityPose(activity);
-  if (base === 'library') return pose === 'browse' ? 'libShelf' : pose === 'think' ? 'libFire' : 'library';
+  if (base === 'library') {
+    const a = (activity ?? '').toLowerCase();
+    if (/nook|loft|upstairs|window seat|alcove/.test(a)) return 'libNook';
+    if (/fireplace|fireside|hearth|warm/.test(a) || pose === 'think') return 'libFire';
+    if (/christmas tree|library tree|the big tree|ornaments/.test(a)) return 'libTree';
+    if (pose === 'browse') return 'libShelf';
+    return pose === 'read' ? 'libTable' : 'library';
+  }
   if (base === 'home') {
     if (pose === 'tinker' && reno && !reno.doneAt && reno.stage >= 1 && reno.stage <= 7) return 'renoStand';
     return pose === 'write' || pose === 'read' ? 'homeTable' : pose === 'browse' ? 'homeShelf' : 'home';

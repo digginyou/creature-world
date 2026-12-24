@@ -6,31 +6,32 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261224b';
-import { buildPublicLibrary } from './publicLibrary.js?v=20261224b';
-import { makeRenovation } from './renovation.js?v=20261224b';
-import { makeGrove } from './grove.js?v=20261224b';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224b';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224b';
-import { lookoutGround } from './townLayout.js?v=20261224b';
-import { shopFloorY } from './shopData.js?v=20261224b';
-import { buildShops } from './shops.js?v=20261224b';
-import { buildTown } from './town.js?v=20261224b';
-import { buildChristmas } from './christmas.js?v=20261224b';
-import { isChristmas, christmasBlockers } from './christmasData.js?v=20261224b';
-import { makeSky, winnipegNow } from './sky.js?v=20261224b';
-import { makeCreature } from './creature.js?v=20261224b';
-import { makeBelongings } from './belongings.js?v=20261224b';
-import { makeWalker, SPOTS } from './nav.js?v=20261224b';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224b';
-import { dangerOutside, INDOORS } from './rules.js?v=20261224b';
-import { makeUI } from './ui.js?v=20261224b';
-import { resolveTier, rememberTier } from './quality.js?v=20261224b';
-import { makeControls } from './controls.js?v=20261224b';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js?v=20261224b';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224b';
-import { BUILDINGS } from './interiors.js?v=20261224b';
-import { groundHeight } from './terrain.js?v=20261224b';
+import { buildHouse } from './house.js?v=20261224c';
+import { buildGrandLibrary, buildReadingGarden } from './grandLibrary.js?v=20261224c';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224c';
+import { makeRenovation } from './renovation.js?v=20261224c';
+import { makeGrove } from './grove.js?v=20261224c';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224c';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224c';
+import { lookoutGround } from './townLayout.js?v=20261224c';
+import { shopFloorY } from './shopData.js?v=20261224c';
+import { buildShops } from './shops.js?v=20261224c';
+import { buildTown } from './town.js?v=20261224c';
+import { buildChristmas } from './christmas.js?v=20261224c';
+import { isChristmas, christmasBlockers } from './christmasData.js?v=20261224c';
+import { makeSky, winnipegNow } from './sky.js?v=20261224c';
+import { makeCreature } from './creature.js?v=20261224c';
+import { makeBelongings } from './belongings.js?v=20261224c';
+import { makeWalker, SPOTS } from './nav.js?v=20261224c';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224c';
+import { dangerOutside, INDOORS } from './rules.js?v=20261224c';
+import { makeUI } from './ui.js?v=20261224c';
+import { resolveTier, rememberTier } from './quality.js?v=20261224c';
+import { makeControls } from './controls.js?v=20261224c';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js?v=20261224c';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224c';
+import { BUILDINGS } from './interiors.js?v=20261224c';
+import { groundHeight } from './terrain.js?v=20261224c';
 
 const canvas = document.getElementById('scene');
 const params = new URLSearchParams(location.search);
@@ -80,7 +81,7 @@ const snowables = { seasonal: [], ground: [], paths: [], canopy: [], foliage: []
 const uniforms = { uTime: { value: 0 }, uWind: { value: 0.1 } };
 
 buildHouse(scene, anim, snowables);
-buildPublicLibrary(scene, anim, snowables);
+buildReadingGarden(scene, anim, snowables);
 buildOutdoors(scene, { quality, uniforms, snowables, anim });
 buildShops(scene, snowables, anim);
 buildTown(scene, anim);
@@ -92,8 +93,9 @@ const seasonParam = params.get('season');
 const christmasOn = seasonParam === 'christmas' ? true
   : seasonParam === 'off' ? false : isChristmas(winnipegNow());
 if (christmasOn) buildChristmas(scene, anim);
+buildGrandLibrary(scene, anim, snowables, { christmas: christmasOn });
 blockers = [...BUILDINGS.flatMap((b) => b.blockers), ...TREE_BLOCKERS, ...bridgeBlockers(),
-  ...(christmasOn ? christmasBlockers() : [])];
+  ...(christmasOn ? [...christmasBlockers(), ...grandLibraryBlockers({ christmas: true }).slice(-1)] : [])];
 const sky = makeSky(scene, renderer, snowables, quality);
 const creature = makeCreature();
 scene.add(creature.root);
@@ -188,6 +190,7 @@ function setMode(name) {
 function goView(name, instant = false) {
   if (name === 'follow') { setMode('follow'); return; }
   if (!TELEPORTS[name]) return;
+  visitorGroundY = TELEPORTS[name].y ?? visitorGroundY;
   teleport(visitor, name, blockers, visitorGround(TELEPORTS[name].x, TELEPORTS[name].z));
   if (mode !== 'explore') { mode = 'explore'; ui.setMode(mode); document.body.classList.add('exploring'); }
   if (instant) placeExploreCamera(0);
@@ -221,7 +224,7 @@ function mainSpot() {
 }
 
 const GROUPS = {
-  library: ['library', 'libTable', 'libShelf', 'libFire', 'libWindow'],
+  library: ['library', 'libTable', 'libShelf', 'libFire', 'libTree', 'libNook', 'libNookW', 'libWindow'],
   home: ['home', 'homeTable', 'homeShelf', 'homeWindow', 'renoStand'],
   workbench: ['workbench', 'benchPace'],
   garden: ['garden', 'gardenMid', 'gardenFront'],
@@ -392,7 +395,17 @@ function watchFrame(seconds) {
 
 // the ground under the visitor's feet: terrain, or a bridge deck
 // where the park path crosses the creek
-const visitorGround = (x, z) => Math.max(groundHeight(x, z), deckHeight(x, z) ?? -Infinity, lookoutGround(x, z) ?? -Infinity, shopFloorY(x, z) ?? -Infinity);
+// the grand library has two floors over the same xz (loft galleries
+// over the ground floor), so the visitor's current height decides
+// which surface is theirs; the stair ramp carries them between.
+let visitorGroundY = 0;
+const visitorGround = (x, z) => {
+  const lib = libraryGround(x, z, visitorGroundY);
+  const ground = Math.max(groundHeight(x, z), deckHeight(x, z) ?? -Infinity,
+    lookoutGround(x, z) ?? -Infinity, shopFloorY(x, z) ?? -Infinity, lib ?? -Infinity);
+  visitorGroundY = ground;
+  return ground;
+};
 
 function placeExploreCamera(dt) {
   const ground = visitorGround(visitor.x, visitor.z);

@@ -22,7 +22,8 @@
 // rect grows from 118x54 to 254x108: 4.3x the footprint, ~3.7x the
 // buildings.
 
-import { SHOPS, SHOP_DIM } from './shopData.js?v=20261224b';
+import { SHOPS, SHOP_DIM } from './shopData.js?v=20261224c';
+import { LIBRARY_LOT, onLibraryLot } from './grandLibraryData.js?v=20261224c';
 
 function rng(seed = 1) {
   let s = seed >>> 0;
@@ -270,6 +271,11 @@ export function townLayout() {
   // between any two buildings anywhere in town.
   const kept = [];
   for (const s of specs) {
+    // the grand library's lot (Dec 24) is reserved: the old
+    // Winterpeg Books named place and every generic row give way.
+    // Filtering here, after generation, keeps the seeded stream —
+    // and every other building in the old core — exactly as it was.
+    if (onLibraryLot(s.cx, s.cz, s.w, s.d)) continue;
     const clash = kept.some((k) => Math.abs(s.cx - k.cx) < (s.w + k.w) / 2 + 0.55
       && Math.abs(s.cz - k.cz) < (s.d + k.d) / 2 + 0.55);
     if (!clash) kept.push(s);
@@ -437,6 +443,8 @@ export function townTrees() {
       const dz = Math.max(b.cz - b.d / 2 - z, 0, z - (b.cz + b.d / 2));
       if (Math.hypot(dx, dz) < rad * 0.72) return false;
     }
+    if (x > LIBRARY_LOT.x0 - rad && x < LIBRARY_LOT.x1 + rad
+      && z > LIBRARY_LOT.z0 - rad && z < LIBRARY_LOT.z1 + rad) return false;
     return !spots.some(([sx, sz]) => Math.abs(x - sx) < 3.2 && Math.abs(z - sz) < 2.2);
   };
   const trees = [];
@@ -517,7 +525,7 @@ export const SIGNPOSTS = [
     blades: [
       { text: 'Home & Meadow', dir: [-1, -0.25] },
       { text: 'Main Street', dir: [1, 0] },
-      { text: 'Winterpeg Books', dir: [1, -0.15] },
+      { text: 'Public Library', dir: [1, -0.35] },
       { text: 'Hotel Winterpeg', dir: [1, 0.3] },
     ],
   },

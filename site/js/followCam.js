@@ -22,7 +22,8 @@ export function framingFor({ spot = null, group = null, pose = 'idle', walking =
     return { dist: 2.7, height: 1.55, az: 0.95, lookH: 0.95, name: 'bench-close' };
   }
   if (spot === 'renoStand') return { dist: 3.3, height: 1.75, az: 0.8, lookH: 0.9, name: 'reno-side' };
-  if (pose === 'read' || group === 'library') return { dist: 2.9, height: 1.65, az: -0.65, lookH: 0.95, name: 'over-shoulder' };
+  if (group === 'library') return { dist: 4.3, height: 2.3, az: -0.6, lookH: 1.0, name: 'grand-library' };
+  if (pose === 'read') return { dist: 2.9, height: 1.65, az: -0.65, lookH: 0.95, name: 'over-shoulder' };
   if (/^(hardware|garden|book)(Browse|Counter)$/.test(spot ?? '')) {
     return { dist: 2.6, height: 1.75, az: 0.8, lookH: 0.95, name: 'shop-inside' };
   }

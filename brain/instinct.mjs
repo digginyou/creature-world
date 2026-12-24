@@ -13,8 +13,10 @@ const MOMENTS = {
     ['looking out the window', 'Winnipeg is outside. It has opinions about my ears.', 'The window is a very slow television.'],
   ],
   library: [
-    ['reading', 'This book is older than me. To be fair, so is the soup.', 'Shh. I am getting smarter. It tickles.'],
-    ['stacking books', 'The taller the stack, the smarter the chair.', 'Structural reading. Very advanced.'],
+    ['reading in a loft nook', 'This reading nook fits me exactly. The library planned this. I am the plan.', 'Shh. I am getting smarter. It tickles.'],
+    ['reading by the fireplace', 'The fireplace is on the left and the books are everywhere. Architecture understands me.', 'Warm toes. Full brain. Perfect.'],
+    ['climbing the grand staircase', 'I climb the grand staircase like a small king returning to his books.', 'Upstairs! The nooks await!'],
+    ['browsing the stacks', 'Ten thousand books and I picked the one with the best smell.', 'This book is older than me. To be fair, so is the soup.'],
   ],
   workbench: [
     ['tinkering', 'I have one screw left over. I will name him Gerald.', 'It works! I do not know what it does!'],
@@ -179,7 +181,7 @@ export function instinct({ state, allowed, reason, weather, time = null, rand = 
       if (time && isChristmas(time)) return goTo('town', 'standing under the plaza Christmas tree', 'There is a tree in the plaza wearing a hundred lights and I am not there looking at it. Unacceptable.', 'To the tree!');
       return goTo('town', 'strolling Main Street', 'Winterpeg is out there being interesting without me. Unacceptable. I must go and look at all of it.', 'To town!');
     }
-    if (allowed.includes('library')) return goTo('library', 'reading', 'My brain itches. Only a book can scratch it. A big one, with facts.', 'Books. Now.');
+    if (allowed.includes('library')) return goTo('library', 'reading in a loft nook', 'My brain itches. Only a book can scratch it. The grand library has a nook with my shape in it.', 'Books. Now. Upstairs.');
   }
   if (needs.happiness <= 32) {
     if (allowed.includes('park')) return goTo('park', 'sitting on the bench', 'A bit flat today. The bench and the pond have never once made it worse.', 'Bench time.', 'wistful');

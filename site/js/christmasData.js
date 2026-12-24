@@ -7,8 +7,8 @@
 // and come down after Jan 2. Outside it, nothing here is built and
 // the brain says nothing about it. ?season=christmas forces it on
 // for verification; ?season=off forces it off.
-import { SHOPS, SHOP_DIM, shopLocal } from './shopData.js?v=20261224b';
-import { townLayout, MAIN_Z, ELM_Z, MARKET_Z, MARKET_STALLS, POND } from './townLayout.js?v=20261224b';
+import { SHOPS, SHOP_DIM, shopLocal } from './shopData.js?v=20261224c';
+import { townLayout, MAIN_Z, ELM_Z, MARKET_Z, MARKET_STALLS, POND, CROSS, PARK } from './townLayout.js?v=20261224c';
 
 // {month, day} in Winnipeg time (sky.js winnipegNow, brain time)
 export function isChristmas({ month, day } = {}) {
@@ -49,6 +49,54 @@ export const LIGHT_SPANS = [
   { a: [81, 3.9, 49.5], b: [CHRISTMAS_TREE.x, 7.6, CHRISTMAS_TREE.z], sag: 0.4 },
 ];
 
+// Town-wide lights (Dec 24, later the same day): string lights
+// strung across EVERY street in Winterpeg, so after dark the whole
+// town glows — Main Street end to end, Elm Avenue, Market Street,
+// every cross street, and the Centennial Park paths. Spans hang at
+// 5.4 m (sagging to ~4.6 m: clear of doors, signs, Noodle and the
+// visitor), pole to pole across each carriageway. Each span is
+// tagged with its street so tests can prove no street was missed.
+export const TOWN_LIGHT_SPANS = (() => {
+  const spans = [];
+  const acrossEW = (street, z, half, x0, x1, step) => {
+    for (let x = x0; x <= x1; x += step) {
+      if (CROSS.some((cx) => Math.abs(cx - x) < 5)) continue; // not over intersections
+      spans.push({ street, a: [x, 5.4, z - half], b: [x, 5.4, z + half], sag: 0.8 });
+    }
+  };
+  acrossEW('Main Street', MAIN_Z, 6.7, 14, 252, 11);
+  acrossEW('Elm Avenue', ELM_Z, 5.9, 20, 252, 11);
+  acrossEW('Market Street', MARKET_Z, 6.6, 20, 252, 11);
+  for (const cx of CROSS) {
+    for (const z of [18, 48, 82, 110]) {
+      if (cx === 230 && z === 82) continue; // Centennial Park, no street there
+      spans.push({
+        street: `Cross Street x=${cx}`,
+        a: [cx - 5.9, 5.4, z], b: [cx + 5.9, 5.4, z], sag: 0.75,
+      });
+    }
+  }
+  // park paths: across the green, pond lanterns already ring the ice
+  for (const [x, z] of [[214, 81], [218, 75.5], [228, 75.5], [218, 87], [228, 87], [232, 81]]) {
+    spans.push({ street: 'Centennial Park', a: [x - 3.4, 4.6, z], b: [x + 3.4, 4.6, z], sag: 0.55 });
+  }
+  void PARK;
+  return spans;
+})();
+export const LIGHT_STREETS = [...new Set(TOWN_LIGHT_SPANS.map((s) => s.street))];
+
+// small lit trees in front yards across town (deterministic subset
+// of yard houses, clear of their fences and gates)
+export const YARD_TREES = (() => {
+  const out = [];
+  townLayout().forEach((s, i) => {
+    if (!s.house || !s.yard || i % 4 !== 0) return;
+    const front = s.street != null ? s.street + s.side * (s.front + 1.1) : s.cz + s.face * (s.d / 2 + 1.2);
+    out.push([s.cx + s.w / 2 + 0.9, front]);
+  });
+  return out.slice(0, 26);
+})();
+
 // lamp posts that get a garland bow (same rows town.js plants:
 // Main/Elm/Market strips, every other lamp so it stays tasteful)
 export const BOW_LAMPS = (() => {
@@ -83,6 +131,9 @@ export const WREATHS = (() => {
     // town.js puts a shop door at -w/4 along the front
     out.push({ x: s.cx - s.w / 4, y: 1.45, z: front + s.face * 0.16, face: [0, s.face], r: 0.32, where: sign });
   }
+  // the grand library's doors: a wreath each side of the portico
+  out.push({ x: 19.9, y: 2.1, z: 22.85, face: [0, 1], r: 0.42, where: 'Winterpeg Public Library' });
+  out.push({ x: 24.1, y: 2.1, z: 22.85, face: [0, 1], r: 0.42, where: 'Winterpeg Public Library' });
   // the cottage east wall, beside the doorway (house.js: door at
   // z -3.1..-1.4 on x~0.2, porch posts at x 1.28)
   out.push({ x: 0.34, y: 1.78, z: -3.55, face: [1, 0], r: 0.36, where: 'cottage' });

@@ -1,0 +1,445 @@
+// The grand library (Dec 24): Winterpeg's big public library, moved
+// into town on the old Winterpeg Books lot and built grand — two
+// storeys, loft galleries of reading nooks, a wide central staircase,
+// a big fireplace on the left as you enter, and (in season) a lit
+// Christmas tree in the centre of the hall. Noodle's little personal
+// library inside his cottage is untouched. The old standalone site
+// west of the cottage becomes a reading garden (below).
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose } from './kit.js?v=20261224c';
+import { GRAND, READING_NOOKS, BOOK_RUNS, stairY } from './grandLibraryData.js?v=20261224c';
+
+const R = rng(20261224);
+const r = (a, b) => between(a, b, R);
+const brick = std(0x9a5a44, { map: TEX.clapboard, rough: 0.9, bump: 1.4 });
+const stoneTrim = std(0xd8cbb2, { map: TEX.stone, rough: 0.85, bump: 1.2 });
+const cream = std(0xe6d7b8, { map: TEX.plaster, rough: 0.95, bump: 0.5 });
+const panel = std(0x5f4028, { map: TEX.wood, rough: 0.62, bump: 1.1 });
+const floorWood = std(0xa87e56, { map: TEX.planks, rough: 0.55, bump: 1.1 });
+const velvet = std(0x6e2a32, { map: TEX.weave, rough: 0.92 });
+const forest = std(0x2f5a46, { map: TEX.weave, rough: 0.92 });
+const leather = std(0x7a4a2c, { map: TEX.weave, rough: 0.7 });
+const BOOK_COLOURS = [0x7a3b2a, 0x2f4a3c, 0x4a3b6a, 0x8a6a2a, 0x5a2a2a, 0x35506a, 0x9a7a3a, 0x3a3a3a, 0x6a2f4a, 0x2a5a5a];
+
+function signTexture() {
+  return canvasTexture(1024, 160, (g, w, h) => {
+    g.fillStyle = '#241708'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#c9a15a'; g.lineWidth = 8; g.strokeRect(14, 14, w - 28, h - 28);
+    g.fillStyle = '#f0dcb0'; g.font = 'bold 74px Georgia, serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('WINTERPEG PUBLIC LIBRARY', w / 2, h / 2 + 3);
+  });
+}
+
+// one shelf run: case + instanced spines collected into `books`
+function shelfRun(g, books, cx, cz, len, levels, baseY, alongX = true) {
+  const h = 0.62 * levels + 0.25;
+  if (alongX) {
+    box(g, len, h, 0.42, panel, [cx, baseY + h / 2, cz]);
+    box(g, len + 0.16, 0.12, 0.52, MAT.darkWood, [cx, baseY + h + 0.06, cz]);
+  } else {
+    box(g, 0.42, h, len, panel, [cx, baseY + h / 2, cz]);
+    box(g, 0.52, 0.12, len + 0.16, MAT.darkWood, [cx, baseY + h + 0.06, cz]);
+  }
+  for (let lv = 0; lv < levels; lv += 1) {
+    const y = baseY + 0.18 + lv * 0.62;
+    let u = -len / 2 + 0.12;
+    while (u < len / 2 - 0.18) {
+      const t = r(0.028, 0.055); const bh = r(0.24, 0.42);
+      const lean = R() < 0.06 ? 0.16 : 0;
+      const c = choose(BOOK_COLOURS, R);
+      if (alongX) books.push({ p: [cx + u + t / 2, y + bh / 2, cz + 0.1], s: [t, bh, r(0.18, 0.26)], r: [0, 0, lean], c });
+      else books.push({ p: [cx + 0.1, y + bh / 2, cz + u + t / 2], s: [r(0.18, 0.26), bh, t], r: [lean, 0, 0], c });
+      u += t + r(0.002, 0.01);
+    }
+  }
+}
+
+function armchair(g, x, y, z, ry, mat = velvet) {
+  const c = group(g, [x, y, z], ry);
+  rbox(c, 0.86, 0.34, 0.8, mat, [0, 0.32, 0], [0, 0, 0], 0.08);
+  rbox(c, 0.86, 0.95, 0.24, mat, [0, 0.82, -0.32], [-0.1, 0, 0], 0.08);
+  rbox(c, 0.2, 0.55, 0.78, mat, [-0.42, 0.58, 0], [0, 0, 0], 0.07);
+  rbox(c, 0.2, 0.55, 0.78, mat, [0.42, 0.58, 0], [0, 0, 0], 0.07);
+  rbox(c, 0.62, 0.14, 0.58, leather, [0, 0.52, 0.04], [0, 0, 0], 0.05);
+  return c;
+}
+
+function tableLamp(g, anim, x, y, z) {
+  cyl(g, 0.05, 0.09, 0.42, MAT.brass, [x, y + 0.21, z], [0, 0, 0], 10);
+  const shade = cyl(g, 0.16, 0.22, 0.24,
+    std(0x2f6a4a, { rough: 0.5, emissive: 0xffc070, emissiveIntensity: 0.55 }),
+    [x, y + 0.52, z], [0, 0, 0], 14);
+  anim.panes.push(shade.material);
+  glow(g, 0.85, [x, y + 0.5, z], 0xffc070, 0.32);
+}
+
+function tallWindow(g, anim, x, z, ry, w = 1.7, h = 4.6, y = 3.4) {
+  const win = group(g, [x, y, z], ry);
+  const pane = new THREE.MeshStandardMaterial({
+    color: 0x54666e, emissive: 0xffc070, emissiveIntensity: 0.22,
+    roughness: 0.12, metalness: 0.25, transparent: true, opacity: 0.6,
+    side: THREE.DoubleSide, depthWrite: false,
+  });
+  anim.panes.push(pane);
+  add(win, new THREE.PlaneGeometry(w, h), pane, [0, 0, 0], [0, 0, 0], false);
+  for (const sx of [-1, 1]) rbox(win, 0.16, h + 0.2, 0.3, stoneTrim, [sx * (w / 2 + 0.05), 0, 0], [0, 0, 0], 0.03);
+  rbox(win, w + 0.3, 0.2, 0.34, stoneTrim, [0, h / 2 + 0.08, 0], [0, 0, 0], 0.03);
+  rbox(win, w + 0.3, 0.16, 0.4, stoneTrim, [0, -h / 2 - 0.05, 0], [0, 0, 0], 0.03);
+  for (const f of [-0.25, 0, 0.25]) rbox(win, 0.07, h, 0.1, MAT.darkWood, [w * f, 0, 0], [0, 0, 0], 0.01);
+  for (const f of [-0.33, 0, 0.33]) rbox(win, w, 0.07, 0.1, MAT.darkWood, [0, h * f, 0], [0, 0, 0], 0.01);
+  // arched top light
+  const arch = add(win, new THREE.CircleGeometry(w / 2, 18, 0, Math.PI), pane, [0, h / 2, 0], [0, 0, 0], false);
+  arch.castShadow = false;
+}
+
+export function buildGrandLibrary(scene, anim, snowables, { christmas = false } = {}) {
+  const { x0, x1, z0, z1, cx, wallH: H, floorY: F, loftY: L } = GRAND;
+  const g = group(scene, [0, 0, 0]);
+  const books = [];
+  const W = x1 - x0; const D = z1 - z0;
+
+  // --- shell: brick walls, stone trim, plaster inside ---
+  box(g, W + 0.4, H, 0.4, brick, [cx, H / 2, z0]); // north
+  box(g, 0.4, H, D, brick, [x0, H / 2, (z0 + z1) / 2]); // west
+  box(g, 0.4, H, D, brick, [x1, H / 2, (z0 + z1) / 2]); // east
+  box(g, GRAND.door.x0 - x0 + 0.2, H, 0.4, brick, [(x0 + GRAND.door.x0) / 2 - 0.1, H / 2, z1]);
+  box(g, x1 - GRAND.door.x1 + 0.2, H, 0.4, brick, [(GRAND.door.x1 + x1) / 2 + 0.1, H / 2, z1]);
+  box(g, GRAND.door.x1 - GRAND.door.x0, H - 3.4, 0.4, brick, [cx, (H + 3.4) / 2, z1]);
+  // inner plaster skins + dark wainscot
+  box(g, W, H, 0.08, cream, [cx, H / 2, z0 + 0.24]);
+  box(g, 0.08, H, D, cream, [x0 + 0.24, H / 2, (z0 + z1) / 2]);
+  box(g, 0.08, H, D, cream, [x1 - 0.24, H / 2, (z0 + z1) / 2]);
+  box(g, W, 1.15, 0.1, panel, [cx, 0.58, z0 + 0.3]);
+  // stone footing, cornice, floor
+  box(g, W + 0.9, 0.55, D + 0.9, MAT.stone, [cx, 0.16, (z0 + z1) / 2]);
+  box(g, W + 0.7, 0.4, D + 0.7, stoneTrim, [cx, H + 0.1, (z0 + z1) / 2]);
+  box(g, W, 0.24, D, floorWood, [cx, F - 0.12, (z0 + z1) / 2]);
+  // roof: two great slopes, snow registered like every town roof
+  const roofLen = Math.hypot(D / 2 + 0.7, GRAND.ridgeH - H);
+  const roofAng = Math.atan2(GRAND.ridgeH - H, D / 2 + 0.7);
+  for (const s of [-1, 1]) {
+    const roof = box(g, W + 1.4, 0.18, roofLen, MAT.shingles,
+      [cx, (H + GRAND.ridgeH) / 2 + 0.25, (z0 + z1) / 2 + s * (D / 4 + 0.3)], [s * roofAng, 0, 0]);
+    snowables.roofs.push({ pos: roof.position.clone().add(new THREE.Vector3(0, 0.14, 0)), rot: roof.rotation.clone(), size: [W + 1.2, roofLen] });
+  }
+  box(g, W + 1.5, 0.3, 0.5, stoneTrim, [cx, GRAND.ridgeH + 0.32, (z0 + z1) / 2]);
+  // gable triangles (east/west) as rotated boxes clipped by eye
+  for (const gx of [x0, x1]) box(g, 0.4, GRAND.ridgeH - H, D * 0.62, brick, [gx, (H + GRAND.ridgeH) / 2, (z0 + z1) / 2]);
+
+  // --- portico + grand doors + sign ---
+  for (const px of [19.2, 20.6, 23.4, 24.8]) {
+    cyl(g, 0.3, 0.36, 5.6, stoneTrim, [px, 2.8, z1 + 1.5], [0, 0, 0], 14);
+    box(g, 0.95, 0.35, 0.95, stoneTrim, [px, 5.75, z1 + 1.5]);
+    box(g, 0.95, 0.4, 0.95, stoneTrim, [px, 0.2, z1 + 1.5]);
+  }
+  box(g, 8.6, 0.5, 2.6, stoneTrim, [cx, 6.15, z1 + 1.2]);
+  const ped = box(g, 8.6, 0.35, 2.8, MAT.shingles, [cx, 6.85, z1 + 1.2], [0.32, 0, 0]);
+  snowables.roofs.push({ pos: ped.position.clone().add(new THREE.Vector3(0, 0.12, 0)), rot: ped.rotation.clone(), size: [8.4, 2.8] });
+  box(g, 7.6, 1.1, 0.24, panel, [cx, 7.35, z1 + 0.32]);
+  const sign = add(g, new THREE.PlaneGeometry(7.3, 1.02),
+    new THREE.MeshStandardMaterial({ map: signTexture(), roughness: 0.6 }), [cx, 7.35, z1 + 0.46], [0, 0, 0], false);
+  sign.castShadow = false;
+  // double doors, one leaf ajar, brass handles, warm light inside
+  for (const s of [-1, 1]) {
+    const leaf = group(g, [cx + s * 1.3, 0, z1], s < 0 ? 0.5 : 0);
+    rbox(leaf, 1.28, 3.38, 0.12, panel, [-s * 0.64, 1.69, 0], [0, 0, 0], 0.02);
+    rbox(leaf, 0.86, 1.5, 0.05, MAT.darkWood, [-s * 0.64, 2.35, 0.07], [0, 0, 0], 0.01);
+    ball(leaf, 0.07, MAT.brass, [-s * 0.14, 1.55, 0.14]);
+  }
+  box(g, 4.6, 0.22, 2.2, MAT.stone, [cx, 0.11, z1 + 1.0]); // threshold steps
+  box(g, 5.6, 0.12, 3.0, MAT.stone, [cx, 0.05, z1 + 1.4]);
+
+  // --- tall windows: front, sides, back ---
+  for (const wx of [11, 15.5, 28.5, 33]) tallWindow(g, anim, wx, z1 + 0.22, 0);
+  for (const wx of [11, 15.5, 22, 28.5, 33]) tallWindow(g, anim, wx, z0 - 0.22, Math.PI);
+  for (const wz of [9.5, 14, 18.5]) {
+    tallWindow(g, anim, x0 - 0.22, wz, -Math.PI / 2);
+    tallWindow(g, anim, x1 + 0.22, wz, Math.PI / 2);
+  }
+
+  // --- loft galleries + railings + balusters ---
+  for (const rect of [{ x0, x1, z0, z1: 8.2 }, { x0, x1: 10.7, z0: 8.2, z1: 20.2 }, { x0: 33.3, x1, z0: 8.2, z1: 20.2 }]) {
+    box(g, rect.x1 - rect.x0, 0.28, rect.z1 - rect.z0, floorWood,
+      [(rect.x0 + rect.x1) / 2, L - 0.14, (rect.z0 + rect.z1) / 2]);
+    box(g, rect.x1 - rect.x0, 0.16, rect.z1 - rect.z0, panel,
+      [(rect.x0 + rect.x1) / 2, L - 0.36, (rect.z0 + rect.z1) / 2]);
+  }
+  const rail = (rx0, rx1, rz0, rz1) => {
+    const alongX = (rx1 - rx0) > (rz1 - rz0);
+    const len = alongX ? rx1 - rx0 : rz1 - rz0;
+    const mx = (rx0 + rx1) / 2; const mz = (rz0 + rz1) / 2;
+    if (alongX) rbox(g, len, 0.1, 0.16, MAT.darkWood, [mx, L + 1.02, mz], [0, 0, 0], 0.03);
+    else rbox(g, 0.16, 0.1, len, MAT.darkWood, [mx, L + 1.02, mz], [0, 0, 0], 0.03);
+    const balusters = [];
+    for (let u = 0.3; u < len - 0.2; u += 0.42) {
+      balusters.push({ p: alongX ? [rx0 + u, L + 0.5, mz] : [mx, L + 0.5, rz0 + u], s: [0.07, 1.0, 0.07] });
+    }
+    instances(g, new THREE.BoxGeometry(1, 1, 1), panel, balusters);
+  };
+  rail(10.7, 19.0, 8.05, 8.35); rail(25.0, 33.3, 8.05, 8.35);
+  rail(10.55, 10.85, 8.2, 20.2); rail(33.15, 33.45, 8.2, 20.2);
+  // gallery support columns
+  for (const [px, pz] of [[10.7, 8.2], [33.3, 8.2], [10.7, 14], [33.3, 14], [10.7, 20.2], [33.3, 20.2], [15, 8.2], [29, 8.2]]) {
+    cyl(g, 0.17, 0.2, L - F, panel, [px, (L + F) / 2, pz], [0, 0, 0], 12);
+    box(g, 0.55, 0.22, 0.55, MAT.darkWood, [px, L - 0.45, pz]);
+  }
+
+  // --- the grand staircase: wide, carpeted, balustraded ---
+  const { stair } = GRAND;
+  const steps = 18;
+  for (let i = 0; i < steps; i += 1) {
+    const z = stair.zBottom - ((i + 0.5) * (stair.zBottom - stair.zTop)) / steps;
+    const y = stairY(z);
+    box(g, stair.x1 - stair.x0, 0.16, (stair.zBottom - stair.zTop) / steps + 0.06,
+      floorWood, [cx, y - 0.08, z]);
+    box(g, 3.4, 0.05, (stair.zBottom - stair.zTop) / steps + 0.02,
+      velvet, [cx, y + 0.015, z]);
+  }
+  // solid stringers + handrails following the slope
+  const slope = Math.atan2(L - F, stair.zBottom - stair.zTop);
+  const railLen = Math.hypot(stair.zBottom - stair.zTop, L - F) + 0.8;
+  for (const sx of [stair.x0 + 0.12, stair.x1 - 0.12]) {
+    box(g, 0.24, 0.9, railLen, panel, [sx, (F + L) / 2 - 0.1, (stair.zTop + stair.zBottom) / 2], [-slope, 0, 0]);
+    rbox(g, 0.2, 0.12, railLen, MAT.darkWood, [sx, (F + L) / 2 + 0.95, (stair.zTop + stair.zBottom) / 2], [-slope, 0, 0], 0.04);
+    ball(g, 0.17, MAT.darkWood, [sx, F + 1.12, stair.zBottom + 0.15]);
+    cyl(g, 0.11, 0.14, 1.1, panel, [sx, F + 0.55, stair.zBottom + 0.15], [0, 0, 0], 10);
+    ball(g, 0.17, MAT.darkWood, [sx, L + 1.12, stair.zTop - 0.15]);
+    cyl(g, 0.11, 0.14, 1.1, panel, [sx, L + 0.55, stair.zTop - 0.15], [0, 0, 0], 10);
+  }
+
+  // --- shelves everywhere (BOOK_RUNS) ---
+  const runAt = {
+    'north-ground-west': [13.65, 6.0, F, true], 'north-ground-east': [30.35, 6.0, F, true],
+    'west-ground': [8.0, 14.1, F, false], 'east-ground': [36.0, 14.1, F, false],
+    'front-west': [13.1, 22.0, F, true], 'front-east': [30.9, 22.0, F, true],
+    'stacks-a': [11.5, 13.6, F, false], 'stacks-b': [32.5, 13.6, F, false],
+    'north-loft-west': [13.15, 6.0, L, true], 'north-loft-east': [30.85, 6.0, L, true],
+    'west-loft': [8.0, 14.4, L, false], 'east-loft': [36.0, 14.4, L, false],
+  };
+  for (const run of BOOK_RUNS) {
+    const [sx, sz, sy, alongX] = runAt[run.id];
+    shelfRun(g, books, sx, sz, run.len, run.levels, sy, alongX);
+  }
+  const bookMesh = instances(g, new THREE.BoxGeometry(1, 1, 1),
+    std(0xffffff, { rough: 0.85 }), books, { shadow: false });
+
+  // --- reading tables with green lamps + chairs ---
+  for (const [tx, tz] of [[15.5, 13.6], [28.5, 13.6], [15.5, 17.1], [28.5, 17.1]]) {
+    rbox(g, 4.6, 0.14, 1.4, MAT.darkWood, [tx, F + 0.78, tz], [0, 0, 0], 0.03);
+    for (const dx of [-2.05, 2.05]) for (const dz of [-0.55, 0.55]) {
+      box(g, 0.14, 0.78, 0.14, panel, [tx + dx, F + 0.39, tz + dz]);
+    }
+    for (const dx of [-1.4, 0, 1.4]) {
+      tableLamp(g, anim, tx + dx, F + 0.85, tz);
+      armchair(g, tx + dx, F, tz - 1.25, 0, forest);
+      armchair(g, tx + dx, F, tz + 1.25, Math.PI, forest);
+      // an open book left on the table
+      box(g, 0.42, 0.035, 0.3, MAT.paper, [tx + dx + 0.3, F + 0.88, tz + 0.25], [0, r(-0.4, 0.4), 0]);
+    }
+  }
+  // librarian desk + card catalogue by the doors
+  rbox(g, 3.8, 1.05, 1.2, panel, [27.5, F + 0.53, 20.2], [0, 0, 0], 0.03);
+  rbox(g, 4.0, 0.1, 1.4, MAT.darkWood, [27.5, F + 1.1, 20.2], [0, 0, 0], 0.02);
+  tableLamp(g, anim, 26.2, F + 1.15, 20.2);
+  box(g, 0.5, 0.3, 0.36, leather, [28.6, F + 1.3, 20.2]);
+  rbox(g, 3.2, 1.45, 0.8, panel, [15.8, F + 0.73, 21.0], [0, 0, 0], 0.03);
+  const drawers = [];
+  for (let i = 0; i < 8; i += 1) for (let j = 0; j < 4; j += 1) {
+    drawers.push({ p: [14.55 + i * 0.36, F + 0.32 + j * 0.34, 20.58], s: [0.3, 0.27, 0.04], c: 0x8a6a44 });
+  }
+  instances(g, new THREE.BoxGeometry(1, 1, 1), std(0xffffff, { rough: 0.7 }), drawers, { shadow: false });
+
+  // --- fireplace, left (west) as you enter ---
+  const fp = group(g, [0, 0, 0]);
+  box(fp, 1.6, 4.6, 5.2, MAT.stone, [x0 + 0.8, 2.3, GRAND.fireplace.z]);
+  box(fp, 0.5, 7.6, 2.2, MAT.stone, [x0 + 0.45, 4.6, GRAND.fireplace.z]); // chimney breast
+  box(fp, 0.9, 1.7, 2.4, std(0x1a120c, { rough: 1 }), [x0 + 1.25, 0.95, GRAND.fireplace.z]); // firebox
+  rbox(fp, 0.55, 0.22, 5.6, MAT.darkWood, [x0 + 1.55, 2.15, GRAND.fireplace.z], [0, 0, 0], 0.03); // mantel
+  box(fp, 2.2, 0.18, 4.2, MAT.stone, [x0 + 1.1, 0.09, GRAND.fireplace.z]); // hearth
+  for (let i = 0; i < 5; i += 1) {
+    cyl(fp, 0.09, 0.1, 1.1, MAT.bark, [x0 + 1.35, 0.32 + (i % 2) * 0.16, GRAND.fireplace.z - 0.5 + i * 0.24],
+      [Math.PI / 2.3, 0, r(-0.3, 0.3)], 8);
+  }
+  const flame = ball(fp, 0.42, new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 2.4, 0.7) }),
+    [x0 + 1.4, 0.85, GRAND.fireplace.z], [0.8, 1.9, 1.6], 14);
+  flame.castShadow = false;
+  glow(fp, 2.6, [x0 + 1.8, 1.0, GRAND.fireplace.z], 0xff9040, 0.5);
+  const fireLight = new THREE.PointLight(0xff9040, 26, 15, 1.7);
+  fireLight.position.set(x0 + 2.4, 1.4, GRAND.fireplace.z);
+  fp.add(fireLight);
+  anim.flames.push({ light: fireLight, flame });
+  // mantel dressing: clock, candlesticks, framed picture above
+  rbox(fp, 0.16, 0.55, 0.7, MAT.darkWood, [x0 + 1.55, 2.55, GRAND.fireplace.z], [0, 0, 0], 0.03);
+  cyl(fp, 0.2, 0.2, 0.05, MAT.bone, [x0 + 1.65, 2.62, GRAND.fireplace.z], [0, 0, Math.PI / 2], 18);
+  for (const dz of [-2.2, 2.2]) {
+    cyl(fp, 0.05, 0.09, 0.4, MAT.brass, [x0 + 1.55, 2.46, GRAND.fireplace.z + dz], [0, 0, 0], 10);
+    glow(fp, 0.55, [x0 + 1.55, 2.78, GRAND.fireplace.z + dz], 0xffc070, 0.45);
+  }
+  box(fp, 0.1, 1.7, 2.6, MAT.brass, [x0 + 0.78, 3.6, GRAND.fireplace.z]);
+  box(fp, 0.06, 1.5, 2.4, std(0x35506a, { map: TEX.plaster, rough: 0.9 }), [x0 + 0.85, 3.6, GRAND.fireplace.z]);
+  // fireside rug + armchairs + wood stack
+  cyl(g, 2.3, 2.3, 0.045, velvet, [11.6, F + 0.03, GRAND.fireplace.z], [0, 0, 0], 26);
+  armchair(g, 11.8, F, GRAND.fireplace.z - 1.7, -Math.PI / 2 + 0.4);
+  armchair(g, 11.8, F, GRAND.fireplace.z + 1.7, -Math.PI / 2 - 0.4);
+  armchair(g, 12.6, F, GRAND.fireplace.z, -Math.PI / 2, leather);
+  for (let i = 0; i < 8; i += 1) {
+    cyl(g, 0.09, 0.1, 0.95, MAT.bark, [x0 + 1.5, 0.28 + Math.floor(i / 4) * 0.2, 18.6 + (i % 4) * 0.22],
+      [Math.PI / 2, 0, 0], 8);
+  }
+
+  // --- reading nooks upstairs: alcoves between shelf dividers,
+  // each with armchair or window seat, lamp, side table ---
+  for (const nook of READING_NOOKS) {
+    const north = nook.z < 8.2;
+    const ry = north ? 0 : (nook.x < cx ? Math.PI / 2 : -Math.PI / 2);
+    const n = group(g, [nook.x, L, nook.z], ry);
+    // alcove cheeks: shelf dividers either side, architrave above;
+    // divider spines are one instanced mesh per nook
+    const dividerBooks = [];
+    for (const s of [-1, 1]) {
+      box(n, 0.34, 2.5, 1.5, panel, [s * 1.35, 1.25, -0.45]);
+      for (let lv = 0; lv < 4; lv += 1) {
+        let u = -0.62;
+        while (u < 0.55) {
+          const t = r(0.03, 0.055); const bh = r(0.24, 0.4);
+          dividerBooks.push({
+            p: [s * 1.35, 0.35 + lv * 0.55 + bh / 2, -0.45 + u],
+            s: [0.2, bh, t], c: choose(BOOK_COLOURS, R),
+          });
+          u += t + 0.012;
+        }
+      }
+    }
+    instances(n, new THREE.BoxGeometry(1, 1, 1), std(0xffffff, { rough: 0.85 }), dividerBooks, { shadow: false });
+    rbox(n, 3.1, 0.24, 1.6, MAT.darkWood, [0, 2.62, -0.45], [0, 0, 0], 0.03);
+    if (nook.kind === 'window') {
+      // window seat with cushions under the tall window
+      rbox(n, 2.2, 0.5, 0.85, panel, [0, 0.25, -0.75], [0, 0, 0], 0.04);
+      rbox(n, 2.05, 0.18, 0.75, forest, [0, 0.58, -0.75], [0, 0, 0], 0.06);
+      rbox(n, 0.5, 0.5, 0.16, velvet, [-0.7, 0.85, -1.0], [-0.25, 0.2, 0], 0.07);
+      rbox(n, 0.5, 0.5, 0.16, leather, [0.7, 0.85, -1.0], [-0.25, -0.2, 0], 0.07);
+    } else {
+      armchair(n, 0, 0, -0.55, 0, R() < 0.5 ? velvet : leather);
+    }
+    // side table + lamp + a book waiting
+    cyl(n, 0.34, 0.3, 0.06, MAT.darkWood, [0.95, 0.62, -0.5], [0, 0, 0], 14);
+    cyl(n, 0.05, 0.07, 0.6, panel, [0.95, 0.31, -0.5], [0, 0, 0], 10);
+    tableLamp(n, anim, 0.95, 0.65, -0.5);
+    box(n, 0.34, 0.05, 0.26, std(choose(BOOK_COLOURS, R), { rough: 0.8 }), [0.82, 0.68, -0.28], [0, 0.4, 0]);
+    cyl(n, 0.95, 0.95, 0.04, velvet, [0, 0.03, -0.2], [0, 0, 0], 20); // nook rug
+  }
+
+  // --- warm hall lights (few real lights, many glows) ---
+  for (const [lx, lz, base] of [[15.5, 14, 30], [28.5, 14, 30], [cx, 19, 22]]) {
+    const light = new THREE.PointLight(0xffc98a, base, 26, 1.6);
+    light.position.set(lx, 6.4, lz);
+    g.add(light);
+    anim.lamps.push({ light, base });
+    cyl(g, 0.03, 0.03, 1.6, MAT.iron, [lx, 7.6, lz], [0, 0, 0], 6);
+    ball(g, 0.34, std(0xf3e3bd, { emissive: 0xffc070, emissiveIntensity: 0.8, rough: 0.4 }), [lx, 6.6, lz]);
+    glow(g, 2.2, [lx, 6.6, lz], 0xffc070, 0.35);
+  }
+
+  // --- centre Christmas tree, in season ---
+  let treeStats = null;
+  if (christmas) {
+    const t = GRAND.tree;
+    const tree = group(g, [t.x, F, t.z]);
+    cyl(tree, 0.16, 0.24, 0.9, MAT.bark, [0, 0.45, 0], [0, 0, 0], 10);
+    cyl(tree, 1.5, 1.65, 0.22, velvet, [0, 0.11, 0], [0, 0, 0], 22);
+    const greens = [0x2f5a3c, 0x35684a, 0x2a4f36];
+    const tiers = 6;
+    for (let i = 0; i < tiers; i += 1) {
+      const fr = i / tiers;
+      const rad = 1.85 * (1 - fr * 0.78);
+      const y = 1.15 + i * 0.82;
+      add(tree, new THREE.ConeGeometry(rad, 1.5, 18),
+        std(greens[i % 3], { map: TEX.weave, rough: 0.95 }), [0, y, 0]);
+      add(tree, new THREE.ConeGeometry(rad * 0.82, 0.5, 18),
+        std(0xe8eef2, { rough: 0.9 }), [0, y + 0.42, 0]); // snow dusting
+    }
+    const ornaments = [];
+    const bulbs = [];
+    for (let i = 0; i < 170; i += 1) {
+      const fr = R();
+      const y = 1.0 + fr * 4.7;
+      const rad = 1.85 * (1 - (fr * 0.82)) * 0.96;
+      const a = R() * Math.PI * 2;
+      const item = { p: [Math.cos(a) * rad, y, Math.sin(a) * rad], s: r(0.07, 0.12) };
+      if (i % 2) bulbs.push({ ...item, c: choose([0xffc070, 0xff8a6a, 0xffe9a8], R) });
+      else ornaments.push({ ...item, c: choose([0xb83a3a, 0xc9a15a, 0x35506a, 0xe8e2cc], R) });
+    }
+    instances(tree, new THREE.SphereGeometry(0.5, 10, 8),
+      std(0xffffff, { rough: 0.35, metal: 0.4 }), ornaments, { shadow: false });
+    const bulbMesh = instances(tree, new THREE.SphereGeometry(0.5, 8, 6),
+      std(0x000000, { emissive: 0xffffff, emissiveIntensity: 0.9, rough: 0.4 }), bulbs, { shadow: false });
+    anim.panes.push(bulbMesh.material);
+    // gold star
+    const star = ball(tree, 0.3, std(0xc9a15a, { emissive: 0xffc070, emissiveIntensity: 0.9, metal: 0.7, rough: 0.3 }),
+      [0, t.height + 0.25, 0], [1, 1.35, 0.35], 10);
+    star.castShadow = false;
+    glow(tree, 1.7, [0, t.height + 0.25, 0], 0xffd9a0, 0.55);
+    const treeLight = new THREE.PointLight(0xffc98a, 20, 17, 1.6);
+    treeLight.position.set(0, 3.4, 0);
+    tree.add(treeLight);
+    anim.lamps.push({ light: treeLight, base: 20 });
+    // parcels + reading chairs around the tree
+    for (let i = 0; i < 9; i += 1) {
+      const a = (i / 9) * Math.PI * 2 + r(-0.2, 0.2);
+      const px = Math.cos(a) * r(1.7, 2.1); const pz = Math.sin(a) * r(1.7, 2.1);
+      rbox(tree, r(0.4, 0.65), r(0.3, 0.5), r(0.4, 0.6),
+        std(choose([0x8e2f24, 0x2f5a46, 0x35506a, 0xc9a15a], R), { rough: 0.7 }),
+        [px, 0.22, pz], [0, r(0, 3), 0], 0.02);
+    }
+    for (const a of [0.6, 2.4, 4.2]) {
+      armchair(g, t.x + Math.cos(a) * 3.1, F, t.z + Math.sin(a) * 3.1, -a + Math.PI / 2, leather);
+    }
+    treeStats = { ornaments: ornaments.length, bulbs: bulbs.length };
+  }
+
+  let meshes = 0;
+  g.traverse((o) => { if (o.isMesh) meshes += 1; });
+  return { group: g, books: books.length, meshes, tree: treeStats, bookMesh };
+}
+
+// The old standalone library site west of the cottage, now a reading
+// garden: foundation outline, raised beds, benches, a little sign.
+// His personal library is inside the cottage; the town has the big one.
+export function buildReadingGarden(scene, anim, snowables) {
+  const g = group(scene, [0, 0, 0]);
+  const cx = -30.7; const cz = -4;
+  box(g, 11.4, 0.14, 9.0, MAT.stone, [cx, 0.05, cz]); // old foundation slab
+  box(g, 10.6, 0.1, 8.15, std(0x6a7a52, { map: TEX.plaster, rough: 1 }), [cx, 0.14, cz]);
+  for (const [bx, bz] of [[-34.5, -6.5], [-27, -6.5], [-34.5, -1.5], [-27, -1.5]]) {
+    rbox(g, 3.4, 0.5, 1.5, MAT.darkWood, [bx, 0.38, bz], [0, 0, 0], 0.03);
+    box(g, 3.1, 0.16, 1.2, MAT.soil, [bx, 0.66, bz]);
+    for (let i = 0; i < 7; i += 1) {
+      ball(g, r(0.16, 0.26), std(choose([0x4a7a4a, 0x5a8a52, 0x3c6a44], R), { map: TEX.weave, rough: 0.95 }),
+        [bx - 1.3 + i * 0.44, 0.85, bz + r(-0.3, 0.3)], [1, 0.75, 1], 10);
+    }
+    const cap = box(g, 3.5, 0.09, 1.6, std(0xe8eef2, { rough: 0.9 }), [bx, 0.78, bz]);
+    snowables.caps.push(cap);
+  }
+  for (const [bx, bz, ry] of [[cx, -7.2, 0], [cx, -0.8, Math.PI]]) {
+    const bench = group(g, [bx, 0, bz], ry);
+    rbox(bench, 2.2, 0.12, 0.55, MAT.darkWood, [0, 0.48, 0], [0, 0, 0], 0.03);
+    rbox(bench, 2.2, 0.5, 0.1, MAT.darkWood, [0, 0.85, -0.28], [-0.15, 0, 0], 0.03);
+    for (const s of [-0.9, 0.9]) box(bench, 0.12, 0.48, 0.5, MAT.iron, [s, 0.24, 0]);
+    const cap = box(bench, 2.25, 0.07, 0.6, std(0xe8eef2, { rough: 0.9 }), [0, 0.57, 0]);
+    snowables.caps.push(cap);
+  }
+  // little sign where the library door stood
+  const signG = group(g, [-29, 0, 1.6], 0.2);
+  cyl(signG, 0.06, 0.08, 1.5, MAT.darkWood, [0, 0.75, 0], [0, 0, 0], 8);
+  rbox(signG, 1.9, 0.5, 0.08, panel, [0, 1.45, 0], [0, 0, 0], 0.02);
+  const tex = canvasTexture(512, 140, (c, w, h) => {
+    c.fillStyle = '#2b1d12'; c.fillRect(0, 0, w, h);
+    c.strokeStyle = '#c9a15a'; c.lineWidth = 6; c.strokeRect(10, 10, w - 20, h - 20);
+    c.fillStyle = '#e8d6ae'; c.font = 'bold 52px Georgia, serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('READING GARDEN', w / 2, h / 2 + 2);
+  });
+  add(signG, new THREE.PlaneGeometry(1.82, 0.44),
+    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6 }), [0, 1.45, 0.05], [0, 0, 0], false);
+  return { group: g };
+}

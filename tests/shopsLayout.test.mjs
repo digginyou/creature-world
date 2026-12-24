@@ -27,9 +27,9 @@ test('the shops are reached by the trail, the clearing garden and the road', () 
     }
     assert.equal(r.at(-1), node);
   }
-  const fromLibrary = route('libChair', 'inkIn');
-  assert.ok(fromLibrary.includes('trailX') && fromLibrary.includes('plaza'),
-    `library route joins the trail (${fromLibrary.join(' → ')})`);
+  const fromLibrary = route('libLoftN', 'inkIn');
+  assert.ok(fromLibrary.includes('libStairTop') && fromLibrary.includes('libDoorOut'),
+    `library route comes down the grand stair and out the doors (${fromLibrary.join(' → ')})`);
 });
 
 test('every spot sits on a real node and every node is reachable', () => {

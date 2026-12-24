@@ -6,7 +6,7 @@
 // rotation order 'YXZ' and rotation.y = yaw. Forward is
 // (-sin yaw, -cos yaw) in xz. Pitch positive looks up.
 
-import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224b';
+import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224c';
 
 export const EYE = 1.7;
 export const BODY_R = 0.35;
@@ -106,7 +106,9 @@ export const TELEPORTS = {
   home: { x: 2.7, z: -2.2, face: [-2, -3.5] }, // the porch, facing the cottage door
   workbench: { x: -1.15, z: -2.7, face: [-2.55, -6.0] },
   shelves: { x: -6.7, z: -2.6, face: [-6.7, -7.5] },
-  library: { x: -30.7, z: 2.8, face: [-30.7, -4] },
+  library: { x: 22, z: 26.2, face: [22, 14] }, // grand library front, Main Street
+  libraryInside: { x: 22, z: 20.6, face: [22, 14.5], y: 0.22 }, // just inside the doors: tree centre, fireplace left
+  libraryLoft: { x: 22, z: 7.4, face: [22, 14.5], y: 3.82 }, // north loft gallery over the hall
   garden: { x: 2.9, z: 0.4, face: [6.5, -3.5] },
   park: { x: 14.4, z: 1.8, face: [16.6, -2.2] },
   shops: { x: 194, z: 25.6, face: [194, 19.6] }, // Timber & Tack front, east Main Street
@@ -144,7 +146,7 @@ export function teleport(v, name, blockers = [], groundY = 0) {
 // which mood/lighting zone the visitor stands in
 export function zoneAt(x, z) {
   if (x > -14.4 && x < 0.4 && z > -8.4 && z < 0.4) return 'home';
-  if (x > -36.4 && x < -25 && z > -8.4 && z < 0.4) return 'library';
+  if (x > 7.5 && x < 36.5 && z > 5.5 && z < 22.5) return 'library';
   if (SHOP_IDS.some((id) => inShopInterior(id, x, z))) return 'shops';
   if (x > 6 && x < 268 && z > 8 && z < 126) return 'town';
   if (x > 8.5 && z > -16 && z < 9) return 'park';

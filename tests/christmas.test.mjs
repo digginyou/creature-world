@@ -85,7 +85,7 @@ test('activity words route him to the tree, pose is looking', () => {
 });
 
 test('dressing data: wreaths, spans and candles are substantial and placed', () => {
-  assert.equal(WREATHS.length, 6); // 3 shops + café + bakery + cottage
+  assert.equal(WREATHS.length, 8); // + 2 on the grand library doors // 3 shops + café + bakery + cottage
   assert.ok(WREATHS.some((w) => w.where === 'cottage'));
   assert.ok(LIGHT_SPANS.length >= 20);
   assert.ok(CANDLE_WINDOWS.length >= 8);
@@ -145,5 +145,5 @@ test('decorations are built only in the window (main.js gate)', async () => {
   assert.match(main, /isChristmas\(winnipegNow\(\)\)/);
   assert.match(main, /seasonParam === 'christmas'/);
   assert.match(main, /if \(christmasOn\) buildChristmas\(scene, anim\)/);
-  assert.match(main, /christmasOn \? christmasBlockers\(\) : \[\]/);
+  assert.match(main, /christmasOn \? \[\.\.\.christmasBlockers\(\), \.\.\.grandLibraryBlockers\(\{ christmas: true \}\)\.slice\(-1\)\] : \[\]/);
 });

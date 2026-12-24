@@ -14,8 +14,10 @@ test('the town layout is deterministic and substantial', () => {
   const a = townLayout();
   const b = townLayout();
   assert.deepEqual(a, b);
-  // 117 town buildings + Noodle's 3 shops (Dec 23 late: they moved in)
-  assert.ok(a.length >= 115 && a.length <= 160, `expected the quadrupled town, got ${a.length} buildings`);
+  // 112 generic town buildings + 3 shops + the grand library on its
+  // reserved lot (Dec 24: the lot absorbed Winterpeg Books and the
+  // north-side rows behind it)
+  assert.ok(a.length >= 110 && a.length <= 160, `expected the quadrupled town, got ${a.length} buildings`);
   const signs = a.map((s) => s.sign).filter(Boolean);
   for (const want of ["MABEL'S CAFÉ", 'THE DAILY CRUMB', 'STARLIGHT CINEMA', 'POST OFFICE',
     'WILLOW DINER', 'NORTH STAR GROCERY', 'MAPLE APARTMENTS',
