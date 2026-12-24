@@ -78,10 +78,10 @@
  },
  "weather": {
   "temp": -10.1,
-  "feels": -17,
-  "wind": 23.7,
-  "gust": 46.8,
-  "visibility": 18800,
+  "feels": -16.9,
+  "wind": 23.4,
+  "gust": 45.4,
+  "visibility": 18300,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 3,
@@ -90,9 +90,9 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -10°C (feels -17°C), wind 24 km/h",
+  "summary": "cloudy, -10°C (feels -17°C), wind 23 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T18:30:39.324Z",
+  "fetchedAt": "2026-12-24T18:45:18.699Z",
   "stale": false
  },
  "now": {
@@ -1730,14 +1730,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T17:37:15.360Z",
-   "clock": "2026-12-11 12:37",
-   "location": "park",
-   "text": "This specimen, a Button, is currently migrating across the bridge. Note the impressive wingspan of its arms, utilized here to swat away the invisible tax collector of the North wind. It is a creature of pure, unadulterated porcelain confusion.",
-   "weather": "clear, 2°C (feels -4°C), wind 21 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T18:07:17.720Z",
    "clock": "2026-12-11 13:07",
@@ -4973,6 +4965,16 @@
    "text": "My porcelain head wobbles slightly if I reach too high. I nailed a stud while trying not to let my stitched ears get pinched by the framing.",
    "weather": "cloudy, -10°C (feels -17°C), wind 25 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-24T18:45:17.979Z",
+   "clock": "2026-12-24 13:45",
+   "location": "home",
+   "activity": "Counting his coins",
+   "thought": "The 50 coins came down off the shelf and went into my jar where money belongs. 50 coins. The shelf is pretending not to miss them.",
+   "text": "The 50 coins came down off the shelf and went into my jar where money belongs. 50 coins. The shelf is pretending not to miss them.",
+   "source": "mail",
+   "weather": "cloudy, -10°C (feels -17°C), wind 24 km/h"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -5488,15 +5490,6 @@
    "note": "A highly elastic sleeping bag for the discerning porcelain resident."
   },
   {
-   "id": "gift-16",
-   "name": "50 coins",
-   "kind": "gift",
-   "color": "#4a7c43",
-   "from": "a visitor",
-   "at": "2026-12-22T04:25:18.415Z",
-   "note": "Fifty coins: excellent for practicing my dramatic sighs."
-  },
-  {
    "id": "gift-17",
    "name": "Radio",
    "kind": "gift",
@@ -5540,7 +5533,7 @@
   22
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 0,
+ "coins": 50,
  "supplies": {
   "glass": 1,
   "screws": 0,
@@ -5783,10 +5776,23 @@
    "shop": "hardware",
    "at": "2026-12-24T16:05:19.681Z",
    "clock": "2026-12-24 11:05"
+  },
+  {
+   "kind": "gift",
+   "name": "50 coins",
+   "coins": 50,
+   "shop": null,
+   "at": "2026-12-24T18:45:17.979Z"
   }
  ],
  "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
+ "coinGifts": {
+  "date": null,
+  "creditedToday": 0,
+  "shelfCoinsCreditedAt": "2026-12-24T18:45:17.979Z",
+  "shelfCoinsCredited": 50
+ },
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
