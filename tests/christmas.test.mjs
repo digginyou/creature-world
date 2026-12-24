@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import {
   isChristmas, christmasSeasonYear, CHRISTMAS_TREE, TREE_SPOT,
   christmasBlockers, WREATHS, LIGHT_SPANS, CANDLE_WINDOWS,
+  BULB_R, bulbEmissive, haloOpacity,
 } from '../site/js/christmasData.js';
 import { roadRects, townBlockers } from '../site/js/townLayout.js';
 import { SPOTS, NODES, route } from '../site/js/nav.js';
@@ -146,4 +147,28 @@ test('decorations are built only in the window (main.js gate)', async () => {
   assert.match(main, /seasonParam === 'christmas'/);
   assert.match(main, /if \(christmasOn\) buildChristmas\(scene, anim\)/);
   assert.match(main, /christmasOn \? \[\.\.\.christmasBlockers\(\), \.\.\.grandLibraryBlockers\(\{ christmas: true \}\)\.slice\(-1\)\] : \[\]/);
+});
+
+
+test('bulbs light up after dark: own curve, well past bloom threshold', () => {
+  // regression (Dec 24 live verify): bulbs rode the pane curve
+  // (max 1.32) at 5.5cm and were invisible at Sky=Night
+  assert.ok(BULB_R >= 0.08, 'bulb radius readable across a street');
+  assert.ok(bulbEmissive(0) < 0.6, 'day: tasteful coloured glass');
+  assert.ok(bulbEmissive(1) >= 3.5, 'night: clearly bright');
+  assert.ok(bulbEmissive(1) > 2.5 * (0.12 + 1.2), 'far past the old pane max');
+  assert.equal(haloOpacity(0), 0, 'no halo by day');
+  assert.ok(haloOpacity(1) >= 0.7, 'halo glow at night');
+});
+
+test('bulb materials ride anim.bulbs, not the pane curve', async () => {
+  const christmas = await readFile(new URL('../site/js/christmas.js', import.meta.url), 'utf8');
+  const library = await readFile(new URL('../site/js/grandLibrary.js', import.meta.url), 'utf8');
+  const main = await readFile(new URL('../site/js/main.js', import.meta.url), 'utf8');
+  assert.match(christmas, /anim\.bulbs/);
+  assert.match(christmas, /anim\.bulbHalos/);
+  assert.doesNotMatch(christmas, /anim\.panes\.push\(glowMat\)/);
+  assert.match(library, /anim\.bulbs/);
+  assert.match(main, /bulbEmissive\(sky_state\.night\)/);
+  assert.match(main, /haloOpacity\(sky_state\.night\)/);
 });

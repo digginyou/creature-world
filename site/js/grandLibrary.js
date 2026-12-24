@@ -5,8 +5,8 @@
 // Christmas tree in the centre of the hall. Noodle's little personal
 // library inside his cottage is untouched. The old standalone site
 // west of the cottage becomes a reading garden (below).
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose } from './kit.js?v=20261224d';
-import { GRAND, READING_NOOKS, BOOK_RUNS, stairY } from './grandLibraryData.js?v=20261224d';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose } from './kit.js?v=20261224e';
+import { GRAND, READING_NOOKS, BOOK_RUNS, stairY } from './grandLibraryData.js?v=20261224e';
 
 const R = rng(20261224);
 const r = (a, b) => between(a, b, R);
@@ -374,8 +374,8 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
     instances(tree, new THREE.SphereGeometry(0.5, 10, 8),
       std(0xffffff, { rough: 0.35, metal: 0.4 }), ornaments, { shadow: false });
     const bulbMesh = instances(tree, new THREE.SphereGeometry(0.5, 8, 6),
-      std(0x000000, { emissive: 0xffffff, emissiveIntensity: 0.9, rough: 0.4 }), bulbs, { shadow: false });
-    anim.panes.push(bulbMesh.material);
+      std(0x000000, { emissive: 0xffffff, emissiveIntensity: 0.45, rough: 0.4 }), bulbs, { shadow: false });
+    (anim.bulbs ??= []).push(bulbMesh.material); // bulb curve, not panes
     // gold star
     const star = ball(tree, 0.3, std(0xc9a15a, { emissive: 0xffc070, emissiveIntensity: 0.9, metal: 0.7, rough: 0.3 }),
       [0, t.height + 0.25, 0], [1, 1.35, 0.35], 10);

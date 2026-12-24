@@ -5,12 +5,12 @@
 // window (christmasData.js); outside it this file never runs.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng } from './kit.js?v=20261224d';
+import { rng, glowTexture } from './kit.js?v=20261224e';
 import {
-  CHRISTMAS_TREE, LIGHT_SPANS, TOWN_LIGHT_SPANS, YARD_TREES, BOW_LAMPS, WREATHS, CANDLE_WINDOWS,
+  CHRISTMAS_TREE, BULB_R, LIGHT_SPANS, TOWN_LIGHT_SPANS, YARD_TREES, BOW_LAMPS, WREATHS, CANDLE_WINDOWS,
   POND_LANTERNS, PARK_TREES, COTTAGE,
-} from './christmasData.js?v=20261224d';
-import { capsVisible } from './snowCover.js?v=20261224d';
+} from './christmasData.js?v=20261224e';
+import { capsVisible } from './snowCover.js?v=20261224e';
 
 const r = rng(1225);
 const pick = (list) => list[Math.floor(r() * list.length)];
@@ -63,6 +63,8 @@ const BULB_ACCENT = [0xd95a4a, 0x7ab87a, 0xe8c86a];
 
 // one sagging string of bulbs between two points, with its wire
 const wirePts = [];
+const haloPts = []; // [x,y,z,hex] per bulb, for the night halo points
+const halo = (x, y, z, hex) => haloPts.push([x, y, z, hex]);
 function stringLights(a, b, sag, spacing = 0.7) {
   const dist = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
   const n = Math.max(3, Math.round(dist / spacing));
@@ -76,7 +78,8 @@ function stringLights(a, b, sag, spacing = 0.7) {
     prev = [x, y, z];
     if (i > 0 && i < n) {
       const hex = r() < 0.78 ? pick(BULBS) : pick(BULB_ACCENT);
-      ball(glow, 0.055, hex, x, y - 0.09, z, 6);
+      ball(glow, BULB_R, hex, x, y - 0.09, z, 6);
+      halo(x, y - 0.09, z, hex);
     }
   }
 }
@@ -116,7 +119,8 @@ function spruce(x, z, height, { ornaments = true, lights = true, gifts = false }
       const rad = (2.7 - f * 2.05) * s;
       const y = height * (0.18 + f * 0.66);
       const hex = r() < 0.8 ? pick(BULBS) : pick(BULB_ACCENT);
-      ball(glow, 0.06 * Math.max(s, 0.5), hex, x + Math.cos(a) * rad, y, z + Math.sin(a) * rad, 6);
+      ball(glow, 0.09 * Math.max(s, 0.5), hex, x + Math.cos(a) * rad, y, z + Math.sin(a) * rad, 6);
+      halo(x + Math.cos(a) * rad, y, z + Math.sin(a) * rad, hex);
     }
   }
   // star topper: two crossed flattened octahedra, warm gold
@@ -249,7 +253,7 @@ export function buildChristmas(scene, anim) {
   scene.add(solidMesh);
 
   const glowMat = new THREE.MeshStandardMaterial({
-    color: 0x000000, vertexColors: true, emissive: 0xffffff, emissiveIntensity: 0.12, roughness: 0.35,
+    color: 0x000000, vertexColors: true, emissive: 0xffffff, emissiveIntensity: 0.45, roughness: 0.35,
   });
   glowMat.onBeforeCompile = (shader) => {
     shader.fragmentShader = shader.fragmentShader.replace(
@@ -259,7 +263,21 @@ export function buildChristmas(scene, anim) {
   };
   const glowMesh = new THREE.Mesh(mergeAll(glow), glowMat);
   scene.add(glowMesh);
-  anim.panes.push(glowMat); // main.js drives intensity with the night
+  (anim.bulbs ??= []).push(glowMat); // main.js drives the bulb curve
+  // additive halo points at every bulb: the visible glow after dark
+  const haloGeo = new THREE.BufferGeometry();
+  haloGeo.setAttribute('position', new THREE.BufferAttribute(
+    new Float32Array(haloPts.flatMap(([x, y, z]) => [x, y, z])), 3));
+  haloGeo.setAttribute('color', new THREE.BufferAttribute(
+    new Float32Array(haloPts.flatMap(([, , , hex]) => { _c.set(hex); return [_c.r, _c.g, _c.b]; })), 3));
+  const haloMat = new THREE.PointsMaterial({
+    map: glowTexture, size: 0.6, sizeAttenuation: true, vertexColors: true,
+    transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false,
+  });
+  const haloMesh = new THREE.Points(haloGeo, haloMat);
+  haloMesh.frustumCulled = false;
+  scene.add(haloMesh);
+  (anim.bulbHalos ??= []).push(haloMat);
 
   const capMesh = new THREE.Mesh(mergeAll(caps),
     new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, emissive: 0x232c3a }));
@@ -273,5 +291,5 @@ export function buildChristmas(scene, anim) {
   wireGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wirePts), 3));
   scene.add(new THREE.LineSegments(wireGeo, new THREE.LineBasicMaterial({ color: 0x22262c })));
 
-  return { solidMesh, glowMesh, capMesh };
+  return { solidMesh, glowMesh, capMesh, haloMesh, haloCount: haloPts.length };
 }

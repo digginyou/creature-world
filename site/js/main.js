@@ -6,32 +6,32 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261224d';
-import { buildGrandLibrary, buildReadingGarden } from './grandLibrary.js?v=20261224d';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224d';
-import { makeRenovation } from './renovation.js?v=20261224d';
-import { makeGrove } from './grove.js?v=20261224d';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224d';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224d';
-import { lookoutGround } from './townLayout.js?v=20261224d';
-import { shopFloorY } from './shopData.js?v=20261224d';
-import { buildShops } from './shops.js?v=20261224d';
-import { buildTown } from './town.js?v=20261224d';
-import { buildChristmas } from './christmas.js?v=20261224d';
-import { isChristmas, christmasBlockers } from './christmasData.js?v=20261224d';
-import { makeSky, winnipegNow } from './sky.js?v=20261224d';
-import { makeCreature } from './creature.js?v=20261224d';
-import { makeBelongings } from './belongings.js?v=20261224d';
-import { makeWalker, SPOTS } from './nav.js?v=20261224d';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224d';
-import { dangerOutside, INDOORS } from './rules.js?v=20261224d';
-import { makeUI } from './ui.js?v=20261224d';
-import { resolveTier, rememberTier } from './quality.js?v=20261224d';
-import { makeControls } from './controls.js?v=20261224d';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js?v=20261224d';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224d';
-import { BUILDINGS } from './interiors.js?v=20261224d';
-import { groundHeight } from './terrain.js?v=20261224d';
+import { buildHouse } from './house.js?v=20261224e';
+import { buildGrandLibrary, buildReadingGarden } from './grandLibrary.js?v=20261224e';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224e';
+import { makeRenovation } from './renovation.js?v=20261224e';
+import { makeGrove } from './grove.js?v=20261224e';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224e';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224e';
+import { lookoutGround } from './townLayout.js?v=20261224e';
+import { shopFloorY } from './shopData.js?v=20261224e';
+import { buildShops } from './shops.js?v=20261224e';
+import { buildTown } from './town.js?v=20261224e';
+import { buildChristmas } from './christmas.js?v=20261224e';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224e';
+import { makeSky, winnipegNow } from './sky.js?v=20261224e';
+import { makeCreature } from './creature.js?v=20261224e';
+import { makeBelongings } from './belongings.js?v=20261224e';
+import { makeWalker, SPOTS } from './nav.js?v=20261224e';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224e';
+import { dangerOutside, INDOORS } from './rules.js?v=20261224e';
+import { makeUI } from './ui.js?v=20261224e';
+import { resolveTier, rememberTier } from './quality.js?v=20261224e';
+import { makeControls } from './controls.js?v=20261224e';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS } from './firstPerson.js?v=20261224e';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224e';
+import { BUILDINGS } from './interiors.js?v=20261224e';
+import { groundHeight } from './terrain.js?v=20261224e';
 
 const canvas = document.getElementById('scene');
 const params = new URLSearchParams(location.search);
@@ -76,7 +76,7 @@ const MOOD = {
   town: { exposure: 0.96, sun: 1.1, env: 0.16, fill: 0.8 },
 };
 
-const anim = { flames: [], lamps: [], night: [], panes: [], updates: [] };
+const anim = { flames: [], lamps: [], night: [], panes: [], bulbs: [], bulbHalos: [], updates: [] };
 const snowables = { seasonal: [], ground: [], paths: [], canopy: [], foliage: [], pines: [], hide: [], mounds: [], roofs: [], caps: [] };
 const uniforms = { uTime: { value: 0 }, uWind: { value: 0.1 } };
 
@@ -518,6 +518,8 @@ function frame(now) {
     lamp.mesh.visible = sky_state.night > 0.25;
   }
   for (const pane of anim.panes) pane.emissiveIntensity = 0.12 + sky_state.night * 1.2;
+  for (const bulb of anim.bulbs) bulb.emissiveIntensity = bulbEmissive(sky_state.night);
+  for (const halo of anim.bulbHalos) halo.opacity = haloOpacity(sky_state.night);
   for (const lamp of anim.lamps) lamp.light.intensity += (lamp.base * (walker.target === 'sleep' ? 0.35 : 1) - lamp.light.intensity) * k;
   for (const update of anim.updates) update(clock, dt, sky_state.weather);
   belongings.update(clock, dt, work);

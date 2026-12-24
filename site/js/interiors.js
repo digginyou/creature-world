@@ -10,9 +10,9 @@
 // open, so no wall box closes it — a visitor can walk in that way,
 // the way the old camera looked in.
 
-import { townBlockers } from './townLayout.js?v=20261224d';
-import { GRAND, grandLibraryBlockers } from './grandLibraryData.js?v=20261224d';
-import { SHOPS, SHOP_IDS, SHOP_DIM, shopBlockers } from './shopData.js?v=20261224d';
+import { townBlockers } from './townLayout.js?v=20261224e';
+import { GRAND, grandLibraryBlockers } from './grandLibraryData.js?v=20261224e';
+import { SHOPS, SHOP_IDS, SHOP_DIM, shopBlockers } from './shopData.js?v=20261224e';
 
 const B = (x0, x1, y0, y1, z0, z1) => ({ x0, x1, y0, y1, z0, z1 });
 

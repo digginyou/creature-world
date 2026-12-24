@@ -7,8 +7,8 @@
 // and come down after Jan 2. Outside it, nothing here is built and
 // the brain says nothing about it. ?season=christmas forces it on
 // for verification; ?season=off forces it off.
-import { SHOPS, SHOP_DIM, shopLocal } from './shopData.js?v=20261224d';
-import { townLayout, MAIN_Z, ELM_Z, MARKET_Z, MARKET_STALLS, POND, CROSS, PARK } from './townLayout.js?v=20261224d';
+import { SHOPS, SHOP_DIM, shopLocal } from './shopData.js?v=20261224e';
+import { townLayout, MAIN_Z, ELM_Z, MARKET_Z, MARKET_STALLS, POND, CROSS, PARK } from './townLayout.js?v=20261224e';
 
 // {month, day} in Winnipeg time (sky.js winnipegNow, brain time)
 export function isChristmas({ month, day } = {}) {
@@ -26,6 +26,16 @@ export function christmasSeasonYear({ year, month, day } = {}) {
 // the plaza tree: south-west of the fountain (74, 44), clear of the
 // benches (70/78, 47.5), the planters (66/82, 39/49) and every
 // street — the paving runs x 63-85, z 36-53
+// Night glow (Dec 24 fix): bulbs rode the window-pane curve
+// (0.12 + night*1.2, max 1.32) at 5.5cm radius — luminance ~1.0,
+// barely at the bloom threshold (0.95), invisible across a street
+// while big lamp globes glowed. Bulbs get their own curve: tasteful
+// coloured glass by day, clearly bright after dark, plus additive
+// halo points whose opacity follows the same night value.
+export const BULB_R = 0.085; // string-light bulb radius (was 0.055)
+export const bulbEmissive = (night) => 0.45 + night * 3.4; // 0.45 day -> 3.85 night
+export const haloOpacity = (night) => night * 0.8;
+
 export const CHRISTMAS_TREE = { x: 68.5, z: 50.5, height: 9.6, trunkR: 0.42 };
 // where Noodle stands to look at it, east of the trunk facing west
 export const TREE_SPOT = { x: 72.2, z: 50.5 };
