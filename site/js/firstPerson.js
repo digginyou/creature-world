@@ -6,7 +6,7 @@
 // rotation order 'YXZ' and rotation.y = yaw. Forward is
 // (-sin yaw, -cos yaw) in xz. Pitch positive looks up.
 
-import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224f';
+import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224g';
 
 export const EYE = 1.7;
 export const BODY_R = 0.35;
@@ -108,7 +108,7 @@ export const TELEPORTS = {
   shelves: { x: -6.7, z: -2.6, face: [-6.7, -7.5] },
   library: { x: 134, z: 63.6, face: [134, 53] }, // courtyard walkway, facing the grand doors
   libraryInside: { x: 134, z: 51.1, face: [134, 45], y: 0.22 }, // just inside the doors: tree centre, fireplace left
-  libraryLoft: { x: 134, z: 37.9, face: [134, 45], y: 3.82 }, // north loft gallery over the hall
+  libraryLoft: { x: 121.0, z: 41.5, face: [134, 48], y: 3.82 }, // deep loft west wing, over the stacks, facing the hall
   garden: { x: 2.9, z: 0.4, face: [6.5, -3.5] },
   park: { x: 14.4, z: 1.8, face: [16.6, -2.2] },
   shops: { x: 194, z: 25.6, face: [194, 19.6] }, // Timber & Tack front, east Main Street

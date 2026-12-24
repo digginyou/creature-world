@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
-  GRAND, LIBRARY_LOT, onLibraryLot, libraryGround, inLoft, stairY,
+  GRAND, LIBRARY_LOT, onLibraryLot, libraryGround, inLoft, underLoft, LOFT, stairY,
   READING_NOOKS, totalBooks, grandFootprint, grandVolume, oldVolume,
   grandLibraryBlockers, COURTYARD, WALKWAY, COURTYARD_TREES, COURTYARD_LAMPS,
   COURTYARD_BENCHES, COURTYARD_FOUNTAINS, COURTYARD_HEDGES, onWalkway,
@@ -43,10 +43,10 @@ test('fireplace is left on entry, tree is centre, nooks are upstairs alcoves', (
   // entering through the south doors heading north, left is west
   assert.ok(GRAND.fireplace.x < GRAND.cx - 10, 'fireplace on the west (left) wall');
   assert.equal(GRAND.tree.x, GRAND.cx);
-  assert.ok(Math.abs(GRAND.tree.z - GRAND.cz) < 1.1, 'tree in the centre of the hall');
+  assert.ok(GRAND.tree.z > LOFT.z1 && GRAND.tree.z < GRAND.z1 - 3, 'tree centre of the open half');
   assert.ok(READING_NOOKS.length >= 10, `${READING_NOOKS.length} reading nooks`);
   for (const nook of READING_NOOKS) {
-    assert.ok(inLoft(nook.x, nook.z), `${nook.id} stands in a loft gallery`);
+    assert.ok(inLoft(nook.x, nook.z), `${nook.id} stands on the deep loft`);
     assert.ok(['window', 'alcove'].includes(nook.kind));
   }
   assert.ok(READING_NOOKS.some((n) => n.kind === 'window'), 'window-seat nooks exist');
@@ -69,19 +69,20 @@ test('visitor walks in the grand doors, climbs the stair, reaches a nook', () =>
   assert.equal(zoneAt(v.x, v.z), 'library');
   // up the grand staircase: central flight to the landing, then
   // the west upper flight to the north gallery
-  const c = createVisitor(134, 44.8, 0);
+  const c = createVisitor(134, 46.9, 0);
   const landingGround = walk(c, 1.35, GRAND.floorY);
   assert.ok(Math.abs(landingGround - GRAND.stair.landing.y) < 0.35,
     `reached the landing, ground ${landingGround.toFixed(2)} at z=${c.z.toFixed(1)}`);
-  const u = createVisitor(130.25, 41.2, 0);
+  const u = createVisitor(130.25, 43.3, 0);
   const topGround = walk(u, 3, GRAND.stair.landing.y);
-  assert.ok(u.z < GRAND.z0 + 4.0, `reached the north gallery, z=${u.z.toFixed(1)}`);
+  assert.ok(u.z < GRAND.z0 + 3.8, `reached the deep loft arrival strip, z=${u.z.toFixed(1)}`);
   assert.ok(Math.abs(topGround - GRAND.loftY) < 0.05, `loft height ${topGround}`);
-  assert.ok(Math.abs(stairY(134, 42.6) - 1.45) < 0.1, 'central flight mid-height');
-  assert.equal(stairY(134, 41.2), GRAND.stair.landing.y, 'landing height');
-  // under a gallery stays ground floor (no teleport up)
-  assert.equal(libraryGround(121.1, 45.7, GRAND.floorY), GRAND.floorY);
-  assert.equal(libraryGround(121.1, 45.7, GRAND.loftY), GRAND.loftY);
+  assert.ok(Math.abs(stairY(134, 44.7) - 1.45) < 0.1, 'central flight mid-height');
+  assert.equal(stairY(134, 43.3), GRAND.stair.landing.y, 'landing height');
+  // under the loft stays ground floor (no teleport up), on it stays loft
+  assert.equal(libraryGround(125.05, 40.6, GRAND.floorY), GRAND.floorY);
+  assert.equal(libraryGround(125.05, 40.6, GRAND.loftY), GRAND.loftY);
+  assert.ok(underLoft(125.05, 40.6), 'stacks aisle is underneath the loft');
   // walls block except the door gap
   const w = createVisitor(127, 55, 0);
   walk(w, 2, 0);
@@ -110,7 +111,7 @@ test('signpost points to the Public Library; home library untouched in prompt', 
   assert.ok(blade, 'Public Library blade exists');
   const mind = await readFile(new URL('../brain/mind.mjs', import.meta.url), 'utf8');
   assert.match(mind, /little personal library inside it/);
-  assert.match(mind, /walk the loft galleries to a reading nook/);
+  assert.match(mind, /deep loft — half the building/);
   assert.match(mind, /no tables upstairs/);
   assert.match(mind, /fireplace on the left/);
   const main = await readFile(new URL('../site/js/main.js', import.meta.url), 'utf8');
@@ -179,21 +180,20 @@ test('centre of town, far from home, with a big courtyard and walkway', () => {
   }
 });
 
-test('loft is a bigger walk-around loop: 16 nooks, more books, no tables upstairs', async () => {
+test('loft is deep, half the building, not wrap-around; stacks underneath', async () => {
   assert.ok(READING_NOOKS.length >= 14 && READING_NOOKS.length <= 16,
     `${READING_NOOKS.length} reading nooks`);
   assert.ok(totalBooks() >= 13000, `${totalBooks()} books`);
-  // circulation loop: walk the visitor round the galleries at loft
-  // height, waypoint to waypoint; no blocker may pin them
-  // round the loop and back via the landing: down the east flight,
-  // across the landing, up the west flight — no dead ends
-  const loop = [[126.8, 39.4], [122.9, 39.6], [122.9, 45.1], [122.9, 50.85],
-    [134, 50.85], [145.1, 50.85], [145.1, 45.1], [141.2, 39.4], [141.2, 37.45],
-    [137.75, 37.45], [137.75, 41.2], [134, 41.2], [130.25, 41.2], [130.25, 37.45], [126.8, 37.45], [126.8, 39.4]];
-  const v = createVisitor(loop[0][0], loop[0][1], 0);
-  let ground = GRAND.loftY;
-  for (const [tx, tz] of loop.slice(1)) {
-    for (let t = 0; t < 8; t += 1 / 30) {
+  // deep mezzanine: exactly half the building depth, north half only
+  assert.equal(LOFT.depth, (GRAND.z1 - GRAND.z0) / 2);
+  assert.equal(LOFT.z1 - GRAND.z0, LOFT.depth);
+  for (const [x, z] of [[122.9, 50.85], [134, 50.85], [145.1, 50.85], [122.9, 47], [145.1, 47]]) {
+    assert.ok(!inLoft(x, z), `no wrap-around gallery at ${x},${z}`);
+  }
+  // generous floor at the top of the stairs: arrival strip + wings
+  assert.ok(inLoft(134, 37.9) && inLoft(124, 43.5) && inLoft(144, 43.5));
+  const walkTo = (v, tx, tz, ground) => {
+    for (let t = 0; t < 10; t += 1 / 30) {
       const dx = tx - v.x; const dz = tz - v.z;
       if (Math.hypot(dx, dz) < 0.25) break;
       v.yaw = Math.atan2(-dx, -dz);
@@ -201,14 +201,41 @@ test('loft is a bigger walk-around loop: 16 nooks, more books, no tables upstair
       stepVisitor(v, { forward: 1, strafe: 0, fast: false }, 1 / 30, blockers, ground);
     }
     assert.ok(Math.hypot(tx - v.x, tz - v.z) < 0.6,
-      `loop waypoint ${tx},${tz} reached (at ${v.x.toFixed(1)},${v.z.toFixed(1)})`);
+      `waypoint ${tx},${tz} reached (at ${v.x.toFixed(1)},${v.z.toFixed(1)})`);
+    return ground;
+  };
+  // circulation on the deep loft: arrival -> west wing -> edge ->
+  // back via north strip -> east wing -> edge, no dead-end squeeze
+  const v = createVisitor(130.25, 39.4, 0);
+  let ground = GRAND.loftY;
+  for (const [tx, tz] of [[126.8, 39.4], [126.8, 37.3], [122.9, 37.3], [122.9, 42.5],
+    [122.9, 43.7], [125.8, 43.7], [122.9, 43.7], [122.9, 37.3], [141.2, 37.3],
+    [145.1, 37.3], [145.1, 42.5], [145.1, 43.7], [142.2, 43.7]]) {
+    ground = walkTo(v, tx, tz, ground);
+    assert.equal(ground, GRAND.loftY, 'stays at loft height');
   }
+  // underneath: enter the stacks through the aisle mouth from the
+  // open hall and walk the aisle under the loft
+  const u = createVisitor(125.05, 46.5, 0);
+  let ug = GRAND.floorY;
+  ug = walkTo(u, 125.05, 44.9, ug);
+  ug = walkTo(u, 125.05, 40.6, ug);
+  ug = walkTo(u, 125.05, 38.2, ug);
+  assert.equal(ug, GRAND.floorY, 'under-loft aisle stays ground floor');
+  assert.ok(underLoft(u.x, u.z));
   // no tables upstairs: builder source has no loft table, nook
-  // side tables are gone (ground-floor reading tables remain)
+  // side tables are gone (ground-floor reading tables remain);
+  // sign on the entablature front, lit; benches slatted with arms;
+  // courtyard lamps on the bulb curve
   const builder = await readFile(new URL('../site/js/grandLibrary.js', import.meta.url), 'utf8');
   assert.ok(!builder.includes('side table'), 'no nook side tables');
   assert.match(builder, /no tables upstairs/);
   assert.match(builder, /reading tables with green lamps/);
+  assert.match(builder, /entablature's front face/);
+  assert.match(builder, /emissiveMap: signTex/);
+  assert.match(builder, /seat slats/);
+  assert.match(builder, /armrests/);
+  assert.match(builder, /bulb curve, not the dim pane curve/);
 });
 
 test('grand staircase: split flights, rails on edges following slope, none across', async () => {

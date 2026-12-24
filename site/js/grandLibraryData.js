@@ -13,7 +13,7 @@
 // (86 m2, walls 4.6 m, ~397 m3). This hall is 29 x 17 m (493 m2,
 // 5.7x the footprint — a full 10x footprint would not fit any town
 // block without eating a street) with 8.6 m walls and two storeys
-// plus loft galleries: ~4,240 m3, 10.7x the old volume.
+// plus a deep half-building loft mezzanine: ~4,240 m3, 10.7x the old volume.
 
 // the hall was authored at the west lot; LIBRARY_OFFSET carries the
 // whole authored layout (builder group, blockers, nooks) to the
@@ -29,15 +29,16 @@ export const GRAND_LOCAL = {
   cx: 22, cz: 14, wallH: 8.6, ridgeH: 11.0,
   floorY: 0.22, loftY: 3.82,
   door: { x0: 20.7, x1: 23.3, z: 22.5 },
-  tree: { x: 22, z: 15.0, height: 6.4, trunkR: 0.34 }, // centre of the hall
-  fireplace: { x: 8.3, z: 14.5 }, // west wall: left as you enter
-  // the grand staircase: a wide central flight rises north to a
-  // landing, then splits into two flights up to the north gallery
+  tree: { x: 22, z: 17.9, height: 6.4, trunkR: 0.34 }, // centre of the open (south) half
+  fireplace: { x: 8.3, z: 18.0 }, // west wall, open half: left as you enter
+  // the grand staircase: a wide central flight rises north from the
+  // open hall to a landing at the loft edge, then splits into two
+  // flights arriving on the deep loft's north strip
   stair: {
-    lower: { x0: 19.5, x1: 24.5, zTop: 11.4, zBottom: 13.8 },
-    landing: { x0: 16.5, x1: 27.5, z0: 10.0, z1: 11.4, y: 1.95 },
-    upperW: { x0: 16.5, x1: 20.0, zTop: 7.2, zBottom: 10.0 },
-    upperE: { x0: 24.0, x1: 27.5, zTop: 7.2, zBottom: 10.0 },
+    lower: { x0: 19.5, x1: 24.5, zTop: 13.5, zBottom: 15.9 },
+    landing: { x0: 16.5, x1: 27.5, z0: 12.1, z1: 13.5, y: 1.95 },
+    upperW: { x0: 16.5, x1: 20.0, zTop: 9.3, zBottom: 12.1 },
+    upperE: { x0: 24.0, x1: 27.5, zTop: 9.3, zBottom: 12.1 },
   },
 };
 export const GRAND = {
@@ -111,19 +112,31 @@ export const onLibraryLot = (cx, cz, w, d) =>
 
 export const inGrandLibrary = (x, z) => x > GRAND.x0 && x < GRAND.x1 && z > GRAND.z0 && z < GRAND.z1;
 
-// loft galleries (enlarged Dec 24 at the user's word): deep north
-// gallery, wide east/west galleries and a south gallery over the
-// doors, so upstairs is a full walk-around loop lined with reading
-// nooks and shelf walls — no tables upstairs. The middle of the
-// hall stays open to the roof so the centre tree and the grand
-// staircase read from the door.
-export const LOFT_RECTS = [
-  { x0: GRAND.x0, x1: GRAND.x1, z0: GRAND.z0, z1: GRAND.z0 + 4.0 }, // north gallery, 4 m deep
-  { x0: GRAND.x0, x1: GRAND.x0 + 4.5, z0: GRAND.z0 + 4.0, z1: GRAND.z1 - 2.8 }, // west gallery, 4.5 m wide
-  { x0: GRAND.x1 - 4.5, x1: GRAND.x1, z0: GRAND.z0 + 4.0, z1: GRAND.z1 - 2.8 }, // east gallery
-  { x0: GRAND.x0, x1: GRAND.x1, z0: GRAND.z1 - 2.8, z1: GRAND.z1 }, // south gallery: the loop closes
+// the deep loft mezzanine (redesigned Dec 24 at the user's word:
+// "the landing on top of the stairs doesn't allow for moving much.
+// The landing/loft should be deep, more like half the building and
+// not wrap around, with lots of shelves and books underneath").
+// One deep mezzanine over the north half of the hall — 8.5 m deep,
+// exactly half the 17 m building — with a generous open floor at
+// the top of the stairs. No wrap-around galleries: the south half
+// stays open to the roof (doors, centre tree, fireplace, tables).
+// Underneath the mezzanine is the stacks: shelf rows and aisles.
+export const LOFT = {
+  x0: GRAND.x0, x1: GRAND.x1, z0: GRAND.z0, z1: GRAND.z0 + 8.5, // edge at local z=14
+  depth: 8.5,
+};
+// actual slab pieces: two deep wings either side of the stair well
+// plus the north arrival strip the upper flights land on. The well
+// (between/around the flights) is open, so ground heights and
+// collision follow the slab, never a floating rectangle.
+export const LOFT_SLAB_RECTS = [
+  { x0: GRAND.x0, x1: GRAND.x0 + 9.0, z0: GRAND.z0, z1: LOFT.z1 }, // west wing
+  { x0: GRAND.x1 - 9.0, x1: GRAND.x1, z0: GRAND.z0, z1: LOFT.z1 }, // east wing
+  { x0: GRAND.x0 + 9.0, x1: GRAND.x1 - 9.0, z0: GRAND.z0, z1: GRAND.z0 + 3.8 }, // arrival strip
 ];
-export const inLoft = (x, z) => LOFT_RECTS.some((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1);
+export const LOFT_RECTS = LOFT_SLAB_RECTS;
+export const inLoft = (x, z) => LOFT_SLAB_RECTS.some((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1);
+export const underLoft = (x, z) => inGrandLibrary(x, z) && z <= LOFT.z1 && !inStair(x, z);
 const inFlight = (f, x, z) => x >= f.x0 && x <= f.x1 && z >= f.zTop && z <= f.zBottom;
 export const inStair = (x, z) => inFlight(GRAND.stair.lower, x, z)
   || inFlight(GRAND.stair.upperW, x, z) || inFlight(GRAND.stair.upperE, x, z)
@@ -144,9 +157,9 @@ export function stairY(x, z) {
 }
 
 // ground height inside the hall. The same xz can be ground floor
-// (under a gallery) or loft (on it), so the caller passes the
+// (under the loft) or loft (on it), so the caller passes the
 // height the walker is already near and the nearest surface wins —
-// climbing the stair carries you up, walking under a gallery
+// climbing the stair carries you up, walking under the loft
 // doesn't teleport you onto it.
 export function libraryGround(x, z, nearY = GRAND.floorY) {
   if (!inGrandLibrary(x, z)) return null;
@@ -159,43 +172,57 @@ export function libraryGround(x, z, nearY = GRAND.floorY) {
 // window seat or armchair, lamp, side table — never open rows.
 // face is the creature facing convention (0 = south, toward viewer).
 export const READING_NOOKS = [
-  // north gallery (5), west (4), east (4), south over the doors (3)
+  // north wall (6), west wall (4), east wall (4), loft edge (2) —
+  // all on the deep north-half mezzanine, none wrapping south
   { id: 'nookNW', x: 10.2, z: 6.9, face: 0.5, kind: 'window' },
   { id: 'nookN1', x: 14.8, z: 6.9, face: 0.25, kind: 'alcove' },
-  { id: 'nookN2', x: 22.0, z: 6.9, face: 0, kind: 'alcove' },
-  { id: 'nookN3', x: 29.2, z: 6.9, face: -0.25, kind: 'alcove' },
+  { id: 'nookN2', x: 19.4, z: 6.9, face: 0, kind: 'alcove' },
+  { id: 'nookN3', x: 24.6, z: 6.9, face: -0.25, kind: 'alcove' },
+  { id: 'nookN4', x: 29.2, z: 6.9, face: -0.5, kind: 'alcove' },
   { id: 'nookNE', x: 33.8, z: 6.9, face: -0.5, kind: 'window' },
-  { id: 'nookW1', x: 9.3, z: 11.2, face: Math.PI / 2, kind: 'alcove' },
-  { id: 'nookW2', x: 9.3, z: 13.9, face: Math.PI / 2, kind: 'window' },
-  { id: 'nookW3', x: 9.3, z: 16.6, face: Math.PI / 2, kind: 'alcove' },
-  { id: 'nookW4', x: 9.3, z: 19.0, face: Math.PI / 2, kind: 'window' },
-  { id: 'nookE1', x: 34.7, z: 11.2, face: -Math.PI / 2, kind: 'alcove' },
-  { id: 'nookE2', x: 34.7, z: 13.9, face: -Math.PI / 2, kind: 'window' },
-  { id: 'nookE3', x: 34.7, z: 16.6, face: -Math.PI / 2, kind: 'alcove' },
-  { id: 'nookE4', x: 34.7, z: 19.0, face: -Math.PI / 2, kind: 'window' },
-  { id: 'nookSW', x: 13.0, z: 21.1, face: Math.PI, kind: 'window' },
-  { id: 'nookS', x: 22.0, z: 21.1, face: Math.PI, kind: 'alcove' },
-  { id: 'nookSE', x: 31.0, z: 21.1, face: Math.PI, kind: 'window' },
+  { id: 'nookW1', x: 9.3, z: 8.6, face: Math.PI / 2, kind: 'alcove' },
+  { id: 'nookW2', x: 9.3, z: 10.3, face: Math.PI / 2, kind: 'window' },
+  { id: 'nookW3', x: 9.3, z: 12.0, face: Math.PI / 2, kind: 'alcove' },
+  { id: 'nookW4', x: 9.3, z: 13.2, face: Math.PI / 2, kind: 'window' },
+  { id: 'nookE1', x: 34.7, z: 8.6, face: -Math.PI / 2, kind: 'alcove' },
+  { id: 'nookE2', x: 34.7, z: 10.3, face: -Math.PI / 2, kind: 'window' },
+  { id: 'nookE3', x: 34.7, z: 12.0, face: -Math.PI / 2, kind: 'alcove' },
+  { id: 'nookE4', x: 34.7, z: 13.2, face: -Math.PI / 2, kind: 'window' },
+  { id: 'nookEdgeW', x: 13.8, z: 12.9, face: 0, kind: 'alcove' },
+  { id: 'nookEdgeE', x: 30.2, z: 12.9, face: 0, kind: 'alcove' },
 ].map((n) => ({ ...n, x: n.x + LIBRARY_OFFSET.x, z: n.z + LIBRARY_OFFSET.z }));
 
 // shelf runs as data so the book count is testable: length (m),
 // shelf levels, and where the run stands. The builder fills each
 // run with instanced spines at ~4.5 cm a book.
 export const BOOK_RUNS = [
+  // underneath the deep loft: the stacks — wall runs, four stack
+  // rows with aisles between, and shelf walls under the loft edge
   { id: 'north-ground-west', len: 10.5, levels: 5 },
   { id: 'north-ground-east', len: 10.5, levels: 5 },
-  { id: 'west-ground', len: 11, levels: 5 },
-  { id: 'east-ground', len: 11, levels: 5 },
+  { id: 'west-under', len: 5.2, levels: 5 },
+  { id: 'east-under', len: 5.2, levels: 5 },
+  { id: 'stacks-w1', len: 5.6, levels: 4 },
+  { id: 'stacks-w2', len: 5.6, levels: 4 },
+  { id: 'stacks-e1', len: 5.6, levels: 4 },
+  { id: 'stacks-e2', len: 5.6, levels: 4 },
+  // shelf walls under the loft edge, split by aisle mouths so the
+  // stacks open naturally onto the hall
+  { id: 'under-edge-west-a', len: 3.2, levels: 4 },
+  { id: 'under-edge-west-b', len: 1.7, levels: 4 },
+  { id: 'under-edge-east-a', len: 1.7, levels: 4 },
+  { id: 'under-edge-east-b', len: 3.2, levels: 4 },
+  // open south half walls
+  { id: 'east-open', len: 5, levels: 5 },
   { id: 'front-west', len: 9, levels: 4 },
   { id: 'front-east', len: 9, levels: 4 },
-  { id: 'stacks-a', len: 8, levels: 4 },
-  { id: 'stacks-b', len: 8, levels: 4 },
+  // on the deep loft: shelf walls round the nooks (no tables)
   { id: 'north-loft-west', len: 10.5, levels: 5 },
   { id: 'north-loft-east', len: 10.5, levels: 5 },
-  { id: 'west-loft', len: 10.5, levels: 5 },
-  { id: 'east-loft', len: 10.5, levels: 5 },
-  { id: 'south-loft-west', len: 9, levels: 4 },
-  { id: 'south-loft-east', len: 9, levels: 4 },
+  { id: 'west-loft', len: 7, levels: 5 },
+  { id: 'east-loft', len: 7, levels: 5 },
+  { id: 'loft-stacks-west', len: 5.3, levels: 4 },
+  { id: 'loft-stacks-east', len: 5.3, levels: 4 },
 ];
 export const booksInRun = (run) => Math.floor(run.len / 0.045) * run.levels;
 export const totalBooks = () => BOOK_RUNS.reduce((s, r) => s + booksInRun(r), 0);
@@ -205,7 +232,7 @@ const B = (x0, x1, y0, y1, z0, z1) => ({ x0, x1, y0, y1, z0, z1 });
 // collision: walls with the real grand-door gap (windows solid),
 // fireplace, tree trunk (seasonal — added by main in season),
 // reading tables, librarian desk, card catalogue, shelf runs,
-// stair balustrades, loft slabs and gallery railings with the
+// stair balustrades, loft slabs and loft railings with the
 // stair opening left walkable.
 export function grandLibraryBlockers({ christmas = false } = {}) {
   const { x0, x1, z0, z1, wallH: H, floorY: F, loftY: L } = GRAND_LOCAL;
@@ -217,43 +244,47 @@ export function grandLibraryBlockers({ christmas = false } = {}) {
     B(GRAND_LOCAL.door.x1, x1 + 0.2, 0, H, z1 - 0.2, z1 + 0.2), // front, east of doors
     B(GRAND_LOCAL.door.x0, GRAND_LOCAL.door.x1, 3.4, H, z1 - 0.2, z1 + 0.2), // door header
     B(x0, x1, -2, F, z0, z1), // floor slab
-    // fireplace, left (west) as you enter: stone breast + hearth
-    B(x0, 9.1, 0, 4.6, 11.9, 17.1),
-    B(x0, 9.7, 0, 0.35, 12.4, 16.6),
+    // fireplace, left (west) as you enter, in the open half
+    B(x0, 9.1, 0, 4.6, 15.4, 20.6),
+    B(x0, 9.7, 0, 0.35, 15.9, 20.1),
     // librarian desk + card catalogue near the doors
     B(25.6, 29.4, 0, 1.15, 19.6, 20.8),
     B(14.2, 17.4, 0, 1.5, 20.6, 21.4),
-    // long reading tables either side of the tree
-    B(13.2, 17.8, 0, 0.95, 12.9, 14.3),
-    B(26.2, 30.8, 0, 0.95, 12.9, 14.3),
-    B(13.2, 17.8, 0, 0.95, 16.4, 17.8),
-    B(26.2, 30.8, 0, 0.95, 16.4, 17.8),
-    // ground shelf runs against the walls + two stack rows
+    // long reading tables either side of the tree (open half)
+    B(13.2, 17.8, 0, 0.95, 17.2, 18.6),
+    B(26.2, 30.8, 0, 0.95, 17.2, 18.6),
+    // underneath the loft, the stacks: wall runs, four stack rows
+    // with walkable aisles, shelf walls under the loft edge
     B(8.4, 18.9, 0, 3.4, 5.7, 6.3), B(25.1, 35.6, 0, 3.4, 5.7, 6.3),
-    B(7.7, 8.3, 0, 3.4, 8.6, 19.6), B(35.7, 36.3, 0, 3.4, 8.6, 19.6),
+    B(7.7, 8.3, 0, 3.4, 8.3, 13.5), B(35.7, 36.3, 0, 3.4, 8.3, 20.4),
+    B(11.2, 11.8, 0, 2.9, 7.6, 13.2), B(14.3, 14.9, 0, 2.9, 7.6, 13.2),
+    B(29.1, 29.7, 0, 2.9, 7.6, 13.2), B(32.2, 32.8, 0, 2.9, 7.6, 13.2),
+    B(8.6, 11.8, 0, 3.0, 13.44, 13.86), B(14.3, 16.0, 0, 3.0, 13.44, 13.86),
+    B(28.0, 29.7, 0, 3.0, 13.44, 13.86), B(32.2, 35.4, 0, 3.0, 13.44, 13.86),
     B(8.6, 17.6, 0, 3.0, 21.7, 22.3), B(26.4, 35.4, 0, 3.0, 21.7, 22.3),
-    B(11.2, 11.8, 0, 2.6, 9.6, 17.6), B(32.2, 32.8, 0, 2.6, 9.6, 17.6),
-    // loft slabs (solid from above; heads below pass under): the
-    // enlarged walk-around loop — north gallery split around the
-    // upper flights, wide side galleries, south gallery over doors
-    B(x0, 16.5, L - 0.3, L - 0.05, z0, 9.5), B(27.5, x1, L - 0.3, L - 0.05, z0, 9.5),
-    B(16.5, 27.5, L - 0.3, L - 0.05, z0, 7.2), // top landing strip
-    B(x0, 12.0, L - 0.3, L - 0.05, 9.5, 19.7), B(32.0, x1, L - 0.3, L - 0.05, 9.5, 19.7),
-    B(x0, x1, L - 0.3, L - 0.05, 19.7, z1),
-    // gallery railings on every open edge of the loop, gaps only at
-    // the stair mouth (north centre) — never across the walkway
-    B(12.0, 16.5, L, L + 1.05, 9.35, 9.65), B(27.5, 32.0, L, L + 1.05, 9.35, 9.65),
-    B(11.85, 12.15, L, L + 1.05, 9.5, 19.7), B(31.85, 32.15, L, L + 1.05, 9.5, 19.7),
-    B(12.0, 32.0, L, L + 1.05, 19.55, 19.85),
+    // under-loft reading chairs at the aisle ends + edge columns
+    B(9.55, 10.45, 0, 1.1, 12.2, 13.0), B(33.8, 34.7, 0, 1.1, 12.2, 13.0),
+    B(11.8, 12.2, 0, L, 13.8, 14.2), B(31.8, 32.2, 0, L, 13.8, 14.2),
+    // deep loft slab: two wings + north arrival strip, stair well
+    // open between the flights (heads below pass under the wings:
+    // underside is L-0.44, clear of the 3.4 m shelf walls' tops
+    // only where they stand against the outer walls)
+    B(x0, 16.5, L - 0.3, L - 0.05, z0, 14.0), B(27.5, x1, L - 0.3, L - 0.05, z0, 14.0),
+    B(16.5, 27.5, L - 0.3, L - 0.05, z0, 9.3),
+    // loft edge railings along the open south edge of each wing and
+    // round the stair well — gaps only at the stair mouth/flights
+    B(8.3, 16.5, L, L + 1.05, 13.7, 14.0), B(27.5, 35.7, L, L + 1.05, 13.7, 14.0),
+    B(16.35, 16.65, L, L + 1.05, 9.3, 14.0), B(27.35, 27.65, L, L + 1.05, 9.3, 14.0),
+    B(20.0, 24.0, L, L + 1.05, 9.15, 9.45), // well rail between the flights
     // loft shelf walls behind/around the nooks (no tables upstairs)
     B(8.4, 18.9, L, L + 3.3, 5.7, 6.3), B(25.1, 35.6, L, L + 3.3, 5.7, 6.3),
-    B(7.7, 8.3, L, L + 3.3, 9.7, 20.2), B(35.7, 36.3, L, L + 3.3, 9.7, 20.2),
-    B(8.6, 17.6, L, L + 2.7, 21.7, 22.3), B(26.4, 35.4, L, L + 2.7, 21.7, 22.3),
+    B(7.7, 8.3, L, L + 3.3, 6.5, 13.5), B(35.7, 36.3, L, L + 3.3, 6.5, 13.5),
+    B(12.0, 12.4, L, L + 2.9, 7.6, 12.9), B(31.6, 32.0, L, L + 2.9, 7.6, 12.9), // loft stack rows
     // stair landing platform + its rails (south edge split by the
     // central flight, side edges closed)
-    B(16.5, 27.5, 1.65, 1.9, 10.0, 11.4),
-    B(16.5, 19.5, 1.95, 3.0, 11.25, 11.55), B(24.5, 27.5, 1.95, 3.0, 11.25, 11.55),
-    B(16.35, 16.65, 1.95, 3.0, 10.0, 11.4), B(27.35, 27.65, 1.95, 3.0, 10.0, 11.4),
+    B(16.5, 27.5, 1.65, 1.9, 12.1, 13.5),
+    B(16.5, 19.5, 1.95, 3.0, 13.35, 13.65), B(24.5, 27.5, 1.95, 3.0, 13.35, 13.65),
+    B(16.35, 16.65, 1.95, 3.0, 12.1, 13.5), B(27.35, 27.65, 1.95, 3.0, 12.1, 13.5),
   ];
   // stair balustrades: stepped boxes following each flight's slope
   // on both edges, heights from the flight itself — a climber can't
@@ -298,8 +329,8 @@ export function courtyardBlockers() {
   for (const b of COURTYARD_BENCHES) {
     const along = Math.abs(Math.sin(b.ry)) > 0.5;
     boxes.push(along
-      ? B(b.x - 0.35, b.x + 0.35, 0, 0.95, b.z - 1.05, b.z + 1.05)
-      : B(b.x - 1.05, b.x + 1.05, 0, 0.95, b.z - 0.35, b.z + 0.35));
+      ? B(b.x - 0.4, b.x + 0.4, 0, 1.05, b.z - 1.25, b.z + 1.25)
+      : B(b.x - 1.25, b.x + 1.25, 0, 1.05, b.z - 0.4, b.z + 0.4));
   }
   for (const [x, z] of COURTYARD_LAMPS) boxes.push(B(x - 0.14, x + 0.14, 0, 3.1, z - 0.14, z + 0.14));
   for (const f of COURTYARD_FOUNTAINS) boxes.push(B(f.x - f.r, f.x + f.r, 0, 1.15, f.z - f.r, f.z + f.r));
