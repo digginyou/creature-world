@@ -221,7 +221,7 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
   };
   rail(x0, 16.5, 13.7, 14.0); rail(27.5, x1, 13.7, 14.0); // loft south edge, full wing width
   rail(16.35, 16.65, 9.3, 14.0); rail(27.35, 27.65, 9.3, 14.0); // well sides
-  rail(20.0, 24.0, 9.15, 9.45); // well rail between the flights
+  rail(16.5, 19.4, 9.15, 9.45); rail(24.6, 27.5, 9.15, 9.45); // arrival rails either side of the flight
   // support columns under the loft edge and wing corners
   for (const [px, pz] of [[12.0, 14.0], [32.0, 14.0], [16.5, 14.0], [27.5, 14.0],
     [12.0, 9.5], [32.0, 9.5]]) {
@@ -247,66 +247,55 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
   armchair(g, 10.0, F, 12.6, Math.PI, forest);
   armchair(g, 34.25, F, 12.6, Math.PI, forest);
 
-  // --- the grand staircase, rebuilt truly grand: a wide central
-  // flight rises to a landing, then splits into two flights up to
-  // the deep loft. Carpet runner, newel posts with ball finials,
-  // balustrades along every flight edge following its slope.
-  // (The old single flight's handrails were rotated -slope, tilting
-  // them the wrong way; slope rails here use +slope so they rise
-  // toward the north with the steps.) ---
-  const { stair } = GRAND;
-  const flight = (f, yBottom, yTop, steps) => {
-    for (let i = 0; i < steps; i += 1) {
-      const z = f.zBottom - ((i + 0.5) * (f.zBottom - f.zTop)) / steps;
-      const y = yBottom + ((f.zBottom - z) / (f.zBottom - f.zTop)) * (yTop - yBottom);
-      box(g, f.x1 - f.x0, 0.16, (f.zBottom - f.zTop) / steps + 0.06,
-        floorWood, [(f.x0 + f.x1) / 2, y - 0.08, z]);
-      box(g, Math.min(3.2, (f.x1 - f.x0) - 0.7), 0.05, (f.zBottom - f.zTop) / steps + 0.02,
-        velvet, [(f.x0 + f.x1) / 2, y + 0.015, z]);
+  // --- the grand staircase: ONE wide widening flight (Dec 24,
+  // user: "one wide widening staircase not the two wings halfway
+  // up"). It flares from 5.2 m at the loft to 7.8 m at its foot,
+  // carpet runner down the middle, balustrades following the flare
+  // on both sides, newel posts with ball finials at foot and top.
+  const st = GRAND.stair; // local coords (GRAND_LOCAL)
+  const stairHalf = (z) => (st.widthTop
+    + (st.widthBottom - st.widthTop) * ((z - st.zTop) / (st.zBottom - st.zTop))) / 2;
+  const stairYAt = (z) => F + ((st.zBottom - z) / (st.zBottom - st.zTop)) * (L - F);
+  const STEPS = 20;
+  for (let i = 0; i < STEPS; i += 1) {
+    const z = st.zBottom - ((i + 0.5) * (st.zBottom - st.zTop)) / STEPS;
+    const y = stairYAt(z);
+    const w = stairHalf(z) * 2;
+    box(g, w, 0.16, (st.zBottom - st.zTop) / STEPS + 0.06, floorWood, [st.cx, y - 0.08, z]);
+    box(g, Math.min(3.4, w - 0.8), 0.05, (st.zBottom - st.zTop) / STEPS + 0.02, velvet, [st.cx, y + 0.015, z]);
+  }
+  // solid base under the foot so the flare lands on something grand
+  box(g, st.widthBottom + 0.7, 0.22, 1.1, MAT.stone, [st.cx, F + 0.02, st.zBottom + 0.25]);
+  const slope = Math.atan2(L - F, st.zBottom - st.zTop);
+  const flare = Math.atan2((st.widthBottom - st.widthTop) / 2, st.zBottom - st.zTop);
+  const balusters = [];
+  for (const side of [-1, 1]) {
+    // segmented stringer + handrail following slope AND flare
+    const SEGS = 8;
+    for (let i = 0; i < SEGS; i += 1) {
+      const za = st.zTop + (i * (st.zBottom - st.zTop)) / SEGS;
+      const zb = st.zTop + ((i + 1) * (st.zBottom - st.zTop)) / SEGS;
+      const zm = (za + zb) / 2;
+      const xm = st.cx + side * (stairHalf(zm) - 0.12);
+      const segLen = Math.hypot(zb - za, stairYAt(za) - stairYAt(zb)) + 0.15;
+      box(g, 0.24, 0.85, segLen, panel, [xm, stairYAt(zm) - 0.12, zm], [slope, side * flare, 0]);
+      rbox(g, 0.2, 0.12, segLen, MAT.darkWood, [xm, stairYAt(zm) + 0.95, zm], [slope, side * flare, 0], 0.04);
     }
-    // solid stringers + handrails + balusters along both edges
-    const slope = Math.atan2(yTop - yBottom, f.zBottom - f.zTop);
-    const railLen = Math.hypot(f.zBottom - f.zTop, yTop - yBottom) + 0.7;
-    const balusters = [];
-    for (const sx of [f.x0 + 0.12, f.x1 - 0.12]) {
-      box(g, 0.24, 0.85, railLen, panel,
-        [sx, (yBottom + yTop) / 2 - 0.12, (f.zTop + f.zBottom) / 2], [slope, 0, 0]);
-      rbox(g, 0.2, 0.12, railLen, MAT.darkWood,
-        [sx, (yBottom + yTop) / 2 + 0.95, (f.zTop + f.zBottom) / 2], [slope, 0, 0], 0.04);
-      for (let u = 0.25; u < 1; u += 0.09) {
-        const z = f.zBottom - u * (f.zBottom - f.zTop);
-        const y = yBottom + u * (yTop - yBottom);
-        balusters.push({ p: [sx, y + 0.48, z], s: [0.07, 0.95, 0.07] });
-      }
+    for (let u = 0.03; u < 1; u += 0.045) {
+      const z = st.zBottom - u * (st.zBottom - st.zTop);
+      balusters.push({ p: [st.cx + side * (stairHalf(z) - 0.12), stairYAt(z) + 0.48, z], s: [0.07, 0.95, 0.07] });
     }
-    instances(g, new THREE.BoxGeometry(1, 1, 1), panel, balusters);
-  };
+  }
+  instances(g, new THREE.BoxGeometry(1, 1, 1), panel, balusters);
   const newel = (x, y, z) => {
     cyl(g, 0.13, 0.17, 1.15, panel, [x, y + 0.57, z], [0, 0, 0], 12);
     box(g, 0.4, 0.18, 0.4, MAT.darkWood, [x, y + 0.09, z]);
     ball(g, 0.19, MAT.darkWood, [x, y + 1.28, z]);
   };
-  flight(stair.lower, F, stair.landing.y, 11);
-  // landing platform with carpet, rails on its south/side edges
-  box(g, stair.landing.x1 - stair.landing.x0, 0.3, stair.landing.z1 - stair.landing.z0,
-    floorWood, [cx, stair.landing.y - 0.15, (stair.landing.z0 + stair.landing.z1) / 2]);
-  box(g, stair.landing.x1 - stair.landing.x0 - 0.6, 0.04, stair.landing.z1 - stair.landing.z0 - 0.3,
-    velvet, [cx, stair.landing.y + 0.02, (stair.landing.z0 + stair.landing.z1) / 2]);
-  rail(16.5, 19.5, 13.35, 13.65, stair.landing.y);
-  rail(24.5, 27.5, 13.35, 13.65, stair.landing.y);
-  rail(16.35, 16.65, 12.1, 13.5, stair.landing.y);
-  rail(27.35, 27.65, 12.1, 13.5, stair.landing.y);
-  rail(20.0, 24.0, 11.95, 12.25, stair.landing.y); // landing north, between flights
-  flight(stair.upperW, stair.landing.y, L, 13);
-  flight(stair.upperE, stair.landing.y, L, 13);
-  // newel posts: foot of the central flight, landing corners, tops
-  newel(stair.lower.x0 + 0.12, F, stair.lower.zBottom + 0.18);
-  newel(stair.lower.x1 - 0.12, F, stair.lower.zBottom + 0.18);
-  newel(16.62, stair.landing.y, 13.5); newel(27.38, stair.landing.y, 13.5);
-  newel(stair.upperW.x0 + 0.12, L, stair.upperW.zTop - 0.15);
-  newel(stair.upperW.x1 - 0.12, L, stair.upperW.zTop - 0.15);
-  newel(stair.upperE.x0 + 0.12, L, stair.upperE.zTop - 0.15);
-  newel(stair.upperE.x1 - 0.12, L, stair.upperE.zTop - 0.15);
+  newel(st.cx - stairHalf(st.zBottom) + 0.12, F, st.zBottom + 0.18);
+  newel(st.cx + stairHalf(st.zBottom) - 0.12, F, st.zBottom + 0.18);
+  newel(st.cx - stairHalf(st.zTop) + 0.12, L, st.zTop - 0.15);
+  newel(st.cx + stairHalf(st.zTop) - 0.12, L, st.zTop - 0.15);
 
   // --- shelves everywhere (BOOK_RUNS) ---
   const runAt = {

@@ -151,7 +151,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
     if (hint && !dismissed) {
       $('controlsHintText').textContent = matchMedia('(pointer: coarse)').matches
         ? 'Follow Noodle: drag to look around him · Explore: left thumb walks, right thumb looks'
-        : 'Explore: click the ground to walk there · scroll to step forward/back · hold to walk, drag to look · WASD/arrows too, Shift hurries';
+        : 'Explore: hold mouse to walk, drag to look · WASD/arrows too, Shift hurries · Follow Noodle: drag looks around him';
       hint.hidden = false;
       const dismissHint = () => {
         hint.hidden = true;

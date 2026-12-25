@@ -134,21 +134,35 @@ export function workGate({ walking, target, pose, benchInfo, renoInfo, benchStat
 // workSpot names the active work spot ('workbench' or 'renoStand');
 // benchActive is the older spelling of workSpot === 'workbench'.
 // rand: () => [0,1). Returns { go, until, stretch }.
-export function potterDecision({ target, main, group, benchActive, workSpot = null, rand }) {
+export function potterDecision({ target, main, group, benchActive, workSpot = null, rand, positions = null }) {
   const spot = workSpot ?? (benchActive ? 'workbench' : null);
   if (spot) {
     if (target === spot) {
       // mostly stay and work; now and then a short pace to think it over
-      if (rand() < 0.2) return { go: spot === 'workbench' ? 'benchPace' : 'home', until: 5 + rand() * 3, stretch: rand() < 0.25 };
-      return { go: null, until: 40 + rand() * 30, stretch: false };
+      if (rand() < 0.12) return { go: spot === 'workbench' ? 'benchPace' : 'home', until: 8 + rand() * 6, stretch: rand() < 0.25 };
+      return { go: null, until: 90 + rand() * 60, stretch: false };
     }
     // pacing mid-build: back to the work, and stay there a while
-    return { go: spot, until: 40 + rand() * 30, stretch: false };
+    return { go: spot, until: 90 + rand() * 60, stretch: false };
   }
-  if (target !== main && rand() < 0.65) {
-    return { go: main, until: 18 + rand() * 22, stretch: false };
+  // Dec 24, user: "he moves around way too much". Pottering used to
+  // send him to a random group spot every 12-30 s — in town that
+  // meant crossing Winterpeg constantly. Now he mostly stays put
+  // for minutes at a time, and a potter is a short local drift:
+  // only spots within 18 m, only about one time in six.
+  if (target !== main && rand() < 0.5) {
+    return { go: main, until: 60 + rand() * 60, stretch: false };
   }
-  const others = (group ?? []).filter((s) => s !== target);
-  if (!others.length) return { go: null, until: 20, stretch: false };
-  return { go: others[Math.floor(rand() * others.length)], until: 12 + rand() * 18, stretch: rand() < 0.25 };
+  let others = (group ?? []).filter((s) => s !== target);
+  if (positions?.[target]) {
+    const [tx, , tz] = positions[target].pos ?? positions[target];
+    others = others.filter((s) => {
+      const pos = positions[s]?.pos ?? positions[s];
+      return pos && Math.hypot(pos[0] - tx, pos[2] - tz) <= 18;
+    });
+  }
+  if (!others.length || rand() >= 0.16) {
+    return { go: null, until: 90 + rand() * 90, stretch: rand() < 0.2 };
+  }
+  return { go: others[Math.floor(rand() * others.length)], until: 90 + rand() * 90, stretch: rand() < 0.2 };
 }

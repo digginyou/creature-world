@@ -74,13 +74,11 @@ test('loft rails hold: south edge, corners, well sides, at speed and low fps', (
   assert.equal(walk(c, GRAND.loftY, 6, { forward: 1, strafe: 1, fast: true }), GRAND.loftY);
 });
 
-test('landing north rail: cannot walk off between the split flights', () => {
-  // the Dec 24 fall: landing (y=1.95) walking north between flights
-  // used to drop to the stacks floor
-  const v = createVisitor(134, 43.3, 0, 0); // yaw 0 faces north
-  const gy = walk(v, GRAND.stair.landing.y, 6);
-  assert.equal(gy, GRAND.stair.landing.y, 'stays on the landing');
-  assert.ok(v.z > 42.6, `held by landing north rail, z=${v.z.toFixed(2)}`);
+test('arrival rails: cannot walk off the loft beside the single flight', () => {
+  const v = createVisitor(130, 38.8, Math.PI, 0); // arrival strip, walking south beside flight
+  const gy = walk(v, GRAND.loftY, 6);
+  assert.equal(gy, GRAND.loftY, 'stays on the loft');
+  assert.ok(v.z < 39.7, `held by arrival rail, z=${v.z.toFixed(2)}`);
 });
 
 test('arrival -> wings -> edge circulation stays at loft height', () => {

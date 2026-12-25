@@ -34,7 +34,6 @@ import { BUILDINGS } from './interiors.js?v=20261224w';
 import { groundHeight } from './terrain.js?v=20261224w';
 import { setLowDetail, mergeStatic } from './kit.js?v=20261224w';
 
-// declared up here: frame() can run before the debug code at the bottom of this file
 let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
 canvas.addEventListener('webglcontextlost', (e) => {
@@ -207,7 +206,7 @@ let currentPose = 'idle';
 let currentGate = { work: null, reason: 'pose:idle' };
 let currentWorkDiag = null;
 let prevPose = 'idle';
-let potterUntil = 14;
+let potterUntil = 75;
 let thoughtAt = 6;
 let thoughtIndex = 0;
 let thoughtLines = [];
@@ -343,7 +342,7 @@ async function load() {
       thoughtLines = [];
       thoughtIndex = 0;
       thoughtAt = Math.min(thoughtAt, 3);
-      potterUntil = Math.min(potterUntil, 6);
+      potterUntil = Math.min(potterUntil, 45);
       const finished = (w) => (w?.inventions ?? []).filter((i) => i.progress >= 100).length;
       const grew = prev && (next.books.length > prev.books.length || next.structures.length > prev.structures.length || finished(next) > finished(prev));
       if (grew) hopUntil = clock + 2.6;
@@ -395,41 +394,15 @@ const controls = makeControls({
     knob: document.getElementById('joystickKnob'),
   },
   onInput: () => { lastInput = performance.now(); },
-  onTap: (x, y, type) => {
+  onTap: (x, y) => {
     rayNdc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
     ray.setFromCamera(rayNdc, camera);
     if (ray.intersectObject(creature.root, true).length) { poke(); return; }
     let hit = ray.intersectObjects(belongings.clickable, true)[0]?.object;
     while (hit && !hit.userData.info) hit = hit.parent;
-    if (hit) { ui.card(hit.userData.info); return; }
-    // bare ground: walk there (mouse only; touch keeps its joystick)
-    if (mode !== 'explore' || type === 'touch') return;
-    const gy = visitorGround(visitor.x, visitor.z);
-    walkPlane.constant = -gy;
-    if (!ray.ray.intersectPlane(walkPlane, walkHit)) return;
-    if (ray.ray.direction.y > -0.02) return; // pointing at the sky
-    const dist = Math.hypot(walkHit.x - visitor.x, walkHit.z - visitor.z);
-    if (dist < 0.8 || dist > 90) return;
-    controls.walkTo(walkHit.x, walkHit.z);
+    if (hit) ui.card(hit.userData.info);
   },
 });
-// a ring on the ground where a click sent him
-const walkPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-const walkHit = new THREE.Vector3();
-const walkMarker = new THREE.Mesh(
-  new THREE.RingGeometry(0.28, 0.4, 28).rotateX(-Math.PI / 2),
-  new THREE.MeshBasicMaterial({ color: 0xffe9b0, transparent: true, opacity: 0.8, depthTest: false, fog: false }),
-);
-walkMarker.renderOrder = 20;
-walkMarker.visible = false;
-scene.add(walkMarker);
-function updateWalkMarker(t) {
-  const target = mode === 'explore' ? controls.target() : null;
-  walkMarker.visible = !!target;
-  if (!target) return;
-  walkMarker.position.set(target.x, groundHeight(target.x, target.z) + 0.06, target.z);
-  walkMarker.scale.setScalar(1 + Math.sin(t * 6) * 0.12);
-}
 
 function resize() {
   camera.aspect = innerWidth / innerHeight;
@@ -594,7 +567,7 @@ function frame(now) {
   // even him — but bench work keeps him at the bench (see poseLogic)
   potterUntil -= dt;
   if (world && !preview && walker.target !== 'sleep' && !walking && potterUntil <= 0) {
-    const decision = potterDecision({ target: walker.target, main, group: GROUPS[spot.group] ?? [], benchActive, workSpot, rand: Math.random });
+    const decision = potterDecision({ target: walker.target, main, group: GROUPS[spot.group] ?? [], benchActive, workSpot, rand: Math.random, positions: SPOTS });
     if (decision.go) walker.go(decision.go);
     if (decision.stretch) stretchUntil = clock + 1.8;
     potterUntil = decision.until;
@@ -631,7 +604,6 @@ function frame(now) {
     zone = spot.group === 'workbench' ? 'home' : (MOOD[spot.group] ? spot.group : 'world');
   } else {
     stepVisitor(visitor, controls.input(), dt, blockers, visitorGround(visitor.x, visitor.z));
-    updateWalkMarker(performance.now() / 1000);
     placeExploreCamera(dt);
     zone = zoneAt(visitor.x, visitor.z);
   }
@@ -783,7 +755,6 @@ if (params.has('debugcam')) {
 window.__world = {
   flyTo: (v) => goView(v, true), // legacy name: teleports on foot
   setMode,
-  visitor,
   get mode() { return mode; },
   walker,
   snapshot: () => ({ ticks: world?.ticks, updatedAt: world?.updatedAt, fetchedAt: world?.weather?.fetchedAt, snowDepth: world?.weather?.snowDepth, target: walker.target, walking: walker.walking, pose: currentPose, activity: world?.now.activity }),

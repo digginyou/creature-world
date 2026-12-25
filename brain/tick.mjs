@@ -27,7 +27,7 @@ export async function loadState(file) {
 // How long one decision lasts. Wakes inside that window are quiet: no new journal
 // entry, no AI call, just the weather outside moving. 0 disables the gate entirely.
 export const decideEveryMinutes = (env = {}) => {
-  const minutes = Number(env.DECIDE_EVERY_MINUTES ?? 45);
+  const minutes = Number(env.DECIDE_EVERY_MINUTES ?? 60);
   return Number.isFinite(minutes) && minutes > 0 ? minutes : 0;
 };
 

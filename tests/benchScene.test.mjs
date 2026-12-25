@@ -92,11 +92,11 @@ test('bench work keeps him at the bench; pacing breaks are short', () => {
       const d = potterDecision({ target, main: 'workbench', group: ['workbench', 'benchPace'], benchActive: true, rand });
       if (d.go) target = d.go;
       until = d.until;
-      if (target === 'benchPace') assert.ok(d.until <= 8, `pace break too long: ${d.until}`);
+      if (target === 'benchPace') assert.ok(d.until <= 14, `pace break too long: ${d.until}`);
     }
   }
   assert.ok(atBench / total > 0.8, `bench work should keep him at the bench, was ${(100 * atBench / total).toFixed(0)}%`);
-  const drift = potterDecision({ target: 'workbench', main: 'workbench', group: ['workbench', 'benchPace'], benchActive: false, rand: () => 0.5 });
+  const seq = [0.1, 0.5]; const drift = potterDecision({ target: 'workbench', main: 'workbench', group: ['workbench', 'benchPace'], benchActive: false, rand: () => seq.shift() ?? 0.5 });
   assert.equal(drift.go, 'benchPace');
 });
 

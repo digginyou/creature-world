@@ -195,6 +195,16 @@ export function instinct({ state, allowed, reason, weather, time = null, rand = 
     if (allowed.includes('garden')) return goTo('garden', 'inspecting the garden', 'The plants are doing their best. So am I. We are a team.', 'Hello, plants.', 'wistful');
     if (allowed.includes('home')) return goTo('home', 'looking out the window', 'Warm inside, weather outside. That is the correct arrangement and I will defend it.', 'Cozy. Defended.', 'wistful');
   }
+  // Dec 24: he used to relocate every decision because the pool
+  // excluded wherever he already was. Needs/errands above still
+  // move him; a free choice now often just stays and settles in.
+  if (allowed.includes(state.now.location) && rand() < 0.55) {
+    let [activity, thought, say] = pickFrom(MOMENTS[state.now.location], rand);
+    if (time && isChristmas(time) && CHRISTMAS_MOMENTS[state.now.location] && rand() < 0.45) {
+      [activity, thought, say] = pickFrom(CHRISTMAS_MOMENTS[state.now.location], rand);
+    }
+    return { location: state.now.location, activity, thought, say, mood: 'content', nextCuriosity: pickFrom(TOPICS, rand) };
+  }
   const options = allowed.filter((l) => l !== state.now.location);
   const pool = options.length ? options : allowed;
   // his dominant trait pulls the free choice toward its places, often

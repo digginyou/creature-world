@@ -68,18 +68,13 @@ test('visitor walks in the grand doors, climbs the stair, reaches a nook', () =>
   walk(v, 5, 0);
   assert.ok(v.z < GRAND.z1 && v.z > GRAND.cz, `inside the hall, z=${v.z.toFixed(1)}`); // stopped by the tree ring
   assert.equal(zoneAt(v.x, v.z), 'library');
-  // up the grand staircase: central flight to the landing, then
-  // the west upper flight to the north gallery
+  // up the ONE wide widening staircase, foot to loft in one flight
   const c = createVisitor(134, 46.9, 0);
-  const landingGround = walk(c, 1.35, GRAND.floorY);
-  assert.ok(Math.abs(landingGround - GRAND.stair.landing.y) < 0.35,
-    `reached the landing, ground ${landingGround.toFixed(2)} at z=${c.z.toFixed(1)}`);
-  const u = createVisitor(130.25, 43.3, 0);
-  const topGround = walk(u, 3, GRAND.stair.landing.y);
-  assert.ok(u.z < GRAND.z0 + 3.8, `reached the deep loft arrival strip, z=${u.z.toFixed(1)}`);
+  const topGround = walk(c, 4, GRAND.floorY);
+  assert.ok(c.z < GRAND.z0 + 3.8, `reached the deep loft arrival strip, z=${c.z.toFixed(1)}`);
   assert.ok(Math.abs(topGround - GRAND.loftY) < 0.05, `loft height ${topGround}`);
-  assert.ok(Math.abs(stairY(134, 44.7) - 1.45) < 0.1, 'central flight mid-height');
-  assert.equal(stairY(134, 43.3), GRAND.stair.landing.y, 'landing height');
+  assert.ok(Math.abs(stairY(134, 43.3) - 2.05) < 0.1, 'single flight mid-height');
+  assert.equal(stairY(134, 46.9), GRAND.floorY, 'foot at floor height');
   // under the loft stays ground floor (no teleport up), on it stays loft
   assert.equal(libraryGround(125.05, 40.6, GRAND.floorY), GRAND.floorY);
   assert.equal(libraryGround(125.05, 40.6, GRAND.loftY), GRAND.loftY);
@@ -239,26 +234,21 @@ test('loft is deep, half the building, not wrap-around; stacks underneath', asyn
   assert.match(builder, /bulb curve, not the dim pane curve/);
 });
 
-test('grand staircase: split flights, rails on edges following slope, none across', async () => {
+test('grand staircase: one wide widening flight, rails on flared edges, none across', async () => {
   const st = GRAND.stair;
-  assert.ok(st.lower.x1 - st.lower.x0 >= 5, 'central flight is wide');
-  assert.ok(st.landing.x1 - st.landing.x0 >= 10, 'landing is grand');
-  assert.ok(st.upperW.x1 - st.upperW.x0 >= 3.4 && st.upperE.x1 - st.upperE.x0 >= 3.4);
-  // railing blockers hug flight edges: sample each flight centreline
-  // at body height — no blocker may cross it
+  assert.ok(st.widthBottom >= 7.5 && st.widthTop >= 5, 'one wide flight');
+  assert.ok(st.widthBottom > st.widthTop + 2, 'widens toward the foot');
+  assert.ok(!st.lower && !st.upperW && !st.upperE && !st.landing, 'no split flights or landing');
   const boxes = grandLibraryBlockers();
-  for (const f of [st.lower, st.upperW, st.upperE]) {
-    const cx = (f.x0 + f.x1) / 2;
-    for (let z = f.zTop + 0.3; z < f.zBottom; z += 0.3) {
-      const y = stairY(cx, z);
-      const hit = boxes.some((b) => cx > b.x0 && cx < b.x1 && z > b.z0 && z < b.z1
-        && b.y0 < y + 1.0 && b.y1 > y + 0.3);
-      assert.ok(!hit, `rail crosses flight at ${cx},${z.toFixed(1)}`);
-    }
+  for (let z = st.zTop + 0.3; z < st.zBottom; z += 0.3) {
+    const y = stairY(st.cx, z);
+    const hit = boxes.some((b) => st.cx > b.x0 && st.cx < b.x1 && z > b.z0 && z < b.z1
+      && b.y0 < y + 1.0 && b.y1 > y + 0.3);
+    assert.ok(!hit, `rail crosses flight at ${st.cx},${z.toFixed(1)}`);
   }
   // builder slope rails rise north (+slope), not the old -slope bug
   const builder = await readFile(new URL('../site/js/grandLibrary.js', import.meta.url), 'utf8');
-  assert.match(builder, /\[slope, 0, 0\]/);
+  assert.match(builder, /\[slope, side \* flare, 0\]/);
   assert.ok(!builder.includes('[-slope, 0, 0]'), 'old wrong-way rail rotation gone');
   assert.match(builder, /newel\(/);
 });

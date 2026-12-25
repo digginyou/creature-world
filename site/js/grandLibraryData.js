@@ -46,15 +46,11 @@ export const GRAND_LOCAL = {
   door: { x0: 20.7, x1: 23.3, z: 22.5 },
   tree: { x: 22, z: 17.9, height: 6.4, trunkR: 0.34 }, // centre of the open (south) half
   fireplace: { x: 8.3, z: 18.0 }, // west wall, open half: left as you enter
-  // the grand staircase: a wide central flight rises north from the
-  // open hall to a landing at the loft edge, then splits into two
-  // flights arriving on the deep loft's north strip
-  stair: {
-    lower: { x0: 19.5, x1: 24.5, zTop: 13.5, zBottom: 15.9 },
-    landing: { x0: 16.5, x1: 27.5, z0: 12.1, z1: 13.5, y: 1.95 },
-    upperW: { x0: 16.5, x1: 20.0, zTop: 9.3, zBottom: 12.1 },
-    upperE: { x0: 24.0, x1: 27.5, zTop: 9.3, zBottom: 12.1 },
-  },
+  // the grand staircase (Dec 24, user: "one wide widening staircase
+  // not the two wings halfway up"): ONE flight from the open hall
+  // to the deep loft, flaring wider toward its foot — 7.8 m wide
+  // at the bottom, 5.2 m at the top, no landing, no split.
+  stair: { cx: 22, zTop: 9.3, zBottom: 16.4, widthTop: 5.2, widthBottom: 7.8 },
 };
 export const GRAND = {
   ...GRAND_LOCAL,
@@ -68,13 +64,12 @@ export const GRAND = {
   },
   tree: { ...GRAND_LOCAL.tree, x: GRAND_LOCAL.tree.x + LIBRARY_OFFSET.x, z: GRAND_LOCAL.tree.z + LIBRARY_OFFSET.z },
   fireplace: { x: GRAND_LOCAL.fireplace.x + LIBRARY_OFFSET.x, z: GRAND_LOCAL.fireplace.z + LIBRARY_OFFSET.z },
-  stair: Object.fromEntries(Object.entries(GRAND_LOCAL.stair).map(([k, f]) => [k, {
-    ...f,
-    x0: f.x0 + LIBRARY_OFFSET.x, x1: f.x1 + LIBRARY_OFFSET.x,
-    ...(f.zTop !== undefined
-      ? { zTop: f.zTop + LIBRARY_OFFSET.z, zBottom: f.zBottom + LIBRARY_OFFSET.z }
-      : { z0: f.z0 + LIBRARY_OFFSET.z, z1: f.z1 + LIBRARY_OFFSET.z }),
-  }])),
+  stair: {
+    ...GRAND_LOCAL.stair,
+    cx: GRAND_LOCAL.stair.cx + LIBRARY_OFFSET.x,
+    zTop: GRAND_LOCAL.stair.zTop + LIBRARY_OFFSET.z,
+    zBottom: GRAND_LOCAL.stair.zBottom + LIBRARY_OFFSET.z,
+  },
 };
 export const OLD_LIBRARY = { w: 10.6, d: 8.15, wallH: 4.6 };
 export const grandFootprint = (GRAND.x1 - GRAND.x0) * (GRAND.z1 - GRAND.z0);
@@ -152,23 +147,18 @@ export const LOFT_SLAB_RECTS = [
 export const LOFT_RECTS = LOFT_SLAB_RECTS;
 export const inLoft = (x, z) => LOFT_SLAB_RECTS.some((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1);
 export const underLoft = (x, z) => inGrandLibrary(x, z) && z <= LOFT.z1 && !inStair(x, z);
-const inFlight = (f, x, z) => x >= f.x0 && x <= f.x1 && z >= f.zTop && z <= f.zBottom;
-export const inStair = (x, z) => inFlight(GRAND.stair.lower, x, z)
-  || inFlight(GRAND.stair.upperW, x, z) || inFlight(GRAND.stair.upperE, x, z)
-  || (x >= GRAND.stair.landing.x0 && x <= GRAND.stair.landing.x1
-    && z >= GRAND.stair.landing.z0 && z <= GRAND.stair.landing.z1);
-// height on a flight at z: linear between its two ends
-const flightY = (f, z, yBottom, yTop) => yBottom
-  + ((f.zBottom - z) / (f.zBottom - f.zTop)) * (yTop - yBottom);
-export function stairY(x, z) {
+// half-width of the widening flight at world z: flares to the foot
+export function stairHalfWidthAt(z) {
   const st = GRAND.stair;
-  if (inFlight(st.lower, x, z)) return flightY(st.lower, z, GRAND.floorY, st.landing.y);
-  if (inFlight(st.upperW, x, z)) return flightY(st.upperW, z, st.landing.y, GRAND.loftY);
-  if (inFlight(st.upperE, x, z)) return flightY(st.upperE, z, st.landing.y, GRAND.loftY);
-  if (x >= st.landing.x0 && x <= st.landing.x1 && z >= st.landing.z0 && z <= st.landing.z1) {
-    return st.landing.y;
-  }
-  return null;
+  const t = Math.min(1, Math.max(0, (z - st.zTop) / (st.zBottom - st.zTop)));
+  return (st.widthTop + (st.widthBottom - st.widthTop) * t) / 2;
+}
+export const inStair = (x, z) => z >= GRAND.stair.zTop && z <= GRAND.stair.zBottom
+  && Math.abs(x - GRAND.stair.cx) <= stairHalfWidthAt(z);
+export function stairY(x, z) {
+  if (!inStair(x, z)) return null;
+  const st = GRAND.stair;
+  return GRAND.floorY + ((st.zBottom - z) / (st.zBottom - st.zTop)) * (GRAND.loftY - GRAND.floorY);
 }
 
 // ground height inside the hall. The same xz can be ground floor
@@ -290,37 +280,28 @@ export function grandLibraryBlockers({ christmas = false } = {}) {
     // round the stair well — gaps only at the stair mouth/flights
     B(x0, 16.5, L, L + 1.05, 13.7, 14.0), B(27.5, x1, L, L + 1.05, 13.7, 14.0), // full wing width: no corner gap
     B(16.35, 16.65, L, L + 1.05, 9.3, 14.0), B(27.35, 27.65, L, L + 1.05, 9.3, 14.0),
-    B(20.0, 24.0, L, L + 1.05, 9.15, 9.45), // well rail between the flights
+    B(16.5, 19.4, L, L + 1.05, 9.15, 9.45), B(24.6, 27.5, L, L + 1.05, 9.15, 9.45), // arrival rails either side of the single flight
     // loft shelf walls behind/around the nooks (no tables upstairs)
     B(8.4, 18.9, L, L + 3.3, 5.7, 6.3), B(25.1, 35.6, L, L + 3.3, 5.7, 6.3),
     B(7.7, 8.3, L, L + 3.3, 6.5, 13.5), B(35.7, 36.3, L, L + 3.3, 6.5, 13.5),
     B(12.0, 12.4, L, L + 2.9, 7.6, 12.9), B(31.6, 32.0, L, L + 2.9, 7.6, 12.9), // loft stack rows
-    // stair landing platform + its rails (south edge split by the
-    // central flight, side edges closed)
-    B(16.5, 27.5, 1.65, 1.9, 12.1, 13.5),
-    B(16.5, 19.5, 1.95, 3.0, 13.35, 13.65), B(24.5, 27.5, 1.95, 3.0, 13.35, 13.65),
-    B(16.35, 16.65, 1.95, 3.0, 12.1, 13.5), B(27.35, 27.65, 1.95, 3.0, 12.1, 13.5),
-    // landing north edge between the split flights: without this rail
-    // a visitor could walk off the landing into the well and drop to
-    // the stacks floor (found Dec 24 by walk simulation)
-    B(20.0, 24.0, 1.95, 3.0, 11.95, 12.25),
   ];
   // stair balustrades: stepped boxes following each flight's slope
   // on both edges, heights from the flight itself — a climber can't
   // fall off sideways, and no rail crosses a flight or the landing
-  const flightRails = (f, yBottom, yTop) => {
-    for (let i = 0; i < 6; i += 1) {
-      const za = f.zTop + (i * (f.zBottom - f.zTop)) / 6;
-      const zb = f.zTop + ((i + 1) * (f.zBottom - f.zTop)) / 6;
-      const y = yBottom + ((f.zBottom - (za + zb) / 2) / (f.zBottom - f.zTop)) * (yTop - yBottom);
-      boxes.push(B(f.x0 - 0.16, f.x0 + 0.04, y - 0.35, y + 1.0, za, zb));
-      boxes.push(B(f.x1 - 0.04, f.x1 + 0.16, y - 0.35, y + 1.0, za, zb));
-    }
-  };
+  // balustrades follow the flare: stepped boxes along each widening
+  // edge, heights from the flight itself
   const st = GRAND_LOCAL.stair;
-  flightRails(st.lower, F, st.landing.y);
-  flightRails(st.upperW, st.landing.y, L);
-  flightRails(st.upperE, st.landing.y, L);
+  for (let i = 0; i < 10; i += 1) {
+    const za = st.zTop + (i * (st.zBottom - st.zTop)) / 10;
+    const zb = st.zTop + ((i + 1) * (st.zBottom - st.zTop)) / 10;
+    const zm = (za + zb) / 2;
+    const t = (zm - st.zTop) / (st.zBottom - st.zTop);
+    const half = (st.widthTop + (st.widthBottom - st.widthTop) * t) / 2;
+    const y = F + ((st.zBottom - zm) / (st.zBottom - st.zTop)) * (L - F);
+    boxes.push(B(st.cx - half - 0.16, st.cx - half + 0.04, y - 0.35, y + 1.0, za, zb));
+    boxes.push(B(st.cx + half - 0.04, st.cx + half + 0.16, y - 0.35, y + 1.0, za, zb));
+  }
   // the authored interior boxes above are in west-lot coordinates;
   // carry them to the centre lot, then add the courtyard furniture
   const moved = boxes.map((b) => ({

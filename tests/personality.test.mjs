@@ -235,10 +235,10 @@ test('instinct speaks in his dominant trait and steers toward its places', () =>
   // free choice: brave Noodle heads for town; tidy Noodle stays home
   const base = { ...newWorld(), name: 'Noodle', journal: [{ location: 'shops' }], needs: { hunger: 20, happiness: 60, curiosity: 40 } };
   base.now = { ...base.now, location: 'library' };
-  const braveChoice = instinct({ state: { ...base, personality: brave }, allowed: ALL, reason: null, weather: null, rand: () => 0.1 });
+  const seqB = [0.9, 0.1, 0.1, 0.1]; const braveChoice = instinct({ state: { ...base, personality: brave }, allowed: ALL, reason: null, weather: null, rand: () => seqB.shift() ?? 0.1 });
   assert.equal(braveChoice.location, 'town');
   const tidy = withTraits({ tidiness: 95, sentimentality: 20, bravery: 20, sociability: 20, pride: 20, mischief: 20 });
-  const tidyChoice = instinct({ state: { ...base, personality: tidy }, allowed: ALL, reason: null, weather: null, rand: () => 0.1 });
+  const seqT = [0.9, 0.1, 0.1, 0.1]; const tidyChoice = instinct({ state: { ...base, personality: tidy }, allowed: ALL, reason: null, weather: null, rand: () => seqT.shift() ?? 0.1 });
   assert.equal(tidyChoice.location, 'home');
   assert.match(tidyChoice.thought, /sorted|tidy corner/i, 'the moment itself is tidy-flavored');
 });

@@ -232,12 +232,11 @@ test('an overlapping run is skipped', () => world(async (file) => {
   assert.equal(again.ticks, 1);
 }));
 
-test('he cannot read for more than a couple of half hours in a row', () => world(async (file) => {
+test('he can settle in and read for several stretches in a row', () => world(async (file) => {
   const net = fakeNet({ reply: { location: 'library', thought: 'more books' } });
   const places = [];
   for (let i = 0; i < 4; i += 1) places.push((await tick({ file, env, now: new Date(NOON.getTime() + i * 1800e3), log: quiet, fetchImpl: net })).now.location);
-  assert.ok(!(places[0] === places[1] && places[1] === places[2]), places.join());
-  assert.ok(new Set(places).size > 1);
+  assert.deepEqual(places.slice(0, 3), ['library', 'library', 'library'], places.join());
 }));
 
 test('wild invention parts are clamped', () => {
@@ -334,7 +333,7 @@ test('the weather still moves while he is absorbed in something', () => world(as
 test('once the stretch is over he chooses again', () => world(async (file) => {
   await tick({ file, env: live, now: NOON, log: quiet, fetchImpl: fakeNet({ reply: { location: 'library', thought: 'books' } }) });
   const calls = [];
-  const later = await tick({ file, env: live, now: new Date(NOON.getTime() + 46 * 60000), log: quiet, fetchImpl: fakeNet({ calls, reply: { location: 'home', thought: 'tea' } }) });
+  const later = await tick({ file, env: live, now: new Date(NOON.getTime() + 61 * 60000), log: quiet, fetchImpl: fakeNet({ calls, reply: { location: 'home', thought: 'tea' } }) });
   assert.equal(later.ticks, 2);
   assert.equal(later.now.thought, 'tea');
   assert.ok(calls.some((c) => c.url.includes('generativelanguage')));
