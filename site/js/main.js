@@ -6,32 +6,32 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261224k';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261224k';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224k';
-import { makeRenovation } from './renovation.js?v=20261224k';
-import { makeGrove } from './grove.js?v=20261224k';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224k';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224k';
-import { lookoutGround } from './townLayout.js?v=20261224k';
-import { shopFloorY } from './shopData.js?v=20261224k';
-import { buildShops } from './shops.js?v=20261224k';
-import { buildTown } from './town.js?v=20261224k';
-import { buildChristmas } from './christmas.js?v=20261224k';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224k';
-import { makeSky, winnipegNow } from './sky.js?v=20261224k';
-import { makeCreature } from './creature.js?v=20261224k';
-import { makeBelongings } from './belongings.js?v=20261224k';
-import { makeWalker, SPOTS } from './nav.js?v=20261224k';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224k';
-import { dangerOutside, INDOORS } from './rules.js?v=20261224k';
-import { makeUI } from './ui.js?v=20261224k';
-import { resolveTier, rememberTier } from './quality.js?v=20261224k';
-import { makeControls } from './controls.js?v=20261224k';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261224k';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224k';
-import { BUILDINGS } from './interiors.js?v=20261224k';
-import { groundHeight } from './terrain.js?v=20261224k';
+import { buildHouse } from './house.js?v=20261224l';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261224l';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224l';
+import { makeRenovation } from './renovation.js?v=20261224l';
+import { makeGrove } from './grove.js?v=20261224l';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224l';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224l';
+import { lookoutGround } from './townLayout.js?v=20261224l';
+import { shopFloorY } from './shopData.js?v=20261224l';
+import { buildShops } from './shops.js?v=20261224l';
+import { buildTown } from './town.js?v=20261224l';
+import { buildChristmas } from './christmas.js?v=20261224l';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224l';
+import { makeSky, winnipegNow } from './sky.js?v=20261224l';
+import { makeCreature } from './creature.js?v=20261224l';
+import { makeBelongings } from './belongings.js?v=20261224l';
+import { makeWalker, SPOTS } from './nav.js?v=20261224l';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224l';
+import { dangerOutside, INDOORS } from './rules.js?v=20261224l';
+import { makeUI } from './ui.js?v=20261224l';
+import { resolveTier, rememberTier } from './quality.js?v=20261224l';
+import { makeControls } from './controls.js?v=20261224l';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261224l';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224l';
+import { BUILDINGS } from './interiors.js?v=20261224l';
+import { groundHeight } from './terrain.js?v=20261224l';
 
 const canvas = document.getElementById('scene');
 const params = new URLSearchParams(location.search);
@@ -556,6 +556,12 @@ sky.apply = (...args) => {
 
 walker.teleport('library');
 refresh();
+// The world stands before his save arrives: start drawing and take the
+// loading sign down now, so a slow/hung world.json fetch can never leave
+// a visitor staring at "Lighting the candles…" (Dec 24 desktop report).
+requestAnimationFrame(frame);
+document.body.classList.add('ready');
+setTimeout(() => document.getElementById('loading')?.remove(), 900); // the candles are lit; the sign can go
 await load();
 if (walker.target) {
   walker.teleport(mainSpot());
@@ -577,9 +583,6 @@ if (PREVIEWS[params.get('preview')]) { preview = params.get('preview'); refresh(
 setInterval(load, 20_000);
 addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(refresh, 5 * 60_000);
-requestAnimationFrame(frame);
-document.body.classList.add('ready');
-setTimeout(() => document.getElementById('loading')?.remove(), 900); // the candles are lit; the sign can go
 if (params.has('debug')) {
   window.__scene = scene;
   window.__camera = camera;
