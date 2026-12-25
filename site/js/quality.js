@@ -77,3 +77,13 @@ export function detailVerdict(medianSeconds) {
   if (medianSeconds < 0.026) return 'settled';
   return 'hold';
 }
+
+// Severe frames only count after warmup. On phones the first seconds are
+// shader compilation: several >0.5s frames are normal startup, not a
+// struggling GPU, and counting them cascaded detail down and popped the
+// render notice over the touch joystick (Dec 24 mobile report). A desktop
+// that is genuinely drawing a frame every few seconds is still severe
+// after warmup, so the dark-canvas rescue still fires there.
+export function severeFrameCounts(elapsedSeconds, frameNo) {
+  return elapsedSeconds > 6 && frameNo > 20;
+}

@@ -139,4 +139,5 @@ nav button { padding: 7px 18px; font-size: 14.5px; }
   .about-trait-label { font-size: 12px; }
 }
 
-#renderNotice { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 40; background: var(--panel); border: 1px solid var(--edge); border-radius: 999px; padding: 8px 14px; }
+#renderNotice { position: fixed; left: 50%; top: calc(64px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 40; max-width: calc(100% - 24px); text-align: center; background: var(--panel); border: 1px solid var(--edge); border-radius: 999px; padding: 8px 14px; pointer-events: none; }
+#renderNotice button { pointer-events: auto; }

@@ -6,32 +6,32 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261224m';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261224m';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224m';
-import { makeRenovation } from './renovation.js?v=20261224m';
-import { makeGrove } from './grove.js?v=20261224m';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224m';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224m';
-import { lookoutGround } from './townLayout.js?v=20261224m';
-import { shopFloorY } from './shopData.js?v=20261224m';
-import { buildShops } from './shops.js?v=20261224m';
-import { buildTown } from './town.js?v=20261224m';
-import { buildChristmas } from './christmas.js?v=20261224m';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224m';
-import { makeSky, winnipegNow } from './sky.js?v=20261224m';
-import { makeCreature } from './creature.js?v=20261224m';
-import { makeBelongings } from './belongings.js?v=20261224m';
-import { makeWalker, SPOTS } from './nav.js?v=20261224m';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224m';
-import { dangerOutside, INDOORS } from './rules.js?v=20261224m';
-import { makeUI } from './ui.js?v=20261224m';
-import { resolveTier, rememberTier, useComposer, detailVerdict } from './quality.js?v=20261224m';
-import { makeControls } from './controls.js?v=20261224m';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261224m';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224m';
-import { BUILDINGS } from './interiors.js?v=20261224m';
-import { groundHeight } from './terrain.js?v=20261224m';
+import { buildHouse } from './house.js?v=20261224n';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261224n';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224n';
+import { makeRenovation } from './renovation.js?v=20261224n';
+import { makeGrove } from './grove.js?v=20261224n';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224n';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224n';
+import { lookoutGround } from './townLayout.js?v=20261224n';
+import { shopFloorY } from './shopData.js?v=20261224n';
+import { buildShops } from './shops.js?v=20261224n';
+import { buildTown } from './town.js?v=20261224n';
+import { buildChristmas } from './christmas.js?v=20261224n';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224n';
+import { makeSky, winnipegNow } from './sky.js?v=20261224n';
+import { makeCreature } from './creature.js?v=20261224n';
+import { makeBelongings } from './belongings.js?v=20261224n';
+import { makeWalker, SPOTS } from './nav.js?v=20261224n';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224n';
+import { dangerOutside, INDOORS } from './rules.js?v=20261224n';
+import { makeUI } from './ui.js?v=20261224n';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts } from './quality.js?v=20261224n';
+import { makeControls } from './controls.js?v=20261224n';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261224n';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224n';
+import { BUILDINGS } from './interiors.js?v=20261224n';
+import { groundHeight } from './terrain.js?v=20261224n';
 
 const canvas = document.getElementById('scene');
 canvas.addEventListener('webglcontextlost', (e) => {
@@ -399,12 +399,14 @@ function applyDetail() {
   renderer.shadowMap.enabled = step.shadows !== false;
 }
 let severeFrames = 0;
+let firstFrameAt = 0;
 function showRenderNotice(text) {
   const el = document.getElementById('renderNotice');
   if (!el || el.dataset.shown) return;
   el.dataset.shown = '1';
-  el.innerHTML = text + ' <button id="renderLow">Use Low quality</button>';
+  el.innerHTML = text + ' <button id="renderLow">Use Low quality</button> <button id="renderDismiss" aria-label="Dismiss">✕</button>';
   el.hidden = false;
+  document.getElementById('renderDismiss').addEventListener('click', () => { el.hidden = true; });
   document.getElementById('renderLow').addEventListener('click', () => {
     rememberTier('low');
     const u = new URL(location.href);
@@ -413,6 +415,7 @@ function showRenderNotice(text) {
   });
 }
 function watchFrame(seconds) {
+  if (!firstFrameAt) firstFrameAt = performance.now();
   // only the middle setting tunes itself; Max and Low stay where they were put
   if (tier !== 'optimal' || detail.checks >= 9) return;
   if (document.hidden) return;
@@ -420,7 +423,7 @@ function watchFrame(seconds) {
   // drawing one frame every few seconds never shed detail and the
   // canvas sat dark. Severe frames step down at once; three of them
   // drop postprocessing entirely and offer Low.
-  if (detailVerdict(seconds) === 'severe') {
+  if (detailVerdict(seconds) === 'severe' && severeFrameCounts((performance.now() - firstFrameAt) / 1000, frameNo)) {
     severeFrames += 1;
     if (detail.step < STEPS.length - 1) { detail.step += 1; applyDetail(); }
     if (severeFrames >= 3) {
@@ -735,8 +738,8 @@ window.__world = {
       quality,
       pixelRatio,
       drawingBuffer: [renderer.domElement.width, renderer.domElement.height],
-      passes: composer.passes.map((p) => p.constructor.name),
-      bloom: bloom.enabled,
+      passes: composer ? composer.passes.map((p) => p.constructor.name) : [],
+      bloom: bloom ? bloom.enabled : false,
       shadows: renderer.shadowMap.enabled,
       tier,
     };
