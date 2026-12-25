@@ -10,6 +10,7 @@ import { recordGiftUse, giftMentioned, favouriteGift, giftReflection } from './g
 import { humourLine, callbackMoment, evolveHumour } from './humour.mjs';
 import { isChristmas, christmasSeasonYear } from '../site/js/christmasData.js';
 import { KEEPERS, KEEPER_IDS, VENUES, JOBS, eligibleJobs, applyJob, applyOrder, recordKeeper, keeperForShop, greetingFor, cleanKeepers } from '../site/js/townLifeData.js';
+import { WEEK, DAY_NAMES, weekdayIndex, recordRhythm, friendshipBeat, friendshipTier, HOME_PROJECTS, isHomeProject, activeHomeProject, chooseHomeProject, projectStage } from '../site/js/phase2Data.js';
 
 const OUTDOORS = ['garden', 'park', 'shops', 'town'];
 
@@ -226,6 +227,13 @@ function townLifeLines(state, allowed, time) {
   const lines = [
     `TOWN LIFE: Mabel's Café (Mabel, 7:00-17:00) and The Daily Crumb bakery (Petra, 6:00-15:00) on Main Street are real rooms you walk into: counter, display case of baked goods, tables, menu board. Order with "cafe": {"venue":"cafe"|"bakery","order": item id}. Café menu: ${VENUES.cafe.menu.map((m) => `${m.id} ${m.price}c`).join(', ')}. Bakery: ${VENUES.bakery.menu.map((m) => `${m.id} ${m.price}c`).join(', ')}. The shop counters have keepers too: Walter (Timber & Tack), June (Seed & Soil), Ellis (Ink & Paper). They remember you${known.length ? `: ${known.join('; ')}` : ''}. Greet them by name when you visit.`,
   ];
+  const today = WEEK[weekdayIndex(time)];
+  lines.push(`WEEKLY RHYTHM: Winterpeg keeps a gentle week — ${WEEK.map((e) => `${DAY_NAMES[e.day].slice(0, 3)} ${e.title.toLowerCase()}`).join(', ')}. Today is ${DAY_NAMES[today.day]}: ${today.title} (${today.window[0]}:00-${today.window[1]}:00, in the ${today.location}). It is an invitation, not a duty: needs and mood override it, and rest Sunday means rest. If you join in, add "rhythm": {"id": "${today.id}"}.`);
+  const friends = KEEPER_IDS.filter((id) => keepers[id].familiarity >= 12)
+    .map((id) => `${KEEPERS[id].name} (${friendshipTier(keepers[id])}${keepers[id].preference ? `, remembers you like ${keepers[id].preference}` : ''}${keepers[id].favours ? `, ${keepers[id].favours} favours done` : ''})`);
+  if (friends.length) lines.push(`FRIENDS: ${friends.join('; ')}. Friendships deepen slowly: small favours, shared jokes and callbacks, remembering preferences, the odd small gift. Chat at the counter or bench when you visit; do not force it.`);
+  const home = activeHomeProject(state);
+  if (home) lines.push(`HOME PROJECT (one at a time): "${home.name}" — stage ${projectStage(home.builds, home.progress).index + 1} of ${projectStage(home.builds, home.progress).total}: ${projectStage(home.builds, home.progress).label}, ${home.progress}% done. Work on it at home, in the garden or at the workbench across days; materials come from the shops with coins you earn. When finished it will be used: ${HOME_PROJECTS[home.builds].use}.`);
   const jobs = eligibleJobs(state, { allowed, hour: time?.hour ?? 12 });
   if (jobs.length) {
     lines.push(`EARNING: small jobs are open if you want coins (earning is how your purse grows; gifts are only a top-up): ${jobs.map((id) => `"${id}" (${JOBS[id].title}, ${JOBS[id].pay} coins, in ${JOBS[id].location})`).join('; ')}. Take one with "job": {"id": ...} and make the activity the work itself. At most two jobs a day; nobody expects you to grind — most days are your own.`);
@@ -406,6 +414,16 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
     }
   }
 
+  // Phase 2: joining today's rhythm event, and a friendship beat
+  // with whichever keeper he visited (bounded in phase2Data)
+  if (!asleep && d.rhythm?.id) {
+    const done = recordRhythm(next, d.rhythm.id, stamp);
+    if (done) next.now.rhythm = done;
+  }
+  if (!asleep && next.now.keeper?.id) {
+    const beat = friendshipBeat(next, next.now.keeper.id, { now, stamp, rand });
+    if (beat) next.now.friendship = beat;
+  }
   if (Array.isArray(d.quips)) {
     const tired = new Set(tiredWords(state.journal));
     const fresh = d.quips.map((q) => text(q, 100)).filter((q) => q && ![...words(q)].some((w) => tired.has(w)));
@@ -567,10 +585,12 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
       // Gemini did not propose one: pick something near where he is
       const here = free().filter((k) => STRUCTURES[k].zone === location);
       const pool = here.length ? here : free();
-      const kind = pool[Math.floor(rand() * pool.length)];
+      // Phase 2: prefer a home project in his current zone
+      const homePick = chooseHomeProject(next, { rand });
+      const kind = homePick && STRUCTURES[homePick].zone === location ? homePick : pool[Math.floor(rand() * pool.length)];
       start = { name: STRUCTURES[kind].label, why: STRUCTURES[kind].idea, builds: kind };
     }
-    if (start?.builds && active().length < 2 && free().includes(start.builds)) {
+    if (start?.builds && active().length < 2 && free().includes(start.builds) && !(isHomeProject(start.builds) && activeHomeProject(next))) {
       next.projects.push({ id: id('project'), name: text(start.name, 50, STRUCTURES[start.builds].label), why: text(start.why, 160, STRUCTURES[start.builds].idea), builds: start.builds, progress: 0, startedAt: stamp, needs: { ...(STRUCTURE_NEEDS[start.builds] ?? {}) }, got: {} });
     }
     next.noProjectTicks = active().length ? 0 : (state.noProjectTicks ?? 0) + 1;

@@ -14,7 +14,7 @@
 // the blockers below are the same boxes the visitor slides along
 // and the nav audit sweeps.
 
-import { shopLocal } from './shopData.js?v=20261225f';
+import { shopLocal } from './shopData.js?v=20261225g';
 
 export const VENUES = {
   cafe: {
@@ -187,6 +187,12 @@ export function cleanKeepers(raw) {
       familiarity: Math.min(100, num(k.familiarity)),
       lastAt: typeof k.lastAt === 'string' ? k.lastAt : null,
       lastItem: typeof k.lastItem === 'string' ? k.lastItem.slice(0, 60) : null,
+      // Phase 2 friendship memory (phase2Data.friendshipBeat)
+      favours: num(k.favours), giftsGiven: num(k.giftsGiven), giftsReceived: num(k.giftsReceived),
+      sharedJokes: num(k.sharedJokes),
+      preference: typeof k.preference === 'string' ? k.preference.slice(0, 60) : null,
+      lastFavourAt: typeof k.lastFavourAt === 'string' ? k.lastFavourAt : null,
+      lastGiftAt: typeof k.lastGiftAt === 'string' ? k.lastGiftAt : null,
     };
   }
   return out;

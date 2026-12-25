@@ -277,6 +277,11 @@ export const STRUCTURE_NEEDS = {
   lamppost: { glass: 1, screws: 1 },
   picnic: { fabric: 1 },
   firepit: {},
+  'garden-bed': { plank: 3, soil: 1, seeds: 1 },
+  bookshelf: { plank: 3, screws: 1, sandpaper: 1 },
+  quilt: { fabric: 2, string: 1 },
+  'pantry-shelves': { plank: 2, screws: 1, labels: 1 },
+  'porch-repair': { plank: 2, nails: 1, paint: 1 },
 };
 
 // a bench creation needs what its parts are made of, up to three things

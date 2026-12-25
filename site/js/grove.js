@@ -1,7 +1,7 @@
 // The grove behind the cottage: twelve spruces he fells for lumber, each replaced on
 // the spot by a seedling that grows back over a month, and the log pile beside the house.
-import { THREE, MAT, std, add, cyl, group } from './kit.js?v=20261225f';
-import { GROVE, groveSize } from './growth.js?v=20261225f';
+import { THREE, MAT, std, add, cyl, group } from './kit.js?v=20261225g';
+import { GROVE, groveSize } from './growth.js?v=20261225g';
 
 const greens = [0x2f4a32, 0x39563a, 0x28402c, 0x34503a];
 const needle = greens.map((c) => std(c, { rough: 0.95, flatShading: true }));

@@ -1,6 +1,6 @@
 // The cottage, cut open like a dollhouse: library, bedroom and workshop, with a front garden face.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glow, glowTexture, rand, between, choose } from './kit.js?v=20261225f';
-import { puffState } from './smokePath.js?v=20261225f';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glow, glowTexture, rand, between, choose } from './kit.js?v=20261225g';
+import { puffState } from './smokePath.js?v=20261225g';
 
 export const BOOK_COLORS = [0x6d3326, 0x4a3524, 0x7a5a30, 0x38432f, 0x5b2430, 0x2f3440, 0x8a6b3f, 0x553a2a];
 const bookMat = std(0xffffff, { map: TEX.spine, rough: 0.72 });

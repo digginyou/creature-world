@@ -11,6 +11,12 @@ export const STRUCTURES = {
   lamppost: { zone: 'park', label: 'Lamp post', pos: [19.8, 0, -1.6], ry: 0, idea: 'a little lamp for the trail' },
   picnic: { zone: 'park', label: 'Picnic spot', pos: [15.2, 0, 3.4], ry: 0.4, idea: 'a picnic blanket, because nobody has ever been sad on one' },
   firepit: { zone: 'park', label: 'Fire ring', pos: [20.8, 0, 3.3], ry: 0, idea: 'a ring of stones and log seats for a very small fire' },
+  // Phase 2 home projects: realistic, staged, finished thing used
+  'garden-bed': { zone: 'garden', label: 'Raised garden bed', pos: [7.6, 0, -1.2], ry: 0.1, idea: 'a raised garden bed in the sunny corner' },
+  bookshelf: { zone: 'home', label: 'Bookshelf', pos: [-9.8, 0, -6.4], ry: 0, idea: 'a bookshelf for the cottage wall' },
+  quilt: { zone: 'home', label: 'Patchwork quilt', pos: [-7.25, 0.95, -5.6], ry: 0, idea: 'a patchwork quilt for the bed' },
+  'pantry-shelves': { zone: 'home', label: 'Pantry shelves', pos: [-11.6, 0, -4.6], ry: Math.PI / 2, idea: 'pantry shelves with labelled jars' },
+  'porch-repair': { zone: 'home', label: 'Porch repair', pos: [-5.2, 0, 1.8], ry: 0, idea: 'repairing the loose porch boards' },
 };
 
 export const STRUCTURE_KINDS = Object.keys(STRUCTURES);

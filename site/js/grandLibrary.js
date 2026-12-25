@@ -7,12 +7,12 @@
 // Christmas tree on the east side of the hall, clear of the doors and stair. Noodle's little personal
 // library inside his cottage is untouched. The old standalone site
 // west of the cottage becomes a reading garden (below).
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose, lowDetail } from './kit.js?v=20261225f';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose, lowDetail } from './kit.js?v=20261225g';
 import {
   GRAND_LOCAL as GRAND, LIBRARY_OFFSET, READING_NOOKS, BOOK_RUNS, stairY,
   COURTYARD, WALKWAY, COURTYARD_TREES, COURTYARD_LAMPS, COURTYARD_BENCHES,
   COURTYARD_FOUNTAINS, COURTYARD_HEDGES, LIBRARY_SIGN, fitSignFontSize,
-} from './grandLibraryData.js?v=20261225f';
+} from './grandLibraryData.js?v=20261225g';
 
 const R = rng(20261224);
 const r = (a, b) => between(a, b, R);

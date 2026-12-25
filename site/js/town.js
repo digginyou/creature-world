@@ -5,13 +5,13 @@
 // A whole town for about twenty draw calls.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng, canvasTexture } from './kit.js?v=20261225f';
+import { rng, canvasTexture } from './kit.js?v=20261225g';
 import {
   townLayout, townTrees, SIGNPOSTS, MAIN_Z, ELM_Z, MARKET_Z, CROSS,
   TOWN_X0, TOWN_X1, MAIN_HALF, CROSS_HALF, ELM_HALF, MARKET_HALF,
   PARK, POND, LOOKOUT, MARKET_STALLS, yardFence,
-} from './townLayout.js?v=20261225f';
-import { snowCover, capsVisible } from './snowCover.js?v=20261225f';
+} from './townLayout.js?v=20261225g';
+import { snowCover, capsVisible } from './snowCover.js?v=20261225g';
 
 // layout comes from townLayout.js (shared with the camera's blockers);
 // this stream only picks colours, windows and other dressing
@@ -668,6 +668,16 @@ export function buildTown(scene, anim) {
   box(solid, 2.9, 0.75, 0.1, 0x2e2419, 212, 2.15, 75.45);
   box(caps, 2.94, 0.11, 0.18, SNOW, 212, 2.58, 75.45);
   signs.push({ text: 'CENTENNIAL PARK', x: 212, y: 2.15, z: 75.38, face: -1, w: 2.8 });
+
+  // Phase 2 weekly-rhythm notice boards (plaza + market street)
+  for (const [nx, nz, face] of [[66, 44.6, -1], [88, 58.5, 1]]) {
+    for (const px of [nx - 1.1, nx + 1.1]) cyl(solid, 0.06, 0.08, 2.2, 0x4a3826, px, 1.1, nz, 7);
+    box(solid, 2.6, 1.15, 0.09, 0x2e4a3a, nx, 1.65, nz);
+    box(caps, 2.64, 0.09, 0.16, SNOW, nx, 2.27, nz);
+  }
+  signs.push({ text: 'THIS WEEK IN WINTERPEG', x: 66, y: 1.95, z: 44.53, face: -1, w: 2.5 });
+  signs.push({ text: 'FRI MARKET · TUE STORY HOUR', x: 66, y: 1.45, z: 44.53, face: -1, w: 2.5 });
+  signs.push({ text: 'WED MABEL SPECIAL · SAT CLEANUP', x: 88, y: 1.7, z: 58.57, face: 1, w: 2.5 });
 
   // --- market stalls along Market Street's north sidewalk ---
   for (const sx of MARKET_STALLS) {

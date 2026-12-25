@@ -9,9 +9,9 @@
 // opening hours, with a gentle idle sway. They are built after
 // the Low-tier static merge (main.js) so they stay animated and
 // can step away when closed.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture } from './kit.js?v=20261225f';
-import { VENUES, VENUE_IDS, KEEPERS, KEEPER_IDS, keeperOpen, venueFrontZ, venueBackZ, VENUE_FLOOR_Y, SHOP_KEEPER_LOCAL } from './townLifeData.js?v=20261225f';
-import { shopLocal, shopFacing } from './shopData.js?v=20261225f';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture } from './kit.js?v=20261225g';
+import { VENUES, VENUE_IDS, KEEPERS, KEEPER_IDS, keeperOpen, venueFrontZ, venueBackZ, VENUE_FLOOR_Y, SHOP_KEEPER_LOCAL } from './townLifeData.js?v=20261225g';
+import { shopLocal, shopFacing } from './shopData.js?v=20261225g';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 

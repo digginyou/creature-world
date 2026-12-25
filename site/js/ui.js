@@ -1,12 +1,13 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261225f';
-import { GOODS, SHOPS } from './shopData.js?v=20261225f';
-import { placeBubbleBox } from './bubblePlace.js?v=20261225f';
-import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261225f';
-import { bubbleSeconds } from './bubbleTime.js?v=20261225f';
-import { meterRows } from './needsMeter.js?v=20261225f';
-import { giftPlace } from './giftSpots.js?v=20261225f';
-import { giftKindLabel } from './giftKinds.js?v=20261225f';
-import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261225f';
+import { RENO, RENO_STAGES } from './growth.js?v=20261225g';
+import { GOODS, SHOPS } from './shopData.js?v=20261225g';
+import { placeBubbleBox } from './bubblePlace.js?v=20261225g';
+import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261225g';
+import { bubbleSeconds } from './bubbleTime.js?v=20261225g';
+import { meterRows } from './needsMeter.js?v=20261225g';
+import { giftPlace } from './giftSpots.js?v=20261225g';
+import { giftKindLabel } from './giftKinds.js?v=20261225g';
+import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261225g';
+import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261225g';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -343,7 +344,19 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
         const trades = [...(world.ledger ?? [])].reverse().slice(0, 14);
         const keepers = world.keepers ?? {};
         const jobHistory = [...(world.jobs?.history ?? [])].reverse().slice(0, 8);
+        const home = activeHomeProject(world);
         return [
+          entry('This week in Winterpeg',
+            weekView().map((e) => `${e.today ? '▸ ' : ''}${e.dayName.slice(0, 3)}: ${e.title}`).join(' · '),
+            'weekly rhythm · an invitation, never a duty'),
+          ...(home ? [entry(`Home project: ${home.name}`,
+            `Stage ${projectStage(home.builds, home.progress).index + 1} of ${projectStage(home.builds, home.progress).total} — ${projectStage(home.builds, home.progress).label}. When finished: ${HOME_PROJECTS[home.builds].use}.`,
+            `home project · ${home.progress}% done`)] : []),
+          ...friendsView(world).filter((f) => f.visits > 0).map((f) => entry(
+            `${f.name} — ${f.tier}`,
+            [f.preference ? `Remembers he likes ${f.preference}` : '', f.favours ? `${f.favours} favours done` : '', f.sharedJokes ? `${f.sharedJokes} shared jokes` : '', f.giftsReceived ? `${f.giftsReceived} small gifts received` : ''].filter(Boolean).join(' · ') || 'Getting to know each other.',
+            `friendship · ${f.place}`,
+          )),
           ...KEEPER_IDS.map((id) => {
             const k = KEEPERS[id]; const mem = keepers[id] ?? {};
             return entry(

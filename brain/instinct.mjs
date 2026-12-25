@@ -7,6 +7,7 @@ import { giftUseMoment, favouriteGift } from './giftUse.mjs';
 import { SLEEP_LINES, SLEEP_SAY, pickFresh, recentJournalTexts } from './lines.mjs';
 import { WONDER_LINES } from '../site/js/expression.js';
 import { JOBS, chooseJob, keeperOpen } from '../site/js/townLifeData.js';
+import { rhythmSuggestion } from '../site/js/phase2Data.js';
 
 const pickFrom = (list, rand) => list[Math.floor(rand() * list.length)];
 
@@ -243,6 +244,12 @@ export function instinct({ state, allowed, reason, weather, time = null, rand = 
     if (allowed.includes('park')) return goTo('park', 'sitting on the bench', 'A bit flat today. The bench and the pond have never once made it worse.', 'Bench time.', 'wistful');
     if (allowed.includes('garden')) return goTo('garden', 'inspecting the garden', 'The plants are doing their best. So am I. We are a team.', 'Hello, plants.', 'wistful');
     if (allowed.includes('home')) return goTo('home', 'looking out the window', 'Warm inside, weather outside. That is the correct arrangement and I will defend it.', 'Cozy. Defended.', 'wistful');
+  }
+  // Phase 2 weekly rhythm: a soft invitation (market day, story
+  // hour, rest Sunday...); needs above already won, chance bounded
+  const rhythm = time ? rhythmSuggestion(state, { allowed, hour: time.hour ?? 12, time, rand }) : null;
+  if (rhythm) {
+    return { location: rhythm.location, activity: rhythm.activity, thought: rhythm.thought, say: rhythm.say, mood: 'content', nextCuriosity: pickFrom(TOPICS, rand), rhythm: { id: rhythm.id } };
   }
   // Dec 24: he used to relocate every decision because the pool
   // excluded wherever he already was. Needs/errands above still

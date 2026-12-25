@@ -1,7 +1,7 @@
 // The things he builds into his world. One small, hand-made-looking model per kind.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture } from './kit.js?v=20261225f';
-import { STRUCTURES } from './growth.js?v=20261225f';
-import { stageReveal, signpostStage, birdhouseStage, benchProjectSpec } from './buildStages.js?v=20261225f';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture } from './kit.js?v=20261225g';
+import { STRUCTURES } from './growth.js?v=20261225g';
+import { stageReveal, signpostStage, birdhouseStage, benchProjectSpec } from './buildStages.js?v=20261225g';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 const wood = () => MAT.wood;
@@ -263,6 +263,42 @@ const builders = {
       own(cyl(seat, 0.2, 0.2, 0.42, std(0x8a6a44, { map: TEX.bark, rough: 1, bump: 3 }), [0, 0.21, 0], undefined, 14));
       own(cyl(seat, 0.18, 0.18, 0.012, std(0xc9a068, { map: TEX.wood, rough: 0.8 }), [0, 0.426, 0], undefined, 14));
     }
+  },
+  // Phase 2 home projects (staged reveal by component order)
+  'garden-bed'(g) {
+    for (const [x,z,w,d] of [[0,-0.55,2.2,0.08],[0,0.55,2.2,0.08],[-1.06,0,0.08,1.18],[1.06,0,0.08,1.18]])
+      own(rbox(g,w,0.42,d,MAT.planks,[x,0.21,z],undefined,0.01));
+    own(box(g,2.0,0.3,0.95,std(0x3a2a1a,{rough:1}),[0,0.3,0]));
+    for (let i=0;i<6;i++) { const x=-0.8+i*0.32;
+      cyl(g,0.015,0.02,0.22,std(0x4a7a3a,{rough:1}),[x,0.55,0],undefined,6);
+      ball(g,0.07,std(0x5a9a44,{rough:1}),[x,0.7,0],[1,0.7,1],8); }
+  },
+  bookshelf(g) {
+    for (const x of [-0.55,0.55]) own(rbox(g,0.06,1.7,0.32,MAT.wood,[x,0.85,0],undefined,0.01));
+    const cols=[0x8a3a2e,0x2e5a7a,0x4a7a3a,0xb08a3a,0x6a4a7a,0x9a6a4a];
+    for (let sh=0;sh<4;sh++){ const y=0.12+sh*0.42;
+      own(rbox(g,1.16,0.05,0.32,MAT.wood,[0,y,0],undefined,0.01));
+      for (let i=0;i<7;i++) own(box(g,0.07,0.3,0.22,std(cols[(sh*7+i)%6],{rough:0.9}),[-0.42+i*0.13,y+0.18,0],[0,0,i===6?0.12:0])); }
+    own(rbox(g,1.16,0.06,0.34,MAT.darkWood,[0,1.73,0],undefined,0.01));
+  },
+  quilt(g) {
+    const cols=[0xb85a4a,0xe8d8b0,0x5a7a9a,0x7a9a5a,0xd8a05a,0x9a5a7a];
+    for (let r=0;r<4;r++) for (let c=0;c<5;c++)
+      own(rbox(g,0.34,0.045,0.34,std(cols[(r*5+c)%6],{rough:1,map:TEX.weave}),[-0.68+c*0.34,(r+c)%2?0.012:0,-0.51+r*0.34],undefined,0.015));
+  },
+  'pantry-shelves'(g) {
+    for (let sh=0;sh<3;sh++){ const y=0.5+sh*0.5;
+      own(rbox(g,1.3,0.05,0.3,MAT.planks,[0,y,0],undefined,0.01));
+      for (let i=0;i<5;i++){ const x=-0.48+i*0.24;
+        own(cyl(g,0.075,0.075,0.22,std(0xd8cdb8,{rough:0.4}),[x,y+0.14,0],undefined,12));
+        own(cyl(g,0.08,0.08,0.03,MAT.darkWood,[x,y+0.27,0],undefined,12));
+        own(box(g,0.09,0.06,0.01,std(0xf3ead8,{rough:1}),[x,y+0.14,0.078])); } }
+  },
+  'porch-repair'(g) {
+    for (let i=0;i<6;i++) own(rbox(g,1.8,0.05,0.24,i%2?MAT.planks:MAT.wood,[0,0.06,-0.65+i*0.26],undefined,0.008));
+    for (const x of [-0.8,0.8]) own(rbox(g,0.09,0.5,0.09,MAT.darkWood,[x,0.3,-0.65],undefined,0.01));
+    own(rbox(g,1.8,0.06,0.08,MAT.darkWood,[0,0.56,-0.65],undefined,0.01));
+    own(cyl(g,0.09,0.11,0.16,std(0x7a9a5a,{rough:0.8}),[0.65,0.17,0.45],undefined,12)); // paint pot, job done
   },
 };
 
