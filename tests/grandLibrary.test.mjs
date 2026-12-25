@@ -9,6 +9,7 @@ import {
   READING_NOOKS, totalBooks, grandFootprint, grandVolume, oldVolume,
   grandLibraryBlockers, COURTYARD, WALKWAY, COURTYARD_TREES, COURTYARD_LAMPS,
   COURTYARD_BENCHES, COURTYARD_FOUNTAINS, COURTYARD_HEDGES, onWalkway,
+  LIBRARY_SIGN, fitSignFontSize,
 } from '../site/js/grandLibraryData.js';
 import { townLayout, townTrees, SIGNPOSTS, CROSS, roadRects } from '../site/js/townLayout.js';
 import { SPOTS, NODES, route } from '../site/js/nav.js';
@@ -260,4 +261,25 @@ test('grand staircase: split flights, rails on edges following slope, none acros
   assert.match(builder, /\[slope, 0, 0\]/);
   assert.ok(!builder.includes('[-slope, 0, 0]'), 'old wrong-way rail rotation gone');
   assert.match(builder, /newel\(/);
+});
+
+test('entablature sign text fits the board, W and Y unclipped', async () => {
+  assert.equal(LIBRARY_SIGN.text, 'WINTERPEG PUBLIC LIBRARY');
+  // canvas aspect matches board aspect: no horizontal stretch
+  const ca = LIBRARY_SIGN.canvasW / LIBRARY_SIGN.canvasH;
+  const ba = LIBRARY_SIGN.boardW / LIBRARY_SIGN.boardH;
+  assert.ok(Math.abs(ca - ba) / ba < 0.02, `canvas ${ca.toFixed(2)} vs board ${ba.toFixed(2)}`);
+  // Georgia bold caps ~0.72em average advance is a harsh measure;
+  // fitted size must keep the full string inside the padded width
+  const measure = (px, t) => px * 0.72 * t.length;
+  const inner = LIBRARY_SIGN.canvasW - LIBRARY_SIGN.padX * 2;
+  const px = fitSignFontSize(measure, LIBRARY_SIGN.text, inner, LIBRARY_SIGN.startPx);
+  assert.ok(measure(px, LIBRARY_SIGN.text) <= inner,
+    `${measure(px, LIBRARY_SIGN.text).toFixed(0)}px text in ${inner}px inner width at ${px}px font`);
+  assert.ok(px >= 64, `fitted font ${px}px still legible from the walkway`);
+  // regression: the old fixed size on the old canvas overflowed
+  assert.ok(measure(74, LIBRARY_SIGN.text) > 1024 - 28, 'old sign really did clip');
+  const builder = await readFile(new URL('../site/js/grandLibrary.js', import.meta.url), 'utf8');
+  assert.match(builder, /fitSignFontSize\(\(size, t\)/);
+  assert.match(builder, /emissiveMap: signTex/, 'night-lit lettering kept');
 });

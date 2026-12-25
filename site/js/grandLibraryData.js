@@ -19,6 +19,21 @@
 // whole authored layout (builder group, blockers, nooks) to the
 // centre-of-town lot, so the interior is byte-for-byte the same hall
 export const LIBRARY_OFFSET = { x: 112, z: 30.5 };
+
+// Entablature sign: canvas aspect matches the 8.3 x 0.82 m board
+// (~10.1:1) so lettering is not stretched, and the font is fitted
+// by measurement — the old fixed 74px on a 1024px canvas overflowed
+// both ends ("INTERPEG PUBLIC LIBRAR", W/Y clipped, live Dec 24).
+export const LIBRARY_SIGN = {
+  text: 'WINTERPEG PUBLIC LIBRARY',
+  canvasW: 1664, canvasH: 164, padX: 64, startPx: 92,
+  boardW: 8.3, boardH: 0.82,
+};
+export function fitSignFontSize(measureAt, text, maxWidth, startPx) {
+  const w = measureAt(startPx, text);
+  if (!(w > 0) || w <= maxWidth) return startPx;
+  return Math.floor(startPx * (maxWidth / w));
+}
 const shiftRect = (r) => ({
   x0: r.x0 + LIBRARY_OFFSET.x, x1: r.x1 + LIBRARY_OFFSET.x,
   z0: r.z0 + LIBRARY_OFFSET.z, z1: r.z1 + LIBRARY_OFFSET.z,

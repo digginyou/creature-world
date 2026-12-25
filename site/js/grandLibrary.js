@@ -7,12 +7,12 @@
 // Christmas tree in the centre of the hall. Noodle's little personal
 // library inside his cottage is untouched. The old standalone site
 // west of the cottage becomes a reading garden (below).
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose } from './kit.js?v=20261224o';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose } from './kit.js?v=20261224p';
 import {
   GRAND_LOCAL as GRAND, LIBRARY_OFFSET, READING_NOOKS, BOOK_RUNS, stairY,
   COURTYARD, WALKWAY, COURTYARD_TREES, COURTYARD_LAMPS, COURTYARD_BENCHES,
-  COURTYARD_FOUNTAINS, COURTYARD_HEDGES,
-} from './grandLibraryData.js?v=20261224o';
+  COURTYARD_FOUNTAINS, COURTYARD_HEDGES, LIBRARY_SIGN, fitSignFontSize,
+} from './grandLibraryData.js?v=20261224p';
 
 const R = rng(20261224);
 const r = (a, b) => between(a, b, R);
@@ -27,12 +27,19 @@ const leather = std(0x7a4a2c, { map: TEX.weave, rough: 0.7 });
 const BOOK_COLOURS = [0x7a3b2a, 0x2f4a3c, 0x4a3b6a, 0x8a6a2a, 0x5a2a2a, 0x35506a, 0x9a7a3a, 0x3a3a3a, 0x6a2f4a, 0x2a5a5a];
 
 function signTexture() {
-  return canvasTexture(1024, 160, (g, w, h) => {
+  const { text, canvasW, canvasH, padX, startPx } = LIBRARY_SIGN;
+  return canvasTexture(canvasW, canvasH, (g, w, h) => {
     g.fillStyle = '#241708'; g.fillRect(0, 0, w, h);
     g.strokeStyle = '#c9a15a'; g.lineWidth = 8; g.strokeRect(14, 14, w - 28, h - 28);
-    g.fillStyle = '#f0dcb0'; g.font = 'bold 74px Georgia, serif';
+    g.fillStyle = '#f0dcb0';
+    // fit by measurement so the full name always clears the border
+    const px = fitSignFontSize((size, t) => {
+      g.font = `bold ${size}px Georgia, serif`;
+      return g.measureText(t).width;
+    }, text, w - padX * 2, startPx);
+    g.font = `bold ${px}px Georgia, serif`;
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('WINTERPEG PUBLIC LIBRARY', w / 2, h / 2 + 3);
+    g.fillText(text, w / 2, h / 2 + 3);
   });
 }
 
@@ -151,7 +158,7 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
     emissiveIntensity: 0.35, roughness: 0.6,
   });
   anim.panes.push(signMat); // night curve lights the lettering
-  const sign = add(g, new THREE.PlaneGeometry(8.3, 0.82), signMat, [cx, 6.15, z1 + 2.62], [0, 0, 0], false);
+  const sign = add(g, new THREE.PlaneGeometry(LIBRARY_SIGN.boardW, LIBRARY_SIGN.boardH), signMat, [cx, 6.15, z1 + 2.62], [0, 0, 0], false);
   sign.castShadow = false;
   for (const sx of [-3.6, 3.6]) { // sign lamps washing the board
     cyl(g, 0.04, 0.06, 0.3, MAT.brass, [cx + sx, 6.78, z1 + 2.62], [0, 0, 0], 8);
