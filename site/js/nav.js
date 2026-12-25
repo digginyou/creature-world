@@ -1,5 +1,5 @@
 // Where he goes and how he walks there, indoors and out.
-import { shopSpotPos, shopSpotFace, shopDoor } from './shopData.js?v=20261224h';
+import { shopSpotPos, shopSpotFace, shopDoor } from './shopData.js?v=20261224i';
 
 // inside a shop: browse mid-room facing the back shelves, counter
 // facing the till. The node is the door, so routes walk him in
@@ -17,11 +17,11 @@ const insideNode = (id) => shopDoor(id).inside;
 
 export const SPOTS = {
   // where his root sits for each activity, and which way he faces (radians, 0 = toward the viewer)
-  sleep: { pos: [-6.45, 0.86, -6.08], face: 0, node: 'bedside', group: 'home', view: 'home' },
+  sleep: { pos: [-7.25, 0.86, -5.98], face: 0, node: 'bedApproach', group: 'home', view: 'home' }, // head centre lands on the pillow, clear of the headboard (Dec 24)
   home: { pos: [-6.6, 0, -3.5], face: 0.25, node: 'bedside', pose: 'idle', group: 'home' },
-  homeWindow: { pos: [-6.4, 0, -6.4], face: Math.PI, node: 'bedside', pose: 'look', group: 'home', view: 'home', via: 'window' },
+  homeWindow: { pos: [-6.5, 0, -4.55], face: Math.PI, node: 'bedside', pose: 'look', group: 'home', view: 'home', via: 'window' }, // south of the bed, not in it
   homeTable: { pos: [-11.25, 0, -3.3], face: Math.PI, node: 'homeTableN', pose: 'write', group: 'home', view: 'home' },
-  homeShelf: { pos: [-7.8, 0, -6.0], face: Math.PI - 0.3, node: 'bedside', pose: 'browse', group: 'home', view: 'shelves' },
+  homeShelf: { pos: [-7.6, 0, -4.55], face: Math.PI - 0.3, node: 'bedside', pose: 'browse', group: 'home', view: 'shelves' }, // browsing the cabinet from the rug
   // at the renovation sawhorse in the bedroom front, facing the timber
   renoStand: { pos: [-6.85, 0, -0.05], face: Math.PI, node: 'bedside', pose: 'tinker', group: 'home', view: 'home' },
   // the grand library in the centre of Winterpeg (Dec 24): reading tables, stacks,
@@ -90,7 +90,7 @@ export const SPOTS = {
 };
 
 export const NODES = {
-  libraryFloor: [-10.4, -2.4], hallW: [-9.0, -1.7], bedside: [-6.7, -3.4], hallM: [-5.2, -1.8], homeTableN: [-11.2, -3.0],
+  libraryFloor: [-10.4, -2.4], hallW: [-9.0, -1.7], bedside: [-6.7, -3.4], bedApproach: [-6.9, -4.55], hallM: [-5.2, -1.8], homeTableN: [-11.2, -3.0],
   benchFloor: [-2.5, -3.9], hallE: [-2.2, -2.25], door: [0.2, -2.25], porch: [1.7, -2.2],
   gardenGate: [2.7, -0.8], gardenMid: [5.2, -2.6], gardenBack: [3.0, -4.35], pathA: [4.0, 1.4], pathB: [7, 3.0], pathC: [11.5, 2.8], parkEntry: [15.5, 1.0], parkBench: [16.8, -1.1],
   // the trail south: from the front of the house, across the library path,
@@ -129,7 +129,7 @@ export const NODES = {
   libLoftSW: [122.9, 43.7, 3.82], libLoftSE: [145.1, 43.7, 3.82],
 };
 export const EDGES = [
-  ['libraryFloor', 'hallW'], ['hallW', 'bedside'], ['hallW', 'hallM'], ['bedside', 'hallM'], ['hallM', 'hallE'], ['hallM', 'benchFloor'],
+  ['libraryFloor', 'hallW'], ['hallW', 'bedside'], ['bedside', 'bedApproach'], ['hallW', 'hallM'], ['bedside', 'hallM'], ['hallM', 'hallE'], ['hallM', 'benchFloor'],
   ['libraryFloor', 'homeTableN'],
   ['benchFloor', 'hallE'], ['hallE', 'door'], ['door', 'porch'], ['porch', 'gardenGate'], ['gardenGate', 'gardenBack'], ['gardenGate', 'pathA'], ['porch', 'pathA'],
   ['gardenGate', 'gardenMid'], ['gardenMid', 'gardenBack'],
@@ -213,7 +213,7 @@ export function makeWalker(creature) {
     const here = creature.root.position;
     queue = nodes.map((n) => [NODES[n][0], NODES[n][2] ?? 0, NODES[n][1]]);
     // hop down from beds, stools and benches first
-    if (!queue.length || here.y > 0.1) queue.unshift([here.x, 0, here.z + (here.y > 0.1 ? 0.5 : 0)]);
+    if (!queue.length || here.y > 0.1) queue.unshift([here.x, 0, here.z + (here.y > 0.1 ? 1.55 : 0)]); // hop down south, clear of the bed frame
     queue.push([SPOTS[name].pos[0], SPOTS[name].pos[1] ?? 0, SPOTS[name].pos[2]]);
     target = name;
     creature.root.rotation.set(0, creature.root.rotation.y, 0, 'XYZ');

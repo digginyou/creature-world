@@ -1,6 +1,6 @@
 // Gifts visitors leave him, built from what they wrote: a teddy gets fur, stitches
 // and a bow; a mug gets coffee. Every gift is generated from its name and colour.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, canvasTexture, rng } from './kit.js?v=20261224h';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, canvasTexture, rng } from './kit.js?v=20261224i';
 
 const mix = (hex, other, k) => new THREE.Color(hex).lerp(new THREE.Color(other), k);
 const own = (mesh) => { mesh.userData.ownMaterial = true; return mesh; };
@@ -374,6 +374,19 @@ const builders = {
     cyl(g, 0.002, 0.002, 0.03, std(0xb89a62, { rough: 1 }), [0.02, -0.025, 0.02], [0.2, 0, 0], 5);
     return g;
   },
+  radio(parent, gift) {
+    const g = group(parent, [0, 0, 0], 0.25);
+    const body = std(gift.color, { map: TEX.wood, rough: 0.55 });
+    rbox(g, 0.52, 0.34, 0.2, body, [0, 0.19, 0], [0, 0, 0], 0.03);
+    cyl(g, 0.11, 0.11, 0.02, std(0x2e2418, { rough: 0.8 }), [-0.13, 0.19, 0.105], [Math.PI / 2, 0, 0], 20); // speaker
+    for (let i = 0; i < 4; i += 1) box(g, 0.2, 0.012, 0.01, MAT.brass, [-0.13, 0.12 + i * 0.05, 0.115]);
+    rbox(g, 0.16, 0.07, 0.015, std(0xf4e2a0, { emissive: 0xffc46b, emissiveIntensity: 0.7, rough: 0.4 }), [0.13, 0.27, 0.105]); // lit dial
+    for (const x of [0.08, 0.18]) cyl(g, 0.028, 0.028, 0.03, MAT.brass, [x, 0.13, 0.11], [Math.PI / 2, 0, 0], 12); // knobs
+    cyl(g, 0.006, 0.008, 0.55, MAT.iron, [0.2, 0.55, -0.04], [0, 0, -0.5], 6); // antenna
+    ball(g, 0.014, MAT.brass, [0.335, 0.79, -0.04], null, 8);
+    for (const x of [-0.2, 0.2]) box(g, 0.06, 0.04, 0.14, MAT.darkWood, [x, 0.02, 0]);
+    return g;
+  },
   gift(parent, gift) {
     const g = group(parent, [0, 0, 0], 0.35);
     const wrap = std(gift.color, { rough: 0.55 });
@@ -391,7 +404,8 @@ export function buildGift(parent, gift, seed = 1) {
   // the name is the truth here too: a paper crane is a crane even if it was
   // filed as a generic gift
   const name = String(gift.name ?? '').toLowerCase();
-  const byName = /crane|origami/.test(name) ? builders.crane
+  const byName = /radio|record player|gramophone/.test(name) ? builders.radio
+    : /crane|origami/.test(name) ? builders.crane
     : /ottoman|footstool|foot stool/.test(name) ? builders.ottoman
       : /question/.test(name) ? builders.scroll
         : null;

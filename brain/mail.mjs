@@ -34,6 +34,7 @@ const KINDS = [
   [/\b(letter|card|note|postcard)\b/, 'letter'],
   [/\b(key)\b/, 'key'],
   [/\b(bell|chime)\b/, 'bell'],
+  [/\b(radio|record player|gramophone|speaker)\b/, 'radio'],
   [/\b(drum|guitar|trumpet|flute|piano|violin|music box)\b/, 'instrument'],
   [/\b(blanket|quilt|pillow)\b/, 'blanket'],
   [/\b(crane|origami)\b/, 'crane'],

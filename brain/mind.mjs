@@ -6,6 +6,7 @@ import { STRUCTURES, buildable, activeProjects, RENO, RENO_STAGES, GROVE, WOOD_P
 import { objectForFindName } from '../site/js/findObject.js';
 import { GOODS, SHOPS, STRUCTURE_NEEDS, creationNeeds, outstandingNeeds, consumeNeeds, applyShop, deliverParcel, sellableFinds, sellableCrafts, suppliesText, needsText, catalogText } from '../site/js/shopData.js';
 import { instinct } from './instinct.mjs';
+import { recordGiftUse, giftMentioned } from './giftUse.mjs';
 import { isChristmas, christmasSeasonYear } from '../site/js/christmasData.js';
 
 const OUTDOORS = ['garden', 'park', 'shops', 'town'];
@@ -237,7 +238,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     project ? `Unfinished creation: "${project.name}": ${project.description}` : 'No unfinished creation.',
     `Plants: ${state.plants.map((p) => `${p.name} (${p.place}, ${Math.round(p.growth)}%)`).join(', ') || 'none'}.`,
     `Collected: ${state.finds.slice(-8).map((f) => f.name).join(', ') || 'nothing'}.`,
-    (state.gifts ?? []).length ? `Gifts visitors have left you: ${state.gifts.slice(-8).map((g) => `${g.name} (from ${g.from})`).join(', ')}. You are fond of them; notice them, use them, get attached.` : '',
+    (state.gifts ?? []).length ? `Gifts visitors have left you: ${state.gifts.slice(-8).map((g) => `${g.name} (from ${g.from}${g.uses ? `, used ${g.uses}x` : ', not used yet'})`).join(', ')}. You are fond of them and you USE them: at home, roughly every few stretches, pick one usable gift and actually use it (radio on, teddy cuddled, cocoa in the mug, scarf worn, plant watered, book reread), naming the gift and who gave it in your thought. Slightly more often than you used to — but not every entry; they are part of the house, not a performance.` : '',
     (state.visitors ?? []).length ? `Visitors you remember: ${state.visitors.slice(-6).map((v) => `${v.name} (${v.visits} visit${v.visits === 1 ? '' : 's'}${v.items.length ? `, brought ${v.items.join(', ')}` : ''})`).join('; ')}.` : '',
     (state.guestbook ?? []).length ? `Latest mail: ${state.guestbook.slice(-2).map((g) => `${g.name}${g.item ? ` brought ${g.item}` : ' wrote'}: "${g.message}" You replied: "${g.reply}"`).join(' | ')}` : '',
     `Your last few entries (for continuity of what you DID only; do not reuse their jokes or imagery):\n${recent}`,
@@ -549,12 +550,19 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
     || next.inventions.filter((i) => i.progress >= 100).length > before.finishedCreations
     || (next.reno && before.renoStage !== null && (next.reno.stage > before.renoStage || (next.reno.doneAt && !before.renoDone)));
   const readSomething = (next.books?.length ?? 0) > before.books;
+  // a gift actually used this stretch (instinct moment or Gemini
+  // naming it at home): record it, small happiness nudge below
+  const usedGift = !asleep && location === 'home'
+    ? (d.giftUse?.id ? (next.gifts ?? []).find((g) => g.id === d.giftUse.id) : giftMentioned(next, { ...d, location }))
+    : null;
+  if (usedGift) recordGiftUse(next, usedGift.id, stamp);
   next.needs = nextNeeds(cleanNeeds(state.needs), {
     location, activity: next.now.activity, asleep, weather,
     finished: finishedSomething,
     read: readSomething,
     christmas: isChristmas(time),
   });
+  if (usedGift) next.needs.happiness = Math.min(100, next.needs.happiness + 3);
   // who he is becoming drifts with what this stretch actually held:
   // finishing, town, reno mess, trades, finds, weather (see state.mjs)
   const newTrades = (next.ledger ?? []).slice(before.ledger);

@@ -1,8 +1,9 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261224h';
-import { GOODS, SHOPS } from './shopData.js?v=20261224h';
-import { placeBubbleBox } from './bubblePlace.js?v=20261224h';
-import { bubbleSeconds } from './bubbleTime.js?v=20261224h';
-import { meterRows } from './needsMeter.js?v=20261224h';
+import { RENO, RENO_STAGES } from './growth.js?v=20261224i';
+import { GOODS, SHOPS } from './shopData.js?v=20261224i';
+import { placeBubbleBox } from './bubblePlace.js?v=20261224i';
+import { bubbleSeconds } from './bubbleTime.js?v=20261224i';
+import { meterRows } from './needsMeter.js?v=20261224i';
+import { giftPlace } from './giftSpots.js?v=20261224i';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -322,11 +323,17 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
         ...[...world.finds].reverse().map((f) => entry(f.name, f.note, `treasure · ${when(f.at)}`)),
         ...[...world.plants].reverse().map((p) => entry(p.name, `${Math.round(p.growth)}% grown`, p.place === 'pot' ? 'windowsill' : 'garden bed')),
       ],
-      guests: () => [...(world.guestbook ?? [])].reverse().map((g) => entry(
+      guests: () => [
+        ...(world.gifts ?? []).slice(-12).map((gift, i) => entry(
+          `${gift.name} — from ${gift.from}`,
+          gift.note ?? '',
+          `${giftPlace(i)}${gift.uses ? ` · used ${gift.uses}x` : ' · not used yet'}`,
+        )).reverse(),
+        ...[...(world.guestbook ?? [])].reverse().map((g) => entry(
         g.item ? `${g.name} brought ${g.item}` : `${g.name} wrote`,
         [g.message ? `"${g.message}"` : '', Number.isFinite(g.coinsCredited) ? `${g.coinsCredited} coin${g.coinsCredited === 1 ? '' : 's'} into his jar${g.coinsExcess ? `, the rest to the town fountain` : ''}.` : '', `Noodle: "${g.reply}"`].filter(Boolean).join(' — '),
         when(g.at),
-      )),
+      ))],
       shops: () => {
         const coins = Number.isFinite(world.coins) ? world.coins : 12;
         const supplies = Object.entries(world.supplies ?? {}).filter(([, n]) => n > 0);

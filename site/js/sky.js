@@ -1,7 +1,7 @@
 // Winnipeg's sky: sun position by clock, clouds, snow, rain, lightning, smoke and snow cover.
-import { THREE, glow, between } from './kit.js?v=20261224h';
-import { seasonOf } from './season.js?v=20261224h';
-import { snowCover, capsVisible } from './snowCover.js?v=20261224h';
+import { THREE, glow, between } from './kit.js?v=20261224i';
+import { seasonOf } from './season.js?v=20261224i';
+import { snowCover, capsVisible } from './snowCover.js?v=20261224i';
 
 const C = (hex) => new THREE.Color(hex);
 const mix = (a, b, t) => C(a).lerp(C(b), t);

@@ -10,8 +10,8 @@
 // (pan/tilt, proportional, springs back); the scroll wheel WALKS
 // forward/back in Explore. Still no zoom/overview: wheel walking
 // is eye-level feet, Follow ignores the wheel, pinch does nothing.
-import { look } from './firstPerson.js?v=20261224h';
-import { followLook, followLookRate } from './followCam.js?v=20261224h';
+import { look } from './firstPerson.js?v=20261224i';
+import { followLook, followLookRate } from './followCam.js?v=20261224i';
 
 // Physical key codes first (KeyW is the W position on any layout,
 // dead-key/IME-proof), e.key as fallback. Dec 23: arrows walked on

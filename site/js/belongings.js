@@ -1,17 +1,31 @@
 // The things he makes of the place: books he has read, inventions, treasures, plants.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, canvasTexture } from './kit.js?v=20261224h';
-import { BOOK_COLORS } from './house.js?v=20261224h';
-import { pot } from './outdoors.js?v=20261224h';
-import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js?v=20261224h';
-import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, surfaceContactFromBoxes, pickSurfaceContact, pickFittingContact, creationPartBoxes, RENO_STAND, toolForReno } from './buildStages.js?v=20261224h';
-import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js?v=20261224h';
-import { buildGift } from './gifts.js?v=20261224h';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, canvasTexture } from './kit.js?v=20261224i';
+import { BOOK_COLORS } from './house.js?v=20261224i';
+import { pot } from './outdoors.js?v=20261224i';
+import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js?v=20261224i';
+import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, surfaceContactFromBoxes, pickSurfaceContact, pickFittingContact, creationPartBoxes, RENO_STAND, toolForReno } from './buildStages.js?v=20261224i';
+import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js?v=20261224i';
+import { buildGift } from './gifts.js?v=20261224i';
+import { GIFT_SPOTS } from './giftSpots.js?v=20261224i';
 
-// where visitors' gifts live: his rug, his table, the library, the bench, the garden, the park
-const GIFT_SPOTS = [
-  [-5.9, 0, -2.5], [-11.0, 0.98, -4.35], [-28.0, 0.56, -4.2], [-30.4, 0.9, -3.15],
-  [-2.7, 0, -2.95], [5.4, 0, -1.9], [16.9, 0.6, -2.45], [-6.9, 0, -1.5],
-];
+
+// a small cream name card floating over each gift, readable at eye level
+function giftLabel(gift) {
+  const tex = canvasTexture(256, 72, (g, w, h) => {
+    g.fillStyle = 'rgba(247,236,210,0.95)';
+    g.beginPath(); g.roundRect(2, 2, w - 4, h - 4, 12); g.fill();
+    g.strokeStyle = '#8a6a42'; g.lineWidth = 3; g.stroke();
+    g.fillStyle = '#3a2a18'; g.textAlign = 'center';
+    g.font = 'bold 25px Georgia, serif';
+    g.fillText(String(gift.name ?? 'a gift').slice(0, 22), w / 2, 32);
+    g.font = '20px Georgia, serif'; g.fillStyle = '#6a5232';
+    g.fillText(`from ${String(gift.from ?? 'a visitor').slice(0, 20)}`, w / 2, 58);
+  });
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  sprite.scale.set(0.85, 0.24, 1);
+  sprite.position.y = 0.85;
+  return sprite;
+}
 
 const SLOTS = {
   workshop: [[-4.05, 0, -2.9], [-0.9, 0, -3.9], [-4.1, 0, -1.2], [-0.95, 0, -6.0 + 3.6]],
@@ -473,10 +487,12 @@ export function makeBelongings(scene) {
       const spot = GIFT_SPOTS[i % GIFT_SPOTS.length];
       const round = Math.floor(i / GIFT_SPOTS.length);
       const g = buildGift(gifts, gift, i + 11);
-      g.position.set(spot[0] + round * 0.45, spot[1], spot[2] + round * 0.3);
+      g.scale.setScalar(1.35); // bigger, easier to spot at eye level
+      g.position.set(spot.pos[0] + round * 0.55, spot.pos[1], spot.pos[2] + round * 0.35);
       g.rotation.y = (i * 0.7) % (Math.PI * 2);
+      g.add(giftLabel(gift));
       if (gift.kind === 'teddy' || gift.kind === 'critter') swayers.push(g);
-      tag(g, { kind: 'Gift', title: gift.name, body: `Left by ${gift.from}`, extra: gift.note });
+      tag(g, { kind: 'Gift', title: gift.name, body: `Left by ${gift.from} · ${spot.place}${gift.uses ? ` · used ${gift.uses}x` : ''}`, extra: gift.note });
     });
   }
 

@@ -3,6 +3,7 @@ import { GOODS, outstandingNeeds, sellableFinds, sellableCrafts } from '../site/
 import { cleanNeeds } from '../site/js/rules.js';
 import { isChristmas } from '../site/js/christmasData.js';
 import { cleanPersonality, dominantTrait } from './state.mjs';
+import { giftUseMoment } from './giftUse.mjs';
 
 const pickFrom = (list, rand) => list[Math.floor(rand() * list.length)];
 
@@ -168,6 +169,12 @@ export function instinct({ state, allowed, reason, weather, time = null, rand = 
   }
   const errand = shopErrand({ state, allowed, rand });
   if (errand) return errand;
+  // gifts get used, not just shelved (Dec 24): a bounded home moment
+  // naming the gift and its giver, cooldown in giftUse.mjs
+  if (allowed.includes('home')) {
+    const giftMoment = giftUseMoment(state, { rand });
+    if (giftMoment) return { ...giftMoment, nextCuriosity: pickFrom(TOPICS, rand) };
+  }
   // needs steer instinct too: hunger first, then curiosity, then comfort
   const needs = cleanNeeds(state.needs);
   const goTo = (location, activity, thought, say, mood = 'curious') => ({

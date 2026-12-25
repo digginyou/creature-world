@@ -1,10 +1,10 @@
 // The collector's cabinet, and the finely made things that live in it:
 // his inventions on little velvet plinths, his treasures in specimen dishes.
-import { THREE, MAT, TEX, std, add, rbox, cyl, ball, torus, group, glow, canvasTexture, rng } from './kit.js?v=20261224h';
+import { THREE, MAT, TEX, std, add, rbox, cyl, ball, torus, group, glow, canvasTexture, rng } from './kit.js?v=20261224i';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { brushed, hammered, rust, mottled, speckle, leafTexture, barbs, contact, labelTexture, birchBark, iceCracks } from './craft.js?v=20261224h';
-import { objectForFind, frostForFind, ICY_OBJECTS } from './findObject.js?v=20261224h';
+import { brushed, hammered, rust, mottled, speckle, leafTexture, barbs, contact, labelTexture, birchBark, iceCracks } from './craft.js?v=20261224i';
+import { objectForFind, frostForFind, ICY_OBJECTS } from './findObject.js?v=20261224i';
 
 export const CABINET = { x: -6.7, z: -7.7, width: 4.4, bottom: 2.45, top: 4.85 };
 // shelf top surfaces, bottom to top
