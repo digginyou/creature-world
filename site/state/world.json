@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-25T03:10:33.544Z",
- "lastDecisionAt": "2026-12-25T03:10:33.544Z",
- "ticks": 489,
+ "updatedAt": "2026-12-25T04:00:18.447Z",
+ "lastDecisionAt": "2026-12-25T04:00:18.447Z",
+ "ticks": 490,
  "name": "Noodle",
- "energy": 37,
+ "energy": 46,
  "needs": {
-  "hunger": 24,
-  "happiness": 98,
-  "curiosity": 99
+  "hunger": 26,
+  "happiness": 99,
+  "curiosity": 98
  },
  "personality": {
   "traits": {
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 41.2,
+    "strength": 41.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.9,
+    "strength": 37.8,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -34.8,
+    "strength": -34.7,
     "kind": "weather"
    },
    {
     "thing": "the library",
-    "strength": 33.1,
+    "strength": 33,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 30.8,
+    "strength": 30.7,
     "kind": "food"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -30.8,
+    "strength": -30.7,
     "kind": "home"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 6.8,
+    "strength": 6.7,
     "kind": "place"
    },
    {
     "thing": "parting with treasures",
-    "strength": -6.6,
+    "strength": -6.5,
     "kind": "activity"
    }
   ],
@@ -77,31 +77,31 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -12.2,
-  "feels": -18,
-  "wind": 15.5,
-  "gust": 30.2,
-  "visibility": 16300,
+  "temp": -13,
+  "feels": -18.9,
+  "wind": 15.6,
+  "gust": 31,
+  "visibility": 16200,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 3,
   "aqi": 32,
-  "cloud": 97,
+  "cloud": 100,
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -12°C (feels -18°C), wind 16 km/h",
+  "summary": "cloudy, -13°C (feels -19°C), wind 16 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-25T03:45:33.995Z",
+  "fetchedAt": "2026-12-25T04:00:19.598Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "finishing wooden candle holder",
-  "thought": "I misread the instructions on the wood glue bottle as 'apply in thin, loving lines' instead of 'beaded'. Now I am stuck to the candle holder. If I remain perfectly still, perhaps I can convince the world I am merely a statue.",
-  "say": "I seem to have become a permanent extension of this workbench.",
-  "mood": "focused",
-  "source": "gemini"
+  "location": "home",
+  "activity": "sleeping",
+  "thought": "zzz... the gears are made of cheese...",
+  "say": "mmnh... library is closed...",
+  "mood": "sleepy",
+  "source": "instinct"
  },
  "nextCuriosity": "Is wood glue a sentient substance?",
  "books": [
@@ -1781,14 +1781,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T00:37:14.699Z",
-   "clock": "2026-12-11 19:37",
-   "location": "workbench",
-   "text": "My exceptionally long fingers wrap three times around the brass tube, making me look less like an inventor and more like a coat rack trying to strangle a plumbing fixture.",
-   "weather": "cloudy, 3°C (feels -1°C), wind 16 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-12T01:07:26.972Z",
    "clock": "2026-12-11 20:07",
@@ -5026,11 +5018,19 @@
    "text": "I misread the instructions on the wood glue bottle as 'apply in thin, loving lines' instead of 'beaded'. Now I am stuck to the candle holder. If I remain perfectly still, perhaps I can convince the world I am merely a statue.",
    "weather": "clear, -13°C (feels -19°C), wind 17 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-25T04:00:18.447Z",
+   "clock": "2026-12-24 23:00",
+   "location": "home",
+   "text": "zzz... the gears are made of cheese...",
+   "weather": "cloudy, -13°C (feels -19°C), wind 16 km/h",
+   "source": "instinct"
   }
  ],
- "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
- "story": "I live in Winnipeg, dividing my days between studying frost heaving and thermal expansion at the library, wandering nature parks, and trading at the shops. I have collected treasures including a sarcastic icicle, frosty pinecones, and a haughty pebble. At my workbench, I completed a small wooden toolbox, candle holder, three-legged stool, wooden shelf, and a wall-mounted hanging shelf, alongside building a signpost, birdhouse, trail lamppost, and a neighborhood feeding spot.",
- "reflectedAt": "2026-12-24T04:05:38.036Z",
+ "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
+ "story": "I live in Winnipeg, spending my days studying frost heaving and thermal expansion at the grand library, wandering the nature parks, and trading surplus treasures at local shops. I have collected a peculiar assortment of frosty tokens and jagged ice-shards. At my workbench, I have completed a small wooden toolbox, a candle holder, a three-legged stool, a wooden shelf, and a wall-mounted hanging shelf, alongside building an outdoor signpost, birdhouse, trail lamppost, and a neighborhood feeding spot. Lately I have been reading deeply about cellulose, resin canals, and standing bells, while sorting out my coins and dodging the minus thirteen wind.",
+ "reflectedAt": "2026-12-25T04:00:18.447Z",
  "reno": {
   "stage": 3,
   "progress": 30,
