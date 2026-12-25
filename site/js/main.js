@@ -6,33 +6,33 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261224v';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261224v';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224v';
-import { makeRenovation } from './renovation.js?v=20261224v';
-import { makeGrove } from './grove.js?v=20261224v';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224v';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224v';
-import { lookoutGround } from './townLayout.js?v=20261224v';
-import { shopFloorY } from './shopData.js?v=20261224v';
-import { buildShops } from './shops.js?v=20261224v';
-import { buildTown } from './town.js?v=20261224v';
-import { buildChristmas } from './christmas.js?v=20261224v';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224v';
-import { makeSky, winnipegNow } from './sky.js?v=20261224v';
-import { makeCreature } from './creature.js?v=20261224v';
-import { makeBelongings } from './belongings.js?v=20261224v';
-import { makeWalker, SPOTS } from './nav.js?v=20261224v';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224v';
-import { dangerOutside, INDOORS } from './rules.js?v=20261224v';
-import { makeUI } from './ui.js?v=20261224v';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights } from './quality.js?v=20261224v';
-import { makeControls } from './controls.js?v=20261224v';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261224v';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224v';
-import { BUILDINGS } from './interiors.js?v=20261224v';
-import { groundHeight } from './terrain.js?v=20261224v';
-import { setLowDetail, mergeStatic } from './kit.js?v=20261224v';
+import { buildHouse } from './house.js?v=20261224w';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261224w';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224w';
+import { makeRenovation } from './renovation.js?v=20261224w';
+import { makeGrove } from './grove.js?v=20261224w';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224w';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224w';
+import { lookoutGround } from './townLayout.js?v=20261224w';
+import { shopFloorY } from './shopData.js?v=20261224w';
+import { buildShops } from './shops.js?v=20261224w';
+import { buildTown } from './town.js?v=20261224w';
+import { buildChristmas } from './christmas.js?v=20261224w';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224w';
+import { makeSky, winnipegNow } from './sky.js?v=20261224w';
+import { makeCreature } from './creature.js?v=20261224w';
+import { makeBelongings } from './belongings.js?v=20261224w';
+import { makeWalker, SPOTS } from './nav.js?v=20261224w';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224w';
+import { dangerOutside, INDOORS } from './rules.js?v=20261224w';
+import { makeUI } from './ui.js?v=20261224w';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights } from './quality.js?v=20261224w';
+import { makeControls } from './controls.js?v=20261224w';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261224w';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224w';
+import { BUILDINGS } from './interiors.js?v=20261224w';
+import { groundHeight } from './terrain.js?v=20261224w';
+import { setLowDetail, mergeStatic } from './kit.js?v=20261224w';
 
 // declared up here: frame() can run before the debug code at the bottom of this file
 let debugcamOverlay = null;
@@ -395,15 +395,41 @@ const controls = makeControls({
     knob: document.getElementById('joystickKnob'),
   },
   onInput: () => { lastInput = performance.now(); },
-  onTap: (x, y) => {
+  onTap: (x, y, type) => {
     rayNdc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
     ray.setFromCamera(rayNdc, camera);
     if (ray.intersectObject(creature.root, true).length) { poke(); return; }
     let hit = ray.intersectObjects(belongings.clickable, true)[0]?.object;
     while (hit && !hit.userData.info) hit = hit.parent;
-    if (hit) ui.card(hit.userData.info);
+    if (hit) { ui.card(hit.userData.info); return; }
+    // bare ground: walk there (mouse only; touch keeps its joystick)
+    if (mode !== 'explore' || type === 'touch') return;
+    const gy = visitorGround(visitor.x, visitor.z);
+    walkPlane.constant = -gy;
+    if (!ray.ray.intersectPlane(walkPlane, walkHit)) return;
+    if (ray.ray.direction.y > -0.02) return; // pointing at the sky
+    const dist = Math.hypot(walkHit.x - visitor.x, walkHit.z - visitor.z);
+    if (dist < 0.8 || dist > 90) return;
+    controls.walkTo(walkHit.x, walkHit.z);
   },
 });
+// a ring on the ground where a click sent him
+const walkPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const walkHit = new THREE.Vector3();
+const walkMarker = new THREE.Mesh(
+  new THREE.RingGeometry(0.28, 0.4, 28).rotateX(-Math.PI / 2),
+  new THREE.MeshBasicMaterial({ color: 0xffe9b0, transparent: true, opacity: 0.8, depthTest: false, fog: false }),
+);
+walkMarker.renderOrder = 20;
+walkMarker.visible = false;
+scene.add(walkMarker);
+function updateWalkMarker(t) {
+  const target = mode === 'explore' ? controls.target() : null;
+  walkMarker.visible = !!target;
+  if (!target) return;
+  walkMarker.position.set(target.x, groundHeight(target.x, target.z) + 0.06, target.z);
+  walkMarker.scale.setScalar(1 + Math.sin(t * 6) * 0.12);
+}
 
 function resize() {
   camera.aspect = innerWidth / innerHeight;
@@ -605,6 +631,7 @@ function frame(now) {
     zone = spot.group === 'workbench' ? 'home' : (MOOD[spot.group] ? spot.group : 'world');
   } else {
     stepVisitor(visitor, controls.input(), dt, blockers, visitorGround(visitor.x, visitor.z));
+    updateWalkMarker(performance.now() / 1000);
     placeExploreCamera(dt);
     zone = zoneAt(visitor.x, visitor.z);
   }
@@ -756,6 +783,7 @@ if (params.has('debugcam')) {
 window.__world = {
   flyTo: (v) => goView(v, true), // legacy name: teleports on foot
   setMode,
+  visitor,
   get mode() { return mode; },
   walker,
   snapshot: () => ({ ticks: world?.ticks, updatedAt: world?.updatedAt, fetchedAt: world?.weather?.fetchedAt, snowDepth: world?.weather?.snowDepth, target: walker.target, walking: walker.walking, pose: currentPose, activity: world?.now.activity }),

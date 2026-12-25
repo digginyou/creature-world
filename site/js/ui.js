@@ -1,9 +1,9 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261224v';
-import { GOODS, SHOPS } from './shopData.js?v=20261224v';
-import { placeBubbleBox } from './bubblePlace.js?v=20261224v';
-import { bubbleSeconds } from './bubbleTime.js?v=20261224v';
-import { meterRows } from './needsMeter.js?v=20261224v';
-import { giftPlace } from './giftSpots.js?v=20261224v';
+import { RENO, RENO_STAGES } from './growth.js?v=20261224w';
+import { GOODS, SHOPS } from './shopData.js?v=20261224w';
+import { placeBubbleBox } from './bubblePlace.js?v=20261224w';
+import { bubbleSeconds } from './bubbleTime.js?v=20261224w';
+import { meterRows } from './needsMeter.js?v=20261224w';
+import { giftPlace } from './giftSpots.js?v=20261224w';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -151,7 +151,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
     if (hint && !dismissed) {
       $('controlsHintText').textContent = matchMedia('(pointer: coarse)').matches
         ? 'Follow Noodle: drag to look around him · Explore: left thumb walks, right thumb looks'
-        : 'Explore: hold mouse to walk, drag to look · WASD/arrows too, Shift hurries · Follow Noodle: drag looks around him';
+        : 'Explore: click the ground to walk there · scroll to step forward/back · hold to walk, drag to look · WASD/arrows too, Shift hurries';
       hint.hidden = false;
       const dismissHint = () => {
         hint.hidden = true;

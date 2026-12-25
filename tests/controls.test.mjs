@@ -104,16 +104,20 @@ test('the left-thumb joystick walks; other touches look; pinch does nothing', ()
   assert.equal(visitor.yaw, yawBefore, 'pinch does not zoom or turn');
 });
 
-test('wheel is swallowed: no walk, no zoom (reverted Dec 24)', () => {
+test('wheel never scrolls the page; in Explore it steps him forward/back, in Follow it does nothing', () => {
   for (const mode of ['explore', 'follow']) {
-    const { canvas, visitor, controls, pump } = rig(mode);
+    const { canvas, controls, pump } = rig(mode);
     let prevented = false;
     canvas.emit('wheel', { deltaY: -240, deltaMode: 0, preventDefault: () => { prevented = true; } });
     pump();
     assert.ok(prevented, 'wheel default prevented, page never scrolls');
-    assert.equal(controls.input().forward, 0, `${mode}: wheel does not walk`);
-    assert.equal(visitor.yaw, 0);
+    const f = controls.input().forward;
+    if (mode === 'explore') assert.ok(f > 0.5, `scroll up steps forward (${f})`);
+    else assert.equal(f, 0, 'follow: wheel does not walk');
   }
+  const { canvas, controls } = rig('explore');
+  canvas.emit('wheel', { deltaY: 240, deltaMode: 0, preventDefault: () => {} });
+  assert.ok(controls.input().forward < -0.5, 'scroll down steps back');
 });
 
 test('desktop mouse on joystick circle does not look/walk; touch joystick still walks (reverted Dec 24)', () => {
@@ -148,7 +152,7 @@ test('exact pre-controls: FOV 62, no smoothing update, old hint/CSS (Dec 24)', a
   assert.doesNotMatch(main, /controls\.update/, 'no smoothed drag-look');
   assert.doesNotMatch(css, /pointer: fine/, 'desktop joystick circle hidden again');
   assert.match(css, /pointer: coarse[\s\S]*body\.exploring #joystick \{ display: block/, 'mobile joystick unchanged');
-  assert.match(ui, /Explore: hold mouse to walk, drag to look/);
+  assert.match(ui, /Explore: click the ground to walk there/);
   assert.doesNotMatch(ui, /scroll wheel|joystick circle/);
   assert.match(ui, /left thumb walks, right thumb looks/, 'mobile hint unchanged');
 });
@@ -246,4 +250,20 @@ test('hold does not walk in Follow, on touch, or after blur', () => {
   tick(1000);
   assert.equal(controls.input().forward, 0, 'right-button hold does not walk');
   canvas.emit('pointerup', pointer(3, 400, 300, { button: 2 }));
+});
+
+// ---- one-handed mouse: click-to-walk ------------------------------------------
+import { autoWalkStep, ARRIVE_DIST } from '../site/js/controls.js';
+
+test('click-to-walk turns toward the point, then walks, then stops on arrival', () => {
+  const v = createVisitor(0, 0, 0); // facing north (-z)
+  const target = { x: 10, z: 0 }; // due east, 90 degrees away
+  const first = autoWalkStep(v, target, 0.016);
+  assert.equal(first.forward, 0, 'does not stride off sideways while far from facing it');
+  assert.ok(Math.abs(v.yaw) > 0, 'turned a little');
+  for (let i = 0; i < 60; i += 1) autoWalkStep(v, target, 0.016);
+  const facing = autoWalkStep(v, target, 0.016);
+  assert.ok(facing.forward > 0, 'walks once it faces the point');
+  const there = autoWalkStep(createVisitor(9.8, 0, 0), target, 0.016);
+  assert.ok(there.arrived && there.forward === 0, `arrives within ${ARRIVE_DIST}`);
 });
