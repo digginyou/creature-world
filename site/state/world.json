@@ -1,73 +1,73 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-25T20:50:52.719Z",
- "lastDecisionAt": "2026-12-25T20:50:52.719Z",
- "ticks": 511,
+ "updatedAt": "2026-12-25T21:40:14.770Z",
+ "lastDecisionAt": "2026-12-25T21:40:14.770Z",
+ "ticks": 512,
  "name": "Noodle",
- "energy": 61,
+ "energy": 58,
  "needs": {
-  "hunger": 24,
-  "happiness": 98,
+  "hunger": 30,
+  "happiness": 96,
   "curiosity": 100
  },
  "personality": {
   "traits": {
    "bravery": 38.73,
    "tidiness": 68.04,
-   "pride": 59.99,
+   "pride": 60.03,
    "sentimentality": 74.06,
    "mischief": 46,
-   "sociability": 62.25
+   "sociability": 62.22
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -39.2,
+    "strength": -39.1,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 39,
+    "strength": 38.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.9,
+    "strength": 38.8,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 32.9,
+    "strength": 33.8,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -32.6,
+    "strength": -32.5,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 30.7,
+    "strength": 30.6,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 6.5,
+    "strength": 6.4,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 5.3,
+    "strength": 5.2,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -4.4,
+    "strength": -4.3,
     "kind": "activity"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 3.8,
+    "strength": 3.7,
     "kind": "thing"
    }
   ],
@@ -87,33 +87,33 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -8.2,
-  "feels": -13.3,
-  "wind": 11.8,
-  "gust": 22.7,
-  "visibility": 21900,
+  "temp": -7.7,
+  "feels": -12.7,
+  "wind": 11.9,
+  "gust": 23,
+  "visibility": 15700,
   "snowDepth": 0.0319,
   "snowfall": 0,
-  "code": 0,
+  "code": 2,
   "aqi": 35,
-  "cloud": 5,
+  "cloud": 62,
   "isDay": true,
-  "sky": "clear",
+  "sky": "cloudy",
   "alerts": [],
-  "summary": "clear, -8°C (feels -13°C), wind 12 km/h",
+  "summary": "cloudy, -8°C (feels -13°C), wind 12 km/h",
   "seedSnowpack": 0.0289,
-  "fetchedAt": "2026-12-25T21:15:40.365Z",
+  "fetchedAt": "2026-12-25T21:40:15.567Z",
   "stale": false
  },
  "now": {
   "location": "library",
-  "activity": "reading angular momentum",
-  "thought": "I read that spinning things refuse to fall over, which explains why my top ignores gravity until it grows tired and surrenders on the rug.",
-  "say": "If a bicycle stays upright while rolling, perhaps it is simply too polite to fall.",
+  "activity": "reading about pendulums",
+  "thought": "I read that a pendulum swings back and forth due to gravity, which apparently makes it the most stubborn timekeeper in existence. It simply refuses to stand still in one place.",
+  "say": "Gravity is just a very persistent pulling habit.",
   "mood": "curious",
   "source": "gemini"
  },
- "nextCuriosity": "Why do clocks turn clockwise instead of sideways?",
+ "nextCuriosity": "harmonic motion",
  "books": [
   {
    "id": "book-2",
@@ -498,6 +498,14 @@
    "at": "2026-12-25T20:50:52.719Z",
    "learned": "Angular momentum keeps spinning objects upright and is conserved when no external forces interfere.",
    "joke": "I tried to conserve my angular momentum by spinning in circles until the coat rack looked vertical."
+  },
+  {
+   "id": "book-513",
+   "topic": "Pendulum",
+   "url": "https://en.wikipedia.org/wiki/Pendulum",
+   "at": "2026-12-25T21:40:14.770Z",
+   "learned": "A pendulum oscillates around an equilibrium position because gravity acts as a restoring force.",
+   "joke": "If I swing back and forth on the rug long enough, perhaps gravity will forget where I parked."
   }
  ],
  "inventions": [
@@ -1815,14 +1823,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T12:37:13.603Z",
-   "clock": "2026-12-12 07:37",
-   "location": "workbench",
-   "text": "My long limbs are mostly excellent for untangling yarn, though my porcelain brow makes a terrible ringing sound when I accidentally headbutt the vice.",
-   "weather": "clear, -5°C (feels -11°C), wind 21 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-12T13:07:13.985Z",
    "clock": "2026-12-12 08:07",
@@ -5060,6 +5060,14 @@
    "text": "I read that spinning things refuse to fall over, which explains why my top ignores gravity until it grows tired and surrenders on the rug.",
    "weather": "clear, -9°C (feels -14°C), wind 11 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-25T21:40:14.770Z",
+   "clock": "2026-12-25 16:40",
+   "location": "library",
+   "text": "I read that a pendulum swings back and forth due to gravity, which apparently makes it the most stubborn timekeeper in existence. It simply refuses to stand still in one place.",
+   "weather": "cloudy, -8°C (feels -13°C), wind 12 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5952,9 +5960,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Buns are serious mathematics.",
-  "I saw a crumb blink.",
-  "I am building a wall, not negotiating a treaty.",
   "That cross-brace was looking at me funny.",
   "Sawdust is just tree-confetti.",
   "My fingers are long enough to knit a sweater for a fence post.",
@@ -5965,7 +5970,10 @@
   "Round things have no respect for corners.",
   "I am measuring the carpet with my elbows.",
   "Books smell wonderfully like old forests that have been chopped into flat thoughts.",
-  "My hat is entirely theoretical today."
+  "My hat is entirely theoretical today.",
+  "I am strictly assembled from notions and hinges.",
+  "The books look heavier than they actually are.",
+  "My feet are firmly planted right over there."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
