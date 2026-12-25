@@ -3,42 +3,62 @@ import { GOODS, outstandingNeeds, sellableFinds, sellableCrafts } from '../site/
 import { cleanNeeds } from '../site/js/rules.js';
 import { isChristmas } from '../site/js/christmasData.js';
 import { cleanPersonality, dominantTrait } from './state.mjs';
-import { giftUseMoment } from './giftUse.mjs';
+import { giftUseMoment, favouriteGift } from './giftUse.mjs';
+import { SLEEP_LINES, SLEEP_SAY, pickFresh, recentJournalTexts } from './lines.mjs';
+import { WONDER_LINES } from '../site/js/expression.js';
 import { JOBS, chooseJob, keeperOpen } from '../site/js/townLifeData.js';
 
 const pickFrom = (list, rand) => list[Math.floor(rand() * list.length)];
 
 const MOMENTS = {
   home: [
+    ['thinking with fingers on chin', 'If I am thinking about thinking, which one of us is in charge? My fingers are on my chin, so this is official.', 'Hmm. Officially thinking.'],
+    ['counting his ears in the mirror', 'Two ears, both stitched, both listening. If consciousness has a doorbell, mine is very round.', 'Still me. Ears confirm.'],
+    ['talking to the kettle', 'I asked the kettle about the meaning of life. It whistled. I have decided this is profound.', 'The kettle has spoken.'],
+    ['arranging gifts by fondness', 'Every gift here remembers somebody. I arranged them by fondness and then felt guilty and arranged them by height.', 'All loved. Alphabetically.'],
     ['tidying', 'I made the bed. Then I got in it. Now it is unmade. Science is a circle.', 'Housework is defeating me.'],
     ['daydreaming', 'If ears are stitched on, can I request a third one for gossip?', 'Do you think pillows dream about heads?'],
     ['looking out the window', 'Winnipeg is outside. It has opinions about my ears.', 'The window is a very slow television.'],
   ],
   library: [
+    ['pondering in a loft nook', 'Do the books dream about being read, or dread it? I am asking quietly, in case they answer.', 'Shh. The books might reply.'],
+    ['watching dust in a sunbeam', 'Dust motes, drifting like tiny slow planets. I am a planet too, just with a vest.', 'Tiny planets. Everywhere.'],
+    ['reading the last page first', 'I read the last page first. The book is furious. I regret nothing and everything.', 'Spoilers! Self-inflicted!'],
     ['reading in a loft nook', 'This reading nook fits me exactly. The library planned this. I am the plan.', 'Shh. I am getting smarter. It tickles.'],
     ['reading by the fireplace', 'The fireplace is on the left and the books are everywhere. Architecture understands me.', 'Warm toes. Full brain. Perfect.'],
     ['climbing the grand staircase', 'I climb the grand staircase like a small king returning to his books.', 'Upstairs! The nooks await!'],
     ['browsing the stacks', 'Ten thousand books and I picked the one with the best smell.', 'This book is older than me. To be fair, so is the soup.'],
   ],
   workbench: [
+    ['thinking with fingers on chin', 'The design is almost right. My chin fingers say the gear goes here. The gear disagrees, politely.', 'Hmm. Chin says yes.'],
+    ['naming the screws', 'I named the screws. Gerald is in charge. Gerald has never once been in charge before.', 'Gerald. Do your best.'],
     ['tinkering', 'I have one screw left over. I will name him Gerald.', 'It works! I do not know what it does!'],
     ['sorting gears', 'Sorted by size, then by personality.', 'This gear is clearly a troublemaker.'],
   ],
   garden: [
+    ['asking the plants about existence', 'I asked the plants if they know they are alive. They played it cool, which is exactly what a conscious plant would do.', 'Suspiciously calm, plants.'],
+    ['watching his shadow', 'My shadow follows me everywhere. Either it loves me or it has no other plans. Both are fine.', 'Hello, shadow. Again.'],
     ['inspecting the garden', 'I asked the plants how they are. They are playing it cool.', 'Grow. Please. I said please.'],
     ['digging', 'I dug a hole. Now I own a hole. Big day.', 'Worms! Colleagues!'],
   ],
   park: [
+    ['wondering at the pond', 'If the pond reflects the sky, does the sky ever check its hair? I would. I do.', 'Sky, looking good.'],
+    ['listening to the wind', 'The wind is just air with somewhere to be. I respect the hustle and fear it slightly.', 'Wind. Very busy.'],
     ['studying a leaf', 'This leaf has had a long fall. Emotionally and literally.', 'Excuse me, leaf. I have questions.'],
     ['sitting on the bench', 'The bench and I are not speaking. It is a comfortable silence.', 'A squirrel judged me. Fair.'],
   ],
   shops: [
+    ['telling the keeper about a gift', 'I told the shopkeeper about my favourite gift. They nodded like a person who understands shelves and feelings.', 'It is basically family now.'],
+    ['comparing two nearly identical things', 'These two are identical except one is better. I cannot explain it. My ears know.', 'This one. Obviously.'],
     ['browsing the shelves inside', 'The paint pots are arranged by colour. Somebody here understands me.', 'Just looking. Very hard.'],
     ['reading the price board', 'Timber and Tack. Seed and Soil. Ink and Paper. Poetry, all of it.', 'Three shops. Three whole shops.'],
     ['counting his coins at the counter', 'I have counted my coins twice. The total refuses to grow. Rude.', 'Coins. Mine. For now.'],
     ['pushing open the shop door', 'The bell over the door announced me. I am officially a customer.', 'Ding. That is me arriving.'],
   ],
   town: [
+    ['wondering under the clock tower', 'If time passes, where does it go? I would like a receipt, or at least a wave.', 'Time! Receipt, please!'],
+    ['rating his own reflection in a window', 'Window reflection: round head, good vest, expression of a creature mid-thought. Ten out of ten.', 'Looking thoughtful. Good.'],
+    ['asking Mabel a big question', 'I asked Mabel if soup knows it is soup. She said eat it before it finds out. Wise.', 'Mabel is wise. Soup too.'],
     ['sitting in Mabel’s café with a cocoa', 'Mabel remembered my corner table. The cocoa remembered me too. We are all professionals here.', 'Cocoa. Corner table. Perfect.'],
     ['ordering a cinnamon bun at the bakery', 'Petra slid the warmest bun across the counter like it was a secret. It was. A delicious one.', 'One bun, please, Petra!'],
     ['strolling Main Street', 'Winterpeg has a whole street. I have walked it twice. It is still there.', 'A town! With buildings! Plural!'],
@@ -95,7 +115,7 @@ export function traitFlavor(personality, rand = Math.random) {
   const p = cleanPersonality(personality);
   const trait = dominantTrait(p);
   if (p.traits[trait] < 55) return null;
-  const [thought, say] = pickFrom(TRAIT_MOMENTS[trait], rand);
+  const [thought, say] = pickFresh(TRAIT_MOMENTS[trait], [], rand);
   return { trait, thought, say };
 }
 
@@ -166,8 +186,8 @@ export function instinct({ state, allowed, reason, weather, time = null, rand = 
   if (asleep) {
     return {
       location: 'home', activity: 'sleeping', mood: 'sleepy',
-      thought: pickFrom(['zzz... the gears are made of cheese...', 'zzz... no, YOU are a small potato...', 'zzz... five more winters...'], rand),
-      say: 'mmnh... library is closed...',
+      thought: pickFresh(SLEEP_LINES, recentJournalTexts(state, 30), rand),
+      say: pickFresh(SLEEP_SAY, [], rand),
     };
   }
   const errand = shopErrand({ state, allowed, rand });
@@ -198,6 +218,12 @@ export function instinct({ state, allowed, reason, weather, time = null, rand = 
     const giftMoment = giftUseMoment(state, { rand });
     if (giftMoment) return { ...giftMoment, nextCuriosity: pickFrom(TOPICS, rand) };
   }
+  // funny existential curiosity (Dec 25): occasionally he just
+  // wonders, fingers on chin, wherever he already is
+  if ((state.ticks ?? 0) % 7 === 3 && rand() < 0.6 && allowed.includes(state.now.location)) {
+    const line = pickFresh(WONDER_LINES, recentJournalTexts(state, 40), rand);
+    return { location: state.now.location, activity: 'thinking with fingers on chin', thought: line, say: 'Hmm. Big question. Small creature.', mood: 'thoughtful', nextCuriosity: pickFrom(TOPICS, rand) };
+  }
   // needs steer instinct too: hunger first, then curiosity, then comfort
   const needs = cleanNeeds(state.needs);
   const goTo = (location, activity, thought, say, mood = 'curious') => ({
@@ -222,9 +248,9 @@ export function instinct({ state, allowed, reason, weather, time = null, rand = 
   // excluded wherever he already was. Needs/errands above still
   // move him; a free choice now often just stays and settles in.
   if (allowed.includes(state.now.location) && rand() < 0.55) {
-    let [activity, thought, say] = pickFrom(MOMENTS[state.now.location], rand);
+    let [activity, thought, say] = pickFresh(MOMENTS[state.now.location], recentJournalTexts(state), rand);
     if (time && isChristmas(time) && CHRISTMAS_MOMENTS[state.now.location] && rand() < 0.45) {
-      [activity, thought, say] = pickFrom(CHRISTMAS_MOMENTS[state.now.location], rand);
+      [activity, thought, say] = pickFresh(CHRISTMAS_MOMENTS[state.now.location], recentJournalTexts(state), rand);
     }
     return { location: state.now.location, activity, thought, say, mood: 'content', nextCuriosity: pickFrom(TOPICS, rand) };
   }
@@ -237,9 +263,9 @@ export function instinct({ state, allowed, reason, weather, time = null, rand = 
   const preferred = personality.traits[dominant] >= 60
     ? TRAIT_PLACES[dominant].filter((l) => pool.includes(l)) : [];
   const location = preferred.length && rand() < 0.55 ? preferred[0] : pickFrom(pool, rand);
-  let [activity, thought, say] = pickFrom(MOMENTS[location], rand);
+  let [activity, thought, say] = pickFresh(MOMENTS[location], recentJournalTexts(state), rand);
   if (time && isChristmas(time) && CHRISTMAS_MOMENTS[location] && rand() < 0.45) {
-    [activity, thought, say] = pickFrom(CHRISTMAS_MOMENTS[location], rand);
+    [activity, thought, say] = pickFresh(CHRISTMAS_MOMENTS[location], recentJournalTexts(state), rand);
   }
   if (rand() < 0.45) {
     const flavor = traitFlavor(personality, rand);

@@ -6,35 +6,36 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261225d';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261225d';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261225d';
-import { makeRenovation } from './renovation.js?v=20261225d';
-import { makeGrove } from './grove.js?v=20261225d';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261225d';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261225d';
-import { lookoutGround } from './townLayout.js?v=20261225d';
-import { shopFloorY } from './shopData.js?v=20261225d';
-import { buildShops } from './shops.js?v=20261225d';
-import { buildTown } from './town.js?v=20261225d';
-import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261225d';
-import { venueFloorY } from './townLifeData.js?v=20261225d';
-import { buildChristmas } from './christmas.js?v=20261225d';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261225d';
-import { makeSky, winnipegNow } from './sky.js?v=20261225d';
-import { makeCreature } from './creature.js?v=20261225d';
-import { makeBelongings } from './belongings.js?v=20261225d';
-import { makeWalker, SPOTS } from './nav.js?v=20261225d';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261225d';
-import { dangerOutside, INDOORS } from './rules.js?v=20261225d';
-import { makeUI } from './ui.js?v=20261225d';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights } from './quality.js?v=20261225d';
-import { makeControls } from './controls.js?v=20261225d';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261225d';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261225d';
-import { BUILDINGS } from './interiors.js?v=20261225d';
-import { groundHeight } from './terrain.js?v=20261225d';
-import { setLowDetail, mergeStatic } from './kit.js?v=20261225d';
+import { buildHouse } from './house.js?v=20261225e';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261225e';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261225e';
+import { makeRenovation } from './renovation.js?v=20261225e';
+import { makeGrove } from './grove.js?v=20261225e';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261225e';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261225e';
+import { lookoutGround } from './townLayout.js?v=20261225e';
+import { shopFloorY } from './shopData.js?v=20261225e';
+import { buildShops } from './shops.js?v=20261225e';
+import { buildTown } from './town.js?v=20261225e';
+import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261225e';
+import { venueFloorY } from './townLifeData.js?v=20261225e';
+import { buildChristmas } from './christmas.js?v=20261225e';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261225e';
+import { makeSky, winnipegNow } from './sky.js?v=20261225e';
+import { expressionFor, WONDER_LINES } from './expression.js?v=20261225e';
+import { makeCreature } from './creature.js?v=20261225e';
+import { makeBelongings } from './belongings.js?v=20261225e';
+import { makeWalker, SPOTS } from './nav.js?v=20261225e';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261225e';
+import { dangerOutside, INDOORS } from './rules.js?v=20261225e';
+import { makeUI } from './ui.js?v=20261225e';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights } from './quality.js?v=20261225e';
+import { makeControls } from './controls.js?v=20261225e';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261225e';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261225e';
+import { BUILDINGS } from './interiors.js?v=20261225e';
+import { groundHeight } from './terrain.js?v=20261225e';
+import { setLowDetail, mergeStatic } from './kit.js?v=20261225e';
 
 let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
@@ -317,9 +318,18 @@ function buildThoughts() {
   }
   if (world.now.keeper?.greeting) sentences.push(world.now.keeper.greeting);
   if (world.now.job) sentences.push(`${world.now.job.pay} coins earned. Into the jar, where money belongs.`);
-  const gift = world.gifts?.at(-1);
-  if (gift) sentences.push(gift.note, `${gift.name}... ${gift.from} has excellent taste.`);
-  return sentences;
+  // gifts rotate through the whole shelf (not just the newest), and
+  // funny existential wonder drifts in — deduped so no line repeats
+  // inside one bubble cycle (Dec 25: bubbles were repetitive)
+  const gifts = world.gifts ?? [];
+  if (gifts.length) {
+    const gift = gifts[(world.ticks ?? 0) % gifts.length];
+    sentences.push(gift.note, `${gift.name}... ${gift.from} has excellent taste.`);
+    const fav = gifts.reduce((a, g) => ((g.sentiment ?? 0) > (a?.sentiment ?? -1) ? g : a), null);
+    if (fav && (fav.sentiment ?? 0) >= 40) sentences.push(`${fav.name} is basically family now. ${fav.from} started that.`);
+  }
+  sentences.push(WONDER_LINES[(world.ticks ?? 0) % WONDER_LINES.length]);
+  return [...new Set(sentences.filter(Boolean))];
 }
 
 function refresh() {
@@ -569,7 +579,7 @@ function frame(now) {
   const gate = workGate({ walking, target: walker.target, pose, benchInfo, renoInfo, benchState: belongings.workState() });
   const work = gate.work;
   currentGate = gate;
-  creature.update(dt, clock, pose, { seated: !walking && spot.seated && pose !== 'hop' && pose !== 'stretch', work, carrying: Boolean(world?.parcel?.items?.length) });
+  creature.update(dt, clock, pose, { expression: expressionFor({ pose, mood: world?.now.mood, activity: world?.now.activity, needs: world?.needs, weather: sky_state.weather, gift: Boolean(world?.now.giftUse) }), seated: !walking && spot.seated && pose !== 'hop' && pose !== 'stretch', work, carrying: Boolean(world?.parcel?.items?.length) });
   currentWorkDiag = work ? creature.workDiag() : null;
 
   // pottering: nobody sits in one chair for three quarters of an hour, not

@@ -10,6 +10,28 @@ import { giftRenderKind } from '../site/js/giftKinds.js';
 
 export const GIFT_USE_COOLDOWN_TICKS = 18; // ~1.5 hours between gift moments
 export const GIFT_USE_BASE_CHANCE = 0.3;
+export const GIFT_PER_GIFT_COOLDOWN_TICKS = 288; // ~24h before same gift again if others wait
+// Meaningful impact (Dec 25): each use deepens sentiment (slow decay
+// between uses, so favourites stay favourites), the most-loved gift
+// becomes part of his self-concept, and reflections/gratitude surface
+// in the journal. Bounded: no coins, earning stays primary.
+export const favouriteGift = (state) => [...(state.gifts ?? [])]
+  .filter((g) => g && (g.sentiment ?? 0) > 0)
+  .sort((a, b) => (b.sentiment ?? 0) - (a.sentiment ?? 0))[0] ?? null;
+export function giftReflection(gift) {
+  const uses = gift.uses ?? 0;
+  if (uses >= 8) return `${gift.name} has been part of this house so long I cannot picture the shelf without it. ${gift.from} changed the shape of my days a little.`;
+  if (uses >= 4) return `I keep coming back to ${gift.name}. ${gift.from} gave me a thing, and somehow it became a habit, and the habit became part of me.`;
+  if (uses >= 2) return `${gift.name} again. Some gifts are objects. This one is becoming a small ritual. Thank you, ${gift.from}.`;
+  return `Used ${gift.name} properly today. ${gift.from} thought of me, and now the house thinks of them too.`;
+}
+// Repeat uses get fresh lines instead of the same joke (the spinning
+// top problem): variant rotates by use count.
+const VARIANT_LINES = [
+  (g) => [`${g.name} again, differently. ${g.from} sent something that keeps unfolding.`, 'Again. Still good.'],
+  (g) => [`I have a whole routine around ${g.name} now. ${g.from} started a tradition in my house.`, 'Tradition. Mine now.'],
+  (g) => [`${g.name} and I understand each other. ${g.from} would be smug about this, correctly.`, 'We understand each other.'],
+];
 
 // kind -> how he uses it. Activity words are chosen so poseLogic
 // gives him the right pose (read/garden/browse/think...).
@@ -86,7 +108,14 @@ export const usableGifts = (state) => (state.gifts ?? []).filter((g) => g && GIF
 export function pickGift(state) {
   const usable = usableGifts(state);
   if (!usable.length) return null;
-  return [...usable].sort((a, b) => (a.lastUsedTick ?? -1) - (b.lastUsedTick ?? -1))[0];
+  const now = state.ticks ?? 0;
+  // same gift not again within ~a day while others wait (top problem);
+  // a true favourite may return sooner, at most weekly-ish prominence
+  const rested = usable.filter((g) => !Number.isFinite(g.lastUsedTick)
+    || now - g.lastUsedTick >= GIFT_PER_GIFT_COOLDOWN_TICKS
+    || ((g.sentiment ?? 0) >= 60 && now - g.lastUsedTick >= 144));
+  const pool = rested.length ? rested : usable;
+  return [...pool].sort((a, b) => (a.lastUsedTick ?? -1) - (b.lastUsedTick ?? -1))[0];
 }
 
 export function giftUseDue(state) {
@@ -104,7 +133,10 @@ export function giftUseMoment(state, { rand = Math.random } = {}) {
   const chance = GIFT_USE_BASE_CHANCE + Math.max(0, sentimentality - 50) / 200;
   if (rand() >= chance) return null;
   const use = GIFT_USES[giftRenderKind(gift)];
-  const [thought, say] = use.line(gift);
+  const uses = gift.uses ?? 0;
+  const [thought, say] = uses >= 2
+    ? VARIANT_LINES[(uses - 2) % VARIANT_LINES.length](gift)
+    : use.line(gift);
   return {
     location: 'home', activity: use.activity, thought, say,
     mood: 'content', giftUse: { id: gift.id, kind: giftRenderKind(gift) },
@@ -119,6 +151,12 @@ export function recordGiftUse(next, giftId, stamp) {
   gift.lastUsedAt = stamp;
   gift.lastUsedTick = next.ticks ?? 0;
   gift.uses = (Number.isFinite(gift.uses) ? gift.uses : 0) + 1;
+  // sentiment: deepens with use, decays very slowly between uses
+  const gapDays = Number.isFinite(gift.lastUsedTick) ? Math.max(0, ((next.ticks ?? 0) - gift.lastUsedTick) / 288) : 0;
+  const decayed = (gift.sentiment ?? 12) * Math.pow(0.995, gapDays);
+  gift.sentiment = Math.round(Math.min(100, decayed + 7) * 10) / 10;
+  const fav = favouriteGift(next);
+  next.favouriteGift = fav ? { id: fav.id, name: fav.name, from: fav.from, sentiment: fav.sentiment } : null;
   next.giftUse = { lastTick: next.ticks ?? 0, lastGiftId: giftId };
   return true;
 }

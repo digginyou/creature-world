@@ -6,7 +6,8 @@ import { STRUCTURES, buildable, activeProjects, RENO, RENO_STAGES, GROVE, WOOD_P
 import { objectForFindName } from '../site/js/findObject.js';
 import { GOODS, SHOPS, STRUCTURE_NEEDS, creationNeeds, outstandingNeeds, consumeNeeds, applyShop, deliverParcel, sellableFinds, sellableCrafts, suppliesText, needsText, catalogText } from '../site/js/shopData.js';
 import { instinct } from './instinct.mjs';
-import { recordGiftUse, giftMentioned } from './giftUse.mjs';
+import { recordGiftUse, giftMentioned, favouriteGift, giftReflection } from './giftUse.mjs';
+import { humourLine, callbackMoment, evolveHumour } from './humour.mjs';
 import { isChristmas, christmasSeasonYear } from '../site/js/christmasData.js';
 import { KEEPERS, KEEPER_IDS, VENUES, JOBS, eligibleJobs, applyJob, applyOrder, recordKeeper, keeperForShop, greetingFor, cleanKeepers } from '../site/js/townLifeData.js';
 
@@ -81,6 +82,8 @@ const ANGLES = [
   'a gentle observation about your own odd body: the long arms, the porcelain head, the stitched ears',
   'a question you cannot stop wondering about, asked sincerely',
   'a deadpan weather report or nature documentary narration of your own morning',
+  'a funny existential question about life or consciousness, asked of the furniture, never preachy',
+  'what a gift from a visitor has quietly changed about your routine or who you are',
 ];
 export const angleFor = (ticks = 0) => ANGLES[ticks % ANGLES.length];
 
@@ -247,6 +250,8 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     state.self ? `Who you are now (you wrote this about yourself while asleep): ${state.self}` : 'You are still working out who you are. Notice what you like and dislike.',
     state.story ? `Your life so far: ${state.story}` : '',
     personalityLine(state.personality),
+    humourLine(state),
+    'You are increasingly curious about life and consciousness, in a funny way: sometimes wonder aloud (fingers on chin) whether books dream, if time leaves a receipt, or which of you is in charge when you think about thinking. Playful, specific, never preachy or gloomy.',
     projectLines(state, allowed),
     renoLine(state),
     woodLine(state),
@@ -258,7 +263,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     project ? `Unfinished creation: "${project.name}": ${project.description}` : 'No unfinished creation.',
     `Plants: ${state.plants.map((p) => `${p.name} (${p.place}, ${Math.round(p.growth)}%)`).join(', ') || 'none'}.`,
     `Collected: ${state.finds.slice(-8).map((f) => f.name).join(', ') || 'nothing'}.`,
-    (state.gifts ?? []).length ? `Gifts visitors have left you: ${state.gifts.slice(-8).map((g) => `${g.name} (from ${g.from}${g.uses ? `, used ${g.uses}x` : ', not used yet'})`).join(', ')}. You are fond of them and you USE them: at home, roughly every few stretches, pick one usable gift and actually use it (radio on, teddy cuddled, cocoa in the mug, scarf worn, plant watered, book reread), naming the gift and who gave it in your thought. Slightly more often than you used to — but not every entry; they are part of the house, not a performance.` : '',
+        (state.gifts ?? []).length ? `Gifts visitors have left you: ${state.gifts.slice(-8).map((g) => `${g.name} (from ${g.from}${g.uses ? `, used ${g.uses}x` : ', not used yet'}${g.sentiment ? `, fondness ${Math.round(g.sentiment)}` : ''})`).join(', ')}.${state.favouriteGift ? ` Your favourite is ${state.favouriteGift.name} from ${state.favouriteGift.from} — it is part of your routine and who you are now; mention it to keepers sometimes.` : ''} Gifts matter to your existence: they shape your habits, mood and self-concept. At home, roughly every few stretches, pick ONE usable gift and actually use it, naming gift and giver — ROTATE through the shelf; do not use the same gift (especially a spinning top) again if you used it in your last few entries. Sometimes reflect on what a gift changed, or feel gratitude. Not every entry; they are part of the house, not a performance.` : '',
     (state.visitors ?? []).length ? `Visitors you remember: ${state.visitors.slice(-6).map((v) => `${v.name} (${v.visits} visit${v.visits === 1 ? '' : 's'}${v.items.length ? `, brought ${v.items.join(', ')}` : ''})`).join('; ')}.` : '',
     (state.guestbook ?? []).length ? `Latest mail: ${state.guestbook.slice(-2).map((g) => `${g.name}${g.item ? ` brought ${g.item}` : ' wrote'}: "${g.message}" You replied: "${g.reply}"`).join(' | ')}` : '',
     `Your last few entries (for continuity of what you DID only; do not reuse their jokes or imagery):\n${recent}`,
@@ -280,8 +285,8 @@ Choose what you do for the next stretch of time. JSON fields:
 "location": one of ${JSON.stringify(allowed)}
 "activity": 2-5 words
 "mood": one word
-"thought": your journal entry, first person, max 240 characters, funny
-"say": a short line you say out loud, max 90 characters
+"thought": your diary/journal entry, first person, rich and expressive, max 240 characters, funny (full thoughts belong here; bubbles stay short)
+"say": a short line you say out loud, MAX 12 WORDS, punchy
 "quips": 3 new short things you would say if someone poked you
 "nextCuriosity": a real topic you now want to look up
 Optional, only when it fits where you are:
@@ -382,7 +387,7 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
         purchase: next.now.shop.action === 'buy' && bought?.kind === 'buy' ? bought.name : null,
         stamp,
       });
-      next.now.keeper = { id: keeperId, greeting: greetingFor(keeperId, next.keepers[keeperId]) };
+      next.now.keeper = { id: keeperId, greeting: greetingFor(keeperId, next.keepers[keeperId], next.favouriteGift) };
     }
   }
   // Phase 1: a paid job and/or a café/bakery order. Both validate
@@ -397,7 +402,7 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
     if (ordered) {
       next.now.cafe = ordered;
       const keeperId = VENUES[ordered.venue].keeper;
-      next.now.keeper = { id: keeperId, greeting: greetingFor(keeperId, next.keepers[keeperId]) };
+      next.now.keeper = { id: keeperId, greeting: greetingFor(keeperId, next.keepers[keeperId], next.favouriteGift) };
     }
   }
 
@@ -618,13 +623,20 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
     renoWork: Boolean(next.reno && !next.reno.doneAt && next.reno.stage >= 1
       && (location === 'home' || location === 'workbench')
       && (next.reno.progress !== before.renoProgress || next.reno.stage !== before.renoStage)),
+    gift: Boolean(usedGift), giftThing: usedGift ? `${usedGift.name} from ${usedGift.from}` : null,
     soldTreasure: newTrades.some((l) => l.kind === 'sell' && l.item === 'find'),
     soldCraft: newTrades.some((l) => l.kind === 'sell' && l.item === 'craft'),
     boughtTreat: newTrades.some((l) => l.kind === 'buy' && GOODS[l.item]?.kind === 'hobby'),
     tick: next.ticks, now,
   });
   next.personality = evolved.personality;
+  const callback = !asleep && (next.ticks ?? 0) % 11 === 5 ? callbackMoment(next) : null;
+  evolveHumour(next, { callbackUsed: Boolean(callback) });
+  if (callback) next.journal.push({ at: stamp, clock: `${time.date} ${time.clock}`, location, text: callback, weather: weather?.summary ?? 'unknown', source: 'callback' });
   next.journal.push({ at: stamp, clock: `${time.date} ${time.clock}`, location, text: next.now.thought, weather: weather?.summary ?? 'unknown', source: effectiveSource });
+  if (usedGift && (usedGift.uses === 2 || usedGift.uses === 4 || usedGift.uses === 8)) {
+    next.journal.push({ at: stamp, clock: `${time.date} ${time.clock}`, location, text: giftReflection(usedGift), weather: weather?.summary ?? 'unknown', source: 'gift-reflection' });
+  }
   if (evolved.realization) {
     next.journal.push({ at: stamp, clock: `${time.date} ${time.clock}`, location, text: evolved.realization, weather: weather?.summary ?? 'unknown', source: 'realization' });
   }

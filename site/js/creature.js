@@ -1,6 +1,7 @@
 // Him. Porcelain head, big brown eyes, stitched round ears, dark vest, very long dark hands.
-import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js?v=20261225d';
-import { workGrip, contactToHips, hipsToWorld, raiseAboveBench, workToolOrientation, TOOL_TIP_LOCAL } from './buildStages.js?v=20261225d';
+import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js?v=20261225e';
+import { expressionFor } from './expression.js?v=20261225e';
+import { workGrip, contactToHips, hipsToWorld, raiseAboveBench, workToolOrientation, TOOL_TIP_LOCAL } from './buildStages.js?v=20261225e';
 
 const porcelain = new THREE.MeshPhysicalMaterial({ color: 0xdcd8d0, roughness: 0.36, clearcoat: 0.55, clearcoatRoughness: 0.35, sheen: 0.2 });
 const felt = std(0xb7ab98, { map: TEX.weave, rough: 1, bump: 2 });
@@ -176,6 +177,23 @@ export function makeCreature() {
 
   ball(head, 0.032, porcelain, [0, -0.15, 0.468], [1, 0.75, 0.7], 12);
   const mouth = ball(head, 0.03, mouthMat, [0, -0.235, 0.434], [1.2, 0.4, 0.45], 16);
+  // expressive face (Dec 25): big brows, blush cheeks, grin/frown arc —
+  // sized to read at Follow distance, driven by expression.js data
+  const browMat = std(0x2e241c, { rough: 0.7 });
+  const brows = [-1, 1].map((side) => {
+    const brow = group(head, [side * 0.215, 0.115, 0.452]);
+    const bar = add(brow, new THREE.CapsuleGeometry(0.026, 0.15, 4, 10), browMat, [0, 0, 0], [0, side * 0.32, Math.PI / 2]);
+    bar.scale.z = 0.55;
+    return brow;
+  });
+  const cheekMat = new THREE.MeshStandardMaterial({ color: 0xd98a7a, roughness: 0.9, transparent: true, opacity: 0.15 });
+  const cheeks = [-1, 1].map((side) => {
+    const cheek = ball(head, 0.085, cheekMat, [side * 0.305, -0.19, 0.375], [1, 0.72, 0.35], 16);
+    cheek.rotation.y = side * 0.55;
+    return cheek;
+  });
+  const mouthArc = add(head, new THREE.TorusGeometry(0.085, 0.016, 8, 24, Math.PI * 0.85), mouthMat, [0, -0.225, 0.452], [0, 0, Math.PI * 1.075], false);
+  mouthArc.scale.set(1, 0.75, 0.5);
   const drool = add(head, new THREE.CapsuleGeometry(0.011, 0.06, 4, 10), new THREE.MeshPhysicalMaterial({ color: 0xcfe6ee, roughness: 0.05, transparent: true, opacity: 0.7, clearcoat: 1 }), [0.026, -0.285, 0.43], [0.25, 0, 0.15], false);
   drool.visible = false;
 
@@ -267,7 +285,8 @@ export function makeCreature() {
 
   // pose: 'idle' | 'walk' | 'sleep' | 'read' | 'tinker' | 'garden' | 'sit' | 'wave' | 'shiver'
   //       | 'browse' | 'write' | 'think' | 'examine' | 'look' | 'hop' | 'stretch'
-  function update(dt, t, pose, { seated = false, work = null, carrying = false } = {}) {
+  function update(dt, t, pose, { seated = false, work = null, carrying = false, expression = null } = {}) {
+    const face = expression ?? expressionFor({ pose });
     const ease = 1 - Math.exp(-dt * 8);
     let lean = 0;
     let headX = Math.sin(t * 0.7) * 0.04;
@@ -315,19 +334,22 @@ export function makeCreature() {
       headY = thinking ? Math.sin(t * 0.6) * 0.2 : Math.sin(t * 0.75) * 0.16;
       glanceY = thinking ? -0.12 : 0.08;
       if (thinking) {
-        arm(1, [0.14, 0.3, 0.32], [0.5, 0.06, 0.18]);
+        arm(1, [0.09, 0.5 + Math.sin(t * 3.1) * 0.012, 0.44], [0.54, 0.02, 0.22]); // fingers on chin
       } else {
         arm(1, [0.18 + Math.sin(t * 7.3) * 0.035, 0.03, 0.56 + Math.cos(t * 5.1) * 0.025], [0.5, 0.12, 0.22]);
       }
       arm(0, [-0.26, 0.04, 0.55], [-0.52, 0.1, 0.2]);
     } else if (pose === 'think') {
-      headX = 0.08;
-      headY = Math.sin(t * 0.3) * 0.2;
-      headZ = 0.16 + Math.sin(t * 0.4) * 0.04;
-      glanceY = -0.14;
+      // deep in thought (Dec 25): thin boney fingers on his chin,
+      // tapping/stroking, gaze up and to the side
+      const tap = Math.sin(t * 3.1) * 0.012;
+      headX = -0.06 + Math.sin(t * 0.5) * 0.03;
+      headY = 0.22 + Math.sin(t * 0.3) * 0.12;
+      headZ = 0.18 + Math.sin(t * 0.4) * 0.04;
+      glanceY = -0.2;
       bob = Math.sin(t * 0.8) * 0.01;
-      arm(1, [0.12, 0.3, 0.3], [0.5, 0.04, 0.18]);
-      arm(0, [-0.04, 0.04, 0.36], [-0.48, 0.06, 0.2]);
+      arm(1, [0.09, 0.5 + tap, 0.44], [0.54, 0.02, 0.22]);
+      arm(0, [-0.3, 0.02, 0.34], [-0.52, 0.04, 0.18]);
     } else if (pose === 'examine') {
       lean = 0.3;
       headX = 0.26;
@@ -457,22 +479,45 @@ export function makeCreature() {
     hips.rotation.x += (lean - hips.rotation.x) * ease;
     neck.rotation.x += (headX - neck.rotation.x) * ease * 0.6;
     neck.rotation.y += (headY - neck.rotation.y) * ease * 0.6;
-    neck.rotation.z += (headZ - neck.rotation.z) * ease * 0.6;
+    neck.rotation.z += ((headZ + face.tilt) - neck.rotation.z) * ease * 0.6;
     torso.scale.y = 1 + Math.sin(t * (pose === 'sleep' ? 1.1 : 2.1)) * 0.018;
     legs.forEach((leg, i) => { leg.rotation.x += (legSwing[i] - leg.rotation.x) * (pose === 'walk' ? 1 : ease); });
     ears.forEach((ear, i) => { ear.rotation.x = Math.max(0, Math.sin(t * 1.3 + i * 2.4) - 0.93) * 3; });
 
+    // face from expression data, smoothed; blink still overrides lids,
+    // pose micro-motion (sleep breath, wave grin) rides on top
+    const faceLids = Math.max(lids, face.lid);
+    brows.forEach((brow, i) => {
+      const side = i === 0 ? -1 : 1;
+      const asym = face.name === 'puzzled' || face.name === 'mischievous' ? (side > 0 ? 0.09 : -0.05) : 0;
+      brow.position.y += ((0.115 + face.brow[0] * 0.055 + asym) - brow.position.y) * ease;
+      brow.rotation.z += ((side * face.brow[1] * 0.42) - brow.rotation.z) * ease;
+    });
+    cheekMat.opacity += ((0.08 + face.cheek * 0.5) - cheekMat.opacity) * ease;
+    cheeks.forEach((cheek) => { const s = 0.8 + face.cheek * 0.45; cheek.scale.set(s, s * 0.72, 0.35); });
     for (const eye of eyes) {
-      eye.upper.rotation.x += ((lids >= 1 ? Math.PI * 0.5 : -0.75 + lids * 1.6) - eye.upper.rotation.x) * Math.min(1, dt * 28);
-      eye.lower.rotation.x += ((lids >= 1 ? Math.PI * 0.62 : Math.PI + 0.62) - eye.lower.rotation.x) * Math.min(1, dt * 28);
-      eye.eyeball.rotation.y += (clock.gx - eye.eyeball.rotation.y) * ease;
-      eye.eyeball.rotation.x += ((clock.gy + glanceY) - eye.eyeball.rotation.x) * ease;
-      eye.spark.visible = lids < 0.9;
+      eye.upper.rotation.x += ((faceLids >= 1 ? Math.PI * 0.5 : -0.75 + faceLids * 1.6) - eye.upper.rotation.x) * Math.min(1, dt * 28);
+      eye.lower.rotation.x += ((faceLids >= 1 ? Math.PI * 0.62 : Math.PI + 0.62) - eye.lower.rotation.x) * Math.min(1, dt * 28);
+      eye.eyeball.rotation.y += ((clock.gx + face.gaze[0]) - eye.eyeball.rotation.y) * ease;
+      eye.eyeball.rotation.x += ((clock.gy + glanceY + face.gaze[1]) - eye.eyeball.rotation.x) * ease;
+      eye.eyeball.scale.set(face.eye, face.eye * 1.04, 0.72);
+      eye.spark.visible = faceLids < 0.9;
     }
     drool.visible = pose === 'sleep';
     drool.scale.y = 0.8 + (Math.sin(t * 1.1) + 1) * 0.3;
-    const open = pose === 'sleep' ? 1 + Math.max(0, Math.sin(t * 1.1)) * 0.8 : pose === 'wave' || pose === 'hop' ? 1.8 + Math.sin(t * 14) * 0.6 : pose === 'stretch' ? 1.4 : 0.4;
+    const open = pose === 'sleep' ? 1 + Math.max(0, Math.sin(t * 1.1)) * 0.8
+      : pose === 'wave' || pose === 'hop' ? 1.8 + Math.sin(t * 14) * 0.6
+      : pose === 'stretch' ? 1.4 : face.mouth[1];
+    mouth.scale.x += ((1.2 * face.mouth[0]) - mouth.scale.x) * ease;
     mouth.scale.y += (open - mouth.scale.y) * ease;
+    mouth.position.x += ((face.mouth[3] * 0.035) - mouth.position.x) * ease;
+    mouth.rotation.z += ((face.mouth[3] * 0.35) - mouth.rotation.z) * ease;
+    // grin/frown arc: curve flips it, width follows the mouth
+    const curve = face.mouth[2];
+    mouthArc.visible = Math.abs(curve) > 0.18 && open < 1.35;
+    mouthArc.rotation.z = curve >= 0 ? Math.PI * 1.075 : Math.PI * 0.075;
+    mouthArc.position.y = curve >= 0 ? -0.2 : -0.27;
+    mouthArc.scale.set(face.mouth[0], 0.55 + Math.abs(curve) * 0.45, 0.5);
 
     for (const a of arms) {
       const i = a.side < 0 ? 0 : 1;
@@ -486,10 +531,12 @@ export function makeCreature() {
       place(a.lower, a.elbow, a.wrist);
       a.elbowBall.position.copy(a.elbow);
       a.hand.position.copy(a.wrist);
-      a.hand.rotation.x = pose === 'tinker' && work ? (i === 1 ? -1.05 : -0.95) : pose === 'read' || pose === 'tinker' || pose === 'garden' ? -0.9 : pose === 'wave' ? Math.PI : -0.1;
+      a.hand.rotation.x = (pose === 'think' || pose === 'write') && i === 1 ? -2.25 : pose === 'tinker' && work ? (i === 1 ? -1.05 : -0.95) : pose === 'read' || pose === 'tinker' || pose === 'garden' ? -0.9 : pose === 'wave' ? Math.PI : -0.1;
       a.fingers.forEach((f, n) => {
         // at the bench the fingers close on the handle and on the workpiece
-        const curl = pose === 'tinker' && work
+        const curl = (pose === 'think' || pose === 'write') && i === 1
+          ? 0.85 + Math.sin(t * 3.1 + n * 0.9) * 0.22 // boney fingers tapping his chin
+          : pose === 'tinker' && work
           ? (i === 1 ? 0.62 : 0.55) + Math.sin(t * 2 + n) * 0.04
           : 0.35 + Math.sin(t * (pose === 'tinker' ? 7 : 1.2) + n * 1.1 + i) * (pose === 'tinker' ? 0.28 : 0.07);
         f.root.rotation.x = -curl * 0.5;

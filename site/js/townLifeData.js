@@ -200,12 +200,15 @@ export function recordKeeper(next, id, { purchase = null, job = false, stamp = n
   if (stamp) k.lastAt = stamp;
   return k;
 }
-export function greetingFor(id, memory) {
+export function greetingFor(id, memory, favourite = null) {
   const keeper = KEEPERS[id];
   if (!keeper) return '';
   const fam = memory?.familiarity ?? 0;
   const idx = fam >= 40 ? 2 : fam >= 12 ? 1 : 0;
-  return keeper.greetings[idx];
+  const base = keeper.greetings[idx];
+  // keepers know about his favourite gift once they know him
+  if (favourite?.name && fam >= 12) return `${base} How is ${favourite.name} treating you?`;
+  return base;
 }
 
 // ---- café / bakery orders --------------------------------------------------

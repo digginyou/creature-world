@@ -1,11 +1,12 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261225d';
-import { GOODS, SHOPS } from './shopData.js?v=20261225d';
-import { placeBubbleBox } from './bubblePlace.js?v=20261225d';
-import { bubbleSeconds } from './bubbleTime.js?v=20261225d';
-import { meterRows } from './needsMeter.js?v=20261225d';
-import { giftPlace } from './giftSpots.js?v=20261225d';
-import { giftKindLabel } from './giftKinds.js?v=20261225d';
-import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261225d';
+import { RENO, RENO_STAGES } from './growth.js?v=20261225e';
+import { GOODS, SHOPS } from './shopData.js?v=20261225e';
+import { placeBubbleBox } from './bubblePlace.js?v=20261225e';
+import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261225e';
+import { bubbleSeconds } from './bubbleTime.js?v=20261225e';
+import { meterRows } from './needsMeter.js?v=20261225e';
+import { giftPlace } from './giftSpots.js?v=20261225e';
+import { giftKindLabel } from './giftKinds.js?v=20261225e';
+import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261225e';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -419,7 +420,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
     },
     say(text, seconds) {
       if (!text) return;
-      $('bubble').textContent = text;
+      $('bubble').textContent = shortBubble(text, SAY_MAX_WORDS);
       bubbleBox = null;
       // web bubbles linger (Dec 21 report); touch keeps the old feel
       const coarse = matchMedia('(pointer: coarse)').matches;
@@ -432,7 +433,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
     think(text, seconds) {
       if (!text) return;
       const box = $('thoughtBubble');
-      box.textContent = text;
+      box.textContent = shortBubble(text, THOUGHT_MAX_WORDS);
       thoughtBox = null;
       thoughtShownAt = performance.now();
       const coarse = matchMedia('(pointer: coarse)').matches;

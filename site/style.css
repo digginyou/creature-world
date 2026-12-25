@@ -59,14 +59,14 @@ nav button { white-space: nowrap; padding: 4px 10px; font-size: 13px; }
 #guestForm input:focus-visible, #guestForm textarea:focus-visible { outline: 2px solid var(--flame); outline-offset: 1px; }
 #guestHint { margin: 9px 0 0; }
 
-#bubble { position: fixed; z-index: 2; transform: translate(-50%, -100%) scale(.92); max-width: min(270px, 70vw); padding: 9px 13px; background: #f4ead5; color: #2c1d0e; border-radius: 16px; text-align: center; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; box-shadow: 0 6px 22px rgba(0,0,0,.4); }
-#bubble::after { content: ""; position: absolute; left: calc(50% + var(--tail-x, 0px)); bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-top-color: #f4ead5; border-bottom: 0; }
-#bubble.show { opacity: 1; transform: translate(-50%, -100%) scale(1); }
-#thoughtBubble { position: fixed; z-index: 2; transform: translate(-50%, -100%) scale(.92); max-width: min(240px, 66vw); padding: 10px 14px; background: rgba(238, 242, 248, .94); color: #33404f; border-radius: 46% 54% 52% 48% / 58% 60% 40% 42%; text-align: center; font-style: italic; font-size: .92em; opacity: 0; pointer-events: none; transition: opacity .35s, transform .35s; box-shadow: 0 6px 22px rgba(0,0,0,.32); }
-#thoughtBubble::before, #thoughtBubble::after { content: ""; position: absolute; left: calc(50% + var(--tail-x, 0px)); background: rgba(238, 242, 248, .94); border-radius: 50%; }
+#bubble { position: fixed; z-index: 3; box-sizing: border-box; width: max-content; max-width: min(250px, calc(100vw - 32px)); padding: 11px 15px; background: #fff6e0; color: #241708; border: 1px solid rgba(90,60,20,.35); border-radius: 18px; text-align: center; font-size: 15px; line-height: 1.35; overflow-wrap: break-word; opacity: 0; pointer-events: none; transition: opacity .25s; box-shadow: 0 8px 24px rgba(0,0,0,.45); transform: translate(-50%, -100%); }
+#bubble::after { content: ""; position: absolute; left: calc(50% + var(--tail-x, 0px)); bottom: -8px; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff6e0; border-bottom: 0; }
+#bubble.show { opacity: 1; }
+#thoughtBubble { position: fixed; z-index: 3; box-sizing: border-box; width: max-content; max-width: min(230px, calc(100vw - 32px)); padding: 12px 16px; background: #f7faff; color: #1d2a3a; border: 1px solid rgba(70,90,120,.4); border-radius: 20px; text-align: center; font-style: italic; font-size: 15px; line-height: 1.35; overflow-wrap: break-word; opacity: 0; pointer-events: none; transition: opacity .3s; box-shadow: 0 8px 24px rgba(0,0,0,.42); transform: translate(-50%, -100%); }
+#thoughtBubble::before, #thoughtBubble::after { content: ""; position: absolute; left: calc(50% + var(--tail-x, 0px)); background: #f7faff; border: 1px solid rgba(70,90,120,.4); border-radius: 50%; box-sizing: border-box; }
 #thoughtBubble::before { width: 13px; height: 13px; bottom: -12px; margin-left: -16px; }
 #thoughtBubble::after { width: 8px; height: 8px; bottom: -22px; margin-left: -8px; }
-#thoughtBubble.show { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+#thoughtBubble.show { opacity: 1; }
 
 #diary { position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 100%); display: flex; flex-direction: column; background: rgba(22, 15, 10, 0.95); border-left: 1px solid var(--edge); transform: translateX(102%); visibility: hidden; transition: transform .35s, visibility .35s; z-index: 6; }
 #diary.open { transform: none; visibility: visible; }
@@ -95,7 +95,7 @@ nav button { white-space: nowrap; padding: 4px 10px; font-size: 13px; }
   .energy, #updated { display: none; }
   #card { bottom: 108px; }
 }
-@media (prefers-reduced-motion: reduce) { #diary, #bubble { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #diary, #bubble { position: fixed; z-index: 3; box-sizing: border-box; width: max-content; max-width: min(250px, calc(100vw - 32px)); padding: 11px 15px; background: #fff6e0; color: #241708; border: 1px solid rgba(90,60,20,.35); border-radius: 18px; text-align: center; font-size: 15px; line-height: 1.35; overflow-wrap: break-word; opacity: 0; pointer-events: none; transition: opacity .25s; box-shadow: 0 8px 24px rgba(0,0,0,.45); transform: translate(-50%, -100%); } }
 
 /* Dec 23: two buttons only, his needs at a glance, and the
    left-thumb joystick that appears while exploring on touch */
