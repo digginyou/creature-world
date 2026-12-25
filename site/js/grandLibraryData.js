@@ -273,7 +273,7 @@ export function grandLibraryBlockers({ christmas = false } = {}) {
     B(16.5, 27.5, L - 0.3, L - 0.05, z0, 9.3),
     // loft edge railings along the open south edge of each wing and
     // round the stair well — gaps only at the stair mouth/flights
-    B(8.3, 16.5, L, L + 1.05, 13.7, 14.0), B(27.5, 35.7, L, L + 1.05, 13.7, 14.0),
+    B(x0, 16.5, L, L + 1.05, 13.7, 14.0), B(27.5, x1, L, L + 1.05, 13.7, 14.0), // full wing width: no corner gap
     B(16.35, 16.65, L, L + 1.05, 9.3, 14.0), B(27.35, 27.65, L, L + 1.05, 9.3, 14.0),
     B(20.0, 24.0, L, L + 1.05, 9.15, 9.45), // well rail between the flights
     // loft shelf walls behind/around the nooks (no tables upstairs)
@@ -285,6 +285,10 @@ export function grandLibraryBlockers({ christmas = false } = {}) {
     B(16.5, 27.5, 1.65, 1.9, 12.1, 13.5),
     B(16.5, 19.5, 1.95, 3.0, 13.35, 13.65), B(24.5, 27.5, 1.95, 3.0, 13.35, 13.65),
     B(16.35, 16.65, 1.95, 3.0, 12.1, 13.5), B(27.35, 27.65, 1.95, 3.0, 12.1, 13.5),
+    // landing north edge between the split flights: without this rail
+    // a visitor could walk off the landing into the well and drop to
+    // the stacks floor (found Dec 24 by walk simulation)
+    B(20.0, 24.0, 1.95, 3.0, 11.95, 12.25),
   ];
   // stair balustrades: stepped boxes following each flight's slope
   // on both edges, heights from the flight itself — a climber can't

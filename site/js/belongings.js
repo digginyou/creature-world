@@ -1,12 +1,12 @@
 // The things he makes of the place: books he has read, inventions, treasures, plants.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, canvasTexture } from './kit.js?v=20261224j';
-import { BOOK_COLORS } from './house.js?v=20261224j';
-import { pot } from './outdoors.js?v=20261224j';
-import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js?v=20261224j';
-import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, surfaceContactFromBoxes, pickSurfaceContact, pickFittingContact, creationPartBoxes, RENO_STAND, toolForReno } from './buildStages.js?v=20261224j';
-import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js?v=20261224j';
-import { buildGift } from './gifts.js?v=20261224j';
-import { GIFT_SPOTS } from './giftSpots.js?v=20261224j';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, canvasTexture } from './kit.js?v=20261224k';
+import { BOOK_COLORS } from './house.js?v=20261224k';
+import { pot } from './outdoors.js?v=20261224k';
+import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js?v=20261224k';
+import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, surfaceContactFromBoxes, pickSurfaceContact, pickFittingContact, creationPartBoxes, RENO_STAND, toolForReno } from './buildStages.js?v=20261224k';
+import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js?v=20261224k';
+import { buildGift } from './gifts.js?v=20261224k';
+import { GIFT_SPOTS, giftLabelSize } from './giftSpots.js?v=20261224k';
 
 
 // a small cream name card floating over each gift, readable at eye level
@@ -22,8 +22,13 @@ function giftLabel(gift) {
     g.fillText(`from ${String(gift.from ?? 'a visitor').slice(0, 20)}`, w / 2, 58);
   });
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
-  sprite.scale.set(0.85, 0.24, 1);
+  // local scale; the gift group is scaled 1.35, and update() re-sizes
+  // the card by camera distance every frame (giftLabelSize) so it
+  // never fills the view up close
+  const s = giftLabelSize(3);
+  sprite.scale.set(s.w / 1.35, s.h / 1.35, 1);
   sprite.position.y = 0.85;
+  sprite.userData.giftLabel = true;
   return sprite;
 }
 
@@ -61,6 +66,7 @@ export function makeBelongings(scene) {
   let work = null; // { contact, tool, fitting, fittingY, puff, baseY }
   buildCabinet(scene);
   let spinners = [];
+  let giftLabels = [];
   let clickable = [];
   const tag = (object, info) => {
     object.userData.info = info;
@@ -483,6 +489,7 @@ export function makeBelongings(scene) {
   function setGifts(list) {
     dispose(gifts);
     swayers = [];
+    giftLabels = [];
     list.slice(-12).forEach((gift, i) => {
       const spot = GIFT_SPOTS[i % GIFT_SPOTS.length];
       const round = Math.floor(i / GIFT_SPOTS.length);
@@ -490,7 +497,9 @@ export function makeBelongings(scene) {
       g.scale.setScalar(1.35); // bigger, easier to spot at eye level
       g.position.set(spot.pos[0] + round * 0.55, spot.pos[1], spot.pos[2] + round * 0.35);
       g.rotation.y = (i * 0.7) % (Math.PI * 2);
-      g.add(giftLabel(gift));
+      const label = giftLabel(gift);
+      g.add(label);
+      giftLabels.push(label);
       if (gift.kind === 'teddy' || gift.kind === 'critter') swayers.push(g);
       tag(g, { kind: 'Gift', title: gift.name, body: `Left by ${gift.from} · ${spot.place}${gift.uses ? ` · used ${gift.uses}x` : ''}`, extra: gift.note });
     });
@@ -512,7 +521,19 @@ export function makeBelongings(scene) {
     guard(() => setShopping(world));
   }
 
-  function update(t, dt, activeWork = null) {
+  const labelWorld = new THREE.Vector3();
+  function update(t, dt, activeWork = null, cameraPos = null) {
+    // name cards: cap screen size, fade when close/far (see giftSpots)
+    if (cameraPos) {
+      for (const label of giftLabels) {
+        label.getWorldPosition(labelWorld);
+        const d = labelWorld.distanceTo(cameraPos);
+        const s = giftLabelSize(d);
+        label.scale.set(s.w / 1.35, s.h / 1.35, 1);
+        label.material.opacity = s.opacity;
+        label.visible = s.opacity > 0.01;
+      }
+    }
     for (const mesh of spinners) mesh.rotation.y += dt * 1.4;
     for (const hub of hubs) hub.rotation.z -= dt * (1.1 + Math.sin(t * 0.7) * 0.6);
     swayers.forEach((g, i) => { g.rotation.z = Math.sin(t * 0.9 + i * 1.7) * 0.035; });

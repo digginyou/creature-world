@@ -6,7 +6,7 @@
 // rotation order 'YXZ' and rotation.y = yaw. Forward is
 // (-sin yaw, -cos yaw) in xz. Pitch positive looks up.
 
-import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224j';
+import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224k';
 
 export const EYE = 1.7;
 // Dec 24 user: wider field of view, less clunky (was 62)
@@ -89,7 +89,11 @@ export function stepVisitor(v, input, dt, blockers, groundY = 0) {
   const steps = Math.max(1, Math.ceil(dt / 0.04));
   const h = dt / steps;
   for (let i = 0; i < steps; i += 1) {
+    // axis-separated: resolving x and z independently means a walker
+    // pressing into a thin rail can never be ejected out the far side
+    // by the shallowest-axis push (the Dec 24 loft-rail clip)
     v.x += v.vx * h;
+    resolveCollisions(v, blockers, groundY);
     v.z += v.vz * h;
     resolveCollisions(v, blockers, groundY);
   }

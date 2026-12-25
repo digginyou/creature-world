@@ -7,12 +7,12 @@
 // Christmas tree in the centre of the hall. Noodle's little personal
 // library inside his cottage is untouched. The old standalone site
 // west of the cottage becomes a reading garden (below).
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose } from './kit.js?v=20261224j';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose } from './kit.js?v=20261224k';
 import {
   GRAND_LOCAL as GRAND, LIBRARY_OFFSET, READING_NOOKS, BOOK_RUNS, stairY,
   COURTYARD, WALKWAY, COURTYARD_TREES, COURTYARD_LAMPS, COURTYARD_BENCHES,
   COURTYARD_FOUNTAINS, COURTYARD_HEDGES,
-} from './grandLibraryData.js?v=20261224j';
+} from './grandLibraryData.js?v=20261224k';
 
 const R = rng(20261224);
 const r = (a, b) => between(a, b, R);
@@ -212,7 +212,7 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
     }
     instances(g, new THREE.BoxGeometry(1, 1, 1), panel, balusters);
   };
-  rail(8.3, 16.5, 13.7, 14.0); rail(27.5, 35.7, 13.7, 14.0); // loft south edge
+  rail(x0, 16.5, 13.7, 14.0); rail(27.5, x1, 13.7, 14.0); // loft south edge, full wing width
   rail(16.35, 16.65, 9.3, 14.0); rail(27.35, 27.65, 9.3, 14.0); // well sides
   rail(20.0, 24.0, 9.15, 9.45); // well rail between the flights
   // support columns under the loft edge and wing corners
@@ -289,6 +289,7 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
   rail(24.5, 27.5, 13.35, 13.65, stair.landing.y);
   rail(16.35, 16.65, 12.1, 13.5, stair.landing.y);
   rail(27.35, 27.65, 12.1, 13.5, stair.landing.y);
+  rail(20.0, 24.0, 11.95, 12.25, stair.landing.y); // landing north, between flights
   flight(stair.upperW, stair.landing.y, L, 13);
   flight(stair.upperE, stair.landing.y, L, 13);
   // newel posts: foot of the central flight, landing corners, tops

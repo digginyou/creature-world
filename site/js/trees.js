@@ -1,6 +1,6 @@
 // Real branching trees: a trunk, limbs and ever finer twigs, merged into one mesh.
 // The tips of the twigs are where leaves, buds and autumn colour hang.
-import { THREE, rng } from './kit.js?v=20261224j';
+import { THREE, rng } from './kit.js?v=20261224k';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const UP = new THREE.Vector3(0, 1, 0);

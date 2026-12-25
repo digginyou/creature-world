@@ -7,8 +7,8 @@
 // and come down after Jan 2. Outside it, nothing here is built and
 // the brain says nothing about it. ?season=christmas forces it on
 // for verification; ?season=off forces it off.
-import { SHOPS, SHOP_DIM, shopLocal } from './shopData.js?v=20261224j';
-import { townLayout, MAIN_Z, ELM_Z, MARKET_Z, MARKET_STALLS, POND, CROSS, PARK } from './townLayout.js?v=20261224j';
+import { SHOPS, SHOP_DIM, shopLocal } from './shopData.js?v=20261224k';
+import { townLayout, MAIN_Z, ELM_Z, MARKET_Z, MARKET_STALLS, POND, CROSS, PARK } from './townLayout.js?v=20261224k';
 
 // {month, day} in Winnipeg time (sky.js winnipegNow, brain time)
 export function isChristmas({ month, day } = {}) {
