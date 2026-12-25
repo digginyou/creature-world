@@ -258,7 +258,7 @@ export function buildChristmas(scene, anim) {
   glowMat.onBeforeCompile = (shader) => {
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <emissivemap_fragment>',
-      '#include <emissivemap_fragment>\n totalEmissiveRadiance *= vColor;',
+      '#include <emissivemap_fragment>\n totalEmissiveRadiance *= vColor.rgb;',
     );
   };
   const glowMesh = new THREE.Mesh(mergeAll(glow), glowMat);

@@ -777,7 +777,7 @@ export function buildTown(scene, anim) {
   paneMat.onBeforeCompile = (shader) => {
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <emissivemap_fragment>',
-      '#include <emissivemap_fragment>\n totalEmissiveRadiance *= vColor;',
+      '#include <emissivemap_fragment>\n totalEmissiveRadiance *= vColor.rgb;',
     );
   };
   const paneMesh = new THREE.Mesh(mergeAll(panes), paneMat);

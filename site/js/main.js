@@ -33,6 +33,8 @@ import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224p
 import { BUILDINGS } from './interiors.js?v=20261224p';
 import { groundHeight } from './terrain.js?v=20261224p';
 
+// declared up here: frame() can run before the debug code at the bottom of this file
+let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
 canvas.addEventListener('webglcontextlost', (e) => {
   e.preventDefault();
@@ -698,7 +700,6 @@ if (params.has('debug')) {
 }
 // ?debugcam: the camera's live state, for verification — mode,
 // framing, visitor and follow positions, zone, pose and work gate.
-let debugcamOverlay = null;
 function workLines(f) {
   const atWorkSpot = walker.target === 'workbench' || walker.target === 'renoStand';
   if (!currentGate.work && !(currentPose === 'tinker' && atWorkSpot)) return [];
