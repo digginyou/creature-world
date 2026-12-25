@@ -1,73 +1,73 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-25T20:00:32.941Z",
- "lastDecisionAt": "2026-12-25T20:00:32.941Z",
- "ticks": 510,
+ "updatedAt": "2026-12-25T20:50:52.719Z",
+ "lastDecisionAt": "2026-12-25T20:50:52.719Z",
+ "ticks": 511,
  "name": "Noodle",
- "energy": 64,
+ "energy": 61,
  "needs": {
-  "hunger": 18,
-  "happiness": 100,
-  "curiosity": 88
+  "hunger": 24,
+  "happiness": 98,
+  "curiosity": 100
  },
  "personality": {
   "traits": {
    "bravery": 38.73,
    "tidiness": 68.04,
-   "pride": 59.95,
+   "pride": 59.99,
    "sentimentality": 74.06,
    "mischief": 46,
-   "sociability": 62.28
+   "sociability": 62.25
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -39.3,
+    "strength": -39.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 39.1,
+    "strength": 39,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39,
+    "strength": 38.9,
     "kind": "people"
    },
    {
-    "thing": "blizzards",
-    "strength": -32.7,
-    "kind": "weather"
-   },
-   {
     "thing": "the library",
-    "strength": 32,
+    "strength": 32.9,
     "kind": "place"
    },
    {
+    "thing": "blizzards",
+    "strength": -32.6,
+    "kind": "weather"
+   },
+   {
     "thing": "hot soup on a cold day",
-    "strength": 30.8,
+    "strength": 30.7,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 6.6,
+    "strength": 6.5,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 5.4,
+    "strength": 5.3,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -4.5,
+    "strength": -4.4,
     "kind": "activity"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 3.9,
+    "strength": 3.8,
     "kind": "thing"
    }
   ],
@@ -102,18 +102,18 @@
   "alerts": [],
   "summary": "clear, -9°C (feels -14°C), wind 11 km/h",
   "seedSnowpack": 0.0289,
-  "fetchedAt": "2026-12-25T20:45:20.977Z",
+  "fetchedAt": "2026-12-25T20:50:53.492Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "using gifted spinning top",
-  "thought": "Using Ryf's spinning porcelain top has turned my hallway table into a permanent deceleration laboratory. Every time I spin it, I spend ten minutes wondering if the universe is slowing down just to be polite.",
-  "say": "The top spins, therefore the floor is still participating.",
-  "mood": "cheerful",
+  "location": "library",
+  "activity": "reading angular momentum",
+  "thought": "I read that spinning things refuse to fall over, which explains why my top ignores gravity until it grows tired and surrenders on the rug.",
+  "say": "If a bicycle stays upright while rolling, perhaps it is simply too polite to fall.",
+  "mood": "curious",
   "source": "gemini"
  },
- "nextCuriosity": "angular momentum",
+ "nextCuriosity": "Why do clocks turn clockwise instead of sideways?",
  "books": [
   {
    "id": "book-2",
@@ -490,6 +490,14 @@
    "at": "2026-12-25T11:10:16.886Z",
    "learned": "Paul McCartney played bass and shared songwriting duties in the Beatles.",
    "joke": "He wrote pop songs while I write stern warnings about wandering reno dust."
+  },
+  {
+   "id": "book-512",
+   "topic": "Angular momentum",
+   "url": "https://en.wikipedia.org/wiki/Angular_momentum",
+   "at": "2026-12-25T20:50:52.719Z",
+   "learned": "Angular momentum keeps spinning objects upright and is conserved when no external forces interfere.",
+   "joke": "I tried to conserve my angular momentum by spinning in circles until the coat rack looked vertical."
   }
  ],
  "inventions": [
@@ -1807,14 +1815,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T11:37:15.719Z",
-   "clock": "2026-12-12 06:37",
-   "location": "library",
-   "text": "I am reading about spun rock fibres that trap heat. If a volcano sneezes hard enough, it knits a sweater. My eyes itch just looking at the diagrams.",
-   "weather": "clear, -3°C (feels -9°C), wind 18 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-12T12:37:13.603Z",
    "clock": "2026-12-12 07:37",
@@ -5052,6 +5052,14 @@
    "text": "Using Ryf's spinning porcelain top has turned my hallway table into a permanent deceleration laboratory. Every time I spin it, I spend ten minutes wondering if the universe is slowing down just to be polite.",
    "weather": "clear, -8°C (feels -12°C), wind 7 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-25T20:50:52.719Z",
+   "clock": "2026-12-25 15:50",
+   "location": "library",
+   "text": "I read that spinning things refuse to fall over, which explains why my top ignores gravity until it grows tired and surrenders on the rug.",
+   "weather": "clear, -9°C (feels -14°C), wind 11 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5944,9 +5952,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My vest is entirely innocent of any wrongdoing.",
-  "That is a remarkably loud snowflake.",
-  "My tea just winked at me.",
   "Buns are serious mathematics.",
   "I saw a crumb blink.",
   "I am building a wall, not negotiating a treaty.",
@@ -5957,7 +5962,10 @@
   "That cloud looks remarkably like an unpaid invoice.",
   "I am measuring the patience of porcelain.",
   "Friction is just the ground's opinion.",
-  "Round things have no respect for corners."
+  "Round things have no respect for corners.",
+  "I am measuring the carpet with my elbows.",
+  "Books smell wonderfully like old forests that have been chopped into flat thoughts.",
+  "My hat is entirely theoretical today."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
