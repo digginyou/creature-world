@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { potterDecision } from '../site/js/poseLogic.js';
-import { SPOTS, NODES, EDGES } from '../site/js/nav.js';
+import { SPOTS, NODES, EDGES, route } from '../site/js/nav.js';
 import { townBlockers } from '../site/js/townLayout.js';
 import { grandLibraryBlockers, GRAND, stairHalfWidthAt, inStair } from '../site/js/grandLibraryData.js';
 import { shopBlockers } from '../site/js/shopData.js';
@@ -80,4 +80,15 @@ test('staircase: one flight, widening toward the foot', () => {
   assert.ok(stairHalfWidthAt(st.zBottom) > stairHalfWidthAt(st.zTop) + 1);
   assert.ok(inStair(st.cx + 3.5, st.zBottom - 0.2), 'flare foot is walkable wide');
   assert.ok(!inStair(st.cx + 3.5, st.zTop + 0.2), 'top is narrower');
+});
+
+test('library tree: east side, door-to-stair axis and routes clear', () => {
+  const t = GRAND.tree;
+  // door axis (x = hall centre) to stair foot passes nowhere near canopy
+  assert.ok(Math.abs(t.x - GRAND.cx) > t.canopyR + 6, 'tree off the door/stair axis');
+  const r = route('porch', SPOTS.libTree.node);
+  assert.ok(r.includes('libDeskSouth') && r.at(-1) === 'libTreeN', `tree route ${r.join(' → ')}`);
+  // spot stands outside the seasonal blocker ring, facing the tree
+  const [sx, , sz] = SPOTS.libTree.pos;
+  assert.ok(Math.hypot(sx - t.x, sz - t.z) > 2.6, 'libTree spot clear of parcel ring');
 });

@@ -74,15 +74,15 @@ test('loft rails hold: south edge, corners, well sides, at speed and low fps', (
   assert.equal(walk(c, GRAND.loftY, 6, { forward: 1, strafe: 1, fast: true }), GRAND.loftY);
 });
 
-test('arrival rails: cannot walk off the loft beside the single flight', () => {
-  const v = createVisitor(130, 38.8, Math.PI, 0); // arrival strip, walking south beside flight
+test('arrival floor: walking south beside the flight is held by the south rail', () => {
+  const v = createVisitor(130, 38.8, Math.PI, 0); // deep arrival floor, south beside flight
   const gy = walk(v, GRAND.loftY, 6);
   assert.equal(gy, GRAND.loftY, 'stays on the loft');
-  assert.ok(v.z < 39.7, `held by arrival rail, z=${v.z.toFixed(2)}`);
+  assert.ok(v.z < 44.5, `held by south rail, z=${v.z.toFixed(2)}`);
 });
 
-test('arrival -> wings -> edge circulation stays at loft height', () => {
-  const v = createVisitor(134, 39.0, 0, 0); // arrival strip
+test('arrival -> deep floor -> edge circulation stays at loft height', () => {
+  const v = createVisitor(134, 39.0, 0, 0); // deep arrival floor
   const targets = [[126, 37.6], [121, 37.6], [121, 41.5], [121, 43.8], [126, 43.8], [128.2, 43.8], [128.2, 37.6], [134, 37.6], [142, 37.6], [147, 37.6], [147, 41.5], [147, 43.8], [142, 43.8]];
   let gy = GRAND.loftY;
   for (const [tx, tz] of targets) {

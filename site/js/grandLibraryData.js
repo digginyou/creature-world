@@ -44,13 +44,13 @@ export const GRAND_LOCAL = {
   cx: 22, cz: 14, wallH: 8.6, ridgeH: 11.0,
   floorY: 0.22, loftY: 3.82,
   door: { x0: 20.7, x1: 23.3, z: 22.5 },
-  tree: { x: 22, z: 17.9, height: 6.4, trunkR: 0.34 }, // centre of the open (south) half
+  tree: { x: 33.2, z: 18.6, height: 6.4, trunkR: 0.34, canopyR: 1.85 }, // east side of the open half (Dec 25, user: centre tree was "right in the way" of doors/stair)
   fireplace: { x: 8.3, z: 18.0 }, // west wall, open half: left as you enter
   // the grand staircase (Dec 24, user: "one wide widening staircase
   // not the two wings halfway up"): ONE flight from the open hall
   // to the deep loft, flaring wider toward its foot — 7.8 m wide
   // at the bottom, 5.2 m at the top, no landing, no split.
-  stair: { cx: 22, zTop: 9.3, zBottom: 16.4, widthTop: 5.2, widthBottom: 7.8 },
+  stair: { cx: 22, zTop: 12.5, zBottom: 19.6, widthTop: 5.2, widthBottom: 7.8 }, // foot south (Dec 25) so arrival floor is deep
 };
 export const GRAND = {
   ...GRAND_LOCAL,
@@ -129,21 +129,25 @@ export const inGrandLibrary = (x, z) => x > GRAND.x0 && x < GRAND.x1 && z > GRAN
 // One deep mezzanine over the north half of the hall — 8.5 m deep,
 // exactly half the 17 m building — with a generous open floor at
 // the top of the stairs. No wrap-around galleries: the south half
-// stays open to the roof (doors, centre tree, fireplace, tables).
+// stays open to the roof (doors, east-side tree in season, fireplace, tables).
 // Underneath the mezzanine is the stacks: shelf rows and aisles.
 export const LOFT = {
   x0: GRAND.x0, x1: GRAND.x1, z0: GRAND.z0, z1: GRAND.z0 + 8.5, // edge at local z=14
   depth: 8.5,
 };
-// actual slab pieces: two deep wings either side of the stair well
-// plus the north arrival strip the upper flights land on. The well
-// (between/around the flights) is open, so ground heights and
-// collision follow the slab, never a floating rectangle.
+// FULL-WIDTH slab over the north half (Dec 25 rebuild, user:
+// mezzanine "too narrow, not nearly deep enough at top of stairs,
+// still wraps around"): one deep floor wall-to-wall, the only
+// opening the stair well where the widening flight comes up.
+// Arrival at the stair top (local z=12.5) opens onto ~6 m of open
+// floor before the north shelves; no side galleries, rails only
+// along the south open edge either side of the well.
 export const LOFT_SLAB_RECTS = [
-  { x0: GRAND.x0, x1: GRAND.x0 + 9.0, z0: GRAND.z0, z1: LOFT.z1 }, // west wing
-  { x0: GRAND.x1 - 9.0, x1: GRAND.x1, z0: GRAND.z0, z1: LOFT.z1 }, // east wing
-  { x0: GRAND.x0 + 9.0, x1: GRAND.x1 - 9.0, z0: GRAND.z0, z1: GRAND.z0 + 3.8 }, // arrival strip
+  { x0: GRAND.x0, x1: GRAND.x0 + 11.8, z0: GRAND.z0, z1: LOFT.z1 }, // west deep floor
+  { x0: GRAND.x1 - 11.8, x1: GRAND.x1, z0: GRAND.z0, z1: LOFT.z1 }, // east deep floor
+  { x0: GRAND.x0 + 11.8, x1: GRAND.x1 - 11.8, z0: GRAND.z0, z1: GRAND.stair.zTop }, // centre arrival floor
 ];
+export const LOFT_ARRIVAL_DEPTH = GRAND.stair.zTop - (GRAND.z0 + 0.8); // stair top to north shelves
 export const LOFT_RECTS = LOFT_SLAB_RECTS;
 export const inLoft = (x, z) => LOFT_SLAB_RECTS.some((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1);
 export const underLoft = (x, z) => inGrandLibrary(x, z) && z <= LOFT.z1 && !inStair(x, z);
@@ -177,24 +181,24 @@ export function libraryGround(x, z, nearY = GRAND.floorY) {
 // window seat or armchair, lamp, side table — never open rows.
 // face is the creature facing convention (0 = south, toward viewer).
 export const READING_NOOKS = [
-  // north wall (6), west wall (4), east wall (4), loft edge (2) —
-  // all on the deep north-half mezzanine, none wrapping south
-  { id: 'nookNW', x: 10.2, z: 6.9, face: 0.5, kind: 'window' },
-  { id: 'nookN1', x: 14.8, z: 6.9, face: 0.25, kind: 'alcove' },
-  { id: 'nookN2', x: 19.4, z: 6.9, face: 0, kind: 'alcove' },
-  { id: 'nookN3', x: 24.6, z: 6.9, face: -0.25, kind: 'alcove' },
-  { id: 'nookN4', x: 29.2, z: 6.9, face: -0.5, kind: 'alcove' },
-  { id: 'nookNE', x: 33.8, z: 6.9, face: -0.5, kind: 'window' },
-  { id: 'nookW1', x: 9.3, z: 8.6, face: Math.PI / 2, kind: 'alcove' },
-  { id: 'nookW2', x: 9.3, z: 10.3, face: Math.PI / 2, kind: 'window' },
-  { id: 'nookW3', x: 9.3, z: 12.0, face: Math.PI / 2, kind: 'alcove' },
-  { id: 'nookW4', x: 9.3, z: 13.2, face: Math.PI / 2, kind: 'window' },
-  { id: 'nookE1', x: 34.7, z: 8.6, face: -Math.PI / 2, kind: 'alcove' },
-  { id: 'nookE2', x: 34.7, z: 10.3, face: -Math.PI / 2, kind: 'window' },
-  { id: 'nookE3', x: 34.7, z: 12.0, face: -Math.PI / 2, kind: 'alcove' },
-  { id: 'nookE4', x: 34.7, z: 13.2, face: -Math.PI / 2, kind: 'window' },
-  { id: 'nookEdgeW', x: 13.8, z: 12.9, face: 0, kind: 'alcove' },
-  { id: 'nookEdgeE', x: 30.2, z: 12.9, face: 0, kind: 'alcove' },
+  // north wall (8), south edge (4), stack ends (4) — none on the
+  // west/east walls, so the deep floor never reads as wrap-around
+  { id: 'nookNW', x: 9.8, z: 6.9, face: 0.5, kind: 'window' },
+  { id: 'nookN1', x: 13.2, z: 6.9, face: 0.25, kind: 'alcove' },
+  { id: 'nookN2', x: 16.6, z: 6.9, face: 0, kind: 'alcove' },
+  { id: 'nookN3', x: 20.0, z: 6.9, face: 0, kind: 'alcove' },
+  { id: 'nookN4', x: 24.0, z: 6.9, face: 0, kind: 'alcove' },
+  { id: 'nookN5', x: 27.4, z: 6.9, face: -0.25, kind: 'alcove' },
+  { id: 'nookN6', x: 30.8, z: 6.9, face: -0.25, kind: 'alcove' },
+  { id: 'nookNE', x: 34.2, z: 6.9, face: -0.5, kind: 'window' },
+  { id: 'nookEdgeW1', x: 10.5, z: 12.8, face: 0, kind: 'window' },
+  { id: 'nookEdgeW2', x: 14.5, z: 12.8, face: 0, kind: 'alcove' },
+  { id: 'nookEdgeE1', x: 29.5, z: 12.8, face: 0, kind: 'alcove' },
+  { id: 'nookEdgeE2', x: 33.5, z: 12.8, face: 0, kind: 'window' },
+  { id: 'nookStackW1', x: 10.0, z: 10.3, face: Math.PI / 2, kind: 'alcove' },
+  { id: 'nookStackW2', x: 14.4, z: 10.3, face: -Math.PI / 2, kind: 'alcove' },
+  { id: 'nookStackE1', x: 29.6, z: 10.3, face: Math.PI / 2, kind: 'alcove' },
+  { id: 'nookStackE2', x: 33.8, z: 10.3, face: -Math.PI / 2, kind: 'alcove' },
 ].map((n) => ({ ...n, x: n.x + LIBRARY_OFFSET.x, z: n.z + LIBRARY_OFFSET.z }));
 
 // shelf runs as data so the book count is testable: length (m),
@@ -255,7 +259,7 @@ export function grandLibraryBlockers({ christmas = false } = {}) {
     // librarian desk + card catalogue near the doors
     B(25.6, 29.4, 0, 1.15, 19.6, 20.8),
     B(14.2, 17.4, 0, 1.5, 20.6, 21.4),
-    // long reading tables either side of the tree (open half)
+    // long reading tables in the open half, clear of the east tree
     B(13.2, 17.8, 0, 0.95, 17.2, 18.6),
     B(26.2, 30.8, 0, 0.95, 17.2, 18.6),
     // underneath the loft, the stacks: wall runs, four stack rows
@@ -270,17 +274,12 @@ export function grandLibraryBlockers({ christmas = false } = {}) {
     // under-loft reading chairs at the aisle ends + edge columns
     B(9.55, 10.45, 0, 1.1, 12.2, 13.0), B(33.8, 34.7, 0, 1.1, 12.2, 13.0),
     B(11.8, 12.2, 0, L, 13.8, 14.2), B(31.8, 32.2, 0, L, 13.8, 14.2),
-    // deep loft slab: two wings + north arrival strip, stair well
-    // open between the flights (heads below pass under the wings:
-    // underside is L-0.44, clear of the 3.4 m shelf walls' tops
-    // only where they stand against the outer walls)
-    B(x0, 16.5, L - 0.3, L - 0.05, z0, 14.0), B(27.5, x1, L - 0.3, L - 0.05, z0, 14.0),
-    B(16.5, 27.5, L - 0.3, L - 0.05, z0, 9.3),
-    // loft edge railings along the open south edge of each wing and
-    // round the stair well — gaps only at the stair mouth/flights
-    B(x0, 16.5, L, L + 1.05, 13.7, 14.0), B(27.5, x1, L, L + 1.05, 13.7, 14.0), // full wing width: no corner gap
-    B(16.35, 16.65, L, L + 1.05, 9.3, 14.0), B(27.35, 27.65, L, L + 1.05, 9.3, 14.0),
-    B(16.5, 19.4, L, L + 1.05, 9.15, 9.45), B(24.6, 27.5, L, L + 1.05, 9.15, 9.45), // arrival rails either side of the single flight
+    // full-width deep loft slab, stair well the only opening
+    B(x0, 19.3, L - 0.3, L - 0.05, z0, 14.0), B(24.7, x1, L - 0.3, L - 0.05, z0, 14.0),
+    B(19.3, 24.7, L - 0.3, L - 0.05, z0, 12.5),
+    // rails ONLY along the south open edge either side of the well;
+    // the stair balustrades guard the well sides, nothing wraps
+    B(x0, 19.3, L, L + 1.05, 13.7, 14.0), B(24.7, x1, L, L + 1.05, 13.7, 14.0),
     // loft shelf walls behind/around the nooks (no tables upstairs)
     B(8.4, 18.9, L, L + 3.3, 5.7, 6.3), B(25.1, 35.6, L, L + 3.3, 5.7, 6.3),
     B(7.7, 8.3, L, L + 3.3, 6.5, 13.5), B(35.7, 36.3, L, L + 3.3, 6.5, 13.5),

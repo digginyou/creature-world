@@ -4,15 +4,15 @@
 // storeys, a deep half-building loft mezzanine of reading nooks
 // with the stacks underneath it, a wide central staircase,
 // a big fireplace on the left as you enter, and (in season) a lit
-// Christmas tree in the centre of the hall. Noodle's little personal
+// Christmas tree on the east side of the hall, clear of the doors and stair. Noodle's little personal
 // library inside his cottage is untouched. The old standalone site
 // west of the cottage becomes a reading garden (below).
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose, lowDetail } from './kit.js?v=20261224w';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose, lowDetail } from './kit.js?v=20261225a';
 import {
   GRAND_LOCAL as GRAND, LIBRARY_OFFSET, READING_NOOKS, BOOK_RUNS, stairY,
   COURTYARD, WALKWAY, COURTYARD_TREES, COURTYARD_LAMPS, COURTYARD_BENCHES,
   COURTYARD_FOUNTAINS, COURTYARD_HEDGES, LIBRARY_SIGN, fitSignFontSize,
-} from './grandLibraryData.js?v=20261224w';
+} from './grandLibraryData.js?v=20261225a';
 
 const R = rng(20261224);
 const r = (a, b) => between(a, b, R);
@@ -185,14 +185,13 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
     tallWindow(g, anim, x1 + 0.22, wz, Math.PI / 2);
   }
 
-  // --- the deep loft mezzanine over the north half (8.5 m deep,
-  // half the building; no wrap-around galleries). Two deep wings
-  // either side of the stair well plus the north arrival strip;
-  // generous open floor at the top of the stairs, railings along
-  // the loft edge and round the well, gaps only at the flights. ---
+  // --- FULL-WIDTH deep loft mezzanine (Dec 25 rebuild): one deep
+  // floor wall-to-wall over the north half, stair well the only
+  // opening, ~6 m of arrival floor at the stair top, rails only
+  // along the south open edge. No wings, no wrap-around. ---
   for (const rect of [
-    { x0, x1: 16.5, z0, z1: 14.0 }, { x0: 27.5, x1, z0, z1: 14.0 },
-    { x0: 16.5, x1: 27.5, z0, z1: 9.3 },
+    { x0, x1: 19.3, z0, z1: 14.0 }, { x0: 24.7, x1, z0, z1: 14.0 },
+    { x0: 19.3, x1: 24.7, z0, z1: 12.5 },
   ]) {
     box(g, rect.x1 - rect.x0, 0.28, rect.z1 - rect.z0, floorWood,
       [(rect.x0 + rect.x1) / 2, L - 0.14, (rect.z0 + rect.z1) / 2]);
@@ -200,12 +199,12 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
       [(rect.x0 + rect.x1) / 2, L - 0.36, (rect.z0 + rect.z1) / 2]);
   }
   // fascia beam along the loft edge + carpet on the deep floor
-  for (const [fx0, fx1] of [[x0, 16.5], [27.5, x1]]) {
+  for (const [fx0, fx1] of [[x0, 19.3], [24.7, x1]]) {
     box(g, fx1 - fx0, 0.5, 0.24, MAT.darkWood, [(fx0 + fx1) / 2, L - 0.25, 14.02]);
   }
   for (const [rx, rz, rw, rd] of [
-    [12.2, 10.2, 7.2, 6.4], [31.8, 10.2, 7.2, 6.4], // deep wing carpets
-    [22, 7.6, 9.5, 2.6], // arrival strip
+    [12.2, 10.2, 7.2, 6.4], [31.8, 10.2, 7.2, 6.4], // deep floor carpets
+    [22, 9.4, 6.2, 5.6], // generous arrival floor
   ]) box(g, rw, 0.035, rd, velvet, [rx, L + 0.02, rz]);
   const rail = (rx0, rx1, rz0, rz1, baseY = L) => {
     const alongX = (rx1 - rx0) > (rz1 - rz0);
@@ -219,11 +218,9 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
     }
     instances(g, new THREE.BoxGeometry(1, 1, 1), panel, balusters);
   };
-  rail(x0, 16.5, 13.7, 14.0); rail(27.5, x1, 13.7, 14.0); // loft south edge, full wing width
-  rail(16.35, 16.65, 9.3, 14.0); rail(27.35, 27.65, 9.3, 14.0); // well sides
-  rail(16.5, 19.4, 9.15, 9.45); rail(24.6, 27.5, 9.15, 9.45); // arrival rails either side of the flight
+  rail(x0, 19.3, 13.7, 14.0); rail(24.7, x1, 13.7, 14.0); // south open edge only; stair balustrades guard the well
   // support columns under the loft edge and wing corners
-  for (const [px, pz] of [[12.0, 14.0], [32.0, 14.0], [16.5, 14.0], [27.5, 14.0],
+  for (const [px, pz] of [[12.0, 14.0], [32.0, 14.0], [19.3, 14.0], [24.7, 14.0],
     [12.0, 9.5], [32.0, 9.5]]) {
     cyl(g, 0.17, 0.2, L - F, panel, [px, (L + F) / 2, pz], [0, 0, 0], 12);
     box(g, 0.55, 0.22, 0.55, MAT.darkWood, [px, L - 0.45, pz]);
@@ -389,7 +386,7 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
   for (const nook of READING_NOOKS) {
     const lz = nook.z - LIBRARY_OFFSET.z;
     const lx = nook.x - LIBRARY_OFFSET.x;
-    const ry = lz < 8 ? 0 : lx < 10 ? Math.PI / 2 : lx > 34 ? -Math.PI / 2 : 0; // north / west / east / loft-edge nooks
+    const ry = nook.face; // north / edge / stack-end nooks, none on side walls
     const n = group(g, [nook.x - LIBRARY_OFFSET.x, L, nook.z - LIBRARY_OFFSET.z], ry);
     // alcove cheeks: shelf dividers either side, architrave above;
     // divider spines are one instanced mesh per nook
@@ -438,7 +435,7 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
     glow(g, 2.2, [lx, 6.6, lz], 0xffc070, 0.35);
   }
 
-  // --- centre Christmas tree, in season ---
+  // --- east-side Christmas tree, in season (clear of door/stair axis) ---
   let treeStats = null;
   if (christmas) {
     const t = GRAND.tree;
@@ -489,8 +486,10 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
         std(choose([0x8e2f24, 0x2f5a46, 0x35506a, 0xc9a15a], R), { rough: 0.7 }),
         [px, 0.22, pz], [0, r(0, 3), 0], 0.02);
     }
-    for (const a of [0.6, 2.4, 4.2]) {
-      armchair(g, t.x + Math.cos(a) * 3.1, F, t.z + Math.sin(a) * 3.1, -a + Math.PI / 2, leather);
+    // two reading chairs on the hall side only — east/south chairs
+    // would hit the east shelves and front shelf wall
+    for (const a of [2.6, 3.7]) {
+      armchair(g, t.x + Math.cos(a) * 3.0, F, t.z + Math.sin(a) * 3.0, -a + Math.PI / 2, leather);
     }
     treeStats = { ornaments: ornaments.length, bulbs: bulbs.length };
   }
