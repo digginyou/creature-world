@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-24T23:10:18.073Z",
- "lastDecisionAt": "2026-12-24T23:10:18.073Z",
- "ticks": 484,
+ "updatedAt": "2026-12-25T00:00:15.882Z",
+ "lastDecisionAt": "2026-12-25T00:00:15.882Z",
+ "ticks": 485,
  "name": "Noodle",
- "energy": 52,
+ "energy": 49,
  "needs": {
   "hunger": 0,
-  "happiness": 77,
-  "curiosity": 96
+  "happiness": 75,
+  "curiosity": 92
  },
  "personality": {
   "traits": {
    "bravery": 38.16,
-   "tidiness": 67.42,
-   "pride": 58.78,
+   "tidiness": 67.49,
+   "pride": 58.88,
    "sentimentality": 73.8,
    "mischief": 46,
    "sociability": 62.15
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 39.3,
+    "strength": 39.2,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.4,
+    "strength": 38.3,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -35.3,
+    "strength": -35.2,
     "kind": "weather"
    },
    {
     "thing": "the library",
-    "strength": 32.6,
+    "strength": 32.5,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 31.3,
+    "strength": 31.2,
     "kind": "food"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -28.5,
+    "strength": -29.8,
     "kind": "home"
    },
    {
     "thing": "parting with treasures",
-    "strength": -7.1,
+    "strength": -7,
     "kind": "activity"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 2.4,
+    "strength": 2.3,
     "kind": "place"
    }
   ],
@@ -77,33 +77,33 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -12.7,
-  "feels": -18.9,
-  "wind": 17.9,
+  "temp": -13,
+  "feels": -19.2,
+  "wind": 17.8,
   "gust": 31,
   "visibility": 17100,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 1,
   "aqi": 32,
-  "cloud": 32,
+  "cloud": 42,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
   "summary": "clear, -13°C (feels -19°C), wind 18 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-24T23:35:47.083Z",
+  "fetchedAt": "2026-12-25T00:00:16.458Z",
   "stale": false
  },
  "now": {
-  "location": "home",
+  "location": "workbench",
   "activity": "working on kitchen wall",
-  "thought": "The kitchen partition wall has declared total war on my spirit, demanding three more shims and an apology for looking at it sideways.",
-  "say": "If this stud moves one millimeter left, I am legally changing my name.",
-  "mood": "focused",
+  "thought": "I have devised an infallible system for hanging drywall that relies entirely on wishful thinking, stubborn gravity, and three rolls of electrical tape.",
+  "say": "This stud is legally obligated to support my kitchen, whether it agrees or not.",
+  "mood": "determined",
   "source": "gemini"
  },
- "nextCuriosity": "Plumb lines",
+ "nextCuriosity": "Drywall anchor load limits",
  "books": [
   {
    "id": "book-2",
@@ -1176,7 +1176,7 @@
   {
    "id": "invention-453",
    "at": "2026-12-23T21:36:00.751Z",
-   "progress": 58,
+   "progress": 92,
    "parts": [
     {
      "shape": "cylinder",
@@ -1280,7 +1280,10 @@
     "glass": 1,
     "fabric": 1
    },
-   "got": {}
+   "got": {
+    "glass": 1,
+    "fabric": 1
+   }
   }
  ],
  "finds": [
@@ -1762,14 +1765,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T22:07:23.075Z",
-   "clock": "2026-12-11 17:07",
-   "location": "park",
-   "text": "I found a frozen puddle that insists on looking directly at my left shoe with intense suspicion. I did not realize water had ocular responsibilities.",
-   "weather": "cloudy, 3°C (feels -2°C), wind 17 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T22:37:16.433Z",
    "clock": "2026-12-11 17:37",
@@ -5007,6 +5002,14 @@
    "text": "The kitchen partition wall has declared total war on my spirit, demanding three more shims and an apology for looking at it sideways.",
    "weather": "clear, -13°C (feels -19°C), wind 19 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-25T00:00:15.882Z",
+   "clock": "2026-12-24 19:00",
+   "location": "workbench",
+   "text": "I have devised an infallible system for hanging drywall that relies entirely on wishful thinking, stubborn gravity, and three rolls of electrical tape.",
+   "weather": "clear, -13°C (feels -19°C), wind 18 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -5014,12 +5017,12 @@
  "reflectedAt": "2026-12-24T04:05:38.036Z",
  "reno": {
   "stage": 3,
-  "progress": 26,
+  "progress": 27,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted a header above the new doorway, squaring it until the bubble in the level gave up and stayed dead center."
+  "note": "Nailed two rebellious studs into place and bribed the header with a biscuit."
  },
- "wood": 7,
+ "wood": 6.5,
  "forest": {
   "slots": {
    "0": {
@@ -5103,7 +5106,7 @@
    "name": "pinwheel",
    "why": "I need to measure the wind's sheer insolence with proper meteorological instrumentation.",
    "builds": "pinwheel",
-   "progress": 47,
+   "progress": 52,
    "startedAt": "2026-12-20T18:25:19.417Z",
    "needs": {
     "paint": 1,
@@ -5113,7 +5116,7 @@
     "paint": 1,
     "string": 1
    },
-   "note": "Tied the string securely to the wooden dowel and applied a drop of paint to the center pin."
+   "note": "Contemplated the aerodynamic implications of a slightly wonky pinwheel vane."
   }
  ],
  "structures": [
@@ -5572,12 +5575,12 @@
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
  "coins": 50,
  "supplies": {
-  "glass": 1,
+  "glass": 0,
   "screws": 0,
   "paint": 0,
   "string": 0,
   "plank": 0,
-  "fabric": 1
+  "fabric": 0
  },
  "ledger": [
   {
@@ -5834,9 +5837,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Arithmetic is a rumor propagated by walls.",
-  "Do not trust a tree without an alibi.",
-  "My fingers are far too long for polite applause.",
   "Porcelain heads do not collect lint, thankfully.",
   "That chair looks terribly comfortable for a stack of wood.",
   "I am consulting the cellulose.",
@@ -5847,7 +5847,10 @@
   "My hat is invisible.",
   "My left arm is a rogue measuring tape.",
   "Wood glue solves ninety percent of existential dread.",
-  "That nail asked for it."
+  "That nail asked for it.",
+  "Stop looking at my spirit level like that.",
+  "I measure thrice so I can fail twice as accurately.",
+  "That wall had it coming."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
