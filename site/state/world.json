@@ -1,68 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-25T16:45:29.495Z",
- "lastDecisionAt": "2026-12-25T16:45:29.495Z",
- "ticks": 506,
+ "updatedAt": "2026-12-25T17:35:53.636Z",
+ "lastDecisionAt": "2026-12-25T17:35:53.636Z",
+ "ticks": 507,
  "name": "Noodle",
- "energy": 76,
+ "energy": 73,
  "needs": {
-  "hunger": 42,
-  "happiness": 98,
-  "curiosity": 94
+  "hunger": 0,
+  "happiness": 100,
+  "curiosity": 92
  },
  "personality": {
   "traits": {
    "bravery": 38.67,
-   "tidiness": 67.86,
-   "pride": 59.77,
+   "tidiness": 67.92,
+   "pride": 59.83,
    "sentimentality": 73.94,
    "mischief": 46,
-   "sociability": 62.21
+   "sociability": 62.18
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 39.5,
+    "strength": 39.4,
     "kind": "activity"
    },
    {
-    "thing": "gifts and letters from visitors",
-    "strength": 36.2,
-    "kind": "people"
-   },
-   {
     "thing": "reno dust on everything",
-    "strength": -35.9,
+    "strength": -37.1,
     "kind": "home"
    },
    {
+    "thing": "gifts and letters from visitors",
+    "strength": 36.1,
+    "kind": "people"
+   },
+   {
     "thing": "blizzards",
-    "strength": -33.1,
+    "strength": -33,
     "kind": "weather"
    },
    {
     "thing": "the library",
-    "strength": 32.4,
+    "strength": 32.3,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 31.2,
+    "strength": 31.1,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 7,
+    "strength": 6.9,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 5.8,
+    "strength": 5.7,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -4.9,
+    "strength": -4.8,
     "kind": "activity"
    }
   ],
@@ -83,7 +83,7 @@
  },
  "weather": {
   "temp": -10.3,
-  "feels": -14.6,
+  "feels": -14.7,
   "wind": 6.5,
   "gust": 9,
   "visibility": 21900,
@@ -91,24 +91,24 @@
   "snowfall": 0,
   "code": 3,
   "aqi": 25,
-  "cloud": 100,
+  "cloud": 94,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -10°C (feels -15°C), wind 7 km/h",
   "seedSnowpack": 0.0289,
-  "fetchedAt": "2026-12-25T17:30:18.243Z",
+  "fetchedAt": "2026-12-25T17:35:55.085Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "eating a hot bun",
-  "thought": "I learned that baker's racks were invented because metal conducts heat so well, which naturally means my kitchen toast is just an amateur experiment in thermodynamics.",
-  "say": "My toast is conducting heat directly into my soul.",
+  "activity": "eating Christmas buns",
+  "thought": "I am eating a warm bun while staring at my tea cup, genuinely wondering if the steam rising off it is actively plotting to escape through the ceiling boards.",
+  "say": "That steam is up to something very atmospheric.",
   "mood": "cheerful",
   "source": "gemini"
  },
- "nextCuriosity": "Thermal conductivity of toast",
+ "nextCuriosity": "Thermodynamics of steam",
  "books": [
   {
    "id": "book-2",
@@ -1802,14 +1802,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T09:07:12.760Z",
-   "clock": "2026-12-12 04:07",
-   "location": "home",
-   "text": "zzz... five more winters...",
-   "weather": "clear, 0°C (feels -6°C), wind 21 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-12T09:37:13.569Z",
    "clock": "2026-12-12 04:37",
@@ -5047,6 +5039,14 @@
    "text": "I learned that baker's racks were invented because metal conducts heat so well, which naturally means my kitchen toast is just an amateur experiment in thermodynamics.",
    "weather": "cloudy, -11°C (feels -15°C), wind 6 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-25T17:35:53.636Z",
+   "clock": "2026-12-25 12:35",
+   "location": "home",
+   "text": "I am eating a warm bun while staring at my tea cup, genuinely wondering if the steam rising off it is actively plotting to escape through the ceiling boards.",
+   "weather": "cloudy, -10°C (feels -15°C), wind 7 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5054,12 +5054,12 @@
  "reflectedAt": "2026-12-25T04:00:18.447Z",
  "reno": {
   "stage": 3,
-  "progress": 40,
+  "progress": 42,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Glued a vertical wood shim into the header gap."
+  "note": "Glued a horizontal cross-brace between two studs."
  },
- "wood": 30,
+ "wood": 29,
  "forest": {
   "slots": {
    "0": {
@@ -5935,9 +5935,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Porcelain takes no sides in a drafting dispute.",
-  "My ears are firmly stitched against drafts.",
-  "My fingers are far too long for small buttons.",
   "The sawdust is plotting against my trousers.",
   "Everything needs more brass hinges.",
   "I am conducting important atmospheric research from this snowbank.",
@@ -5948,9 +5945,21 @@
   "Careful, I am currently storing a very heavy idea.",
   "Please do not measure my fingers with a ruler.",
   "My vest is entirely innocent of any wrongdoing.",
-  "That is a remarkably loud snowflake."
+  "That is a remarkably loud snowflake.",
+  "My tea just winked at me.",
+  "Buns are serious mathematics.",
+  "I saw a crumb blink."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
- "christmasSeenYear": 2026
+ "christmasSeenYear": 2026,
+ "humour": {
+  "level": 1.2,
+  "styles": [
+   "literal misunderstandings"
+  ],
+  "lastCallbackTick": null,
+  "callbacks": 0,
+  "runningJokes": []
+ }
 }
