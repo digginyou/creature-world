@@ -69,7 +69,7 @@ test('the grass feathers out instead of ending at a straight edge', () => {
   assert.ok(meadowDensity(33, 0) > 0.3, 'grass crosses the eastern crease');
 });
 
-const FOV = 75; // CAMERA_FOV Dec 24
+const FOV = 62; // CAMERA_FOV exact pre-controls
 const tanV = Math.tan((FOV * Math.PI) / 360);
 function frameRays(eye, look, aspect) {
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];

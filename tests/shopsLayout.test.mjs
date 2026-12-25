@@ -183,7 +183,7 @@ test('the trail, clearing garden and corridor keep the wild scatter out', () => 
 });
 
 // ---- eye-level sign legibility from the street -------------------------------
-const FOV = 75; // CAMERA_FOV Dec 24
+const FOV = 62; // CAMERA_FOV exact pre-controls
 function projectFacing(eye, target, aspect, p) {
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];

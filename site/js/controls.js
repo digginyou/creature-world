@@ -7,11 +7,9 @@
 // visitor walks toward where they face, dragging to steer; a quick
 // click still pokes, a drag still just looks. There is no zoom:
 // wheel and pinch do nothing, on purpose — the world is walked,
-// not orbited. (Dec 24 desktop joystick-look + wheel-walk tried
-// and reverted same day at the user's request; drag-look smoothing
-// and the wider FOV stayed.)
-import { look } from './firstPerson.js?v=20261224p';
-import { followLook } from './followCam.js?v=20261224p';
+// not orbited.
+import { look } from './firstPerson.js?v=20261224g';
+import { followLook } from './followCam.js?v=20261224g';
 
 // Physical key codes first (KeyW is the W position on any layout,
 // dead-key/IME-proof), e.key as fallback. Dec 23: arrows walked on
@@ -51,7 +49,6 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
   const keys = new Set();
   let joyPointer = null;
   let joyVec = { x: 0, y: 0 };
-  let pendingLook = { x: 0, y: 0 }; // smoothed drag-look remainder
   let downInfo = null;
   // mouse hold-walk candidate: { id, t, engaged } — mouse only, so
   // touch keeps joystick + drag-look exactly as before
@@ -122,7 +119,8 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
     // a second finger is a pinch attempt: no zoom, so it just rests
     if (pointers.size > 1) return;
     onInput?.('look');
-    pendingLook.x += dx; pendingLook.y += dy;
+    if (getMode() === 'follow') followLook(follow, dx, dy);
+    else look(visitor, dx, dy);
   });
 
   function release(e) {
@@ -166,7 +164,7 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
     const dir = id && moveOf(id);
     if (dir) for (const k of [...keys]) if (moveOf(k) === dir) keys.delete(k);
   });
-  addEventListener('blur', () => { keys.clear(); joyVec = { x: 0, y: 0 }; joyPointer = null; holdWalk = null; pendingLook = { x: 0, y: 0 }; setKnob(); });
+  addEventListener('blur', () => { keys.clear(); joyVec = { x: 0, y: 0 }; joyPointer = null; holdWalk = null; setKnob(); });
 
   // is the mouse hold walking this frame? Engages once the press
   // has been held still past the threshold; after that, dragging
@@ -204,22 +202,5 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
     return { forward, strafe, fast: keys.has('shift') || joyPush > 0.92 };
   }
 
-  // per-frame: smoothed drag-look only (kept from Dec 24).
-  // Main calls this every frame in both modes before the camera.
-  function update(dt) {
-    if (!(dt > 0)) return;
-    // drag-look: apply most of the pending pixels, damped, so
-    // turns glide instead of stepping (anti-clunk, Dec 24)
-    const k = 1 - Math.exp(-20 * dt);
-    const dx = pendingLook.x * k; const dy = pendingLook.y * k;
-    pendingLook.x -= dx; pendingLook.y -= dy;
-    if (Math.abs(pendingLook.x) < 0.01) pendingLook.x = 0;
-    if (Math.abs(pendingLook.y) < 0.01) pendingLook.y = 0;
-    if (dx || dy) {
-      if (getMode() === 'follow') followLook(follow, dx, dy);
-      else look(visitor, dx, dy);
-    }
-  }
-
-  return { input, update };
+  return { input };
 }

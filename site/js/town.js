@@ -5,13 +5,13 @@
 // A whole town for about twenty draw calls.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng, canvasTexture } from './kit.js?v=20261224p';
+import { rng, canvasTexture } from './kit.js?v=20261224r';
 import {
   townLayout, townTrees, SIGNPOSTS, MAIN_Z, ELM_Z, MARKET_Z, CROSS,
   TOWN_X0, TOWN_X1, MAIN_HALF, CROSS_HALF, ELM_HALF, MARKET_HALF,
   PARK, POND, LOOKOUT, MARKET_STALLS, yardFence,
-} from './townLayout.js?v=20261224p';
-import { snowCover, capsVisible } from './snowCover.js?v=20261224p';
+} from './townLayout.js?v=20261224r';
+import { snowCover, capsVisible } from './snowCover.js?v=20261224r';
 
 // layout comes from townLayout.js (shared with the camera's blockers);
 // this stream only picks colours, windows and other dressing
@@ -777,7 +777,7 @@ export function buildTown(scene, anim) {
   paneMat.onBeforeCompile = (shader) => {
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <emissivemap_fragment>',
-      '#include <emissivemap_fragment>\n totalEmissiveRadiance *= vColor.rgb;',
+      '#include <emissivemap_fragment>\n totalEmissiveRadiance *= vColor;',
     );
   };
   const paneMesh = new THREE.Mesh(mergeAll(panes), paneMat);

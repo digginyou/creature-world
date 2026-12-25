@@ -6,35 +6,33 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261224p';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261224p';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224p';
-import { makeRenovation } from './renovation.js?v=20261224p';
-import { makeGrove } from './grove.js?v=20261224p';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224p';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224p';
-import { lookoutGround } from './townLayout.js?v=20261224p';
-import { shopFloorY } from './shopData.js?v=20261224p';
-import { buildShops } from './shops.js?v=20261224p';
-import { buildTown } from './town.js?v=20261224p';
-import { buildChristmas } from './christmas.js?v=20261224p';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224p';
-import { makeSky, winnipegNow } from './sky.js?v=20261224p';
-import { makeCreature } from './creature.js?v=20261224p';
-import { makeBelongings } from './belongings.js?v=20261224p';
-import { makeWalker, SPOTS } from './nav.js?v=20261224p';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224p';
-import { dangerOutside, INDOORS } from './rules.js?v=20261224p';
-import { makeUI } from './ui.js?v=20261224p';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights } from './quality.js?v=20261224p';
-import { makeControls } from './controls.js?v=20261224p';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261224p';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224p';
-import { BUILDINGS } from './interiors.js?v=20261224p';
-import { groundHeight } from './terrain.js?v=20261224p';
+import { buildHouse } from './house.js?v=20261224r';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261224r';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224r';
+import { makeRenovation } from './renovation.js?v=20261224r';
+import { makeGrove } from './grove.js?v=20261224r';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224r';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224r';
+import { lookoutGround } from './townLayout.js?v=20261224r';
+import { shopFloorY } from './shopData.js?v=20261224r';
+import { buildShops } from './shops.js?v=20261224r';
+import { buildTown } from './town.js?v=20261224r';
+import { buildChristmas } from './christmas.js?v=20261224r';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224r';
+import { makeSky, winnipegNow } from './sky.js?v=20261224r';
+import { makeCreature } from './creature.js?v=20261224r';
+import { makeBelongings } from './belongings.js?v=20261224r';
+import { makeWalker, SPOTS } from './nav.js?v=20261224r';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224r';
+import { dangerOutside, INDOORS } from './rules.js?v=20261224r';
+import { makeUI } from './ui.js?v=20261224r';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights } from './quality.js?v=20261224r';
+import { makeControls } from './controls.js?v=20261224r';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261224r';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224r';
+import { BUILDINGS } from './interiors.js?v=20261224r';
+import { groundHeight } from './terrain.js?v=20261224r';
 
-// declared up here: frame() can run before the debug code at the bottom of this file
-let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
 canvas.addEventListener('webglcontextlost', (e) => {
   e.preventDefault();
@@ -574,7 +572,6 @@ function frame(now) {
   // the camera. Follow: locked to him, framing by activity, drag
   // offsets the angle. Explore: the visitor walks at eye level,
   // collision-sliding along the same boxes the tests assert.
-  controls.update(dt);
   if (mode === 'follow') {
     creature.root.getWorldPosition(head);
     const framing = framingFor({
@@ -700,6 +697,7 @@ if (params.has('debug')) {
 }
 // ?debugcam: the camera's live state, for verification — mode,
 // framing, visitor and follow positions, zone, pose and work gate.
+let debugcamOverlay = null;
 function workLines(f) {
   const atWorkSpot = walker.target === 'workbench' || walker.target === 'renoStand';
   if (!currentGate.work && !(currentPose === 'tinker' && atWorkSpot)) return [];

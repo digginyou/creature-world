@@ -1,9 +1,9 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261224p';
-import { GOODS, SHOPS } from './shopData.js?v=20261224p';
-import { placeBubbleBox } from './bubblePlace.js?v=20261224p';
-import { bubbleSeconds } from './bubbleTime.js?v=20261224p';
-import { meterRows } from './needsMeter.js?v=20261224p';
-import { giftPlace } from './giftSpots.js?v=20261224p';
+import { RENO, RENO_STAGES } from './growth.js?v=20261224r';
+import { GOODS, SHOPS } from './shopData.js?v=20261224r';
+import { placeBubbleBox } from './bubblePlace.js?v=20261224r';
+import { bubbleSeconds } from './bubbleTime.js?v=20261224r';
+import { meterRows } from './needsMeter.js?v=20261224r';
+import { giftPlace } from './giftSpots.js?v=20261224r';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -147,7 +147,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
   {
     const hint = $('controlsHint');
     let dismissed = false;
-    try { dismissed = localStorage.getItem('cw-controls-hint-v5') === 'off'; } catch { /* private mode */ }
+    try { dismissed = localStorage.getItem('cw-controls-hint-v3') === 'off'; } catch { /* private mode */ }
     if (hint && !dismissed) {
       $('controlsHintText').textContent = matchMedia('(pointer: coarse)').matches
         ? 'Follow Noodle: drag to look around him · Explore: left thumb walks, right thumb looks'
@@ -155,7 +155,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
       hint.hidden = false;
       const dismissHint = () => {
         hint.hidden = true;
-        try { localStorage.setItem('cw-controls-hint-v5', 'off'); } catch { /* private mode */ }
+        try { localStorage.setItem('cw-controls-hint-v3', 'off'); } catch { /* private mode */ }
       };
       $('controlsHintClose').addEventListener('click', dismissHint);
       setTimeout(dismissHint, 9000);

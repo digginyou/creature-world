@@ -142,9 +142,9 @@ test('eastTown preset frames east residential houses and yards at portrait aspec
     assert.ok(!inside, `eastTown spawn stands in a street at ${v.x}, ${v.z}`);
   }
   const [fx, fz] = [-Math.sin(v.yaw), -Math.cos(v.yaw)];
-  // Page camera CAMERA_FOV (75 since Dec 24, was 62). Portrait
+  // Page camera CAMERA_FOV 62 exact pre-controls. Portrait
   // aspect 0.46 horizontal half-angle atan(tan(37.5deg)*0.46)=19.4deg.
-  assert.equal(CAMERA_FOV, 75);
+  assert.equal(CAMERA_FOV, 62);
   const portraitHalf = Math.atan(Math.tan((CAMERA_FOV / 2) * Math.PI / 180) * 0.46);
   const inPortraitCone = (x, z, maxDist) => {
     const dx = x - t.x; const dz = z - t.z;

@@ -24,7 +24,7 @@ test('gift label: fades close and far, readable at normal distance', () => {
   assert.equal(giftLabelSize(0.7).opacity, 0);
   assert.ok(giftLabelSize(1.05).opacity > 0.4 && giftLabelSize(1.05).opacity < 0.6);
   assert.equal(giftLabelSize(2).opacity, 1);
-  assert.equal(giftLabelSize(3.5).w, GIFT_LABEL.baseW); // full size at reading range
+  assert.equal(giftLabelSize(4.5).w, GIFT_LABEL.baseW); // full size at reading range
   assert.ok(giftLabelSize(1).w <= 0.2, 'shrinks up close');
   assert.equal(giftLabelSize(12).opacity, 0);
   assert.equal(giftLabelSize(20).opacity, 0);

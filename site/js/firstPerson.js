@@ -6,11 +6,10 @@
 // rotation order 'YXZ' and rotation.y = yaw. Forward is
 // (-sin yaw, -cos yaw) in xz. Pitch positive looks up.
 
-import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224p';
+import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224r';
 
 export const EYE = 1.7;
-// Dec 24 user: wider field of view, less clunky (was 62)
-export const CAMERA_FOV = 75;
+export const CAMERA_FOV = 62; // exact pre-controls FOV restored Dec 24
 export const BODY_R = 0.35;
 export const WALK_SPEED = 3.4;
 export const FAST_SPEED = 6.8;
@@ -83,7 +82,7 @@ export function stepVisitor(v, input, dt, blockers, groundY = 0) {
   const mag = Math.hypot(ix, iz);
   if (mag > 1) { ix /= mag; iz /= mag; }
   const top = input.fast ? FAST_SPEED : WALK_SPEED;
-  const k = 1 - Math.exp(-7 * dt); // gentler accel (Dec 24 anti-clunk)
+  const k = 1 - Math.exp(-9 * dt);
   v.vx += (ix * top - v.vx) * k;
   v.vz += (iz * top - v.vz) * k;
   const steps = Math.max(1, Math.ceil(dt / 0.04));
@@ -103,7 +102,7 @@ export function stepVisitor(v, input, dt, blockers, groundY = 0) {
 }
 
 // subtle head-bob, scaled by speed so standing still is still
-export const bobOffset = (v) => Math.sin(v.bob * 2) * 0.02 * Math.min(1, v.speed / WALK_SPEED);
+export const bobOffset = (v) => Math.sin(v.bob * 2) * 0.028 * Math.min(1, v.speed / WALK_SPEED);
 
 // where Explore teleports arrive, on foot and facing the place.
 // (No location buttons in the UI any more — these serve ?view=

@@ -38,7 +38,7 @@ function rig(mode = 'explore') {
     onInput: () => {},
     now: () => clock,
   });
-  return { canvas, visitor, follow, taps, controls, joystick, tick: (ms) => { clock += ms; }, pump: (s=0.5) => { for(let i=0;i<s*60;i++) controls.update(1/60); } };
+  return { canvas, visitor, follow, taps, controls, joystick, tick: (ms) => { clock += ms; }, pump: () => {} };
 }
 const pointer = (id, x, y, extra = {}) => ({
   pointerId: id, clientX: x, clientY: y, button: 0, pointerType: 'mouse',
@@ -91,7 +91,6 @@ test('the left-thumb joystick walks; other touches look; pinch does nothing', ()
   // a second finger drags to look while the thumb walks
   canvas.emit('pointerdown', pointer(2, 600, 300, { pointerType: 'touch' }));
   canvas.emit('pointermove', pointer(2, 700, 300, { pointerType: 'touch' }));
-  for (let i=0;i<30;i++) controls.update(1/60);
   assert.ok(visitor.yaw < -0.2, 'right thumb looks while left thumb walks');
   canvas.emit('pointerup', pointer(1, 76, 620, { pointerType: 'touch' }));
   assert.equal(controls.input().forward, 0, 'releasing the joystick stops the walk');
@@ -138,15 +137,15 @@ test('desktop mouse on joystick circle does not look/walk; touch joystick still 
   assert.equal(tr.controls.input().forward, 0, 'touch release stops walk');
 });
 
-test('FOV 75 kept, old desktop hint/CSS wiring restored (Dec 24 revert)', async () => {
+test('exact pre-controls: FOV 62, no smoothing update, old hint/CSS (Dec 24)', async () => {
   const { CAMERA_FOV } = await import('../site/js/firstPerson.js');
-  assert.equal(CAMERA_FOV, 75);
+  assert.equal(CAMERA_FOV, 62);
   const fs = await import('node:fs');
   const main = fs.readFileSync(new URL('../site/js/main.js', import.meta.url), 'utf8');
   const css = fs.readFileSync(new URL('../site/style.css', import.meta.url), 'utf8');
   const ui = fs.readFileSync(new URL('../site/js/ui.js', import.meta.url), 'utf8');
   assert.match(main, /PerspectiveCamera\(CAMERA_FOV/);
-  assert.match(main, /controls\.update\(dt\)/);
+  assert.doesNotMatch(main, /controls\.update/, 'no smoothed drag-look');
   assert.doesNotMatch(css, /pointer: fine/, 'desktop joystick circle hidden again');
   assert.match(css, /pointer: coarse[\s\S]*body\.exploring #joystick \{ display: block/, 'mobile joystick unchanged');
   assert.match(ui, /Explore: hold mouse to walk, drag to look/);
