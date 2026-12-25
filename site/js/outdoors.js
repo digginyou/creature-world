@@ -5,7 +5,7 @@ import { inShops, inShopView, nearTrail } from './shopData.js?v=20261224s';
 import { PATH, STREAM, POND, BRIDGES, deckLift } from './crossings.js?v=20261224s';
 import { clearOfTown } from './townLayout.js?v=20261224s';
 import { groundHeight, meadowDensity, SNOW_BLEND_GLSL } from './terrain.js?v=20261224s';
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose } from './kit.js?v=20261224s';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose, lowDetail } from './kit.js?v=20261224s';
 
 let R = rng(49);
 // a separate stream for the western additions, so adding them never reshuffles the rest
@@ -107,15 +107,16 @@ function frondGeometry() {
   return geo;
 }
 
-function boughGeometry() {
-  const geo = new THREE.ConeGeometry(1, 1.5, 26, 5, true);
+function boughGeometry(low = false) {
+  const seg = low ? 12 : 26;
+  const geo = new THREE.ConeGeometry(1, 1.5, seg, low ? 3 : 5, true);
   const p = geo.attributes.position;
   for (let i = 0; i < p.count; i += 1) {
     const x = p.getX(i);
     const y = p.getY(i);
     const z = p.getZ(i);
     const a = Math.atan2(z, x);
-    const tooth = Math.round((a / (Math.PI * 2)) * 26) % 2 ? 1.18 : 0.8;
+    const tooth = Math.round((a / (Math.PI * 2)) * seg) % 2 ? 1.18 : 0.8;
     const jitter = 1 + Math.sin(a * 7 + y * 11) * 0.12;
     p.setXYZ(i, x * tooth * jitter, y - (tooth > 1 ? 0.14 : 0) * (0.75 - y), z * tooth * jitter);
   }
@@ -124,8 +125,9 @@ function boughGeometry() {
 }
 
 // the land's shape (flat, then hills easing in) lives in terrain.js
-function groundPlane(scene, snowables) {
-  const geo = new THREE.PlaneGeometry(492, 470, 410, 390);
+function groundPlane(scene, snowables, low = false) {
+  // Low: 320k ground tris -> ~25k; hills still read, texture carries detail
+  const geo = low ? new THREE.PlaneGeometry(492, 470, 112, 108) : new THREE.PlaneGeometry(492, 470, 410, 390);
   geo.rotateX(-Math.PI / 2);
   geo.translate(74, 0, 65);
   const uv = geo.attributes.uv;
@@ -179,7 +181,7 @@ function groundPlane(scene, snowables) {
   snowables.paths.push(dirt);
 
   const pebbles = [];
-  for (let i = 0; i < 700; i += 1) {
+  for (let i = 0; i < (low ? 180 : 700); i += 1) {
     const pt = pathCurve.getPoint(R());
     pebbles.push({ p: [pt.x + r(-0.9, 0.9), 0.015, pt.z + r(-0.9, 0.9)], s: [r(0.025, 0.085), r(0.015, 0.035), r(0.025, 0.085)], r: [0, r(0, 6), 0], c: choose([0xb5a68b, 0x8f8069, 0xcdbfa2, 0x75664f], R) });
   }
@@ -197,7 +199,7 @@ function greenery(scene, uniforms, quality, snowables) {
   const blade = new THREE.ConeGeometry(0.018, 0.3, 3, 2);
   blade.translate(0, 0.15, 0);
   const tufts = [];
-  const want = quality === 'low' ? 3400 : 9500;
+  const want = quality === 'low' ? 1100 : 9500;
   let guard = 0;
   while (tufts.length < want && guard < want * 6) {
     guard += 1;
@@ -209,7 +211,7 @@ function greenery(scene, uniforms, quality, snowables) {
   }
   // the southern meadow the trail crosses: its own tufts, drawn after the
   // originals so the old grass never reshuffles
-  const southWant = quality === 'low' ? 800 : 2300;
+  const southWant = quality === 'low' ? 280 : 2300;
   guard = 0;
   let south = 0;
   while (south < southWant && guard < southWant * 6) {
@@ -226,7 +228,7 @@ function greenery(scene, uniforms, quality, snowables) {
   // drawn last, so the older grass never reshuffles.
   const RO = rng(5150);
   const rO = (a, b) => between(a, b, RO);
-  const outWant = quality === 'low' ? 1500 : 3800;
+  const outWant = quality === 'low' ? 500 : 3800;
   let out = 0;
   guard = 0;
   while (out < outWant && guard < outWant * 8) {
@@ -247,7 +249,7 @@ function greenery(scene, uniforms, quality, snowables) {
 
   // ferns through the park
   const fronds = [];
-  for (let i = 0; i < (quality === 'low' ? 70 : 150); i += 1) {
+  for (let i = 0; i < (quality === 'low' ? 28 : 150); i += 1) {
     const x = r(11, 31);
     const z = r(-17, 9);
     if (nearPath(x, z, 1.4) || nearStream(x, z, 1.2) || inLibraryGrounds(x, z) || (Math.abs(x - 16.6) < 1.6 && Math.abs(z + 2.4) < 1.6)) continue;
@@ -261,7 +263,7 @@ function greenery(scene, uniforms, quality, snowables) {
 
   // fallen leaves
   const litter = [];
-  for (let i = 0; i < 900; i += 1) {
+  for (let i = 0; i < (quality === 'low' ? 260 : 900); i += 1) {
     const x = r(11, 27);
     const z = r(-11, 8);
     if (nearStream(x, z, 1.2) || inLibraryGrounds(x, z) || nearLibraryPath(x, z, 1.1)) continue;
@@ -279,8 +281,8 @@ const trunkBox = (x, z, r) => ({ x0: x - r, x1: x + r, y0: 0, y1: 6, z0: z - r, 
 
 function trees(scene, uniforms, quality, snowables) {
   const low = quality === 'low';
-  const near = [0, 1, 2, 3].map((i) => growTree({ seed: 100 + i, levels: low ? 3 : 4, sides: 7 }));
-  const far = [0, 1, 2, 3].map((i) => growTree({ seed: 200 + i, levels: 3, sides: 5 }));
+  const near = [0, 1, 2, 3].map((i) => growTree({ seed: 100 + i, levels: low ? 2 : 4, sides: low ? 5 : 7 }));
+  const far = [0, 1, 2, 3].map((i) => growTree({ seed: 200 + i, levels: low ? 2 : 3, sides: low ? 4 : 5 }));
   const placed = Array.from({ length: 8 }, () => []);
   const leaves = [];
   const spruce = [];
@@ -298,13 +300,13 @@ function trees(scene, uniforms, quality, snowables) {
     if (nearStream(x, z, 2.6)) return;
     TREE_BLOCKERS.push(trunkBox(x, z, thick * 0.55));
     const g = group(scene, [x, 0, z]);
-    const tree = growTree({ seed: 300 + n, height: r(8, 10), trunk: thick * 0.75, levels: low ? 4 : 5, sides: 10 });
+    const tree = growTree({ seed: 300 + n, height: r(8, 10), trunk: thick * 0.75, levels: low ? 3 : 5, sides: low ? 6 : 10 });
     add(g, tree.geometry, MAT.bark);
     for (let i = 0; i < 6; i += 1) {
       const a = (i / 6) * Math.PI * 2 + r(-0.4, 0.4);
       tube(g, [[Math.cos(a) * thick * 0.5, thick * 0.9, Math.sin(a) * thick * 0.5], [Math.cos(a) * thick * 1.4, 0.22, Math.sin(a) * thick * 1.4], [Math.cos(a + 0.2) * thick * 2.4, -0.06, Math.sin(a + 0.2) * thick * 2.4]], thick * 0.16, MAT.bark, 12);
     }
-    for (const t of tree.tips) hang(x + t.x, t.y, z + t.z, low ? 3 : 5, 0.4, 1.2);
+    for (const t of tree.tips) hang(x + t.x, t.y, z + t.z, low ? 2 : 5, low ? 0.55 : 0.4, 1.2);
   };
   big.forEach(giant);
 
@@ -319,8 +321,8 @@ function trees(scene, uniforms, quality, snowables) {
     const sin = Math.sin(rot);
     // deep in the forest, in the haze, a few bigger leaves do the job of many small ones
     const deep = z < -32;
-    const per = isNear ? (low ? 4 : 6) : deep ? 1 : low ? 2 : 3;
-    const size = (isNear ? 0.36 : deep ? 1.0 : 0.6) * Math.max(0.85, s * 0.9);
+    const per = isNear ? (low ? 2 : 6) : deep ? 1 : low ? 1 : 3;
+    const size = (isNear ? (low ? 0.55 : 0.36) : deep ? 1.0 : low ? 0.85 : 0.6) * Math.max(0.85, s * 0.9);
     for (const t of tree.tips) hang(x + (t.x * cos + t.z * sin) * s, ground + t.y * s, z + (-t.x * sin + t.z * cos) * s, per, size, s);
   };
   const addTree = (x, z, s) => {
@@ -442,7 +444,7 @@ function trees(scene, uniforms, quality, snowables) {
       TREE_BLOCKERS.push(trunkBox(x, z, 0.2 * s));
     }
   }
-  const pines = instances(scene, boughGeometry(), std(0xffffff, { rough: 0.95, flatShading: true, side: THREE.DoubleSide }), tiers);
+  const pines = instances(scene, boughGeometry(low), std(0xffffff, { rough: 0.95, flatShading: true, side: THREE.DoubleSide }), tiers);
   snowables.pines.push(pines.material);
 }
 
@@ -490,7 +492,7 @@ function garden(scene, uniforms, snowables) {
   for (const z of [-2.0, 2.0]) rbox(bed, 5.45, 0.4, 0.2, timber, [0, 0.2, z]);
   for (const x of [-2.62, 2.62]) rbox(bed, 0.2, 0.4, 3.85, timber, [x, 0.2, 0]);
   const clods = [];
-  for (let i = 0; i < 500; i += 1) clods.push({ p: [r(-2.45, 2.45), 0.28, r(-1.85, 1.85)], r: [r(0, 3), r(0, 3), r(0, 3)], s: [r(0.03, 0.09), r(0.015, 0.045), r(0.03, 0.09)], c: choose([0x3b281a, 0x58391f, 0x2a1c12, 0x80592f], R) });
+  for (let i = 0; i < (lowDetail() ? 140 : 500); i += 1) clods.push({ p: [r(-2.45, 2.45), 0.28, r(-1.85, 1.85)], r: [r(0, 3), r(0, 3), r(0, 3)], s: [r(0.03, 0.09), r(0.015, 0.045), r(0.03, 0.09)], c: choose([0x3b281a, 0x58391f, 0x2a1c12, 0x80592f], R) });
   const clodMesh = instances(bed, new THREE.DodecahedronGeometry(1, 0), std(0xffffff, { rough: 1 }), clods, { shadow: false });
   // seedlings that were here when he moved in
   const sprigs = [];
@@ -779,7 +781,7 @@ function park(scene, snowables) {
 }
 
 export function buildOutdoors(scene, { quality, uniforms, snowables, anim }) {
-  groundPlane(scene, snowables);
+  groundPlane(scene, snowables, quality === 'low');
   greenery(scene, uniforms, quality, snowables);
   trees(scene, uniforms, quality, snowables);
   garden(scene, uniforms, snowables);

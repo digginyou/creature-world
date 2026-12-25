@@ -32,6 +32,7 @@ import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, b
 import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224s';
 import { BUILDINGS } from './interiors.js?v=20261224s';
 import { groundHeight } from './terrain.js?v=20261224s';
+import { setLowDetail, mergeStatic } from './kit.js?v=20261224s';
 
 const canvas = document.getElementById('scene');
 canvas.addEventListener('webglcontextlost', (e) => {
@@ -56,6 +57,9 @@ canvas.addEventListener('webglcontextlost', (e) => {
 });
 const params = new URLSearchParams(location.search);
 const tier = resolveTier(params.get('quality'));
+// Low builds cheaper geometry from the first mesh (kit segment cuts,
+// fewer grass/leaves/bulbs/spines) — Dec 24 triangle cuts.
+setLowDetail(tier === 'low');
 // how much of the world gets built at all: phones and the Low setting get less
 const quality = tier === 'max' ? 'high' : tier === 'low' ? 'low' : matchMedia('(pointer: coarse)').matches ? 'low' : 'high';
 
@@ -117,6 +121,17 @@ buildGrandLibrary(scene, anim, snowables, { christmas: christmasOn });
 buildLibraryCourtyard(scene, anim, snowables, { christmas: christmasOn });
 blockers = [...BUILDINGS.flatMap((b) => b.blockers), ...TREE_BLOCKERS, ...bridgeBlockers(),
   ...(christmasOn ? [...christmasBlockers(), ...grandLibraryBlockers({ christmas: true }).slice(-1)] : [])];
+// Low draw-call cut: merge static meshes by material before the
+// dynamic cast (creature/belongings/renovation/grove/sky) is added.
+// Flames, lamp glows and snow caps stay unmerged (toggled/animated).
+if (tier === 'low') {
+  const exclude = new Set();
+  for (const f of anim.flames) { if (f.flame) exclude.add(f.flame); if (f.halo) exclude.add(f.halo); }
+  for (const l of anim.lamps) if (l.mesh) exclude.add(l.mesh);
+  for (const c of snowables.caps ?? []) exclude.add(c);
+  for (const h of snowables.hide ?? []) if (h.mesh) exclude.add(h.mesh);
+  mergeStatic(scene, exclude);
+}
 const sky = makeSky(scene, renderer, snowables, quality);
 const creature = makeCreature();
 scene.add(creature.root);

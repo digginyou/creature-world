@@ -5,7 +5,7 @@
 // window (christmasData.js); outside it this file never runs.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng, glowTexture } from './kit.js?v=20261224s';
+import { rng, glowTexture, lowDetail } from './kit.js?v=20261224s';
 import {
   CHRISTMAS_TREE, BULB_R, LIGHT_SPANS, TOWN_LIGHT_SPANS, YARD_TREES, BOW_LAMPS, WREATHS, CANDLE_WINDOWS,
   POND_LANTERNS, PARK_TREES, COTTAGE,
@@ -66,6 +66,7 @@ const wirePts = [];
 const haloPts = []; // [x,y,z,hex] per bulb, for the night halo points
 const halo = (x, y, z, hex) => haloPts.push([x, y, z, hex]);
 function stringLights(a, b, sag, spacing = 0.7) {
+  if (lowDetail()) spacing *= 1.9; // Low: ~half the bulbs, same spans/glow
   const dist = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
   const n = Math.max(3, Math.round(dist / spacing));
   let prev = null;
@@ -95,12 +96,12 @@ function spruce(x, z, height, { ornaments = true, lights = true, gifts = false }
     const rad = (2.65 - f * 1.95) * s;
     const y = height * (0.16 + f * 0.68);
     const h = height * 0.3;
-    cone(solid, rad, h, pick(GREENS), x, y + h / 2, z, 8);
+    cone(solid, rad, h, pick(GREENS), x, y + h / 2, z, lowDetail() ? 6 : 8);
     // snow resting on the tier's shoulders
-    const cap = new THREE.ConeGeometry(rad * 0.82, h * 0.55, 8);
+    const cap = new THREE.ConeGeometry(rad * 0.82, h * 0.55, lowDetail() ? 6 : 8);
     put(caps, cap, SNOW, x, y + h * 0.72, z);
     if (ornaments) {
-      const count = Math.round(13 - f * 7);
+      const count = Math.round((13 - f * 7) * (lowDetail() ? 0.45 : 1));
       for (let k = 0; k < count; k += 1) {
         const a = r() * Math.PI * 2;
         const rr = rad * (0.82 + r() * 0.14);
@@ -112,7 +113,7 @@ function spruce(x, z, height, { ornaments = true, lights = true, gifts = false }
   if (lights) {
     // a spiral of warm bulbs winding up the tree
     const turns = 5.5;
-    const count = Math.round(64 * Math.max(s, 0.35));
+    const count = Math.round(64 * Math.max(s, 0.35) * (lowDetail() ? 0.5 : 1));
     for (let i = 0; i < count; i += 1) {
       const f = i / count;
       const a = f * turns * Math.PI * 2;

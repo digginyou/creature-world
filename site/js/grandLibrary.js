@@ -7,7 +7,7 @@
 // Christmas tree in the centre of the hall. Noodle's little personal
 // library inside his cottage is untouched. The old standalone site
 // west of the cottage becomes a reading garden (below).
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose } from './kit.js?v=20261224s';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose, lowDetail } from './kit.js?v=20261224s';
 import {
   GRAND_LOCAL as GRAND, LIBRARY_OFFSET, READING_NOOKS, BOOK_RUNS, stairY,
   COURTYARD, WALKWAY, COURTYARD_TREES, COURTYARD_LAMPS, COURTYARD_BENCHES,
@@ -57,7 +57,7 @@ function shelfRun(g, books, cx, cz, len, levels, baseY, alongX = true) {
     const y = baseY + 0.18 + lv * 0.62;
     let u = -len / 2 + 0.12;
     while (u < len / 2 - 0.18) {
-      const t = r(0.028, 0.055); const bh = r(0.24, 0.42);
+      const t = r(0.028, 0.055) * (lowDetail() ? 2.3 : 1); const bh = r(0.24, 0.42); // Low: fatter spines, ~55% fewer instances
       const lean = R() < 0.06 ? 0.16 : 0;
       const c = choose(BOOK_COLOURS, R);
       if (alongX) books.push({ p: [cx + u + t / 2, y + bh / 2, cz + 0.1], s: [t, bh, r(0.18, 0.26)], r: [0, 0, lean], c });

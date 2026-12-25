@@ -1,6 +1,7 @@
 // Shared modelling kit: seeded randomness, hand-painted procedural textures, materials, mesh helpers.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export { THREE };
 
@@ -325,17 +326,29 @@ export function add(parent, geometry, material, [x, y, z] = [0, 0, 0], [rx, ry, 
   return mesh;
 }
 
+// Low tier (phones / integrated GPUs, Dec 24 black canvas): the kit
+// itself builds cheaper geometry — plain boxes instead of rounded
+// ones (~300 tris each, hundreds of them), fewer cylinder/sphere/
+// torus segments. Set once by main before any builder runs; strong
+// tiers never set it and keep the full-detail shapes.
+let LOW = false;
+export function setLowDetail(v) { LOW = Boolean(v); }
+export function lowDetail() { return LOW; }
+
 export const box = (p, w, h, d, material, pos, rot) => add(p, new THREE.BoxGeometry(w, h, d), material, pos, rot);
 export const rbox = (p, w, h, d, material, pos, rot, radius = 0.04) =>
-  add(p, new RoundedBoxGeometry(w, h, d, 2, Math.min(radius, w / 2.1, h / 2.1, d / 2.1)), material, pos, rot);
-export const cyl = (p, rt, rb, h, material, pos, rot, seg = 18) => add(p, new THREE.CylinderGeometry(rt, rb, h, seg), material, pos, rot);
+  LOW ? box(p, w, h, d, material, pos, rot)
+    : add(p, new RoundedBoxGeometry(w, h, d, 2, Math.min(radius, w / 2.1, h / 2.1, d / 2.1)), material, pos, rot);
+export const cyl = (p, rt, rb, h, material, pos, rot, seg = 18) =>
+  add(p, new THREE.CylinderGeometry(rt, rb, h, LOW ? Math.min(seg, 8) : seg), material, pos, rot);
 export const ball = (p, r, material, pos, scale, seg = 20) => {
-  const mesh = add(p, new THREE.SphereGeometry(r, seg, Math.max(8, seg - 6)), material, pos);
+  const s = LOW ? Math.min(seg, 10) : seg;
+  const mesh = add(p, new THREE.SphereGeometry(r, s, Math.max(6, s - 4)), material, pos);
   if (scale) mesh.scale.set(...scale);
   return mesh;
 };
 export const torus = (p, r, tube, material, pos, rot, arc = Math.PI * 2) =>
-  add(p, new THREE.TorusGeometry(r, tube, 8, 28, arc), material, pos, rot);
+  add(p, new THREE.TorusGeometry(r, tube, LOW ? 5 : 8, LOW ? 12 : 28, arc), material, pos, rot);
 export const group = (parent, [x, y, z] = [0, 0, 0], ry = 0) => {
   const g = new THREE.Group();
   g.position.set(x, y, z);
@@ -346,11 +359,60 @@ export const group = (parent, [x, y, z] = [0, 0, 0], ry = 0) => {
 
 export function tube(parent, points, radius, material, segments = 24) {
   const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)));
-  return add(parent, new THREE.TubeGeometry(curve, segments, radius, 7), material);
+  return add(parent, new THREE.TubeGeometry(curve, LOW ? Math.min(segments, 10) : segments, radius, LOW ? 5 : 7), material);
 }
 
 export function lathe(parent, profile, material, pos, seg = 24) {
-  return add(parent, new THREE.LatheGeometry(profile.map(([x, y]) => new THREE.Vector2(x, y)), seg), material, pos);
+  return add(parent, new THREE.LatheGeometry(profile.map(([x, y]) => new THREE.Vector2(x, y)), LOW ? Math.min(seg, 10) : seg), material, pos);
+}
+
+// Low tier draw-call cut: merge every static plain mesh sharing a
+// material into one mesh (world transforms baked in). ~2,400 meshes
+// become a few hundred draws. Excluded, and left exactly as built:
+// instanced meshes, sprites/points, transparent materials (sorting),
+// invisible meshes (snow caps), anything under a userData.info node
+// (click cards), and caller-named meshes (flames, lamp glows, caps).
+export function mergeStatic(scene, exclude = new Set()) {
+  scene.updateMatrixWorld(true);
+  const groups = new Map();
+  const doomed = [];
+  const walk = (o, blocked) => {
+    const here = blocked || Boolean(o.userData?.info) || exclude.has(o);
+    if (!here && o.isMesh && !o.isInstancedMesh && o.visible && o.material && !Array.isArray(o.material) && !o.material.transparent) {
+      const attrs = Object.keys(o.geometry.attributes).sort().join(',');
+      // group by material look, not identity: hundreds of std() clones
+      // share colour/map/roughness. Custom shader hooks stay unique.
+      const m = o.material;
+      const custom = m.onBeforeCompile && m.onBeforeCompile !== THREE.Material.prototype.onBeforeCompile;
+      const look = custom ? m.uuid : [m.type, m.color?.getHexString(), m.map?.uuid, m.alphaMap?.uuid,
+        m.bumpMap?.uuid, m.roughness, m.metalness, m.emissive?.getHexString(), m.emissiveIntensity,
+        m.emissiveMap?.uuid, m.opacity, m.side, m.flatShading, m.vertexColors].join('|');
+      const key = `${look}|${attrs}`;
+      if (!groups.has(key)) groups.set(key, { material: o.material, cast: o.castShadow, geos: [] });
+      const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+      g.applyMatrix4(o.matrixWorld);
+      groups.get(key).geos.push(g);
+      doomed.push(o);
+    }
+    for (const c of [...o.children]) walk(c, here);
+  };
+  walk(scene, false);
+  for (const o of doomed) o.parent?.remove(o);
+  let merged = 0;
+  for (const { material, cast, geos } of groups.values()) {
+    if (geos.length < 2) {
+      // singletons still need their mesh back, merged form is fine
+    }
+    const geo = geos.length === 1 ? geos[0] : mergeGeometries(geos, false);
+    if (!geo) continue;
+    const mesh = new THREE.Mesh(geo, material);
+    mesh.castShadow = cast;
+    mesh.receiveShadow = true;
+    mesh.matrixAutoUpdate = false;
+    scene.add(mesh);
+    merged += 1;
+  }
+  return { removed: doomed.length, merged };
 }
 
 // Many copies of one shape, one draw call.
