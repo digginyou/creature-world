@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-25T08:00:18.933Z",
- "lastDecisionAt": "2026-12-25T08:00:18.933Z",
- "ticks": 495,
+ "updatedAt": "2026-12-25T08:45:27.984Z",
+ "lastDecisionAt": "2026-12-25T08:45:27.984Z",
+ "ticks": 496,
  "name": "Noodle",
- "energy": 91,
+ "energy": 100,
  "needs": {
-  "hunger": 36,
+  "hunger": 38,
   "happiness": 100,
-  "curiosity": 93
+  "curiosity": 92
  },
  "personality": {
   "traits": {
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 40.6,
+    "strength": 40.5,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.3,
+    "strength": 37.2,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -34.2,
+    "strength": -34.1,
     "kind": "weather"
    },
    {
     "thing": "the library",
-    "strength": 32.5,
+    "strength": 32.4,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 30.2,
+    "strength": 30.1,
     "kind": "food"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -30.2,
+    "strength": -30.1,
     "kind": "home"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 6.2,
+    "strength": 6.1,
     "kind": "place"
    },
    {
     "thing": "parting with treasures",
-    "strength": -6,
+    "strength": -5.9,
     "kind": "activity"
    }
   ],
@@ -79,20 +79,20 @@
  "weather": {
   "temp": -15.3,
   "feels": -20.1,
-  "wind": 8.1,
+  "wind": 7.4,
   "gust": 17.6,
-  "visibility": 16000,
+  "visibility": 15900,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 1,
   "aqi": 31,
-  "cloud": 26,
+  "cloud": 22,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -15°C (feels -20°C), wind 8 km/h",
+  "summary": "clear, -15°C (feels -20°C), wind 7 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-25T08:40:16.130Z",
+  "fetchedAt": "2026-12-25T08:45:28.551Z",
   "stale": false
  },
  "now": {
@@ -1781,14 +1781,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T03:37:21.091Z",
-   "clock": "2026-12-11 22:37",
-   "location": "home",
-   "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, 3°C (feels -2°C), wind 14 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-12T04:07:20.090Z",
    "clock": "2026-12-11 23:07",
@@ -5025,6 +5017,14 @@
    "location": "home",
    "text": "zzz... five more winters...",
    "weather": "clear, -15°C (feels -20°C), wind 8 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-25T08:45:27.984Z",
+   "clock": "2026-12-25 03:45",
+   "location": "home",
+   "text": "zzz... five more winters...",
+   "weather": "clear, -15°C (feels -20°C), wind 7 km/h",
    "source": "instinct"
   }
  ],
