@@ -6,36 +6,48 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261224n';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261224n';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224n';
-import { makeRenovation } from './renovation.js?v=20261224n';
-import { makeGrove } from './grove.js?v=20261224n';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224n';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224n';
-import { lookoutGround } from './townLayout.js?v=20261224n';
-import { shopFloorY } from './shopData.js?v=20261224n';
-import { buildShops } from './shops.js?v=20261224n';
-import { buildTown } from './town.js?v=20261224n';
-import { buildChristmas } from './christmas.js?v=20261224n';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224n';
-import { makeSky, winnipegNow } from './sky.js?v=20261224n';
-import { makeCreature } from './creature.js?v=20261224n';
-import { makeBelongings } from './belongings.js?v=20261224n';
-import { makeWalker, SPOTS } from './nav.js?v=20261224n';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224n';
-import { dangerOutside, INDOORS } from './rules.js?v=20261224n';
-import { makeUI } from './ui.js?v=20261224n';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts } from './quality.js?v=20261224n';
-import { makeControls } from './controls.js?v=20261224n';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261224n';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224n';
-import { BUILDINGS } from './interiors.js?v=20261224n';
-import { groundHeight } from './terrain.js?v=20261224n';
+import { buildHouse } from './house.js?v=20261224o';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261224o';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224o';
+import { makeRenovation } from './renovation.js?v=20261224o';
+import { makeGrove } from './grove.js?v=20261224o';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224o';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224o';
+import { lookoutGround } from './townLayout.js?v=20261224o';
+import { shopFloorY } from './shopData.js?v=20261224o';
+import { buildShops } from './shops.js?v=20261224o';
+import { buildTown } from './town.js?v=20261224o';
+import { buildChristmas } from './christmas.js?v=20261224o';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224o';
+import { makeSky, winnipegNow } from './sky.js?v=20261224o';
+import { makeCreature } from './creature.js?v=20261224o';
+import { makeBelongings } from './belongings.js?v=20261224o';
+import { makeWalker, SPOTS } from './nav.js?v=20261224o';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224o';
+import { dangerOutside, INDOORS } from './rules.js?v=20261224o';
+import { makeUI } from './ui.js?v=20261224o';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights } from './quality.js?v=20261224o';
+import { makeControls } from './controls.js?v=20261224o';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261224o';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224o';
+import { BUILDINGS } from './interiors.js?v=20261224o';
+import { groundHeight } from './terrain.js?v=20261224o';
 
 const canvas = document.getElementById('scene');
 canvas.addEventListener('webglcontextlost', (e) => {
   e.preventDefault();
+  // Context loss on a phone usually means GPU memory ran out: reload
+  // once straight into Low instead of leaving a black canvas. The
+  // session flag stops a reload loop if Low loses context too.
+  try {
+    if (!sessionStorage.getItem('cw-context-low-retry') && !new URLSearchParams(location.search).get('quality')) {
+      sessionStorage.setItem('cw-context-low-retry', '1');
+      const u = new URL(location.href);
+      u.searchParams.set('quality', 'low');
+      location.replace(u.toString());
+      return;
+    }
+  } catch { /* private mode: fall through to the notice */ }
   const el = document.getElementById('renderNotice');
   if (el) {
     el.innerHTML = 'The 3D view lost its graphics context. <button onclick="location.reload()">Reload</button>';
@@ -67,7 +79,7 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 // Two ways to be in the world — Follow Noodle (a cinematic camera
 // locked to him, framing by what he is doing) and Explore (first
 // person, eye-level, walking). Follow is where visitors land.
-const camera = new THREE.PerspectiveCamera(CAMERA_FOV, innerWidth / innerHeight, 0.08, 1200);
+const camera = new THREE.PerspectiveCamera(CAMERA_FOV, innerWidth / innerHeight, 0.08, tier === 'low' ? 340 : 1200);
 camera.rotation.order = 'YXZ';
 const visitor = createVisitor();
 const follow = createFollow();
@@ -112,6 +124,21 @@ const walker = makeWalker(creature);
 const belongings = makeBelongings(scene);
 const renovation = makeRenovation(scene);
 const grove = makeGrove(scene);
+// every point light the builders planted (~37): Low/Optimal cull to the
+// nearest lit few per lightBudget, applied before first render below
+const pointLights = [];
+scene.traverse((o) => { if (o.isPointLight) pointLights.push(o); });
+const lightPos = new THREE.Vector3();
+function cullLights() {
+  const budget = lightBudget(tier, detail.step);
+  if (!Number.isFinite(budget)) return;
+  const info = pointLights.map((l) => {
+    l.getWorldPosition(lightPos);
+    return { x: lightPos.x, y: lightPos.y, z: lightPos.z, intensity: l.intensity };
+  });
+  const keep = new Set(selectLights(info, camera.position, budget));
+  pointLights.forEach((l, i) => { l.visible = keep.has(i); });
+}
 
 // Postprocessing is a luxury: Low tier (integrated/software GPUs) and
 // any composer construction failure fall back to the plain renderer,
@@ -176,7 +203,9 @@ const ui = makeUI({
   },
   onPoke: () => poke(),
   onQuality: (chosen) => {
-    rememberTier(chosen);
+    // above the hardware cap a pick lasts this visit only (URL param),
+    // so it cannot re-poison storage and bypass auto-Low next load
+    if (!hardwareCap() || chosen === 'low') rememberTier(chosen);
     // the amount of world built depends on the setting, so start the page again
     const next = new URL(location.href);
     next.searchParams.set('quality', chosen);
@@ -396,7 +425,8 @@ function applyDetail() {
   // past the second step the whole composer goes, not just bloom
   if (detail.step >= 2) plainRender = true;
   // shadows are the last thing to go, since losing them changes the look most
-  renderer.shadowMap.enabled = step.shadows !== false;
+  renderer.shadowMap.enabled = tier !== 'low' && step.shadows !== false;
+  cullLights();
 }
 let severeFrames = 0;
 let firstFrameAt = 0;
@@ -417,7 +447,7 @@ function showRenderNotice(text) {
 function watchFrame(seconds) {
   if (!firstFrameAt) firstFrameAt = performance.now();
   // only the middle setting tunes itself; Max and Low stay where they were put
-  if (tier !== 'optimal' || detail.checks >= 9) return;
+  if (tier === 'max' || detail.checks >= 9) return; // Low tunes too: it can still shed pixels
   if (document.hidden) return;
   // Dec 24: frames over 0.5s were ignored as 'hidden tab', so a GPU
   // drawing one frame every few seconds never shed detail and the
@@ -445,6 +475,20 @@ function watchFrame(seconds) {
   } else if (verdict === 'settled') {
     detail.checks = 9;
   }
+}
+
+// Menu diagnostic line, so a screenshot says what the machine actually
+// got: tier, GPU class, fps, pixel ratio, lights on, plain/composer.
+let fpsEma = 0;
+function updateDiag(dt) {
+  if (dt > 0) fpsEma = fpsEma ? fpsEma * 0.7 + (1 / dt) * 0.3 : 1 / dt;
+  const el = document.getElementById('diag');
+  if (!el) return;
+  const gpu = gpuName();
+  const saved = savedTier();
+  const capped = hardwareCap() && saved && saved !== 'low' && !params.get('quality');
+  const on = pointLights.filter((l) => l.visible).length;
+  el.textContent = `${tier} · ${classifyGpu(gpu)} GPU${gpu ? ` (${gpu.slice(0, 42)})` : ''} · ${fpsEma ? Math.round(fpsEma) : '–'} fps · ratio ${pixelRatio.toFixed(2)} · lights ${on}/${pointLights.length} · ${plainRender ? 'plain' : 'composer'}${capped ? ` · saved ${saved} ignored` : ''}`;
 }
 
 // the ground under the visitor's feet: terrain, or a bridge deck
@@ -593,6 +637,8 @@ function frame(now) {
     renderer.render(scene, camera);
   }
   watchFrame(rawDt);
+  if (frameNo % 20 === 0) cullLights();
+  if (frameNo % 30 === 0) updateDiag(rawDt);
 
   creature.head.getWorldPosition(head);
   head.y += 0.72;
@@ -615,6 +661,7 @@ sky.apply = (...args) => {
   return result;
 };
 
+cullLights();
 walker.teleport('library');
 refresh();
 // The world stands before his save arrives: start drawing and take the

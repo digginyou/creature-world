@@ -1,7 +1,7 @@
 // The extension he builds himself: blueprints, then a kitchen and a bathroom on the cottage's west side.
 // Everything is drawn from `reno = { stage, progress, doneAt }`, so the house changes as he works.
-import { THREE, MAT, TEX, std, add, rbox, cyl, ball, torus, group, canvasTexture } from './kit.js?v=20261224n';
-import { RENO_STAGES } from './growth.js?v=20261224n';
+import { THREE, MAT, TEX, std, add, rbox, cyl, ball, torus, group, canvasTexture } from './kit.js?v=20261224o';
+import { RENO_STAGES } from './growth.js?v=20261224o';
 
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const range = (f, i, n) => clamp(f * n - i); // the i-th of n equal slices of f

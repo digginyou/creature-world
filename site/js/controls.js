@@ -10,8 +10,8 @@
 // not orbited. (Dec 24 desktop joystick-look + wheel-walk tried
 // and reverted same day at the user's request; drag-look smoothing
 // and the wider FOV stayed.)
-import { look } from './firstPerson.js?v=20261224n';
-import { followLook } from './followCam.js?v=20261224n';
+import { look } from './firstPerson.js?v=20261224o';
+import { followLook } from './followCam.js?v=20261224o';
 
 // Physical key codes first (KeyW is the W position on any layout,
 // dead-key/IME-proof), e.key as fallback. Dec 23: arrows walked on
