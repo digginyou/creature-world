@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-25T10:20:37.500Z",
- "lastDecisionAt": "2026-12-25T10:20:37.500Z",
- "ticks": 498,
+ "updatedAt": "2026-12-25T11:10:16.886Z",
+ "lastDecisionAt": "2026-12-25T11:10:16.886Z",
+ "ticks": 499,
  "name": "Noodle",
- "energy": 100,
+ "energy": 97,
  "needs": {
-  "hunger": 42,
-  "happiness": 100,
-  "curiosity": 90
+  "hunger": 48,
+  "happiness": 98,
+  "curiosity": 100
  },
  "personality": {
   "traits": {
    "bravery": 38.46,
    "tidiness": 67.56,
-   "pride": 59.25,
+   "pride": 59.29,
    "sentimentality": 73.87,
    "mischief": 46,
-   "sociability": 62.18
+   "sociability": 62.15
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 40.3,
+    "strength": 40.2,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37,
+    "strength": 36.9,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -33.9,
+    "strength": -33.8,
     "kind": "weather"
    },
    {
     "thing": "the library",
-    "strength": 32.2,
+    "strength": 33.1,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 29.9,
+    "strength": 29.8,
     "kind": "food"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -29.9,
+    "strength": -29.8,
     "kind": "home"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 5.9,
+    "strength": 5.8,
     "kind": "place"
    },
    {
     "thing": "parting with treasures",
-    "strength": -5.7,
+    "strength": -5.6,
     "kind": "activity"
    }
   ],
@@ -92,18 +92,18 @@
   "alerts": [],
   "summary": "clear, -18°C (feels -23°C), wind 8 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-25T11:00:17.365Z",
+  "fetchedAt": "2026-12-25T11:10:17.666Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "sleeping",
-  "thought": "zzz... the gears are made of cheese...",
-  "say": "mmnh... library is closed...",
-  "mood": "sleepy",
-  "source": "instinct"
+  "location": "library",
+  "activity": "reading about paul mccartney",
+  "thought": "The library book claims this McCartney fellow shared vocals and played bass. I am checking if bass guitars require earplugs against low-frequency timber vibrations.",
+  "say": "I wonder if he ever tried sawing a bass guitar in half for better resonance.",
+  "mood": "curious",
+  "source": "gemini"
  },
- "nextCuriosity": "Is wood glue a sentient substance?",
+ "nextCuriosity": "Hofner violin bass construction",
  "books": [
   {
    "id": "book-2",
@@ -472,6 +472,14 @@
    "at": "2026-12-25T01:35:38.207Z",
    "learned": "A standing bell is an inverted bowl-shaped instrument played by striking or rotating a mallet around its rim.",
    "joke": "A brilliant invention for anyone who wanted their soup to produce a C-sharp."
+  },
+  {
+   "id": "book-500",
+   "topic": "Paul McCartney",
+   "url": "https://en.wikipedia.org/wiki/Paul_McCartney",
+   "at": "2026-12-25T11:10:16.886Z",
+   "learned": "Paul McCartney played bass and shared songwriting duties in the Beatles.",
+   "joke": "He wrote pop songs while I write stern warnings about wandering reno dust."
   }
  ],
  "inventions": [
@@ -1781,14 +1789,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T05:07:14.516Z",
-   "clock": "2026-12-12 00:07",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, 3°C (feels -1°C), wind 11 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-12T05:37:12.730Z",
    "clock": "2026-12-12 00:37",
@@ -5026,6 +5026,14 @@
    "text": "zzz... the gears are made of cheese...",
    "weather": "clear, -16°C (feels -20°C), wind 7 km/h",
    "source": "instinct"
+  },
+  {
+   "at": "2026-12-25T11:10:16.886Z",
+   "clock": "2026-12-25 06:10",
+   "location": "library",
+   "text": "The library book claims this McCartney fellow shared vocals and played bass. I am checking if bass guitars require earplugs against low-frequency timber vibrations.",
+   "weather": "clear, -18°C (feels -23°C), wind 8 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5864,9 +5872,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "I measure thrice so I can fail twice as accurately.",
-  "That wall had it coming.",
-  "Careful, my head clinks if tapped.",
   "These arms are purely for reach.",
   "No stuffing lost today.",
   "My porcelain ears are vibrating.",
@@ -5877,7 +5882,10 @@
   "Even my shadow is shivering behind a birch tree.",
   "Careful, I am currently high-tensile strength.",
   "Do you have a chisel? My fingers are quite attached to the oak.",
-  "I am not a statue, though I admit I hold this pose with flair."
+  "I am not a statue, though I admit I hold this pose with flair.",
+  "My pages do not bend that way.",
+  "The fireplace is glaring at me again.",
+  "Do not test my patience with fine print."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
