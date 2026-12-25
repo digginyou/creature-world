@@ -1,9 +1,10 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261225a';
-import { GOODS, SHOPS } from './shopData.js?v=20261225a';
-import { placeBubbleBox } from './bubblePlace.js?v=20261225a';
-import { bubbleSeconds } from './bubbleTime.js?v=20261225a';
-import { meterRows } from './needsMeter.js?v=20261225a';
-import { giftPlace } from './giftSpots.js?v=20261225a';
+import { RENO, RENO_STAGES } from './growth.js?v=20261225b';
+import { GOODS, SHOPS } from './shopData.js?v=20261225b';
+import { placeBubbleBox } from './bubblePlace.js?v=20261225b';
+import { bubbleSeconds } from './bubbleTime.js?v=20261225b';
+import { meterRows } from './needsMeter.js?v=20261225b';
+import { giftPlace } from './giftSpots.js?v=20261225b';
+import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261225b';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -338,7 +339,27 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
         const coins = Number.isFinite(world.coins) ? world.coins : 12;
         const supplies = Object.entries(world.supplies ?? {}).filter(([, n]) => n > 0);
         const trades = [...(world.ledger ?? [])].reverse().slice(0, 14);
+        const keepers = world.keepers ?? {};
+        const jobHistory = [...(world.jobs?.history ?? [])].reverse().slice(0, 8);
         return [
+          ...KEEPER_IDS.map((id) => {
+            const k = KEEPERS[id]; const mem = keepers[id] ?? {};
+            return entry(
+              `${k.name} — ${k.place}`,
+              mem.visits ? `“${greetingFor(id, mem)}”` : k.greetings[0],
+              `open ${k.hours[0]}:00–${k.hours[1]}:00${mem.visits ? ` · ${mem.visits} visits${mem.purchases ? ` · ${mem.purchases} purchases` : ''}${mem.jobs ? ` · ${mem.jobs} jobs done` : ''}${mem.lastItem ? ` · last bought ${mem.lastItem}` : ''}` : ' · not met yet'}`,
+            );
+          }),
+          ...Object.entries(VENUES).map(([id, v]) => entry(
+            v.name,
+            v.menu.map((m) => `${m.name.replace(/^an? /, '')} ${m.price}c`).join(' · '),
+            'Main Street · walk in and sit down',
+          )),
+          ...(jobHistory.length ? [entry(
+            'Jobs he has done',
+            jobHistory.map((j) => `${j.title} (+${j.pay}c)`).join(' · '),
+            `${world.jobs?.earned ?? 0} coins earned in all`,
+          )] : []),
           ...Object.entries(SHOPS).map(([id, shop]) => entry(
             shop.name,
             Object.entries(GOODS).filter(([, g]) => g.shop === id).map(([, g]) => `${g.name.replace(/^an? /, '')} ${g.price}c`).join(' · '),
@@ -349,9 +370,9 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
           world.sketchbook ? entry('His sketchbook', `${world.sketches ?? 0} sketches so far.`, 'bought at Ink & Paper') : null,
           world.bookmark ? entry('His ribbon bookmark', 'He is very proud of it.', 'bought at Ink & Paper') : null,
           ...trades.map((l) => entry(
-            l.kind === 'buy' ? `Bought ${l.name}` : l.kind === 'gift' ? `Gifted ${l.name}` : `Sold ${l.name}`,
+            l.kind === 'buy' ? `Bought ${l.name}` : l.kind === 'gift' ? `Gifted ${l.name}` : l.kind === 'job' ? `Earned: ${l.name}` : l.kind === 'cafe' ? `Ordered ${l.name}` : `Sold ${l.name}`,
             `${l.coins} coin${l.coins === 1 ? '' : 's'}`,
-            `${l.kind === 'gift' ? 'into his jar' : (SHOPS[l.shop]?.name ?? 'the shops')} · ${when(l.at)}`,
+            `${l.kind === 'gift' ? 'into his jar' : (SHOPS[l.shop]?.name ?? VENUES[l.shop]?.name ?? 'around town')} · ${when(l.at)}`,
           )),
         ].filter(Boolean);
       },

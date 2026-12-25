@@ -1,5 +1,6 @@
 // Where he goes and how he walks there, indoors and out.
-import { shopSpotPos, shopSpotFace, shopDoor } from './shopData.js?v=20261225a';
+import { shopSpotPos, shopSpotFace, shopDoor } from './shopData.js?v=20261225b';
+import { VENUE_SPOTS, venueDoor } from './townLifeData.js?v=20261225b';
 
 // inside a shop: browse mid-room facing the back shelves, counter
 // facing the till. The node is the door, so routes walk him in
@@ -61,6 +62,9 @@ export const SPOTS = {
   mainStroll: { pos: [26, 0, 30], face: 1.2, node: 'mainA', pose: 'look', group: 'town', view: 'town' },
   cafeWindow: { pos: [44, 0, 24.2], face: Math.PI, node: 'cafeN', pose: 'browse', group: 'town', view: 'town' },
   bakeryWindow: { pos: [56, 0, 24.2], face: Math.PI, node: 'bakeryN', pose: 'browse', group: 'town', view: 'town' },
+  // inside Mabel's Café / The Daily Crumb (Phase 1): order at the
+  // counter, sit at a table, window seat, browse the case, sweep
+  ...Object.fromEntries(Object.entries(VENUE_SPOTS).map(([name, spot]) => [name, { ...spot, group: 'town', view: 'town' }])),
   cinemaFront: { pos: [48, 0, 35.6], face: 0, node: 'cinemaN', pose: 'look', group: 'town', view: 'town' },
   townFountain: { pos: [74, 0, 40.2], face: 0, node: 'plazaN', pose: 'look', group: 'town', view: 'town' },
   townBench: { pos: [70, 0.3, 47.5], face: Math.PI, node: 'benchN', pose: 'sit', seated: true, group: 'town', view: 'town' },
@@ -100,7 +104,9 @@ export const NODES = {
   timberIn: insideNode('hardware'), seedIn: insideNode('garden'), inkIn: insideNode('books'),
   // the road east from the clearing garden into Winterpeg
   roadN: [10.6, 24.2], roadW: [11, 30], mainA: [26, 30], mainB: [50, 30], mainC: [74, 30], mainD: [102, 30], mainE: [116, 30],
-  cafeN: [44, 24.2], bakeryN: [56, 24.2], cinemaN: [48, 35.6], postN: [94, 35.8],
+  cafeN: [44, 24.2], bakeryN: [56, 24.2],
+  cafeDoor: venueDoor('cafe').outside, cafeIn: venueDoor('cafe').inside,
+  bakeryDoor: venueDoor('bakery').outside, bakeryIn: venueDoor('bakery').inside, cinemaN: [48, 35.6], postN: [94, 35.8],
   plazaN: [74, 37.5], plazaC: [69, 44], benchN: [70, 47.5], clockN: [80, 36.8], treeN: [72.2, 50.5], // plazaC west of fountain (Dec 24 audit) benchN: [70, 47.5], clockN: [80, 36.8], treeN: [72.2, 50.5],
   // every cross street's intersections with Main, Elm and Market, so
   // routes follow the streets instead of cutting through blocks.
@@ -137,7 +143,8 @@ export const EDGES = [
   ['pathA', 'pathB'], ['pathB', 'pathC'], ['pathC', 'parkEntry'], ['parkEntry', 'parkBench'],
   ['wB', 'frontYard'], ['frontYard', 'trailX'], ['trailX', 'wC'], ['trailX', 'trailMid'], ['trailMid', 'trailEnd'], ['trailEnd', 'plaza'],
   ['plaza', 'roadN'], ['roadN', 'roadW'], ['roadW', 'mainA'], ['mainA', 'mainB'], ['mainB', 'mainC'], ['mainC', 'mainD'], ['mainD', 'mainE'],
-  ['mainB', 'cafeN'], ['mainB', 'bakeryN'], ['mainB', 'cinemaN'], ['mainD', 'postN'],
+  ['mainB', 'cafeN'], ['mainB', 'bakeryN'],
+  ['cafeN', 'cafeDoor'], ['cafeDoor', 'cafeIn'], ['bakeryN', 'bakeryDoor'], ['bakeryDoor', 'bakeryIn'], ['mainB', 'cinemaN'], ['mainD', 'postN'],
   ['mainC', 'plazaN'], ['plazaN', 'plazaC'], ['plazaC', 'benchN'], ['plazaN', 'clockN'], 
   ['benchN', 'treeN'],
   // the expansion grid: Main Street east, Elm Avenue, Market Street

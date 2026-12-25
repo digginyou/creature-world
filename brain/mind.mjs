@@ -8,6 +8,7 @@ import { GOODS, SHOPS, STRUCTURE_NEEDS, creationNeeds, outstandingNeeds, consume
 import { instinct } from './instinct.mjs';
 import { recordGiftUse, giftMentioned } from './giftUse.mjs';
 import { isChristmas, christmasSeasonYear } from '../site/js/christmasData.js';
+import { KEEPERS, KEEPER_IDS, VENUES, JOBS, eligibleJobs, applyJob, applyOrder, recordKeeper, keeperForShop, greetingFor, cleanKeepers } from '../site/js/townLifeData.js';
 
 const OUTDOORS = ['garden', 'park', 'shops', 'town'];
 
@@ -214,6 +215,21 @@ export function christmasLine(state, time) {
   return `CHRISTMAS IN WINTERPEG: the town is dressed for Christmas.${dayNote} A big spruce stands lit in the plaza by the fountain, star on top, parcels at its base; string lights are strung across every street in town — Main Street, Elm Avenue, Market Street and every cross street — and after dark the whole town glows; the grand library has a big lit tree on the east side of its hall; the market stalls wear garlands; wreaths hang on the shop doors, the café and the bakery; lanterns ring the skating pond; candles glow in house windows. Your own cottage has a wreath by the door, a garland on the porch and a small lit tree inside by the window.${seen ? '' : ' You have not seen the plaza tree yet this year — when you next go to town, standing under it would be just the thing.'} It is all there to be noticed, not a task: let your mood and curiosity decide.`;
 }
 
+// Phase 1 town life: named keepers, enterable café/bakery, jobs.
+function townLifeLines(state, allowed, time) {
+  const keepers = cleanKeepers(state.keepers);
+  const known = KEEPER_IDS.filter((id) => keepers[id].visits > 0)
+    .map((id) => `${KEEPERS[id].name} at ${KEEPERS[id].place} (${keepers[id].visits} visits${keepers[id].lastItem ? `, last bought ${keepers[id].lastItem}` : ''})`);
+  const lines = [
+    `TOWN LIFE: Mabel's Café (Mabel, 7:00-17:00) and The Daily Crumb bakery (Petra, 6:00-15:00) on Main Street are real rooms you walk into: counter, display case of baked goods, tables, menu board. Order with "cafe": {"venue":"cafe"|"bakery","order": item id}. Café menu: ${VENUES.cafe.menu.map((m) => `${m.id} ${m.price}c`).join(', ')}. Bakery: ${VENUES.bakery.menu.map((m) => `${m.id} ${m.price}c`).join(', ')}. The shop counters have keepers too: Walter (Timber & Tack), June (Seed & Soil), Ellis (Ink & Paper). They remember you${known.length ? `: ${known.join('; ')}` : ''}. Greet them by name when you visit.`,
+  ];
+  const jobs = eligibleJobs(state, { allowed, hour: time?.hour ?? 12 });
+  if (jobs.length) {
+    lines.push(`EARNING: small jobs are open if you want coins (earning is how your purse grows; gifts are only a top-up): ${jobs.map((id) => `"${id}" (${JOBS[id].title}, ${JOBS[id].pay} coins, in ${JOBS[id].location})`).join('; ')}. Take one with "job": {"id": ...} and make the activity the work itself. At most two jobs a day; nobody expects you to grind — most days are your own.`);
+  }
+  return lines.join('\n');
+}
+
 export function buildPrompt({ state, weather, time, allowed, reason, book, stuck = null, stay = null, dayNote = null, echoNote = '' }) {
   const tired = tiredWords(state.journal);
   const project = state.inventions.find((i) => i.progress < 100);
@@ -225,7 +241,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
   const lines = [
     `Winnipeg, ${time.weekday} ${time.date} ${time.clock} (${time.season}).`,
     `Weather: ${weather?.summary ?? 'unknown'}.${weather?.alerts?.length ? ` ALERTS: ${weather.alerts.join(', ')}.` : ''}`,
-    `Your name: ${state.name ?? 'you have not named yourself yet (add "name")'}. Energy: ${state.energy}/100. ${needsLine(state.needs)} Let your needs steer you: very hungry means go home and cook/eat (or peer in the café and bakery windows in town); burning curiosity means town, the library or somewhere new; unhappy means comfort — the park bench, the garden, a warm corner, something you love.`,
+    `Your name: ${state.name ?? 'you have not named yourself yet (add "name")'}. Energy: ${state.energy}/100. ${needsLine(state.needs)} Let your needs steer you: very hungry means go home and cook/eat (or go inside Mabel’s café or Petra’s bakery in town and order); burning curiosity means town, the library or somewhere new; unhappy means comfort — the park bench, the garden, a warm corner, something you love.`,
     `You may only be in: ${allowed.join(', ')}.${reason ? ` Why: ${reason}.` : ''}`,
     `You were in the ${state.now.location}, ${state.now.activity}.`,
     state.self ? `Who you are now (you wrote this about yourself while asleep): ${state.self}` : 'You are still working out who you are. Notice what you like and dislike.',
@@ -235,6 +251,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     renoLine(state),
     woodLine(state),
     shopLines(state, allowed),
+    townLifeLines(state, allowed, time),
     isChristmas(time) ? christmasLine(state, time) : '',
     `Books read: ${state.books.slice(-12).map((b) => b.topic).join(', ') || 'none'}.`,
     `Creations you have made: ${state.inventions.slice(-8).map((i) => `${i.name} (${i.progress}%)`).join(', ') || 'none'}.`,
@@ -255,7 +272,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     `Treasures from outside not yet used in anything: ${unused.map((f) => f.name).join(', ') || 'none'}.`,
     unused.length >= 3 && !project ? `SPARK: your treasures are starting to give you an idea. At the workbench you can now make something real from 2-4 of them: a useful or lovely thing for your home or garden, built from their materials. List their names in "inspiredBy".` : '',
     !unused.length || unused.length < 3 ? 'You cannot begin a new creation until you have collected at least 3 unused treasures. Go outside, explore, and pick things up.' : '',
-    `Ideas by place: workbench = begin a new creation or finish your unfinished one; garden = plant, water, dig, find things (outdoor planting only in the growing season); park = walk the trail, cross the little bridge, sit on the bench by the pond, and ALWAYS pick up something interesting ("find"), also in the garden; home = tidy, look out the window, water the windowsill pots, sketch in your sketchbook if you have one; library = the grand Winterpeg Public Library in the centre of town, reached up its courtyard walkway from Elm Avenue: learn something new (but not every time), browse the stacks, read at a long table under the green lamps, warm yourself by the fireplace, or climb the one wide widening staircase onto the deep loft — half the building, room to wander — and settle into a reading nook; or browse the stacks underneath the loft — a tucked-in alcove among the shelf walls with an armchair or window seat and a lamp; no tables upstairs, just nooks and books; in Christmas season a big lit tree stands on the east side of the hall, clear of the doors and staircase; shops = go into Timber & Tack, Seed & Soil or Ink & Paper in Winterpeg: browse the shelves inside, buy supplies your building needs at the counter, sell a surplus treasure or a finished creation, or treat yourself to a hobby purchase; town = walk down the road to Winterpeg, now four times the size it was: stroll Main Street past the café, bakery and cinema to the Willow Diner, grocery, apartments and chapel on the east end; wander Elm Avenue's front gardens; browse the Market Street stalls, workshops, school, community hall and arena; sit by the fountain or the skating pond in Centennial Park; climb to the East Lookout at sunset. Town is for wandering and looking; the shops are where supplies change hands.`,
+    `Ideas by place: workbench = begin a new creation or finish your unfinished one; garden = plant, water, dig, find things (outdoor planting only in the growing season); park = walk the trail, cross the little bridge, sit on the bench by the pond, and ALWAYS pick up something interesting ("find"), also in the garden; home = tidy, look out the window, water the windowsill pots, sketch in your sketchbook if you have one; library = the grand Winterpeg Public Library in the centre of town, reached up its courtyard walkway from Elm Avenue: learn something new (but not every time), browse the stacks, read at a long table under the green lamps, warm yourself by the fireplace, or climb the one wide widening staircase onto the deep loft — half the building, room to wander — and settle into a reading nook; or browse the stacks underneath the loft — a tucked-in alcove among the shelf walls with an armchair or window seat and a lamp; no tables upstairs, just nooks and books; in Christmas season a big lit tree stands on the east side of the hall, clear of the doors and staircase; shops = go into Timber & Tack, Seed & Soil or Ink & Paper in Winterpeg: browse the shelves inside, buy supplies your building needs at the counter, sell a surplus treasure or a finished creation, or treat yourself to a hobby purchase; town = walk down the road to Winterpeg, now four times the size it was: go inside Mabel’s café for soup at a table or Petra’s bakery for a warm bun, stroll Main Street past the cinema to the Willow Diner, grocery, apartments and chapel on the east end; wander Elm Avenue's front gardens; browse the Market Street stalls, workshops, school, community hall and arena; sit by the fountain or the skating pond in Centennial Park; climb to the East Lookout at sunset. Town is for wandering and looking; the shops are where supplies change hands.`,
   ].filter(Boolean);
   if (book) lines.push(`The library book you have open, about "${book.title}":\n<book>\n${book.extract}\n</book>`);
   lines.push(`
@@ -277,7 +294,7 @@ Optional, only when it fits where you are:
 "reno": (at home or the workbench, while renovating) {"note": what you did this half hour, short}
 "project": (when you did something toward one of your long-term projects) {"id": the project id, "advance": 2-8, "note": what you did}
 "new_project": (only when you have fewer than 2 active projects) {"name": a short name, "why": one sentence, "builds": one of the buildable things listed above}
-"shop": (at the shops) ONE trade per visit: {"buy": a goods id from the price list} or {"sell": {"find": "treasure name"}} or {"sell": {"craft": "creation name"}}. Purchases come home in a parcel you carry. Browsing without trading is fine too: {"at": "hardware"|"garden"|"books"}`);
+"cafe": (in town, at Mabel’s café or Petra’s bakery) {"venue":"cafe"|"bakery","order": a menu item id} — you sit inside and eat it\n"job": (earning) {"id": one of the open job ids listed above} — the activity is the work, pay lands in your purse\n"shop": (at the shops) ONE trade per visit: {"buy": a goods id from the price list} or {"sell": {"find": "treasure name"}} or {"sell": {"craft": "creation name"}}. Purchases come home in a parcel you carry. Browsing without trading is fine too: {"at": "hardware"|"garden"|"books"}`);
   return lines.join('\n');
 }
 
@@ -358,6 +375,30 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
       : /garden|seed|soil|pot|bulb|plant/.test(next.now.activity.toLowerCase()) ? 'garden'
         : /book|ink|paper|sketch|pencil/.test(next.now.activity.toLowerCase()) ? 'books' : 'hardware';
     next.now.shop = trade ?? { id: browseAt, action: 'browse' };
+    const keeperId = keeperForShop(next.now.shop.id);
+    if (keeperId) {
+      const bought = (next.ledger ?? []).at(-1);
+      recordKeeper(next, keeperId, {
+        purchase: next.now.shop.action === 'buy' && bought?.kind === 'buy' ? bought.name : null,
+        stamp,
+      });
+      next.now.keeper = { id: keeperId, greeting: greetingFor(keeperId, next.keepers[keeperId]) };
+    }
+  }
+  // Phase 1: a paid job and/or a café/bakery order. Both validate
+  // (cooldowns, caps, hours, purse) inside townLifeData; a refused
+  // job/order simply does not pay/charge.
+  if (!asleep && d.job?.id) {
+    const done = applyJob(next, d.job.id, { allowed, hour: time?.hour ?? 12, stamp, clock: `${time.date} ${time.clock}` });
+    if (done) next.now.job = done;
+  }
+  if (!asleep && location === 'town' && d.cafe?.order) {
+    const ordered = applyOrder(next, d.cafe.venue === 'bakery' ? 'bakery' : 'cafe', d.cafe.order, stamp, `${time.date} ${time.clock}`);
+    if (ordered) {
+      next.now.cafe = ordered;
+      const keeperId = VENUES[ordered.venue].keeper;
+      next.now.keeper = { id: keeperId, greeting: greetingFor(keeperId, next.keepers[keeperId]) };
+    }
   }
 
   if (Array.isArray(d.quips)) {

@@ -6,6 +6,8 @@ import { townBlockers } from '../site/js/townLayout.js';
 import { grandLibraryBlockers, GRAND, stairHalfWidthAt, inStair } from '../site/js/grandLibraryData.js';
 import { shopBlockers } from '../site/js/shopData.js';
 import { christmasBlockers } from '../site/js/christmasData.js';
+import { BUILDINGS } from '../site/js/interiors.js';
+import { venueBlockers } from '../site/js/townLifeData.js';
 import { MAX_STAY, currentStay } from '../brain/mind.mjs';
 import { decideEveryMinutes } from '../brain/tick.mjs';
 import { instinct } from '../brain/instinct.mjs';
@@ -47,6 +49,9 @@ test('paths: every nav edge and spot leg clears known blockers', () => {
     ...townBlockers(), ...grandLibraryBlockers({ christmas: true }),
     ...['hardware', 'garden', 'books'].flatMap((id) => shopBlockers(id)),
     ...christmasBlockers(),
+    // Dec 25: cottage furniture + café/bakery join the sweep
+    ...BUILDINGS.find((b) => b.id === 'cottage').blockers,
+    ...venueBlockers('cafe'), ...venueBlockers('bakery'),
   ];
   const hit = (a, b) => {
     const steps = Math.max(2, Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 0.2));
@@ -68,6 +73,7 @@ test('paths: every nav edge and spot leg clears known blockers', () => {
     assert.equal(hit(A, B), null, `edge ${a}->${b} clear`);
   }
   for (const [name, s] of Object.entries(SPOTS)) {
+    if (name === 'sleep') continue; // intended climb onto the bed
     const n = NODES[s.node];
     assert.ok(n, `${name} node exists`);
     assert.equal(hit(s.pos, [n[0], n[2] ?? s.pos[1] ?? 0, n[1]]), null, `spot ${name} leg clear`);

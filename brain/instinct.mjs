@@ -4,6 +4,7 @@ import { cleanNeeds } from '../site/js/rules.js';
 import { isChristmas } from '../site/js/christmasData.js';
 import { cleanPersonality, dominantTrait } from './state.mjs';
 import { giftUseMoment } from './giftUse.mjs';
+import { JOBS, chooseJob, keeperOpen } from '../site/js/townLifeData.js';
 
 const pickFrom = (list, rand) => list[Math.floor(rand() * list.length)];
 
@@ -38,6 +39,8 @@ const MOMENTS = {
     ['pushing open the shop door', 'The bell over the door announced me. I am officially a customer.', 'Ding. That is me arriving.'],
   ],
   town: [
+    ['sitting in Mabel’s café with a cocoa', 'Mabel remembered my corner table. The cocoa remembered me too. We are all professionals here.', 'Cocoa. Corner table. Perfect.'],
+    ['ordering a cinnamon bun at the bakery', 'Petra slid the warmest bun across the counter like it was a secret. It was. A delicious one.', 'One bun, please, Petra!'],
     ['strolling Main Street', 'Winterpeg has a whole street. I have walked it twice. It is still there.', 'A town! With buildings! Plural!'],
     ['watching the fountain', 'The fountain throws water up and catches it. Show-off. I respect it.', 'Splish. Splash. Poetry.'],
     ['reading the cinema marquee', 'The marquee promises a film. The film is not about me. Yet.', 'Tonight! A picture! Probably!'],
@@ -169,6 +172,26 @@ export function instinct({ state, allowed, reason, weather, time = null, rand = 
   }
   const errand = shopErrand({ state, allowed, rand });
   if (errand) return errand;
+  // earning jobs (Phase 1): bounded appetite, cooldowns and a
+  // two-a-day cap live in townLifeData; needs/personality lean it
+  const jobId = chooseJob(state, { allowed, hour: time?.hour ?? 12, rand });
+  if (jobId) {
+    const job = JOBS[jobId];
+    return { location: job.location, activity: job.activity, thought: job.thought, say: job.say, mood: 'proud', nextCuriosity: pickFrom(TOPICS, rand), job: { id: jobId } };
+  }
+  // hungry in town: go inside the café/bakery and order, not just
+  // peer through the window (keeper hours + purse permitting)
+  const hungerNow = cleanNeeds(state.needs).hunger;
+  if (allowed.includes('town') && hungerNow >= 55 && hungerNow < 85
+    && (Number.isFinite(state.coins) ? state.coins : 12) >= 2 && rand() < 0.6) {
+    const hour = time?.hour ?? 12;
+    if (keeperOpen('mabel', hour)) {
+      return { location: 'town', activity: 'sitting in Mabel’s café with soup', thought: 'Mabel set the soup down and said I looked like a creature who had earned a window seat. She was right on both counts.', say: 'Soup, please, Mabel!', mood: 'hungry', nextCuriosity: pickFrom(TOPICS, rand), cafe: { venue: 'cafe', order: 'soup' } };
+    }
+    if (keeperOpen('petra', hour)) {
+      return { location: 'town', activity: 'ordering a cinnamon bun at the bakery', thought: 'Petra warmed the bun and wrapped it like a present. I ate it slowly, for science and for joy.', say: 'One bun, please, Petra!', mood: 'hungry', nextCuriosity: pickFrom(TOPICS, rand), cafe: { venue: 'bakery', order: 'bun' } };
+    }
+  }
   // gifts get used, not just shelved (Dec 24): a bounded home moment
   // naming the gift and its giver, cooldown in giftUse.mjs
   if (allowed.includes('home')) {

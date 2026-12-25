@@ -10,7 +10,7 @@ export function activityPose(activity) {
   // The renovation verbs matter just as much: "chiseling window frame
   // timber" read as browsing (window!) while he stood at the reno
   // sawhorse with empty hands (2026-12-16)
-  if (/build|fix|repair|tinker|craft|assemble|hammer|saw|construct|calibrat|adjust|tune|fit|install|polish|sand|carve|whittle|paint|glue|nail|screw|tighten|loosen|oil|winding|wind up|sharpen|mend|measure|test|gear|clockwork|mechanism|trap|engine|device|machine|invention|workpiece|bench|chisel|chisell|reno|renovat|timber|lumber|joist|rafter|studs|stud wall|drywall|plaster|grout|caulk|shingle|siding|framing|window frame|door frame|planing|tiling|demolish|knock/.test(a)) return 'tinker';
+  if (/build|fix|repair|tinker|craft|assemble|hammer|saw|construct|calibrat|adjust|tune|fit|install|polish|sand|carve|whittle|paint|glue|nail|screw|tighten|loosen|oil|winding|wind up|sharpen|mend|measure|test|gear|clockwork|mechanism|trap|engine|device|machine|invention|workpiece|bench|chisel|chisell|reno|renovat|timber|lumber|joist|rafter|studs|stud wall|drywall|plaster|grout|caulk|shingle|siding|framing|window frame|door frame|planing|tiling|demolish|knock|sweep|deliver|stocking|shelving|cleanup|cleaning up|tidying litter/.test(a)) return 'tinker';
   if (/read|book|study|learn|chapter|page/.test(a)) return 'read';
   if (/draft|writ|sketch|draw|plan|blueprint|design|note/.test(a)) return 'write';
   if (/examin|investigat|inspect|peer|buy|sell|pay|counter|till|coins|trading/.test(a)) return 'examine';
@@ -43,7 +43,7 @@ export function mainSpotFor(base, activity, shop, reno = null) {
     if (/nook|loft|upstairs|window seat|alcove/.test(a)) return 'libNook';
     if (/fireplace|fireside|hearth|warm/.test(a) || pose === 'think') return 'libFire';
     if (/christmas tree|library tree|the big tree|ornaments/.test(a)) return 'libTree';
-    if (pose === 'browse') return 'libShelf';
+    if (/shelving|returned books/.test(a) || pose === 'browse') return 'libShelf';
     return pose === 'read' ? 'libTable' : 'library';
   }
   if (base === 'home') {
@@ -61,8 +61,10 @@ export function mainSpotFor(base, activity, shop, reno = null) {
   }
   if (base === 'town') {
     const a = (activity ?? '').toLowerCase();
-    if (/caf|coffee|tea|cocoa/.test(a)) return 'cafeWindow';
-    if (/bak|bread|crumb|bun|pastry|muffin/.test(a)) return 'bakeryWindow';
+    if (/sweeping the café|sweeping the cafe/.test(a)) return 'cafeSweep';
+    if (/delivering.*bun|bakery delivery/.test(a)) return 'bakeryOrder';
+    if (/caf|coffee|tea|cocoa|mabel/.test(a)) return /window seat/.test(a) ? 'cafeWindowSeat' : /sit|sitting|table|soup|bun|toast/.test(a) ? 'cafeSit' : 'cafeOrder';
+    if (/bak|bread|crumb|bun|pastry|muffin|petra/.test(a)) return /order|buy|loaf|roll/.test(a) ? 'bakeryOrder' : 'bakeryBrowse';
     if (/cinema|movie|film|picture|marquee/.test(a)) return 'cinemaFront';
     if (/christmas tree|tree lighting|plaza tree|the big tree|ornaments/.test(a)) return 'christmasTree';
     if (/fountain|plaza|splash|coin/.test(a)) return 'townFountain';

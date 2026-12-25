@@ -6,7 +6,7 @@
 // rotation order 'YXZ' and rotation.y = yaw. Forward is
 // (-sin yaw, -cos yaw) in xz. Pitch positive looks up.
 
-import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261225a';
+import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261225b';
 
 export const EYE = 1.7;
 export const CAMERA_FOV = 62; // exact pre-controls FOV restored Dec 24
@@ -121,6 +121,10 @@ export const TELEPORTS = {
   seed: { x: 96, z: 91.6, face: [96, 86] }, // Seed & Soil front, Market Street
   ink: { x: 150, z: 72.0, face: [150, 77.4] }, // Ink & Paper front, Elm Avenue
   town: { x: 12, z: 30, face: [40, 30] },
+  cafe: { x: 42.1, z: 24.6, face: [44, 19] }, // Mabel's Café door, Main Street
+  cafeInside: { x: 43.4, z: 20.4, face: [46, 16.5], y: 0.12 }, // inside: counter + display case ahead
+  bakery: { x: 54.2, z: 24.3, face: [56, 19] }, // The Daily Crumb door
+  bakeryInside: { x: 55.4, z: 20.2, face: [57.8, 16.7], y: 0.12 },
   plaza: { x: 68, z: 42, face: [74, 44] },
   christmas: { x: 74, z: 38.6, face: [68.5, 50.5] }, // across the plaza to the Christmas tree
   eastTown: { x: 190, z: 73.2, face: [225, 53] }, // Elm Ave south sidewalk, NE across the street to the yard houses
@@ -153,6 +157,7 @@ export function zoneAt(x, z) {
   if (x > -14.4 && x < 0.4 && z > -8.4 && z < 0.4) return 'home';
   if (x > 119.5 && x < 148.5 && z > 36 && z < 53) return 'library';
   if (SHOP_IDS.some((id) => inShopInterior(id, x, z))) return 'shops';
+  if ((x > 40.2 && x < 47.8 && z > 15.2 && z < 22.8) || (x > 52.4 && x < 59.6 && z > 15.5 && z < 22.6)) return 'town'; // café/bakery interiors
   if (x > 6 && x < 268 && z > 8 && z < 126) return 'town';
   if (x > 8.5 && z > -16 && z < 9) return 'park';
   if (x > -14 && x < 8 && z > 19.5 && z < 31) return 'park'; // the old clearing, a meadow garden

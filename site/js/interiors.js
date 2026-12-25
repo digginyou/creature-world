@@ -10,11 +10,41 @@
 // open, so no wall box closes it — a visitor can walk in that way,
 // the way the old camera looked in.
 
-import { townBlockers } from './townLayout.js?v=20261225a';
-import { GRAND, grandLibraryBlockers } from './grandLibraryData.js?v=20261225a';
-import { SHOPS, SHOP_IDS, SHOP_DIM, shopBlockers } from './shopData.js?v=20261225a';
+import { townBlockers } from './townLayout.js?v=20261225b';
+import { GRAND, grandLibraryBlockers } from './grandLibraryData.js?v=20261225b';
+import { SHOPS, SHOP_IDS, SHOP_DIM, shopBlockers } from './shopData.js?v=20261225b';
+import { VENUES, VENUE_IDS, venueBlockers } from './townLifeData.js?v=20261225b';
 
 const B = (x0, x1, y0, y1, z0, z1) => ({ x0, x1, y0, y1, z0, z1 });
+
+
+// Cottage furniture as a named, exported blocker set (Dec 25,
+// closing the Dec 24 path-audit gap): every solid piece Noodle
+// or the visitor could walk through, read off house.js /
+// collection.js. The nav audit sweeps every route against these;
+// the only intended intersection is the sleep climb onto the bed.
+export const COTTAGE_FURNITURE_BLOCKERS = [
+  // library room: bookcases, reading table, globe, ladder
+  { name: 'library bookcase west', ...B(-13.9, -10.8, 0, 4.75, -7.81, -7.29) },
+  { name: 'library bookcase small', ...B(-10.6, -9.3, 0, 3.35, -7.91, -7.39) },
+  { name: 'library bookcase side', ...B(-13.91, -13.39, 0, 4.45, -6.7, -3.1) },
+  { name: 'reading table', ...B(-12.5, -10.0, 0, 1.0, -4.88, -3.42) },
+  { name: 'globe', ...B(-10.35, -9.65, 0, 1.35, -5.95, -5.25) },
+  { name: 'library ladder', ...B(-13.3, -12.6, 0, 3.2, -6.9, -6.2) },
+  // bedroom: bed, cabinet on the back wall, nightstand, windowsill
+  { name: 'bed', ...B(-8.55, -5.25, 0, 1.9, -7.0, -5.05) },
+  { name: 'collector cabinet', ...B(-8.9, -4.5, 2.25, 4.99, -7.95, -7.42) },
+  { name: 'nightstand', ...B(-5.25, -4.45, 0, 1.25, -6.7, -6.0) },
+  { name: 'windowsill', ...B(-7.5, -5.5, 1.5, 2.1, -7.97, -7.47) },
+  // workshop: bench, pegboard, east shelves, stool, crate, lamp
+  { name: 'workbench', ...B(-4.4, -0.7, 0, 1.35, -7.28, -5.82) },
+  { name: 'pegboard', ...B(-4.5, -0.6, 1.4, 3.3, -7.94, -7.7) },
+  { name: 'workshop shelves', ...B(-0.66, -0.08, 0, 3.3, -7.3, -5.3) },
+  { name: 'workshop stool', ...B(-2.65, -1.75, 0, 0.8, -5.8, -4.9) },
+  { name: 'scrap crate', ...B(-4.75, -3.95, 0, 0.6, -5.25, -4.55) },
+  { name: 'workshop lamp', ...B(-3.05, -1.75, 3.15, 3.95, -6.55, -5.25) },
+];
+export const cottageBlockers = () => BUILDINGS.find((b) => b.id === 'cottage').blockers;
 
 export const BUILDINGS = [
   {
@@ -51,25 +81,7 @@ export const BUILDINGS = [
       B(-4.72, -4.58, 0, 3.2, -1.5, -0.9),
       B(-4.72, -4.58, 1.35, 3.2, -6.75, -5.95),
       B(-4.72, -4.58, 2.3, 3.2, -2.9, -1.5),
-      // library room: bookcases, reading table, globe, ladder
-      B(-13.9, -10.8, 0, 4.75, -7.81, -7.29),
-      B(-10.6, -9.3, 0, 3.35, -7.91, -7.39),
-      B(-13.91, -13.39, 0, 4.45, -6.7, -3.1),
-      B(-12.5, -10.0, 0, 1.0, -4.88, -3.42),
-      B(-10.35, -9.65, 0, 1.35, -5.95, -5.25),
-      B(-13.3, -12.6, 0, 3.2, -6.9, -6.2),
-      // bedroom: bed, cabinet on the back wall, nightstand, windowsill
-      B(-8.55, -5.25, 0, 1.9, -7.0, -5.05),
-      B(-8.9, -4.5, 2.25, 4.99, -7.95, -7.42),
-      B(-5.25, -4.45, 0, 1.25, -6.7, -6.0),
-      B(-7.5, -5.5, 1.5, 2.1, -7.97, -7.47),
-      // workshop: bench, pegboard, east shelves, stool, crate, lamp
-      B(-4.4, -0.7, 0, 1.35, -7.28, -5.82),
-      B(-4.5, -0.6, 1.4, 3.3, -7.94, -7.7),
-      B(-0.66, -0.08, 0, 3.3, -7.3, -5.3),
-      B(-2.65, -1.75, 0, 0.8, -5.8, -4.9),
-      B(-4.75, -3.95, 0, 0.6, -5.25, -4.55),
-      B(-3.05, -1.75, 3.15, 3.95, -6.55, -5.25),
+      ...COTTAGE_FURNITURE_BLOCKERS,
     ],
   },
   {
@@ -108,6 +120,21 @@ export const BUILDINGS = [
         minZ: cz - SHOP_DIM.front, maxZ: cz + SHOP_DIM.front, topY: 7.3,
       },
       blockers: shopBlockers(id),
+    };
+  }),
+  // Mabel's Café + The Daily Crumb (Phase 1): enterable, walls
+  // with the real door/window openings, counter/display/tables
+  // (townLifeData.venueBlockers, shared with builder + tests)
+  ...VENUE_IDS.map((id) => {
+    const v = VENUES[id];
+    return {
+      id: `venue-${id}`,
+      indoor: true,
+      footprint: {
+        minX: v.cx - v.w / 2, maxX: v.cx + v.w / 2,
+        minZ: v.cz - v.d / 2, maxZ: v.cz + v.d / 2, topY: 7.8,
+      },
+      blockers: venueBlockers(id),
     };
   }),
   {

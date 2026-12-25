@@ -86,7 +86,7 @@ test('the brain may choose the town, and its words land on town spots', () => {
   assert.ok(fair.allowed.includes('town'));
   const blizzard = allowedLocations({ sky: 'blizzard', alerts: ['blizzard'] }, { hour: 12 }, 80);
   assert.ok(!blizzard.allowed.includes('town'), 'the town must not tempt him into a blizzard');
-  assert.equal(mainSpotFor('town', 'sipping coffee', null), 'cafeWindow');
+  assert.equal(mainSpotFor('town', 'sipping coffee', null), 'cafeOrder'); // inside Mabel's now (Phase 1)
   assert.equal(mainSpotFor('town', 'reading the cinema marquee', null), 'cinemaFront');
   assert.equal(mainSpotFor('town', 'watching the fountain', null), 'townFountain');
   assert.equal(mainSpotFor('town', 'posting a letter', null), 'postOffice');

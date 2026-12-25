@@ -5,13 +5,13 @@
 // A whole town for about twenty draw calls.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng, canvasTexture } from './kit.js?v=20261225a';
+import { rng, canvasTexture } from './kit.js?v=20261225b';
 import {
   townLayout, townTrees, SIGNPOSTS, MAIN_Z, ELM_Z, MARKET_Z, CROSS,
   TOWN_X0, TOWN_X1, MAIN_HALF, CROSS_HALF, ELM_HALF, MARKET_HALF,
   PARK, POND, LOOKOUT, MARKET_STALLS, yardFence,
-} from './townLayout.js?v=20261225a';
-import { snowCover, capsVisible } from './snowCover.js?v=20261225a';
+} from './townLayout.js?v=20261225b';
+import { snowCover, capsVisible } from './snowCover.js?v=20261225b';
 
 // layout comes from townLayout.js (shared with the camera's blockers);
 // this stream only picks colours, windows and other dressing
@@ -114,13 +114,37 @@ function windows(cx, cz, front, face, w, floors, h0 = 1.6, axis = 'z') {
   }
 }
 
-function building(cx, cz, w, d, floors, face, { shop = false, sign = null, roofType = null, axis = 'z', tone = null, kind = null } = {}) {
+function building(cx, cz, w, d, floors, face, { shop = false, sign = null, roofType = null, axis = 'z', tone = null, kind = null, enterable = false } = {}) {
   const h = floors * 2.5 + 0.6;
   // the layout's tone index keeps neighbours from matching by chance
   const wall = tone == null ? pick(WALLS) : WALLS[tone % WALLS.length];
   const front = axis === 'z' ? cz + face * (d / 2) : cx + face * (w / 2);
   const frontW = axis === 'z' ? w : d;
-  box(solid, w, h, d, wall, cx, h / 2, cz);
+  if (enterable) {
+    // Phase 1: café/bakery ground floor is a real room (cafe.js
+    // furnishes it). Shell walls with the door/window openings
+    // townLifeData blockers describe; upper storey stays solid.
+    const z0 = cz - d / 2; const z1 = cz + d / 2;
+    const doorX = cx - w / 4; const winCx = cx + w * 0.14; const winW = w * 0.55;
+    box(solid, w, h - 2.6, d, wall, cx, 2.6 + (h - 2.6) / 2, cz); // upper storey
+    box(solid, w, 2.6, 0.24, wall, cx, 1.3, z0); // back
+    box(solid, 0.24, 2.6, d, wall, cx - w / 2, 1.3, cz); // west
+    box(solid, 0.24, 2.6, d, wall, cx + w / 2, 1.3, cz); // east
+    const piece = (a, b, y0, y1) => { if (b > a) box(solid, b - a, y1 - y0, 0.24, wall, (a + b) / 2, (y0 + y1) / 2, z1); };
+    piece(cx - w / 2, doorX - 0.5, 0, 2.6);
+    piece(doorX + 0.5, winCx - winW / 2, 0, 2.6);
+    piece(winCx + winW / 2, cx + w / 2, 0, 2.6);
+    piece(winCx - winW / 2, winCx + winW / 2, 0, 0.35);
+    piece(winCx - winW / 2, winCx + winW / 2, 1.9, 2.6);
+    piece(doorX - 0.5, doorX + 0.5, 2.05, 2.6);
+    // window frame + mullions, glass left open to the warm room
+    box(solid, winW + 0.16, 0.1, 0.3, TRIM, winCx, 1.93, z1);
+    box(solid, winW + 0.16, 0.1, 0.34, TRIM, winCx, 0.32, z1);
+    for (const fx of [-winW / 2, -winW / 6, winW / 6, winW / 2]) box(solid, 0.07, 1.55, 0.1, TRIM, winCx + fx, 1.12, z1);
+    box(solid, winW, 0.06, 0.08, TRIM, winCx, 1.12, z1);
+  } else {
+    box(solid, w, h, d, wall, cx, h / 2, cz);
+  }
   // a slightly darker plinth so buildings sit on the ground, not in it
   box(solid, w + 0.15, 0.35, d + 0.15, 0x8d8578, cx, 0.17, cz);
   const roof = roofType ?? (r() < 0.45 ? 'pitched' : 'flat');
@@ -159,7 +183,7 @@ function building(cx, cz, w, d, floors, face, { shop = false, sign = null, roofT
   // door, shopfront and windows, placed along whichever wall fronts the street
   const doorAlong = shop ? -frontW / 4 : between(-frontW / 4, frontW / 4);
   const doorHex = pick([0x5a4030, 0x39505e, 0x6e3b3b, 0x3f5a44]);
-  if (axis === 'z') {
+  if (axis === 'z' && !enterable) {
     box(solid, 0.95, 1.9, 0.09, doorHex, cx + doorAlong, 0.95, front + face * 0.05);
     box(solid, 1.3, 0.12, 0.5, TRIM, cx + doorAlong, 2.05, front + face * 0.2);
   } else {
@@ -171,7 +195,7 @@ function building(cx, cz, w, d, floors, face, { shop = false, sign = null, roofT
     const gw = frontW * 0.55;
     const awnHex = pick([0xa84a4a, 0x4a7a6e, 0x4a5e8a, 0xc08a3e]);
     if (axis === 'z') {
-      box(panes, gw, 1.5, 0.07, 0xffe2b0, cx + frontW * 0.14, 1.05, front + face * 0.05);
+      if (!enterable) box(panes, gw, 1.5, 0.07, 0xffe2b0, cx + frontW * 0.14, 1.05, front + face * 0.05);
       box(solid, gw + 0.2, 0.1, 0.12, TRIM, cx + frontW * 0.14, 1.86, front + face * 0.06);
       box(solid, gw + 0.5, 0.07, 1.0, awnHex, cx + frontW * 0.14, 2.15, front + face * 0.5, 0, face * 0.35, 0);
       box(caps, gw + 0.4, 0.09, 0.95, SNOW, cx + frontW * 0.14, 2.24, front + face * 0.5, 0, face * 0.35, 0);
@@ -363,6 +387,7 @@ export function buildTown(scene, anim) {
     building(s.cx, s.cz, s.w, s.d, s.floors, s.face, {
       shop: s.shop, sign: s.sign, axis: s.axis,
       roofType: s.roof, tone: s.tone,
+      enterable: s.sign === "MABEL'S CAFÉ" || s.sign === 'THE DAILY CRUMB',
     });
     if (s.house) {
       if (s.axis === 'z') box(solid, 1.8, 0.12, 1.0, 0x8a6a4e, s.cx, 0.06, s.cz + s.face * (s.d / 2 + 0.5));
@@ -380,7 +405,8 @@ export function buildTown(scene, anim) {
   for (const s of layout.filter((b) => b.kind)) {
     building(s.cx, s.cz, s.w, s.d, s.floors, s.face, {
       shop: s.shop, sign: s.sign, axis: s.axis,
-      roofType: s.roof, tone: s.tone, kind: s.kind,
+      roofType: s.roof, tone: s.tone,
+      enterable: s.sign === "MABEL'S CAFÉ" || s.sign === 'THE DAILY CRUMB', kind: s.kind,
     });
     const frontZ = s.cz + s.face * (s.d / 2);
     if (s.house) box(solid, 1.8, 0.12, 1.0, 0x8a6a4e, s.cx, 0.06, frontZ + s.face * 0.5);

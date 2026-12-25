@@ -22,8 +22,8 @@
 // rect grows from 118x54 to 254x108: 4.3x the footprint, ~3.7x the
 // buildings.
 
-import { SHOPS, SHOP_DIM } from './shopData.js?v=20261225a';
-import { LIBRARY_LOT, onLibraryLot } from './grandLibraryData.js?v=20261225a';
+import { SHOPS, SHOP_DIM } from './shopData.js?v=20261225b';
+import { LIBRARY_LOT, onLibraryLot } from './grandLibraryData.js?v=20261225b';
 
 function rng(seed = 1) {
   let s = seed >>> 0;
@@ -611,7 +611,10 @@ export const SIGNPOSTS = [
 
 // axis-aligned solid boxes for the camera, in interiors.js terms
 export function townBlockers() {
-  const boxes = townLayout().map((s) => ({
+  // café/bakery are enterable (Phase 1): their wall/furniture
+  // boxes come from townLifeData.venueBlockers via interiors.js,
+  // not one solid building box here
+  const boxes = townLayout().filter((s) => s.sign !== "MABEL'S CAFÉ" && s.sign !== 'THE DAILY CRUMB').map((s) => ({
     x0: s.cx - s.w / 2 - 0.12, x1: s.cx + s.w / 2 + 0.12,
     y0: 0, y1: s.floors * 2.5 + 2.8,
     z0: s.cz - s.d / 2 - 0.12, z1: s.cz + s.d / 2 + 0.12,
