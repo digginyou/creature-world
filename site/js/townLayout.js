@@ -22,8 +22,8 @@
 // rect grows from 118x54 to 254x108: 4.3x the footprint, ~3.7x the
 // buildings.
 
-import { SHOPS, SHOP_DIM } from './shopData.js?v=20261224r';
-import { LIBRARY_LOT, onLibraryLot } from './grandLibraryData.js?v=20261224r';
+import { SHOPS, SHOP_DIM } from './shopData.js?v=20261224s';
+import { LIBRARY_LOT, onLibraryLot } from './grandLibraryData.js?v=20261224s';
 
 function rng(seed = 1) {
   let s = seed >>> 0;
