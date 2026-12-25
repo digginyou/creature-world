@@ -44,13 +44,13 @@ export const GRAND_LOCAL = {
   cx: 22, cz: 14, wallH: 8.6, ridgeH: 11.0,
   floorY: 0.22, loftY: 3.82,
   door: { x0: 20.7, x1: 23.3, z: 22.5 },
-  tree: { x: 33.2, z: 18.6, height: 6.4, trunkR: 0.34, canopyR: 1.85 }, // east side of the open half (Dec 25, user: centre tree was "right in the way" of doors/stair)
+  tree: { x: 33.6, z: 17.0, height: 6.4, trunkR: 0.34, canopyR: 1.85 }, // east side of the open half (Dec 25, user: centre tree was "right in the way" of doors/stair)
   fireplace: { x: 8.3, z: 18.0 }, // west wall, open half: left as you enter
   // the grand staircase (Dec 24, user: "one wide widening staircase
   // not the two wings halfway up"): ONE flight from the open hall
   // to the deep loft, flaring wider toward its foot — 7.8 m wide
   // at the bottom, 5.2 m at the top, no landing, no split.
-  stair: { cx: 22, zTop: 12.5, zBottom: 19.6, widthTop: 5.2, widthBottom: 7.8 }, // foot south (Dec 25) so arrival floor is deep
+  stair: { cx: 22, zTop: 11.9, zBottom: 18.0, widthTop: 5.2, widthBottom: 7.8 }, // set back north (Dec 25): 4.5 m entry hall inside the doors, arrival still 5.6 m deep
 };
 export const GRAND = {
   ...GRAND_LOCAL,
@@ -70,6 +70,33 @@ export const GRAND = {
     zTop: GRAND_LOCAL.stair.zTop + LIBRARY_OFFSET.z,
     zBottom: GRAND_LOCAL.stair.zBottom + LIBRARY_OFFSET.z,
   },
+};
+// Ground-floor furniture in local coords (Dec 25 circulation fix,
+// user: "staircase is too close to the main front door so hard to
+// walk either left or side side of main floor"). The flight is set
+// back north, the tables are shorter and pulled outward, and the
+// desk/catalogue sit in the front corners — so a generous entry
+// hall opens inside the doors and a wide aisle runs down EACH side
+// of the stair to the fireplace (west), the tree (east) and the
+// under-loft stacks (both). Builder, blockers and tests share this.
+export const LIBRARY_FURNITURE_LOCAL = {
+  westTable: { x0: 12.65, x1: 15.65, z0: 16.9, z1: 18.3 },
+  eastTable: { x0: 28.35, x1: 31.35, z0: 16.9, z1: 18.3 },
+  desk: { x0: 28.3, x1: 32.1, z0: 20.3, z1: 21.5 },
+  catalogue: { x0: 11.8, x1: 15.0, z0: 20.6, z1: 21.4 },
+};
+const FURN = LIBRARY_FURNITURE_LOCAL;
+export const LIBRARY_CIRCULATION = {
+  // clear entry hall: door wall to the stair foot / its stone base
+  entryGap: GRAND_LOCAL.door.z - GRAND_LOCAL.stair.zBottom,
+  entryClear: GRAND_LOCAL.door.z - (GRAND_LOCAL.stair.zBottom + 0.45),
+  // narrowest aisle pinch beside the flared foot (stone base edge
+  // to table edge); the flight only narrows going north
+  westAisle: (GRAND_LOCAL.stair.cx - (GRAND_LOCAL.stair.widthBottom + 0.2) / 2) - FURN.westTable.x1,
+  eastAisle: FURN.eastTable.x0 - (GRAND_LOCAL.stair.cx + (GRAND_LOCAL.stair.widthBottom + 0.2) / 2),
+  // south mouths of the aisles, between base and desk/catalogue
+  westMouth: (GRAND_LOCAL.stair.cx - (GRAND_LOCAL.stair.widthBottom + 0.2) / 2) - FURN.catalogue.x1,
+  eastMouth: FURN.desk.x0 - (GRAND_LOCAL.stair.cx + (GRAND_LOCAL.stair.widthBottom + 0.2) / 2),
 };
 export const OLD_LIBRARY = { w: 10.6, d: 8.15, wallH: 4.6 };
 export const grandFootprint = (GRAND.x1 - GRAND.x0) * (GRAND.z1 - GRAND.z0);
@@ -139,7 +166,7 @@ export const LOFT = {
 // mezzanine "too narrow, not nearly deep enough at top of stairs,
 // still wraps around"): one deep floor wall-to-wall, the only
 // opening the stair well where the widening flight comes up.
-// Arrival at the stair top (local z=12.5) opens onto ~6 m of open
+// Arrival at the stair top (local z=11.9) opens onto ~5.6 m of open
 // floor before the north shelves; no side galleries, rails only
 // along the south open edge either side of the well.
 export const LOFT_SLAB_RECTS = [
@@ -256,12 +283,14 @@ export function grandLibraryBlockers({ christmas = false } = {}) {
     // fireplace, left (west) as you enter, in the open half
     B(x0, 9.1, 0, 4.6, 15.4, 20.6),
     B(x0, 9.7, 0, 0.35, 15.9, 20.1),
-    // librarian desk + card catalogue near the doors
-    B(25.6, 29.4, 0, 1.15, 19.6, 20.8),
-    B(14.2, 17.4, 0, 1.5, 20.6, 21.4),
-    // long reading tables in the open half, clear of the east tree
-    B(13.2, 17.8, 0, 0.95, 17.2, 18.6),
-    B(26.2, 30.8, 0, 0.95, 17.2, 18.6),
+    // librarian desk + card catalogue tucked to the front corners,
+    // out of both ground-floor aisles (Dec 25 circulation fix)
+    B(FURN.desk.x0, FURN.desk.x1, 0, 1.15, FURN.desk.z0, FURN.desk.z1),
+    B(FURN.catalogue.x0, FURN.catalogue.x1, 0, 1.5, FURN.catalogue.z0, FURN.catalogue.z1),
+    // reading tables shortened and pulled outward: a clear aisle
+    // >= 2.2 m runs down EACH side of the widening flight
+    B(FURN.westTable.x0, FURN.westTable.x1, 0, 0.95, FURN.westTable.z0, FURN.westTable.z1),
+    B(FURN.eastTable.x0, FURN.eastTable.x1, 0, 0.95, FURN.eastTable.z0, FURN.eastTable.z1),
     // underneath the loft, the stacks: wall runs, four stack rows
     // with walkable aisles, shelf walls under the loft edge
     B(8.4, 18.9, 0, 3.4, 5.7, 6.3), B(25.1, 35.6, 0, 3.4, 5.7, 6.3),
@@ -276,7 +305,7 @@ export function grandLibraryBlockers({ christmas = false } = {}) {
     B(11.8, 12.2, 0, L, 13.8, 14.2), B(31.8, 32.2, 0, L, 13.8, 14.2),
     // full-width deep loft slab, stair well the only opening
     B(x0, 19.3, L - 0.3, L - 0.05, z0, 14.0), B(24.7, x1, L - 0.3, L - 0.05, z0, 14.0),
-    B(19.3, 24.7, L - 0.3, L - 0.05, z0, 12.5),
+    B(19.3, 24.7, L - 0.3, L - 0.05, z0, GRAND_LOCAL.stair.zTop),
     // rails ONLY along the south open edge either side of the well;
     // the stair balustrades guard the well sides, nothing wraps
     B(x0, 19.3, L, L + 1.05, 13.7, 14.0), B(24.7, x1, L, L + 1.05, 13.7, 14.0),

@@ -1,11 +1,11 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261225c';
-import { GOODS, SHOPS } from './shopData.js?v=20261225c';
-import { placeBubbleBox } from './bubblePlace.js?v=20261225c';
-import { bubbleSeconds } from './bubbleTime.js?v=20261225c';
-import { meterRows } from './needsMeter.js?v=20261225c';
-import { giftPlace } from './giftSpots.js?v=20261225c';
-import { giftKindLabel } from './giftKinds.js?v=20261225c';
-import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261225c';
+import { RENO, RENO_STAGES } from './growth.js?v=20261225d';
+import { GOODS, SHOPS } from './shopData.js?v=20261225d';
+import { placeBubbleBox } from './bubblePlace.js?v=20261225d';
+import { bubbleSeconds } from './bubbleTime.js?v=20261225d';
+import { meterRows } from './needsMeter.js?v=20261225d';
+import { giftPlace } from './giftSpots.js?v=20261225d';
+import { giftKindLabel } from './giftKinds.js?v=20261225d';
+import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261225d';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 

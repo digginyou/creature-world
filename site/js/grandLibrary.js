@@ -7,12 +7,12 @@
 // Christmas tree on the east side of the hall, clear of the doors and stair. Noodle's little personal
 // library inside his cottage is untouched. The old standalone site
 // west of the cottage becomes a reading garden (below).
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose, lowDetail } from './kit.js?v=20261225c';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose, lowDetail } from './kit.js?v=20261225d';
 import {
   GRAND_LOCAL as GRAND, LIBRARY_OFFSET, READING_NOOKS, BOOK_RUNS, stairY,
   COURTYARD, WALKWAY, COURTYARD_TREES, COURTYARD_LAMPS, COURTYARD_BENCHES,
   COURTYARD_FOUNTAINS, COURTYARD_HEDGES, LIBRARY_SIGN, fitSignFontSize,
-} from './grandLibraryData.js?v=20261225c';
+} from './grandLibraryData.js?v=20261225d';
 
 const R = rng(20261224);
 const r = (a, b) => between(a, b, R);
@@ -191,7 +191,7 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
   // along the south open edge. No wings, no wrap-around. ---
   for (const rect of [
     { x0, x1: 19.3, z0, z1: 14.0 }, { x0: 24.7, x1, z0, z1: 14.0 },
-    { x0: 19.3, x1: 24.7, z0, z1: 12.5 },
+    { x0: 19.3, x1: 24.7, z0, z1: GRAND.stair.zTop },
   ]) {
     box(g, rect.x1 - rect.x0, 0.28, rect.z1 - rect.z0, floorWood,
       [(rect.x0 + rect.x1) / 2, L - 0.14, (rect.z0 + rect.z1) / 2]);
@@ -204,7 +204,7 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
   }
   for (const [rx, rz, rw, rd] of [
     [12.2, 10.2, 7.2, 6.4], [31.8, 10.2, 7.2, 6.4], // deep floor carpets
-    [22, 9.4, 6.2, 5.6], // generous arrival floor
+    [22, 9.1, 6.2, 5.0], // generous arrival floor
   ]) box(g, rw, 0.035, rd, velvet, [rx, L + 0.02, rz]);
   const rail = (rx0, rx1, rz0, rz1, baseY = L) => {
     const alongX = (rx1 - rx0) > (rz1 - rz0);
@@ -261,8 +261,9 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
     box(g, w, 0.16, (st.zBottom - st.zTop) / STEPS + 0.06, floorWood, [st.cx, y - 0.08, z]);
     box(g, Math.min(3.4, w - 0.8), 0.05, (st.zBottom - st.zTop) / STEPS + 0.02, velvet, [st.cx, y + 0.015, z]);
   }
-  // solid base under the foot so the flare lands on something grand
-  box(g, st.widthBottom + 0.7, 0.22, 1.1, MAT.stone, [st.cx, F + 0.02, st.zBottom + 0.25]);
+  // solid base under the foot so the flare lands on something grand;
+  // kept tight to the flight so both side aisles stay >= 2.2 m clear
+  box(g, st.widthBottom + 0.2, 0.22, 0.7, MAT.stone, [st.cx, F + 0.02, st.zBottom + 0.1]);
   const slope = Math.atan2(L - F, st.zBottom - st.zTop);
   const flare = Math.atan2((st.widthBottom - st.widthTop) / 2, st.zBottom - st.zTop);
   const balusters = [];
@@ -316,12 +317,13 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
     std(0xffffff, { rough: 0.85 }), books, { shadow: false });
 
   // --- reading tables with green lamps + chairs ---
-  for (const [tx, tz] of [[15.5, 17.9], [28.5, 17.9]]) {
-    rbox(g, 4.6, 0.14, 1.4, MAT.darkWood, [tx, F + 0.78, tz], [0, 0, 0], 0.03);
-    for (const dx of [-2.05, 2.05]) for (const dz of [-0.55, 0.55]) {
+  // shorter tables pulled outward (Dec 25): wide aisles both sides
+  for (const [tx, tz] of [[14.15, 17.6], [29.85, 17.6]]) {
+    rbox(g, 3.0, 0.14, 1.4, MAT.darkWood, [tx, F + 0.78, tz], [0, 0, 0], 0.03);
+    for (const dx of [-1.25, 1.25]) for (const dz of [-0.55, 0.55]) {
       box(g, 0.14, 0.78, 0.14, panel, [tx + dx, F + 0.39, tz + dz]);
     }
-    for (const dx of [-1.4, 0, 1.4]) {
+    for (const dx of [-1.0, 0, 1.0]) {
       tableLamp(g, anim, tx + dx, F + 0.85, tz);
       armchair(g, tx + dx, F, tz - 1.25, 0, forest);
       armchair(g, tx + dx, F, tz + 1.25, Math.PI, forest);
@@ -329,15 +331,16 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
       box(g, 0.42, 0.035, 0.3, MAT.paper, [tx + dx + 0.3, F + 0.88, tz + 0.25], [0, r(-0.4, 0.4), 0]);
     }
   }
-  // librarian desk + card catalogue by the doors
-  rbox(g, 3.8, 1.05, 1.2, panel, [27.5, F + 0.53, 20.2], [0, 0, 0], 0.03);
-  rbox(g, 4.0, 0.1, 1.4, MAT.darkWood, [27.5, F + 1.1, 20.2], [0, 0, 0], 0.02);
-  tableLamp(g, anim, 26.2, F + 1.15, 20.2);
-  box(g, 0.5, 0.3, 0.36, leather, [28.6, F + 1.3, 20.2]);
-  rbox(g, 3.2, 1.45, 0.8, panel, [15.8, F + 0.73, 21.0], [0, 0, 0], 0.03);
+  // librarian desk + card catalogue in the front corners, clear
+  // of the entry hall and both aisle mouths (Dec 25)
+  rbox(g, 3.8, 1.05, 1.2, panel, [30.2, F + 0.53, 20.9], [0, 0, 0], 0.03);
+  rbox(g, 4.0, 0.1, 1.4, MAT.darkWood, [30.2, F + 1.1, 20.9], [0, 0, 0], 0.02);
+  tableLamp(g, anim, 28.9, F + 1.15, 20.9);
+  box(g, 0.5, 0.3, 0.36, leather, [31.2, F + 1.3, 20.9]);
+  rbox(g, 3.2, 1.45, 0.8, panel, [13.4, F + 0.73, 21.0], [0, 0, 0], 0.03);
   const drawers = [];
   for (let i = 0; i < 8; i += 1) for (let j = 0; j < 4; j += 1) {
-    drawers.push({ p: [14.55 + i * 0.36, F + 0.32 + j * 0.34, 20.58], s: [0.3, 0.27, 0.04], c: 0x8a6a44 });
+    drawers.push({ p: [12.15 + i * 0.36, F + 0.32 + j * 0.34, 20.58], s: [0.3, 0.27, 0.04], c: 0x8a6a44 });
   }
   instances(g, new THREE.BoxGeometry(1, 1, 1), std(0xffffff, { rough: 0.7 }), drawers, { shadow: false });
 
@@ -375,7 +378,7 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
   cyl(g, 2.3, 2.3, 0.045, velvet, [11.6, F + 0.03, GRAND.fireplace.z], [0, 0, 0], 26);
   armchair(g, 11.8, F, GRAND.fireplace.z - 1.7, -Math.PI / 2 + 0.4);
   armchair(g, 11.8, F, GRAND.fireplace.z + 1.7, -Math.PI / 2 - 0.4);
-  armchair(g, 12.6, F, GRAND.fireplace.z, -Math.PI / 2, leather);
+  armchair(g, 12.0, F, GRAND.fireplace.z, -Math.PI / 2, leather);
   for (let i = 0; i < 8; i += 1) {
     cyl(g, 0.09, 0.1, 0.95, MAT.bark, [x0 + 1.5, 0.28 + Math.floor(i / 4) * 0.2, 21.0 + (i % 4) * 0.22],
       [Math.PI / 2, 0, 0], 8);
@@ -425,7 +428,7 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
   }
 
   // --- warm hall lights (few real lights, many glows) ---
-  for (const [lx, lz, base] of [[15.5, 18, 30], [28.5, 18, 30], [cx, 20.5, 22]]) {
+  for (const [lx, lz, base] of [[14.15, 17.6, 30], [29.85, 17.6, 30], [cx, 20.5, 22]]) {
     const light = new THREE.PointLight(0xffc98a, base, 26, 1.6);
     light.position.set(lx, 6.4, lz);
     g.add(light);
@@ -486,9 +489,9 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
         std(choose([0x8e2f24, 0x2f5a46, 0x35506a, 0xc9a15a], R), { rough: 0.7 }),
         [px, 0.22, pz], [0, r(0, 3), 0], 0.02);
     }
-    // two reading chairs on the hall side only — east/south chairs
-    // would hit the east shelves and front shelf wall
-    for (const a of [2.6, 3.7]) {
+    // two reading chairs on the north-west side only — west/south
+    // chairs would land in the east aisle, on the table or the desk
+    for (const a of [3.6, 4.2]) {
       armchair(g, t.x + Math.cos(a) * 3.0, F, t.z + Math.sin(a) * 3.0, -a + Math.PI / 2, leather);
     }
     treeStats = { ornaments: ornaments.length, bulbs: bulbs.length };

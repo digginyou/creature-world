@@ -75,12 +75,12 @@ test('visitor walks in the grand doors, climbs the stair, reaches a nook', () =>
   assert.ok(v.z < GRAND.z1, `inside the hall, z=${v.z.toFixed(1)}`); // door-to-stair axis clear of the tree now
   assert.equal(zoneAt(v.x, v.z), 'library');
   // up the ONE wide widening staircase, foot to loft in one flight
-  const c = createVisitor(134, 50.1, 0);
+  const c = createVisitor(134, 48.5, 0);
   const topGround = walk(c, 5, GRAND.floorY);
   assert.ok(c.z < GRAND.stair.zTop, `reached the deep arrival floor, z=${c.z.toFixed(1)}`);
   assert.ok(Math.abs(topGround - GRAND.loftY) < 0.05, `loft height ${topGround}`);
-  assert.ok(Math.abs(stairY(134, 46.55) - 2.05) < 0.1, 'single flight mid-height');
-  assert.equal(stairY(134, 50.1), GRAND.floorY, 'foot at floor height');
+  assert.ok(Math.abs(stairY(134, 45.45) - 2.02) < 0.1, 'single flight mid-height');
+  assert.equal(stairY(134, 48.5), GRAND.floorY, 'foot at floor height');
   // under the loft stays ground floor (no teleport up), on it stays loft
   assert.equal(libraryGround(125.05, 40.6, GRAND.floorY), GRAND.floorY);
   assert.equal(libraryGround(125.05, 40.6, GRAND.loftY), GRAND.loftY);

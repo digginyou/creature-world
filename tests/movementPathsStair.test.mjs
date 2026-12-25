@@ -93,7 +93,7 @@ test('library tree: east side, door-to-stair axis and routes clear', () => {
   // door axis (x = hall centre) to stair foot passes nowhere near canopy
   assert.ok(Math.abs(t.x - GRAND.cx) > t.canopyR + 6, 'tree off the door/stair axis');
   const r = route('porch', SPOTS.libTree.node);
-  assert.ok(r.includes('libDeskSouth') && r.at(-1) === 'libTreeN', `tree route ${r.join(' → ')}`);
+  assert.ok(r.includes('libEntryE') && r.at(-1) === 'libTreeN', `tree route ${r.join(' → ')}`);
   // spot stands outside the seasonal blocker ring, facing the tree
   const [sx, , sz] = SPOTS.libTree.pos;
   assert.ok(Math.hypot(sx - t.x, sz - t.z) > 2.6, 'libTree spot clear of parcel ring');
