@@ -14,6 +14,8 @@
 // the blockers below are the same boxes the visitor slides along
 // and the nav audit sweeps.
 
+import { shopLocal } from './shopData.js?v=20261225f';
+
 export const VENUES = {
   cafe: {
     id: 'cafe', name: "Mabel's Café", keeper: 'mabel',
@@ -59,11 +61,11 @@ export const venueFloorY = (x, z) => (VENUE_IDS.some((id) => inVenue(id, x, z)) 
 // where Noodle stands inside: ordering at the counter, seated at a
 // table, at the window table, browsing the bakery case, sweeping
 export const VENUE_SPOTS = {
-  cafeOrder: { pos: [46.0, VENUE_FLOOR_Y, 17.85], face: Math.PI, node: 'cafeIn', pose: 'examine' },
-  cafeSit: { pos: [44.2, 0.62, 22.45], face: Math.PI, node: 'cafeIn', pose: 'sit', seated: true },
+  cafeOrder: { pos: [46.0, VENUE_FLOOR_Y, 18.18], face: Math.PI, node: 'cafeIn', pose: 'examine' },
+  cafeSit: { pos: [44.2, 0.62, 22.02], face: Math.PI, node: 'cafeIn', pose: 'sit', seated: true },
   cafeWindowSeat: { pos: [46.3, 0.62, 21.25], face: 0, node: 'cafeIn', pose: 'sit', seated: true },
   cafeSweep: { pos: [42.3, VENUE_FLOOR_Y, 19.6], face: 0.6, node: 'cafeIn', pose: 'tinker' },
-  bakeryOrder: { pos: [57.8, VENUE_FLOOR_Y, 18.05], face: Math.PI, node: 'bakeryIn', pose: 'examine' },
+  bakeryOrder: { pos: [57.8, VENUE_FLOOR_Y, 18.38], face: Math.PI, node: 'bakeryIn', pose: 'examine' },
   bakeryBrowse: { pos: [55.2, VENUE_FLOOR_Y, 18.6], face: Math.PI, node: 'bakeryIn', pose: 'browse' },
 };
 export const venueDoor = (id) => {
@@ -338,4 +340,26 @@ export function applyJob(next, jobId, { now = new Date(), allowed = [], hour = 1
   next.ledger.push({ kind: 'job', item: jobId, name: job.title, coins: job.pay, shop: job.keeper ? (KEEPERS[job.keeper].shop ?? KEEPERS[job.keeper].venue) : null, at: record.at, clock });
   if (job.keeper) recordKeeper(next, job.keeper, { job: true, stamp: record.at });
   return record;
+}
+
+// behind-counter spots for the three shop keepers (shop-local),
+// shared by cafe.js figures and the collision boxes below
+export const SHOP_KEEPER_LOCAL = {
+  hardware: [-1.3, 2.52], garden: [-0.4, 2.52], books: [-1.5, 2.52], // behind the counter (z 1.72-2.28), clear of Noodle's counter spot
+};
+// keepers are solid people (Dec 25 runtime collision)
+export function keeperBlockers() {
+  return KEEPER_IDS.map((id) => {
+    const keeper = KEEPERS[id];
+    let x; let z; let y = VENUE_FLOOR_Y;
+    if (keeper.venue) { [x, z] = keeper.at; } else {
+      const [lx, lz] = SHOP_KEEPER_LOCAL[keeper.shop];
+      [x, z] = shopLocal(keeper.shop, lx, lz);
+      y = 0.22;
+    }
+    return {
+      name: `keeper ${keeper.name}`,
+      x0: x - 0.3, x1: x + 0.3, y0: y, y1: y + 1.85, z0: z - 0.24, z1: z + 0.24,
+    };
+  });
 }

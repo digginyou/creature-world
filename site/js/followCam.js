@@ -70,7 +70,7 @@ export function desiredPos(target, face, framing, userAz = 0, userPitch = 0) {
 
 // earliest t in (0,1] where segment a->b enters a blocker box
 // (expanded by margin), or null. Slab method per axis.
-export function segmentBlockerT(a, b, blockers, margin = 0.28) {
+export function segmentBlockerT(a, b, blockers, margin = 0.4) { // Dec 25: wider margin so Follow never frames his head inside furniture
   let best = null;
   for (const box of blockers) {
     let t0 = 0;

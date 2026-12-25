@@ -6,36 +6,38 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261225e';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261225e';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261225e';
-import { makeRenovation } from './renovation.js?v=20261225e';
-import { makeGrove } from './grove.js?v=20261225e';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261225e';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261225e';
-import { lookoutGround } from './townLayout.js?v=20261225e';
-import { shopFloorY } from './shopData.js?v=20261225e';
-import { buildShops } from './shops.js?v=20261225e';
-import { buildTown } from './town.js?v=20261225e';
-import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261225e';
-import { venueFloorY } from './townLifeData.js?v=20261225e';
-import { buildChristmas } from './christmas.js?v=20261225e';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261225e';
-import { makeSky, winnipegNow } from './sky.js?v=20261225e';
-import { expressionFor, WONDER_LINES } from './expression.js?v=20261225e';
-import { makeCreature } from './creature.js?v=20261225e';
-import { makeBelongings } from './belongings.js?v=20261225e';
-import { makeWalker, SPOTS } from './nav.js?v=20261225e';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261225e';
-import { dangerOutside, INDOORS } from './rules.js?v=20261225e';
-import { makeUI } from './ui.js?v=20261225e';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights } from './quality.js?v=20261225e';
-import { makeControls } from './controls.js?v=20261225e';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261225e';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261225e';
-import { BUILDINGS } from './interiors.js?v=20261225e';
-import { groundHeight } from './terrain.js?v=20261225e';
-import { setLowDetail, mergeStatic } from './kit.js?v=20261225e';
+import { buildHouse } from './house.js?v=20261225f';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261225f';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261225f';
+import { makeRenovation } from './renovation.js?v=20261225f';
+import { makeGrove } from './grove.js?v=20261225f';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261225f';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261225f';
+import { lookoutGround } from './townLayout.js?v=20261225f';
+import { shopFloorY } from './shopData.js?v=20261225f';
+import { buildShops } from './shops.js?v=20261225f';
+import { buildTown } from './town.js?v=20261225f';
+import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261225f';
+import { keeperBlockers } from './townLifeData.js?v=20261225f';
+import { giftBlockers } from './giftSpots.js?v=20261225f';
+import { venueFloorY } from './townLifeData.js?v=20261225f';
+import { buildChristmas } from './christmas.js?v=20261225f';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261225f';
+import { makeSky, winnipegNow } from './sky.js?v=20261225f';
+import { expressionFor, WONDER_LINES } from './expression.js?v=20261225f';
+import { makeCreature } from './creature.js?v=20261225f';
+import { makeBelongings } from './belongings.js?v=20261225f';
+import { makeWalker, SPOTS } from './nav.js?v=20261225f';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261225f';
+import { dangerOutside, INDOORS } from './rules.js?v=20261225f';
+import { makeUI } from './ui.js?v=20261225f';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights } from './quality.js?v=20261225f';
+import { makeControls } from './controls.js?v=20261225f';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261225f';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261225f';
+import { BUILDINGS } from './interiors.js?v=20261225f';
+import { groundHeight } from './terrain.js?v=20261225f';
+import { setLowDetail, mergeStatic } from './kit.js?v=20261225f';
 
 let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
@@ -124,7 +126,11 @@ const christmasOn = seasonParam === 'christmas' ? true
 if (christmasOn) buildChristmas(scene, anim);
 buildGrandLibrary(scene, anim, snowables, { christmas: christmasOn });
 buildLibraryCourtyard(scene, anim, snowables, { christmas: christmasOn });
+// Dec 25: this is also NOODLE's collision world (nav.js walker):
+// buildings, trees, bridge, gifts and keepers — he slides around
+// all of it, head included, instead of walking through objects
 blockers = [...BUILDINGS.flatMap((b) => b.blockers), ...TREE_BLOCKERS, ...bridgeBlockers(),
+  ...giftBlockers(), ...keeperBlockers(),
   ...(christmasOn ? [...christmasBlockers(), ...grandLibraryBlockers({ christmas: true }).slice(-1)] : [])];
 // Low draw-call cut: merge static meshes by material before the
 // dynamic cast (creature/belongings/renovation/grove/sky) is added.
@@ -142,7 +148,7 @@ keepers.setHour(winnipegNow().hour);
 const sky = makeSky(scene, renderer, snowables, quality);
 const creature = makeCreature();
 scene.add(creature.root);
-const walker = makeWalker(creature);
+const walker = makeWalker(creature, { blockers: () => blockers });
 const belongings = makeBelongings(scene);
 const renovation = makeRenovation(scene);
 const grove = makeGrove(scene);

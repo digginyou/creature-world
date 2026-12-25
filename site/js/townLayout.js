@@ -22,8 +22,8 @@
 // rect grows from 118x54 to 254x108: 4.3x the footprint, ~3.7x the
 // buildings.
 
-import { SHOPS, SHOP_DIM } from './shopData.js?v=20261225e';
-import { LIBRARY_LOT, onLibraryLot } from './grandLibraryData.js?v=20261225e';
+import { SHOPS, SHOP_DIM } from './shopData.js?v=20261225f';
+import { LIBRARY_LOT, onLibraryLot } from './grandLibraryData.js?v=20261225f';
 
 function rng(seed = 1) {
   let s = seed >>> 0;
@@ -649,6 +649,35 @@ export function townBlockers() {
     if (!f) continue;
     boxes.push({ x0: f.x0, x1: s.cx - f.gateHalf, y0: 0, y1: 1.0, z0: f.z - 0.09, z1: f.z + 0.09 });
     boxes.push({ x0: s.cx + f.gateHalf, x1: f.x1, y0: 0, y1: 1.0, z0: f.z - 0.09, z1: f.z + 0.09 });
+  }
+  // street lamps, power poles and parked cars (Dec 25: Noodle's
+  // runtime collision — positions mirror town.js exactly)
+  const lampAt = [];
+  for (let x = 12; x < 254; x += 11) { lampAt.push([x, MAIN_Z - 6.7]); lampAt.push([x + 5.5, MAIN_Z + 6.7]); }
+  for (let x = 20; x < 254; x += 13) {
+    lampAt.push([x, ELM_Z - 5.9]); lampAt.push([x + 6.5, ELM_Z + 5.9]);
+    lampAt.push([x + 3, MARKET_Z - 6.6]); lampAt.push([x + 9.5, MARKET_Z + 6.6]);
+  }
+  for (const [lx, lz] of [[67, 38.5], [81, 38.5], [67, 49.5], [81, 49.5], [74, 37.8],
+    [212, 73.4], [232, 73.4], [212, 88.6], [232, 88.6], [222, 73.2]]) lampAt.push([lx, lz]);
+  for (const [lx, lz] of lampAt) {
+    boxes.push({ name: 'street lamp', x0: lx - 0.11, x1: lx + 0.11, y0: 0, y1: 3.4, z0: lz - 0.11, z1: lz + 0.11 });
+  }
+  for (const z of [MAIN_Z - 6.9, MARKET_Z + 6.9]) {
+    for (let x = 17; x < 254; x += 13) {
+      boxes.push({ name: 'power pole', x0: x - 0.16, x1: x + 0.16, y0: 0, y1: 6.4, z0: z - 0.16, z1: z + 0.16 });
+    }
+  }
+  const cars = [
+    [18, 26.9, 0], [31, 33.1, Math.PI], [52, 26.9, 0], [68, 33.1, Math.PI], [92, 26.9, 0], [108, 33.1, Math.PI],
+    [35.6, 44, Math.PI / 2], [146, 26.9, 0], [174, 33.1, Math.PI], [198, 26.9, 0], [224, 33.1, Math.PI], [244, 26.9, 0],
+    [44, ELM_Z - 2.6, 0], [96, ELM_Z + 2.6, Math.PI], [170, ELM_Z - 2.6, 0],
+    [64, MARKET_Z + 3.1, Math.PI], [140, MARKET_Z - 3.1, 0], [196, MARKET_Z + 3.1, Math.PI],
+  ];
+  for (const [cx, cz, ry] of cars) {
+    const alongX = Math.abs(Math.sin(ry)) < 0.5;
+    const hw = alongX ? 2.1 : 0.95; const hd = alongX ? 0.95 : 2.1;
+    boxes.push({ name: 'parked car', x0: cx - hw, x1: cx + hw, y0: 0, y1: 1.55, z0: cz - hd, z1: cz + hd });
   }
   return boxes;
 }

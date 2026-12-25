@@ -1,7 +1,7 @@
 // Procedural surfaces for the things he makes and finds: brushed and hammered brass,
 // rusted iron, chipped paint, veined leaves, speckled stone, paper labels with his
 // handwriting. All drawn once on canvases and shared.
-import { THREE, canvasTexture } from './kit.js?v=20261225e';
+import { THREE, canvasTexture } from './kit.js?v=20261225f';
 
 const cache = new Map();
 const memo = (key, make) => {

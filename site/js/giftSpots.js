@@ -7,10 +7,10 @@ export const GIFT_SPOTS = [
   { pos: [-11.0, 0.98, -4.35], place: 'on his library table' },
   { pos: [-4.85, 0.92, -6.35], place: 'on the nightstand' },
   { pos: [-6.5, 1.78, -7.6], place: 'on the bedroom windowsill' },
-  { pos: [-2.7, 0, -2.95], place: 'by the workbench' },
-  { pos: [-6.9, 0, -1.5], place: 'in the bedroom doorway' },
-  { pos: [5.4, 0, -1.9], place: 'in the garden' },
-  { pos: [16.9, 0.6, -2.45], place: 'on the park bench' },
+  { pos: [-4.35, 0.6, -4.9], place: 'on the scrap crate' },
+  { pos: [-8.15, 0, -1.35], place: 'by the bedroom door' },
+  { pos: [6.15, 0, -1.15], place: 'in the garden' },
+  { pos: [17.55, 0.6, -2.45], place: 'on the park bench' },
 ];
 export const giftPlace = (index) => GIFT_SPOTS[index % GIFT_SPOTS.length].place;
 
@@ -45,3 +45,13 @@ export function giftLabelScreenFrac(distance, aspect) {
     height: h / (2 * distance * tanV),
   };
 }
+
+// gift objects are solid (Dec 25 runtime collision): a box per
+// display spot, sized for the 1.35x gift objects, so Noodle
+// walks around his gifts instead of through them
+export const giftBlockers = () => GIFT_SPOTS.map((spot) => ({
+  name: 'gift',
+  x0: spot.pos[0] - 0.34, x1: spot.pos[0] + 0.34,
+  y0: spot.pos[1], y1: spot.pos[1] + 0.85,
+  z0: spot.pos[2] - 0.34, z1: spot.pos[2] + 0.34,
+}));

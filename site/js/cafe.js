@@ -9,9 +9,9 @@
 // opening hours, with a gentle idle sway. They are built after
 // the Low-tier static merge (main.js) so they stay animated and
 // can step away when closed.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture } from './kit.js?v=20261225e';
-import { VENUES, VENUE_IDS, KEEPERS, KEEPER_IDS, keeperOpen, venueFrontZ, venueBackZ, VENUE_FLOOR_Y } from './townLifeData.js?v=20261225e';
-import { shopLocal, shopFacing } from './shopData.js?v=20261225e';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture } from './kit.js?v=20261225f';
+import { VENUES, VENUE_IDS, KEEPERS, KEEPER_IDS, keeperOpen, venueFrontZ, venueBackZ, VENUE_FLOOR_Y, SHOP_KEEPER_LOCAL } from './townLifeData.js?v=20261225f';
+import { shopLocal, shopFacing } from './shopData.js?v=20261225f';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 
@@ -163,9 +163,7 @@ export function buildCafeBakery(scene, anim) {
 // ---- keeper figures --------------------------------------------------------
 // Behind-counter spots for the three shops, in shop-local terms
 // (counter under the window at local z ~2.0, keeper behind it).
-const SHOP_KEEPER_LOCAL = {
-  hardware: [-1.3, 1.35], garden: [-0.4, 2.55], books: [-1.5, 1.35],
-};
+
 
 function keeperFigure(keeper) {
   const g = new THREE.Group();
@@ -250,3 +248,4 @@ export function buildKeepers(scene, anim) {
     },
   };
 }
+

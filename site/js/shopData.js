@@ -112,7 +112,7 @@ export function apronAlpha(x, z) {
 export const SHOP_LOCAL_SPOTS = {
   window: { at: [-1.5, 4.1], look: [0, -1] },
   door: { at: [1.7, 4.0], look: [0, -1] },
-  browse: { at: [0.1, 0.35], look: [0, -1] },
+  browse: { at: [0.1, 0.52], look: [0, -1] },
   counter: { at: [-0.9, 1.05], look: [0, 1] },
 };
 export function shopSpotPos(id, kind) {
