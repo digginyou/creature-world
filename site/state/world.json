@@ -1,64 +1,64 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-25T00:00:15.882Z",
- "lastDecisionAt": "2026-12-25T00:00:15.882Z",
- "ticks": 485,
+ "updatedAt": "2026-12-25T00:45:33.764Z",
+ "lastDecisionAt": "2026-12-25T00:45:33.764Z",
+ "ticks": 486,
  "name": "Noodle",
- "energy": 49,
+ "energy": 46,
  "needs": {
-  "hunger": 0,
-  "happiness": 75,
-  "curiosity": 92
+  "hunger": 6,
+  "happiness": 85,
+  "curiosity": 100
  },
  "personality": {
   "traits": {
-   "bravery": 38.16,
+   "bravery": 38.31,
    "tidiness": 67.49,
    "pride": 58.88,
    "sentimentality": 73.8,
    "mischief": 46,
-   "sociability": 62.15
+   "sociability": 62.21
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 39.2,
+    "strength": 39.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.3,
+    "strength": 38.2,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -35.2,
+    "strength": -35.1,
     "kind": "weather"
    },
    {
     "thing": "the library",
-    "strength": 32.5,
+    "strength": 32.4,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 31.2,
+    "strength": 31.1,
     "kind": "food"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -29.8,
+    "strength": -29.7,
     "kind": "home"
    },
    {
-    "thing": "parting with treasures",
-    "strength": -7,
-    "kind": "activity"
+    "thing": "Winterpeg Main Street",
+    "strength": 7.1,
+    "kind": "place"
    },
    {
-    "thing": "Winterpeg Main Street",
-    "strength": 2.3,
-    "kind": "place"
+    "thing": "parting with treasures",
+    "strength": -6.9,
+    "kind": "activity"
    }
   ],
   "quirks": [
@@ -77,33 +77,33 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -12.6,
-  "feels": -18.5,
+  "temp": -12.7,
+  "feels": -18.6,
   "wind": 16,
-  "gust": 29.5,
-  "visibility": 17400,
+  "gust": 29.2,
+  "visibility": 17200,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 1,
   "aqi": 32,
-  "cloud": 25,
+  "cloud": 27,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -13°C (feels -18°C), wind 16 km/h",
+  "summary": "clear, -13°C (feels -19°C), wind 16 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-25T00:40:35.378Z",
+  "fetchedAt": "2026-12-25T00:45:34.501Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "working on kitchen wall",
-  "thought": "I have devised an infallible system for hanging drywall that relies entirely on wishful thinking, stubborn gravity, and three rolls of electrical tape.",
-  "say": "This stud is legally obligated to support my kitchen, whether it agrees or not.",
-  "mood": "determined",
+  "location": "town",
+  "activity": "inspecting plaza string lights",
+  "thought": "My arms are so long I can adjust my bootlaces without bending down, but the minus thirteen wind treats my round porcelain skull like an unglazed soup bowl waiting for broth.",
+  "say": "My stitched ears hear the bells just fine, even if they cannot wiggle back.",
+  "mood": "inquisitive",
   "source": "gemini"
  },
- "nextCuriosity": "Drywall anchor load limits",
+ "nextCuriosity": "acoustic resonance of bronze bells",
  "books": [
   {
    "id": "book-2",
@@ -1765,14 +1765,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-11T22:37:16.433Z",
-   "clock": "2026-12-11 17:37",
-   "location": "park",
-   "text": "I just read that an ice sheet must be over 50,000 square kilometres. This means my kitchen floor tile cannot legally apply for glacier status, despite having a very cold puddle on it.",
-   "weather": "cloudy, 3°C (feels -2°C), wind 15 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-11T23:07:18.416Z",
    "clock": "2026-12-11 18:07",
@@ -5010,6 +5002,14 @@
    "text": "I have devised an infallible system for hanging drywall that relies entirely on wishful thinking, stubborn gravity, and three rolls of electrical tape.",
    "weather": "clear, -13°C (feels -19°C), wind 18 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-25T00:45:33.764Z",
+   "clock": "2026-12-24 19:45",
+   "location": "town",
+   "text": "My arms are so long I can adjust my bootlaces without bending down, but the minus thirteen wind treats my round porcelain skull like an unglazed soup bowl waiting for broth.",
+   "weather": "clear, -13°C (feels -19°C), wind 16 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -5837,9 +5837,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Porcelain heads do not collect lint, thankfully.",
-  "That chair looks terribly comfortable for a stack of wood.",
-  "I am consulting the cellulose.",
   "Too many beta bonds.",
   "My pockets are full of lint.",
   "Please do not fold my fingers.",
@@ -5850,7 +5847,10 @@
   "That nail asked for it.",
   "Stop looking at my spirit level like that.",
   "I measure thrice so I can fail twice as accurately.",
-  "That wall had it coming."
+  "That wall had it coming.",
+  "Careful, my head clinks if tapped.",
+  "These arms are purely for reach.",
+  "No stuffing lost today."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
