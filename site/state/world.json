@@ -1,63 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-25T15:10:18.532Z",
- "lastDecisionAt": "2026-12-25T15:10:18.532Z",
- "ticks": 504,
+ "updatedAt": "2026-12-25T16:00:17.269Z",
+ "lastDecisionAt": "2026-12-25T16:00:17.269Z",
+ "ticks": 505,
  "name": "Noodle",
- "energy": 82,
+ "energy": 79,
  "needs": {
-  "hunger": 78,
-  "happiness": 95,
-  "curiosity": 88
+  "hunger": 84,
+  "happiness": 100,
+  "curiosity": 98
  },
  "personality": {
   "traits": {
-   "bravery": 38.52,
+   "bravery": 38.67,
    "tidiness": 67.8,
    "pride": 59.71,
    "sentimentality": 73.94,
    "mischief": 46,
-   "sociability": 62.15
+   "sociability": 62.24
   },
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 39.7,
+    "strength": 39.6,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 36.4,
+    "strength": 36.3,
     "kind": "people"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -34.8,
+    "strength": -34.7,
     "kind": "home"
    },
    {
     "thing": "blizzards",
-    "strength": -33.3,
+    "strength": -33.2,
     "kind": "weather"
    },
    {
     "thing": "the library",
-    "strength": 32.6,
+    "strength": 32.5,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 29.3,
+    "strength": 29.2,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 5.3,
+    "strength": 7.1,
     "kind": "place"
    },
    {
+    "thing": "bakery windows",
+    "strength": 5.9,
+    "kind": "food"
+   },
+   {
     "thing": "parting with treasures",
-    "strength": -5.1,
+    "strength": -5,
     "kind": "activity"
    }
   ],
@@ -77,33 +82,43 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -13.4,
-  "feels": -18,
-  "wind": 7.2,
-  "gust": 15.8,
-  "visibility": 17300,
+  "temp": -12.9,
+  "feels": -17.7,
+  "wind": 8.5,
+  "gust": 16.2,
+  "visibility": 17600,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 3,
-  "aqi": 25,
-  "cloud": 86,
+  "aqi": 23,
+  "cloud": 100,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -13°C (feels -18°C), wind 7 km/h",
+  "summary": "cloudy, -13°C (feels -18°C), wind 9 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-25T15:45:16.041Z",
+  "fetchedAt": "2026-12-25T16:00:17.887Z",
   "stale": false
  },
  "now": {
-  "location": "park",
-  "activity": "walking the frosty trail",
-  "thought": "Documentary narration: The lone creature navigates the frozen tundra of Centennial Park, wearing a thick dark vest and pretending not to hear the wind.",
-  "say": "Observe the majestic yet thoroughly bewildered icicle clinging to yonder branch.",
-  "mood": "observant",
-  "source": "gemini"
+  "location": "town",
+  "activity": "buying hot buns",
+  "thought": "The street lights are blinking, and I have convinced myself the town is holding its breath to see if I will trip. It is a very dramatic, festive kind of silence. I am starving, and my stomach sounds like a grumpy accordion.",
+  "say": "Do you think the buns are warm enough to melt the frost off my ears?",
+  "mood": "cheerful",
+  "source": "gemini",
+  "cafe": {
+   "venue": "bakery",
+   "item": "muffin",
+   "name": "a bran muffin",
+   "price": 2
+  },
+  "keeper": {
+   "id": "petra",
+   "greeting": "Morning, Noodle. The buns just came out — mind, they’re warm."
+  }
  },
- "nextCuriosity": "Snow crystal symmetry",
+ "nextCuriosity": "thermal conductivity of pastries",
  "books": [
   {
    "id": "book-2",
@@ -1797,14 +1812,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T08:07:13.936Z",
-   "clock": "2026-12-12 03:07",
-   "location": "home",
-   "text": "zzz... five more winters...",
-   "weather": "cloudy, 2°C (feels -4°C), wind 21 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-12T08:37:13.231Z",
    "clock": "2026-12-12 03:37",
@@ -5042,6 +5049,14 @@
    "text": "Documentary narration: The lone creature navigates the frozen tundra of Centennial Park, wearing a thick dark vest and pretending not to hear the wind.",
    "weather": "clear, -16°C (feels -20°C), wind 6 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-25T16:00:17.269Z",
+   "clock": "2026-12-25 11:00",
+   "location": "town",
+   "text": "The street lights are blinking, and I have convinced myself the town is holding its breath to see if I will trip. It is a very dramatic, festive kind of silence. I am starving, and my stomach sounds like a grumpy accordion.",
+   "weather": "cloudy, -13°C (feels -18°C), wind 9 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5614,7 +5629,7 @@
   22
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 50,
+ "coins": 48,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -5864,6 +5879,15 @@
    "coins": 50,
    "shop": null,
    "at": "2026-12-24T18:45:17.979Z"
+  },
+  {
+   "kind": "cafe",
+   "item": "muffin",
+   "name": "a bran muffin",
+   "coins": 2,
+   "shop": "bakery",
+   "at": "2026-12-25T16:00:17.269Z",
+   "clock": "2026-12-25 11:00"
   }
  ],
  "parcel": null,
@@ -5874,15 +5898,53 @@
   "shelfCoinsCreditedAt": "2026-12-24T18:45:17.979Z",
   "shelfCoinsCredited": 50
  },
- "keepers": null,
+ "keepers": {
+  "mabel": {
+   "visits": 0,
+   "purchases": 0,
+   "jobs": 0,
+   "familiarity": 0,
+   "lastAt": null,
+   "lastItem": null
+  },
+  "petra": {
+   "visits": 1,
+   "purchases": 1,
+   "jobs": 0,
+   "familiarity": 6,
+   "lastAt": "2026-12-25T16:00:17.269Z",
+   "lastItem": "a bran muffin"
+  },
+  "walter": {
+   "visits": 0,
+   "purchases": 0,
+   "jobs": 0,
+   "familiarity": 0,
+   "lastAt": null,
+   "lastItem": null
+  },
+  "june": {
+   "visits": 0,
+   "purchases": 0,
+   "jobs": 0,
+   "familiarity": 0,
+   "lastAt": null,
+   "lastItem": null
+  },
+  "ellis": {
+   "visits": 0,
+   "purchases": 0,
+   "jobs": 0,
+   "familiarity": 0,
+   "lastAt": null,
+   "lastItem": null
+  }
+ },
  "jobs": null,
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My fingers are currently performing acrobatics in tiny sawdust clouds.",
-  "I have measured this twice and it remains aggressively stubborn.",
-  "Do not disturb my knot.",
   "The string has spoken.",
   "Gravity is just a suggestion.",
   "Do not look too closely at my elbow joints.",
@@ -5893,7 +5955,10 @@
   "Everything needs more brass hinges.",
   "I am conducting important atmospheric research from this snowbank.",
   "My legs are very long and entirely unbothered by sub-zero physics.",
-  "That pigeon looks like it owes me back rent."
+  "That pigeon looks like it owes me back rent.",
+  "I am strictly a handle-only zone.",
+  "My porcelain does not appreciate sudden vibrations.",
+  "Careful, I am currently storing a very heavy idea."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
