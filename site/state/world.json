@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-25T05:35:48.823Z",
- "lastDecisionAt": "2026-12-25T05:35:48.823Z",
- "ticks": 492,
+ "updatedAt": "2026-12-25T06:25:15.875Z",
+ "lastDecisionAt": "2026-12-25T06:25:15.875Z",
+ "ticks": 493,
  "name": "Noodle",
- "energy": 64,
+ "energy": 73,
  "needs": {
-  "hunger": 30,
+  "hunger": 32,
   "happiness": 100,
-  "curiosity": 96
+  "curiosity": 95
  },
  "personality": {
   "traits": {
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 40.9,
+    "strength": 40.8,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.6,
+    "strength": 37.5,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -34.5,
+    "strength": -34.4,
     "kind": "weather"
    },
    {
     "thing": "the library",
-    "strength": 32.8,
+    "strength": 32.7,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 30.5,
+    "strength": 30.4,
     "kind": "food"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -30.5,
+    "strength": -30.4,
     "kind": "home"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 6.5,
+    "strength": 6.4,
     "kind": "place"
    },
    {
     "thing": "parting with treasures",
-    "strength": -6.3,
+    "strength": -6.2,
     "kind": "activity"
    }
   ],
@@ -77,28 +77,28 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -14.7,
+  "temp": -14.6,
   "feels": -19.9,
-  "wind": 10.5,
-  "gust": 22.3,
-  "visibility": 16200,
+  "wind": 11.2,
+  "gust": 25.9,
+  "visibility": 16600,
   "snowDepth": 0.0319,
   "snowfall": 0,
-  "code": 0,
+  "code": 1,
   "aqi": 32,
-  "cloud": 6,
+  "cloud": 26,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
   "summary": "clear, -15°C (feels -20°C), wind 11 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-25T06:00:18.406Z",
+  "fetchedAt": "2026-12-25T06:25:16.655Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... the gears are made of cheese...",
+  "thought": "zzz... no, YOU are a small potato...",
   "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
@@ -1781,14 +1781,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T02:07:18.064Z",
-   "clock": "2026-12-11 21:07",
-   "location": "workbench",
-   "text": "I assumed my three treasures were tiny construction workers reporting for duty, but they are terribly uncommunicative and lack hard hats.",
-   "weather": "cloudy, 3°C (feels -2°C), wind 16 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-12T02:37:13.652Z",
    "clock": "2026-12-11 21:37",
@@ -5025,6 +5017,14 @@
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
    "weather": "clear, -15°C (feels -20°C), wind 9 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-25T06:25:15.875Z",
+   "clock": "2026-12-25 01:25",
+   "location": "home",
+   "text": "zzz... no, YOU are a small potato...",
+   "weather": "clear, -15°C (feels -20°C), wind 11 km/h",
    "source": "instinct"
   }
  ],
