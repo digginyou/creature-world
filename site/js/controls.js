@@ -5,13 +5,13 @@
 // while the right thumb drags to look. On desktop the mouse alone
 // suffices too: press and hold still a beat in Explore and the
 // visitor walks toward where they face, dragging to steer; a quick
-// click still pokes, a drag still just looks. Dec 24 (user): on
-// desktop the same joystick circle shows and dragging it LOOKS
-// (pan/tilt, proportional, springs back); the scroll wheel WALKS
-// forward/back in Explore. Still no zoom/overview: wheel walking
-// is eye-level feet, Follow ignores the wheel, pinch does nothing.
-import { look } from './firstPerson.js?v=20261224i';
-import { followLook, followLookRate } from './followCam.js?v=20261224i';
+// click still pokes, a drag still just looks. There is no zoom:
+// wheel and pinch do nothing, on purpose — the world is walked,
+// not orbited. (Dec 24 desktop joystick-look + wheel-walk tried
+// and reverted same day at the user's request; drag-look smoothing
+// and the wider FOV stayed.)
+import { look } from './firstPerson.js?v=20261224j';
+import { followLook } from './followCam.js?v=20261224j';
 
 // Physical key codes first (KeyW is the W position on any layout,
 // dead-key/IME-proof), e.key as fallback. Dec 23: arrows walked on
@@ -44,24 +44,14 @@ const moveOf = (id) => MOVE_CODES[id] ?? MOVE_KEYS[id];
 // the walk engages; movement before the threshold means the press
 // was a drag-look, and never engages
 export const HOLD_WALK_MS = 250;
-export const JOY_LOOK_YAW_RATE = 2.1; // rad/s at full deflection
-export const JOY_LOOK_PITCH_RATE = 1.45;
-export const WHEEL_DECAY = 3.2; // /s exponential decay of wheel walk
-export const wheelImpulse = (deltaY, deltaMode = 0) => {
-  const px = deltaMode === 1 ? deltaY * 33 : deltaMode === 2 ? deltaY * 400 : deltaY;
-  return Math.max(-1, Math.min(1, -px / 220)) * 0.95;
-};
 export const HOLD_WALK_MAX_MOVE = 12; // px, same stillness as a tap
 
 export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput, joystick = null, now = () => performance.now() }) {
   const pointers = new Map();
   const keys = new Set();
   let joyPointer = null;
-  let joyKind = null; // 'walk' (touch) | 'look' (desktop mouse)
   let joyVec = { x: 0, y: 0 };
-  let wheelVel = 0; // -1..1 forward walk from scroll wheel
   let pendingLook = { x: 0, y: 0 }; // smoothed drag-look remainder
-  let lookVel = { x: 0, y: 0 }; // smoothed joystick-look velocity
   let downInfo = null;
   // mouse hold-walk candidate: { id, t, engaged } — mouse only, so
   // touch keeps joystick + drag-look exactly as before
@@ -70,15 +60,8 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
   const setCursor = (c) => { canvas.style.cursor = c; };
   setCursor('grab');
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-  // scroll wheel walks in Explore (up = forward, down = back),
-  // velocity proportional to delta and decaying; Follow ignores
-  // it (no zoom, standing rule). Never scrolls the page.
-  canvas.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    if (getMode() !== 'explore') return;
-    wheelVel = Math.max(-1, Math.min(1, wheelVel + wheelImpulse(e.deltaY ?? 0, e.deltaMode ?? 0)));
-    onInput?.('move');
-  }, { passive: false });
+  // no zooming out, ever: swallow wheel and pinch gestures
+  canvas.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
 
   const joyCenter = () => {
     const r = joystick.base.getBoundingClientRect();
@@ -105,15 +88,12 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
     try { canvas.setPointerCapture(e.pointerId); } catch { /* already gone */ }
     // the left thumb walks: a touch starting on/near the joystick in
     // Explore mode drives it; every other drag looks
-    if (joystick && joyPointer === null
-      && ((e.pointerType === 'touch' && getMode() === 'explore')
-        || (e.pointerType === 'mouse' && e.button === 0))) {
+    if (joystick && getMode() === 'explore' && e.pointerType === 'touch' && joyPointer === null) {
       const c = joyCenter();
       if (Math.hypot(e.clientX - c.x, e.clientY - c.y) < c.radius * 1.9) {
         joyPointer = e.pointerId;
-        joyKind = e.pointerType === 'mouse' ? 'look' : 'walk';
         joyFromEvent(e);
-        onInput?.(joyKind === 'look' ? 'look' : 'move');
+        onInput?.('move');
         return;
       }
     }
@@ -147,8 +127,8 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
 
   function release(e) {
     if (e.pointerId === joyPointer) {
-      joyPointer = null; joyKind = null;
-      joyVec = { x: 0, y: 0 }; lookVel = { x: 0, y: 0 };
+      joyPointer = null;
+      joyVec = { x: 0, y: 0 };
       setKnob();
       return;
     }
@@ -186,7 +166,7 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
     const dir = id && moveOf(id);
     if (dir) for (const k of [...keys]) if (moveOf(k) === dir) keys.delete(k);
   });
-  addEventListener('blur', () => { keys.clear(); joyVec = { x: 0, y: 0 }; joyPointer = null; joyKind = null; holdWalk = null; wheelVel = 0; pendingLook = { x: 0, y: 0 }; lookVel = { x: 0, y: 0 }; setKnob(); });
+  addEventListener('blur', () => { keys.clear(); joyVec = { x: 0, y: 0 }; joyPointer = null; holdWalk = null; pendingLook = { x: 0, y: 0 }; setKnob(); });
 
   // is the mouse hold walking this frame? Engages once the press
   // has been held still past the threshold; after that, dragging
@@ -216,20 +196,18 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
       else if (moveOf(k) === 'right') strafe += 1;
       else if (moveOf(k) === 'left') strafe -= 1;
     }
-    if (joyKind === 'walk') { forward += -joyVec.y; strafe += joyVec.x; }
-    forward += wheelVel;
+    forward += -joyVec.y;
+    strafe += joyVec.x;
     const m = Math.hypot(forward, strafe);
     if (m > 1) { forward /= m; strafe /= m; }
-    const joyPush = joyKind === 'walk' ? Math.hypot(joyVec.x, joyVec.y) : 0;
+    const joyPush = Math.hypot(joyVec.x, joyVec.y);
     return { forward, strafe, fast: keys.has('shift') || joyPush > 0.92 };
   }
 
-  // per-frame: smoothed drag-look, desktop joystick-look, wheel decay.
+  // per-frame: smoothed drag-look only (kept from Dec 24).
   // Main calls this every frame in both modes before the camera.
   function update(dt) {
     if (!(dt > 0)) return;
-    wheelVel *= Math.exp(-WHEEL_DECAY * dt);
-    if (Math.abs(wheelVel) < 0.005) wheelVel = 0;
     // drag-look: apply most of the pending pixels, damped, so
     // turns glide instead of stepping (anti-clunk, Dec 24)
     const k = 1 - Math.exp(-20 * dt);
@@ -240,20 +218,6 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
     if (dx || dy) {
       if (getMode() === 'follow') followLook(follow, dx, dy);
       else look(visitor, dx, dy);
-    }
-    // desktop joystick-look: velocity damped toward deflection
-    const want = joyKind === 'look' ? joyVec : { x: 0, y: 0 };
-    const lk = 1 - Math.exp(-(joyKind === 'look' ? 12 : 24) * dt);
-    lookVel.x += (want.x - lookVel.x) * lk;
-    lookVel.y += (want.y - lookVel.y) * lk;
-    if (Math.abs(lookVel.x) > 0.001 || Math.abs(lookVel.y) > 0.001) {
-      onInput?.('look');
-      if (getMode() === 'follow') followLookRate(follow, lookVel.x, lookVel.y, dt);
-      else {
-        visitor.yaw -= lookVel.x * JOY_LOOK_YAW_RATE * dt;
-        visitor.pitch = Math.max(-1.35, Math.min(1.35,
-          visitor.pitch - lookVel.y * JOY_LOOK_PITCH_RATE * dt));
-      }
     }
   }
 

@@ -1,12 +1,12 @@
 // The things he makes of the place: books he has read, inventions, treasures, plants.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, canvasTexture } from './kit.js?v=20261224i';
-import { BOOK_COLORS } from './house.js?v=20261224i';
-import { pot } from './outdoors.js?v=20261224i';
-import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js?v=20261224i';
-import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, surfaceContactFromBoxes, pickSurfaceContact, pickFittingContact, creationPartBoxes, RENO_STAND, toolForReno } from './buildStages.js?v=20261224i';
-import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js?v=20261224i';
-import { buildGift } from './gifts.js?v=20261224i';
-import { GIFT_SPOTS } from './giftSpots.js?v=20261224i';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, canvasTexture } from './kit.js?v=20261224j';
+import { BOOK_COLORS } from './house.js?v=20261224j';
+import { pot } from './outdoors.js?v=20261224j';
+import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js?v=20261224j';
+import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, surfaceContactFromBoxes, pickSurfaceContact, pickFittingContact, creationPartBoxes, RENO_STAND, toolForReno } from './buildStages.js?v=20261224j';
+import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js?v=20261224j';
+import { buildGift } from './gifts.js?v=20261224j';
+import { GIFT_SPOTS } from './giftSpots.js?v=20261224j';
 
 
 // a small cream name card floating over each gift, readable at eye level

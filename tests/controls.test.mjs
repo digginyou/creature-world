@@ -105,48 +105,40 @@ test('the left-thumb joystick walks; other touches look; pinch does nothing', ()
   assert.equal(visitor.yaw, yawBefore, 'pinch does not zoom or turn');
 });
 
-test('scroll wheel walks forward/back in Explore, decays, Follow ignores (Dec 24)', async () => {
-  const { canvas, visitor, controls, pump } = rig('explore');
-  const { stepVisitor } = await import('../site/js/firstPerson.js');
-  let prevented = false;
-  canvas.emit('wheel', { deltaY: -240, deltaMode: 0, preventDefault: () => { prevented = true; } });
-  assert.ok(prevented, 'no page scroll');
-  assert.ok(controls.input().forward > 0.8, `wheel up walks forward: ${controls.input().forward}`);
-  const z0 = visitor.z;
-  for (let i = 0; i < 90; i += 1) { controls.update(1/60); stepVisitor(visitor, controls.input(), 1/60, [], 0); }
-  assert.ok(z0 - visitor.z > 0.5, `wheel displaced forward ${(z0-visitor.z).toFixed(2)} m`);
-  assert.ok(Math.abs(controls.input().forward) < 0.05, 'wheel velocity decayed');
-  canvas.emit('wheel', { deltaY: 240, deltaMode: 0, preventDefault() {} });
-  assert.ok(controls.input().forward < -0.8, 'wheel down walks back');
-  pump(2);
-  const fr = rig('follow');
-  fr.canvas.emit('wheel', { deltaY: -240, deltaMode: 0, preventDefault() {} });
-  assert.equal(fr.controls.input().forward, 0, 'Follow wheel ignored, no zoom');
+test('wheel is swallowed: no walk, no zoom (reverted Dec 24)', () => {
+  for (const mode of ['explore', 'follow']) {
+    const { canvas, visitor, controls, pump } = rig(mode);
+    let prevented = false;
+    canvas.emit('wheel', { deltaY: -240, deltaMode: 0, preventDefault: () => { prevented = true; } });
+    pump();
+    assert.ok(prevented, 'wheel default prevented, page never scrolls');
+    assert.equal(controls.input().forward, 0, `${mode}: wheel does not walk`);
+    assert.equal(visitor.yaw, 0);
+  }
 });
 
-test('desktop joystick circle looks (Explore + Follow), springs back, no walk/poke (Dec 24)', () => {
-  const { canvas, visitor, controls, taps, pump } = rig('explore');
-  // centre (76,658); drag knob right/up with mouse
+test('desktop mouse on joystick circle does not look/walk; touch joystick still walks (reverted Dec 24)', () => {
+  const { canvas, visitor, controls, pump } = rig('explore');
+  // mouse press/drag where the circle sits: old behaviour — drag-look
+  // only via canvas drag, no proportional circle-look, no walk
   canvas.emit('pointerdown', pointer(1, 76, 658));
   canvas.emit('pointermove', pointer(1, 120, 620));
   pump(0.5);
-  assert.ok(visitor.yaw < -0.3, `circle right looks right: ${visitor.yaw.toFixed(2)}`);
-  assert.ok(visitor.pitch > 0.1, 'circle up looks up');
   assert.equal(controls.input().forward, 0, 'desktop circle does not walk');
   canvas.emit('pointerup', pointer(1, 120, 620));
   const yaw = visitor.yaw; pump(1);
-  assert.ok(Math.abs(visitor.yaw - yaw) < 0.05, 'release springs back, look stops');
-  assert.equal(taps.length, 0, 'circle drag is not a poke');
-  const fr = rig('follow');
-  fr.canvas.emit('pointerdown', pointer(1, 76, 658));
-  fr.canvas.emit('pointermove', pointer(1, 40, 658));
-  fr.pump(0.5);
-  assert.ok(fr.follow.userAz > 0.2, `follow circle looks around him: ${fr.follow.userAz.toFixed(2)}`);
-  assert.equal(fr.visitor.yaw, 0);
-  fr.canvas.emit('pointerup', pointer(1, 40, 658));
+  assert.ok(Math.abs(visitor.yaw - yaw) < 0.01, 'no continuous circle-look after release');
+  // touch joystick unchanged: left thumb walks
+  const tr = rig('explore');
+  const touch = (id, x, y) => ({ pointerId: id, clientX: x, clientY: y, button: 0, pointerType: 'touch', preventDefault() {} });
+  tr.canvas.emit('pointerdown', touch(2, 76, 658));
+  tr.canvas.emit('pointermove', touch(2, 76, 610));
+  assert.ok(tr.controls.input().forward > 0.5, `touch joystick walks forward: ${tr.controls.input().forward}`);
+  tr.canvas.emit('pointerup', touch(2, 76, 610));
+  assert.equal(tr.controls.input().forward, 0, 'touch release stops walk');
 });
 
-test('FOV 75 and desktop hint/CSS wiring (Dec 24)', async () => {
+test('FOV 75 kept, old desktop hint/CSS wiring restored (Dec 24 revert)', async () => {
   const { CAMERA_FOV } = await import('../site/js/firstPerson.js');
   assert.equal(CAMERA_FOV, 75);
   const fs = await import('node:fs');
@@ -155,8 +147,10 @@ test('FOV 75 and desktop hint/CSS wiring (Dec 24)', async () => {
   const ui = fs.readFileSync(new URL('../site/js/ui.js', import.meta.url), 'utf8');
   assert.match(main, /PerspectiveCamera\(CAMERA_FOV/);
   assert.match(main, /controls\.update\(dt\)/);
-  assert.match(css, /pointer: fine[\s\S]*#joystick \{ display: block/);
-  assert.match(ui, /scroll wheel or hold mouse to walk, drag or joystick circle to look/);
+  assert.doesNotMatch(css, /pointer: fine/, 'desktop joystick circle hidden again');
+  assert.match(css, /pointer: coarse[\s\S]*body\.exploring #joystick \{ display: block/, 'mobile joystick unchanged');
+  assert.match(ui, /Explore: hold mouse to walk, drag to look/);
+  assert.doesNotMatch(ui, /scroll wheel|joystick circle/);
   assert.match(ui, /left thumb walks, right thumb looks/, 'mobile hint unchanged');
 });
 
