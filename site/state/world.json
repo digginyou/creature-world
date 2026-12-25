@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-25T02:21:08.476Z",
- "lastDecisionAt": "2026-12-25T02:21:08.476Z",
- "ticks": 488,
+ "updatedAt": "2026-12-25T03:10:33.544Z",
+ "lastDecisionAt": "2026-12-25T03:10:33.544Z",
+ "ticks": 489,
  "name": "Noodle",
- "energy": 40,
+ "energy": 37,
  "needs": {
-  "hunger": 18,
-  "happiness": 88,
-  "curiosity": 100
+  "hunger": 24,
+  "happiness": 98,
+  "curiosity": 99
  },
  "personality": {
   "traits": {
-   "bravery": 38.37,
-   "tidiness": 67.49,
-   "pride": 58.94,
+   "bravery": 38.46,
+   "tidiness": 67.56,
+   "pride": 59.25,
    "sentimentality": 73.87,
    "mischief": 46,
    "sociability": 62.18
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 38.9,
+    "strength": 41.2,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38,
+    "strength": 37.9,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -34.9,
+    "strength": -34.8,
     "kind": "weather"
    },
    {
     "thing": "the library",
-    "strength": 33.2,
+    "strength": 33.1,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 30.9,
+    "strength": 30.8,
     "kind": "food"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -29.5,
+    "strength": -30.8,
     "kind": "home"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 6.9,
+    "strength": 6.8,
     "kind": "place"
    },
    {
     "thing": "parting with treasures",
-    "strength": -6.7,
+    "strength": -6.6,
     "kind": "activity"
    }
   ],
@@ -92,18 +92,18 @@
   "alerts": [],
   "summary": "clear, -13°C (feels -19°C), wind 17 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-25T03:05:17.652Z",
+  "fetchedAt": "2026-12-25T03:10:34.638Z",
   "stale": false
  },
  "now": {
-  "location": "park",
-  "activity": "narrating my freezing morning",
-  "thought": "Scene one: the porcelain protagonist stands frozen in minus thirteen air, narrated by an invisible falcon who is deeply concerned about my lack of down feathers.",
-  "say": "Observe the specimen adjusting its muffler with extreme scientific detachment.",
-  "mood": "cheerful",
+  "location": "workbench",
+  "activity": "finishing wooden candle holder",
+  "thought": "I misread the instructions on the wood glue bottle as 'apply in thin, loving lines' instead of 'beaded'. Now I am stuck to the candle holder. If I remain perfectly still, perhaps I can convince the world I am merely a statue.",
+  "say": "I seem to have become a permanent extension of this workbench.",
+  "mood": "focused",
   "source": "gemini"
  },
- "nextCuriosity": "Frost weathering mechanics",
+ "nextCuriosity": "Is wood glue a sentient substance?",
  "books": [
   {
    "id": "book-2",
@@ -1184,7 +1184,7 @@
   {
    "id": "invention-453",
    "at": "2026-12-23T21:36:00.751Z",
-   "progress": 92,
+   "progress": 100,
    "parts": [
     {
      "shape": "cylinder",
@@ -1781,14 +1781,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T00:07:18.431Z",
-   "clock": "2026-12-11 19:07",
-   "location": "workbench",
-   "text": "I shall construct a miniature formal complaints department out of brass tubing so the agitated weather has somewhere appropriate to file its grievances.",
-   "weather": "cloudy, 3°C (feels -2°C), wind 20 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-12T00:37:14.699Z",
    "clock": "2026-12-11 19:37",
@@ -5026,6 +5018,14 @@
    "text": "Scene one: the porcelain protagonist stands frozen in minus thirteen air, narrated by an invisible falcon who is deeply concerned about my lack of down feathers.",
    "weather": "clear, -13°C (feels -19°C), wind 19 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-25T03:10:33.544Z",
+   "clock": "2026-12-24 22:10",
+   "location": "workbench",
+   "text": "I misread the instructions on the wood glue bottle as 'apply in thin, loving lines' instead of 'beaded'. Now I am stuck to the candle holder. If I remain perfectly still, perhaps I can convince the world I am merely a statue.",
+   "weather": "clear, -13°C (feels -19°C), wind 17 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a porcelain-headed builder deeply devoted to timber grain and true right angles. I have grown into a determined architect of indoor warmth, endlessly comforted by handmade projects and the arrival of visitor mail, while remaining deeply suspicious of blizzards and reno dust. Everything around me holds a personal story, and I am learning to tame unruly materials with steady nails and quiet geometry.",
@@ -5033,12 +5033,12 @@
  "reflectedAt": "2026-12-24T04:05:38.036Z",
  "reno": {
   "stage": 3,
-  "progress": 27,
+  "progress": 30,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Nailed two rebellious studs into place and bribed the header with a biscuit."
+  "note": "Sandwiched the header with structural glue and more nails; the doorway looks like a real entrance now, rather than a gap in my sanity."
  },
- "wood": 36.5,
+ "wood": 35,
  "forest": {
   "slots": {
    "0": {
@@ -5126,7 +5126,7 @@
    "name": "pinwheel",
    "why": "I need to measure the wind's sheer insolence with proper meteorological instrumentation.",
    "builds": "pinwheel",
-   "progress": 52,
+   "progress": 55,
    "startedAt": "2026-12-20T18:25:19.417Z",
    "needs": {
     "paint": 1,
@@ -5862,9 +5862,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Wood glue solves ninety percent of existential dread.",
-  "That nail asked for it.",
-  "Stop looking at my spirit level like that.",
   "I measure thrice so I can fail twice as accurately.",
   "That wall had it coming.",
   "Careful, my head clinks if tapped.",
@@ -5875,7 +5872,10 @@
   "I prefer my kitchenware silent.",
   "My knee joints sound like dry kindling at dawn.",
   "The frost has officially filed a squatters' rights claim.",
-  "Even my shadow is shivering behind a birch tree."
+  "Even my shadow is shivering behind a birch tree.",
+  "Careful, I am currently high-tensile strength.",
+  "Do you have a chisel? My fingers are quite attached to the oak.",
+  "I am not a statue, though I admit I hold this pose with flair."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
