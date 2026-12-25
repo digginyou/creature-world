@@ -6,6 +6,7 @@ import { think } from './gemini.mjs';
 import { localTime } from './weather.mjs';
 import { personalityLine, cleanPersonality, evolvePersonality, dominantTrait } from './state.mjs';
 import { parseMoneyGift, creditCoinGift, migrateShelfCoins, coinGiftLine } from './coinGifts.mjs';
+import { inferGiftKind } from '../site/js/giftKinds.js';
 
 export const MAIL_PREFIX = 'For Noodle:';
 // The live guest-book worker still files under the old name until it is
@@ -14,39 +15,11 @@ export const MAIL_PREFIXES = [MAIL_PREFIX, 'For Button:'];
 const ISSUES_URL = 'https://api.github.com/repos/digginyou/creature-world/issues?state=open&per_page=30&sort=created&direction=asc';
 const MAX_PER_WAKE = 3;
 
-const KINDS = [
-  [/\b(teddy|bear|plush|stuffed animal|bunny|rabbit|doll)\b/, 'teddy'],
-  [/\b(book|novel|story|comic)\b/, 'book'],
-  [/\b(flower|bouquet|rose|tulip|daisy|sunflower)\b/, 'flower'],
-  [/\b(mug|cup|teapot|kettle)\b/, 'mug'],
-  [/\b(ball|marble|yo-?yo)\b/, 'ball'],
-  [/\b(car|truck|train|bus|boat|plane|rocket)\b/, 'car'],
-  [/\b(hat|cap|toque|beanie|crown)\b/, 'hat'],
-  [/\b(scarf|mittens?|gloves?|socks?|sweater)\b/, 'scarf'],
-  [/\b(cookie|cake|cupcake|muffin|candy|chocolate|snack|pie|donut|biscuit)\b/, 'treat'],
-  [/\b(rock|stone|pebble|gem|crystal)\b/, 'stone'],
-  [/\b(blocks?|lego|puzzle)\b/, 'blocks'],
-  [/\b(kite)\b/, 'kite'],
-  [/\b(umbrella)\b/, 'umbrella'],
-  [/\b(plant|seedling|sprout|cactus)\b/, 'plant'],
-  [/\b(lamp|lantern|candle|light)\b/, 'lamp'],
-  [/\b(picture|photo|painting|drawing|portrait)\b/, 'photo'],
-  [/\b(letter|card|note|postcard)\b/, 'letter'],
-  [/\b(key)\b/, 'key'],
-  [/\b(bell|chime)\b/, 'bell'],
-  [/\b(radio|record player|gramophone|speaker)\b/, 'radio'],
-  [/\b(drum|guitar|trumpet|flute|piano|violin|music box)\b/, 'instrument'],
-  [/\b(blanket|quilt|pillow)\b/, 'blanket'],
-  [/\b(crane|origami)\b/, 'crane'],
-  [/\b(ottoman|footstool|foot stool)\b/, 'ottoman'],
-  [/\b(question)\b/, 'scroll'],
-  [/\b(bird|duck|penguin|owl|cat|dog|frog|fish|whale|dinosaur|dragon)\b/, 'critter'],
-];
-
+// one shared inference table (site/js/giftKinds.js): the mailbox files
+// the same kind the shelf renders, so a gift is the real object from
+// the moment it arrives. Unrecognisable names file as 'parcel'.
 export function giftKind(text) {
-  const t = String(text ?? '').toLowerCase();
-  for (const [pattern, kind] of KINDS) if (pattern.test(t)) return kind;
-  return 'gift';
+  return inferGiftKind(text);
 }
 
 const COLOR_WORDS = {

@@ -6,6 +6,7 @@
 // the least-recently-used usable gift goes first, so everything on
 // the shelf gets its turn. Sentimentality raises the odds a little.
 import { cleanPersonality } from './state.mjs';
+import { giftRenderKind } from '../site/js/giftKinds.js';
 
 export const GIFT_USE_COOLDOWN_TICKS = 18; // ~1.5 hours between gift moments
 export const GIFT_USE_BASE_CHANCE = 0.3;
@@ -39,10 +40,46 @@ export const GIFT_USES = {
   stone: { activity: 'polishing a gifted stone', pose: 'examine', line: (g) => [`Polished ${g.name} until it looked back at me. ${g.from} picks good rocks.`, 'Shiny. Approved.'] },
   key: { activity: 'admiring a gifted key', pose: 'examine', line: (g) => [`${g.name} opens nothing I own, which makes it perfect. ${g.from} sent a mystery with teeth.`, 'Key to somewhere. Someday.'] },
   scroll: { activity: 'pondering a gifted question', pose: 'think', line: (g) => [`Still thinking about ${g.name}. ${g.from} asks the good ones.`, 'Question status: simmering.'] },
+  coins: { activity: 'counting gifted coins', pose: 'examine', line: (g) => [`Counted ${g.name} twice. Same total. ${g.from} funds the empire.`, 'Coins counted. Empire funded.'] },
+  top: { activity: 'spinning a gifted top', pose: 'examine', line: (g) => [`${g.name} spun for a full minute. ${g.from} sent a tiny planet with manners.`, 'Spin. Wobble. Bow.'] },
+  fireflies: { activity: 'watching gifted fireflies', pose: 'look', line: (g) => [`${g.name} are blinking in turns. ${g.from} bottled the good part of summer.`, 'Blink. Blink. Hello.'] },
+  weathervane: { activity: 'checking a gifted weathervane', pose: 'look', line: (g) => [`${g.name} says the wind is coming from the cold direction. ${g.from} sent a rooster with opinions.`, 'Wind report: rooster.'] },
+  teapot: { activity: 'brewing in a gifted teapot', pose: 'think', line: (g) => [`Tea from ${g.name}. ${g.from} understands ceremony and also tea.`, 'Tea. Properly.'] },
+  candle: { activity: 'sitting by a gifted candle', pose: 'think', line: (g) => [`${g.name} makes the whole room behave. Thank you, ${g.from}.`, 'Candle lit. Room calm.'] },
+  clock: { activity: 'winding a gifted clock', pose: 'examine', line: (g) => [`Wound ${g.name}. It ticks like it means it. ${g.from} sent time, gift-wrapped.`, 'Tick. Tock. Mine.'] },
+  vase: { activity: 'arranging a gifted vase', pose: 'look', line: (g) => [`${g.name} holds the flowers like it practised. ${g.from} has taste.`, 'Vase doing vase things.'] },
+  basket: { activity: 'packing a gifted basket', pose: 'tinker', line: (g) => [`Packed ${g.name} for an expedition to the garden. ${g.from} enables picnics.`, 'Basket packed. Expedition!'] },
+  train: { activity: 'running a gifted train', pose: 'examine', line: (g) => [`${g.name} completed the rug circuit on schedule. ${g.from} runs a fine railway.`, 'All aboard the rug.'] },
+  boat: { activity: 'sailing a gifted boat', pose: 'examine', line: (g) => [`${g.name} crossed the bath without incident. ${g.from} sent the whole lake, pocket-sized.`, 'Sail ho. Bath edition.'] },
+  plane: { activity: 'flying a gifted plane', pose: 'examine', line: (g) => [`${g.name} did a loop over the sofa. ${g.from} cleared me for takeoff.`, 'Loop done. Landed soft.'] },
+  crown: { activity: 'wearing a gifted crown', pose: 'look', line: (g) => [`${g.name} is on. The kingdom is one cottage and the crown fits. Thank you, ${g.from}.`, 'Royalty, briefly.'] },
+  mittens: { activity: 'wearing gifted mittens', pose: 'look', line: (g) => [`${g.name} on, string and all. ${g.from} knows my track record with pairs.`, 'Mittens. Both. Present.'] },
+  sweater: { activity: 'wearing a gifted sweater', pose: 'look', line: (g) => [`${g.name} fits like a hug with sleeves. ${g.from} knits morale.`, 'Sweater on. Morale up.'] },
+  boots: { activity: 'trying gifted boots', pose: 'look', line: (g) => [`Stomped around in ${g.name}. The snow has been notified. Thank you, ${g.from}.`, 'Boots on. Snow warned.'] },
+  fruit: { activity: 'eating gifted fruit', pose: 'think', line: (g) => [`${g.name} did not last the hour. ${g.from} sends the good stuff.`, 'Fruit status: honoured.'] },
+  bread: { activity: 'slicing gifted bread', pose: 'tinker', line: (g) => [`Cut ${g.name} thick, as ${g.from} would want. Butter applied with feeling.`, 'Bread. Thick slice. Yes.'] },
+  honey: { activity: 'tasting gifted honey', pose: 'think', line: (g) => [`${g.name} on toast. ${g.from} and the bees have my gratitude.`, 'Honey. Bees did great.'] },
+  soup: { activity: 'eating gifted soup', pose: 'think', line: (g) => [`${g.name}, still warm in spirit. ${g.from} sends soup like a letter.`, 'Soup. Warm all through.'] },
+  puzzle: { activity: 'working a gifted puzzle', pose: 'tinker', line: (g) => [`${g.name} is three pieces from glory. ${g.from} believes in me.`, 'Puzzle nearly defeated.'] },
+  yoyo: { activity: 'practising with a gifted yo-yo', pose: 'examine', line: (g) => [`${g.name} came back up twice in a row. ${g.from} witnessed a miracle.`, 'Down. Up. Down. Up!'] },
+  marble: { activity: 'rolling gifted marbles', pose: 'examine', line: (g) => [`${g.name} have their own weather system on the floorboards. Thank you, ${g.from}.`, 'Marbles everywhere. Joy.'] },
+  pillow: { activity: 'napping on a gifted pillow', pose: 'think', line: (g) => [`Tested ${g.name} professionally. Five stars. ${g.from} sends rest.`, 'Pillow approved. Nap soon.'] },
+  snowglobe: { activity: 'shaking a gifted snow globe', pose: 'examine', line: (g) => [`Shook ${g.name}. Their weather is worse than mine. Comforting. Thank you, ${g.from}.`, 'Tiny blizzard. Mine wins.'] },
+  necklace: { activity: 'admiring a gifted necklace', pose: 'look', line: (g) => [`${g.name} catches the light exactly right. ${g.from} has an eye.`, 'Sparkly. Approved.'] },
+  camera: { activity: 'photographing with a gifted camera', pose: 'look', line: (g) => [`Took a portrait of the snow with ${g.name}. ${g.from} sent me eyes.`, 'Click. Snow, documented.'] },
+  backpack: { activity: 'packing a gifted backpack', pose: 'tinker', line: (g) => [`${g.name} is packed for an expedition to the park bench. ${g.from} enables adventures.`, 'Packed. Adventure pending.'] },
+  tool: { activity: 'using a gifted tool', pose: 'tinker', line: (g) => [`${g.name} fixed the thing that was not broken. ${g.from} arms the workshop.`, 'Tool used. Workshop proud.'] },
+  chair: { activity: 'sitting in a gifted chair', pose: 'think', line: (g) => [`Sat in ${g.name} like I own the place, which I do. Thank you, ${g.from}.`, 'Chair sat in. Correctly.'] },
+  jar: { activity: 'admiring a gifted jar', pose: 'examine', line: (g) => [`${g.name} is full of exactly what it should be. ${g.from} jars well.`, 'Jar inspected. Full. Good.'] },
+  soap: { activity: 'admiring gifted soap', pose: 'examine', line: (g) => [`${g.name} smells like a garden that pays rent. Thank you, ${g.from}.`, 'Soap. Fancy. Bubbles soon.'] },
+  ribbon: { activity: 'admiring a gifted ribbon', pose: 'look', line: (g) => [`${g.name} improves everything it touches. ${g.from} decorates well.`, 'Ribbon placed. Better.'] },
+  packet: { activity: 'keeping a gifted packet safe', pose: 'look', line: (g) => [`${g.name} from ${g.from} is kept safe and unopened, in the drawer of important things.`, 'Kept safe. Drawer of honour.'] },
+  parcel: { activity: 'admiring a wrapped parcel', pose: 'look', line: (g) => [`${g.name} from ${g.from} still has its place of honour. Everything here remembers somebody.`, 'Kept. Obviously kept.'] },
   gift: { activity: 'admiring a gift', pose: 'look', line: (g) => [`${g.name} from ${g.from} still has its place of honour. Everything here remembers somebody.`, 'Kept. Obviously kept.'] },
 };
 
-export const usableGifts = (state) => (state.gifts ?? []).filter((g) => g && GIFT_USES[g.kind]);
+// usable by RENDER kind, so a radio filed as generic 'gift' still gets used
+export const usableGifts = (state) => (state.gifts ?? []).filter((g) => g && GIFT_USES[giftRenderKind(g)]);
 
 // Least-recently-used first (never-used before used), so the whole
 // shelf rotates instead of one favourite hogging the journal.
@@ -66,11 +103,11 @@ export function giftUseMoment(state, { rand = Math.random } = {}) {
   const sentimentality = cleanPersonality(state.personality).traits.sentimentality ?? 50;
   const chance = GIFT_USE_BASE_CHANCE + Math.max(0, sentimentality - 50) / 200;
   if (rand() >= chance) return null;
-  const use = GIFT_USES[gift.kind];
+  const use = GIFT_USES[giftRenderKind(gift)];
   const [thought, say] = use.line(gift);
   return {
     location: 'home', activity: use.activity, thought, say,
-    mood: 'content', giftUse: { id: gift.id, kind: gift.kind },
+    mood: 'content', giftUse: { id: gift.id, kind: giftRenderKind(gift) },
   };
 }
 

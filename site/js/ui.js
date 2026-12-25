@@ -1,10 +1,11 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261225b';
-import { GOODS, SHOPS } from './shopData.js?v=20261225b';
-import { placeBubbleBox } from './bubblePlace.js?v=20261225b';
-import { bubbleSeconds } from './bubbleTime.js?v=20261225b';
-import { meterRows } from './needsMeter.js?v=20261225b';
-import { giftPlace } from './giftSpots.js?v=20261225b';
-import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261225b';
+import { RENO, RENO_STAGES } from './growth.js?v=20261225c';
+import { GOODS, SHOPS } from './shopData.js?v=20261225c';
+import { placeBubbleBox } from './bubblePlace.js?v=20261225c';
+import { bubbleSeconds } from './bubbleTime.js?v=20261225c';
+import { meterRows } from './needsMeter.js?v=20261225c';
+import { giftPlace } from './giftSpots.js?v=20261225c';
+import { giftKindLabel } from './giftKinds.js?v=20261225c';
+import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261225c';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -328,7 +329,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
         ...(world.gifts ?? []).slice(-12).map((gift, i) => entry(
           `${gift.name} — from ${gift.from}`,
           gift.note ?? '',
-          `${giftPlace(i)}${gift.uses ? ` · used ${gift.uses}x` : ' · not used yet'}`,
+          `${giftKindLabel(gift)} · ${giftPlace(i)}${gift.uses ? ` · used ${gift.uses}x` : ' · not used yet'}`,
         )).reverse(),
         ...[...(world.guestbook ?? [])].reverse().map((g) => entry(
         g.item ? `${g.name} brought ${g.item}` : `${g.name} wrote`,

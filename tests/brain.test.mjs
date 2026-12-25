@@ -90,7 +90,7 @@ test('visitor mail is parsed, cleaned, and turned into the right gift', () => {
   assert.ok(!trimToFit('A very long sentence with no full stop keeps going and going and going and going', 40).endsWith('goin'));
   assert.equal(giftKind('a small teddy bear'), 'teddy');
   assert.equal(giftKind('a red mug'), 'mug');
-  assert.equal(giftKind('something mysterious'), 'gift');
+  assert.equal(giftKind('something mysterious'), 'parcel'); // Dec 25: only truly unknown names wrap
   assert.equal(giftColor('a red mug', 'Maya'), '#b03a2e');
   assert.equal(giftColor('a mug', 'Maya'), giftColor('a mug', 'Maya'));
 });
