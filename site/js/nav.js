@@ -1,5 +1,5 @@
 // Where he goes and how he walks there, indoors and out.
-import { shopSpotPos, shopSpotFace, shopDoor } from './shopData.js?v=20261224s';
+import { shopSpotPos, shopSpotFace, shopDoor } from './shopData.js?v=20261224v';
 
 // inside a shop: browse mid-room facing the back shelves, counter
 // facing the till. The node is the door, so routes walk him in

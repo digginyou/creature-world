@@ -5,12 +5,12 @@
 // window (christmasData.js); outside it this file never runs.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng, glowTexture, lowDetail } from './kit.js?v=20261224s';
+import { rng, glowTexture, lowDetail } from './kit.js?v=20261224v';
 import {
   CHRISTMAS_TREE, BULB_R, LIGHT_SPANS, TOWN_LIGHT_SPANS, YARD_TREES, BOW_LAMPS, WREATHS, CANDLE_WINDOWS,
   POND_LANTERNS, PARK_TREES, COTTAGE,
-} from './christmasData.js?v=20261224s';
-import { capsVisible } from './snowCover.js?v=20261224s';
+} from './christmasData.js?v=20261224v';
+import { capsVisible } from './snowCover.js?v=20261224v';
 
 const r = rng(1225);
 const pick = (list) => list[Math.floor(r() * list.length)];
@@ -259,7 +259,7 @@ export function buildChristmas(scene, anim) {
   glowMat.onBeforeCompile = (shader) => {
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <emissivemap_fragment>',
-      '#include <emissivemap_fragment>\n totalEmissiveRadiance *= vColor;',
+      '#include <emissivemap_fragment>\n totalEmissiveRadiance *= vColor.rgb;',
     );
   };
   const glowMesh = new THREE.Mesh(mergeAll(glow), glowMat);

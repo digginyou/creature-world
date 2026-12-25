@@ -6,7 +6,7 @@
 // rotation order 'YXZ' and rotation.y = yaw. Forward is
 // (-sin yaw, -cos yaw) in xz. Pitch positive looks up.
 
-import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224s';
+import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224v';
 
 export const EYE = 1.7;
 export const CAMERA_FOV = 62; // exact pre-controls FOV restored Dec 24
