@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-25T04:45:51.153Z",
- "lastDecisionAt": "2026-12-25T04:45:51.153Z",
- "ticks": 491,
+ "updatedAt": "2026-12-25T05:35:48.823Z",
+ "lastDecisionAt": "2026-12-25T05:35:48.823Z",
+ "ticks": 492,
  "name": "Noodle",
- "energy": 55,
+ "energy": 64,
  "needs": {
-  "hunger": 28,
+  "hunger": 30,
   "happiness": 100,
-  "curiosity": 97
+  "curiosity": 96
  },
  "personality": {
   "traits": {
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "making things by hand",
-    "strength": 41,
+    "strength": 40.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.7,
+    "strength": 37.6,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -34.6,
+    "strength": -34.5,
     "kind": "weather"
    },
    {
     "thing": "the library",
-    "strength": 32.9,
+    "strength": 32.8,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 30.6,
+    "strength": 30.5,
     "kind": "food"
    },
    {
     "thing": "reno dust on everything",
-    "strength": -30.6,
+    "strength": -30.5,
     "kind": "home"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 6.6,
+    "strength": 6.5,
     "kind": "place"
    },
    {
     "thing": "parting with treasures",
-    "strength": -6.4,
+    "strength": -6.3,
     "kind": "activity"
    }
   ],
@@ -84,15 +84,15 @@
   "visibility": 16800,
   "snowDepth": 0.0319,
   "snowfall": 0,
-  "code": 2,
+  "code": 0,
   "aqi": 32,
-  "cloud": 63,
+  "cloud": 0,
   "isDay": false,
-  "sky": "cloudy",
+  "sky": "clear",
   "alerts": [],
-  "summary": "cloudy, -15°C (feels -20°C), wind 9 km/h",
+  "summary": "clear, -15°C (feels -20°C), wind 9 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-25T05:30:16.092Z",
+  "fetchedAt": "2026-12-25T05:35:49.622Z",
   "stale": false
  },
  "now": {
@@ -1781,14 +1781,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T01:37:27.242Z",
-   "clock": "2026-12-11 20:37",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, 3°C (feels -2°C), wind 18 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-12T02:07:18.064Z",
    "clock": "2026-12-11 21:07",
@@ -5025,6 +5017,14 @@
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
    "weather": "clear, -13°C (feels -19°C), wind 16 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-25T05:35:48.823Z",
+   "clock": "2026-12-25 00:35",
+   "location": "home",
+   "text": "zzz... the gears are made of cheese...",
+   "weather": "clear, -15°C (feels -20°C), wind 9 km/h",
    "source": "instinct"
   }
  ],
