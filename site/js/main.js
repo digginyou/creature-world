@@ -6,34 +6,42 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261224l';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261224l';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224l';
-import { makeRenovation } from './renovation.js?v=20261224l';
-import { makeGrove } from './grove.js?v=20261224l';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224l';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224l';
-import { lookoutGround } from './townLayout.js?v=20261224l';
-import { shopFloorY } from './shopData.js?v=20261224l';
-import { buildShops } from './shops.js?v=20261224l';
-import { buildTown } from './town.js?v=20261224l';
-import { buildChristmas } from './christmas.js?v=20261224l';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224l';
-import { makeSky, winnipegNow } from './sky.js?v=20261224l';
-import { makeCreature } from './creature.js?v=20261224l';
-import { makeBelongings } from './belongings.js?v=20261224l';
-import { makeWalker, SPOTS } from './nav.js?v=20261224l';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224l';
-import { dangerOutside, INDOORS } from './rules.js?v=20261224l';
-import { makeUI } from './ui.js?v=20261224l';
-import { resolveTier, rememberTier } from './quality.js?v=20261224l';
-import { makeControls } from './controls.js?v=20261224l';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261224l';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224l';
-import { BUILDINGS } from './interiors.js?v=20261224l';
-import { groundHeight } from './terrain.js?v=20261224l';
+import { buildHouse } from './house.js?v=20261224m';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261224m';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261224m';
+import { makeRenovation } from './renovation.js?v=20261224m';
+import { makeGrove } from './grove.js?v=20261224m';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261224m';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261224m';
+import { lookoutGround } from './townLayout.js?v=20261224m';
+import { shopFloorY } from './shopData.js?v=20261224m';
+import { buildShops } from './shops.js?v=20261224m';
+import { buildTown } from './town.js?v=20261224m';
+import { buildChristmas } from './christmas.js?v=20261224m';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261224m';
+import { makeSky, winnipegNow } from './sky.js?v=20261224m';
+import { makeCreature } from './creature.js?v=20261224m';
+import { makeBelongings } from './belongings.js?v=20261224m';
+import { makeWalker, SPOTS } from './nav.js?v=20261224m';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261224m';
+import { dangerOutside, INDOORS } from './rules.js?v=20261224m';
+import { makeUI } from './ui.js?v=20261224m';
+import { resolveTier, rememberTier, useComposer, detailVerdict } from './quality.js?v=20261224m';
+import { makeControls } from './controls.js?v=20261224m';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261224m';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261224m';
+import { BUILDINGS } from './interiors.js?v=20261224m';
+import { groundHeight } from './terrain.js?v=20261224m';
 
 const canvas = document.getElementById('scene');
+canvas.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  const el = document.getElementById('renderNotice');
+  if (el) {
+    el.innerHTML = 'The 3D view lost its graphics context. <button onclick="location.reload()">Reload</button>';
+    el.hidden = false;
+  }
+});
 const params = new URLSearchParams(location.search);
 const tier = resolveTier(params.get('quality'));
 // how much of the world gets built at all: phones and the Low setting get less
@@ -105,15 +113,28 @@ const belongings = makeBelongings(scene);
 const renovation = makeRenovation(scene);
 const grove = makeGrove(scene);
 
-const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * pixelRatio, innerHeight * pixelRatio, { type: THREE.HalfFloatType, samples: 0 }));
-composer.setPixelRatio(pixelRatio);
-composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 0.95);
-const bloomSize = bloom.setSize.bind(bloom);
-bloom.setSize = (w, h) => bloomSize(Math.max(1, w >> 2), Math.max(1, h >> 2));
-bloom.enabled = tier !== 'low';
-composer.addPass(bloom);
-composer.addPass(new OutputPass());
+// Postprocessing is a luxury: Low tier (integrated/software GPUs) and
+// any composer construction failure fall back to the plain renderer,
+// which draws the same scene without the HalfFloat/bloom chain that
+// left a dark gradient on the user's desktop (Dec 24).
+let composer = null;
+let bloom = null;
+let plainRender = !useComposer(tier);
+try {
+  if (!plainRender) {
+    composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * pixelRatio, innerHeight * pixelRatio, { type: THREE.HalfFloatType, samples: 0 }));
+    composer.setPixelRatio(pixelRatio);
+    composer.addPass(new RenderPass(scene, camera));
+    bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 0.95);
+    const bloomSize = bloom.setSize.bind(bloom);
+    bloom.setSize = (w, h) => bloomSize(Math.max(1, w >> 2), Math.max(1, h >> 2));
+    composer.addPass(bloom);
+    composer.addPass(new OutputPass());
+  }
+} catch (err) {
+  console.warn('postprocessing unavailable, plain renderer', err);
+  composer = null; bloom = null; plainRender = true;
+}
 const grade = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, vignette: { value: 0.5 }, warmth: { value: 0.3 }, time: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
@@ -127,7 +148,7 @@ const grade = new ShaderPass({
       gl_FragColor = vec4(c, 1.0);
     }`,
 });
-composer.addPass(grade);
+if (composer) composer.addPass(grade);
 
 let world = null;
 let preview = null;
@@ -342,7 +363,7 @@ function resize() {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
-  composer.setSize(innerWidth, innerHeight);
+  composer?.setSize(innerWidth, innerHeight);
 }
 addEventListener('resize', resize);
 
@@ -369,27 +390,56 @@ function applyDetail() {
   pixelRatio = Math.max(0.5, BASE_RATIO * step.scale);
   renderer.setPixelRatio(pixelRatio);
   renderer.setSize(innerWidth, innerHeight);
-  composer.setPixelRatio(pixelRatio);
-  composer.setSize(innerWidth, innerHeight);
-  bloom.enabled = step.bloom;
+  composer?.setPixelRatio(pixelRatio);
+  composer?.setSize(innerWidth, innerHeight);
+  if (bloom) bloom.enabled = step.bloom;
+  // past the second step the whole composer goes, not just bloom
+  if (detail.step >= 2) plainRender = true;
   // shadows are the last thing to go, since losing them changes the look most
   renderer.shadowMap.enabled = step.shadows !== false;
+}
+let severeFrames = 0;
+function showRenderNotice(text) {
+  const el = document.getElementById('renderNotice');
+  if (!el || el.dataset.shown) return;
+  el.dataset.shown = '1';
+  el.innerHTML = text + ' <button id="renderLow">Use Low quality</button>';
+  el.hidden = false;
+  document.getElementById('renderLow').addEventListener('click', () => {
+    rememberTier('low');
+    const u = new URL(location.href);
+    u.searchParams.set('quality', 'low');
+    location.replace(u.toString());
+  });
 }
 function watchFrame(seconds) {
   // only the middle setting tunes itself; Max and Low stay where they were put
   if (tier !== 'optimal' || detail.checks >= 9) return;
-  // a hidden tab throttles to about one frame a second; that is not slow hardware
-  if (document.hidden || seconds > 0.5) return;
+  if (document.hidden) return;
+  // Dec 24: frames over 0.5s were ignored as 'hidden tab', so a GPU
+  // drawing one frame every few seconds never shed detail and the
+  // canvas sat dark. Severe frames step down at once; three of them
+  // drop postprocessing entirely and offer Low.
+  if (detailVerdict(seconds) === 'severe') {
+    severeFrames += 1;
+    if (detail.step < STEPS.length - 1) { detail.step += 1; applyDetail(); }
+    if (severeFrames >= 3) {
+      plainRender = true;
+      showRenderNotice('This device is struggling to draw the world.');
+    }
+    return;
+  }
   detail.samples.push(seconds);
   if (detail.samples.length < 45) return;
   const sorted = [...detail.samples].sort((a, b) => a - b);
   const median = sorted[Math.floor(sorted.length / 2)];
   detail.samples.length = 0;
   detail.checks += 1;
-  if (median > 0.034 && detail.step < STEPS.length - 1) {
+  const verdict = detailVerdict(median);
+  if (verdict === 'step-down' && detail.step < STEPS.length - 1) {
     detail.step += 1;
     applyDetail();
-  } else if (median < 0.026) {
+  } else if (verdict === 'settled') {
     detail.checks = 9;
   }
 }
@@ -530,7 +580,15 @@ function frame(now) {
   grade.uniforms.warmth.value = zone === 'garden' || zone === 'world' ? 0.08 : zone === 'park' || zone === 'shops' ? 0.55 : 0.4;
   grade.uniforms.vignette.value = zone === 'garden' || zone === 'world' ? 0.3 : 0.62;
   if (frameNo % 60 === 0) renderer.shadowMap.needsUpdate = true;
-  composer.render();
+  try {
+    if (plainRender || !composer) renderer.render(scene, camera);
+    else composer.render();
+  } catch (err) {
+    // a composer that throws mid-frame must not take the world with it
+    console.warn('composer failed, plain renderer from now on', err);
+    plainRender = true;
+    renderer.render(scene, camera);
+  }
   watchFrame(rawDt);
 
   creature.head.getWorldPosition(head);
@@ -649,7 +707,15 @@ window.__world = {
     renderer.info.autoReset = false;
     renderer.info.reset();
     const started = performance.now();
-    composer.render();
+    try {
+    if (plainRender || !composer) renderer.render(scene, camera);
+    else composer.render();
+  } catch (err) {
+    // a composer that throws mid-frame must not take the world with it
+    console.warn('composer failed, plain renderer from now on', err);
+    plainRender = true;
+    renderer.render(scene, camera);
+  }
     const spent = performance.now() - started;
     const whole = { ...renderer.info.render };
     renderer.info.autoReset = true;

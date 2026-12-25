@@ -6,7 +6,7 @@
 // rotation order 'YXZ' and rotation.y = yaw. Forward is
 // (-sin yaw, -cos yaw) in xz. Pitch positive looks up.
 
-import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224l';
+import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261224m';
 
 export const EYE = 1.7;
 // Dec 24 user: wider field of view, less clunky (was 62)

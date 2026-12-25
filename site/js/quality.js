@@ -28,11 +28,14 @@ export function guessTier() {
   const modest = /intel|hd graphics|uhd graphics|iris|mali-[t4]|adreno [345]|powervr|videocore/.test(gpu);
   const strong = /rtx|gtx|geforce|radeon rx|radeon pro|apple m\d|adreno [67]|mali-g[78]/.test(gpu) || /apple m\d/.test(gpu);
 
-  if (software) return 'low';
+  // Dec 24 dark-canvas report: integrated/software GPUs got the full
+  // composer + 38-light scene and drew a dark gradient. They start Low:
+  // plain renderer, no bloom/shadows, fewer pixels. Manual choice wins.
+  if (software || modest) return 'low';
   // a phone or tablet: keep every pixel it draws, but expect to shed some
   if (coarse || small) return 'optimal';
   if (strong && cores >= 8 && memory >= 8) return 'max';
-  if (modest || cores <= 4 || memory <= 4) return 'optimal';
+  if (cores <= 4 || memory <= 4) return 'optimal';
   return 'optimal';
 }
 
@@ -57,4 +60,20 @@ export function rememberTier(tier) {
   } catch {
     // private browsing, nothing to remember
   }
+}
+
+// The postprocessing chain (HalfFloat target + bloom + grade) is the
+// first thing weak GPUs choke on; Low never builds it.
+export function useComposer(tier) {
+  return tier !== 'low';
+}
+
+// One frame-time verdict for the auto-tuner. A frame over half a second
+// is not a hidden tab to ignore (the old rule) — on a struggling GPU it
+// is the whole problem, so it steps detail down immediately.
+export function detailVerdict(medianSeconds) {
+  if (medianSeconds > 0.5) return 'severe';
+  if (medianSeconds > 0.034) return 'step-down';
+  if (medianSeconds < 0.026) return 'settled';
+  return 'hold';
 }
