@@ -1,69 +1,74 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-25T19:15:20.144Z",
- "lastDecisionAt": "2026-12-25T19:15:20.144Z",
- "ticks": 509,
+ "updatedAt": "2026-12-25T20:00:32.941Z",
+ "lastDecisionAt": "2026-12-25T20:00:32.941Z",
+ "ticks": 510,
  "name": "Noodle",
- "energy": 67,
+ "energy": 64,
  "needs": {
-  "hunger": 12,
+  "hunger": 18,
   "happiness": 100,
-  "curiosity": 92
+  "curiosity": 88
  },
  "personality": {
   "traits": {
    "bravery": 38.73,
-   "tidiness": 67.98,
-   "pride": 59.89,
-   "sentimentality": 73.97,
+   "tidiness": 68.04,
+   "pride": 59.95,
+   "sentimentality": 74.06,
    "mischief": 46,
-   "sociability": 62.15
+   "sociability": 62.28
   },
   "likes": [
    {
-    "thing": "making things by hand",
-    "strength": 39.2,
-    "kind": "activity"
-   },
-   {
     "thing": "reno dust on everything",
-    "strength": -38.2,
+    "strength": -39.3,
     "kind": "home"
    },
    {
+    "thing": "making things by hand",
+    "strength": 39.1,
+    "kind": "activity"
+   },
+   {
     "thing": "gifts and letters from visitors",
-    "strength": 35.9,
+    "strength": 39,
     "kind": "people"
    },
    {
     "thing": "blizzards",
-    "strength": -32.8,
+    "strength": -32.7,
     "kind": "weather"
    },
    {
     "thing": "the library",
-    "strength": 32.1,
+    "strength": 32,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 30.9,
+    "strength": 30.8,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 6.7,
+    "strength": 6.6,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 5.5,
+    "strength": 5.4,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -4.6,
+    "strength": -4.5,
     "kind": "activity"
+   },
+   {
+    "thing": "spinning porcelain top from Ryf",
+    "strength": 3.9,
+    "kind": "thing"
    }
   ],
   "quirks": [
@@ -82,33 +87,33 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -8.3,
-  "feels": -12.5,
-  "wind": 4.8,
-  "gust": 7.6,
-  "visibility": 17200,
+  "temp": -7.8,
+  "feels": -12.1,
+  "wind": 6.6,
+  "gust": 9.4,
+  "visibility": 18400,
   "snowDepth": 0.0319,
   "snowfall": 0,
-  "code": 1,
-  "aqi": 30,
-  "cloud": 24,
+  "code": 0,
+  "aqi": null,
+  "cloud": 11,
   "isDay": true,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -8°C (feels -12°C), wind 5 km/h",
+  "summary": "clear, -8°C (feels -12°C), wind 7 km/h",
   "seedSnowpack": 0.0289,
-  "fetchedAt": "2026-12-25T19:30:47.631Z",
+  "fetchedAt": "2026-12-25T20:00:34.471Z",
   "stale": false
  },
  "now": {
-  "location": "garden",
-  "activity": "working on pinwheel",
-  "thought": "I stand in the frosty garden, staring intently at the unfinished pinwheel. Does the wind push the blades, or do the blades simply agree to fall away from the breeze in an orderly fashion? I must ask a passing cabbage.",
-  "say": "Excuse me, vegetable, have you noticed which way the air is leaning?",
+  "location": "home",
+  "activity": "using gifted spinning top",
+  "thought": "Using Ryf's spinning porcelain top has turned my hallway table into a permanent deceleration laboratory. Every time I spin it, I spend ten minutes wondering if the universe is slowing down just to be polite.",
+  "say": "The top spins, therefore the floor is still participating.",
   "mood": "cheerful",
   "source": "gemini"
  },
- "nextCuriosity": "Bernoulli's principle",
+ "nextCuriosity": "angular momentum",
  "books": [
   {
    "id": "book-2",
@@ -1802,14 +1807,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T10:37:15.739Z",
-   "clock": "2026-12-12 05:37",
-   "location": "home",
-   "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -1°C (feels -7°C), wind 20 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-12T11:37:15.719Z",
    "clock": "2026-12-12 06:37",
@@ -5047,6 +5044,14 @@
    "text": "I stand in the frosty garden, staring intently at the unfinished pinwheel. Does the wind push the blades, or do the blades simply agree to fall away from the breeze in an orderly fashion? I must ask a passing cabbage.",
    "weather": "clear, -7°C (feels -12°C), wind 7 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-25T20:00:32.941Z",
+   "clock": "2026-12-25 15:00",
+   "location": "home",
+   "text": "Using Ryf's spinning porcelain top has turned my hallway table into a permanent deceleration laboratory. Every time I spin it, I spend ten minutes wondering if the universe is slowing down just to be polite.",
+   "weather": "clear, -8°C (feels -12°C), wind 7 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5054,12 +5059,12 @@
  "reflectedAt": "2026-12-25T04:00:18.447Z",
  "reno": {
   "stage": 3,
-  "progress": 43,
+  "progress": 45,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted a vertical stud with precise taps and secured it with three stubborn screws."
+  "note": "Trimmed the excess framing timber and swept the sawdust into a neat little heap of quiet disapproval."
  },
- "wood": 28.5,
+ "wood": 27.5,
  "forest": {
   "slots": {
    "0": {
@@ -5591,7 +5596,11 @@
    "color": "#7a4f2c",
    "from": "Ryf",
    "at": "2026-12-24T05:10:18.951Z",
-   "note": "Spins with dangerous enthusiasm; keep away from the biscuits."
+   "note": "Spins with dangerous enthusiasm; keep away from the biscuits.",
+   "lastUsedAt": "2026-12-25T20:00:32.941Z",
+   "lastUsedTick": 510,
+   "uses": 1,
+   "sentiment": 19
   }
  ],
  "processedMail": [
@@ -5935,9 +5944,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My porcelain does not appreciate sudden vibrations.",
-  "Careful, I am currently storing a very heavy idea.",
-  "Please do not measure my fingers with a ruler.",
   "My vest is entirely innocent of any wrongdoing.",
   "That is a remarkably loud snowflake.",
   "My tea just winked at me.",
@@ -5948,18 +5954,31 @@
   "Sawdust is just tree-confetti.",
   "My fingers are long enough to knit a sweater for a fence post.",
   "I wonder if my teapot dreams of being a waterfall.",
-  "That cloud looks remarkably like an unpaid invoice."
+  "That cloud looks remarkably like an unpaid invoice.",
+  "I am measuring the patience of porcelain.",
+  "Friction is just the ground's opinion.",
+  "Round things have no respect for corners."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
  "christmasSeenYear": 2026,
  "humour": {
-  "level": 1.2,
+  "level": 1.4,
   "styles": [
    "literal misunderstandings"
   ],
   "lastCallbackTick": null,
   "callbacks": 0,
   "runningJokes": []
+ },
+ "favouriteGift": {
+  "id": "gift-22",
+  "name": "spinning porcelain top",
+  "from": "Ryf",
+  "sentiment": 19
+ },
+ "giftUse": {
+  "lastTick": 510,
+  "lastGiftId": "gift-22"
  }
 }
