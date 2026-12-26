@@ -1,68 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-26T19:05:42.320Z",
- "lastDecisionAt": "2026-12-26T19:05:42.320Z",
- "ticks": 539,
+ "updatedAt": "2026-12-26T19:55:16.044Z",
+ "lastDecisionAt": "2026-12-26T19:55:16.044Z",
+ "ticks": 540,
  "name": "Noodle",
- "energy": 67,
+ "energy": 64,
  "needs": {
-  "hunger": 64,
-  "happiness": 58,
-  "curiosity": 62
+  "hunger": 70,
+  "happiness": 65,
+  "curiosity": 66
  },
  "personality": {
   "traits": {
-   "bravery": 38.91,
+   "bravery": 38.97,
    "tidiness": 68.82,
-   "pride": 61.57,
-   "sentimentality": 74.24,
+   "pride": 61.59,
+   "sentimentality": 74.3,
    "mischief": 46,
    "sociability": 62.54
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -50.8,
+    "strength": -50.7,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 42.2,
+    "strength": 42.1,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 41.1,
+    "strength": 41,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 33.1,
+    "strength": 33,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -29.8,
+    "strength": -29.7,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27.9,
+    "strength": 27.8,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 8.7,
+    "strength": 8.6,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 3.7,
+    "strength": 3.6,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 2.5,
+    "strength": 2.4,
     "kind": "food"
    }
   ],
@@ -99,18 +99,18 @@
   "alerts": [],
   "summary": "clear, -1°C (feels -6°C), wind 12 km/h",
   "seedSnowpack": 0.0274,
-  "fetchedAt": "2026-12-26T19:45:15.510Z",
+  "fetchedAt": "2026-12-26T19:55:16.658Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "crafting an ice-and-stone planter",
-  "thought": "I wonder if a cedar plank has memories of the rain that watered it, or if it simply forgets everything the moment it meets my sandpaper. I am shaping a sturdy wooden planter box while my porcelain nose smells wood shavings.",
-  "say": "Does this timber remember its forest, or is it just acting?",
-  "mood": "inspired",
+  "location": "garden",
+  "activity": "clearing winter snow gently",
+  "thought": "Since Ryf gave me that spinning porcelain top, my left shelf corner has developed an aristocratic posture. Even my dandelion weeds stand up straighter.",
+  "say": "My shelf has opinions now, and I respect them.",
+  "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "Cellulose structure",
+ "nextCuriosity": "Thermal conductivity of porcelain",
  "books": [
   {
    "id": "book-2",
@@ -2006,20 +2006,18 @@
    "kind": "leaf",
    "color": "#4a5d4e",
    "note": "Found clinging to a park bench with visible reluctance."
+  },
+  {
+   "id": "find-541",
+   "at": "2026-12-26T19:55:16.044Z",
+   "name": "frosty cobblestone",
+   "kind": "stone",
+   "color": "#94a3b8",
+   "note": "A heavy stone that refused to slide across the garden path."
   }
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T01:15:21.564Z",
-   "clock": "2026-12-13 20:15",
-   "location": "home",
-   "activity": "Reading his mail",
-   "thought": "Orion returned with a paper bird that looks capable of navigating strong drafts from the radiator without losing its dignity. I must remember to fold it a tiny paper hat for safety.",
-   "text": "Orion returned with a paper bird that looks capable of navigating strong drafts from the radiator without losing its dignity. I must remember to fold it a tiny paper hat for safety.",
-   "source": "mail",
-   "weather": "cloudy, -10°C (feels -15°C), wind 12 km/h"
-  },
   {
    "at": "2026-12-14T01:15:21.564Z",
    "clock": "2026-12-13 20:15",
@@ -5251,6 +5249,14 @@
    "text": "He realizes he has had quite enough of reno dust on everything, thank you.",
    "weather": "clear, -2°C (feels -6°C), wind 11 km/h",
    "source": "realization"
+  },
+  {
+   "at": "2026-12-26T19:55:16.044Z",
+   "clock": "2026-12-26 14:55",
+   "location": "garden",
+   "text": "Since Ryf gave me that spinning porcelain top, my left shelf corner has developed an aristocratic posture. Even my dandelion weeds stand up straighter.",
+   "weather": "clear, -1°C (feels -6°C), wind 12 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5263,7 +5269,7 @@
   "planDate": "2026-12-13",
   "note": "Fitted extra vertical studs along the kitchen framework."
  },
- "wood": 17,
+ "wood": 47,
  "forest": {
   "slots": {
    "0": {
@@ -5273,6 +5279,10 @@
    "4": {
     "felledAt": "2026-12-14T11:05:14.155Z",
     "plantedAt": "2026-12-14T11:05:14.155Z"
+   },
+   "5": {
+    "felledAt": "2026-12-26T19:55:16.044Z",
+    "plantedAt": "2026-12-26T19:55:16.044Z"
    },
    "7": {
     "felledAt": "2026-12-15T20:52:45.712Z",
@@ -5287,7 +5297,7 @@
     "plantedAt": "2026-12-18T11:15:16.014Z"
    }
   },
-  "felled": 5
+  "felled": 6
  },
  "projects": [
   {
@@ -5506,6 +5516,11 @@
    "at": "2026-12-26T00:00:19.521Z",
    "clock": "2026-12-25 19:00",
    "text": "Finished building: pinwheel"
+  },
+  {
+   "at": "2026-12-26T19:55:16.044Z",
+   "clock": "2026-12-26 14:55",
+   "text": "Felled a spruce for lumber and planted a seedling in its place (6 so far)"
   }
  ],
  "snowpack": 0.0319,
@@ -6248,7 +6263,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-26T19:05:42.320Z"
+  "at": "2026-12-26T19:55:16.044Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6281,9 +6296,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My turnips prefer cursive.",
-  "A seed without a label is merely guessing.",
-  "Who left this hammer in my pocket?",
   "My stitched ears heard that drawer creak.",
   "Porcelain does not sweat; it just reflects the room.",
   "My hammer has strong opinions on physics.",
@@ -6294,7 +6306,10 @@
   "Measure twice, weep once.",
   "My hands are long, but my patience is strictly finite.",
   "Show me a straight line and I will show you a polite suggestion.",
-  "Even the sawdust has an opinion today."
+  "Even the sawdust has an opinion today.",
+  "I measure twice and panic once.",
+  "The snow is simply very stubborn custard.",
+  "My hands are eighty percent pine resin today."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
