@@ -1,68 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-26T16:40:44.164Z",
- "lastDecisionAt": "2026-12-26T16:40:44.164Z",
- "ticks": 536,
+ "updatedAt": "2026-12-26T17:30:16.012Z",
+ "lastDecisionAt": "2026-12-26T17:30:16.012Z",
+ "ticks": 537,
  "name": "Noodle",
- "energy": 76,
+ "energy": 73,
  "needs": {
   "hunger": 100,
-  "happiness": 67,
-  "curiosity": 74
+  "happiness": 61,
+  "curiosity": 70
  },
  "personality": {
   "traits": {
    "bravery": 38.91,
-   "tidiness": 68.64,
-   "pride": 61.31,
+   "tidiness": 68.7,
+   "pride": 61.37,
    "sentimentality": 74.24,
    "mischief": 46,
-   "sociability": 62.57
+   "sociability": 62.54
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -48.1,
+    "strength": -49,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 42.5,
+    "strength": 42.4,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 41.4,
+    "strength": 41.3,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 33.4,
+    "strength": 33.3,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -30.1,
+    "strength": -30,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.2,
+    "strength": 28.1,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 9,
+    "strength": 8.9,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 4,
+    "strength": 3.9,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 2.8,
+    "strength": 2.7,
     "kind": "food"
    }
   ],
@@ -82,11 +82,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.6,
-  "feels": -9.4,
-  "wind": 11.3,
-  "gust": 26.3,
-  "visibility": 22500,
+  "temp": -4.1,
+  "feels": -8.8,
+  "wind": 11.1,
+  "gust": 25.6,
+  "visibility": 20700,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 0,
@@ -95,20 +95,20 @@
   "isDay": true,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -5°C (feels -9°C), wind 11 km/h",
-  "seedSnowpack": 0.0338,
-  "fetchedAt": "2026-12-26T17:15:35.496Z",
+  "summary": "clear, -4°C (feels -9°C), wind 11 km/h",
+  "seedSnowpack": 0.0274,
+  "fetchedAt": "2026-12-26T17:30:16.663Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "building pantry shelves",
-  "thought": "My long, thin dark arms are terribly clumsy for fine joinery, but my porcelain head nods sagely at every square corner, pretending it planned the slight wobble.",
-  "say": "My elbows are simply too long for this century.",
-  "mood": "content",
+  "location": "home",
+  "activity": "working on pantry framing",
+  "thought": "I wonder if a shadow has weight when nobody is looking. I am driving two more iron screws into the kitchen framework while pondering whether time leaves a receipt in the wall cavity.",
+  "say": "Does a nail care which way is north?",
+  "mood": "curious",
   "source": "gemini"
  },
- "nextCuriosity": "how trees decide where to put their knots",
+ "nextCuriosity": "whether shadows collect dust",
  "books": [
   {
    "id": "book-2",
@@ -1921,14 +1921,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-13T23:35:15.656Z",
-   "clock": "2026-12-13 18:35",
-   "location": "home",
-   "text": "We observe the crested white biped migrating from the bookshelf to the sofa. Conditions indoors remain arid, with a fifty percent probability of biscuit crumbs settling on the blueprints before nightfall.",
-   "weather": "clear, -10°C (feels -16°C), wind 14 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-14T00:20:13.847Z",
    "clock": "2026-12-13 19:20",
@@ -5166,6 +5158,14 @@
    "text": "My long, thin dark arms are terribly clumsy for fine joinery, but my porcelain head nods sagely at every square corner, pretending it planned the slight wobble.",
    "weather": "clear, -6°C (feels -11°C), wind 13 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-26T17:30:16.012Z",
+   "clock": "2026-12-26 12:30",
+   "location": "home",
+   "text": "I wonder if a shadow has weight when nobody is looking. I am driving two more iron screws into the kitchen framework while pondering whether time leaves a receipt in the wall cavity.",
+   "weather": "clear, -4°C (feels -9°C), wind 11 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5173,12 +5173,12 @@
  "reflectedAt": "2026-12-26T04:45:18.390Z",
  "reno": {
   "stage": 3,
-  "progress": 61,
+  "progress": 63,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted a sturdy header board above the kitchen doorway and drove three long iron screws into the fresh studs."
+  "note": "Drove two long iron screws into the fresh studs and checked the header squareness."
  },
- "wood": 19.5,
+ "wood": 18.5,
  "forest": {
   "slots": {
    "0": {
@@ -5284,7 +5284,7 @@
    "name": "Pantry Shelves",
    "why": "Because bottled jars deserve a wooden home.",
    "builds": "pantry-shelves",
-   "progress": 23,
+   "progress": 31,
    "startedAt": "2026-12-26T00:45:20.232Z",
    "needs": {
     "plank": 2,
@@ -5296,7 +5296,7 @@
     "screws": 1,
     "labels": 1
    },
-   "note": "Measured and cut the primary vertical side panels for the pantry framework."
+   "note": "Worked on the pantry framing and fitted additional support studs."
   }
  ],
  "structures": [
@@ -6163,7 +6163,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-26T16:40:44.164Z"
+  "at": "2026-12-26T17:30:16.012Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6196,9 +6196,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "The saw is glaring at me from the bench.",
-  "Shelf boards are notoriously slippery when argued with.",
-  "The saw has strong opinions on cedar.",
   "My screws are currently unionized.",
   "Dust is just wood trying to escape.",
   "That is entirely too many angles for a Tuesday.",
@@ -6209,7 +6206,10 @@
   "A seed without a label is merely guessing.",
   "Who left this hammer in my pocket?",
   "My stitched ears heard that drawer creak.",
-  "Porcelain does not sweat; it just reflects the room."
+  "Porcelain does not sweat; it just reflects the room.",
+  "My hammer has strong opinions on physics.",
+  "The wall stud agreed with my measurement.",
+  "Wood grain is just tiny confidential letters."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
