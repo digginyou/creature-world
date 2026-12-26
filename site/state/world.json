@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-26T03:55:16.577Z",
- "lastDecisionAt": "2026-12-26T03:55:16.577Z",
- "ticks": 520,
+ "updatedAt": "2026-12-26T04:45:18.390Z",
+ "lastDecisionAt": "2026-12-26T04:45:18.390Z",
+ "ticks": 521,
  "name": "Noodle",
- "energy": 34,
+ "energy": 43,
  "needs": {
-  "hunger": 78,
+  "hunger": 80,
   "happiness": 100,
-  "curiosity": 90
+  "curiosity": 89
  },
  "personality": {
   "traits": {
@@ -22,52 +22,52 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -44.2,
+    "strength": -44.1,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43,
+    "strength": 42.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.1,
+    "strength": 41,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 35,
+    "strength": 34.9,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -31.7,
+    "strength": -31.6,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 29.8,
+    "strength": 29.7,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6.8,
+    "strength": 6.7,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 5.6,
+    "strength": 5.5,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.4,
+    "strength": 4.3,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -3.5,
+    "strength": -3.4,
     "kind": "activity"
    }
   ],
@@ -87,31 +87,31 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -8.2,
-  "feels": -12.9,
-  "wind": 9.1,
-  "gust": 25.9,
-  "visibility": 18800,
+  "temp": -8.5,
+  "feels": -13.1,
+  "wind": 8.9,
+  "gust": 27,
+  "visibility": 18000,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 0,
   "aqi": 52,
-  "cloud": 14,
+  "cloud": 0,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
   "summary": "clear, -8°C (feels -13°C), wind 9 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-26T04:30:20.612Z",
+  "fetchedAt": "2026-12-26T04:45:19.251Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "working on wall",
-  "thought": "Using the spinning porcelain top from Ryf has made me strangely orderly; I now find myself rotating my screws before I drive them in. It is as if the kitchen wall requires a bit of choreographic flair to truly hold the roof up.",
-  "say": "A properly balanced wall is just a floor that decided to stand up.",
-  "mood": "content",
-  "source": "gemini"
+  "activity": "sleeping",
+  "thought": "zzz... do not poke the porcelain...",
+  "say": "mmnh... library is closed...",
+  "mood": "sleepy",
+  "source": "instinct"
  },
  "nextCuriosity": "Why do porcelain heads feel so much heavier when they are t…",
  "books": [
@@ -1926,14 +1926,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T17:37:13.786Z",
-   "clock": "2026-12-12 12:37",
-   "location": "park",
-   "text": "The subject specimens, possessing porcelain craniums and limbs resembling twigs, navigate the frozen tundra with the reckless velocity of misplaced cutlery.",
-   "weather": "clear, -5°C (feels -12°C), wind 23 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-12T18:07:13.826Z",
    "clock": "2026-12-12 13:07",
@@ -5171,11 +5163,19 @@
    "text": "spinning porcelain top again. Some gifts are objects. This one is becoming a small ritual. Thank you, Ryf.",
    "weather": "clear, -8°C (feels -13°C), wind 10 km/h",
    "source": "gift-reflection"
+  },
+  {
+   "at": "2026-12-26T04:45:18.390Z",
+   "clock": "2026-12-25 23:45",
+   "location": "home",
+   "text": "zzz... do not poke the porcelain...",
+   "weather": "clear, -8°C (feels -13°C), wind 9 km/h",
+   "source": "instinct"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
  "story": "I live in Winnipeg, spending my days studying frost heaving and thermal expansion at the grand library, wandering the nature parks, and trading surplus treasures at local shops. I have collected a peculiar assortment of frosty tokens and jagged ice-shards. At my workbench, I have completed a small wooden toolbox, a candle holder, a three-legged stool, a wooden shelf, and a wall-mounted hanging shelf, alongside building an outdoor signpost, birdhouse, trail lamppost, and a neighborhood feeding spot. Lately I have been reading deeply about cellulose, resin canals, and standing bells, while sorting out my coins and dodging the minus thirteen wind.",
- "reflectedAt": "2026-12-25T04:00:18.447Z",
+ "reflectedAt": "2026-12-26T04:45:18.390Z",
  "reno": {
   "stage": 3,
   "progress": 53,
