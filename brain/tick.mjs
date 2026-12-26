@@ -5,6 +5,8 @@ import { readFile, writeFile, rename } from 'node:fs/promises';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { fetchWeather, localTime, snowpackAfter } from './weather.mjs';
 import { processMail } from './mail.mjs';
+import { applyAgency } from './agency.mjs';
+import { syncOutbox } from './outbox.mjs';
 import { migrateShelfCoins } from './coinGifts.mjs';
 import { lookUp } from './library.mjs';
 import { think, redact } from './gemini.mjs';
@@ -221,8 +223,13 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     }
   }
 
-  const next = applyDecision({ state: remembered, decision, weather, time, allowed, reason, book, source, now });
+  let next = applyDecision({ state: remembered, decision, weather, time, allowed, reason, book, source, now });
   if (!asleep) next.mindProblem = problem;
+  // the café computer and the post office (only ever from his own choice, never from outside text)
+  if (!asleep && source === 'gemini') {
+    try { next = await applyAgency({ state: next, decision, now, key: env.GEMINI_API_KEY?.trim(), fetchImpl, log }); } catch (error) { log(`::warning::Town errand failed: ${redact(error.message, env.GEMINI_API_KEY?.trim())}`); }
+  }
+  try { next = (await syncOutbox(next, { fetchImpl, env, now, log })).state; } catch { /* next wake */ }
   await save(file, next);
   log(`${time.clock} ${next.now.location}: ${next.now.thought}`);
   return next;

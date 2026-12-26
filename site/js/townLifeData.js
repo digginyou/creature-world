@@ -14,7 +14,7 @@
 // the blockers below are the same boxes the visitor slides along
 // and the nav audit sweeps.
 
-import { shopLocal } from './shopData.js?v=20261225h';
+import { shopLocal } from './shopData.js?v=20261226a';
 
 export const VENUES = {
   cafe: {
@@ -64,6 +64,7 @@ export const VENUE_SPOTS = {
   cafeOrder: { pos: [46.0, VENUE_FLOOR_Y, 18.18], face: Math.PI, node: 'cafeIn', pose: 'examine' },
   cafeSit: { pos: [44.2, 0.62, 22.02], face: Math.PI, node: 'cafeIn', pose: 'sit', seated: true },
   cafeWindowSeat: { pos: [46.3, 0.62, 21.25], face: 0, node: 'cafeIn', pose: 'sit', seated: true },
+  cafeComputer: { pos: [41.9, VENUE_FLOOR_Y, 18.0], face: Math.PI / 2, node: 'cafeIn', pose: 'examine' }, // the public computer booth
   cafeSweep: { pos: [42.3, VENUE_FLOOR_Y, 19.6], face: 0.6, node: 'cafeIn', pose: 'tinker' },
   bakeryOrder: { pos: [57.8, VENUE_FLOOR_Y, 18.38], face: Math.PI, node: 'bakeryIn', pose: 'examine' },
   bakeryBrowse: { pos: [55.2, VENUE_FLOOR_Y, 18.6], face: Math.PI, node: 'bakeryIn', pose: 'browse' },
@@ -107,6 +108,8 @@ export function venueBlockers(id) {
     B(x0 + 0.25, x1 - 0.25, 0, 2.2, z0 + 0.12, z0 + 0.55),
     // tables (chairs are low and slide-under, like shop stools)
     ...v.tables.map(([tx, tz]) => B(tx - 0.55, tx + 0.55, 0, 0.78, tz - 0.45, tz + 0.45)),
+    // the computer booth's desk against the café's west wall
+    ...(id === 'cafe' ? [B(x0 + 0.1, x0 + 1.05, 0, 1.2, 17.2, 18.8)] : []),
   ];
   return boxes;
 }

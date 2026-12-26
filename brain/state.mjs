@@ -65,6 +65,7 @@ export function newWorld(now = new Date()) {
     // who he is becoming, what he remembers, what he is working toward, and what he has built
     self: null, story: '', reflectedAt: null, reno: null, wood: 0, forest: { slots: {}, felled: 0 }, projects: [], structures: [], milestones: [],
     snowpack: null, // metres of snow he remembers on the ground; null until the weather seeds it
+    web: { day: null, count: 0, notes: [] }, letters: { pending: [], sent: [], rejected: 0, nextId: 1, lastDay: null, todayCount: 0 }, // café computer notes; letters awaiting his maker's OK
     visitors: [], guestbook: [], gifts: [], processedMail: [], // his mailbox: who came, what they left, what he said back
     oddInventionsWipedAt: null, // set once the odd-invention era is wiped from his memory
     // the shops at the end of the trail: his purse, his supplies, what he traded, and the parcel he is carrying home

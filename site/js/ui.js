@@ -1,14 +1,14 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261225h';
-import { GOODS, SHOPS } from './shopData.js?v=20261225h';
-import { placeBubbleBox } from './bubblePlace.js?v=20261225h';
-import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261225h';
-import { bubbleSeconds } from './bubbleTime.js?v=20261225h';
-import { meterRows } from './needsMeter.js?v=20261225h';
-import { giftPlace } from './giftSpots.js?v=20261225h';
-import { giftKindLabel } from './giftKinds.js?v=20261225h';
-import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261225h';
-import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261225h';
-import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20261225h';
+import { RENO, RENO_STAGES } from './growth.js?v=20261226a';
+import { GOODS, SHOPS } from './shopData.js?v=20261226a';
+import { placeBubbleBox } from './bubblePlace.js?v=20261226a';
+import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261226a';
+import { bubbleSeconds } from './bubbleTime.js?v=20261226a';
+import { meterRows } from './needsMeter.js?v=20261226a';
+import { giftPlace } from './giftSpots.js?v=20261226a';
+import { giftKindLabel } from './giftKinds.js?v=20261226a';
+import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261226a';
+import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261226a';
+import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20261226a';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -159,7 +159,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
     if (hint && !dismissed) {
       $('controlsHintText').textContent = matchMedia('(pointer: coarse)').matches
         ? 'Follow Noodle: drag to look around him · Explore: left thumb walks, right thumb looks'
-        : 'Explore: hold mouse to walk, drag to look · WASD/arrows too, Shift hurries · Follow Noodle: drag looks around him';
+        : 'Explore: click the ground to walk there · scroll to step forward/back · hold to walk, drag to look · WASD/arrows too, Shift hurries';
       hint.hidden = false;
       const dismissHint = () => {
         hint.hidden = true;
@@ -345,13 +345,18 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
           ...built.map((s) => entry(s.name, s.why, `built · ${when(s.at)}`)),
         ].filter(Boolean);
       },
-      books: () => [...world.books].reverse().map((b) => entry(b.topic, [b.learned, b.joke].filter(Boolean).join(' — '), when(b.at), b.url)),
+      books: () => [
+        ...[...(world.web?.notes ?? [])].reverse().map((n) => entry(`Looked up online: ${n.q}`, n.answer, `café computer · ${n.sources?.length ? n.sources.join(', ') : n.via} · ${when(n.at)}`)),
+        ...[...world.books].reverse().map((b) => entry(b.topic, [b.learned, b.joke].filter(Boolean).join(' — '), when(b.at), b.url)),
+      ],
       made: () => [...world.inventions].reverse().map((i) => entry(i.name, i.inspiredBy?.length ? `${i.description} Made from: ${i.inspiredBy.join(', ')}.` : i.description, i.progress >= 100 ? `finished · in the ${i.zone}` : `${i.progress}% built`)),
       found: () => [
         ...[...world.finds].reverse().map((f) => entry(f.name, f.note, `treasure · ${when(f.at)}`)),
         ...[...world.plants].reverse().map((p) => entry(p.name, `${Math.round(p.growth)}% grown`, p.place === 'pot' ? 'windowsill' : 'garden bed')),
       ],
       guests: () => [
+        ...[...(world.letters?.sent ?? [])].reverse().map((l) => entry(`His letter: ${l.subject}`, l.body, `to ${l.to === 'noticeboard' ? 'the town noticeboard' : l.to} · sent ${when(l.sentAt)}`)),
+        ...(world.letters?.pending ?? []).map((l) => entry(`Waiting for his maker's OK: ${l.subject}`, l.body, `a letter to ${l.to}, not sent yet`)),
         ...(world.gifts ?? []).slice(-12).map((gift, i) => entry(
           `${gift.name} — from ${gift.from}`,
           gift.note ?? '',

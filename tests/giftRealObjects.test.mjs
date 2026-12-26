@@ -65,8 +65,15 @@ test('every kind has a builder, and no builder is just a box', () => {
 });
 
 test('existing gifts in state all resolve to real objects', () => {
-  const world = JSON.parse(readFileSync(new URL('../site/state/world.json', import.meta.url), 'utf8'));
-  const resolved = (world.gifts ?? []).map((g) => [g.name, giftRenderKind(g)]);
+  // a fixed shelf, not the live world.json: that file changes every few minutes and gifts
+  // rotate off it, which used to turn this test red for no reason of its own (Dec 26)
+  const world = { gifts: [
+    { name: 'a small teddy bear', kind: 'teddy' }, { name: 'a small brass key', kind: 'key' },
+    { name: 'a tiny paper crane', kind: 'gift' }, { name: 'Radio', kind: 'gift' },
+    { name: '50 coins', kind: 'coins' }, { name: 'Condom', kind: 'gift' },
+    { name: 'spinning porcelain top', kind: 'gift' }, { name: 'a simple question', kind: 'gift' },
+  ] };
+  const resolved = world.gifts.map((g) => [g.name, giftRenderKind(g)]);
   assert.ok(resolved.length >= 8);
   for (const [name, kind] of resolved) assert.notEqual(kind, 'gift', name);
   const byName = Object.fromEntries(resolved);

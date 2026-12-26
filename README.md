@@ -74,3 +74,24 @@ in `world.json` hold the stock and the felled spots, `site/js/grove.js` draws th
 ## Ideas for later
 
 - **Sell his inventions.** If he ever gets a social media account and a following, offer his inventions as buyable items, for example 3D printed. First step would be a "download for printing" export (his inventions are built from simple shapes). Not started on purpose.
+
+
+## The café computer and the post office (Dec 26)
+
+**Looking things up.** Mabel's Café has a public computer booth (west wall, "Wi-Fi password: BUN"). When he decides to
+use it his answer includes `"web": {"ask": "..."}`; the brain then runs one Google-search-grounded Gemini call
+(`brain/web.mjs`, Wikipedia if search is down) and keeps the answer as a note in `world.web.notes`, shown in the diary's
+Books tab. Three lookups a day, read-only, from the town only. The answer is scrubbed (no links, tags or invisible
+characters) and re-enters his prompt only inside `<web_result>` tags that the system prompt calls reference material.
+
+**Writing letters.** At the post office he can write one letter a day (`"letter": {to, subject, body}`). Nothing leaves
+until the repo owner comments **approve** on the issue the letter arrives as ("Letter from Noodle awaiting your OK");
+only a comment by the OWNER counts, closing the issue bins it. An approved letter is pinned on the town noticeboard
+(diary's Guests tab). `brain/outbox.mjs` is where real email would plug in later; it needs an email-service account,
+which has to be opened by a person.
+
+**Outside text is never an order.** Visitor notes, web results and letters are fenced (`brain/untrusted.mjs`) and the
+system prompt says so. Nothing he reads can spend, post or publish anything: those steps only exist behind your approval.
+
+**Tests that must not read live state.** `tests/giftRealObjects.test.mjs` used to read `site/state/world.json`, which
+changes every few minutes; it now uses a fixed shelf. A failing `npm test` blocks the push-triggered deploy.

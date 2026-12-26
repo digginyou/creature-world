@@ -7,9 +7,9 @@
 // all winter including under the Christmas lights.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng, lowDetail } from './kit.js?v=20261225h';
-import { MARKET_STALLS, MARKET_Z, POND, PARK } from './townLayout.js?v=20261225h';
-import { seasonForDate, arcView } from './phase3Data.js?v=20261225h';
+import { rng, lowDetail } from './kit.js?v=20261226a';
+import { MARKET_STALLS, MARKET_Z, POND, PARK } from './townLayout.js?v=20261226a';
+import { seasonForDate, arcView } from './phase3Data.js?v=20261226a';
 
 const r = rng(325);
 const pick = (list) => list[Math.floor(r() * list.length)];

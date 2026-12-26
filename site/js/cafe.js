@@ -9,9 +9,9 @@
 // opening hours, with a gentle idle sway. They are built after
 // the Low-tier static merge (main.js) so they stay animated and
 // can step away when closed.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture } from './kit.js?v=20261225h';
-import { VENUES, VENUE_IDS, KEEPERS, KEEPER_IDS, keeperOpen, venueFrontZ, venueBackZ, VENUE_FLOOR_Y, SHOP_KEEPER_LOCAL } from './townLifeData.js?v=20261225h';
-import { shopLocal, shopFacing } from './shopData.js?v=20261225h';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture } from './kit.js?v=20261226a';
+import { VENUES, VENUE_IDS, KEEPERS, KEEPER_IDS, keeperOpen, venueFrontZ, venueBackZ, VENUE_FLOOR_Y, SHOP_KEEPER_LOCAL } from './townLifeData.js?v=20261226a';
+import { shopLocal, shopFacing } from './shopData.js?v=20261226a';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 
@@ -28,6 +28,19 @@ function menuTexture(venue) {
       c.fillText(m.name.replace(/^an? /, ''), 52, y);
       c.textAlign = 'right'; c.fillText(`${m.price}c`, w - 52, y); c.textAlign = 'left';
     });
+  });
+}
+
+// the glowing screen of the café's public computer
+function screenTexture() {
+  return canvasTexture(256, 192, (c, w, h) => {
+    c.fillStyle = '#10261f'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#7dffb0'; c.textAlign = 'center';
+    c.font = 'bold 24px monospace'; c.fillText('MABEL’S WI-FI', w / 2, 52);
+    c.font = '17px monospace'; c.fillText('free for customers', w / 2, 84);
+    c.fillText('password: BUN', w / 2, 112);
+    c.fillRect(w / 2 - 70, 134, 140, 3);
+    c.font = '15px monospace'; c.fillText('type a question_', w / 2, 164);
   });
 }
 
@@ -139,6 +152,19 @@ function buildVenue(scene, anim, id) {
   broom.rotation.z = 0.16;
   cyl(broom, 0.02, 0.02, 1.35, MAT.wood, [0, 0.85, 0], undefined, 8);
   add(broom, new THREE.ConeGeometry(0.11, 0.34, 10), std(0xc9a86a, { rough: 1 }), [0, 0.17, 0], [Math.PI, 0, 0]);
+  // the public computer booth on the west wall: a desk, a chunky monitor facing the room, a keyboard
+  if (id === 'cafe') {
+    const dx = x0 + 0.6; const dz = 18.0;
+    rbox(g, 0.8, 0.06, 1.5, MAT.planks, [dx, 0.76, dz]);
+    for (const oz of [-0.65, 0.65]) rbox(g, 0.7, 0.72, 0.06, MAT.darkWood, [dx, 0.4, dz + oz]);
+    rbox(g, 0.42, 0.36, 0.46, own(std(0xd9d0bd, { rough: 0.6 })), [dx - 0.1, 0.97, dz]);          // monitor body
+    rbox(g, 0.2, 0.12, 0.3, own(std(0xd9d0bd, { rough: 0.6 })), [dx - 0.22, 0.82, dz]);            // its base
+    const screen = add(g, new THREE.PlaneGeometry(0.4, 0.3),
+      own(new THREE.MeshBasicMaterial({ map: screenTexture() })), [dx + 0.115, 0.99, dz], [0, Math.PI / 2, 0], false);
+    screen.castShadow = false;
+    rbox(g, 0.16, 0.025, 0.42, own(std(0xc7bfae, { rough: 0.7 })), [dx + 0.22, 0.8, dz]);          // keyboard
+    glow(g, 0.7, [dx + 0.3, 0.99, dz], 0x7dffb0, 0.22);
+  }
   // warm pendants over counter and tables (light budget culls)
   for (const [lx, lz] of [[ccx, caseZ + 0.4], [v.tables[0][0], v.tables[0][1]]]) {
     cyl(g, 0.012, 0.012, 0.55, MAT.iron, [lx, 2.32, lz], undefined, 6);

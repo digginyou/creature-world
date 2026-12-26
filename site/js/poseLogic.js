@@ -63,6 +63,7 @@ export function mainSpotFor(base, activity, shop, reno = null) {
     const a = (activity ?? '').toLowerCase();
     if (/sweeping the café|sweeping the cafe/.test(a)) return 'cafeSweep';
     if (/delivering.*bun|bakery delivery/.test(a)) return 'bakeryOrder';
+    if (/computer|online|internet|wi-?fi|web ?search|search(ing)? the web/.test(a)) return 'cafeComputer';
     if (/caf|coffee|tea|cocoa|mabel/.test(a)) return /window seat/.test(a) ? 'cafeWindowSeat' : /sit|sitting|table|soup|bun|toast/.test(a) ? 'cafeSit' : 'cafeOrder';
     if (/bak|bread|crumb|bun|pastry|muffin|petra/.test(a)) return /order|buy|loaf|roll/.test(a) ? 'bakeryOrder' : 'bakeryBrowse';
     if (/cinema|movie|film|picture|marquee/.test(a)) return 'cinemaFront';

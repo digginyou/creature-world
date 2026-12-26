@@ -3,6 +3,7 @@
 // "For Button:" prefix still counts until the worker is redeployed). Every wake-up he
 // reads the new ones, puts gifts in his world, remembers the visitor, and replies.
 import { think } from './gemini.mjs';
+import { fence, FENCE_RULE } from './untrusted.mjs';
 import { localTime } from './weather.mjs';
 import { personalityLine, cleanPersonality, evolvePersonality, dominantTrait } from './state.mjs';
 import { parseMoneyGift, creditCoinGift, migrateShelfCoins, coinGiftLine } from './coinGifts.mjs';
@@ -39,6 +40,7 @@ export function giftColor(text, seedText = '') {
 
 function cleanText(text) {
   return String(text ?? '')
+    .replace(/[<>]/g, ' ')
     .replace(/https?:\/\/\S+/gi, '')
     .replace(/[\u0000-\u001f\u007f]/g, ' ')
     .replace(/\s+/g, ' ')
@@ -129,12 +131,12 @@ const DECLINES = [
   'Something arrived in the mailbox wearing a trench coat of links. I do not accept trench coats. Declined, with respect.',
 ];
 
-const MAIL_SYSTEM = `You are Noodle, a small porcelain creature living alone in a tiny Winnipeg world. You are hilarious: dry, literal, innocent, specific, a little dramatic, always kind and all-ages. Visitors leave you notes and small gifts. You reply to every visitor warmly and funnily, thank them by name, and notice something specific about what they brought or wrote. Never ask for personal information, never include links, never repeat a joke you have used before.`;
+const MAIL_SYSTEM = `You are Noodle, a small porcelain creature living alone in a tiny Winnipeg world. You are hilarious: dry, literal, innocent, specific, a little dramatic, always kind and all-ages. Visitors leave you notes and small gifts. You reply to every visitor warmly and funnily, thank them by name, and notice something specific about what they brought or wrote. Never ask for personal information, never include links, never repeat a joke you have used before. ${FENCE_RULE}`;
 
 async function geminiReply({ key, fetchImpl, name, item, kind, message, returning, recentReplies, personality, coinLine = '' }) {
   const prompt = `${personalityLine(personality)}
 
-A visitor named ${name}${returning ? ' (who has visited before — welcome them back warmly)' : ''} left you ${item ? `a gift: "${item}"` : 'a note'}${message ? ` with this message: "${message}"` : ''}.
+A visitor named ${name}${returning ? ' (who has visited before — welcome them back warmly)' : ''} left you ${item ? `a gift: ${fence('visitor_note', item, 60)}` : 'a note'}${message ? ` with this message: ${fence('visitor_note', message, 280)}` : ''}.
 
 ${coinLine ? `The money went into your coin jar, not on a shelf: "${coinLine}" Mention the jar kindly. ` : ''}Recent replies you have already given (do not reuse their jokes): ${recentReplies.join(' | ') || 'none yet'}.
 
