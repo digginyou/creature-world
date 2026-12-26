@@ -1,68 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-26T19:55:16.044Z",
- "lastDecisionAt": "2026-12-26T19:55:16.044Z",
- "ticks": 540,
+ "updatedAt": "2026-12-26T20:45:16.286Z",
+ "lastDecisionAt": "2026-12-26T20:45:16.286Z",
+ "ticks": 541,
  "name": "Noodle",
- "energy": 64,
+ "energy": 61,
  "needs": {
-  "hunger": 70,
-  "happiness": 65,
-  "curiosity": 66
+  "hunger": 76,
+  "happiness": 63,
+  "curiosity": 79
  },
  "personality": {
   "traits": {
    "bravery": 38.97,
    "tidiness": 68.82,
-   "pride": 61.59,
+   "pride": 61.63,
    "sentimentality": 74.3,
    "mischief": 46,
-   "sociability": 62.54
+   "sociability": 62.51
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -50.7,
+    "strength": -50.6,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 42.1,
+    "strength": 42,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 41,
+    "strength": 40.9,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 33,
+    "strength": 33.9,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -29.7,
+    "strength": -29.6,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27.8,
+    "strength": 27.7,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 8.6,
+    "strength": 8.5,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 3.6,
+    "strength": 3.5,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 2.4,
+    "strength": 2.3,
     "kind": "food"
    }
   ],
@@ -84,33 +84,33 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -2.2,
-  "feels": -6.5,
-  "wind": 9.2,
-  "gust": 23.8,
-  "visibility": 25300,
+  "temp": -1.7,
+  "feels": -6.2,
+  "wind": 10.5,
+  "gust": 24.1,
+  "visibility": 27300,
   "snowDepth": 0.0319,
   "snowfall": 0,
-  "code": 1,
+  "code": 0,
   "aqi": 46,
-  "cloud": 23,
+  "cloud": 10,
   "isDay": true,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -2°C (feels -6°C), wind 9 km/h",
+  "summary": "clear, -2°C (feels -6°C), wind 11 km/h",
   "seedSnowpack": 0.0274,
-  "fetchedAt": "2026-12-26T20:30:35.272Z",
+  "fetchedAt": "2026-12-26T20:45:16.907Z",
   "stale": false
  },
  "now": {
-  "location": "garden",
-  "activity": "clearing winter snow gently",
-  "thought": "Since Ryf gave me that spinning porcelain top, my left shelf corner has developed an aristocratic posture. Even my dandelion weeds stand up straighter.",
-  "say": "My shelf has opinions now, and I respect them.",
-  "mood": "content",
+  "location": "library",
+  "activity": "reading about thermal conductivity",
+  "thought": "I opened the book to learn how things conduct heat, but the page insists that a substance called k is responsible for all warmth. I have inspected my table thoroughly and found no letter k anywhere on its surface.",
+  "say": "If k is warming the room, it is hiding under the rug.",
+  "mood": "curious",
   "source": "gemini"
  },
- "nextCuriosity": "Thermal conductivity of porcelain",
+ "nextCuriosity": "how heat travels through a wooden shelf",
  "books": [
   {
    "id": "book-2",
@@ -519,6 +519,14 @@
    "at": "2026-12-25T23:15:16.857Z",
    "learned": "The stretch of a spring is directly proportional to the force applied to it.",
    "joke": "This explains why my patience snaps exactly twice as fast when someone knocks three times."
+  },
+  {
+   "id": "book-542",
+   "topic": "List of thermal conductivities",
+   "url": "https://en.wikipedia.org/wiki/List_of_thermal_conductivities",
+   "at": "2026-12-26T20:45:16.286Z",
+   "learned": "Thermal conductivity indicates a substance's ability to conduct heat and varies with temperature.",
+   "joke": "I tried asking the floorboards how they conduct heat, but they only creaked back in low C-minor."
   }
  ],
  "inventions": [
@@ -2018,14 +2026,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T01:15:21.564Z",
-   "clock": "2026-12-13 20:15",
-   "location": "library",
-   "text": "I read that human industrialists keep entire planets in their pockets. This explains why my trousers always feel lumpy around the knees when I think about rockets.",
-   "weather": "cloudy, -10°C (feels -15°C), wind 12 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-14T01:20:17.867Z",
    "clock": "2026-12-13 20:20",
@@ -5257,6 +5257,14 @@
    "text": "Since Ryf gave me that spinning porcelain top, my left shelf corner has developed an aristocratic posture. Even my dandelion weeds stand up straighter.",
    "weather": "clear, -1°C (feels -6°C), wind 12 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-26T20:45:16.286Z",
+   "clock": "2026-12-26 15:45",
+   "location": "library",
+   "text": "I opened the book to learn how things conduct heat, but the page insists that a substance called k is responsible for all warmth. I have inspected my table thoroughly and found no letter k anywhere on its surface.",
+   "weather": "clear, -2°C (feels -6°C), wind 11 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -6263,7 +6271,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-26T19:55:16.044Z"
+  "at": "2026-12-26T20:45:16.286Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6296,9 +6304,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My stitched ears heard that drawer creak.",
-  "Porcelain does not sweat; it just reflects the room.",
-  "My hammer has strong opinions on physics.",
   "The wall stud agreed with my measurement.",
   "Wood grain is just tiny confidential letters.",
   "My long fingers do love a good nail.",
@@ -6309,7 +6314,10 @@
   "Even the sawdust has an opinion today.",
   "I measure twice and panic once.",
   "The snow is simply very stubborn custard.",
-  "My hands are eighty percent pine resin today."
+  "My hands are eighty percent pine resin today.",
+  "My hands are mostly made of shadows and optimism.",
+  "That is a very loud opinion for a lowercase letter.",
+  "I keep my spare thoughts in a jar under the stairs."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
