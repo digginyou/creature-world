@@ -1,73 +1,73 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-25T23:15:16.857Z",
- "lastDecisionAt": "2026-12-25T23:15:16.857Z",
- "ticks": 514,
+ "updatedAt": "2026-12-26T00:00:19.521Z",
+ "lastDecisionAt": "2026-12-26T00:00:19.521Z",
+ "ticks": 515,
  "name": "Noodle",
- "energy": 52,
+ "energy": 49,
  "needs": {
-  "hunger": 42,
-  "happiness": 92,
-  "curiosity": 100
+  "hunger": 48,
+  "happiness": 100,
+  "curiosity": 99
  },
  "personality": {
   "traits": {
-   "bravery": 38.73,
-   "tidiness": 68.04,
-   "pride": 60.11,
+   "bravery": 38.82,
+   "tidiness": 68.1,
+   "pride": 60.41,
    "sentimentality": 74.06,
    "mischief": 46,
    "sociability": 62.16
   },
   "likes": [
    {
-    "thing": "reno dust on everything",
-    "strength": -38.9,
-    "kind": "home"
-   },
-   {
     "thing": "making things by hand",
-    "strength": 38.7,
+    "strength": 41.1,
     "kind": "activity"
    },
    {
+    "thing": "reno dust on everything",
+    "strength": -40,
+    "kind": "home"
+   },
+   {
     "thing": "gifts and letters from visitors",
-    "strength": 38.6,
+    "strength": 38.5,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 35.6,
+    "strength": 35.5,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -32.3,
+    "strength": -32.2,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 30.4,
+    "strength": 30.3,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 6.2,
+    "strength": 6.1,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 5,
+    "strength": 4.9,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -4.1,
+    "strength": -4,
     "kind": "activity"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 3.5,
+    "strength": 3.4,
     "kind": "thing"
    }
   ],
@@ -87,33 +87,33 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -9.9,
+  "temp": -9.6,
   "feels": -15.2,
-  "wind": 13.1,
-  "gust": 27.7,
+  "wind": 15,
+  "gust": 31.3,
   "visibility": 18000,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 0,
-  "aqi": 43,
-  "cloud": 0,
+  "aqi": 46,
+  "cloud": 2,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -10°C (feels -15°C), wind 13 km/h",
+  "summary": "clear, -10°C (feels -15°C), wind 15 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-25T23:45:38.889Z",
+  "fetchedAt": "2026-12-26T00:00:20.331Z",
   "stale": false
  },
  "now": {
-  "location": "library",
-  "activity": "reading hooke's law",
-  "thought": "I am studying how springs remember their length after being stretched. It is comforting to know that metal is just as stubborn about returning home as my boots are.",
-  "say": "If a spring can bounce back, surely my attention span can too.",
-  "mood": "inquisitive",
+  "location": "workbench",
+  "activity": "building a pinwheel",
+  "thought": "I have devised a plan to capture the wind: a pinwheel that spins at the exact speed of a thought. It is clearly a perfect idea, though it currently just looks like wood shavings and sheer optimism. I am quite sure it won't wobble.",
+  "say": "Precision is just a suggestion I occasionally listen to.",
+  "mood": "determined",
   "source": "gemini"
  },
- "nextCuriosity": "Young's modulus",
+ "nextCuriosity": "how wind feels to a stationary object",
  "books": [
   {
    "id": "book-2",
@@ -1342,6 +1342,90 @@
     "glass": 1,
     "fabric": 1
    }
+  },
+  {
+   "id": "invention-516",
+   "at": "2026-12-26T00:00:19.521Z",
+   "progress": 25,
+   "parts": [
+    {
+     "shape": "cylinder",
+     "size": [
+      0.05,
+      1.2,
+      0.05
+     ],
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#8b4513",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "pos": [
+      0,
+      1.25,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#d2691e",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.4,
+      0.4,
+      0.1
+     ],
+     "pos": [
+      0,
+      1.25,
+      0.1
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#f0e68c",
+     "spin": true,
+     "glow": false
+    }
+   ],
+   "kind": "craft",
+   "name": "A pinwheel",
+   "description": "A spinning wooden pinwheel for the garden, mounted on a thin rod, crafted to catch the winter breeze.",
+   "inspiredBy": [
+    "a grumpy frozen twig",
+    "defiant pine needle",
+    "frozen twig"
+   ],
+   "zone": "garden",
+   "needs": {},
+   "got": {}
   }
  ],
  "finds": [
@@ -1414,7 +1498,8 @@
    "name": "a grumpy frozen twig",
    "kind": "stick",
    "color": "#8b5a2b",
-   "note": "It snapped at me with the silent fury of a retired librarian."
+   "note": "It snapped at me with the silent fury of a retired librarian.",
+   "used": true
   },
   {
    "id": "find-95",
@@ -1470,7 +1555,8 @@
    "name": "defiant pine needle",
    "kind": "stick",
    "color": "#2c4c24",
-   "note": "A very sharp green needle that fell with malicious intent."
+   "note": "A very sharp green needle that fell with malicious intent.",
+   "used": true
   },
   {
    "id": "find-115",
@@ -1554,7 +1640,8 @@
    "name": "frozen twig",
    "kind": "stick",
    "color": "#4a3b32",
-   "note": "A very stubborn wooden skewer holding a grudge."
+   "note": "A very stubborn wooden skewer holding a grudge.",
+   "used": true
   },
   {
    "id": "find-155",
@@ -1839,14 +1926,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T14:07:17.032Z",
-   "clock": "2026-12-12 09:07",
-   "location": "workbench",
-   "text": "I just watched a dust mote drift downward and concluded it was a tiny, lazy parachute trying to evade my work. It clearly has no sense of fiscal responsibility, just like this gear which refuses to sync with the thermal weight of my ice.",
-   "weather": "clear, -6°C (feels -12°C), wind 18 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-12T14:37:15.068Z",
    "clock": "2026-12-12 09:37",
@@ -5084,6 +5163,14 @@
    "text": "I am studying how springs remember their length after being stretched. It is comforting to know that metal is just as stubborn about returning home as my boots are.",
    "weather": "cloudy, -9°C (feels -14°C), wind 12 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-26T00:00:19.521Z",
+   "clock": "2026-12-25 19:00",
+   "location": "workbench",
+   "text": "I have devised a plan to capture the wind: a pinwheel that spins at the exact speed of a thought. It is clearly a perfect idea, though it currently just looks like wood shavings and sheer optimism. I am quite sure it won't wobble.",
+   "weather": "clear, -10°C (feels -15°C), wind 15 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5091,12 +5178,12 @@
  "reflectedAt": "2026-12-25T04:00:18.447Z",
  "reno": {
   "stage": 3,
-  "progress": 45,
+  "progress": 47,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Trimmed the excess framing timber and swept the sawdust into a neat little heap of quiet disapproval."
+  "note": "Installed a header for the new doorway; it is perfectly level if you ignore the slight sag."
  },
- "wood": 27.5,
+ "wood": 26.5,
  "forest": {
   "slots": {
    "0": {
@@ -5184,7 +5271,7 @@
    "name": "pinwheel",
    "why": "I need to measure the wind's sheer insolence with proper meteorological instrumentation.",
    "builds": "pinwheel",
-   "progress": 93,
+   "progress": 100,
    "startedAt": "2026-12-20T18:25:19.417Z",
    "needs": {
     "paint": 1,
@@ -5194,7 +5281,8 @@
     "paint": 1,
     "string": 1
    },
-   "note": "Painted the wooden blades a bright cheerful red and tied the string securely to the mounting stake."
+   "note": "Constructed the main spinning mechanism and rod from salvaged twigs and scrap wood.",
+   "doneAt": "2026-12-26T00:00:19.521Z"
   }
  ],
  "structures": [
@@ -5233,6 +5321,15 @@
    "zone": "park",
    "at": "2026-12-24T00:55:14.387Z",
    "projectId": "project-321"
+  },
+  {
+   "id": "structure-516",
+   "kind": "pinwheel",
+   "name": "pinwheel",
+   "why": "I need to measure the wind's sheer insolence with proper meteorological instrumentation.",
+   "zone": "garden",
+   "at": "2026-12-26T00:00:19.521Z",
+   "projectId": "project-357"
   }
  ],
  "milestones": [
@@ -5305,6 +5402,11 @@
    "at": "2026-12-25T02:21:08.476Z",
    "clock": "2026-12-24 21:21",
    "text": "Felled a spruce for lumber and planted a seedling in its place (5 so far)"
+  },
+  {
+   "at": "2026-12-26T00:00:19.521Z",
+   "clock": "2026-12-25 19:00",
+   "text": "Finished building: pinwheel"
   }
  ],
  "snowpack": 0.0319,
@@ -5976,9 +6078,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Friction is just the ground's opinion.",
-  "Round things have no respect for corners.",
-  "I am measuring the carpet with my elbows.",
   "Books smell wonderfully like old forests that have been chopped into flat thoughts.",
   "My hat is entirely theoretical today.",
   "I am strictly assembled from notions and hinges.",
@@ -5989,7 +6088,10 @@
   "I wonder if dust particles measure time.",
   "I am only slightly more flexible than a brick.",
   "Hooke must have owned a very bossy ruler.",
-  "Springs are just metal having an argument with distance."
+  "Springs are just metal having an argument with distance.",
+  "Did you hear that? I think my screws are whispering.",
+  "I am only slightly tilted, like the world.",
+  "Don't worry, the dust is just the house shedding."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
