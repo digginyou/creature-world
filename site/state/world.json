@@ -1,73 +1,73 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-26T13:35:32.645Z",
- "lastDecisionAt": "2026-12-26T13:35:32.645Z",
- "ticks": 532,
+ "updatedAt": "2026-12-26T14:20:33.576Z",
+ "lastDecisionAt": "2026-12-26T14:20:33.576Z",
+ "ticks": 533,
  "name": "Noodle",
- "energy": 88,
+ "energy": 85,
  "needs": {
   "hunger": 100,
-  "happiness": 87,
-  "curiosity": 82
+  "happiness": 81,
+  "curiosity": 78
  },
  "personality": {
   "traits": {
    "bravery": 38.91,
-   "tidiness": 68.46,
-   "pride": 61.09,
+   "tidiness": 68.52,
+   "pride": 61.15,
    "sentimentality": 74.24,
    "mischief": 46,
-   "sociability": 62.57
+   "sociability": 62.54
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -45.2,
+    "strength": -46.2,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 42.9,
+    "strength": 42.8,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 41.8,
+    "strength": 41.7,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 33.8,
+    "strength": 33.7,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -30.5,
+    "strength": -30.4,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.6,
+    "strength": 28.5,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 9.4,
+    "strength": 9.3,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 4.4,
+    "strength": 4.3,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 3.2,
+    "strength": 3.1,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -2.3,
+    "strength": -2.2,
     "kind": "activity"
    }
   ],
@@ -102,26 +102,18 @@
   "alerts": [],
   "summary": "clear, -10°C (feels -15°C), wind 7 km/h",
   "seedSnowpack": 0.0338,
-  "fetchedAt": "2026-12-26T14:15:17.593Z",
+  "fetchedAt": "2026-12-26T14:20:34.381Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying pantry shelf supplies",
-  "thought": "I walked into Timber & Tack with my coins jingling like a nervous pocketful of crickets. Walter greeted me, and I traded two heavy coins for a fresh plank and plant labels, absolutely certain that wood grain stores yesterday's gossip.",
-  "say": "Good morning, Walter, one plank and some labels to keep my shelves polite.",
-  "mood": "focused",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  },
-  "keeper": {
-   "id": "walter",
-   "greeting": "Back again? The nails missed you. So did I, a bit. How is spinning porcelain top treating you?"
-  }
+  "location": "home",
+  "activity": "working on pantry shelves",
+  "thought": "I measured the pantry wall again just to verify the tape measure hadn't switched to metric while I blinked. It hasn't, thankfully. Now I'm gluing the first upright support.",
+  "say": "Measuring twice is just a polite way of doubting your first guess.",
+  "mood": "tidy",
+  "source": "gemini"
  },
- "nextCuriosity": "Pneumatic pressure in wooden joints",
+ "nextCuriosity": "whether tape measures get dizzy",
  "books": [
   {
    "id": "book-2",
@@ -1934,14 +1926,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-13T20:20:14.999Z",
-   "clock": "2026-12-13 15:20",
-   "location": "workbench",
-   "text": "I have gazed upon my collection of frozen debris until it whispered mechanical secrets to me. I must build an apparatus immediately or the icicle will lose its dramatic edge!",
-   "weather": "cloudy, -7°C (feels -13°C), wind 19 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-13T21:05:20.155Z",
    "clock": "2026-12-13 16:05",
@@ -5179,6 +5163,14 @@
    "text": "I walked into Timber & Tack with my coins jingling like a nervous pocketful of crickets. Walter greeted me, and I traded two heavy coins for a fresh plank and plant labels, absolutely certain that wood grain stores yesterday's gossip.",
    "weather": "clear, -10°C (feels -14°C), wind 9 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-26T14:20:33.576Z",
+   "clock": "2026-12-26 09:20",
+   "location": "home",
+   "text": "I measured the pantry wall again just to verify the tape measure hadn't switched to metric while I blinked. It hasn't, thankfully. Now I'm gluing the first upright support.",
+   "weather": "clear, -10°C (feels -15°C), wind 7 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5186,12 +5178,12 @@
  "reflectedAt": "2026-12-26T04:45:18.390Z",
  "reno": {
   "stage": 3,
-  "progress": 57,
+  "progress": 58,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Nailed two vertical studs into the kitchen-bathroom frame and checked plumb twice."
+  "note": "Fitted a cedar header above the kitchen-bathroom doorway and tapped it square."
  },
- "wood": 21.5,
+ "wood": 21,
  "forest": {
   "slots": {
    "0": {
@@ -5297,7 +5289,7 @@
    "name": "Pantry Shelves",
    "why": "Because bottled jars deserve a wooden home.",
    "builds": "pantry-shelves",
-   "progress": 11,
+   "progress": 14,
    "startedAt": "2026-12-26T00:45:20.232Z",
    "needs": {
     "plank": 2,
@@ -5305,10 +5297,10 @@
     "labels": 1
    },
    "got": {
-    "plank": 1,
+    "plank": 2,
     "screws": 1
    },
-   "note": "Fitted the first cross-brace of the pantry shelves with three brass screws."
+   "note": "Measured and notched the first vertical support for the pantry shelves."
   }
  ],
  "structures": [
@@ -6076,12 +6068,7 @@
    "clock": "2026-12-26 08:35"
   }
  ],
- "parcel": {
-  "items": [
-   "plank"
-  ],
-  "at": "2026-12-26T13:35:32.645Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6170,7 +6157,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-26T13:35:32.645Z"
+  "at": "2026-12-26T14:20:33.576Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6203,9 +6190,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "I am just a collection of sticks held together by caution.",
-  "Did you come here to help, or are you just admiring the sawdust?",
-  "Do screwdrivers get dizzy?",
   "My hat is exceptionally level today.",
   "Brass hinges have very firm opinions.",
   "Gravity is just stubborn downwards.",
@@ -6216,7 +6200,10 @@
   "My hammer has strong opinions about thumbs.",
   "Coins have gotten heavier since breakfast.",
   "The saw is glaring at me from the bench.",
-  "Shelf boards are notoriously slippery when argued with."
+  "Shelf boards are notoriously slippery when argued with.",
+  "The saw has strong opinions on cedar.",
+  "My screws are currently unionized.",
+  "Dust is just wood trying to escape."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
