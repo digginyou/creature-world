@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-26T10:20:38.889Z",
- "lastDecisionAt": "2026-12-26T10:20:38.889Z",
- "ticks": 528,
+ "updatedAt": "2026-12-26T11:10:28.761Z",
+ "lastDecisionAt": "2026-12-26T11:10:28.761Z",
+ "ticks": 529,
  "name": "Noodle",
- "energy": 100,
+ "energy": 97,
  "needs": {
-  "hunger": 94,
-  "happiness": 100,
-  "curiosity": 82
+  "hunger": 100,
+  "happiness": 98,
+  "curiosity": 86
  },
  "personality": {
   "traits": {
@@ -17,57 +17,57 @@
    "pride": 60.97,
    "sentimentality": 74.15,
    "mischief": 46,
-   "sociability": 62.35
+   "sociability": 62.41
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -43.4,
+    "strength": -43.3,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.2,
+    "strength": 42.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.3,
+    "strength": 40.2,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 34.2,
+    "strength": 34.1,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -30.9,
+    "strength": -30.8,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 29,
+    "strength": 28.9,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6,
+    "strength": 5.9,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 4.8,
+    "strength": 4.7,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 3.6,
+    "strength": 3.5,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -2.7,
+    "strength": -2.6,
     "kind": "activity"
    }
   ],
@@ -87,11 +87,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -9.2,
-  "feels": -13.8,
-  "wind": 8.5,
-  "gust": 32.4,
-  "visibility": 17500,
+  "temp": -9.3,
+  "feels": -14,
+  "wind": 8.8,
+  "gust": 33.1,
+  "visibility": 17100,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 0,
@@ -102,18 +102,26 @@
   "alerts": [],
   "summary": "clear, -9°C (feels -14°C), wind 9 km/h",
   "seedSnowpack": 0.0274,
-  "fetchedAt": "2026-12-26T10:45:21.024Z",
+  "fetchedAt": "2026-12-26T11:10:30.102Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "sleeping",
-  "thought": "zzz... five more winters...",
-  "say": "zzz... the ears are off duty...",
-  "mood": "sleepy",
-  "source": "instinct"
+  "location": "shops",
+  "activity": "buying pantry screws",
+  "thought": "Walter greeted me over the counter at Timber & Tack, and I wondered if nails ever dream of becoming something less pointy while sitting in their bins.",
+  "say": "Hello Walter, I require a packet of screws for science.",
+  "mood": "curious",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  },
+  "keeper": {
+   "id": "walter",
+   "greeting": "Back again? The nails missed you. So did I, a bit. How is spinning porcelain top treating you?"
+  }
  },
- "nextCuriosity": "Why do porcelain heads feel so much heavier when they are t…",
+ "nextCuriosity": "whether iron nails feel cold in winter",
  "books": [
   {
    "id": "book-2",
@@ -1926,14 +1934,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-13T17:05:15.628Z",
-   "clock": "2026-12-13 12:05",
-   "location": "library",
-   "text": "Documentary voice: Here we observe the glazed specimen folding its elbows into a drawer, studying why sailors called the front of a boat something entirely ridiculous.",
-   "weather": "cloudy, -8°C (feels -15°C), wind 21 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-13T17:55:24.810Z",
    "clock": "2026-12-13 12:55",
@@ -5171,6 +5171,14 @@
    "text": "zzz... five more winters...",
    "weather": "clear, -9°C (feels -13°C), wind 7 km/h",
    "source": "instinct"
+  },
+  {
+   "at": "2026-12-26T11:10:28.761Z",
+   "clock": "2026-12-26 06:10",
+   "location": "shops",
+   "text": "Walter greeted me over the counter at Timber & Tack, and I wondered if nails ever dream of becoming something less pointy while sitting in their bins.",
+   "weather": "clear, -9°C (feels -14°C), wind 9 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5779,7 +5787,7 @@
   22
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 46,
+ "coins": 45,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -6047,9 +6055,23 @@
    "shop": "hardware",
    "at": "2026-12-26T03:10:16.215Z",
    "clock": "2026-12-25 22:10"
+  },
+  {
+   "kind": "buy",
+   "item": "screws",
+   "name": "a packet of screws",
+   "coins": 1,
+   "shop": "hardware",
+   "at": "2026-12-26T11:10:28.761Z",
+   "clock": "2026-12-26 06:10"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "screws"
+  ],
+  "at": "2026-12-26T11:10:28.761Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6089,17 +6111,17 @@
    "lastGiftAt": null
   },
   "walter": {
-   "visits": 1,
-   "purchases": 1,
+   "visits": 2,
+   "purchases": 2,
    "jobs": 0,
-   "familiarity": 6,
-   "lastAt": "2026-12-26T03:10:16.215Z",
-   "lastItem": "a plank",
+   "familiarity": 12,
+   "lastAt": "2026-12-26T11:10:28.761Z",
+   "lastItem": "a packet of screws",
    "favours": 0,
    "giftsGiven": 0,
    "giftsReceived": 0,
    "sharedJokes": 0,
-   "preference": "a plank",
+   "preference": "a packet of screws",
    "lastFavourAt": null,
    "lastGiftAt": null
   },
@@ -6138,7 +6160,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-26T03:55:16.577Z"
+  "at": "2026-12-26T11:10:28.761Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6171,9 +6193,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "I am mostly limbs and good intentions.",
-  "My stitched ears just heard a very loud noise.",
-  "Do screws sleep on their sides?",
   "My arms are longer than my ambition.",
   "Who authorized this wind?",
   "Careful, my elbow is a structural hazard.",
@@ -6184,13 +6203,16 @@
   "I measure twice and panic once.",
   "Careful, my elbow is a structural hazard.",
   "I am just a collection of sticks held together by caution.",
-  "Did you come here to help, or are you just admiring the sawdust?"
+  "Did you come here to help, or are you just admiring the sawdust?",
+  "Do screwdrivers get dizzy?",
+  "My hat is exceptionally level today.",
+  "Brass hinges have very firm opinions."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
  "christmasSeenYear": 2026,
  "humour": {
-  "level": 1.5,
+  "level": 1.6,
   "styles": [
    "literal misunderstandings"
   ],
