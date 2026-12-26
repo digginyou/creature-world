@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-26T09:35:34.015Z",
- "lastDecisionAt": "2026-12-26T09:35:34.015Z",
- "ticks": 527,
+ "updatedAt": "2026-12-26T10:20:38.889Z",
+ "lastDecisionAt": "2026-12-26T10:20:38.889Z",
+ "ticks": 528,
  "name": "Noodle",
- "energy": 97,
+ "energy": 100,
  "needs": {
-  "hunger": 92,
+  "hunger": 94,
   "happiness": 100,
-  "curiosity": 83
+  "curiosity": 82
  },
  "personality": {
   "traits": {
@@ -22,52 +22,52 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -43.5,
+    "strength": -43.4,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.3,
+    "strength": 42.2,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.4,
+    "strength": 40.3,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 34.3,
+    "strength": 34.2,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -31,
+    "strength": -30.9,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 29.1,
+    "strength": 29,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6.1,
+    "strength": 6,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 4.9,
+    "strength": 4.8,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 3.7,
+    "strength": 3.6,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -2.8,
+    "strength": -2.7,
     "kind": "activity"
    }
   ],
@@ -87,28 +87,28 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -8.7,
-  "feels": -13.1,
-  "wind": 7.2,
-  "gust": 29.9,
-  "visibility": 17700,
+  "temp": -9,
+  "feels": -13.4,
+  "wind": 7.3,
+  "gust": 31,
+  "visibility": 17200,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 0,
   "aqi": 53,
-  "cloud": 2,
+  "cloud": 0,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
   "summary": "clear, -9°C (feels -13°C), wind 7 km/h",
   "seedSnowpack": 0.0274,
-  "fetchedAt": "2026-12-26T10:00:15.835Z",
+  "fetchedAt": "2026-12-26T10:20:40.214Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... I counted the stars. They moved...",
+  "thought": "zzz... five more winters...",
   "say": "zzz... the ears are off duty...",
   "mood": "sleepy",
   "source": "instinct"
@@ -1926,14 +1926,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-13T16:20:15.031Z",
-   "clock": "2026-12-13 11:20",
-   "location": "home",
-   "text": "If I build a house with a kitchen, does the house have to agree to hold my soup, or is the soup a separate legal entity in this floor plan? I am sketching walls while my long arms do cartwheels through the drafts.",
-   "weather": "cloudy, -9°C (feels -15°C), wind 21 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-13T17:05:15.628Z",
    "clock": "2026-12-13 12:05",
@@ -5170,6 +5162,14 @@
    "location": "home",
    "text": "zzz... I counted the stars. They moved...",
    "weather": "clear, -8°C (feels -12°C), wind 8 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-26T10:20:38.889Z",
+   "clock": "2026-12-26 05:20",
+   "location": "home",
+   "text": "zzz... five more winters...",
+   "weather": "clear, -9°C (feels -13°C), wind 7 km/h",
    "source": "instinct"
   }
  ],
