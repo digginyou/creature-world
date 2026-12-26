@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-26T05:35:33.203Z",
- "lastDecisionAt": "2026-12-26T05:35:33.203Z",
- "ticks": 522,
+ "updatedAt": "2026-12-26T06:20:36.702Z",
+ "lastDecisionAt": "2026-12-26T06:20:36.702Z",
+ "ticks": 523,
  "name": "Noodle",
- "energy": 52,
+ "energy": 61,
  "needs": {
-  "hunger": 82,
+  "hunger": 84,
   "happiness": 100,
-  "curiosity": 88
+  "curiosity": 87
  },
  "personality": {
   "traits": {
@@ -22,52 +22,52 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -44,
+    "strength": -43.9,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.8,
+    "strength": 42.7,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.9,
+    "strength": 40.8,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 34.8,
+    "strength": 34.7,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -31.5,
+    "strength": -31.4,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 29.6,
+    "strength": 29.5,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6.6,
+    "strength": 6.5,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 5.4,
+    "strength": 5.3,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.2,
+    "strength": 4.1,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -3.3,
+    "strength": -3.2,
     "kind": "activity"
    }
   ],
@@ -102,13 +102,13 @@
   "alerts": [],
   "summary": "clear, -8°C (feels -13°C), wind 12 km/h",
   "seedSnowpack": 0.0274,
-  "fetchedAt": "2026-12-26T06:15:33.537Z",
+  "fetchedAt": "2026-12-26T06:20:37.283Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... my ears are dreaming separately...",
+  "thought": "zzz... winter is outside. I am not...",
   "say": "zzz... tell the snow later...",
   "mood": "sleepy",
   "source": "instinct"
@@ -1926,14 +1926,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T18:37:15.032Z",
-   "clock": "2026-12-12 13:37",
-   "location": "park",
-   "text": "Squirrels bury nuts for winter because they are simply operating a very inefficient underground bank that pays zero percent interest in acorns.",
-   "weather": "clear, -4°C (feels -11°C), wind 23 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-12T22:38:53.137Z",
    "clock": "2026-12-12 17:38",
@@ -5170,6 +5162,14 @@
    "location": "home",
    "text": "zzz... my ears are dreaming separately...",
    "weather": "clear, -8°C (feels -13°C), wind 11 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-26T06:20:36.702Z",
+   "clock": "2026-12-26 01:20",
+   "location": "home",
+   "text": "zzz... winter is outside. I am not...",
+   "weather": "clear, -8°C (feels -13°C), wind 12 km/h",
    "source": "instinct"
   }
  ],
