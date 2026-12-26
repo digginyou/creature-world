@@ -1,4 +1,5 @@
 // Winnipeg's real weather, from Open-Meteo (free, no key).
+import { seasonForDate } from '../site/js/phase3Data.js';
 export const WINNIPEG = { lat: 49.8951, lon: -97.1384, tz: 'America/Winnipeg' };
 
 const FORECAST = `https://api.open-meteo.com/v1/forecast?latitude=${WINNIPEG.lat}&longitude=${WINNIPEG.lon}` +
@@ -13,7 +14,8 @@ export function localTime(date = new Date()) {
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'long',
   }).formatToParts(date).map((p) => [p.type, p.value]));
   const month = Number(parts.month);
-  const season = month <= 3 || month === 12 ? 'winter' : month <= 5 ? 'spring' : month <= 8 ? 'summer' : 'autumn';
+  // Phase 3: the one season state (phase3Data) decides, everywhere
+  const season = seasonForDate({ year: Number(parts.year), month, day: Number(parts.day) }).id;
   return {
     month, day: Number(parts.day), year: Number(parts.year), season, weekday: parts.weekday,
     hour: Number(parts.hour), minute: Number(parts.minute),

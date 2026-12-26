@@ -71,6 +71,9 @@ export function newWorld(now = new Date()) {
     coins: 12, supplies: {}, ledger: [], parcel: null, shopsOpenedAt: null,
     coinGifts: null, // mailbox money: daily credited total + shelf-coins migration flag (brain/coinGifts.mjs)
     keepers: null, // named shop/café keepers who remember him (townLifeData.cleanKeepers)
+    season: null, // Phase 3 season snapshot (phase3Data.seasonForDate)
+    storyArc: null, arcHistory: [], arcCooldownUntil: null, // Phase 3 multi-week story arc
+    yearGoal: null, goalHistory: [], // Phase 3 year-long goal he picks himself
     jobs: null, // earning jobs history + total earned (townLifeData.cleanJobs)
     sketchbook: false, sketches: 0, bookmark: false,
     quips: [

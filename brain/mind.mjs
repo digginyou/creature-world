@@ -11,6 +11,7 @@ import { humourLine, callbackMoment, evolveHumour } from './humour.mjs';
 import { isChristmas, christmasSeasonYear } from '../site/js/christmasData.js';
 import { KEEPERS, KEEPER_IDS, VENUES, JOBS, eligibleJobs, applyJob, applyOrder, recordKeeper, keeperForShop, greetingFor, cleanKeepers } from '../site/js/townLifeData.js';
 import { WEEK, DAY_NAMES, weekdayIndex, recordRhythm, friendshipBeat, friendshipTier, HOME_PROJECTS, isHomeProject, activeHomeProject, chooseHomeProject, projectStage } from '../site/js/phase2Data.js';
+import { phase3Lines, advancePhase3 } from '../site/js/phase3Data.js';
 
 const OUTDOORS = ['garden', 'park', 'shops', 'town'];
 
@@ -265,6 +266,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     woodLine(state),
     shopLines(state, allowed),
     townLifeLines(state, allowed, time),
+    phase3Lines(state, time, weather),
     isChristmas(time) ? christmasLine(state, time) : '',
     `Books read: ${state.books.slice(-12).map((b) => b.topic).join(', ') || 'none'}.`,
     `Creations you have made: ${state.inventions.slice(-8).map((i) => `${i.name} (${i.progress}%)`).join(', ') || 'none'}.`,
@@ -307,7 +309,7 @@ Optional, only when it fits where you are:
 "reno": (at home or the workbench, while renovating) {"note": what you did this half hour, short}
 "project": (when you did something toward one of your long-term projects) {"id": the project id, "advance": 2-8, "note": what you did}
 "new_project": (only when you have fewer than 2 active projects) {"name": a short name, "why": one sentence, "builds": one of the buildable things listed above}
-"cafe": (in town, at Mabel’s café or Petra’s bakery) {"venue":"cafe"|"bakery","order": a menu item id} — you sit inside and eat it\n"job": (earning) {"id": one of the open job ids listed above} — the activity is the work, pay lands in your purse\n"shop": (at the shops) ONE trade per visit: {"buy": a goods id from the price list} or {"sell": {"find": "treasure name"}} or {"sell": {"craft": "creation name"}}. Purchases come home in a parcel you carry. Browsing without trading is fine too: {"at": "hardware"|"garden"|"books"}`);
+"cafe": (in town, at Mabel’s café or Petra’s bakery) {"venue":"cafe"|"bakery","order": a menu item id} — you sit inside and eat it\n"job": (earning) {"id": one of the open job ids listed above} — the activity is the work, pay lands in your purse\n"arc": {"join": true} when this stretch genuinely belongs to the current story-arc chapter\n"shop": (at the shops) ONE trade per visit: {"buy": a goods id from the price list} or {"sell": {"find": "treasure name"}} or {"sell": {"craft": "creation name"}}. Purchases come home in a parcel you carry. Browsing without trading is fine too: {"at": "hardware"|"garden"|"books"}`);
   return lines.join('\n');
 }
 
@@ -650,6 +652,21 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
     tick: next.ticks, now,
   });
   next.personality = evolved.personality;
+  // Phase 3: season snapshot, story-arc chapter, year-goal progress
+  // and milestones for the stretch just lived (soft; asleep = none)
+  const phase3Events = advancePhase3(next, {
+    location, activity: next.now.activity, asleep, joinArc: d.arc?.join === true,
+    time, weather, now, stamp, signals: { books: readSomething ? 1 : 0 },
+  });
+  if (phase3Events.length) next.now.phase3 = phase3Events.map((e) => e.kind);
+  const celebration = phase3Events.find((e) => ['arc-complete', 'goal-complete', 'goal-milestone'].includes(e.kind));
+  if (celebration && !asleep) next.now.say = celebration.say; // bubble <= 12 words, test-pinned
+  // phase-3 chapter/goal entries frame the stretch, before his own
+  // words (realizations still land last, as before)
+  for (const event of phase3Events) {
+    if (event.milestone) next.milestones.push({ at: stamp, clock: `${time.date} ${time.clock}`, text: event.milestone });
+    if (event.journal) next.journal.push({ at: stamp, clock: `${time.date} ${time.clock}`, location, text: event.journal, weather: weather?.summary ?? 'unknown', source: 'phase3' });
+  }
   const callback = !asleep && (next.ticks ?? 0) % 11 === 5 ? callbackMoment(next) : null;
   evolveHumour(next, { callbackUsed: Boolean(callback) });
   if (callback) next.journal.push({ at: stamp, clock: `${time.date} ${time.clock}`, location, text: callback, weather: weather?.summary ?? 'unknown', source: 'callback' });

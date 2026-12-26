@@ -8,6 +8,7 @@ import { SLEEP_LINES, SLEEP_SAY, pickFresh, recentJournalTexts } from './lines.m
 import { WONDER_LINES } from '../site/js/expression.js';
 import { JOBS, chooseJob, keeperOpen } from '../site/js/townLifeData.js';
 import { rhythmSuggestion } from '../site/js/phase2Data.js';
+import { phase3Suggestion } from '../site/js/phase3Data.js';
 
 const pickFrom = (list, rand) => list[Math.floor(rand() * list.length)];
 
@@ -250,6 +251,12 @@ export function instinct({ state, allowed, reason, weather, time = null, rand = 
   const rhythm = time ? rhythmSuggestion(state, { allowed, hour: time.hour ?? 12, time, rand }) : null;
   if (rhythm) {
     return { location: rhythm.location, activity: rhythm.activity, thought: rhythm.thought, say: rhythm.say, mood: 'content', nextCuriosity: pickFrom(TOPICS, rand), rhythm: { id: rhythm.id } };
+  }
+  // Phase 3: story arc / season / year goal, soft like the rhythm;
+  // needs above already won, chance bounded in phase3Data
+  const phase3 = time ? phase3Suggestion(state, { allowed, time, weather, rand }) : null;
+  if (phase3) {
+    return { location: phase3.location, activity: phase3.activity, thought: phase3.thought, say: phase3.say, mood: phase3.mood, nextCuriosity: pickFrom(TOPICS, rand), phase3: { kind: phase3.kind } };
   }
   // Dec 24: he used to relocate every decision because the pool
   // excluded wherever he already was. Needs/errands above still

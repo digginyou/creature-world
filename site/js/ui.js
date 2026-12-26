@@ -1,13 +1,14 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261225g';
-import { GOODS, SHOPS } from './shopData.js?v=20261225g';
-import { placeBubbleBox } from './bubblePlace.js?v=20261225g';
-import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261225g';
-import { bubbleSeconds } from './bubbleTime.js?v=20261225g';
-import { meterRows } from './needsMeter.js?v=20261225g';
-import { giftPlace } from './giftSpots.js?v=20261225g';
-import { giftKindLabel } from './giftKinds.js?v=20261225g';
-import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261225g';
-import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261225g';
+import { RENO, RENO_STAGES } from './growth.js?v=20261225h';
+import { GOODS, SHOPS } from './shopData.js?v=20261225h';
+import { placeBubbleBox } from './bubblePlace.js?v=20261225h';
+import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261225h';
+import { bubbleSeconds } from './bubbleTime.js?v=20261225h';
+import { meterRows } from './needsMeter.js?v=20261225h';
+import { giftPlace } from './giftSpots.js?v=20261225h';
+import { giftKindLabel } from './giftKinds.js?v=20261225h';
+import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261225h';
+import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261225h';
+import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20261225h';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -82,6 +83,9 @@ export function aboutNoodle(state) {
     quirks: stringList(p.quirks, 8).length ? stringList(p.quirks, 8) : [...ABOUT_DEFAULT_QUIRKS],
     catchphrases: stringList(p.catchphrases, 5).length ? stringList(p.catchphrases, 5) : [...ABOUT_DEFAULT_CATCHPHRASES],
     selfConcept: aboutText(p.selfConcept, 340) || ABOUT_DEFAULT_SELF,
+    // Phase 3: season, story arc and year goal as words + bar fills,
+    // never raw numbers (same Dec 23 rule as the traits above)
+    phase3: aboutPhase3(state),
   };
 }
 
@@ -298,6 +302,26 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
       for (const quirk of about.quirks) ul.append(el('li', '', quirk));
       li.append(ul);
     }
+    if (about.phase3) {
+      const p3 = about.phase3;
+      li.append(el('p', 'about-heading', 'His year, so far'));
+      li.append(el('p', '', `${p3.season.label} in Winterpeg — ${p3.season.descriptor}.`));
+      const bar = (label, descriptor, fill) => {
+        const row = el('div', 'about-trait');
+        row.append(el('span', 'about-trait-label', label));
+        const track = el('span', 'about-track');
+        const fillEl = el('span', 'about-fill');
+        fillEl.style.width = `${Math.round(Math.max(0, Math.min(1, fill)) * 100)}%`;
+        track.append(fillEl);
+        row.append(track);
+        row.append(el('span', 'about-trait-words', descriptor));
+        return row;
+      };
+      const bars3 = el('div', 'about-traits');
+      if (p3.goal) bars3.append(bar('Year goal', p3.goal.descriptor, p3.goal.fill));
+      if (p3.arc) bars3.append(bar('Story', p3.arc.descriptor, p3.arc.fill));
+      li.append(bars3);
+    }
     if (about.catchphrases.length) {
       li.append(el('p', 'about-catchphrases', `He says, now and then: ${about.catchphrases.map((c) => `“${c}”`).join(' · ')}`));
     }
@@ -345,7 +369,17 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
         const keepers = world.keepers ?? {};
         const jobHistory = [...(world.jobs?.history ?? [])].reverse().slice(0, 8);
         const home = activeHomeProject(world);
+        const p3 = diaryPhase3(world);
         return [
+          entry(`${p3.season.label} in Winterpeg`,
+            `${p3.season.descriptor}. Keeper specials: ${Object.entries(p3.season.keeperSpecials).map(([k, v]) => `${k}: ${v}`).join('; ')}. Foods of the season: ${p3.season.foods.join(', ')}.`,
+            p3.season.notice),
+          ...(p3.arc ? [entry(`Story: ${p3.arc.title}`,
+            `Current chapter: ${p3.arc.chapterTitle} — ${p3.arc.progressWords}. ${p3.arc.notice}`,
+            'story arc · one at a time, no rush')] : []),
+          ...(p3.goal ? [entry(`Year goal: ${p3.goal.title}`,
+            `${p3.goal.progressWords}, ${p3.goal.why}. ${p3.goal.reflection}`,
+            'year goal · he chose it himself')] : []),
           entry('This week in Winterpeg',
             weekView().map((e) => `${e.today ? '▸ ' : ''}${e.dayName.slice(0, 3)}: ${e.title}`).join(' · '),
             'weekly rhythm · an invitation, never a duty'),

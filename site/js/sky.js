@@ -1,7 +1,7 @@
 // Winnipeg's sky: sun position by clock, clouds, snow, rain, lightning, smoke and snow cover.
-import { THREE, glow, between } from './kit.js?v=20261225g';
-import { seasonOf } from './season.js?v=20261225g';
-import { snowCover, capsVisible } from './snowCover.js?v=20261225g';
+import { THREE, glow, between } from './kit.js?v=20261225h';
+import { seasonOf } from './season.js?v=20261225h';
+import { snowCover, capsVisible } from './snowCover.js?v=20261225h';
 
 const C = (hex) => new THREE.Color(hex);
 const mix = (a, b, t) => C(a).lerp(C(b), t);
@@ -9,9 +9,9 @@ const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
 // Winnipeg stays on UTC-5, but let the browser's own time zone data decide.
 export function winnipegNow(date = new Date()) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winnipeg', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winnipeg', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
     .formatToParts(date).map((p) => [p.type, p.value]));
-  return { month: Number(parts.month), day: Number(parts.day), hour: Number(parts.hour), minute: Number(parts.minute) };
+  return { year: Number(parts.year), month: Number(parts.month), day: Number(parts.day), hour: Number(parts.hour), minute: Number(parts.minute) };
 }
 
 function daylight({ month, hour, minute }) {

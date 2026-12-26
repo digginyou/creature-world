@@ -12,6 +12,7 @@ import { instinct } from './instinct.mjs';
 import { newWorld, wipeOddInventions, renameCreature, ensureNeeds, ensurePersonality } from './state.mjs';
 import { nextNeeds } from '../site/js/rules.js';
 import { SYSTEM, buildPrompt, buildReflection, applyReflection, needsReflection, applyDecision, allowedLocations, maxStay, currentStay, shapeDay, echo } from './mind.mjs';
+import { ensurePhase3 } from '../site/js/phase3Data.js';
 
 export const STATE_FILE = fileURLToPath(new URL('../site/state/world.json', import.meta.url));
 
@@ -74,6 +75,14 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     state = personalityReady.state;
     await save(file, state);
     log('His personality woke up: traits, likes, quirks and a sense of himself are being kept now.');
+  }
+  // Phase 3 migration: old worlds gain season/arc/year-goal seeded
+  // for today's Winnipeg date, inside the wake like personality
+  const phase3Ready = ensurePhase3(state, { now, time: localTime(now) });
+  if (phase3Ready.changed) {
+    state = phase3Ready.state;
+    await save(file, state);
+    log('Seasons, a story arc and a year goal woke up in his world.');
   }
   // Dec 24 rule: gifted money belongs in his purse, capped. Coins that
   // reached the shelf before the rule convert once, inside the wake.

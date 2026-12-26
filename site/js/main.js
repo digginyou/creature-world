@@ -6,38 +6,39 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261225g';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261225g';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261225g';
-import { makeRenovation } from './renovation.js?v=20261225g';
-import { makeGrove } from './grove.js?v=20261225g';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261225g';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261225g';
-import { lookoutGround } from './townLayout.js?v=20261225g';
-import { shopFloorY } from './shopData.js?v=20261225g';
-import { buildShops } from './shops.js?v=20261225g';
-import { buildTown } from './town.js?v=20261225g';
-import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261225g';
-import { keeperBlockers } from './townLifeData.js?v=20261225g';
-import { giftBlockers } from './giftSpots.js?v=20261225g';
-import { venueFloorY } from './townLifeData.js?v=20261225g';
-import { buildChristmas } from './christmas.js?v=20261225g';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261225g';
-import { makeSky, winnipegNow } from './sky.js?v=20261225g';
-import { expressionFor, WONDER_LINES } from './expression.js?v=20261225g';
-import { makeCreature } from './creature.js?v=20261225g';
-import { makeBelongings } from './belongings.js?v=20261225g';
-import { makeWalker, SPOTS } from './nav.js?v=20261225g';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261225g';
-import { dangerOutside, INDOORS } from './rules.js?v=20261225g';
-import { makeUI } from './ui.js?v=20261225g';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights } from './quality.js?v=20261225g';
-import { makeControls } from './controls.js?v=20261225g';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261225g';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261225g';
-import { BUILDINGS } from './interiors.js?v=20261225g';
-import { groundHeight } from './terrain.js?v=20261225g';
-import { setLowDetail, mergeStatic } from './kit.js?v=20261225g';
+import { buildHouse } from './house.js?v=20261225h';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261225h';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261225h';
+import { makeRenovation } from './renovation.js?v=20261225h';
+import { makeGrove } from './grove.js?v=20261225h';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261225h';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261225h';
+import { lookoutGround } from './townLayout.js?v=20261225h';
+import { shopFloorY } from './shopData.js?v=20261225h';
+import { buildShops } from './shops.js?v=20261225h';
+import { buildTown } from './town.js?v=20261225h';
+import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261225h';
+import { keeperBlockers } from './townLifeData.js?v=20261225h';
+import { giftBlockers } from './giftSpots.js?v=20261225h';
+import { venueFloorY } from './townLifeData.js?v=20261225h';
+import { buildChristmas } from './christmas.js?v=20261225h';
+import { buildSeasonal } from './seasonal.js?v=20261225h';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261225h';
+import { makeSky, winnipegNow } from './sky.js?v=20261225h';
+import { expressionFor, WONDER_LINES } from './expression.js?v=20261225h';
+import { makeCreature } from './creature.js?v=20261225h';
+import { makeBelongings } from './belongings.js?v=20261225h';
+import { makeWalker, SPOTS } from './nav.js?v=20261225h';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261225h';
+import { dangerOutside, INDOORS } from './rules.js?v=20261225h';
+import { makeUI } from './ui.js?v=20261225h';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights } from './quality.js?v=20261225h';
+import { makeControls } from './controls.js?v=20261225h';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261225h';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261225h';
+import { BUILDINGS } from './interiors.js?v=20261225h';
+import { groundHeight } from './terrain.js?v=20261225h';
+import { setLowDetail, mergeStatic } from './kit.js?v=20261225h';
 
 let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
@@ -145,6 +146,13 @@ if (tier === 'low') {
 }
 const keepers = buildKeepers(scene, anim); // after Low merge: animated, step away when closed
 keepers.setHour(winnipegNow().hour);
+// Phase 3: full-year seasonal dressing + staged story-arc props,
+// merged groups toggled in refresh() from the one season state and
+// the world arc state; Christmas is untouched. Built after the Low
+// mergeStatic pass so visibility toggles survive it (like keepers).
+// ?season=spring|summer|autumn|winter previews that dressing.
+const seasonal = buildSeasonal(scene, anim, { clock: winnipegNow() });
+const SEASON_PREVIEW = { spring: { month: 4, day: 20 }, summer: { month: 7, day: 15 }, autumn: { month: 10, day: 6 }, winter: { month: 1, day: 20 } };
 const sky = makeSky(scene, renderer, snowables, quality);
 const creature = makeCreature();
 scene.add(creature.root);
@@ -342,6 +350,11 @@ function refresh() {
   const scenario = preview ? PREVIEWS[preview] : null;
   sky_state = sky.apply(scenario?.weather ?? world?.weather, scenario?.clock ?? winnipegNow());
   keepers.setHour((scenario?.clock ?? winnipegNow()).hour);
+  seasonal.set({
+    clock: SEASON_PREVIEW[seasonParam] ? { year: winnipegNow().year, hour: 12, ...SEASON_PREVIEW[seasonParam] } : (scenario?.clock ?? winnipegNow()),
+    weather: scenario?.weather ?? world?.weather,
+    world,
+  });
   uniforms.uWind.value = Math.min(1, (sky_state.weather.wind ?? 8) / 55);
   const main = mainSpot();
   // a new room means a walk; a new corner of the same room is the potter's business

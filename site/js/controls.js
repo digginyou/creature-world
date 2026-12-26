@@ -6,11 +6,10 @@
 // suffices too: press and hold still a beat in Explore and the
 // visitor walks toward where they face, dragging to steer; a quick
 // click still pokes, a drag still just looks. There is no zoom:
-// wheel and pinch do nothing to the view, on purpose — the world is
-// walked, not orbited. One-handed on desktop: click the ground to walk
-// there, scroll to step forward or back, hold to walk, drag to look.
-import { look, yawToward } from './firstPerson.js?v=20261224g';
-import { followLook } from './followCam.js?v=20261224g';
+// wheel and pinch do nothing, on purpose — the world is walked,
+// not orbited.
+import { look } from './firstPerson.js?v=20261225h';
+import { followLook } from './followCam.js?v=20261225h';
 
 // Physical key codes first (KeyW is the W position on any layout,
 // dead-key/IME-proof), e.key as fallback. Dec 23: arrows walked on
@@ -45,26 +44,6 @@ const moveOf = (id) => MOVE_CODES[id] ?? MOVE_KEYS[id];
 export const HOLD_WALK_MS = 250;
 export const HOLD_WALK_MAX_MOVE = 12; // px, same stillness as a tap
 
-// One-handed mouse (Dec 24): click the ground to walk there, scroll to
-// step forward/back. Both hand control back the instant any other
-// input (key, drag, hold) arrives.
-export const ARRIVE_DIST = 0.7;
-export const AUTO_TURN_RATE = 4.5; // rad/s
-const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
-
-// steer the visitor toward a ground point: turn smoothly, then walk.
-// Pure: returns { forward, arrived }; mutates only visitor.yaw.
-export function autoWalkStep(visitor, target, dt) {
-  const d = Math.hypot(target.x - visitor.x, target.z - visitor.z);
-  if (d < ARRIVE_DIST) return { forward: 0, arrived: true };
-  const diff = wrapAngle(yawToward(visitor.x, visitor.z, target.x, target.z) - visitor.yaw);
-  const maxTurn = AUTO_TURN_RATE * Math.max(0, dt);
-  visitor.yaw += Math.max(-maxTurn, Math.min(maxTurn, diff));
-  // slow while still turning, so he does not arc wide past the point
-  const facing = Math.abs(diff);
-  return { forward: facing < 0.5 ? 1 : facing < 1.3 ? 0.4 : 0, arrived: false };
-}
-
 export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput, joystick = null, now = () => performance.now() }) {
   const pointers = new Map();
   const keys = new Set();
@@ -74,26 +53,12 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
   // mouse hold-walk candidate: { id, t, engaged } — mouse only, so
   // touch keeps joystick + drag-look exactly as before
   let holdWalk = null;
-  // click-to-walk target { x, z } and scroll-step momentum
-  let autoTarget = null;
-  let autoStuck = { d: Infinity, t: 0 };
-  let wheelPush = 0;
-  let lastInputT = now();
-  const cancelAuto = () => { autoTarget = null; };
 
   const setCursor = (c) => { canvas.style.cursor = c; };
   setCursor('grab');
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   // no zooming out, ever: swallow wheel and pinch gestures
-  // wheel steps him forward/back (one hand on the mouse: scroll to walk)
-  canvas.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    if (getMode() !== 'explore') return;
-    const lines = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
-    wheelPush = Math.max(-1, Math.min(1, wheelPush - (e.deltaY * lines) / 220));
-    cancelAuto();
-    onInput?.('move');
-  }, { passive: false });
+  canvas.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
 
   const joyCenter = () => {
     const r = joystick.base.getBoundingClientRect();
@@ -137,7 +102,6 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
       // the camera stays locked to Noodle and hold never walks
       if (e.pointerType === 'mouse' && e.button === 0 && getMode() === 'explore') {
         holdWalk = { id: e.pointerId, t: now(), engaged: false };
-        cancelAuto();
       }
     }
   });
@@ -152,7 +116,6 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
     p.y = e.clientY;
     if (!dx && !dy) return;
     if (downInfo) downInfo.moved += Math.hypot(dx, dy);
-    if (downInfo && downInfo.moved > 8) cancelAuto(); // steering by hand wins
     // a second finger is a pinch attempt: no zoom, so it just rests
     if (pointers.size > 1) return;
     onInput?.('look');
@@ -176,7 +139,7 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
       && now() - downInfo.t < 400
       && downInfo.moved < 12
       && Math.hypot(e.clientX - downInfo.x, e.clientY - downInfo.y) < 12;
-    if (wasTap) onTap?.(e.clientX, e.clientY, e.pointerType);
+    if (wasTap) onTap?.(e.clientX, e.clientY);
     downInfo = null;
   }
   canvas.addEventListener('pointerup', release);
@@ -191,7 +154,6 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
     if (moveOf(id)) {
       if (id.startsWith('Arrow') || id.startsWith('arrow')) e.preventDefault();
       if (!keys.has(id)) onInput?.('move');
-      cancelAuto();
     }
     keys.add(id);
   });
@@ -223,26 +185,8 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
   // together, clamped to a circle so diagonals are not faster.
   // Shift hurries whichever of them is walking.
   function input() {
-    const t = now();
-    const dt = Math.min(0.1, Math.max(0, (t - lastInputT) / 1000));
-    lastInputT = t;
     let forward = 0;
     let strafe = 0;
-    // scroll steps decay smoothly
-    forward += wheelPush;
-    wheelPush *= Math.exp(-dt * 3.2);
-    if (Math.abs(wheelPush) < 0.02) wheelPush = 0;
-    // click-to-walk
-    if (autoTarget && getMode() === 'explore') {
-      const step = autoWalkStep(visitor, autoTarget, dt);
-      const dist = Math.hypot(autoTarget.x - visitor.x, autoTarget.z - visitor.z);
-      // blocked by a wall or a hedge: give up after a second of no progress
-      if (dist < autoStuck.d - 0.15) autoStuck = { d: dist, t };
-      if (step.arrived || t - autoStuck.t > 1000) autoTarget = null;
-      else forward += step.forward;
-    } else if (autoTarget) {
-      autoTarget = null;
-    }
     if (holdWalking()) forward += 1;
     for (const k of keys) {
       if (moveOf(k) === 'forward') forward += 1;
@@ -258,10 +202,5 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
     return { forward, strafe, fast: keys.has('shift') || joyPush > 0.92 };
   }
 
-  return {
-    input,
-    // walk to a ground point (called by the page after a click lands on bare ground)
-    walkTo(x, z) { autoTarget = { x, z }; autoStuck = { d: Infinity, t: now() }; onInput?.('move'); },
-    target: () => autoTarget,
-  };
+  return { input };
 }
