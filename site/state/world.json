@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-26T02:20:45.638Z",
- "lastDecisionAt": "2026-12-26T02:20:45.638Z",
- "ticks": 518,
+ "updatedAt": "2026-12-26T03:10:16.215Z",
+ "lastDecisionAt": "2026-12-26T03:10:16.215Z",
+ "ticks": 519,
  "name": "Noodle",
- "energy": 40,
+ "energy": 37,
  "needs": {
-  "hunger": 66,
-  "happiness": 98,
-  "curiosity": 90
+  "hunger": 72,
+  "happiness": 100,
+  "curiosity": 94
  },
  "personality": {
   "traits": {
@@ -17,57 +17,57 @@
    "pride": 60.91,
    "sentimentality": 74.06,
    "mischief": 46,
-   "sociability": 62.16
+   "sociability": 62.22
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -43.3,
+    "strength": -43.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.2,
+    "strength": 43.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.2,
+    "strength": 38.1,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 35.2,
+    "strength": 35.1,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -31.9,
+    "strength": -31.8,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 30,
+    "strength": 29.9,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 5.8,
+    "strength": 5.7,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.6,
+    "strength": 4.5,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -3.7,
+    "strength": -3.6,
     "kind": "activity"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 3.1,
+    "strength": 3,
     "kind": "thing"
    }
   ],
@@ -102,18 +102,26 @@
   "alerts": [],
   "summary": "clear, -8°C (feels -13°C), wind 12 km/h",
   "seedSnowpack": 0.0279,
-  "fetchedAt": "2026-12-26T03:00:18.198Z",
+  "fetchedAt": "2026-12-26T03:10:16.770Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "building my pantry shelves",
-  "thought": "The kitchen wall is currently a structural suggestion. I am adding more studs today, though my long arms keep bumping into the frame. It is a slow, studious dance of cedar and nails, and I feel like an architect of very small, tidy dreams.",
-  "say": "Measuring once, measuring twice, measuring until the wood agrees with me.",
-  "mood": "focused",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buying pantry supplies",
+  "thought": "I wonder if money gets lonely sitting in a dark pocket, or if it secretly enjoys calculating how many planks it can become before Tuesday.",
+  "say": "Hello Walter, I require exactly three things to appease my lumber appetite.",
+  "mood": "cheerful",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  },
+  "keeper": {
+   "id": "walter",
+   "greeting": "Noodle. Mind the plank stack, it leans with intent."
+  }
  },
- "nextCuriosity": "thermal expansion of pine versus spruce",
+ "nextCuriosity": "Thermal expansion in stubborn doorframes",
  "books": [
   {
    "id": "book-2",
@@ -1926,14 +1934,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T16:07:22.360Z",
-   "clock": "2026-12-12 11:07",
-   "location": "park",
-   "text": "I am establishing a municipal department of vertical wood to instruct the wind on its proper vector. My oversized digits shall nail this authority into place.",
-   "weather": "clear, -6°C (feels -13°C), wind 23 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-12T16:37:19.061Z",
    "clock": "2026-12-12 11:37",
@@ -5171,6 +5171,14 @@
    "text": "The kitchen wall is currently a structural suggestion. I am adding more studs today, though my long arms keep bumping into the frame. It is a slow, studious dance of cedar and nails, and I feel like an architect of very small, tidy dreams.",
    "weather": "clear, -8°C (feels -14°C), wind 14 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-26T03:10:16.215Z",
+   "clock": "2026-12-25 22:10",
+   "location": "shops",
+   "text": "I wonder if money gets lonely sitting in a dark pocket, or if it secretly enjoys calculating how many planks it can become before Tuesday.",
+   "weather": "clear, -8°C (feels -13°C), wind 12 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5777,7 +5785,7 @@
   22
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 48,
+ "coins": 46,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -6036,9 +6044,23 @@
    "shop": "bakery",
    "at": "2026-12-25T16:00:17.269Z",
    "clock": "2026-12-25 11:00"
+  },
+  {
+   "kind": "buy",
+   "item": "plank",
+   "name": "a plank",
+   "coins": 2,
+   "shop": "hardware",
+   "at": "2026-12-26T03:10:16.215Z",
+   "clock": "2026-12-25 22:10"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "plank"
+  ],
+  "at": "2026-12-26T03:10:16.215Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6053,7 +6075,14 @@
    "jobs": 0,
    "familiarity": 0,
    "lastAt": null,
-   "lastItem": null
+   "lastItem": null,
+   "favours": 0,
+   "giftsGiven": 0,
+   "giftsReceived": 0,
+   "sharedJokes": 0,
+   "preference": null,
+   "lastFavourAt": null,
+   "lastGiftAt": null
   },
   "petra": {
    "visits": 1,
@@ -6061,15 +6090,29 @@
    "jobs": 0,
    "familiarity": 6,
    "lastAt": "2026-12-25T16:00:17.269Z",
-   "lastItem": "a bran muffin"
+   "lastItem": "a bran muffin",
+   "favours": 0,
+   "giftsGiven": 0,
+   "giftsReceived": 0,
+   "sharedJokes": 0,
+   "preference": null,
+   "lastFavourAt": null,
+   "lastGiftAt": null
   },
   "walter": {
-   "visits": 0,
-   "purchases": 0,
+   "visits": 1,
+   "purchases": 1,
    "jobs": 0,
-   "familiarity": 0,
-   "lastAt": null,
-   "lastItem": null
+   "familiarity": 6,
+   "lastAt": "2026-12-26T03:10:16.215Z",
+   "lastItem": "a plank",
+   "favours": 0,
+   "giftsGiven": 0,
+   "giftsReceived": 0,
+   "sharedJokes": 0,
+   "preference": "a plank",
+   "lastFavourAt": null,
+   "lastGiftAt": null
   },
   "june": {
    "visits": 0,
@@ -6077,7 +6120,14 @@
    "jobs": 0,
    "familiarity": 0,
    "lastAt": null,
-   "lastItem": null
+   "lastItem": null,
+   "favours": 0,
+   "giftsGiven": 0,
+   "giftsReceived": 0,
+   "sharedJokes": 0,
+   "preference": null,
+   "lastFavourAt": null,
+   "lastGiftAt": null
   },
   "ellis": {
    "visits": 0,
@@ -6085,14 +6135,21 @@
    "jobs": 0,
    "familiarity": 0,
    "lastAt": null,
-   "lastItem": null
+   "lastItem": null,
+   "favours": 0,
+   "giftsGiven": 0,
+   "giftsReceived": 0,
+   "sharedJokes": 0,
+   "preference": null,
+   "lastFavourAt": null,
+   "lastGiftAt": null
   }
  },
  "season": {
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-26T02:20:45.638Z"
+  "at": "2026-12-26T03:10:16.215Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6125,9 +6182,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Hooke must have owned a very bossy ruler.",
-  "Springs are just metal having an argument with distance.",
-  "Did you hear that? I think my screws are whispering.",
   "I am only slightly tilted, like the world.",
   "Don't worry, the dust is just the house shedding.",
   "Please do not knock over my sawdust pile.",
@@ -6138,7 +6192,10 @@
   "Who authorized this wind?",
   "Careful, my elbow is a structural hazard.",
   "Do you have a permit for that poke?",
-  "I am currently vibrating with productivity."
+  "I am currently vibrating with productivity.",
+  "My coins are currently debating interest rates.",
+  "Lumber has a very persuasive grain.",
+  "I measure twice and panic once."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
