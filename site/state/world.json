@@ -1,73 +1,73 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-26T12:00:19.667Z",
- "lastDecisionAt": "2026-12-26T12:00:19.667Z",
- "ticks": 530,
+ "updatedAt": "2026-12-26T12:50:27.658Z",
+ "lastDecisionAt": "2026-12-26T12:50:27.658Z",
+ "ticks": 531,
  "name": "Noodle",
- "energy": 94,
+ "energy": 91,
  "needs": {
   "hunger": 100,
-  "happiness": 95,
-  "curiosity": 82
+  "happiness": 89,
+  "curiosity": 78
  },
  "personality": {
   "traits": {
    "bravery": 38.91,
-   "tidiness": 68.4,
-   "pride": 61.03,
+   "tidiness": 68.46,
+   "pride": 61.09,
    "sentimentality": 74.24,
    "mischief": 46,
-   "sociability": 62.54
+   "sociability": 62.51
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -44.3,
+    "strength": -45.3,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 43.1,
+    "strength": 43,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 42,
+    "strength": 41.9,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 34,
+    "strength": 33.9,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -30.7,
+    "strength": -30.6,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.8,
+    "strength": 28.7,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 9.6,
+    "strength": 9.5,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 4.6,
+    "strength": 4.5,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 3.4,
+    "strength": 3.3,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -2.5,
+    "strength": -2.4,
     "kind": "activity"
    }
   ],
@@ -87,30 +87,30 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -10.2,
-  "feels": -14.9,
+  "temp": -10.3,
+  "feels": -15,
   "wind": 8.2,
-  "gust": 29.2,
-  "visibility": 17700,
+  "gust": 30.2,
+  "visibility": 17500,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 0,
   "aqi": 52,
-  "cloud": 1,
+  "cloud": 2,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
   "summary": "clear, -10°C (feels -15°C), wind 8 km/h",
   "seedSnowpack": 0.0338,
-  "fetchedAt": "2026-12-26T12:35:19.046Z",
+  "fetchedAt": "2026-12-26T12:50:28.483Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "enjoying spinning porcelain top",
-  "thought": "I spun Ryf's porcelain top on the cedar table, and it wobbled twice before finding its balance. I suspect small spinning discs hold secret opinions about gravity.",
-  "say": "That top is entirely too glamorous for a Tuesday.",
-  "mood": "sentimental",
+  "activity": "working on pantry shelves",
+  "thought": "The pantry shelf boards insisted on being four inches longer than the wall, which I solved by glaring at them until they shrank. They did not, so I sawed them anyway.",
+  "say": "Measuring twice proves the tape measure has a very flexible imagination.",
+  "mood": "cheerful",
   "source": "gemini"
  },
  "nextCuriosity": "Centripetal force",
@@ -1926,14 +1926,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-13T18:45:15.421Z",
-   "clock": "2026-12-13 13:45",
-   "location": "park",
-   "text": "Science says wind is just air moving because of temperature differences, which means the atmosphere is throwing a massive, invisible tantrum at minus seven.",
-   "weather": "cloudy, -7°C (feels -14°C), wind 21 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-13T19:35:11.153Z",
    "clock": "2026-12-13 14:35",
@@ -5171,6 +5163,14 @@
    "text": "I spun Ryf's porcelain top on the cedar table, and it wobbled twice before finding its balance. I suspect small spinning discs hold secret opinions about gravity.",
    "weather": "clear, -10°C (feels -15°C), wind 8 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-26T12:50:27.658Z",
+   "clock": "2026-12-26 07:50",
+   "location": "home",
+   "text": "The pantry shelf boards insisted on being four inches longer than the wall, which I solved by glaring at them until they shrank. They did not, so I sawed them anyway.",
+   "weather": "clear, -10°C (feels -15°C), wind 8 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5178,12 +5178,12 @@
  "reflectedAt": "2026-12-26T04:45:18.390Z",
  "reno": {
   "stage": 3,
-  "progress": 55,
+  "progress": 57,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted a small cedar wedge beneath the newly framed doorway header to keep things level."
+  "note": "Nailed two vertical studs into the kitchen-bathroom frame and checked plumb twice."
  },
- "wood": 22.5,
+ "wood": 21.5,
  "forest": {
   "slots": {
    "0": {
@@ -5289,7 +5289,7 @@
    "name": "Pantry Shelves",
    "why": "Because bottled jars deserve a wooden home.",
    "builds": "pantry-shelves",
-   "progress": 8,
+   "progress": 11,
    "startedAt": "2026-12-26T00:45:20.232Z",
    "needs": {
     "plank": 2,
@@ -5300,7 +5300,7 @@
     "plank": 1,
     "screws": 1
    },
-   "note": "Aligned the support frame for the future shelves; the wood is starting to look like a pantry and less like a pile of lumber."
+   "note": "Fitted the first cross-brace of the pantry shelves with three brass screws."
   }
  ],
  "structures": [
@@ -6148,7 +6148,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-26T12:00:19.667Z"
+  "at": "2026-12-26T12:50:27.658Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6181,9 +6181,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Do you have a permit for that poke?",
-  "I am currently vibrating with productivity.",
-  "My coins are currently debating interest rates.",
   "Lumber has a very persuasive grain.",
   "I measure twice and panic once.",
   "Careful, my elbow is a structural hazard.",
@@ -6194,7 +6191,10 @@
   "Brass hinges have very firm opinions.",
   "Gravity is just stubborn downwards.",
   "My hat has opinions.",
-  "Show me a screw with manners."
+  "Show me a screw with manners.",
+  "Planks should come pre-apologized for.",
+  "Sawdust is just woodworking confetti.",
+  "My hammer has strong opinions about thumbs."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
