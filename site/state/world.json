@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-26T07:10:17.841Z",
- "lastDecisionAt": "2026-12-26T07:10:17.841Z",
- "ticks": 524,
+ "updatedAt": "2026-12-26T08:00:15.136Z",
+ "lastDecisionAt": "2026-12-26T08:00:15.136Z",
+ "ticks": 525,
  "name": "Noodle",
- "energy": 70,
+ "energy": 79,
  "needs": {
-  "hunger": 86,
+  "hunger": 88,
   "happiness": 100,
-  "curiosity": 86
+  "curiosity": 85
  },
  "personality": {
   "traits": {
@@ -22,52 +22,52 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -43.8,
+    "strength": -43.7,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.6,
+    "strength": 42.5,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.7,
+    "strength": 40.6,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 34.6,
+    "strength": 34.5,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -31.3,
+    "strength": -31.2,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 29.4,
+    "strength": 29.3,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6.4,
+    "strength": 6.3,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 5.2,
+    "strength": 5.1,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 4,
+    "strength": 3.9,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -3.1,
+    "strength": -3,
     "kind": "activity"
    }
   ],
@@ -87,29 +87,29 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -7.2,
-  "feels": -12.3,
-  "wind": 12.4,
-  "gust": 28.1,
-  "visibility": 18400,
+  "temp": -7.5,
+  "feels": -12.4,
+  "wind": 11.1,
+  "gust": 26.6,
+  "visibility": 17800,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 0,
-  "aqi": 53,
-  "cloud": 0,
+  "aqi": 54,
+  "cloud": 10,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -7°C (feels -12°C), wind 12 km/h",
+  "summary": "clear, -7°C (feels -12°C), wind 11 km/h",
   "seedSnowpack": 0.0274,
-  "fetchedAt": "2026-12-26T07:45:18.155Z",
+  "fetchedAt": "2026-12-26T08:00:15.926Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... the moon owes me a biscuit...",
-  "say": "mmf... I am a closed book...",
+  "thought": "zzz... my fingers are filing a report...",
+  "say": "zzz... the ears are off duty...",
   "mood": "sleepy",
   "source": "instinct"
  },
@@ -1926,14 +1926,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-12T23:32:08.745Z",
-   "clock": "2026-12-12 18:32",
-   "location": "library",
-   "text": "I read that snowflakes appear white solely by scattering sunlight. This transparent deception deeply offends my porcelain sensibilities. Ice is lying to our eyeballs.",
-   "weather": "clear, -7°C (feels -13°C), wind 15 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-13T07:54:44.158Z",
    "clock": "2026-12-13 02:54",
@@ -5170,6 +5162,14 @@
    "location": "home",
    "text": "zzz... the moon owes me a biscuit...",
    "weather": "clear, -9°C (feels -13°C), wind 8 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-26T08:00:15.136Z",
+   "clock": "2026-12-26 03:00",
+   "location": "home",
+   "text": "zzz... my fingers are filing a report...",
+   "weather": "clear, -7°C (feels -12°C), wind 11 km/h",
    "source": "instinct"
   }
  ],
