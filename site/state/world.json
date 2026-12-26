@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-26T12:50:27.658Z",
- "lastDecisionAt": "2026-12-26T12:50:27.658Z",
- "ticks": 531,
+ "updatedAt": "2026-12-26T13:35:32.645Z",
+ "lastDecisionAt": "2026-12-26T13:35:32.645Z",
+ "ticks": 532,
  "name": "Noodle",
- "energy": 91,
+ "energy": 88,
  "needs": {
   "hunger": 100,
-  "happiness": 89,
-  "curiosity": 78
+  "happiness": 87,
+  "curiosity": 82
  },
  "personality": {
   "traits": {
@@ -17,57 +17,57 @@
    "pride": 61.09,
    "sentimentality": 74.24,
    "mischief": 46,
-   "sociability": 62.51
+   "sociability": 62.57
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -45.3,
+    "strength": -45.2,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 43,
+    "strength": 42.9,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 41.9,
+    "strength": 41.8,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 33.9,
+    "strength": 33.8,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -30.6,
+    "strength": -30.5,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.7,
+    "strength": 28.6,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 9.5,
+    "strength": 9.4,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 4.5,
+    "strength": 4.4,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 3.3,
+    "strength": 3.2,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -2.4,
+    "strength": -2.3,
     "kind": "activity"
    }
   ],
@@ -102,18 +102,26 @@
   "alerts": [],
   "summary": "clear, -10°C (feels -14°C), wind 9 km/h",
   "seedSnowpack": 0.0338,
-  "fetchedAt": "2026-12-26T13:30:19.223Z",
+  "fetchedAt": "2026-12-26T13:35:33.832Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "working on pantry shelves",
-  "thought": "The pantry shelf boards insisted on being four inches longer than the wall, which I solved by glaring at them until they shrank. They did not, so I sawed them anyway.",
-  "say": "Measuring twice proves the tape measure has a very flexible imagination.",
-  "mood": "cheerful",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buying pantry shelf supplies",
+  "thought": "I walked into Timber & Tack with my coins jingling like a nervous pocketful of crickets. Walter greeted me, and I traded two heavy coins for a fresh plank and plant labels, absolutely certain that wood grain stores yesterday's gossip.",
+  "say": "Good morning, Walter, one plank and some labels to keep my shelves polite.",
+  "mood": "focused",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  },
+  "keeper": {
+   "id": "walter",
+   "greeting": "Back again? The nails missed you. So did I, a bit. How is spinning porcelain top treating you?"
+  }
  },
- "nextCuriosity": "Centripetal force",
+ "nextCuriosity": "Pneumatic pressure in wooden joints",
  "books": [
   {
    "id": "book-2",
@@ -1926,14 +1934,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-13T19:35:11.153Z",
-   "clock": "2026-12-13 14:35",
-   "location": "workbench",
-   "text": "That cast-iron bench vise has been smirking at me all afternoon. It refused to let go of my brass rod until I tapped it with a tiny mallet and reminded it who owns the oil can.",
-   "weather": "cloudy, -7°C (feels -14°C), wind 20 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-13T20:20:14.999Z",
    "clock": "2026-12-13 15:20",
@@ -5171,6 +5171,14 @@
    "text": "The pantry shelf boards insisted on being four inches longer than the wall, which I solved by glaring at them until they shrank. They did not, so I sawed them anyway.",
    "weather": "clear, -10°C (feels -15°C), wind 8 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-26T13:35:32.645Z",
+   "clock": "2026-12-26 08:35",
+   "location": "shops",
+   "text": "I walked into Timber & Tack with my coins jingling like a nervous pocketful of crickets. Walter greeted me, and I traded two heavy coins for a fresh plank and plant labels, absolutely certain that wood grain stores yesterday's gossip.",
+   "weather": "clear, -10°C (feels -14°C), wind 9 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5780,7 +5788,7 @@
   22
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 45,
+ "coins": 43,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -6057,9 +6065,23 @@
    "shop": "hardware",
    "at": "2026-12-26T11:10:28.761Z",
    "clock": "2026-12-26 06:10"
+  },
+  {
+   "kind": "buy",
+   "item": "plank",
+   "name": "a plank",
+   "coins": 2,
+   "shop": "hardware",
+   "at": "2026-12-26T13:35:32.645Z",
+   "clock": "2026-12-26 08:35"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "plank"
+  ],
+  "at": "2026-12-26T13:35:32.645Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6099,17 +6121,17 @@
    "lastGiftAt": null
   },
   "walter": {
-   "visits": 2,
-   "purchases": 2,
+   "visits": 3,
+   "purchases": 3,
    "jobs": 0,
-   "familiarity": 12,
-   "lastAt": "2026-12-26T11:10:28.761Z",
-   "lastItem": "a packet of screws",
+   "familiarity": 18,
+   "lastAt": "2026-12-26T13:35:32.645Z",
+   "lastItem": "a plank",
    "favours": 0,
    "giftsGiven": 0,
    "giftsReceived": 0,
    "sharedJokes": 0,
-   "preference": "a packet of screws",
+   "preference": "a plank",
    "lastFavourAt": null,
    "lastGiftAt": null
   },
@@ -6148,7 +6170,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-26T12:50:27.658Z"
+  "at": "2026-12-26T13:35:32.645Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6181,9 +6203,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Lumber has a very persuasive grain.",
-  "I measure twice and panic once.",
-  "Careful, my elbow is a structural hazard.",
   "I am just a collection of sticks held together by caution.",
   "Did you come here to help, or are you just admiring the sawdust?",
   "Do screwdrivers get dizzy?",
@@ -6194,13 +6213,16 @@
   "Show me a screw with manners.",
   "Planks should come pre-apologized for.",
   "Sawdust is just woodworking confetti.",
-  "My hammer has strong opinions about thumbs."
+  "My hammer has strong opinions about thumbs.",
+  "Coins have gotten heavier since breakfast.",
+  "The saw is glaring at me from the bench.",
+  "Shelf boards are notoriously slippery when argued with."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
  "christmasSeenYear": 2026,
  "humour": {
-  "level": 1.6,
+  "level": 1.7,
   "styles": [
    "literal misunderstandings"
   ],
