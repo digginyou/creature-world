@@ -6087,6 +6087,38 @@
    "lastItem": null
   }
  },
+ "season": {
+  "id": "winter",
+  "christmas": true,
+  "blend": 1,
+  "at": "2026-12-26T01:25:31.717Z"
+ },
+ "storyArc": {
+  "id": "garden-for-spring",
+  "chapter": 0,
+  "startedAt": "2026-12-26T01:25:31.717Z",
+  "chapterAt": "2026-12-26T01:25:31.717Z",
+  "chaptersDone": [],
+  "completedAt": null
+ },
+ "arcHistory": [],
+ "arcCooldownUntil": null,
+ "yearGoal": {
+  "id": "garden-feeds-cafe",
+  "year": 2026,
+  "startedAt": "2026-12-26T01:25:31.717Z",
+  "baseline": {
+   "books": 51,
+   "earned": 0,
+   "sketches": 0,
+   "finished": 11
+  },
+  "progress": 0,
+  "milestonesSeen": [],
+  "lastProgressDate": null,
+  "completedAt": null
+ },
+ "goalHistory": [],
  "jobs": null,
  "sketchbook": false,
  "sketches": 0,
