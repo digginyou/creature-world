@@ -1,73 +1,73 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-26T11:10:28.761Z",
- "lastDecisionAt": "2026-12-26T11:10:28.761Z",
- "ticks": 529,
+ "updatedAt": "2026-12-26T12:00:19.667Z",
+ "lastDecisionAt": "2026-12-26T12:00:19.667Z",
+ "ticks": 530,
  "name": "Noodle",
- "energy": 97,
+ "energy": 94,
  "needs": {
   "hunger": 100,
-  "happiness": 98,
-  "curiosity": 86
+  "happiness": 95,
+  "curiosity": 82
  },
  "personality": {
   "traits": {
    "bravery": 38.91,
-   "tidiness": 68.34,
-   "pride": 60.97,
-   "sentimentality": 74.15,
+   "tidiness": 68.4,
+   "pride": 61.03,
+   "sentimentality": 74.24,
    "mischief": 46,
-   "sociability": 62.41
+   "sociability": 62.54
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -43.3,
+    "strength": -44.3,
     "kind": "home"
    },
    {
-    "thing": "making things by hand",
-    "strength": 42.1,
-    "kind": "activity"
-   },
-   {
     "thing": "gifts and letters from visitors",
-    "strength": 40.2,
+    "strength": 43.1,
     "kind": "people"
    },
    {
+    "thing": "making things by hand",
+    "strength": 42,
+    "kind": "activity"
+   },
+   {
     "thing": "the library",
-    "strength": 34.1,
+    "strength": 34,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -30.8,
+    "strength": -30.7,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.9,
+    "strength": 28.8,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 5.9,
+    "strength": 9.6,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 4.7,
+    "strength": 4.6,
     "kind": "place"
    },
    {
     "thing": "bakery windows",
-    "strength": 3.5,
+    "strength": 3.4,
     "kind": "food"
    },
    {
     "thing": "parting with treasures",
-    "strength": -2.6,
+    "strength": -2.5,
     "kind": "activity"
    }
   ],
@@ -87,41 +87,33 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -9.8,
-  "feels": -14.4,
+  "temp": -10,
+  "feels": -14.6,
   "wind": 8,
-  "gust": 29.9,
-  "visibility": 17600,
+  "gust": 29.5,
+  "visibility": 17200,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 0,
-  "aqi": 53,
+  "aqi": 52,
   "cloud": 0,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -10°C (feels -14°C), wind 8 km/h",
+  "summary": "clear, -10°C (feels -15°C), wind 8 km/h",
   "seedSnowpack": 0.0338,
-  "fetchedAt": "2026-12-26T11:45:17.970Z",
+  "fetchedAt": "2026-12-26T12:00:20.636Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying pantry screws",
-  "thought": "Walter greeted me over the counter at Timber & Tack, and I wondered if nails ever dream of becoming something less pointy while sitting in their bins.",
-  "say": "Hello Walter, I require a packet of screws for science.",
-  "mood": "curious",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  },
-  "keeper": {
-   "id": "walter",
-   "greeting": "Back again? The nails missed you. So did I, a bit. How is spinning porcelain top treating you?"
-  }
+  "location": "home",
+  "activity": "enjoying spinning porcelain top",
+  "thought": "I spun Ryf's porcelain top on the cedar table, and it wobbled twice before finding its balance. I suspect small spinning discs hold secret opinions about gravity.",
+  "say": "That top is entirely too glamorous for a Tuesday.",
+  "mood": "sentimental",
+  "source": "gemini"
  },
- "nextCuriosity": "whether iron nails feel cold in winter",
+ "nextCuriosity": "Centripetal force",
  "books": [
   {
    "id": "book-2",
@@ -1934,14 +1926,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-13T17:55:24.810Z",
-   "clock": "2026-12-13 12:55",
-   "location": "library",
-   "text": "This book claims standing rigging does not move, yet I distinctly saw a rope vibrate in a draft. Clearly, stationary objects are lying to me.",
-   "weather": "cloudy, -7°C (feels -14°C), wind 21 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-13T18:45:15.421Z",
    "clock": "2026-12-13 13:45",
@@ -5179,6 +5163,14 @@
    "text": "Walter greeted me over the counter at Timber & Tack, and I wondered if nails ever dream of becoming something less pointy while sitting in their bins.",
    "weather": "clear, -9°C (feels -14°C), wind 9 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-26T12:00:19.667Z",
+   "clock": "2026-12-26 07:00",
+   "location": "home",
+   "text": "I spun Ryf's porcelain top on the cedar table, and it wobbled twice before finding its balance. I suspect small spinning discs hold secret opinions about gravity.",
+   "weather": "clear, -10°C (feels -15°C), wind 8 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5186,12 +5178,12 @@
  "reflectedAt": "2026-12-26T04:45:18.390Z",
  "reno": {
   "stage": 3,
-  "progress": 53,
+  "progress": 55,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Carefully measured, cut, and secured two cedar studs to form the pantry frame header."
+  "note": "Fitted a small cedar wedge beneath the newly framed doorway header to keep things level."
  },
- "wood": 23.5,
+ "wood": 22.5,
  "forest": {
   "slots": {
    "0": {
@@ -5297,7 +5289,7 @@
    "name": "Pantry Shelves",
    "why": "Because bottled jars deserve a wooden home.",
    "builds": "pantry-shelves",
-   "progress": 7,
+   "progress": 8,
    "startedAt": "2026-12-26T00:45:20.232Z",
    "needs": {
     "plank": 2,
@@ -5305,7 +5297,8 @@
     "labels": 1
    },
    "got": {
-    "plank": 1
+    "plank": 1,
+    "screws": 1
    },
    "note": "Aligned the support frame for the future shelves; the wood is starting to look like a pantry and less like a pile of lumber."
   }
@@ -5756,10 +5749,10 @@
    "from": "Ryf",
    "at": "2026-12-24T05:10:18.951Z",
    "note": "Spins with dangerous enthusiasm; keep away from the biscuits.",
-   "lastUsedAt": "2026-12-26T03:55:16.577Z",
-   "lastUsedTick": 520,
-   "uses": 2,
-   "sentiment": 26
+   "lastUsedAt": "2026-12-26T12:00:19.667Z",
+   "lastUsedTick": 530,
+   "uses": 3,
+   "sentiment": 33
   }
  ],
  "processedMail": [
@@ -6066,12 +6059,7 @@
    "clock": "2026-12-26 06:10"
   }
  ],
- "parcel": {
-  "items": [
-   "screws"
-  ],
-  "at": "2026-12-26T11:10:28.761Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6160,7 +6148,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-26T11:10:28.761Z"
+  "at": "2026-12-26T12:00:19.667Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6193,9 +6181,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My arms are longer than my ambition.",
-  "Who authorized this wind?",
-  "Careful, my elbow is a structural hazard.",
   "Do you have a permit for that poke?",
   "I am currently vibrating with productivity.",
   "My coins are currently debating interest rates.",
@@ -6206,7 +6191,10 @@
   "Did you come here to help, or are you just admiring the sawdust?",
   "Do screwdrivers get dizzy?",
   "My hat is exceptionally level today.",
-  "Brass hinges have very firm opinions."
+  "Brass hinges have very firm opinions.",
+  "Gravity is just stubborn downwards.",
+  "My hat has opinions.",
+  "Show me a screw with manners."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
@@ -6224,10 +6212,10 @@
   "id": "gift-22",
   "name": "spinning porcelain top",
   "from": "Ryf",
-  "sentiment": 26
+  "sentiment": 33
  },
  "giftUse": {
-  "lastTick": 520,
+  "lastTick": 530,
   "lastGiftId": "gift-22"
  }
 }
