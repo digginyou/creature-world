@@ -1,63 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T02:15:25.157Z",
- "lastDecisionAt": "2026-12-27T02:15:25.157Z",
- "ticks": 548,
+ "updatedAt": "2026-12-27T03:00:37.337Z",
+ "lastDecisionAt": "2026-12-27T03:00:37.337Z",
+ "ticks": 549,
  "name": "Noodle",
- "energy": 40,
+ "energy": 37,
  "needs": {
-  "hunger": 100,
-  "happiness": 46,
-  "curiosity": 76
+  "hunger": 76,
+  "happiness": 56,
+  "curiosity": 86
  },
  "personality": {
   "traits": {
-   "bravery": 38.97,
+   "bravery": 39.12,
    "tidiness": 69.12,
    "pride": 62.01,
    "sentimentality": 74.3,
    "mischief": 46,
-   "sociability": 62.39
+   "sociability": 62.48
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -54.7,
+    "strength": -54.6,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.3,
+    "strength": 41.2,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 40.2,
+    "strength": 40.1,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 34.2,
+    "strength": 34.1,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -28.9,
+    "strength": -28.8,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27,
+    "strength": 26.9,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 7.8,
+    "strength": 7.7,
     "kind": "thing"
    },
    {
+    "thing": "bakery windows",
+    "strength": 5.9,
+    "kind": "food"
+   },
+   {
     "thing": "Winterpeg Main Street",
-    "strength": 2.8,
+    "strength": 4.6,
     "kind": "place"
    }
   ],
@@ -79,11 +84,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -7.1,
+  "temp": -6.8,
   "feels": -11.7,
-  "wind": 9.5,
-  "gust": 28.4,
-  "visibility": 18200,
+  "wind": 11.5,
+  "gust": 31.3,
+  "visibility": 20400,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 0,
@@ -92,20 +97,30 @@
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -7°C (feels -12°C), wind 10 km/h",
+  "summary": "clear, -7°C (feels -12°C), wind 12 km/h",
   "seedSnowpack": 0.0323,
-  "fetchedAt": "2026-12-27T02:45:17.252Z",
+  "fetchedAt": "2026-12-27T03:00:38.578Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "fixing pantry shelf brackets",
-  "thought": "My long thin arms are reaching into the vertical void while my porcelain-free ears listen to the weather report outside. The framing sawdust continues its silent protest.",
-  "say": "The wall stud is looking at me with absolute mathematical disrespect.",
-  "mood": "restless",
-  "source": "gemini"
+  "location": "town",
+  "activity": "visiting Mabel's café for hot cocoa",
+  "thought": "My stomach is currently filing formal complaints against my ribs. I wonder if hot cocoa counts as a liquid architect or just very wet chocolate.",
+  "say": "Good evening, Mabel! Is the cocoa listening to reason yet?",
+  "mood": "hungry",
+  "source": "gemini",
+  "cafe": {
+   "venue": "cafe",
+   "item": "cocoa",
+   "name": "a hot cocoa",
+   "price": 2
+  },
+  "keeper": {
+   "id": "mabel",
+   "greeting": "Well now, a customer with excellent ears. Sit anywhere, dear."
+  }
  },
- "nextCuriosity": "Thermal contraction coefficients",
+ "nextCuriosity": "Why cocoa gets lonely in a big mug",
  "books": [
   {
    "id": "book-2",
@@ -2029,14 +2044,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T05:35:16.599Z",
-   "clock": "2026-12-14 00:35",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -10°C (feels -16°C), wind 15 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-14T06:25:12.557Z",
    "clock": "2026-12-14 01:25",
@@ -5266,6 +5273,14 @@
    "text": "My long thin arms are reaching into the vertical void while my porcelain-free ears listen to the weather report outside. The framing sawdust continues its silent protest.",
    "weather": "clear, -6°C (feels -11°C), wind 13 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-27T03:00:37.337Z",
+   "clock": "2026-12-26 22:00",
+   "location": "town",
+   "text": "My stomach is currently filing formal complaints against my ribs. I wonder if hot cocoa counts as a liquid architect or just very wet chocolate.",
+   "weather": "clear, -7°C (feels -12°C), wind 12 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5533,6 +5548,19 @@
   }
  ],
  "snowpack": 0.0319,
+ "web": {
+  "day": null,
+  "count": 0,
+  "notes": []
+ },
+ "letters": {
+  "pending": [],
+  "sent": [],
+  "rejected": 0,
+  "nextId": 1,
+  "lastDay": null,
+  "todayCount": 0
+ },
  "visitors": [
   {
    "name": "Maya",
@@ -5885,7 +5913,7 @@
   22
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 40,
+ "coins": 38,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -6190,6 +6218,15 @@
    "shop": "hardware",
    "at": "2026-12-26T22:15:35.196Z",
    "clock": "2026-12-26 17:15"
+  },
+  {
+   "kind": "cafe",
+   "item": "cocoa",
+   "name": "a hot cocoa",
+   "coins": 2,
+   "shop": "cafe",
+   "at": "2026-12-27T03:00:37.337Z",
+   "clock": "2026-12-26 22:00"
   }
  ],
  "parcel": null,
@@ -6202,17 +6239,17 @@
  },
  "keepers": {
   "mabel": {
-   "visits": 0,
-   "purchases": 0,
+   "visits": 1,
+   "purchases": 1,
    "jobs": 0,
-   "familiarity": 0,
-   "lastAt": null,
-   "lastItem": null,
+   "familiarity": 6,
+   "lastAt": "2026-12-27T03:00:37.337Z",
+   "lastItem": "a hot cocoa",
    "favours": 0,
    "giftsGiven": 0,
    "giftsReceived": 0,
    "sharedJokes": 0,
-   "preference": null,
+   "preference": "a hot cocoa",
    "lastFavourAt": null,
    "lastGiftAt": null
   },
@@ -6281,7 +6318,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-27T02:15:25.157Z"
+  "at": "2026-12-27T03:00:37.337Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6303,9 +6340,9 @@
    "sketches": 0,
    "finished": 11
   },
-  "progress": 0,
+  "progress": 1,
   "milestonesSeen": [],
-  "lastProgressDate": null,
+  "lastProgressDate": "2026-12-26",
   "completedAt": null
  },
  "goalHistory": [],
@@ -6314,9 +6351,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "The saw has developed opinions.",
-  "I demand an apology from this hammer.",
-  "Who left this perpendicular wall here?",
   "My screws are having an intellectual debate.",
   "That is a remarkably opinionated hammer.",
   "Do not tap my head, it sounds like a teacup.",
@@ -6327,13 +6361,16 @@
   "Measure twice, weep once.",
   "Do not trust a screw that winks.",
   "My elbows require a filing system.",
-  "Gravity is entirely overrated."
+  "Gravity is entirely overrated.",
+  "I have measured my hunger in units of severe regret.",
+  "My long arms are strictly decorative when soup is involved.",
+  "The frost on the window looks remarkably well-read."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
  "christmasSeenYear": 2026,
  "humour": {
-  "level": 1.8,
+  "level": 1.9,
   "styles": [
    "literal misunderstandings",
    "deadpan documentary narration"
