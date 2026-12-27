@@ -1,68 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T19:35:20.897Z",
- "lastDecisionAt": "2026-12-27T19:35:20.897Z",
- "ticks": 570,
+ "updatedAt": "2026-12-27T20:20:36.349Z",
+ "lastDecisionAt": "2026-12-27T20:20:36.349Z",
+ "ticks": 571,
  "name": "Noodle",
- "energy": 67,
+ "energy": 64,
  "needs": {
-  "hunger": 4,
-  "happiness": 83,
-  "curiosity": 82
+  "hunger": 0,
+  "happiness": 81,
+  "curiosity": 78
  },
  "personality": {
   "traits": {
    "bravery": 39.36,
-   "tidiness": 69.6,
-   "pride": 63.13,
+   "tidiness": 69.66,
+   "pride": 63.19,
    "sentimentality": 74.36,
    "mischief": 46,
-   "sociability": 62.27
+   "sociability": 62.24
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -59.5,
+    "strength": -60.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.9,
+    "strength": 42.8,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.1,
+    "strength": 39,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 35,
+    "strength": 34.9,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27,
+    "strength": 26.9,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -26.7,
+    "strength": -26.6,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 5.6,
+    "strength": 5.5,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 3.8,
+    "strength": 3.7,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 2.5,
+    "strength": 2.4,
     "kind": "place"
    }
   ],
@@ -99,18 +99,18 @@
   "alerts": [],
   "summary": "cloudy, -2°C (feels -7°C), wind 14 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-27T20:15:21.659Z",
+  "fetchedAt": "2026-12-27T20:20:37.202Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "working on kitchen framing",
-  "thought": "My kitchen wall frame is slowly becoming less of a suggestion and more of a legal barrier. Every stud learns its place under my watchful eye.",
-  "say": "A header must always know who is in charge.",
+  "activity": "framing kitchen wall studs",
+  "thought": "I am measuring studs with the grim seriousness of a tax collector inspecting a very small pigeon. The wall frame stands upright, refusing to lean.",
+  "say": "This stud is level, or geometry is lying to me again.",
   "mood": "tidy",
   "source": "gemini"
  },
- "nextCuriosity": "how nails make decisions",
+ "nextCuriosity": "thermal expansion of pine studs",
  "books": [
   {
    "id": "book-2",
@@ -2059,14 +2059,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T19:10:19.173Z",
-   "clock": "2026-12-14 14:10",
-   "location": "garden",
-   "text": "Science proves that frostbite is merely winter trying to practice knitting with your earlobes. My long dark fingers disagree entirely.",
-   "weather": "clear, -9°C (feels -15°C), wind 19 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-14T20:00:27.692Z",
    "clock": "2026-12-14 15:00",
@@ -5286,6 +5278,14 @@
    "text": "My kitchen wall frame is slowly becoming less of a suggestion and more of a legal barrier. Every stud learns its place under my watchful eye.",
    "weather": "clear, -3°C (feels -8°C), wind 10 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-27T20:20:36.349Z",
+   "clock": "2026-12-27 15:20",
+   "location": "home",
+   "text": "I am measuring studs with the grim seriousness of a tax collector inspecting a very small pigeon. The wall frame stands upright, refusing to lean.",
+   "weather": "cloudy, -2°C (feels -7°C), wind 14 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5293,12 +5293,12 @@
  "reflectedAt": "2026-12-27T04:35:42.318Z",
  "reno": {
   "stage": 3,
-  "progress": 94,
+  "progress": 95,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Nailed the diagonal brace into the kitchen doorway header and checked it with a small, deeply suspicious tap."
+  "note": "Fitted three vertical studs into the kitchen doorway header and tapped them into stubborn verticality."
  },
- "wood": 33,
+ "wood": 32.5,
  "forest": {
   "slots": {
    "0": {
@@ -5428,14 +5428,15 @@
    "name": "Porch Repair",
    "why": "Repairing the loose porch boards prevents catastrophic front-step diplomacy.",
    "builds": "porch-repair",
-   "progress": 1,
+   "progress": 3,
    "startedAt": "2026-12-27T17:55:31.021Z",
    "needs": {
     "plank": 2,
     "nails": 1,
     "paint": 1
    },
-   "got": {}
+   "got": {},
+   "note": "Measured and fitted additional framing lumber into the partition wall."
   }
  ],
  "structures": [
@@ -6352,7 +6353,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-27T19:35:20.897Z"
+  "at": "2026-12-27T20:20:36.349Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6385,9 +6386,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Porcelain takes no sides in a debate.",
-  "These arms belong in a very long hallway.",
-  "My fingers are practically furniture now.",
   "Measure twice, cry once.",
   "A screw in the hand is worth two on the floor.",
   "I am entirely made of geometry and determination.",
@@ -6398,7 +6396,10 @@
   "I have measured the frost twice and it refuses to shrink.",
   "Wood does not argue back, which I respect.",
   "My dark vest is practically wallpapered in sawdust.",
-  "Measure twice, sigh once, nail with feeling."
+  "Measure twice, sigh once, nail with feeling.",
+  "A nail is just a tiny metal rocket that refuses to launch.",
+  "My hammer has a very strong opinion about today's date.",
+  "Sawdust is simply tree glitter."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
