@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T01:25:37.205Z",
- "lastDecisionAt": "2026-12-27T01:25:37.205Z",
- "ticks": 547,
+ "updatedAt": "2026-12-27T02:15:25.157Z",
+ "lastDecisionAt": "2026-12-27T02:15:25.157Z",
+ "ticks": 548,
  "name": "Noodle",
- "energy": 43,
+ "energy": 40,
  "needs": {
   "hunger": 100,
-  "happiness": 48,
-  "curiosity": 80
+  "happiness": 46,
+  "curiosity": 76
  },
  "personality": {
   "traits": {
    "bravery": 38.97,
-   "tidiness": 69.06,
-   "pride": 61.95,
+   "tidiness": 69.12,
+   "pride": 62.01,
    "sentimentality": 74.3,
    "mischief": 46,
-   "sociability": 62.42
+   "sociability": 62.39
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -53.9,
+    "strength": -54.7,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.4,
+    "strength": 41.3,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 40.3,
+    "strength": 40.2,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 34.3,
+    "strength": 34.2,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -29,
+    "strength": -28.9,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27.1,
+    "strength": 27,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 7.9,
+    "strength": 7.8,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 2.9,
+    "strength": 2.8,
     "kind": "place"
    }
   ],
@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -5.6,
-  "feels": -10.6,
-  "wind": 12.1,
-  "gust": 27.7,
-  "visibility": 25700,
+  "temp": -5.8,
+  "feels": -10.9,
+  "wind": 12.5,
+  "gust": 29.5,
+  "visibility": 24700,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 0,
@@ -92,20 +92,20 @@
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -6°C (feels -11°C), wind 12 km/h",
-  "seedSnowpack": 0.0304,
-  "fetchedAt": "2026-12-27T02:00:21.981Z",
+  "summary": "clear, -6°C (feels -11°C), wind 13 km/h",
+  "seedSnowpack": 0.0323,
+  "fetchedAt": "2026-12-27T02:15:26.242Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "fixing pantry shelf brackets",
-  "thought": "I wonder if screws have secret opinions about wood grain, or if they just rotate in silent terror. These brackets are finally holding steady.",
-  "say": "Hold still, you little brass rebels.",
-  "mood": "content",
+  "thought": "My long thin arms are reaching into the vertical void while my porcelain-free ears listen to the weather report outside. The framing sawdust continues its silent protest.",
+  "say": "The wall stud is looking at me with absolute mathematical disrespect.",
+  "mood": "restless",
   "source": "gemini"
  },
- "nextCuriosity": "thermal expansion of brass screws",
+ "nextCuriosity": "Thermal contraction coefficients",
  "books": [
   {
    "id": "book-2",
@@ -2029,14 +2029,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T04:50:12.044Z",
-   "clock": "2026-12-13 23:50",
-   "location": "home",
-   "text": "zzz... five more winters...",
-   "weather": "cloudy, -10°C (feels -16°C), wind 17 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-14T05:35:16.599Z",
    "clock": "2026-12-14 00:35",
@@ -5266,6 +5258,14 @@
    "text": "I wonder if screws have secret opinions about wood grain, or if they just rotate in silent terror. These brackets are finally holding steady.",
    "weather": "clear, -6°C (feels -11°C), wind 12 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-27T02:15:25.157Z",
+   "clock": "2026-12-26 21:15",
+   "location": "home",
+   "text": "My long thin arms are reaching into the vertical void while my porcelain-free ears listen to the weather report outside. The framing sawdust continues its silent protest.",
+   "weather": "clear, -6°C (feels -11°C), wind 13 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5273,12 +5273,12 @@
  "reflectedAt": "2026-12-26T04:45:18.390Z",
  "reno": {
   "stage": 3,
-  "progress": 73,
+  "progress": 76,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Secured three wall studs with four-inch timber screws."
+  "note": "Secured two wall studs with three-inch timber screws."
  },
- "wood": 43.5,
+ "wood": 42,
  "forest": {
   "slots": {
    "0": {
@@ -5388,7 +5388,7 @@
    "name": "Pantry Shelves",
    "why": "Because bottled jars deserve a wooden home.",
    "builds": "pantry-shelves",
-   "progress": 65,
+   "progress": 68,
    "startedAt": "2026-12-26T00:45:20.232Z",
    "needs": {
     "plank": 2,
@@ -6281,7 +6281,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-27T01:25:37.205Z"
+  "at": "2026-12-27T02:15:25.157Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6314,9 +6314,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "If a doorframe doesn't judge you, does it even count?",
-  "I measure my happiness strictly in vertical studs.",
-  "My hands are long and my patience is remarkably small.",
   "The saw has developed opinions.",
   "I demand an apology from this hammer.",
   "Who left this perpendicular wall here?",
@@ -6327,7 +6324,10 @@
   "I bend in places architects never intended.",
   "Gravity is entirely overrated.",
   "My screwdriver has a better attitude than this hinge.",
-  "Measure twice, weep once."
+  "Measure twice, weep once.",
+  "Do not trust a screw that winks.",
+  "My elbows require a filing system.",
+  "Gravity is entirely overrated."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
