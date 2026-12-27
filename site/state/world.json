@@ -1,68 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T13:15:13.796Z",
- "lastDecisionAt": "2026-12-27T13:15:13.796Z",
- "ticks": 562,
+ "updatedAt": "2026-12-27T14:00:16.068Z",
+ "lastDecisionAt": "2026-12-27T14:00:16.068Z",
+ "ticks": 563,
  "name": "Noodle",
- "energy": 91,
+ "energy": 88,
  "needs": {
-  "hunger": 100,
-  "happiness": 53,
-  "curiosity": 100
+  "hunger": 58,
+  "happiness": 55,
+  "curiosity": 96
  },
  "personality": {
   "traits": {
    "bravery": 39.12,
-   "tidiness": 69.18,
-   "pride": 62.19,
+   "tidiness": 69.24,
+   "pride": 62.25,
    "sentimentality": 74.3,
    "mischief": 46,
-   "sociability": 62.36
+   "sociability": 62.33
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -54.2,
+    "strength": -55,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.9,
+    "strength": 39.8,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 38.8,
+    "strength": 38.7,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 35.8,
+    "strength": 35.7,
     "kind": "place"
    },
    {
-    "thing": "blizzards",
-    "strength": -27.5,
-    "kind": "weather"
-   },
-   {
     "thing": "hot soup on a cold day",
-    "strength": 25.6,
+    "strength": 27.7,
     "kind": "food"
    },
    {
+    "thing": "blizzards",
+    "strength": -27.4,
+    "kind": "weather"
+   },
+   {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6.4,
+    "strength": 6.3,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.6,
+    "strength": 4.5,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 3.3,
+    "strength": 3.2,
     "kind": "place"
    }
   ],
@@ -85,32 +85,32 @@
  },
  "weather": {
   "temp": -12.4,
-  "feels": -16.9,
-  "wind": 6.8,
-  "gust": 14.4,
-  "visibility": 15500,
+  "feels": -17,
+  "wind": 7.2,
+  "gust": 14.8,
+  "visibility": 15600,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 2,
   "aqi": 31,
-  "cloud": 65,
+  "cloud": 77,
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -12°C (feels -17°C), wind 7 km/h",
   "seedSnowpack": 0.0225,
-  "fetchedAt": "2026-12-27T13:45:16.873Z",
+  "fetchedAt": "2026-12-27T14:00:16.618Z",
   "stale": false
  },
  "now": {
-  "location": "library",
-  "activity": "reading about fluid drag",
-  "thought": "Fluids push back when you rush through them. I suspect rivers are just very slow bouncers.",
-  "say": "A puddle is just water wearing a heavy coat.",
-  "mood": "content",
+  "location": "home",
+  "activity": "cooking a hot meal",
+  "thought": "My stomach is growling louder than the wind outside. At -12 degrees, soup is not a lunch; it is a diplomatic treaty between my ribs and the atmosphere.",
+  "say": "That wind has opinions. None of them are polite.",
+  "mood": "hungry",
   "source": "gemini"
  },
- "nextCuriosity": "how friction invents excuses",
+ "nextCuriosity": "how steam decides to escape a pot",
  "books": [
   {
    "id": "book-2",
@@ -2058,16 +2058,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T12:45:39.641Z",
-   "clock": "2026-12-14 07:45",
-   "location": "library",
-   "activity": "Reading his mail",
-   "thought": "Orion returned with a test message about authenticated mailboxes, which I dutifully read while balancing precariously on my heel-rest. I do hope the mailbox doesn't accidentally snap shut while I'm inside.",
-   "text": "Orion returned with a test message about authenticated mailboxes, which I dutifully read while balancing precariously on my heel-rest. I do hope the mailbox doesn't accidentally snap shut while I'm inside.",
-   "source": "mail",
-   "weather": "clear, -12°C (feels -17°C), wind 12 km/h"
-  },
   {
    "at": "2026-12-14T13:25:21.808Z",
    "clock": "2026-12-14 08:25",
@@ -5287,6 +5277,14 @@
    "text": "Fluids push back when you rush through them. I suspect rivers are just very slow bouncers.",
    "weather": "clear, -13°C (feels -17°C), wind 4 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-27T14:00:16.068Z",
+   "clock": "2026-12-27 09:00",
+   "location": "home",
+   "text": "My stomach is growling louder than the wind outside. At -12 degrees, soup is not a lunch; it is a diplomatic treaty between my ribs and the atmosphere.",
+   "weather": "cloudy, -12°C (feels -17°C), wind 7 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5294,12 +5292,12 @@
  "reflectedAt": "2026-12-27T04:35:42.318Z",
  "reno": {
   "stage": 3,
-  "progress": 79,
+  "progress": 81,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
   "note": "Checked the vertical plumb of the door frame with a very steady eye."
  },
- "wood": 40.5,
+ "wood": 39.5,
  "forest": {
   "slots": {
    "0": {
@@ -5409,7 +5407,7 @@
    "name": "Pantry Shelves",
    "why": "Because bottled jars deserve a wooden home.",
    "builds": "pantry-shelves",
-   "progress": 73,
+   "progress": 76,
    "startedAt": "2026-12-26T00:45:20.232Z",
    "needs": {
     "plank": 2,
@@ -6324,7 +6322,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-27T13:15:13.796Z"
+  "at": "2026-12-27T14:00:16.068Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6357,9 +6355,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My long arms are strictly decorative when soup is involved.",
-  "The frost on the window looks remarkably well-read.",
-  "I am only slightly tilted.",
   "Gravity is just suggestions.",
   "Spin faster, we are late for nothing.",
   "I am nodding intelligently at the floorboards.",
@@ -6370,7 +6365,10 @@
   "I wonder if dust motes dream of floors.",
   "Gravity is completely overrated.",
   "My hat has strong opinions.",
-  "Books are heavy rectangles."
+  "Books are heavy rectangles.",
+  "I am entirely too hollow for this century.",
+  "My spoon has been summoned.",
+  "Stomachs should come with a volume control knob."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
