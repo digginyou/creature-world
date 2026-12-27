@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T16:20:16.761Z",
- "lastDecisionAt": "2026-12-27T16:20:16.761Z",
- "ticks": 566,
+ "updatedAt": "2026-12-27T17:05:49.988Z",
+ "lastDecisionAt": "2026-12-27T17:05:49.988Z",
+ "ticks": 567,
  "name": "Noodle",
- "energy": 79,
+ "energy": 76,
  "needs": {
-  "hunger": 76,
-  "happiness": 58,
-  "curiosity": 84
+  "hunger": 82,
+  "happiness": 70,
+  "curiosity": 83
  },
  "personality": {
   "traits": {
-   "bravery": 39.12,
-   "tidiness": 69.42,
-   "pride": 62.49,
+   "bravery": 39.21,
+   "tidiness": 69.48,
+   "pride": 62.77,
    "sentimentality": 74.3,
    "mischief": 46,
    "sociability": 62.3
@@ -22,47 +22,47 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -57.4,
+    "strength": -58.2,
     "kind": "home"
    },
    {
-    "thing": "gifts and letters from visitors",
-    "strength": 39.5,
-    "kind": "people"
-   },
-   {
     "thing": "making things by hand",
-    "strength": 38.4,
+    "strength": 40.8,
     "kind": "activity"
    },
    {
+    "thing": "gifts and letters from visitors",
+    "strength": 39.4,
+    "kind": "people"
+   },
+   {
     "thing": "the library",
-    "strength": 35.4,
+    "strength": 35.3,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27.4,
+    "strength": 27.3,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -27.1,
+    "strength": -27,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6,
+    "strength": 5.9,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.2,
+    "strength": 4.1,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 2.9,
+    "strength": 2.8,
     "kind": "place"
    }
   ],
@@ -99,18 +99,18 @@
   "alerts": [],
   "summary": "cloudy, -11°C (feels -16°C), wind 10 km/h",
   "seedSnowpack": 0.0225,
-  "fetchedAt": "2026-12-27T17:00:21.816Z",
+  "fetchedAt": "2026-12-27T17:05:50.905Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
-  "activity": "working on pantry shelves",
-  "thought": "My long, thin dark arms make me look less like a builder and more like a coat rack trying to solve geometry, but these pantry shelves refuse to align themselves out of pity. My porcelain head keeps nodding.",
-  "say": "A properly squared shelf respects the laws of gravity.",
+  "activity": "finishing pantry shelves layout",
+  "thought": "I wonder if a shelf knows how many books are leaning on its spine, or if wood simply accepts its fate as a horizontal martyr.",
+  "say": "Do wooden planks dream of being trees again?",
   "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "Why do pencils roll away exclusively toward the darkest gap?",
+ "nextCuriosity": "how heavy is a memory",
  "books": [
   {
    "id": "book-2",
@@ -1467,7 +1467,7 @@
   {
    "id": "invention-540",
    "at": "2026-12-26T19:05:42.320Z",
-   "progress": 54,
+   "progress": 68,
    "parts": [
     {
      "shape": "box",
@@ -2060,14 +2060,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T15:55:13.494Z",
-   "clock": "2026-12-14 10:55",
-   "location": "park",
-   "text": "My exceptionally long dark arms swing like stray pendulums while my round porcelain head absorbs the glare. A stitched ear just caught a low-hanging branch.",
-   "weather": "clear, -10°C (feels -16°C), wind 14 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-14T16:45:13.142Z",
    "clock": "2026-12-14 11:45",
@@ -5287,6 +5279,14 @@
    "text": "My long, thin dark arms make me look less like a builder and more like a coat rack trying to solve geometry, but these pantry shelves refuse to align themselves out of pity. My porcelain head keeps nodding.",
    "weather": "cloudy, -12°C (feels -17°C), wind 13 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-27T17:05:49.988Z",
+   "clock": "2026-12-27 12:05",
+   "location": "workbench",
+   "text": "I wonder if a shelf knows how many books are leaning on its spine, or if wood simply accepts its fate as a horizontal martyr.",
+   "weather": "cloudy, -11°C (feels -16°C), wind 10 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5294,12 +5294,12 @@
  "reflectedAt": "2026-12-27T04:35:42.318Z",
  "reno": {
   "stage": 3,
-  "progress": 88,
+  "progress": 89,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted a narrow timber trim piece along the edge of the workbench stud frame."
+  "note": "Glued the final label tab and smoothed the right support bracket."
  },
- "wood": 36,
+ "wood": 35.5,
  "forest": {
   "slots": {
    "0": {
@@ -5409,7 +5409,7 @@
    "name": "Pantry Shelves",
    "why": "Because bottled jars deserve a wooden home.",
    "builds": "pantry-shelves",
-   "progress": 93,
+   "progress": 100,
    "startedAt": "2026-12-26T00:45:20.232Z",
    "needs": {
     "plank": 2,
@@ -5421,7 +5421,8 @@
     "screws": 1,
     "labels": 1
    },
-   "note": "Screwed the final mounting bracket into the workshop frame while muttering about vertical tolerances."
+   "note": "Completed the final labeling of the storage rows.",
+   "doneAt": "2026-12-27T17:05:49.988Z"
   }
  ],
  "structures": [
@@ -5469,6 +5470,15 @@
    "zone": "garden",
    "at": "2026-12-26T00:00:19.521Z",
    "projectId": "project-357"
+  },
+  {
+   "id": "structure-568",
+   "kind": "pantry-shelves",
+   "name": "Pantry Shelves",
+   "why": "Because bottled jars deserve a wooden home.",
+   "zone": "home",
+   "at": "2026-12-27T17:05:49.988Z",
+   "projectId": "project-517"
   }
  ],
  "milestones": [
@@ -5551,6 +5561,11 @@
    "at": "2026-12-26T19:55:16.044Z",
    "clock": "2026-12-26 14:55",
    "text": "Felled a spruce for lumber and planted a seedling in its place (6 so far)"
+  },
+  {
+   "at": "2026-12-27T17:05:49.988Z",
+   "clock": "2026-12-27 12:05",
+   "text": "Finished building: Pantry Shelves"
   }
  ],
  "snowpack": 0.0319,
@@ -6324,7 +6339,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-27T16:20:16.761Z"
+  "at": "2026-12-27T17:05:49.988Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6357,9 +6372,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My hat has strong opinions.",
-  "Books are heavy rectangles.",
-  "I am entirely too hollow for this century.",
   "My spoon has been summoned.",
   "Stomachs should come with a volume control knob.",
   "Gravity is entirely unregulated.",
@@ -6370,7 +6382,10 @@
   "Gravity has no jurisdiction here.",
   "My ears are purely decorative listeners.",
   "Porcelain takes no sides in a debate.",
-  "These arms belong in a very long hallway."
+  "These arms belong in a very long hallway.",
+  "My fingers are practically furniture now.",
+  "Measure twice, cry once.",
+  "A screw in the hand is worth two on the floor."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
