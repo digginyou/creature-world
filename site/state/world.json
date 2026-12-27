@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T05:25:16.318Z",
- "lastDecisionAt": "2026-12-27T05:25:16.318Z",
- "ticks": 552,
+ "updatedAt": "2026-12-27T06:10:18.654Z",
+ "lastDecisionAt": "2026-12-27T06:10:18.654Z",
+ "ticks": 553,
  "name": "Noodle",
- "energy": 52,
+ "energy": 61,
  "needs": {
-  "hunger": 86,
-  "happiness": 60,
-  "curiosity": 80
+  "hunger": 88,
+  "happiness": 61,
+  "curiosity": 79
  },
  "personality": {
   "traits": {
@@ -22,47 +22,47 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -55.2,
+    "strength": -55.1,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.9,
+    "strength": 40.8,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 39.8,
+    "strength": 39.7,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 33.8,
+    "strength": 33.7,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -28.5,
+    "strength": -28.4,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.6,
+    "strength": 26.5,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 7.4,
+    "strength": 7.3,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 5.6,
+    "strength": 5.5,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 4.3,
+    "strength": 4.2,
     "kind": "place"
    }
   ],
@@ -99,14 +99,14 @@
   "alerts": [],
   "summary": "clear, -9°C (feels -13°C), wind 8 km/h",
   "seedSnowpack": 0.0113,
-  "fetchedAt": "2026-12-27T06:00:15.345Z",
+  "fetchedAt": "2026-12-27T06:10:19.501Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... the stairs go up in my sleep too...",
-  "say": "mmf... I am a closed book...",
+  "thought": "zzz... winter is outside. I am not...",
+  "say": "mmf... five more winters...",
   "mood": "sleepy",
   "source": "instinct"
  },
@@ -2034,16 +2034,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T07:05:16.277Z",
-   "clock": "2026-12-14 02:05",
-   "location": "home",
-   "activity": "Reading his mail",
-   "thought": "A visitor has returned and called my bluff by actually manufacturing a tiny ottoman for my left heel, proving once again that porcelain anatomy requires specialized furniture.",
-   "text": "A visitor has returned and called my bluff by actually manufacturing a tiny ottoman for my left heel, proving once again that porcelain anatomy requires specialized furniture.",
-   "source": "mail",
-   "weather": "clear, -11°C (feels -16°C), wind 13 km/h"
-  },
   {
    "at": "2026-12-14T07:05:16.277Z",
    "clock": "2026-12-14 02:05",
@@ -5266,6 +5256,14 @@
    "location": "home",
    "text": "zzz... the stairs go up in my sleep too...",
    "weather": "clear, -9°C (feels -13°C), wind 5 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-27T06:10:18.654Z",
+   "clock": "2026-12-27 01:10",
+   "location": "home",
+   "text": "zzz... winter is outside. I am not...",
+   "weather": "clear, -9°C (feels -13°C), wind 8 km/h",
    "source": "instinct"
   }
  ],
