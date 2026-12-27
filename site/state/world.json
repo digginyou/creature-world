@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T00:40:19.241Z",
- "lastDecisionAt": "2026-12-27T00:40:19.241Z",
- "ticks": 546,
+ "updatedAt": "2026-12-27T01:25:37.205Z",
+ "lastDecisionAt": "2026-12-27T01:25:37.205Z",
+ "ticks": 547,
  "name": "Noodle",
- "energy": 46,
+ "energy": 43,
  "needs": {
   "hunger": 100,
-  "happiness": 50,
-  "curiosity": 84
+  "happiness": 48,
+  "curiosity": 80
  },
  "personality": {
   "traits": {
    "bravery": 38.97,
-   "tidiness": 69,
-   "pride": 61.89,
+   "tidiness": 69.06,
+   "pride": 61.95,
    "sentimentality": 74.3,
    "mischief": 46,
-   "sociability": 62.45
+   "sociability": 62.42
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -53.1,
+    "strength": -53.9,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.5,
+    "strength": 41.4,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 40.4,
+    "strength": 40.3,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 34.4,
+    "strength": 34.3,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -29.1,
+    "strength": -29,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27.2,
+    "strength": 27.1,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 8,
+    "strength": 7.9,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 3,
+    "strength": 2.9,
     "kind": "place"
    }
   ],
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "clear, -6°C (feels -11°C), wind 12 km/h",
   "seedSnowpack": 0.0304,
-  "fetchedAt": "2026-12-27T01:20:33.573Z",
+  "fetchedAt": "2026-12-27T01:25:37.998Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "working on pantry shelves",
-  "thought": "My long thin arms are wonderfully suited for reaching awkward corners, though my porcelain head keeps knocking against the low header beam. Fixing these brackets requires extreme patience and zero sudden head-turns.",
-  "say": "My elbows possess far too many angles for a simple shelf.",
+  "activity": "fixing pantry shelf brackets",
+  "thought": "I wonder if screws have secret opinions about wood grain, or if they just rotate in silent terror. These brackets are finally holding steady.",
+  "say": "Hold still, you little brass rebels.",
   "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "whether furniture appreciates being dusted",
+ "nextCuriosity": "thermal expansion of brass screws",
  "books": [
   {
    "id": "book-2",
@@ -2029,14 +2029,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T04:00:20.634Z",
-   "clock": "2026-12-13 23:00",
-   "location": "home",
-   "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -9°C (feels -15°C), wind 18 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-14T04:50:12.044Z",
    "clock": "2026-12-13 23:50",
@@ -5266,6 +5258,14 @@
    "text": "My long thin arms are wonderfully suited for reaching awkward corners, though my porcelain head keeps knocking against the low header beam. Fixing these brackets requires extreme patience and zero sudden head-turns.",
    "weather": "clear, -6°C (feels -11°C), wind 9 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-27T01:25:37.205Z",
+   "clock": "2026-12-26 20:25",
+   "location": "home",
+   "text": "I wonder if screws have secret opinions about wood grain, or if they just rotate in silent terror. These brackets are finally holding steady.",
+   "weather": "clear, -6°C (feels -11°C), wind 12 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5273,12 +5273,12 @@
  "reflectedAt": "2026-12-26T04:45:18.390Z",
  "reno": {
   "stage": 3,
-  "progress": 71,
+  "progress": 73,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted two additional vertical studs and double-checked the header clearance."
+  "note": "Secured three wall studs with four-inch timber screws."
  },
- "wood": 44.5,
+ "wood": 43.5,
  "forest": {
   "slots": {
    "0": {
@@ -5388,7 +5388,7 @@
    "name": "Pantry Shelves",
    "why": "Because bottled jars deserve a wooden home.",
    "builds": "pantry-shelves",
-   "progress": 59,
+   "progress": 65,
    "startedAt": "2026-12-26T00:45:20.232Z",
    "needs": {
     "plank": 2,
@@ -5400,7 +5400,7 @@
     "screws": 1,
     "labels": 1
    },
-   "note": "Secured the shelf brackets with steady screws and checked the alignment twice."
+   "note": "Screwed in the second bracket and checked for level alignment."
   }
  ],
  "structures": [
@@ -6281,7 +6281,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-27T00:40:19.241Z"
+  "at": "2026-12-27T01:25:37.205Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6314,9 +6314,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Books are just heavy trees that learned how to argue.",
-  "I have inspected this corner and found it entirely satisfactory.",
-  "My coins are feeling profoundly unanchored today.",
   "If a doorframe doesn't judge you, does it even count?",
   "I measure my happiness strictly in vertical studs.",
   "My hands are long and my patience is remarkably small.",
@@ -6327,7 +6324,10 @@
   "That is a remarkably opinionated hammer.",
   "Do not tap my head, it sounds like a teacup.",
   "My fingers are essentially exceptionally polite twigs.",
-  "I bend in places architects never intended."
+  "I bend in places architects never intended.",
+  "Gravity is entirely overrated.",
+  "My screwdriver has a better attitude than this hinge.",
+  "Measure twice, weep once."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
