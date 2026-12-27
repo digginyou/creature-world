@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T22:40:34.605Z",
- "lastDecisionAt": "2026-12-27T22:40:34.605Z",
- "ticks": 574,
+ "updatedAt": "2026-12-27T23:30:19.927Z",
+ "lastDecisionAt": "2026-12-27T23:30:19.927Z",
+ "ticks": 575,
  "name": "Noodle",
- "energy": 55,
+ "energy": 52,
  "needs": {
-  "hunger": 18,
-  "happiness": 82,
-  "curiosity": 74
+  "hunger": 24,
+  "happiness": 80,
+  "curiosity": 70
  },
  "personality": {
   "traits": {
    "bravery": 39.36,
-   "tidiness": 69.78,
-   "pride": 63.35,
+   "tidiness": 69.84,
+   "pride": 63.44,
    "sentimentality": 74.45,
    "mischief": 46,
    "sociability": 62.4
@@ -22,47 +22,47 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -61.5,
+    "strength": -62.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.5,
+    "strength": 42.4,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.8,
+    "strength": 41.7,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 34.6,
+    "strength": 34.5,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.6,
+    "strength": 26.5,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -26.3,
+    "strength": -26.2,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 9,
+    "strength": 8.9,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 3.4,
+    "strength": 3.3,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 2.1,
+    "strength": 2,
     "kind": "place"
    }
   ],
@@ -84,11 +84,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -3.5,
-  "feels": -8.3,
-  "wind": 12.4,
-  "gust": 25.2,
-  "visibility": 20700,
+  "temp": -3.4,
+  "feels": -8.2,
+  "wind": 12.6,
+  "gust": 27.4,
+  "visibility": 18900,
   "snowDepth": 0.0318,
   "snowfall": 0,
   "code": 3,
@@ -97,20 +97,20 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -3°C (feels -8°C), wind 12 km/h",
+  "summary": "cloudy, -3°C (feels -8°C), wind 13 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-27T23:00:17.681Z",
+  "fetchedAt": "2026-12-27T23:30:20.742Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "fixing porch loose board",
-  "thought": "I held Ryf's spinning porcelain top and watched it twirl like a very small, dramatic dancer. Then I hammered a stubborn porch plank with absolute hostility.",
-  "say": "That board had a terrible attitude.",
-  "mood": "sentimental",
+  "location": "workbench",
+  "activity": "building a candle holder",
+  "thought": "I have devised an ingenious pulley system using leftover yarn and a soup spoon to deliver a candle directly to the center of the room without moving my feet. It is magnificent and entirely perilous.",
+  "say": "Engineering is just falling down with strings attached.",
+  "mood": "proud",
   "source": "gemini"
  },
- "nextCuriosity": "Why nails bend",
+ "nextCuriosity": "combustion dynamics",
  "books": [
   {
    "id": "book-2",
@@ -1550,6 +1550,114 @@
    "got": {
     "paint": 1
    }
+  },
+  {
+   "id": "invention-576",
+   "at": "2026-12-27T23:30:19.927Z",
+   "progress": 25,
+   "parts": [
+    {
+     "shape": "cylinder",
+     "size": [
+      0.4,
+      0.1,
+      0.4
+     ],
+     "pos": [
+      0,
+      0.05,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#8b5a2b",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.15,
+      0.2,
+      0.15
+     ],
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#a0522d",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.08,
+      0.4,
+      0.08
+     ],
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "cloth",
+     "color": "#fdf5e6",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "pos": [
+      0,
+      0.72,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "brass",
+     "color": "#ffa500",
+     "spin": false,
+     "glow": true
+    }
+   ],
+   "kind": "candle holder",
+   "name": "A wooden candle holder",
+   "description": "A wide wooden base with a carved cup and a tall candle with a glowing flame.",
+   "inspiredBy": [
+    "a fossilized shadow",
+    "sunken pebble",
+    "suspicious puddle fragment"
+   ],
+   "zone": "workshop",
+   "needs": {
+    "fabric": 1
+   },
+   "got": {}
   }
  ],
  "finds": [
@@ -1640,7 +1748,8 @@
    "name": "a fossilized shadow",
    "kind": "stone",
    "color": "#2c3e50",
-   "note": "It is surprisingly heavy for something that doesn't exist when the sun goes behind a cloud."
+   "note": "It is surprisingly heavy for something that doesn't exist when the sun goes behind a cloud.",
+   "used": true
   },
   {
    "id": "find-98",
@@ -1648,7 +1757,8 @@
    "name": "sunken pebble",
    "kind": "stone",
    "color": "#7a7d85",
-   "note": "A grey pebble that seems to remember being a mountain."
+   "note": "A grey pebble that seems to remember being a mountain.",
+   "used": true
   },
   {
    "id": "find-106",
@@ -1656,7 +1766,8 @@
    "name": "suspicious puddle fragment",
    "kind": "crystal",
    "color": "#a4c2f4",
-   "note": "A remarkably judgmental chunk of ice."
+   "note": "A remarkably judgmental chunk of ice.",
+   "used": true
   },
   {
    "id": "find-107",
@@ -2059,14 +2170,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T23:15:12.976Z",
-   "clock": "2026-12-14 18:15",
-   "location": "home",
-   "text": "Why do baseboards always look at you with such intense disapproval the moment you pick up a mallet? I am quietly losing my mind in the sawdust.",
-   "weather": "clear, -10°C (feels -16°C), wind 13 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-15T00:30:13.542Z",
    "clock": "2026-12-14 19:30",
@@ -5286,6 +5389,14 @@
    "text": "I keep coming back to spinning porcelain top. Ryf gave me a thing, and somehow it became a habit, and the habit became part of me.",
    "weather": "cloudy, -4°C (feels -8°C), wind 12 km/h",
    "source": "gift-reflection"
+  },
+  {
+   "at": "2026-12-27T23:30:19.927Z",
+   "clock": "2026-12-27 18:30",
+   "location": "workbench",
+   "text": "I have devised an ingenious pulley system using leftover yarn and a soup spoon to deliver a candle directly to the center of the room without moving my feet. It is magnificent and entirely perilous.",
+   "weather": "cloudy, -3°C (feels -8°C), wind 13 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5293,12 +5404,12 @@
  "reflectedAt": "2026-12-27T04:35:42.318Z",
  "reno": {
   "stage": 3,
-  "progress": 98,
+  "progress": 99,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Glued and screwed a small wedge into the kitchen door header to keep the gap honest."
+  "note": "Fitted a small wooden peg into the corner stud to stop the wall from humming in the wind."
  },
- "wood": 31,
+ "wood": 30.5,
  "forest": {
   "slots": {
    "0": {
@@ -5428,7 +5539,7 @@
    "name": "Porch Repair",
    "why": "Repairing the loose porch boards prevents catastrophic front-step diplomacy.",
    "builds": "porch-repair",
-   "progress": 7,
+   "progress": 8,
    "startedAt": "2026-12-27T17:55:31.021Z",
    "needs": {
     "plank": 2,
@@ -6365,7 +6476,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-27T22:40:34.605Z"
+  "at": "2026-12-27T23:30:19.927Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6398,9 +6509,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My dark vest is practically wallpapered in sawdust.",
-  "Measure twice, sigh once, nail with feeling.",
-  "A nail is just a tiny metal rocket that refuses to launch.",
   "My hammer has a very strong opinion about today's date.",
   "Sawdust is simply tree glitter.",
   "My coins are judging my arithmetic.",
@@ -6411,7 +6519,10 @@
   "Even the nails are sighing.",
   "My hammer has strong opinions.",
   "The porch demands tribute.",
-  "Everything is slightly crooked."
+  "Everything is slightly crooked.",
+  "That screw winked at me.",
+  "My gravity is set too high today.",
+  "The dust has formed a union."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
