@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T09:20:33.552Z",
- "lastDecisionAt": "2026-12-27T09:20:33.552Z",
- "ticks": 557,
+ "updatedAt": "2026-12-27T10:05:33.831Z",
+ "lastDecisionAt": "2026-12-27T10:05:33.831Z",
+ "ticks": 558,
  "name": "Noodle",
- "energy": 97,
+ "energy": 100,
  "needs": {
-  "hunger": 96,
-  "happiness": 65,
-  "curiosity": 75
+  "hunger": 98,
+  "happiness": 66,
+  "curiosity": 74
  },
  "personality": {
   "traits": {
@@ -22,47 +22,47 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -54.7,
+    "strength": -54.6,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.4,
+    "strength": 40.3,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 39.3,
+    "strength": 39.2,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 33.3,
+    "strength": 33.2,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -28,
+    "strength": -27.9,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.1,
+    "strength": 26,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6.9,
+    "strength": 6.8,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 5.1,
+    "strength": 5,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 3.8,
+    "strength": 3.7,
     "kind": "place"
    }
   ],
@@ -99,14 +99,14 @@
   "alerts": [],
   "summary": "clear, -11°C (feels -15°C), wind 7 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-27T10:00:18.627Z",
+  "fetchedAt": "2026-12-27T10:05:34.543Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... the moon owes me a biscuit...",
-  "say": "mmnh... soup first, questions after...",
+  "thought": "zzz... shh, the furniture is sleeping...",
+  "say": "zzz... tell the snow later...",
   "mood": "sleepy",
   "source": "instinct"
  },
@@ -2034,14 +2034,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T09:30:14.775Z",
-   "clock": "2026-12-14 04:30",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -11°C (feels -17°C), wind 13 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-14T10:15:19.567Z",
    "clock": "2026-12-14 05:15",
@@ -5262,6 +5254,14 @@
    "location": "home",
    "text": "zzz... the moon owes me a biscuit...",
    "weather": "clear, -10°C (feels -14°C), wind 4 km/h",
+   "source": "instinct"
+  },
+  {
+   "at": "2026-12-27T10:05:33.831Z",
+   "clock": "2026-12-27 05:05",
+   "location": "home",
+   "text": "zzz... shh, the furniture is sleeping...",
+   "weather": "clear, -11°C (feels -15°C), wind 7 km/h",
    "source": "instinct"
   }
  ],
