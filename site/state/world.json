@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-26T23:50:42.563Z",
- "lastDecisionAt": "2026-12-26T23:50:42.563Z",
- "ticks": 545,
+ "updatedAt": "2026-12-27T00:40:19.241Z",
+ "lastDecisionAt": "2026-12-27T00:40:19.241Z",
+ "ticks": 546,
  "name": "Noodle",
- "energy": 49,
+ "energy": 46,
  "needs": {
   "hunger": 100,
-  "happiness": 52,
-  "curiosity": 88
+  "happiness": 50,
+  "curiosity": 84
  },
  "personality": {
   "traits": {
    "bravery": 38.97,
-   "tidiness": 68.94,
-   "pride": 61.83,
+   "tidiness": 69,
+   "pride": 61.89,
    "sentimentality": 74.3,
    "mischief": 46,
-   "sociability": 62.48
+   "sociability": 62.45
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -52.2,
+    "strength": -53.1,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.6,
+    "strength": 41.5,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 40.5,
+    "strength": 40.4,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 34.5,
+    "strength": 34.4,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -29.2,
+    "strength": -29.1,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27.3,
+    "strength": 27.2,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 8.1,
+    "strength": 8,
     "kind": "thing"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 3.1,
+    "strength": 3,
     "kind": "place"
    }
   ],
@@ -88,24 +88,24 @@
   "snowfall": 0,
   "code": 0,
   "aqi": 41,
-  "cloud": 4,
+  "cloud": 1,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
   "summary": "clear, -6°C (feels -11°C), wind 9 km/h",
   "seedSnowpack": 0.0304,
-  "fetchedAt": "2026-12-27T00:30:53.538Z",
+  "fetchedAt": "2026-12-27T00:40:19.938Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "working on pantry shelves",
-  "thought": "I have devised an infallible plan to store every jar by its emotional weight rather than size. The shelf will surely hold everything, provided gravity agrees to cooperate.",
-  "say": "The jar of pickles must sit higher than the jam for moral reasons.",
+  "thought": "My long thin arms are wonderfully suited for reaching awkward corners, though my porcelain head keeps knocking against the low header beam. Fixing these brackets requires extreme patience and zero sudden head-turns.",
+  "say": "My elbows possess far too many angles for a simple shelf.",
   "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "whether wood glue feels lonely",
+ "nextCuriosity": "whether furniture appreciates being dusted",
  "books": [
   {
    "id": "book-2",
@@ -2029,14 +2029,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T03:45:19.172Z",
-   "clock": "2026-12-13 22:45",
-   "location": "library",
-   "text": "My long, thin arms make an excellent bookmark when I accidentally wrap them around three shelves at once. My porcelain head nods wisely at the internet words.",
-   "weather": "clear, -9°C (feels -15°C), wind 19 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-14T04:00:20.634Z",
    "clock": "2026-12-13 23:00",
@@ -5266,6 +5258,14 @@
    "text": "I have devised an infallible plan to store every jar by its emotional weight rather than size. The shelf will surely hold everything, provided gravity agrees to cooperate.",
    "weather": "clear, -5°C (feels -10°C), wind 9 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-27T00:40:19.241Z",
+   "clock": "2026-12-26 19:40",
+   "location": "home",
+   "text": "My long thin arms are wonderfully suited for reaching awkward corners, though my porcelain head keeps knocking against the low header beam. Fixing these brackets requires extreme patience and zero sudden head-turns.",
+   "weather": "clear, -6°C (feels -11°C), wind 9 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5273,12 +5273,12 @@
  "reflectedAt": "2026-12-26T04:45:18.390Z",
  "reno": {
   "stage": 3,
-  "progress": 70,
+  "progress": 71,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted three more vertical studs and checked the header alignment with profound suspicion."
+  "note": "Fitted two additional vertical studs and double-checked the header clearance."
  },
- "wood": 45,
+ "wood": 44.5,
  "forest": {
   "slots": {
    "0": {
@@ -5388,7 +5388,7 @@
    "name": "Pantry Shelves",
    "why": "Because bottled jars deserve a wooden home.",
    "builds": "pantry-shelves",
-   "progress": 53,
+   "progress": 59,
    "startedAt": "2026-12-26T00:45:20.232Z",
    "needs": {
     "plank": 2,
@@ -5400,7 +5400,7 @@
     "screws": 1,
     "labels": 1
    },
-   "note": "Screwed the first sturdy pine bracket into the pantry wall and measured the level."
+   "note": "Secured the shelf brackets with steady screws and checked the alignment twice."
   }
  ],
  "structures": [
@@ -6281,7 +6281,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-26T23:50:42.563Z"
+  "at": "2026-12-27T00:40:19.241Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6314,9 +6314,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "That is a very loud opinion for a lowercase letter.",
-  "I keep my spare thoughts in a jar under the stairs.",
-  "My fingers are currently sixty percent determination.",
   "Books are just heavy trees that learned how to argue.",
   "I have inspected this corner and found it entirely satisfactory.",
   "My coins are feeling profoundly unanchored today.",
@@ -6327,7 +6324,10 @@
   "I demand an apology from this hammer.",
   "Who left this perpendicular wall here?",
   "My screws are having an intellectual debate.",
-  "That is a remarkably opinionated hammer."
+  "That is a remarkably opinionated hammer.",
+  "Do not tap my head, it sounds like a teacup.",
+  "My fingers are essentially exceptionally polite twigs.",
+  "I bend in places architects never intended."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
