@@ -1,68 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T10:50:37.218Z",
- "lastDecisionAt": "2026-12-27T10:50:37.218Z",
- "ticks": 559,
+ "updatedAt": "2026-12-27T11:35:48.261Z",
+ "lastDecisionAt": "2026-12-27T11:35:48.261Z",
+ "ticks": 560,
  "name": "Noodle",
- "energy": 100,
+ "energy": 97,
  "needs": {
   "hunger": 100,
-  "happiness": 67,
-  "curiosity": 73
+  "happiness": 61,
+  "curiosity": 86
  },
  "personality": {
   "traits": {
    "bravery": 39.12,
    "tidiness": 69.18,
-   "pride": 62.07,
+   "pride": 62.11,
    "sentimentality": 74.3,
    "mischief": 46,
-   "sociability": 62.45
+   "sociability": 62.42
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -54.5,
+    "strength": -54.4,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.2,
+    "strength": 40.1,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 39.1,
+    "strength": 39,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 33.1,
+    "strength": 34,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -27.8,
+    "strength": -27.7,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 25.9,
+    "strength": 25.8,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6.7,
+    "strength": 6.6,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.9,
+    "strength": 4.8,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 3.6,
+    "strength": 3.5,
     "kind": "place"
    }
   ],
@@ -99,18 +99,18 @@
   "alerts": [],
   "summary": "cloudy, -13°C (feels -18°C), wind 7 km/h",
   "seedSnowpack": 0.0225,
-  "fetchedAt": "2026-12-27T11:30:34.691Z",
+  "fetchedAt": "2026-12-27T11:35:49.039Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "sleeping",
-  "thought": "zzz... dreams are just night soup...",
-  "say": "mmf... five more winters...",
-  "mood": "sleepy",
-  "source": "instinct"
+  "location": "library",
+  "activity": "reading about acceleration",
+  "thought": "I used Ryf's spinning porcelain top this morning to time how fast a dust mote falls. It turns out gravity has absolutely no respect for my breakfast schedule.",
+  "say": "Gravity is far too eager for a Sunday morning.",
+  "mood": "curious",
+  "source": "gemini"
  },
- "nextCuriosity": "Centripetal acceleration",
+ "nextCuriosity": "Terminal velocity",
  "books": [
   {
    "id": "book-2",
@@ -535,6 +535,14 @@
    "at": "2026-12-26T21:30:21.189Z",
    "learned": "Vacuum packing removes air from a package to eliminate oxygen and extend shelf life.",
    "joke": "I tried to vacuum pack my thoughts so they would stay fresh until Tuesday, but they leaked out my ears."
+  },
+  {
+   "id": "book-561",
+   "topic": "Acceleration",
+   "url": "https://en.wikipedia.org/wiki/Acceleration",
+   "at": "2026-12-27T11:35:48.261Z",
+   "learned": "Acceleration is the rate of change of velocity, measured in metres per second squared.",
+   "joke": "I tried to accelerate towards my teacup, but friction insisted on a long committee meeting."
   }
  ],
  "inventions": [
@@ -2034,14 +2042,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T11:05:14.155Z",
-   "clock": "2026-12-14 06:05",
-   "location": "park",
-   "text": "The wind is currently auditioning for a role as a sandblaster, and my nose is strictly against participating. I am observing a frozen puddle that is pretending to be solid ground; it is a fraudulent, slippery little imp.",
-   "weather": "clear, -12°C (feels -17°C), wind 11 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-14T11:50:15.855Z",
    "clock": "2026-12-14 06:50",
@@ -5263,6 +5263,14 @@
    "text": "zzz... dreams are just night soup...",
    "weather": "cloudy, -11°C (feels -16°C), wind 7 km/h",
    "source": "instinct"
+  },
+  {
+   "at": "2026-12-27T11:35:48.261Z",
+   "clock": "2026-12-27 06:35",
+   "location": "library",
+   "text": "I used Ryf's spinning porcelain top this morning to time how fast a dust mote falls. It turns out gravity has absolutely no respect for my breakfast schedule.",
+   "weather": "cloudy, -13°C (feels -18°C), wind 7 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -6300,7 +6308,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-27T03:50:33.063Z"
+  "at": "2026-12-27T11:35:48.261Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6333,9 +6341,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My fingers are essentially exceptionally polite twigs.",
-  "I bend in places architects never intended.",
-  "Gravity is entirely overrated.",
   "My screwdriver has a better attitude than this hinge.",
   "Measure twice, weep once.",
   "Do not trust a screw that winks.",
@@ -6346,7 +6351,10 @@
   "The frost on the window looks remarkably well-read.",
   "I am only slightly tilted.",
   "Gravity is just suggestions.",
-  "Spin faster, we are late for nothing."
+  "Spin faster, we are late for nothing.",
+  "I am nodding intelligently at the floorboards.",
+  "My hat is entirely theoretical today.",
+  "Please do not ask the books for directions."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
