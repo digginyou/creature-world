@@ -1,68 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T12:25:16.397Z",
- "lastDecisionAt": "2026-12-27T12:25:16.397Z",
- "ticks": 561,
+ "updatedAt": "2026-12-27T13:15:13.796Z",
+ "lastDecisionAt": "2026-12-27T13:15:13.796Z",
+ "ticks": 562,
  "name": "Noodle",
- "energy": 94,
+ "energy": 91,
  "needs": {
   "hunger": 100,
-  "happiness": 55,
-  "curiosity": 99
+  "happiness": 53,
+  "curiosity": 100
  },
  "personality": {
   "traits": {
    "bravery": 39.12,
    "tidiness": 69.18,
-   "pride": 62.15,
+   "pride": 62.19,
    "sentimentality": 74.3,
    "mischief": 46,
-   "sociability": 62.39
+   "sociability": 62.36
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -54.3,
+    "strength": -54.2,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40,
+    "strength": 39.9,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 38.9,
+    "strength": 38.8,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 34.9,
+    "strength": 35.8,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -27.6,
+    "strength": -27.5,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 25.7,
+    "strength": 25.6,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6.5,
+    "strength": 6.4,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.7,
+    "strength": 4.6,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 3.4,
+    "strength": 3.3,
     "kind": "place"
    }
   ],
@@ -84,33 +84,33 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -12.6,
-  "feels": -16.8,
-  "wind": 4.7,
-  "gust": 6.1,
-  "visibility": 13700,
+  "temp": -12.9,
+  "feels": -17.1,
+  "wind": 4.3,
+  "gust": 5.8,
+  "visibility": 13600,
   "snowDepth": 0.0319,
   "snowfall": 0,
   "code": 1,
-  "aqi": 30,
-  "cloud": 29,
+  "aqi": 31,
+  "cloud": 36,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -13°C (feels -17°C), wind 5 km/h",
+  "summary": "clear, -13°C (feels -17°C), wind 4 km/h",
   "seedSnowpack": 0.0225,
-  "fetchedAt": "2026-12-27T12:45:41.866Z",
+  "fetchedAt": "2026-12-27T13:15:14.351Z",
   "stale": false
  },
  "now": {
   "location": "library",
-  "activity": "reading about terminal velocity",
-  "thought": "I read that falling objects reach a point where drag equals gravity and stop accelerating. This explains why my hat does not simply keep speeding up until it hits the ceiling of the sky.",
-  "say": "Gravity has a speed limit, and I intend to respect it.",
+  "activity": "reading about fluid drag",
+  "thought": "Fluids push back when you rush through them. I suspect rivers are just very slow bouncers.",
+  "say": "A puddle is just water wearing a heavy coat.",
   "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "air resistance",
+ "nextCuriosity": "how friction invents excuses",
  "books": [
   {
    "id": "book-2",
@@ -551,6 +551,14 @@
    "at": "2026-12-27T12:25:16.397Z",
    "learned": "Terminal velocity is reached when drag force equals gravity, resulting in zero acceleration.",
    "joke": "I tried to reach terminal velocity while sitting still, but my chair refused to cooperate."
+  },
+  {
+   "id": "book-563",
+   "topic": "Drag (physics)",
+   "url": "https://en.wikipedia.org/wiki/Drag_(physics)",
+   "at": "2026-12-27T13:15:13.796Z",
+   "learned": "Drag force acts opposite to the direction of motion, decreasing relative velocity between objects and fluids.",
+   "joke": "Air resistance is just the sky trying to make you take a nap."
   }
  ],
  "inventions": [
@@ -2050,14 +2058,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T12:40:15.367Z",
-   "clock": "2026-12-14 07:40",
-   "location": "library",
-   "text": "I just discovered that electricity, magnetism, and light are all the same thing wearing different hats. This explains why my toaster is so aggressively bright.",
-   "weather": "clear, -12°C (feels -17°C), wind 12 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-14T12:45:39.641Z",
    "clock": "2026-12-14 07:45",
@@ -5279,6 +5279,14 @@
    "text": "I read that falling objects reach a point where drag equals gravity and stop accelerating. This explains why my hat does not simply keep speeding up until it hits the ceiling of the sky.",
    "weather": "foggy, -14°C (feels -18°C), wind 7 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-27T13:15:13.796Z",
+   "clock": "2026-12-27 08:15",
+   "location": "library",
+   "text": "Fluids push back when you rush through them. I suspect rivers are just very slow bouncers.",
+   "weather": "clear, -13°C (feels -17°C), wind 4 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -6316,7 +6324,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-27T12:25:16.397Z"
+  "at": "2026-12-27T13:15:13.796Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6349,9 +6357,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My elbows require a filing system.",
-  "Gravity is entirely overrated.",
-  "I have measured my hunger in units of severe regret.",
   "My long arms are strictly decorative when soup is involved.",
   "The frost on the window looks remarkably well-read.",
   "I am only slightly tilted.",
@@ -6362,7 +6367,10 @@
   "Please do not ask the books for directions.",
   "My hat has reached its terminal velocity.",
   "Books are just bricks made of thoughts.",
-  "I wonder if dust motes dream of floors."
+  "I wonder if dust motes dream of floors.",
+  "Gravity is completely overrated.",
+  "My hat has strong opinions.",
+  "Books are heavy rectangles."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
