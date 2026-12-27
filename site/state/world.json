@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T03:50:33.063Z",
- "lastDecisionAt": "2026-12-27T03:50:33.063Z",
- "ticks": 550,
+ "updatedAt": "2026-12-27T04:35:42.318Z",
+ "lastDecisionAt": "2026-12-27T04:35:42.318Z",
+ "ticks": 551,
  "name": "Noodle",
- "energy": 34,
+ "energy": 43,
  "needs": {
-  "hunger": 82,
-  "happiness": 58,
-  "curiosity": 82
+  "hunger": 84,
+  "happiness": 59,
+  "curiosity": 81
  },
  "personality": {
   "traits": {
@@ -22,47 +22,47 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -55.4,
+    "strength": -55.3,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.1,
+    "strength": 41,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 40,
+    "strength": 39.9,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 34,
+    "strength": 33.9,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -28.7,
+    "strength": -28.6,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.8,
+    "strength": 26.7,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 7.6,
+    "strength": 7.5,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 5.8,
+    "strength": 5.7,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 4.5,
+    "strength": 4.4,
     "kind": "place"
    }
   ],
@@ -99,16 +99,16 @@
   "alerts": [],
   "summary": "clear, -8°C (feels -12°C), wind 6 km/h",
   "seedSnowpack": 0.0323,
-  "fetchedAt": "2026-12-27T04:30:32.409Z",
+  "fetchedAt": "2026-12-27T04:35:44.210Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "spinning the top",
-  "thought": "I am sitting by the window, letting Ryf's spinning top dictate the speed of my morning. A spinning top is just gravity trying to catch a round thing that refuses to fall over.",
-  "say": "The top respects no laws of stationary furniture.",
-  "mood": "content",
-  "source": "gemini"
+  "activity": "sleeping",
+  "thought": "zzz... the gears are made of cheese...",
+  "say": "mmf... I am a closed book...",
+  "mood": "sleepy",
+  "source": "instinct"
  },
  "nextCuriosity": "Centripetal acceleration",
  "books": [
@@ -2034,14 +2034,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T06:25:12.557Z",
-   "clock": "2026-12-14 01:25",
-   "location": "home",
-   "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -11°C (feels -16°C), wind 14 km/h",
-   "source": "instinct"
-  },
   {
    "at": "2026-12-14T07:05:16.277Z",
    "clock": "2026-12-14 02:05",
@@ -5269,11 +5261,19 @@
    "text": "I am sitting by the window, letting Ryf's spinning top dictate the speed of my morning. A spinning top is just gravity trying to catch a round thing that refuses to fall over.",
    "weather": "clear, -7°C (feels -11°C), wind 9 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-27T04:35:42.318Z",
+   "clock": "2026-12-26 23:35",
+   "location": "home",
+   "text": "zzz... the gears are made of cheese...",
+   "weather": "clear, -8°C (feels -12°C), wind 6 km/h",
+   "source": "instinct"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
- "story": "I live in Winnipeg, spending my days studying frost heaving and thermal expansion at the grand library, wandering the nature parks, and trading surplus treasures at local shops. I have collected a peculiar assortment of frosty tokens and jagged ice-shards. At my workbench, I have completed a small wooden toolbox, a candle holder, a three-legged stool, a wooden shelf, and a wall-mounted hanging shelf, alongside building an outdoor signpost, birdhouse, trail lamppost, and a neighborhood feeding spot. Lately I have been reading deeply about cellulose, resin canals, and standing bells, while sorting out my coins and dodging the minus thirteen wind.",
- "reflectedAt": "2026-12-26T04:45:18.390Z",
+ "story": "I live in Winnipeg, spending my days studying frost heaving and thermal expansion at the grand library, wandering nature parks, and trading surplus treasures at local shops. I have collected a peculiar assortment of frosty tokens and jagged ice-shards. At my workbench, I have completed a small wooden toolbox, a candle holder, a three-legged stool, a wooden shelf, a wall-mounted hanging shelf, and a pinwheel, alongside building an outdoor signpost, birdhouse, trail lamppost, and a neighborhood feeding spot. Lately I have been reading deeply about cellulose, resin canals, and standing bells, while sorting out my coins and dodging the minus thirteen wind.",
+ "reflectedAt": "2026-12-27T04:35:42.318Z",
  "reno": {
   "stage": 3,
   "progress": 79,
