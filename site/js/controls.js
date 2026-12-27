@@ -8,8 +8,8 @@
 // click still pokes, a drag still just looks. There is no zoom:
 // wheel and pinch do nothing, on purpose — the world is walked,
 // not orbited.
-import { look, yawToward } from './firstPerson.js?v=20261226a';
-import { followLook } from './followCam.js?v=20261226a';
+import { look, yawToward } from './firstPerson.js?v=20261226b';
+import { followLook, followZoom } from './followCam.js?v=20261226b';
 
 // Physical key codes first (KeyW is the W position on any layout,
 // dead-key/IME-proof), e.key as fallback. Dec 23: arrows walked on
@@ -87,6 +87,7 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
   // wheel steps him forward/back (one hand on the mouse: scroll to walk)
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
+    if (getMode() === 'follow') { followZoom(follow, e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1)); onInput?.('look'); return; }
     if (getMode() !== 'explore') return;
     const lines = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
     wheelPush = Math.max(-1, Math.min(1, wheelPush - (e.deltaY * lines) / 220));

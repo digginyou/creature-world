@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { framingFor, createFollow, stepFollow, followLook, desiredPos, segmentBlockerT, aspectDist, clearShot } from '../site/js/followCam.js';
+import { framingFor, createFollow, stepFollow, followLook, followZoom, HOLD_S, desiredPos, segmentBlockerT, aspectDist, clearShot } from '../site/js/followCam.js';
 import { SPOTS } from '../site/js/nav.js';
 import { BUILDINGS } from '../site/js/interiors.js';
 
@@ -35,15 +35,36 @@ test('the follow camera settles on him and stays locked while he walks', () => {
   assert.ok(Math.abs(f.look.x - target.x) < 0.3, 'look point rides with him');
 });
 
-test('dragging offsets the angle around him, bounded', () => {
+test('dragging orbits a full 360 around him; pitch stays bounded', () => {
   const f = createFollow();
   followLook(f, 400, 0);
-  assert.ok(f.userAz < -1 && f.userAz >= -2.4, `offset bounded: ${f.userAz}`);
-  followLook(f, -10000, -10000);
-  assert.ok(f.userAz <= 2.4 && f.userPitch <= 0.85, 'clamps both ways');
-  const base = desiredPos({ x: 0, y: 0, z: 0 }, 0, framingFor({ group: 'home' }), 0, 0);
-  const off = desiredPos({ x: 0, y: 0, z: 0 }, 0, framingFor({ group: 'home' }), 1.2, 0);
-  assert.ok(Math.hypot(base.x - off.x, base.z - off.z) > 1, 'offset really moves the camera around him');
+  assert.ok(f.userAz < -1, `offset moved: ${f.userAz}`);
+  followLook(f, 400, 0); followLook(f, 400, 0); // well past the old +-2.4 stop
+  assert.ok(Math.abs(f.userAz) <= Math.PI + 1e-9, 'wraps instead of stopping');
+  const g = createFollow();
+  followLook(g, 0, -10000);
+  assert.ok(g.userPitch <= 0.85, 'pitch clamps');
+  const front = desiredPos({ x: 0, y: 0, z: 0 }, 0, { dist: 3, height: 1.5, az: 0 }, Math.PI, 0);
+  assert.ok(front.z > 2.9, 'userAz = PI puts the camera in front of his face');
+});
+
+test('manual pan/zoom holds 10 s, then eases back to the automatic view', () => {
+  const f = createFollow(0, 2, 6);
+  const framing = framingFor({ group: 'home' });
+  const target = { x: 0, y: 0, z: 0 };
+  stepFollow(f, { target, face: 0, framing, dt: 0.016 });
+  followLook(f, 500, 0); followZoom(f, -300);
+  const az = f.userAz; const zoom = f.zoom;
+  assert.ok(zoom < 1, 'scroll in zooms in');
+  assert.equal(f.holdT, HOLD_S);
+  for (let i = 0; i < 9 * 60; i++) stepFollow(f, { target, face: 0, framing, dt: 1 / 60 });
+  assert.equal(f.userAz, az, 'locked at 9 s');
+  assert.equal(f.zoom, zoom);
+  for (let i = 0; i < 12 * 60; i++) stepFollow(f, { target, face: 0, framing, dt: 1 / 60 });
+  assert.equal(f.userAz, 0, 'reset after the hold');
+  assert.equal(f.zoom, 1);
+  followZoom(f, 99999); assert.ok(f.zoom <= 1.8);
+  followZoom(f, -99999); assert.ok(f.zoom >= 0.5);
 });
 
 test('walls pull the shot in instead of swallowing the camera', () => {

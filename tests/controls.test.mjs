@@ -67,6 +67,12 @@ test('dragging in Follow offsets around Noodle, not the visitor', () => {
   assert.equal(visitor.yaw, 0, 'visitor untouched in Follow');
 });
 
+test('wheel zooms the Follow shot and holds it', () => {
+  const { canvas, follow } = rig('follow');
+  canvas.emit('wheel', { deltaY: -200, deltaMode: 0, preventDefault() {} });
+  assert.ok(follow.zoom < 1 && follow.holdT > 0, `zoomed in: ${follow.zoom}`);
+});
+
 test('WASD and arrows walk; Shift hurries; form fields keep their keys', () => {
   const { controls } = rig('explore');
   emitWindow('keydown', { key: 'w', target: {}, preventDefault() {} });

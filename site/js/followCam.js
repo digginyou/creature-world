@@ -37,15 +37,30 @@ export function framingFor({ spot = null, group = null, pose = 'idle', walking =
 export function createFollow(x = 0, y = 2, z = 6) {
   return {
     pos: { x, y, z }, look: { x: 0, y: 0.95, z: 0 },
-    userAz: 0, userPitch: 0, framing: 'default',
+    userAz: 0, userPitch: 0, zoom: 1, holdT: 0, framing: 'default',
   };
 }
 
-// drag-look inside the follow: offset around him, bounded so the
-// visitor can look around him but the shot stays his
+// Dec 26: a manual drag or scroll holds the shot for HOLD_S seconds,
+// then the view eases back to the director's framing.
+export const HOLD_S = 10;
+export const ZOOM_MIN = 0.5;
+export const ZOOM_MAX = 1.8;
+const wrapPi = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+
+// drag-look inside the follow: a full 360 around him (so his face is
+// reachable from any spot), pitch bounded so the camera stays sane
 export function followLook(f, dxPx, dyPx) {
-  f.userAz = clamp(f.userAz - dxPx * 0.0032, -2.4, 2.4);
+  f.userAz = wrapPi(f.userAz - dxPx * 0.0032);
   f.userPitch = clamp(f.userPitch - dyPx * 0.0022, -0.55, 0.85);
+  f.holdT = HOLD_S;
+  return f;
+}
+
+// scroll wheel: in (negative deltaY) / out, also holds the shot
+export function followZoom(f, deltaY) {
+  f.zoom = clamp(f.zoom * Math.exp(deltaY * 0.0012), ZOOM_MIN, ZOOM_MAX);
+  f.holdT = HOLD_S;
   return f;
 }
 
@@ -113,8 +128,8 @@ export function aspectDist(dist, aspect = 1.6) {
 // straying from the director's angle and from where the camera
 // already is (so the choice doesn't flip frame to frame).
 const SWING = [0, 0.45, -0.45, 0.9, -0.9, 1.35, -1.35, 1.8, -1.8, 2.25, -2.25, 2.7, -2.7, Math.PI];
-export function clearShot(target, face, framing, userAz, userPitch, blockers, aspect, curAz = null) {
-  const eff = { ...framing, dist: aspectDist(framing.dist, aspect) };
+export function clearShot(target, face, framing, userAz, userPitch, blockers, aspect, curAz = null, zoom = 1) {
+  const eff = { ...framing, dist: aspectDist(framing.dist, aspect) * zoom };
   const look = { x: target.x, y: target.y + framing.lookH, z: target.z };
   let best = null;
   for (const off of SWING) {
@@ -149,19 +164,28 @@ export function clearShot(target, face, framing, userAz, userPitch, blockers, as
 // when his activity changes), swing to the open side when a wall
 // crosses the shot, and keep the look point on him.
 export function stepFollow(f, { target, face, framing, dt, blockers = [], aspect = 1.6 }) {
+  const holding = f.holdT > 0;
+  if (holding) f.holdT = Math.max(0, f.holdT - dt);
   if (framing.name !== f.framing) {
     f.framing = framing.name;
     // a new shot eases the visitor's offset back toward the
-    // director's angle instead of snapping it away
-    f.userAz *= 0.35;
-    f.userPitch *= 0.35;
+    // director's angle instead of snapping it away (not mid-hold)
+    if (!holding) { f.userAz *= 0.35; f.userPitch *= 0.35; }
+  }
+  if (!holding && (f.userAz || f.userPitch || f.zoom !== 1)) {
+    // hold over: glide back to the automatic view
+    const k = Math.exp(-2.2 * dt);
+    f.userAz *= k; f.userPitch *= k; f.zoom = 1 + (f.zoom - 1) * k;
+    if (Math.abs(f.userAz) < 0.002) f.userAz = 0;
+    if (Math.abs(f.userPitch) < 0.002) f.userPitch = 0;
+    if (Math.abs(f.zoom - 1) < 0.002) f.zoom = 1;
   }
   // current camera angle around him, in the same az terms, for the
   // anti-flip penalty
   const backX = -Math.sin(face); const backZ = -Math.cos(face);
   const cx = f.pos.x - target.x; const cz = f.pos.z - target.z;
   const curAz = Math.atan2(backX * cz - backZ * cx, backX * cx + backZ * cz);
-  const { want, look: lookWant } = clearShot(target, face, framing, f.userAz, f.userPitch, blockers, aspect, curAz);
+  const { want, look: lookWant } = clearShot(target, face, framing, f.userAz, f.userPitch, blockers, aspect, curAz, f.zoom);
   const lambda = 3.4;
   f.pos.x = damp(f.pos.x, want.x, lambda, dt);
   f.pos.y = damp(f.pos.y, want.y, lambda, dt);
