@@ -1,68 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T20:20:36.349Z",
- "lastDecisionAt": "2026-12-27T20:20:36.349Z",
- "ticks": 571,
+ "updatedAt": "2026-12-27T21:10:16.561Z",
+ "lastDecisionAt": "2026-12-27T21:10:16.561Z",
+ "ticks": 572,
  "name": "Noodle",
- "energy": 64,
+ "energy": 61,
  "needs": {
-  "hunger": 0,
-  "happiness": 81,
-  "curiosity": 78
+  "hunger": 6,
+  "happiness": 83,
+  "curiosity": 82
  },
  "personality": {
   "traits": {
    "bravery": 39.36,
    "tidiness": 69.66,
-   "pride": 63.19,
+   "pride": 63.23,
    "sentimentality": 74.36,
    "mischief": 46,
-   "sociability": 62.24
+   "sociability": 62.3
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -60.2,
+    "strength": -60.1,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.8,
+    "strength": 42.7,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39,
+    "strength": 38.9,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 34.9,
+    "strength": 34.8,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.9,
+    "strength": 26.8,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -26.6,
+    "strength": -26.5,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 5.5,
+    "strength": 5.4,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 3.7,
+    "strength": 3.6,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 2.4,
+    "strength": 2.3,
     "kind": "place"
    }
   ],
@@ -84,33 +84,47 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -1.9,
-  "feels": -7,
+  "temp": -1.6,
+  "feels": -6.6,
   "wind": 13.6,
-  "gust": 28.8,
-  "visibility": 28200,
-  "snowDepth": 0.0319,
+  "gust": 27,
+  "visibility": 24600,
+  "snowDepth": 0.0318,
   "snowfall": 0,
   "code": 3,
-  "aqi": 29,
+  "aqi": 28,
   "cloud": 100,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -2°C (feels -7°C), wind 14 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-27T20:20:37.202Z",
+  "fetchedAt": "2026-12-27T21:10:17.409Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "framing kitchen wall studs",
-  "thought": "I am measuring studs with the grim seriousness of a tax collector inspecting a very small pigeon. The wall frame stands upright, refusing to lean.",
-  "say": "This stud is level, or geometry is lying to me again.",
-  "mood": "tidy",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buying paint and nails",
+  "thought": "I learned today that wood expands in humidity, which explains why my front door currently demands a firm shoulder check to negotiate entry. Off to Timber & Tack with coins.",
+  "say": "Walter, I require nails of absolute unbending integrity.",
+  "mood": "earnest",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  },
+  "keeper": {
+   "id": "walter",
+   "greeting": "Back again? The nails missed you. So did I, a bit. How is spinning porcelain top treating you?"
+  },
+  "friendship": {
+   "kind": "favour",
+   "keeper": "walter",
+   "text": "holding the other end of Walter’s plank",
+   "at": "2026-12-27T21:10:16.561Z"
+  }
  },
- "nextCuriosity": "thermal expansion of pine studs",
+ "nextCuriosity": "thermal expansion of brass hinges",
  "books": [
   {
    "id": "book-2",
@@ -2059,14 +2073,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T20:00:27.692Z",
-   "clock": "2026-12-14 15:00",
-   "location": "garden",
-   "text": "The garden trellis is currently giving me the silent treatment, which I find frankly cowardly. I am busy bolting cedar shingles to the birdhouse frame; the wood is cold enough to freeze my personality, but I have plenty to spare.",
-   "weather": "clear, -9°C (feels -15°C), wind 17 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-14T20:45:29.886Z",
    "clock": "2026-12-14 15:45",
@@ -5286,6 +5292,14 @@
    "text": "I am measuring studs with the grim seriousness of a tax collector inspecting a very small pigeon. The wall frame stands upright, refusing to lean.",
    "weather": "cloudy, -2°C (feels -7°C), wind 14 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-27T21:10:16.561Z",
+   "clock": "2026-12-27 16:10",
+   "location": "shops",
+   "text": "I learned today that wood expands in humidity, which explains why my front door currently demands a firm shoulder check to negotiate entry. Off to Timber & Tack with coins.",
+   "weather": "cloudy, -2°C (feels -7°C), wind 14 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5582,7 +5596,7 @@
    "text": "Finished building: Pantry Shelves"
   }
  ],
- "snowpack": 0.0319,
+ "snowpack": 0.0318,
  "web": {
   "day": null,
   "count": 0,
@@ -5948,7 +5962,7 @@
   22
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 38,
+ "coins": 37,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -6262,9 +6276,23 @@
    "shop": "cafe",
    "at": "2026-12-27T03:00:37.337Z",
    "clock": "2026-12-26 22:00"
+  },
+  {
+   "kind": "buy",
+   "item": "nails",
+   "name": "a tin of nails",
+   "coins": 1,
+   "shop": "hardware",
+   "at": "2026-12-27T21:10:16.561Z",
+   "clock": "2026-12-27 16:10"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "nails"
+  ],
+  "at": "2026-12-27T21:10:16.561Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6304,18 +6332,18 @@
    "lastGiftAt": null
   },
   "walter": {
-   "visits": 4,
-   "purchases": 4,
+   "visits": 5,
+   "purchases": 5,
    "jobs": 0,
-   "familiarity": 24,
-   "lastAt": "2026-12-26T22:15:35.196Z",
-   "lastItem": "a pot of paint",
-   "favours": 0,
+   "familiarity": 35,
+   "lastAt": "2026-12-27T21:10:16.561Z",
+   "lastItem": "a tin of nails",
+   "favours": 1,
    "giftsGiven": 0,
    "giftsReceived": 0,
    "sharedJokes": 0,
-   "preference": "a pot of paint",
-   "lastFavourAt": null,
+   "preference": "a tin of nails",
+   "lastFavourAt": "2026-12-27T21:10:16.561Z",
    "lastGiftAt": null
   },
   "june": {
@@ -6353,7 +6381,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-27T20:20:36.349Z"
+  "at": "2026-12-27T21:10:16.561Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6386,9 +6414,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Measure twice, cry once.",
-  "A screw in the hand is worth two on the floor.",
-  "I am entirely made of geometry and determination.",
   "Watch me measure this twice and still be confused.",
   "My fingers belong to me, mostly.",
   "My fingers are practically icicles with opinions.",
@@ -6399,13 +6424,16 @@
   "Measure twice, sigh once, nail with feeling.",
   "A nail is just a tiny metal rocket that refuses to launch.",
   "My hammer has a very strong opinion about today's date.",
-  "Sawdust is simply tree glitter."
+  "Sawdust is simply tree glitter.",
+  "My coins are judging my arithmetic.",
+  "Hardware smells like excellent decisions.",
+  "If a board argues, I simply stare it down."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
  "christmasSeenYear": 2026,
  "humour": {
-  "level": 1.9,
+  "level": 2,
   "styles": [
    "literal misunderstandings",
    "deadpan documentary narration"
