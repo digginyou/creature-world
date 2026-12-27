@@ -1,68 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T11:35:48.261Z",
- "lastDecisionAt": "2026-12-27T11:35:48.261Z",
- "ticks": 560,
+ "updatedAt": "2026-12-27T12:25:16.397Z",
+ "lastDecisionAt": "2026-12-27T12:25:16.397Z",
+ "ticks": 561,
  "name": "Noodle",
- "energy": 97,
+ "energy": 94,
  "needs": {
   "hunger": 100,
-  "happiness": 61,
-  "curiosity": 86
+  "happiness": 55,
+  "curiosity": 99
  },
  "personality": {
   "traits": {
    "bravery": 39.12,
    "tidiness": 69.18,
-   "pride": 62.11,
+   "pride": 62.15,
    "sentimentality": 74.3,
    "mischief": 46,
-   "sociability": 62.42
+   "sociability": 62.39
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -54.4,
+    "strength": -54.3,
     "kind": "home"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.1,
+    "strength": 40,
     "kind": "people"
    },
    {
     "thing": "making things by hand",
-    "strength": 39,
+    "strength": 38.9,
     "kind": "activity"
    },
    {
     "thing": "the library",
-    "strength": 34,
+    "strength": 34.9,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -27.7,
+    "strength": -27.6,
     "kind": "weather"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 25.8,
+    "strength": 25.7,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6.6,
+    "strength": 6.5,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.8,
+    "strength": 4.7,
     "kind": "food"
    },
    {
     "thing": "Winterpeg Main Street",
-    "strength": 3.5,
+    "strength": 3.4,
     "kind": "place"
    }
   ],
@@ -99,18 +99,18 @@
   "alerts": [],
   "summary": "foggy, -14°C (feels -18°C), wind 7 km/h",
   "seedSnowpack": 0.0225,
-  "fetchedAt": "2026-12-27T12:15:17.406Z",
+  "fetchedAt": "2026-12-27T12:25:17.188Z",
   "stale": false
  },
  "now": {
   "location": "library",
-  "activity": "reading about acceleration",
-  "thought": "I used Ryf's spinning porcelain top this morning to time how fast a dust mote falls. It turns out gravity has absolutely no respect for my breakfast schedule.",
-  "say": "Gravity is far too eager for a Sunday morning.",
-  "mood": "curious",
+  "activity": "reading about terminal velocity",
+  "thought": "I read that falling objects reach a point where drag equals gravity and stop accelerating. This explains why my hat does not simply keep speeding up until it hits the ceiling of the sky.",
+  "say": "Gravity has a speed limit, and I intend to respect it.",
+  "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "Terminal velocity",
+ "nextCuriosity": "air resistance",
  "books": [
   {
    "id": "book-2",
@@ -543,6 +543,14 @@
    "at": "2026-12-27T11:35:48.261Z",
    "learned": "Acceleration is the rate of change of velocity, measured in metres per second squared.",
    "joke": "I tried to accelerate towards my teacup, but friction insisted on a long committee meeting."
+  },
+  {
+   "id": "book-562",
+   "topic": "Terminal velocity",
+   "url": "https://en.wikipedia.org/wiki/Terminal_velocity",
+   "at": "2026-12-27T12:25:16.397Z",
+   "learned": "Terminal velocity is reached when drag force equals gravity, resulting in zero acceleration.",
+   "joke": "I tried to reach terminal velocity while sitting still, but my chair refused to cooperate."
   }
  ],
  "inventions": [
@@ -2042,14 +2050,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-14T11:50:15.855Z",
-   "clock": "2026-12-14 06:50",
-   "location": "park",
-   "text": "I found a twig wearing a tiny tuxedo of frost. Naturally, I assume it is heading to a very cold, very brief gala.",
-   "weather": "clear, -12°C (feels -17°C), wind 11 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-14T12:40:15.367Z",
    "clock": "2026-12-14 07:40",
@@ -5271,6 +5271,14 @@
    "text": "I used Ryf's spinning porcelain top this morning to time how fast a dust mote falls. It turns out gravity has absolutely no respect for my breakfast schedule.",
    "weather": "cloudy, -13°C (feels -18°C), wind 7 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-27T12:25:16.397Z",
+   "clock": "2026-12-27 07:25",
+   "location": "library",
+   "text": "I read that falling objects reach a point where drag equals gravity and stop accelerating. This explains why my hat does not simply keep speeding up until it hits the ceiling of the sky.",
+   "weather": "foggy, -14°C (feels -18°C), wind 7 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -6308,7 +6316,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-27T11:35:48.261Z"
+  "at": "2026-12-27T12:25:16.397Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6341,9 +6349,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My screwdriver has a better attitude than this hinge.",
-  "Measure twice, weep once.",
-  "Do not trust a screw that winks.",
   "My elbows require a filing system.",
   "Gravity is entirely overrated.",
   "I have measured my hunger in units of severe regret.",
@@ -6354,7 +6359,10 @@
   "Spin faster, we are late for nothing.",
   "I am nodding intelligently at the floorboards.",
   "My hat is entirely theoretical today.",
-  "Please do not ask the books for directions."
+  "Please do not ask the books for directions.",
+  "My hat has reached its terminal velocity.",
+  "Books are just bricks made of thoughts.",
+  "I wonder if dust motes dream of floors."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
