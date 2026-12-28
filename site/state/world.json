@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -7.6,
-  "feels": -12.4,
-  "wind": 11.5,
-  "gust": 21.6,
-  "visibility": 13800,
+  "temp": -7.7,
+  "feels": -12.3,
+  "wind": 10,
+  "gust": 20.5,
+  "visibility": 14000,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -8°C (feels -12°C), wind 12 km/h",
+  "summary": "cloudy, -8°C (feels -12°C), wind 10 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-28T23:10:19.153Z",
+  "fetchedAt": "2026-12-28T23:30:24.805Z",
   "stale": false
  },
  "now": {
@@ -5339,14 +5339,14 @@
    "weather": "cloudy, -8°C (feels -12°C), wind 12 km/h"
   },
   {
-   "id": "photo-6",
-   "photoId": 6,
    "at": "2026-12-28T23:11:01.352Z",
    "clock": "2026-12-28 18:10",
    "location": "park",
    "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-   "weather": "cloudy, -8°C (feels -12°C), wind 12 km/h",
-   "source": "camera"
+   "id": "photo-6",
+   "photoId": 6,
+   "source": "camera",
+   "weather": "cloudy, -8°C (feels -12°C), wind 12 km/h"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My long fingers love shaping wood, and I treasure every letter from visitors, though I remain quite suspicious of drifting renovation dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my hands to the workbench.",
@@ -5696,18 +5696,18 @@
     "activity": "photographing home, park and Winterpeg",
     "file": "6.jpg",
     "diaryId": "photo-6",
+    "quality": {
+     "mean": 0.177,
+     "white": 0,
+     "detail": 0.0278,
+     "pass": true
+    },
     "shot": {
      "key": "wide-daytime-v5",
      "view": "homeParkWide",
      "exposure": 0.42,
      "fog": 0.35,
      "preview": "winter"
-    },
-    "quality": {
-     "mean": 0.177,
-     "white": 0,
-     "detail": 0.0278,
-     "pass": true
     }
    }
   ],

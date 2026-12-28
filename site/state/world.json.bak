@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -7.6,
-  "feels": -12.4,
-  "wind": 11.5,
-  "gust": 21.6,
-  "visibility": 13800,
+  "temp": -7.7,
+  "feels": -12.3,
+  "wind": 10,
+  "gust": 20.5,
+  "visibility": 14000,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -8°C (feels -12°C), wind 12 km/h",
+  "summary": "cloudy, -8°C (feels -12°C), wind 10 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-28T23:10:19.153Z",
+  "fetchedAt": "2026-12-28T23:30:24.805Z",
   "stale": false
  },
  "now": {
@@ -3321,16 +3321,6 @@
   {
    "at": "2026-12-21T00:05:16.962Z",
    "clock": "2026-12-20 19:05",
-   "location": "library",
-   "activity": "Reading his mail",
-   "thought": "A visitor returned to dispute the legitimacy of my microscopic menagerie, which I suppose is fair given that Greg’s greatest trick was simply floating away.",
-   "text": "A visitor returned to dispute the legitimacy of my microscopic menagerie, which I suppose is fair given that Greg’s greatest trick was simply floating away.",
-   "source": "mail",
-   "weather": "clear, -4°C (feels -9°C), wind 11 km/h"
-  },
-  {
-   "at": "2026-12-21T00:05:16.962Z",
-   "clock": "2026-12-20 19:05",
    "location": "park",
    "text": "The wooden bridge planks creaked an insult directly at my left knee joint. I suspect this frozen crossing is in league with the wind.",
    "source": "gemini",
@@ -3629,16 +3619,6 @@
    "clock": "2026-12-21 23:05",
    "location": "home",
    "activity": "Reading his mail",
-   "thought": "Free stopped by and bestowed a tiny rubber hood upon my foyer, which I am currently considering wearing as a very waterproof hat for my left ear.",
-   "text": "Free stopped by and bestowed a tiny rubber hood upon my foyer, which I am currently considering wearing as a very waterproof hat for my left ear.",
-   "source": "mail",
-   "weather": "cloudy, -5°C (feels -9°C), wind 13 km/h"
-  },
-  {
-   "at": "2026-12-22T04:05:32.457Z",
-   "clock": "2026-12-21 23:05",
-   "location": "home",
-   "activity": "Reading his mail",
    "thought": "Free returned today to perform some administrative maintenance on our correspondence, which resulted in me owning a very stretchy, very confusing piece of equipment.",
    "text": "Free returned today to perform some administrative maintenance on our correspondence, which resulted in me owning a very stretchy, very confusing piece of equipment.",
    "source": "mail",
@@ -3929,16 +3909,6 @@
    "activity": "Reading his mail",
    "thought": "A visitor returned to inform me that I am boring, which is a relief because my greatest fear has always been accidentally becoming a thrilling spectacle that requires a fire extinguisher.",
    "text": "A visitor returned to inform me that I am boring, which is a relief because my greatest fear has always been accidentally becoming a thrilling spectacle that requires a fire extinguisher.",
-   "source": "mail",
-   "weather": "clear, -9°C (feels -13°C), wind 8 km/h"
-  },
-  {
-   "at": "2026-12-23T04:35:47.622Z",
-   "clock": "2026-12-22 23:35",
-   "location": "home",
-   "activity": "Reading his mail",
-   "thought": "A visitor returned today to interrogate my interior design choices, specifically questioning the existential implications of my skull wall art. I simply told them a porcelain skeleton has to keep his family portraits somewhere.",
-   "text": "A visitor returned today to interrogate my interior design choices, specifically questioning the existential implications of my skull wall art. I simply told them a porcelain skeleton has to keep his family portraits somewhere.",
    "source": "mail",
    "weather": "clear, -9°C (feels -13°C), wind 8 km/h"
   },
@@ -4698,14 +4668,6 @@
    "at": "2026-12-26T03:55:16.577Z",
    "clock": "2026-12-25 22:55",
    "location": "home",
-   "text": "Using the spinning porcelain top from Ryf has made me strangely orderly; I now find myself rotating my screws before I drive them in. It is as if the kitchen wall requires a bit of choreographic flair to truly hold the roof up.",
-   "source": "gemini",
-   "weather": "clear, -8°C (feels -13°C), wind 10 km/h"
-  },
-  {
-   "at": "2026-12-26T03:55:16.577Z",
-   "clock": "2026-12-25 22:55",
-   "location": "home",
    "text": "spinning porcelain top again. Some gifts are objects. This one is becoming a small ritual. Thank you, Ryf.",
    "source": "gift-reflection",
    "weather": "clear, -8°C (feels -13°C), wind 10 km/h"
@@ -4853,14 +4815,6 @@
    "text": "I drove two stubborn iron screws into the door header while whispering sweet geometric theories to the pine stud. It refused to listen, but stayed put anyway.",
    "source": "gemini",
    "weather": "clear, -3°C (feels -7°C), wind 7 km/h"
-  },
-  {
-   "at": "2026-12-26T19:05:42.320Z",
-   "clock": "2026-12-26 14:05",
-   "location": "workbench",
-   "text": "I wonder if a cedar plank has memories of the rain that watered it, or if it simply forgets everything the moment it meets my sandpaper. I am shaping a sturdy wooden planter box while my porcelain nose smells wood shavings.",
-   "source": "gemini",
-   "weather": "clear, -2°C (feels -6°C), wind 11 km/h"
   },
   {
    "at": "2026-12-26T19:05:42.320Z",
@@ -5146,14 +5100,6 @@
    "at": "2026-12-27T22:40:34.605Z",
    "clock": "2026-12-27 17:40",
    "location": "home",
-   "text": "I held Ryf's spinning porcelain top and watched it twirl like a very small, dramatic dancer. Then I hammered a stubborn porch plank with absolute hostility.",
-   "source": "gemini",
-   "weather": "cloudy, -4°C (feels -8°C), wind 12 km/h"
-  },
-  {
-   "at": "2026-12-27T22:40:34.605Z",
-   "clock": "2026-12-27 17:40",
-   "location": "home",
    "text": "I keep coming back to spinning porcelain top. Ryf gave me a thing, and somehow it became a habit, and the habit became part of me.",
    "source": "gift-reflection",
    "weather": "cloudy, -4°C (feels -8°C), wind 12 km/h"
@@ -5390,6 +5336,16 @@
    "location": "home",
    "text": "I learned from a discarded television script that human legal battles are just dramatic meetings about paperwork. Fitting this second cedar plank reminds me that my porch boards have far fewer objections.",
    "source": "gemini",
+   "weather": "cloudy, -8°C (feels -12°C), wind 12 km/h"
+  },
+  {
+   "at": "2026-12-28T23:11:01.352Z",
+   "clock": "2026-12-28 18:10",
+   "location": "park",
+   "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
+   "id": "photo-6",
+   "photoId": 6,
+   "source": "camera",
    "weather": "cloudy, -8°C (feels -12°C), wind 12 km/h"
   }
  ],
@@ -5734,12 +5690,18 @@
    {
     "id": 6,
     "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-28T23:10:18.237Z",
+    "takenAt": "2026-12-28T23:11:01.352Z",
     "clock": "2026-12-28 18:10",
     "location": "park",
     "activity": "photographing home, park and Winterpeg",
-    "file": null,
+    "file": "6.jpg",
     "diaryId": "photo-6",
+    "quality": {
+     "mean": 0.177,
+     "white": 0,
+     "detail": 0.0278,
+     "pass": true
+    },
     "shot": {
      "key": "wide-daytime-v5",
      "view": "homeParkWide",
