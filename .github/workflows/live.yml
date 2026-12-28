@@ -22,7 +22,8 @@ concurrency:
 jobs:
   live:
     runs-on: ubuntu-latest
-    outputs:
+    timeout-minutes: 25
+     outputs:
       changed: ${{ steps.remember.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
@@ -68,6 +69,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/state/world.json
+          if [ -f site/state/world.json.bak ]; then git add site/state/world.json.bak; fi
           if [ -d site/social ]; then git add site/social; fi
           if [ -d site/album ]; then git add -A site/album; fi
           if git diff --cached --quiet; then
@@ -114,6 +116,7 @@ jobs:
     # always(): a failed wake-dispatch step must not strand an already-committed state undeployed
     if: always() && (github.event_name == 'push' || github.event_name == 'schedule' || needs.live.outputs.changed == 'true')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     # the deploy only needs Pages; no token that can write code or issues
     permissions:
       pages: write
