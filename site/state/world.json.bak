@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-28T11:00:36.782Z",
- "lastDecisionAt": "2026-12-28T11:00:36.782Z",
- "ticks": 587,
+ "updatedAt": "2026-12-28T11:50:47.579Z",
+ "lastDecisionAt": "2026-12-28T11:50:47.579Z",
+ "ticks": 588,
  "name": "Noodle",
- "energy": 97,
+ "energy": 94,
  "needs": {
-  "hunger": 68,
-  "happiness": 100,
-  "curiosity": 62
+  "hunger": 74,
+  "happiness": 98,
+  "curiosity": 58
  },
  "personality": {
   "traits": {
    "bravery": 39.45,
-   "tidiness": 70.02,
-   "pride": 63.81,
+   "tidiness": 70.08,
+   "pride": 63.86,
    "sentimentality": 74.45,
    "mischief": 46,
-   "sociability": 62.43
+   "sociability": 62.4
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -63.2,
+    "strength": -63.8,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.5,
+    "strength": 43.4,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.5,
+    "strength": 40.4,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 33.3,
+    "strength": 33.2,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 25.3,
+    "strength": 25.2,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -25,
+    "strength": -24.9,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 7.7,
+    "strength": 7.6,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 2.1,
+    "strength": 2,
     "kind": "food"
    }
   ],
@@ -94,32 +94,18 @@
   "alerts": [],
   "summary": "clear, -6°C (feels -10°C), wind 5 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-28T11:45:16.025Z",
+  "fetchedAt": "2026-12-28T11:50:48.606Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying building supplies",
-  "thought": "Walter at Timber & Tack greeted me with a nod as crisp as pine shavings. I bought the missing plank and paint, then wondered why shop counters always smell faintly of arithmetic and ambition.",
-  "say": "Good morning, Walter. I have come to exchange metal disks for straight grain.",
+  "location": "home",
+  "activity": "carrying plank inside",
+  "thought": "The morning frost stands at attention on the windowpane, practicing its posture. I carry the timber across the threshold, treating it like a very sleepy guest.",
+  "say": "Mind the doorframe, it has strong opinions about width.",
   "mood": "cheerful",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  },
-  "keeper": {
-   "id": "walter",
-   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
-  },
-  "friendship": {
-   "kind": "gift",
-   "keeper": "walter",
-   "text": "a brass screw from Walter, for luck",
-   "at": "2026-12-28T11:00:36.782Z"
-  }
+  "source": "gemini"
  },
- "nextCuriosity": "Why do shop doors always squeak in a minor key?",
+ "nextCuriosity": "whether frost has a union",
  "books": [
   {
    "id": "book-2",
@@ -2179,14 +2165,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-15T09:40:10.088Z",
-   "clock": "2026-12-15 04:40",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "source": "instinct",
-   "weather": "clear, -12°C (feels -16°C), wind 5 km/h"
-  },
   {
    "at": "2026-12-15T10:25:13.912Z",
    "clock": "2026-12-15 05:25",
@@ -5404,6 +5382,14 @@
    "text": "Walter at Timber & Tack greeted me with a nod as crisp as pine shavings. I bought the missing plank and paint, then wondered why shop counters always smell faintly of arithmetic and ambition.",
    "source": "gemini",
    "weather": "clear, -6°C (feels -10°C), wind 8 km/h"
+  },
+  {
+   "at": "2026-12-28T11:50:47.579Z",
+   "clock": "2026-12-28 06:50",
+   "location": "home",
+   "text": "The morning frost stands at attention on the windowpane, practicing its posture. I carry the timber across the threshold, treating it like a very sleepy guest.",
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -10°C), wind 5 km/h"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My long fingers love shaping wood, and I treasure every letter from visitors, though I remain quite suspicious of drifting renovation dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my hands to the workbench.",
@@ -5411,12 +5397,12 @@
  "reflectedAt": "2026-12-28T05:31:56.664Z",
  "reno": {
   "stage": 4,
-  "progress": 3,
+  "progress": 6,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Chiseled the mortise and tenon joints for the window frame until they whispered promises of squareness."
+  "note": "Unpacked the building plank and measured the rafter spacing against the morning light."
  },
- "wood": 28,
+ "wood": 26.5,
  "forest": {
   "slots": {
    "0": {
@@ -5550,7 +5536,7 @@
    "name": "Porch Repair",
    "why": "Repairing the loose porch boards prevents catastrophic front-step diplomacy.",
    "builds": "porch-repair",
-   "progress": 11,
+   "progress": 12,
    "startedAt": "2026-12-27T17:55:31.021Z",
    "needs": {
     "plank": 2,
@@ -5559,7 +5545,7 @@
    },
    "got": {
     "nails": 1,
-    "plank": 1
+    "plank": 2
    },
    "note": "Pryed up the loose porch board and planed the edge until it stopped glaring at me."
   }
@@ -6498,12 +6484,7 @@
    "clock": "2026-12-28 06:00"
   }
  ],
- "parcel": {
-  "items": [
-   "plank"
-  ],
-  "at": "2026-12-28T11:00:36.782Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6592,7 +6573,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-28T11:00:36.782Z"
+  "at": "2026-12-28T11:50:47.579Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6650,9 +6631,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Porcelain does not retain heat, but it does hold grudges against cold drafts.",
-  "A very long arm saves on stretching.",
-  "I am measuring twice to avoid meeting reality.",
   "My sawdust collection is growing quite dramatic.",
   "That corner stud looked at me entirely sideways.",
   "Mind the sawdust.",
@@ -6663,6 +6641,9 @@
   "Wood grain is just math in a sweater.",
   "My coins are heavy with expectation.",
   "Do hinges ever dream of swinging?",
-  "That paint tin is looking very opinionated."
+  "That paint tin is looking very opinionated.",
+  "That is precisely four degrees too chilly.",
+  "My fingers are currently performing without an audience.",
+  "Arithmetic is whispering behind the wainscot."
  ]
 }
