@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-28T02:35:44.668Z",
- "lastDecisionAt": "2026-12-28T02:35:44.668Z",
- "ticks": 579,
+ "updatedAt": "2026-12-28T05:31:56.664Z",
+ "lastDecisionAt": "2026-12-28T05:31:56.664Z",
+ "ticks": 580,
  "name": "Noodle",
- "energy": 40,
+ "energy": 49,
  "needs": {
-  "hunger": 48,
-  "happiness": 96,
-  "curiosity": 65
+  "hunger": 50,
+  "happiness": 97,
+  "curiosity": 64
  },
  "personality": {
   "traits": {
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -64,
+    "strength": -63.9,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44.3,
+    "strength": 44.2,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.3,
+    "strength": 41.2,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 34.1,
+    "strength": 34,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.1,
+    "strength": 26,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -25.8,
+    "strength": -25.7,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 8.5,
+    "strength": 8.4,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 2.9,
+    "strength": 2.8,
     "kind": "food"
    }
   ],
@@ -79,31 +79,31 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -3.9,
-  "feels": -8.1,
-  "wind": 8.7,
-  "gust": 25.9,
-  "visibility": 18700,
-  "snowDepth": 0.0318,
+  "temp": -4.3,
+  "feels": -8.6,
+  "wind": 8.4,
+  "gust": 27.4,
+  "visibility": 17000,
+  "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
-  "aqi": 32,
+  "aqi": 33,
   "cloud": 100,
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -8°C), wind 9 km/h",
+  "summary": "cloudy, -4°C (feels -9°C), wind 8 km/h",
   "seedSnowpack": 0.0123,
-  "fetchedAt": "2026-12-28T03:15:15.042Z",
+  "fetchedAt": "2026-12-28T05:32:00.997Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "chiseling window frame joints",
-  "thought": "I asked the wooden corner if it remembers being a tree, but it only replied with sawdust. Time is merely a very slow carpenter.",
-  "say": "Do you suppose hinges dream of swinging open in April?",
-  "mood": "thoughtful",
-  "source": "gemini"
+  "activity": "sleeping",
+  "thought": "zzz... I counted the stars. They moved...",
+  "say": "mmnh... library is closed...",
+  "mood": "sleepy",
+  "source": "instinct"
  },
  "nextCuriosity": "thermal expansion of pine",
  "books": [
@@ -2165,14 +2165,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-15T03:10:22.072Z",
-   "clock": "2026-12-14 22:10",
-   "location": "home",
-   "text": "I have spent forty agonizing minutes trying to convince a rebellious pine board that straightness is not merely a suggestion. It wept sap directly onto my knuckles.",
-   "source": "gemini",
-   "weather": "cloudy, -11°C (feels -16°C), wind 9 km/h"
-  },
   {
    "at": "2026-12-15T04:00:20.504Z",
    "clock": "2026-12-14 23:00",
@@ -5390,11 +5382,19 @@
    "text": "I asked the wooden corner if it remembers being a tree, but it only replied with sawdust. Time is merely a very slow carpenter.",
    "source": "gemini",
    "weather": "cloudy, -3°C (feels -8°C), wind 12 km/h"
+  },
+  {
+   "at": "2026-12-28T05:31:56.664Z",
+   "clock": "2026-12-28 00:31",
+   "location": "home",
+   "text": "zzz... I counted the stars. They moved...",
+   "source": "instinct",
+   "weather": "cloudy, -4°C (feels -9°C), wind 8 km/h"
   }
  ],
- "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
- "story": "I live in Winnipeg, spending my days studying frost heaving and thermal expansion at the grand library, wandering nature parks, and trading surplus treasures at local shops. I have collected a peculiar assortment of frosty tokens and jagged ice-shards. At my workbench, I have completed a small wooden toolbox, a candle holder, a three-legged stool, a wooden shelf, a wall-mounted hanging shelf, and a pinwheel, alongside building an outdoor signpost, birdhouse, trail lamppost, and a neighborhood feeding spot. Lately I have been reading deeply about cellulose, resin canals, and standing bells, while sorting out my coins and dodging the minus thirteen wind.",
- "reflectedAt": "2026-12-27T04:35:42.318Z",
+ "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My long fingers love shaping wood, and I treasure every letter from visitors, though I remain quite suspicious of drifting renovation dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my hands to the workbench.",
+ "story": "I live in Winnipeg, spending my days studying frost heaving and thermal expansion at the grand library, wandering nature parks, and trading surplus treasures at local shops. I have collected a peculiar assortment of frosty tokens and jagged ice-shards. At my workbench, I have completed a small wooden toolbox, a candle holder, a three-legged stool, a wooden shelf, a wall-mounted hanging shelf, a pinwheel, and a wooden planter box, alongside building an outdoor signpost, birdhouse, trail lamppost, and a neighborhood feeding spot. My active projects include ongoing porch repairs. Lately I have been reading deeply about cellulose, resin canals, and standing bells, while sorting out my coins and dodging the bitter winter wind.",
+ "reflectedAt": "2026-12-28T05:31:56.664Z",
  "reno": {
   "stage": 4,
   "progress": 3,
@@ -5698,7 +5698,7 @@
    "text": "Renovation: finished \"Framing the wall between the kitchen and the bathroom\""
   }
  ],
- "snowpack": 0.0318,
+ "snowpack": 0.0317,
  "web": {
   "day": null,
   "count": 0,
@@ -5713,8 +5713,38 @@
   "todayCount": 0
  },
  "album": {
-  "photos": [],
-  "nextId": 1,
+  "photos": [
+   {
+    "id": 1,
+    "caption": "Winterpeg in the daytime, from the lookout. My whole world, behaving itself.",
+    "takenAt": "2026-12-28T05:31:56.664Z",
+    "clock": "2026-12-28 00:31",
+    "location": "town",
+    "activity": "photographing Winterpeg",
+    "file": "1.jpg",
+    "shot": {
+     "key": "wide-daytime",
+     "view": "lookout",
+     "preview": "winter"
+    }
+   },
+   {
+    "id": 2,
+    "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
+    "takenAt": "2026-12-28T05:31:56.664Z",
+    "clock": "2026-12-28 00:31",
+    "location": "library",
+    "activity": "photographing the library Christmas tree",
+    "file": "2.jpg",
+    "shot": {
+     "key": "library-tree",
+     "view": "libraryInside",
+     "preview": "winter",
+     "season": "christmas"
+    }
+   }
+  ],
+  "nextId": 3,
   "lastDay": null,
   "todayCount": 0
  },
@@ -5733,7 +5763,8 @@
   ],
   "nextId": 2,
   "lastDay": "2026-12-27",
-  "approved": 0
+  "approved": 0,
+  "loop": null
  },
  "visitors": [
   {
