@@ -34,7 +34,9 @@ try {
     try {
       // owner-requested shots name a view + daytime preview; his own photos are Follow view as-is
       const q = new URLSearchParams({ photo: '1', quality: 'high' });
-      if (['lookout', 'libraryInside', 'town', 'plaza', 'christmas', 'library'].includes(photo.shot?.view)) q.set('view', photo.shot.view);
+      if (['townWide', 'libraryTree'].includes(photo.shot?.view)) q.set('view', photo.shot.view);
+      if (typeof photo.shot?.exposure === 'number') q.set('exposure', photo.shot.exposure);
+      if (typeof photo.shot?.fog === 'number') q.set('fog', photo.shot.fog);
       if (['winter', 'summer', 'spring', 'autumn'].includes(photo.shot?.preview)) q.set('preview', photo.shot.preview);
       if (photo.shot?.season === 'christmas') q.set('season', 'christmas');
       await page.goto(`http://localhost:8124/?${q}`, { timeout: 60000 });

@@ -39,11 +39,11 @@ import { cleanState } from '../brain/state.mjs';
 test('manual album shots seed once with view specs and survive cleanState', () => {
   let w = seedManualPhotos(awake(), now);
   assert.equal(ensureAlbum(w).photos.length, 2);
-  assert.deepEqual(ensureAlbum(w).photos.map((p) => p.shot.key), ['wide-daytime', 'library-tree']);
-  assert.equal(ensureAlbum(w).photos[1].shot.view, 'libraryInside');
+  assert.deepEqual(ensureAlbum(w).photos.map((p) => p.shot.key), ['wide-daytime-v2', 'library-tree-v2']);
+  assert.equal(ensureAlbum(w).photos[1].shot.view, 'libraryTree');
   w = seedManualPhotos(w, now);
   assert.equal(ensureAlbum(w).photos.length, 2, 'idempotent');
   const c = cleanState(w, now);
-  assert.deepEqual(c.album.photos.map((p) => p.shot?.key), ['wide-daytime', 'library-tree'], 'cleaner keeps shot');
+  assert.deepEqual(c.album.photos.map((p) => p.shot?.key), ['wide-daytime-v2', 'library-tree-v2'], 'cleaner keeps shot');
   assert.equal(MANUAL_SHOTS[0].shot.preview, 'winter', 'daytime preview');
 });
