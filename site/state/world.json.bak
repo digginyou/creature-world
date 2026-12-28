@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-28T17:35:34.405Z",
- "lastDecisionAt": "2026-12-28T17:35:34.405Z",
- "ticks": 595,
+ "updatedAt": "2026-12-28T18:20:39.617Z",
+ "lastDecisionAt": "2026-12-28T18:20:39.617Z",
+ "ticks": 596,
  "name": "Noodle",
- "energy": 73,
+ "energy": 70,
  "needs": {
-  "hunger": 58,
-  "happiness": 75,
-  "curiosity": 46
+  "hunger": 64,
+  "happiness": 77,
+  "curiosity": 50
  },
  "personality": {
   "traits": {
@@ -17,42 +17,42 @@
    "pride": 64.25,
    "sentimentality": 74.51,
    "mischief": 46,
-   "sociability": 62.4
+   "sociability": 62.46
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -66.6,
+    "strength": -66.5,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.7,
+    "strength": 42.6,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.7,
+    "strength": 39.6,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 32.5,
+    "strength": 32.4,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.8,
+    "strength": 26.7,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -24.2,
+    "strength": -24.1,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6.9,
+    "strength": 6.8,
     "kind": "thing"
    }
   ],
@@ -89,18 +89,26 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -7°C), wind 8 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-28T18:15:38.465Z",
+  "fetchedAt": "2026-12-28T18:20:40.383Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "eating very fast soup",
-  "thought": "Being very hungry is just a biological misunderstanding. My stomach is writing an eviction notice, so I am hastily installing a kitchen chair directly into my mouth.",
-  "say": "If this soup does not arrive immediately, I will consume the spoon.",
-  "mood": "famished",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buying fabric at Timber & Tack",
+  "thought": "My long arms have many joints, none of which were consulted before I decided to carry a bolt of cloth across town in a bitter wind. Walter says my posture is terrifying.",
+  "say": "I require precisely one bolt of cloth, Walter, handled with utmost respect.",
+  "mood": "determined",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  },
+  "keeper": {
+   "id": "walter",
+   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
+  }
  },
- "nextCuriosity": "Thermodynamics of hot soup",
+ "nextCuriosity": "whether wool knows it is warm",
  "books": [
   {
    "id": "book-2",
@@ -2159,14 +2167,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-16T01:05:30.625Z",
-   "clock": "2026-12-15 20:05",
-   "location": "workbench",
-   "text": "I picked up a tiny speck of sawdust and my soul nearly left my body from the betrayal of its weightlessness. I am hammering revenge.",
-   "source": "gemini",
-   "weather": "cloudy, -8°C (feels -14°C), wind 22 km/h"
-  },
   {
    "at": "2026-12-16T01:55:12.245Z",
    "clock": "2026-12-15 20:55",
@@ -5384,6 +5384,14 @@
    "text": "Being very hungry is just a biological misunderstanding. My stomach is writing an eviction notice, so I am hastily installing a kitchen chair directly into my mouth.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -8°C), wind 7 km/h"
+  },
+  {
+   "at": "2026-12-28T18:20:39.617Z",
+   "clock": "2026-12-28 13:20",
+   "location": "shops",
+   "text": "My long arms have many joints, none of which were consulted before I decided to carry a bolt of cloth across town in a bitter wind. Walter says my posture is terrifying.",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -7°C), wind 8 km/h"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My long fingers love shaping wood, and I treasure every letter from visitors, though I remain quite suspicious of drifting renovation dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my hands to the workbench.",
@@ -6150,7 +6158,7 @@
   22
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 31,
+ "coins": 29,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -6501,9 +6509,23 @@
    "shop": "hardware",
    "at": "2026-12-28T15:55:17.938Z",
    "clock": "2026-12-28 10:55"
+  },
+  {
+   "kind": "buy",
+   "item": "fabric",
+   "name": "a bolt of fabric",
+   "coins": 2,
+   "shop": "hardware",
+   "at": "2026-12-28T18:20:39.617Z",
+   "clock": "2026-12-28 13:20"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "fabric"
+  ],
+  "at": "2026-12-28T18:20:39.617Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6543,17 +6565,17 @@
    "lastGiftAt": null
   },
   "walter": {
-   "visits": 8,
-   "purchases": 8,
+   "visits": 9,
+   "purchases": 9,
    "jobs": 0,
-   "familiarity": 57,
-   "lastAt": "2026-12-28T15:55:17.938Z",
-   "lastItem": "a pot of paint",
+   "familiarity": 63,
+   "lastAt": "2026-12-28T18:20:39.617Z",
+   "lastItem": "a bolt of fabric",
    "favours": 1,
    "giftsGiven": 0,
    "giftsReceived": 1,
    "sharedJokes": 2,
-   "preference": "a pot of paint",
+   "preference": "a bolt of fabric",
    "lastFavourAt": "2026-12-27T21:10:16.561Z",
    "lastGiftAt": "2026-12-28T11:00:36.782Z"
   },
@@ -6592,7 +6614,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-28T17:35:34.405Z"
+  "at": "2026-12-28T18:20:39.617Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6623,7 +6645,7 @@
  "jobs": null,
  "rhythm": null,
  "humour": {
-  "level": 2.2,
+  "level": 2.3,
   "styles": [
    "literal misunderstandings",
    "deadpan documentary narration"
@@ -6650,9 +6672,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Even the sawdust is taking a lunch break.",
-  "That is a very sharp angle for a Tuesday.",
-  "Did you hear that? I think the wind just tried to file a grievance.",
   "My feet are currently competing for the record of coldest toes in town.",
   "I'm perfectly symmetrical on the inside, I assure you.",
   "Precision is just a fancy word for not hitting my own thumb.",
@@ -6663,6 +6682,9 @@
   "My hammer has strong opinions on physics.",
   "My spoon has opinions.",
   "Soup is just wet motivation.",
-  "Do not look at my bowl."
+  "Do not look at my bowl.",
+  "My elbows have opinions about winter weather.",
+  "Porcelain does not tan; it merely acquires character.",
+  "Stitched ears hear the very concept of snow."
  ]
 }
