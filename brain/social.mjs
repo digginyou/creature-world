@@ -84,8 +84,8 @@ export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now =
   const id = s.nextId;
   // pictures are only ever real screenshots from his camera (never AI-painted): today's newest unused photo, else text only
   const real = introNeeded
-    ? (state.album?.photos ?? []).filter((x) => x.file && x.shot?.key === 'wide-daytime-v4').at(-1) ?? null // intro waits for the real wide shot, never a substitute
-    : (state.album?.photos ?? []).filter((x) => x.file && x.takenAt && day(new Date(x.takenAt)) === day(now) && !s.posts.some((q) => q.image === x.file && q.imageDir === 'album')).at(-1);
+    ? (state.album?.photos ?? []).filter((x) => x.file && x.shot?.key === 'wide-daytime-v5' && x.quality?.pass === true).at(-1) ?? null // intro waits for the real wide shot, never a substitute
+    : (state.album?.photos ?? []).filter((x) => x.file && x.quality?.pass === true && x.takenAt && day(new Date(x.takenAt)) === day(now) && !s.posts.some((q) => q.image === x.file && q.imageDir === 'album')).at(-1);
   const imageFile = real ? real.file : null;
   const next = structuredClone(state);
   const n = ensureSocial(next);

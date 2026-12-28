@@ -1,7 +1,7 @@
 // Winnipeg's sky: sun position by clock, clouds, snow, rain, lightning, smoke and snow cover.
-import { THREE, glow, between } from './kit.js?v=20261228c';
-import { seasonOf } from './season.js?v=20261228c';
-import { snowCover, capsVisible } from './snowCover.js?v=20261228c';
+import { THREE, glow, between } from './kit.js?v=20261228d';
+import { seasonOf } from './season.js?v=20261228d';
+import { snowCover, capsVisible } from './snowCover.js?v=20261228d';
 
 const C = (hex) => new THREE.Color(hex);
 const mix = (a, b, t) => C(a).lerp(C(b), t);
@@ -137,7 +137,7 @@ export function makeSky(scene, renderer, snowables, quality) {
   let flash = 0;
   let nextFlash = 4;
   let state = { weather: null, night: 0 };
-  const white = C(0xeef2f8);
+  const white = C(0xc7d2e0); // snow albedo pulled down: near-white snow + ACES blew daytime photos out
   const originals = new Map();
   const tint = (material, amount, target = white) => {
     if (!originals.has(material)) originals.set(material, { color: material.color.clone(), map: material.map });
@@ -167,16 +167,16 @@ export function makeSky(scene, renderer, snowables, quality) {
     moon.material.opacity = night * (1 - overcast) * 0.9;
 
     sun.color.copy(mix(0xfff2da, 0xff9a52, golden)).lerp(C(0x8fa8e0), night);
-    sun.intensity = day * (2.9 - overcast * 2.2) + night * 0.85 * (1 - overcast * 0.5);
+    sun.intensity = day * (2.15 - overcast * 1.6) + night * 0.85 * (1 - overcast * 0.5);
     const angle = Math.max(-1.1, Math.min(1.1, x)) * 1.1;
     sun.position.set(5 + Math.sin(angle) * 32, 10 + Math.max(0.15, elevation) * 24, 20);
     hemi.color.copy(mix(0xd6e4ff, 0x6a80bd, night));
-    hemi.groundColor.set(w.snowDepth > 0.02 ? 0x8f98a8 : 0x55432b);
-    hemi.intensity = day * (1.05 + overcast * 0.35) + night * 1.15;
+    hemi.groundColor.set(w.snowDepth > 0.02 ? 0x6d7684 : 0x55432b);
+    hemi.intensity = day * (0.78 + overcast * 0.3) + night * 1.15;
 
     const fogColor = bottom.clone();
     scene.fog.color.copy(fogColor);
-    scene.fog.density = w.sky === 'blizzard' ? 0.021 : w.sky === 'fog' ? 0.04 : smoke ? 0.028 : w.sky === 'snow' ? 0.016 : w.sky === 'rain' || w.sky === 'storm' ? 0.014 : 0.0065;
+    scene.fog.userData.base = scene.fog.density = w.sky === 'blizzard' ? 0.021 : w.sky === 'fog' ? 0.04 : smoke ? 0.028 : w.sky === 'snow' ? 0.016 : w.sky === 'rain' || w.sky === 'storm' ? 0.014 : 0.0065;
 
     snow.visible = w.sky === 'snow' || w.sky === 'blizzard';
     snow.geometry.setDrawRange(0, w.sky === 'blizzard' ? Infinity : snow.geometry.attributes.position.count * 0.35);
@@ -191,7 +191,7 @@ export function makeSky(scene, renderer, snowables, quality) {
     for (const m of snowables.ground) {
       m.color.copy(season.ground);
       m.userData.dormant.uDormant.value = season.dormant;
-      m.userData.dormant.uSnow.value = cover * 0.96;
+      m.userData.dormant.uSnow.value = cover * 0.82;
     }
     for (const m of snowables.paths) tint(m, cover * 0.7, C(0x9ea9ba));
     // leaves, buds, autumn colour and dormant plants follow the calendar
@@ -203,9 +203,9 @@ export function makeSky(scene, renderer, snowables, quality) {
       u.uLeaf.value = look.size;
       u.uTint.value.copy(look.color);
       u.uTintAmt.value = look.tint;
-      if (kind === 'canopy' || kind === 'shrub') mesh.material.color.set(0xffffff).lerp(C(0xeef2fa), cover * 0.55);
+      if (kind === 'canopy' || kind === 'shrub') mesh.material.color.set(0xffffff).lerp(C(0xc7d2e0), cover * 0.55);
     }
-    for (const m of [...snowables.foliage, ...snowables.pines]) tint(m, cover * (snowables.pines.includes(m) ? 0.4 : 0.65), C(0xdfe8ff).multiplyScalar(1.7));
+    for (const m of [...snowables.foliage, ...snowables.pines]) tint(m, cover * (snowables.pines.includes(m) ? 0.4 : 0.65), C(0xdfe8ff).multiplyScalar(1.05));
     for (const item of snowables.hide) {
       const inSeason = item.season === 'bloom' ? season.blooms : item.season === 'litter' ? season.litter : true;
       item.mesh.visible = inSeason && cover < Math.min(1, item.depth * 8) && !(item.cold && w.temp < -2);

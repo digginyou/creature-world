@@ -6,39 +6,39 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261228c';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261228c';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261228c';
-import { makeRenovation } from './renovation.js?v=20261228c';
-import { makeGrove } from './grove.js?v=20261228c';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261228c';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261228c';
-import { lookoutGround } from './townLayout.js?v=20261228c';
-import { shopFloorY } from './shopData.js?v=20261228c';
-import { buildShops } from './shops.js?v=20261228c';
-import { buildTown } from './town.js?v=20261228c';
-import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261228c';
-import { keeperBlockers } from './townLifeData.js?v=20261228c';
-import { giftBlockers } from './giftSpots.js?v=20261228c';
-import { venueFloorY } from './townLifeData.js?v=20261228c';
-import { buildChristmas } from './christmas.js?v=20261228c';
-import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261228c';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261228c';
-import { makeSky, winnipegNow } from './sky.js?v=20261228c';
-import { expressionFor, WONDER_LINES } from './expression.js?v=20261228c';
-import { makeCreature } from './creature.js?v=20261228c';
-import { makeBelongings } from './belongings.js?v=20261228c';
-import { makeWalker, SPOTS } from './nav.js?v=20261228c';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261228c';
-import { dangerOutside, INDOORS } from './rules.js?v=20261228c';
-import { makeUI } from './ui.js?v=20261228c';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261228c';
-import { makeControls } from './controls.js?v=20261228c';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261228c';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261228c';
-import { BUILDINGS } from './interiors.js?v=20261228c';
-import { groundHeight } from './terrain.js?v=20261228c';
-import { setLowDetail, mergeStatic } from './kit.js?v=20261228c';
+import { buildHouse } from './house.js?v=20261228d';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261228d';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261228d';
+import { makeRenovation } from './renovation.js?v=20261228d';
+import { makeGrove } from './grove.js?v=20261228d';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261228d';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261228d';
+import { lookoutGround } from './townLayout.js?v=20261228d';
+import { shopFloorY } from './shopData.js?v=20261228d';
+import { buildShops } from './shops.js?v=20261228d';
+import { buildTown } from './town.js?v=20261228d';
+import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261228d';
+import { keeperBlockers } from './townLifeData.js?v=20261228d';
+import { giftBlockers } from './giftSpots.js?v=20261228d';
+import { venueFloorY } from './townLifeData.js?v=20261228d';
+import { buildChristmas } from './christmas.js?v=20261228d';
+import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261228d';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261228d';
+import { makeSky, winnipegNow } from './sky.js?v=20261228d';
+import { expressionFor, WONDER_LINES } from './expression.js?v=20261228d';
+import { makeCreature } from './creature.js?v=20261228d';
+import { makeBelongings } from './belongings.js?v=20261228d';
+import { makeWalker, SPOTS } from './nav.js?v=20261228d';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261228d';
+import { dangerOutside, INDOORS } from './rules.js?v=20261228d';
+import { makeUI } from './ui.js?v=20261228d';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261228d';
+import { makeControls } from './controls.js?v=20261228d';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261228d';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261228d';
+import { BUILDINGS } from './interiors.js?v=20261228d';
+import { groundHeight } from './terrain.js?v=20261228d';
+import { setLowDetail, mergeStatic } from './kit.js?v=20261228d';
 
 let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
@@ -98,13 +98,13 @@ const follow = createFollow();
 // built once the world stands (trees fill TREE_BLOCKERS as they plant)
 let blockers = [];
 const MOOD = {
-  world: { exposure: 0.95, sun: 1, env: 0.18, fill: 1 },
+  world: { exposure: 0.86, sun: 0.9, env: 0.14, fill: 0.9 },
   home: { exposure: 0.95, sun: 0.16, env: 0.1, fill: 0.37 },
   library: { exposure: 0.95, sun: 0.45, env: 0.2, fill: 0.6 },
-  garden: { exposure: 0.98, sun: 1.05, env: 0.24, fill: 1 },
-  park: { exposure: 0.92, sun: 1.35, env: 0.07, fill: 0.45 },
+  garden: { exposure: 0.88, sun: 0.95, env: 0.18, fill: 0.9 },
+  park: { exposure: 0.82, sun: 1.0, env: 0.06, fill: 0.45 },
   shops: { exposure: 0.95, sun: 1.15, env: 0.15, fill: 0.7 },
-  town: { exposure: 0.96, sun: 1.1, env: 0.16, fill: 0.8 },
+  town: { exposure: 0.86, sun: 0.95, env: 0.13, fill: 0.75 },
 };
 
 const anim = { flames: [], lamps: [], night: [], panes: [], bulbs: [], bulbHalos: [], updates: [] };
@@ -781,7 +781,7 @@ function frameBody(now) {
   scene.environmentIntensity = mood.env * (1 - sky_state.night * 0.75);
 
   sky.update(clock, dt);
-  if (window.__photoFog && scene.fog) scene.fog.density *= window.__photoFog;
+  if (window.__photoFog && scene.fog) scene.fog.density = (scene.fog.userData.base ?? scene.fog.density) * window.__photoFog; // was *= every frame: fog decayed to zero
   sky.sun.userData.base ??= sky.sun.intensity;
   sky.hemi.userData.base ??= sky.hemi.intensity;
   sky.sun.intensity = sky.sun.userData.base * mood.sun;
@@ -869,7 +869,7 @@ if (walker.target) {
 }
 // ?photo=1: the camera's view (scripts/photo.mjs): no interface, and a flag once the shot has settled
 if (params.has('photo')) {
-  const pe = Number(params.get('exposure')); if (pe > 0.4 && pe < 1.2) window.__photoExposure = pe;
+  const pe = Number(params.get('exposure')); if (pe > 0.25 && pe < 1.2) window.__photoExposure = pe;
   const pf = Number(params.get('fog')); if (pf > 0.1 && pf < 1) window.__photoFog = pf;
   document.body.classList.add('photo');
   setTimeout(() => { window.__photoReady = true; }, 6000);

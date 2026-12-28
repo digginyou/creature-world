@@ -1,26 +1,26 @@
 // Him. Porcelain head, big brown eyes, stitched round ears, dark vest, very long dark hands.
-import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js?v=20261228c';
-import { expressionFor } from './expression.js?v=20261228c';
-import { workGrip, contactToHips, hipsToWorld, raiseAboveBench, workToolOrientation, TOOL_TIP_LOCAL } from './buildStages.js?v=20261228c';
+import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js?v=20261228d';
+import { expressionFor } from './expression.js?v=20261228d';
+import { workGrip, contactToHips, hipsToWorld, raiseAboveBench, workToolOrientation, TOOL_TIP_LOCAL } from './buildStages.js?v=20261228d';
 
-const porcelain = new THREE.MeshPhysicalMaterial({ color: 0xdcd8d0, roughness: 0.36, clearcoat: 0.55, clearcoatRoughness: 0.35, sheen: 0.2 });
-const felt = std(0xb7ab98, { map: TEX.weave, rough: 1, bump: 2 });
-const vest = std(0x34332a, { map: TEX.weave, rough: 0.95, bump: 2.5, side: THREE.DoubleSide });
+const porcelain = new THREE.MeshPhysicalMaterial({ color: 0xf0e9df, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.28, sheen: 0.35, sheenColor: new THREE.Color(0xe8c8b8) });
+const felt = std(0xa99c88, { map: TEX.weave, rough: 1, bump: 2.5 });
+const vest = std(0x23241e, { map: TEX.weave, rough: 0.95, bump: 2.5, side: THREE.DoubleSide });
 const thread = std(0x4a3d30, { rough: 1 });
-const button = std(0x6b5a3c, { rough: 0.4, metal: 0.5 });
+const button = std(0x4a3826, { rough: 0.45, metal: 0.25 });
 const mouthMat = std(0x3a2220, { rough: 0.6 });
 
 const armTexture = canvasTexture(16, 256, (g, w, h) => {
   // pale at the shoulder, inky by the wrist
   const grad = g.createLinearGradient(0, 0, 0, h);
   grad.addColorStop(0, '#c9c3b9');
-  grad.addColorStop(0.35, '#6a6560');
-  grad.addColorStop(0.65, '#2b2825');
+  grad.addColorStop(0.3, '#4c4742');
+  grad.addColorStop(0.6, '#211e1c');
   grad.addColorStop(1, '#1d1b19');
   g.fillStyle = grad;
   g.fillRect(0, 0, w, h);
 });
-const handMat = std(0x24211e, { rough: 0.55 });
+const handMat = std(0x1b1917, { rough: 0.5 });
 
 const eyeTexture = canvasTexture(512, 256, (g, w, h) => {
   g.fillStyle = '#e8e2d8';
@@ -28,7 +28,7 @@ const eyeTexture = canvasTexture(512, 256, (g, w, h) => {
   // sphere UVs: u = 0.25 faces +z
   const cx = w * 0.25;
   const cy = h * 0.5;
-  const iris = g.createRadialGradient(cx, cy, 4, cx, cy, 50);
+  const iris = g.createRadialGradient(cx, cy, 4, cx, cy, 58);
   iris.addColorStop(0, '#140b06');
   iris.addColorStop(0.45, '#2e1a0c');
   iris.addColorStop(0.72, '#8a5a2c');
@@ -36,7 +36,7 @@ const eyeTexture = canvasTexture(512, 256, (g, w, h) => {
   iris.addColorStop(1, '#1d1109');
   g.fillStyle = iris;
   g.beginPath();
-  g.ellipse(cx, cy, 46, 50, 0, 0, Math.PI * 2);
+  g.ellipse(cx, cy, 54, 58, 0, 0, Math.PI * 2);
   g.fill();
   g.strokeStyle = 'rgba(220,170,100,.35)';
   for (let i = 0; i < 60; i += 1) {
@@ -48,7 +48,7 @@ const eyeTexture = canvasTexture(512, 256, (g, w, h) => {
   }
   g.fillStyle = '#0a0503';
   g.beginPath();
-  g.arc(cx, cy, 22, 0, Math.PI * 2);
+  g.arc(cx, cy, 27, 0, Math.PI * 2);
   g.fill();
 });
 const eyeMat = new THREE.MeshPhysicalMaterial({ map: eyeTexture, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03 });
@@ -75,16 +75,16 @@ function place(mesh, a, b) {
 
 function makeHand(parent, side) {
   const hand = group(parent);
-  ball(hand, 0.055, handMat, [0, 0, 0], [1, 0.75, 1], 12);
+  ball(hand, 0.052, handMat, [0, 0, 0], [0.95, 0.8, 1], 12);
   const fingers = [];
-  const layout = [[-0.05, 0.3], [-0.015, 0.34], [0.022, 0.33], [0.055, 0.27]];
+  const layout = [[-0.052, 0.38], [-0.016, 0.44], [0.023, 0.42], [0.057, 0.34]];
   for (const [x, len] of layout) {
     const root = group(hand, [x, -0.02, 0.025]);
     root.rotation.z = x * 3.2;
-    cyl(root, 0.019, 0.014, len * 0.55, handMat, [0, -len * 0.275, 0], [0, 0, 0], 8);
+    cyl(root, 0.015, 0.011, len * 0.55, handMat, [0, -len * 0.275, 0], [0, 0, 0], 8);
     const tip = group(root, [0, -len * 0.55, 0]);
     ball(tip, 0.018, handMat, [0, 0, 0], null, 8);
-    add(tip, new THREE.ConeGeometry(0.015, len * 0.55, 8), handMat, [0, -len * 0.27, 0], [Math.PI, 0, 0]);
+    add(tip, new THREE.ConeGeometry(0.011, len * 0.55, 8), handMat, [0, -len * 0.27, 0], [Math.PI, 0, 0]);
     fingers.push({ root, tip });
   }
   const thumb = group(hand, [-side * 0.06, 0, 0]);
@@ -123,7 +123,7 @@ export function makeCreature() {
       add(torso, new THREE.BoxGeometry(0.028, 0.006, 0.006), thread, [Math.sin(a) * 0.297, -0.105, Math.cos(a) * 0.276], [0, a, 0]);
     }
   }
-  for (const [y, z] of [[0.11, 0.283], [0.025, 0.291], [-0.065, 0.284]]) {
+  for (const [y, z] of [[0.06, 0.29], [-0.045, 0.288]]) { // two buttons, as in the reference
     ball(torso, 0.025, button, [0.028, y, z], [1, 1, 0.5], 12);
     torus(torso, 0.026, 0.004, thread, [0.028, y, z + 0.008]);
   }
@@ -142,14 +142,14 @@ export function makeCreature() {
   const skull = ball(head, 0.5, porcelain, [0, 0, 0], [1.04, 0.97, 0.98], 64);
 
   const ears = [-1, 1].map((side) => {
-    const ear = group(head, [side * 0.39, 0.37, -0.02]);
+    const ear = group(head, [side * 0.4, 0.38, -0.02]);
     ear.rotation.set(0, side * 0.28, -side * 0.7);
-    const disc = add(ear, new THREE.CylinderGeometry(0.145, 0.145, 0.07, 28), porcelain, [0, 0.055, 0], [Math.PI / 2, 0, 0]);
+    const disc = add(ear, new THREE.CylinderGeometry(0.165, 0.165, 0.065, 32), porcelain, [0, 0.055, 0], [Math.PI / 2, 0, 0]);
     disc.material = felt;
-    torus(ear, 0.145, 0.028, felt, [0, 0.055, 0]);
+    torus(ear, 0.165, 0.03, felt, [0, 0.055, 0]);
     for (let i = 0; i < 16; i += 1) {
       const a = (i / 16) * Math.PI * 2;
-      add(ear, new THREE.BoxGeometry(0.009, 0.034, 0.008), thread, [Math.cos(a) * 0.118, 0.055 + Math.sin(a) * 0.118, 0.042], [0, 0, a - Math.PI / 2 + 0.25]);
+      add(ear, new THREE.BoxGeometry(0.009, 0.034, 0.008), thread, [Math.cos(a) * 0.136, 0.055 + Math.sin(a) * 0.136, 0.04], [0, 0, a - Math.PI / 2 + 0.25]);
     }
     for (let i = -1; i <= 1; i += 1) { // cross stitches where the ear is sewn on
       for (const r of [0.7, -0.7]) add(ear, new THREE.BoxGeometry(0.008, 0.05, 0.008), thread, [i * 0.055, -0.04 - Math.abs(i) * 0.012, 0.055], [0, 0, r]);
@@ -158,9 +158,9 @@ export function makeCreature() {
   });
 
   const eyes = [-1, 1].map((side) => {
-    const dir = new THREE.Vector3(side * 0.215, -0.085, 0.438).normalize();
+    const dir = new THREE.Vector3(side * 0.225, -0.1, 0.438).normalize();
     const socket = group(head, [dir.x * 0.452, dir.y * 0.43, dir.z * 0.42]);
-    socket.scale.setScalar(1.16);
+    socket.scale.setScalar(1.3);
     socket.rotation.set(0.1, side * 0.34, 0);
     const eyeball = ball(socket, 0.112, eyeMat, [0, 0, 0], [1, 1.04, 0.72], 40);
     // lids are caps that swing down over the eye
@@ -176,17 +176,17 @@ export function makeCreature() {
   });
 
   ball(head, 0.032, porcelain, [0, -0.15, 0.468], [1, 0.75, 0.7], 12);
-  const mouth = ball(head, 0.03, mouthMat, [0, -0.235, 0.434], [1.2, 0.4, 0.45], 16);
+  const mouth = ball(head, 0.024, mouthMat, [0.02, -0.25, 0.432], [1.35, 0.32, 0.4], 16);
   // expressive face (Dec 25): big brows, blush cheeks, grin/frown arc —
   // sized to read at Follow distance, driven by expression.js data
-  const browMat = std(0x2e241c, { rough: 0.7 });
+  const browMat = std(0x9a7f68, { rough: 0.85 });
   const brows = [-1, 1].map((side) => {
     const brow = group(head, [side * 0.215, 0.115, 0.452]);
-    const bar = add(brow, new THREE.CapsuleGeometry(0.026, 0.15, 4, 10), browMat, [0, 0, 0], [0, side * 0.32, Math.PI / 2]);
+    const bar = add(brow, new THREE.CapsuleGeometry(0.017, 0.13, 4, 10), browMat, [0, 0, 0], [0, side * 0.32, Math.PI / 2]);
     bar.scale.z = 0.55;
     return brow;
   });
-  const cheekMat = new THREE.MeshStandardMaterial({ color: 0xd98a7a, roughness: 0.9, transparent: true, opacity: 0.15 });
+  const cheekMat = new THREE.MeshStandardMaterial({ color: 0xe0a08e, roughness: 0.9, transparent: true, opacity: 0.1 });
   const cheeks = [-1, 1].map((side) => {
     const cheek = ball(head, 0.085, cheekMat, [side * 0.305, -0.19, 0.375], [1, 0.72, 0.35], 16);
     cheek.rotation.y = side * 0.55;
@@ -201,9 +201,9 @@ export function makeCreature() {
   const arms = [-1, 1].map((side) => {
     const shoulder = new THREE.Vector3(side * 0.24, 0.35, 0);
     ball(hips, 0.066, porcelain, shoulder.toArray(), null, 14);
-    const upper = segment(hips, 0.056, 0.037, std(0xffffff, { map: armTexture, rough: 0.5 }), 0, 0.5);
-    const lower = segment(hips, 0.037, 0.03, upper.material, 0.5, 1);
-    const elbowBall = ball(hips, 0.038, std(0x4a4541, { rough: 0.5 }), [0, 0, 0], null, 12);
+    const upper = segment(hips, 0.047, 0.031, std(0xffffff, { map: armTexture, rough: 0.5 }), 0, 0.5);
+    const lower = segment(hips, 0.031, 0.024, upper.material, 0.5, 1);
+    const elbowBall = ball(hips, 0.032, std(0x4a4541, { rough: 0.5 }), [0, 0, 0], null, 12);
     const { hand, fingers } = makeHand(hips, side);
     return {
       side, shoulder, upper, lower, elbowBall, hand, fingers,
@@ -296,8 +296,8 @@ export function makeCreature() {
     let bob = Math.sin(t * 2) * 0.006;
     let glanceY = 0; // where the eyes drift while the head stays put
     let legSwing = [0, 0];
-    arm(0, [-0.46, -0.16, 0.14], [-0.52, 0.1, -0.02]);
-    arm(1, [0.46, -0.16, 0.14], [0.52, 0.1, -0.02]);
+    arm(0, [-0.48, -0.3, 0.14], [-0.54, 0.08, -0.02]);
+    arm(1, [0.48, -0.3, 0.14], [0.54, 0.08, -0.02]);
     if (seated) legSwing = [-1.35 + Math.sin(t * 1.7) * 0.12, -1.35 + Math.sin(t * 1.7 + 2) * 0.12];
 
     if (pose === 'walk') {

@@ -1,6 +1,11 @@
 // Takes the photos he asked for. Run by the workflow after his wake, only when world.json holds
 // a photo with no file yet. Needs Chrome (preinstalled on the runner) and playwright-core
 // (installed by the workflow into /tmp/pw). Never throws: a failed photo is retried twice, then dropped.
+//
+// Quality gate (2026-12-28, user: daytime shots too bright / completely wrong, unusable):
+// every capture is measured (mean luminance, blown-white fraction, detail) in the page
+// before it is kept. A blown or blank frame is reshot at lower exposure; a photo that
+// still fails is NOT filed (no file, no post image) and retried next wake.
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import { readFile, writeFile, rename, mkdir, rm, readdir } from 'node:fs/promises';
@@ -12,11 +17,41 @@ const stateFile = join(root, 'state/world.json');
 const albumDir = join(root, 'album');
 const KEPT = 60;
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg' };
+// every named view the brain may seed — homeParkWide was missing here, so the
+// v4 wide shot silently fell back to Follow view (a "completely wrong" photo)
+const VIEWS = ['townWide', 'libraryTree', 'homeParkWide'];
+const qualityPass = (q) => !!q && q.white <= 0.42 && q.mean <= 0.8 && q.mean >= 0.04 && q.detail >= 0.012;
 
 const world = JSON.parse(await readFile(stateFile, 'utf8'));
 const photos = world.album?.photos ?? [];
 const todo = photos.filter((p) => !p.file && !p.failed);
-if (!todo.length) { console.log('No photos waiting.'); process.exit(0); }
+if (!todo.length) {
+  const keep0 = new Set(photos.slice(-KEPT).map((p) => p.file).filter(Boolean));
+  await mkdir(albumDir, { recursive: true });
+  for (const file of await readdir(albumDir)) if (!keep0.has(file)) await rm(join(albumDir, file), { force: true });
+  console.log('No photos waiting.');
+  process.exit(0);
+}
+
+async function measure(page, buffer) {
+  return page.evaluate(async (b64) => {
+    const img = new Image();
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = `data:image/jpeg;base64,${b64}`; });
+    const c = document.createElement('canvas'); c.width = 160; c.height = 90;
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0, 160, 90);
+    const d = g.getImageData(0, 0, 160, 90).data;
+    let sum = 0; let white = 0; let detail = 0; let prev = null;
+    for (let i = 0; i < d.length; i += 4) {
+      const lum = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+      sum += lum;
+      if (d[i] > 242 && d[i + 1] > 242 && d[i + 2] > 242) white += 1;
+      if (prev !== null) detail += Math.abs(lum - prev);
+      prev = lum;
+    }
+    const n = d.length / 4;
+    return { mean: +(sum / n).toFixed(3), white: +(white / n).toFixed(3), detail: +(detail / n).toFixed(4) };
+  }, buffer.toString('base64'));
+}
 
 let browser; let server;
 try {
@@ -25,29 +60,48 @@ try {
     const rel = normalize(decodeURIComponent(req.url.split('?')[0])).replace(/^(\.\.[/\\])+/, '');
     const path = join(root, rel.endsWith('/') ? `${rel}index.html` : rel);
     if (!path.startsWith(root)) { res.writeHead(403).end(); return; }
-    try { const d = await readFile(path); res.writeHead(200, { 'Content-Type': types[extname(path)] || 'text/plain' }).end(d); } catch { res.writeHead(404).end(); }
+    try { const data = await readFile(path); res.writeHead(200, { 'Content-Type': types[extname(path)] || 'text/plain' }).end(data); } catch { res.writeHead(404).end(); }
   }).listen(8124);
   browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   await mkdir(albumDir, { recursive: true });
   for (const photo of todo.slice(0, 2)) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     try {
-      // owner-requested shots name a view + daytime preview; his own photos are Follow view as-is
-      const q = new URLSearchParams({ photo: '1', quality: 'high' });
-      if (['townWide', 'libraryTree'].includes(photo.shot?.view)) q.set('view', photo.shot.view);
-      if (typeof photo.shot?.exposure === 'number') q.set('exposure', photo.shot.exposure);
-      if (typeof photo.shot?.fog === 'number') q.set('fog', photo.shot.fog);
-      if (['winter', 'summer', 'spring', 'autumn'].includes(photo.shot?.preview)) q.set('preview', photo.shot.preview);
-      if (photo.shot?.season === 'christmas') q.set('season', 'christmas');
-      await page.goto(`http://localhost:8124/?${q}`, { timeout: 60000 });
-      await page.waitForFunction(() => window.__photoReady === true, null, { timeout: 90000 });
-      await page.screenshot({ path: join(albumDir, `${photo.id}.jpg`), type: 'jpeg', quality: 80, timeout: 60000 });
+      const baseExposure = typeof photo.shot?.exposure === 'number' ? photo.shot.exposure : 0.72;
+      const exposures = [baseExposure, baseExposure * 0.8, baseExposure * 0.62, baseExposure * 0.48];
+      let best = null;
+      for (const exposure of exposures) {
+        const q = new URLSearchParams({ photo: '1', quality: 'high', exposure: exposure.toFixed(3) });
+        if (VIEWS.includes(photo.shot?.view)) q.set('view', photo.shot.view);
+        if (typeof photo.shot?.fog === 'number') q.set('fog', photo.shot.fog);
+        if (['winter', 'summer', 'spring', 'autumn'].includes(photo.shot?.preview)) q.set('preview', photo.shot.preview);
+        if (photo.shot?.season === 'christmas') q.set('season', 'christmas');
+        await page.goto(`http://localhost:8124/?${q}`, { timeout: 60000 });
+        await page.waitForFunction(() => window.__photoReady === true, null, { timeout: 90000 });
+        const buffer = await page.screenshot({ type: 'jpeg', quality: 85, timeout: 60000 });
+        const metrics = await measure(page, buffer);
+        console.log(`Photo ${photo.id} exposure ${exposure.toFixed(2)}: mean ${metrics.mean} white ${metrics.white} detail ${metrics.detail}`);
+        if (!best || metrics.white < best.metrics.white) best = { buffer, metrics };
+        if (qualityPass(metrics)) { best = { buffer, metrics }; break; }
+        if (metrics.mean < 0.04) break;
+      }
+      photo.quality = { ...best.metrics, pass: qualityPass(best.metrics) };
+      if (!photo.quality.pass) throw new Error(`quality gate rejected (mean ${best.metrics.mean}, white ${best.metrics.white}, detail ${best.metrics.detail})`);
+      await writeFile(join(albumDir, `${photo.id}.jpg`), best.buffer);
       photo.file = `${photo.id}.jpg`;
-      console.log(`Photo ${photo.id} taken.`);
+      photo.takenAt = new Date().toISOString();
+      photo.diaryId = photo.diaryId ?? `photo-${photo.id}`;
+      world.journal = [...(world.journal ?? []).filter((j) => j.id !== photo.diaryId), {
+        id: photo.diaryId, photoId: photo.id, at: photo.takenAt,
+        clock: photo.clock ?? photo.takenAt.slice(0, 10), location: photo.location || 'home',
+        text: `I took a photograph. ${photo.caption}`,
+        weather: world.weather?.summary ?? 'unknown', source: 'camera',
+      }].slice(-400);
+      console.log(`Photo ${photo.id} taken and passed the quality gate.`);
     } catch (error) {
       photo.tries = (photo.tries ?? 0) + 1;
       if (photo.tries >= 3) photo.failed = true;
-      console.log(`::warning::Photo ${photo.id} failed: ${String(error.message).slice(0, 120)}`);
+      console.log(`::warning::Photo ${photo.id} failed: ${String(error.message).slice(0, 160)}`);
     } finally { await page.close().catch(() => {}); }
   }
 } catch (error) {
@@ -56,15 +110,19 @@ try {
   await browser?.close().catch(() => {});
   server?.close();
 }
-// keep the album folder to the photos still listed
 const keep = new Set(photos.slice(-KEPT).map((p) => p.file).filter(Boolean));
 world.album.photos = photos.slice(-KEPT);
-const fresh = JSON.parse(await readFile(stateFile, 'utf8')); // the file may have moved on while we shot
+const fresh = JSON.parse(await readFile(stateFile, 'utf8'));
 fresh.album = world.album;
+if (world.journal) {
+  const byId = new Map((fresh.journal ?? []).map((j) => [j.id ?? `at-${j.at}`, j]));
+  for (const j of world.journal) if (j.id) byId.set(j.id, j);
+  fresh.journal = [...byId.values()].slice(-400);
+}
 await writeFile(`${stateFile}.tmp`, `${JSON.stringify(fresh, null, 1)}\n`);
 await rename(`${stateFile}.tmp`, stateFile);
 await mkdir(albumDir, { recursive: true });
-for (const f of await readdir(albumDir)) {
-  if (!keep.has(f)) await rm(join(albumDir, f), { force: true });
+for (const file of await readdir(albumDir)) {
+  if (!keep.has(file)) await rm(join(albumDir, file), { force: true });
 }
 process.exit(0);

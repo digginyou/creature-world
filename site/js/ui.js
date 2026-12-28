@@ -1,14 +1,14 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261228c';
-import { GOODS, SHOPS } from './shopData.js?v=20261228c';
-import { placeBubbleBox } from './bubblePlace.js?v=20261228c';
-import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261228c';
-import { bubbleSeconds } from './bubbleTime.js?v=20261228c';
-import { meterRows } from './needsMeter.js?v=20261228c';
-import { giftPlace } from './giftSpots.js?v=20261228c';
-import { giftKindLabel } from './giftKinds.js?v=20261228c';
-import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261228c';
-import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261228c';
-import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20261228c';
+import { RENO, RENO_STAGES } from './growth.js?v=20261228d';
+import { GOODS, SHOPS } from './shopData.js?v=20261228d';
+import { placeBubbleBox } from './bubblePlace.js?v=20261228d';
+import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261228d';
+import { bubbleSeconds } from './bubbleTime.js?v=20261228d';
+import { meterRows } from './needsMeter.js?v=20261228d';
+import { giftPlace } from './giftSpots.js?v=20261228d';
+import { giftKindLabel } from './giftKinds.js?v=20261228d';
+import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261228d';
+import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261228d';
+import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20261228d';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -246,6 +246,14 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
     });
   }
 
+  function showTab(name, anchorId) {
+    tab = name;
+    for (const other of document.querySelectorAll('[data-tab]')) other.setAttribute('aria-selected', String(other.dataset.tab === name));
+    list();
+    if (anchorId) document.getElementById(anchorId)?.scrollIntoView({ block: 'center' });
+  }
+  const stamp = (iso) => iso ? new Date(iso).toLocaleString('en-CA', { timeZone: 'America/Winnipeg', year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+
   function entry(title, body, meta, url) {
     const li = el('li');
     if (meta) li.append(el('small', '', meta));
@@ -331,7 +339,19 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
   function list() {
     if (!world) return;
     const rows = {
-      journal: () => [...world.journal].reverse().slice(0, 60).map((j) => entry(j.text, '', `${when(j.at)} · ${j.location} · ${j.weather}`)),
+      journal: () => [...world.journal].reverse().slice(0, 60).map((j) => {
+        const li = entry(j.text, '', `${stamp(j.at) || when(j.at)} · ${j.location} · ${j.weather}`);
+        if (j.id) li.id = `diary-${j.id}`;
+        const photo = j.photoId ? (world.album?.photos ?? []).find((p) => p.id === j.photoId && p.file) : null;
+        if (photo) {
+          const img = document.createElement('img');
+          img.src = `album/${photo.file}`; img.alt = photo.caption; img.loading = 'lazy'; img.style.cssText = 'width:100%;border-radius:8px;margin-top:6px';
+          const a = el('a', '', 'See it in his album'); a.href = `#album-photo-${photo.id}`;
+          a.addEventListener('click', (e) => { e.preventDefault(); showTab('album', `album-photo-${photo.id}`); });
+          li.append(img, a);
+        }
+        return li;
+      }),
       him: () => {
         const active = (world.projects ?? []).filter((p) => !p.doneAt);
         const built = [...(world.structures ?? [])].reverse();
@@ -355,10 +375,16 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
         ...[...world.plants].reverse().map((p) => entry(p.name, `${Math.round(p.growth)}% grown`, p.place === 'pot' ? 'windowsill' : 'garden bed')),
       ],
       album: () => [...(world.album?.photos ?? [])].filter((p) => p.file && /^\d+\.jpg$/.test(p.file)).reverse().map((p) => {
-        const li = entry(p.caption, '', `${p.clock ?? ''} · ${p.location ?? ''}`);
+        const li = entry(p.caption, '', `${stamp(p.takenAt) || p.clock || ''} · ${p.location ?? ''}`);
+        li.id = `album-photo-${p.id}`;
         const img = document.createElement('img');
         img.src = `album/${p.file}`; img.alt = p.caption; img.loading = 'lazy'; img.style.cssText = 'width:100%;border-radius:8px;margin-top:6px';
         li.append(img);
+        if (p.diaryId) {
+          const a = el('a', '', 'Diary entry for this photo'); a.href = `#diary-${p.diaryId}`;
+          a.addEventListener('click', (e) => { e.preventDefault(); showTab('journal', `diary-${p.diaryId}`); });
+          li.append(a);
+        }
         return li;
       }),
       guests: () => [
