@@ -32,7 +32,12 @@ try {
   for (const photo of todo.slice(0, 2)) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     try {
-      await page.goto('http://localhost:8124/?photo=1&quality=high', { timeout: 60000 });
+      // owner-requested shots name a view + daytime preview; his own photos are Follow view as-is
+      const q = new URLSearchParams({ photo: '1', quality: 'high' });
+      if (['lookout', 'libraryInside', 'town', 'plaza', 'christmas', 'library'].includes(photo.shot?.view)) q.set('view', photo.shot.view);
+      if (['winter', 'summer', 'spring', 'autumn'].includes(photo.shot?.preview)) q.set('preview', photo.shot.preview);
+      if (photo.shot?.season === 'christmas') q.set('season', 'christmas');
+      await page.goto(`http://localhost:8124/?${q}`, { timeout: 60000 });
       await page.waitForFunction(() => window.__photoReady === true, null, { timeout: 90000 });
       await page.screenshot({ path: join(albumDir, `${photo.id}.jpg`), type: 'jpeg', quality: 80, timeout: 60000 });
       photo.file = `${photo.id}.jpg`;

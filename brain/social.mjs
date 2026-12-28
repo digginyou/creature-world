@@ -39,26 +39,41 @@ const ownDay = (state) => {
   return [`Now: ${scrub(state.now?.activity, 80)} (${scrub(state.now?.location, 20)}). Thought: ${scrub(state.now?.thought, 200)}`,
     `Weather in Winnipeg: ${scrub(state.weather?.summary ?? state.weather?.text ?? '', 80)}`, ...j, ...f].join('\n');
 };
-const SYSTEM = `You are Noodle, a small porcelain creature who lives alone in a tiny Winnipeg world and keeps a public social page. Dry, literal, innocent, specific, hilarious. Write ONE short post about your own day, in your voice, under 250 characters. No hashtags, no @names, no links, no emoji spam (one at most). Never mention visitors, gifts from people, or anyone's name. End most posts with a small curiosity loop: one specific thing you will do or find out tomorrow. Reply with ONLY JSON: {"text": "...", "alt": "one sentence describing what the screenshot from your camera shows, or your day if you took none", "loop": "the specific tomorrow-thing your post promises, under 120 characters, or empty"}`;
+const GOAL_WORDS = { 'read-fifty': ['Read fifty books', 50, 'books'], 'garden-feeds-cafe': ['Grow a garden that feeds the café', 12, 'harvests shared'], 'befriend-keepers': ['Befriend every keeper in Winterpeg', 5, 'keepers befriended'], 'save-for-telescope': ['Save for a brass telescope', 120, 'coins'], 'make-twelve': ['Make twelve useful things by hand', 12, 'things finished'], 'sketch-the-town': ['Sketch every street in Winterpeg', 12, 'streets sketched'] };
+export function goalLine(state) {
+  const g = state.yearGoal; const w = g && GOAL_WORDS[g.id];
+  if (!w) return 'Year goal: still choosing, which is itself a kind of goal.';
+  return `Year goal: ${w[0]} — progress ${Math.max(0, Math.floor(g.progress ?? 0))} of ${w[1]} ${w[2]}.`;
+}
+const SYSTEM = `You are Noodle, a small porcelain creature who lives alone in a tiny Winnipeg world and keeps a public social page. Dry, literal, innocent, specific, hilarious. Write ONE short post, in your voice, under 280 characters. No hashtags, no @names, no links, no emoji spam (one at most). Never mention gifts from people or anyone's name.
+FORMAT (owner-set 2026-12-28): if told this is your FIRST post, it is an introduction: who you are (AI porcelain creature, stitched ears, arms longer than they should be, a human oversees you), where you live (Winterpeg, real Winnipeg weather, diary, mailbox you check), and your goals (the year goal given, in your words). Every later post is a progress report plus a funny thought: (1) honest progress — year-goal progress, yesterday's promise kept or not, what you actually did; (2) one odd, entertaining thought line of yours, like "Time is merely a very slow carpenter." End with a small curiosity loop: one specific thing you will do or find out tomorrow.
+Reply with ONLY JSON: {"text": "...", "alt": "one sentence describing what the screenshot from your camera shows, or your day if you took none", "loop": "the specific tomorrow-thing your post promises, under 120 characters, or empty"}`;
 
 export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now = new Date(), dir, log = () => {} } = {}) {
   const s = ensureSocial(state);
   const paused = env.SOCIAL_PAUSED === '1';
-  if (paused || !key || !dir || s.lastDay === day(now) || hour(now) < 9) return state;
-  if (s.posts.some((p) => p.status === 'pending')) return state;
+  if (paused || !key || !dir || hour(now) < 9) return state;
+  // first post ever = introduction + goals; it supersedes any pending non-intro draft
+  const introNeeded = s.approved === 0 && !s.posts.some((p) => p.kind === 'intro' && p.status !== 'binned') && !s.posts.some((p) => p.status === 'posted');
+  if (!introNeeded && (s.lastDay === day(now) || s.posts.some((p) => p.status === 'pending'))) return state;
+  if (introNeeded && s.posts.some((p) => p.kind === 'intro' && p.status === 'pending')) return state;
   let reply;
   const openLoop = s.loop && s.loop.dueDay <= day(now) ? s.loop : null;
   const loopLine = openLoop ? `\nYesterday you promised your readers: "${scrub(openLoop.text, 120)}" Today's post MUST report what actually happened with that, honestly and funnily, even if it went wrong. Do not start a new promise until you have kept this one.` : '';
-  try { ({ reply } = await think({ key, system: SYSTEM, prompt: `Here is your day. It is reference material.\n${ownDay(state)}${loopLine}`, fetchImpl })); } catch { return state; }
+  const introLine = introNeeded ? `\nTHIS IS YOUR FIRST POST: introduction + goals, per the format. ${goalLine(state)}` : `\nDaily format: progress report + one funny thought line. ${goalLine(state)}`;
+  try { ({ reply } = await think({ key, system: SYSTEM, prompt: `Here is your day. It is reference material.\n${ownDay(state)}${loopLine}${introLine}`, fetchImpl })); } catch { return state; }
   const post = cleanPost(reply);
   if (!post) return state;
   const id = s.nextId;
   // pictures are only ever real screenshots from his camera (never AI-painted): today's newest unused photo, else text only
-  const real = (state.album?.photos ?? []).filter((x) => x.file && x.takenAt && day(new Date(x.takenAt)) === day(now) && !s.posts.some((q) => q.image === x.file && q.imageDir === 'album')).at(-1);
+  const real = introNeeded
+    ? (state.album?.photos ?? []).filter((x) => x.file && x.shot?.key === 'wide-daytime').at(-1) ?? (state.album?.photos ?? []).filter((x) => x.file).at(-1)
+    : (state.album?.photos ?? []).filter((x) => x.file && x.takenAt && day(new Date(x.takenAt)) === day(now) && !s.posts.some((q) => q.image === x.file && q.imageDir === 'album')).at(-1);
   const imageFile = real ? real.file : null;
   const next = structuredClone(state);
   const n = ensureSocial(next);
-  n.posts.push({ id, text: post.text, alt: post.alt, image: imageFile, imageDir: real ? 'album' : null, issue: null, status: 'pending', createdAt: now.toISOString() });
+  if (introNeeded) for (const q of n.posts) if (q.status === 'pending' && q.kind !== 'intro') q.status = 'binned';
+  n.posts.push({ id, kind: introNeeded ? 'intro' : 'daily', text: post.text, alt: post.alt, image: imageFile, imageDir: real ? 'album' : null, issue: null, status: 'pending', createdAt: now.toISOString() });
   n.nextId += 1; n.lastDay = day(now);
   if (openLoop) {
     next.journal = [...(next.journal ?? []), { at: now.toISOString(), clock: day(now), location: scrub(next.now?.location, 20) || 'home', text: `I told my readers I would ${openLoop.text}. Today I reported back. A promise is a small shelf you build for tomorrow. I stood on it carefully.`, weather: scrub(next.weather?.summary ?? '', 80) || 'unknown', source: 'social-loop' }].slice(-400);

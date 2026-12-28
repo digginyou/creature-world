@@ -41,6 +41,29 @@ export function applyCamera({ state, decision, now = new Date(), log = () => {} 
   return next;
 }
 
+// Owner-requested album shots (2026-12-28): real in-world screenshots only, taken by
+// scripts/photo.mjs in the runner's Chrome at a named view in daytime preview light.
+// Seeded once (idempotent by shot.key); never AI-painted, never counts against his daily photos.
+export const MANUAL_SHOTS = [
+  { key: 'wide-daytime', caption: 'Winterpeg in the daytime, from the lookout. My whole world, behaving itself.', location: 'town', activity: 'photographing Winterpeg', shot: { key: 'wide-daytime', view: 'lookout', preview: 'winter' } },
+  { key: 'library-tree', caption: 'The Christmas tree in the grand library. It has read more than me and it shows.', location: 'library', activity: 'photographing the library Christmas tree', shot: { key: 'library-tree', view: 'libraryInside', preview: 'winter', season: 'christmas' } },
+];
+export function seedManualPhotos(state, now = new Date()) {
+  const a = ensureAlbum(state);
+  const missing = MANUAL_SHOTS.filter((m) => !a.photos.some((ph) => ph.shot?.key === m.key));
+  if (!missing.length) return state;
+  const next = structuredClone(state);
+  const na = ensureAlbum(next);
+  const t = localTime(now);
+  for (const m of missing) {
+    na.photos.push({ id: na.nextId, caption: m.caption, takenAt: now.toISOString(), clock: `${t.date} ${t.clock}`, location: m.location, activity: m.activity, file: null, shot: { ...m.shot } });
+    na.nextId += 1;
+  }
+  na.photos = na.photos.slice(-ALBUM_KEPT);
+  next.album = na;
+  return next;
+}
+
 export function cameraLines(state, now) {
   const left = photosLeft(state, now);
   const a = ensureAlbum(state);

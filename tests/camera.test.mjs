@@ -33,3 +33,17 @@ test('his prompt tells him about the camera and his latest shots', () => {
   assert.match(line, /camera/i);
   assert.match(line, /my first photograph/);
 });
+
+import { seedManualPhotos, MANUAL_SHOTS } from '../brain/camera.mjs';
+import { cleanState } from '../brain/state.mjs';
+test('manual album shots seed once with view specs and survive cleanState', () => {
+  let w = seedManualPhotos(awake(), now);
+  assert.equal(ensureAlbum(w).photos.length, 2);
+  assert.deepEqual(ensureAlbum(w).photos.map((p) => p.shot.key), ['wide-daytime', 'library-tree']);
+  assert.equal(ensureAlbum(w).photos[1].shot.view, 'libraryInside');
+  w = seedManualPhotos(w, now);
+  assert.equal(ensureAlbum(w).photos.length, 2, 'idempotent');
+  const c = cleanState(w, now);
+  assert.deepEqual(c.album.photos.map((p) => p.shot?.key), ['wide-daytime', 'library-tree'], 'cleaner keeps shot');
+  assert.equal(MANUAL_SHOTS[0].shot.preview, 'winter', 'daytime preview');
+});

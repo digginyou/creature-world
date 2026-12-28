@@ -111,3 +111,26 @@ test('with no photo today the post is text only, never painted', async () => {
   assert.equal(ensureSocial(w).posts[0].image, null);
   assert.ok(!f.calls.some((c) => c.url.includes('image')));
 });
+
+import { goalLine } from '../brain/social.mjs';
+test('first post is intro+goals superseding pending draft; daily is progress+funny line', async () => {
+  const dir = await dirs();
+  const f = gemini(good);
+  const w = withPhoto(newWorld(noon));
+  w.yearGoal = { id: 'garden-feeds-cafe', year: 2026, progress: 1, baseline: { books: 0, earned: 0, sketches: 0, finished: 0 }, milestonesSeen: [] };
+  w.social = { posts: [{ id: 1, text: 'old pending draft about chiseling today ok', alt: 'x', image: null, imageDir: null, issue: 23, status: 'pending', createdAt: noon.toISOString() }], nextId: 2, lastDay: '2026-12-27', approved: 0, loop: null };
+  const s1 = await draftPost(w, { key: KEY, fetchImpl: f, now: noon, dir });
+  const posts = ensureSocial(s1).posts;
+  assert.equal(posts[0].status, 'binned', 'pending non-intro superseded');
+  assert.equal(posts.at(-1).kind, 'intro');
+  assert.match(f.calls[0].body, /FIRST POST/);
+  assert.match(f.calls[0].body, /Grow a garden that feeds the café/);
+  assert.match(goalLine(w), /progress 1 of 12/);
+  // daily after intro approved
+  const w2 = structuredClone(s1); w2.social.approved = 1; w2.social.lastDay = null;
+  w2.social.posts.at(-1).status = 'posted';
+  const f2 = gemini(good);
+  const s2 = await draftPost(w2, { key: KEY, fetchImpl: f2, now: noon, dir });
+  assert.equal(ensureSocial(s2).posts.at(-1).kind, 'daily');
+  assert.match(f2.calls[0].body, /progress report \+ one funny thought/);
+});

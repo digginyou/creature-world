@@ -9,7 +9,7 @@ import { processMail } from './mail.mjs';
 import { applyAgency } from './agency.mjs';
 import { syncOutbox } from './outbox.mjs';
 import { draftPost, syncSocial } from './social.mjs';
-import { applyCamera } from './camera.mjs';
+import { applyCamera, seedManualPhotos } from './camera.mjs';
 import { migrateShelfCoins } from './coinGifts.mjs';
 import { lookUp } from './library.mjs';
 import { think, redact } from './gemini.mjs';
@@ -269,6 +269,7 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     try { next = await applyAgency({ state: next, decision, now, key: env.GEMINI_API_KEY?.trim(), fetchImpl, log }); } catch (error) { log(`::warning::Town errand failed: ${redact(error.message, env.GEMINI_API_KEY?.trim())}`); }
   }
   if (!asleep && source === 'gemini') next = applyCamera({ state: next, decision, now, log });
+  next = seedManualPhotos(next, now); // owner-requested album shots, seeded once, shot by the workflow camera
   try { next = (await syncOutbox(next, { fetchImpl, env, now, log })).state; } catch { /* next wake */ }
   // his social page: one draft a day, approval first, then it posts on its own
   try {
