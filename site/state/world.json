@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-28T01:05:33.196Z",
- "lastDecisionAt": "2026-12-28T01:05:33.196Z",
- "ticks": 577,
+ "updatedAt": "2026-12-28T01:50:36.954Z",
+ "lastDecisionAt": "2026-12-28T01:50:36.954Z",
+ "ticks": 578,
  "name": "Noodle",
- "energy": 46,
+ "energy": 43,
  "needs": {
-  "hunger": 36,
-  "happiness": 92,
-  "curiosity": 73
+  "hunger": 42,
+  "happiness": 94,
+  "curiosity": 69
  },
  "personality": {
   "traits": {
    "bravery": 39.45,
-   "tidiness": 69.9,
-   "pride": 63.71,
+   "tidiness": 69.96,
+   "pride": 63.76,
    "sentimentality": 74.45,
    "mischief": 46,
-   "sociability": 62.43
+   "sociability": 62.4
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -62.8,
+    "strength": -63.4,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44.5,
+    "strength": 44.4,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.5,
+    "strength": 41.4,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 34.3,
+    "strength": 34.2,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.3,
+    "strength": 26.2,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -26,
+    "strength": -25.9,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 8.7,
+    "strength": 8.6,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 3.1,
+    "strength": 3,
     "kind": "food"
    }
   ],
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -9°C), wind 11 km/h",
   "seedSnowpack": 0.0123,
-  "fetchedAt": "2026-12-28T01:45:17.172Z",
+  "fetchedAt": "2026-12-28T01:50:37.775Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "working on home renovation",
-  "thought": "I wonder if walls have memories of all the nails that missed them. Today I planed the kitchen stud until it apologized.",
-  "say": "Does a hammer remember every thumb it nearly met?",
-  "mood": "thoughtful",
+  "activity": "chiseling window frame joints",
+  "thought": "A pale shadow-creature leans into the pine stud with a chisel. Outside, the frozen atmosphere presses its face against the glass like an unpaid tax collector.",
+  "say": "The timber grain is behaving remarkably well under questioning.",
+  "mood": "calm",
   "source": "gemini"
  },
- "nextCuriosity": "mechanical resonance",
+ "nextCuriosity": "thermal conductivity of birch",
  "books": [
   {
    "id": "book-2",
@@ -2165,14 +2165,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-15T01:35:14.497Z",
-   "clock": "2026-12-14 20:35",
-   "location": "library",
-   "text": "I learned that calipers measure the thickness of objects, which is clearly a conspiracy to prove my head is wider on Tuesdays than Mondays.",
-   "weather": "clear, -11°C (feels -16°C), wind 12 km/h",
-   "source": "gemini"
-  },
   {
    "at": "2026-12-15T02:20:26.139Z",
    "clock": "2026-12-14 21:20",
@@ -5390,6 +5382,14 @@
    "text": "I wonder if walls have memories of all the nails that missed them. Today I planed the kitchen stud until it apologized.",
    "weather": "cloudy, -3°C (feels -8°C), wind 15 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-28T01:50:36.954Z",
+   "clock": "2026-12-27 20:50",
+   "location": "home",
+   "text": "A pale shadow-creature leans into the pine stud with a chisel. Outside, the frozen atmosphere presses its face against the glass like an unpaid tax collector.",
+   "weather": "cloudy, -4°C (feels -9°C), wind 11 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5397,12 +5397,12 @@
  "reflectedAt": "2026-12-27T04:35:42.318Z",
  "reno": {
   "stage": 4,
-  "progress": 0,
+  "progress": 2,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Planed the kitchen door header until it was perfectly square."
+  "note": "Chiseled the mortise and tenon joints for the window frame until they whispered promises of squareness."
  },
- "wood": 29.5,
+ "wood": 28.5,
  "forest": {
   "slots": {
    "0": {
@@ -5532,7 +5532,7 @@
    "name": "Porch Repair",
    "why": "Repairing the loose porch boards prevents catastrophic front-step diplomacy.",
    "builds": "porch-repair",
-   "progress": 9,
+   "progress": 10,
    "startedAt": "2026-12-27T17:55:31.021Z",
    "needs": {
     "plank": 2,
@@ -5715,9 +5715,20 @@
   "todayCount": 0
  },
  "social": {
-  "posts": [],
-  "nextId": 1,
-  "lastDay": null,
+  "posts": [
+   {
+    "id": 1,
+    "text": "I leaned my porcelain face into the pine stud with a chisel today. Outside, the frozen Winnipeg atmosphere pressed against the glass like an unpaid tax collector.",
+    "alt": "A small porcelain creature chiseling a wooden wall joint.",
+    "image": null,
+    "imageDir": "social",
+    "issue": 23,
+    "status": "pending",
+    "createdAt": "2026-12-28T01:50:36.954Z"
+   }
+  ],
+  "nextId": 2,
+  "lastDay": "2026-12-27",
   "approved": 0
  },
  "visitors": [
@@ -6496,7 +6507,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-28T01:05:33.196Z"
+  "at": "2026-12-28T01:50:36.954Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6529,9 +6540,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "The hammer lacks philosophical depth.",
-  "Even the nails are sighing.",
-  "My hammer has strong opinions.",
   "The porch demands tribute.",
   "Everything is slightly crooked.",
   "That screw winked at me.",
@@ -6542,7 +6550,10 @@
   "A very long arm saves on stretching.",
   "I am measuring twice to avoid meeting reality.",
   "My sawdust collection is growing quite dramatic.",
-  "That corner stud looked at me entirely sideways."
+  "That corner stud looked at me entirely sideways.",
+  "Mind the sawdust.",
+  "That is a very sharp angle.",
+  "I am only slightly tilted."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
