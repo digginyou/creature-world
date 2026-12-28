@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.2,
-  "feels": -8.2,
-  "wind": 6.8,
-  "gust": 25.2,
-  "visibility": 15900,
+  "temp": -4.3,
+  "feels": -8.4,
+  "wind": 8.1,
+  "gust": 23.4,
+  "visibility": 14600,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -8°C), wind 7 km/h",
+  "summary": "cloudy, -4°C (feels -8°C), wind 8 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-28T05:45:18.893Z",
+  "fetchedAt": "2026-12-28T06:15:15.501Z",
   "stale": false
  },
  "now": {
@@ -5721,12 +5721,7 @@
     "clock": "2026-12-28 00:31",
     "location": "town",
     "activity": "photographing Winterpeg",
-    "file": "1.jpg",
-    "shot": {
-     "key": "wide-daytime",
-     "view": "lookout",
-     "preview": "winter"
-    }
+    "file": "1.jpg"
    },
    {
     "id": 2,
@@ -5735,13 +5730,7 @@
     "clock": "2026-12-28 00:31",
     "location": "library",
     "activity": "photographing the library Christmas tree",
-    "file": "2.jpg",
-    "shot": {
-     "key": "library-tree",
-     "view": "libraryInside",
-     "preview": "winter",
-     "season": "christmas"
-    }
+    "file": "2.jpg"
    }
   ],
   "nextId": 3,
