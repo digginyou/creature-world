@@ -80,10 +80,10 @@
  },
  "weather": {
   "temp": -4.2,
-  "feels": -8.7,
-  "wind": 9.8,
-  "gust": 27.7,
-  "visibility": 16800,
+  "feels": -8.8,
+  "wind": 10.8,
+  "gust": 29.5,
+  "visibility": 16300,
   "snowDepth": 0.0318,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -9°C), wind 10 km/h",
+  "summary": "cloudy, -4°C (feels -9°C), wind 11 km/h",
   "seedSnowpack": 0.0123,
-  "fetchedAt": "2026-12-28T01:30:17.162Z",
+  "fetchedAt": "2026-12-28T01:45:17.172Z",
   "stale": false
  },
  "now": {
@@ -5704,6 +5704,12 @@
   "pending": [],
   "sent": [],
   "rejected": 0,
+  "nextId": 1,
+  "lastDay": null,
+  "todayCount": 0
+ },
+ "album": {
+  "photos": [],
   "nextId": 1,
   "lastDay": null,
   "todayCount": 0
