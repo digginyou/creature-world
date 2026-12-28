@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-28T05:31:56.664Z",
- "lastDecisionAt": "2026-12-28T05:31:56.664Z",
- "ticks": 580,
+ "updatedAt": "2026-12-28T06:20:33.838Z",
+ "lastDecisionAt": "2026-12-28T06:20:33.838Z",
+ "ticks": 581,
  "name": "Noodle",
- "energy": 49,
+ "energy": 58,
  "needs": {
-  "hunger": 50,
-  "happiness": 97,
-  "curiosity": 64
+  "hunger": 52,
+  "happiness": 98,
+  "curiosity": 63
  },
  "personality": {
   "traits": {
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -63.9,
+    "strength": -63.8,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44.2,
+    "strength": 44.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.2,
+    "strength": 41.1,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 34,
+    "strength": 33.9,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26,
+    "strength": 25.9,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -25.7,
+    "strength": -25.6,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 8.4,
+    "strength": 8.3,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 2.8,
+    "strength": 2.7,
     "kind": "food"
    }
   ],
@@ -94,14 +94,14 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -8°C), wind 8 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-28T06:15:15.501Z",
+  "fetchedAt": "2026-12-28T06:20:34.814Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... I counted the stars. They moved...",
-  "say": "mmnh... library is closed...",
+  "thought": "zzz... my fingers are filing a report...",
+  "say": "zzz... tell the snow later...",
   "mood": "sleepy",
   "source": "instinct"
  },
@@ -2165,14 +2165,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-15T04:00:20.504Z",
-   "clock": "2026-12-14 23:00",
-   "location": "home",
-   "text": "zzz... no, YOU are a small potato...",
-   "source": "instinct",
-   "weather": "cloudy, -11°C (feels -16°C), wind 7 km/h"
-  },
   {
    "at": "2026-12-15T04:45:24.206Z",
    "clock": "2026-12-14 23:45",
@@ -5390,6 +5382,14 @@
    "text": "zzz... I counted the stars. They moved...",
    "source": "instinct",
    "weather": "cloudy, -4°C (feels -9°C), wind 8 km/h"
+  },
+  {
+   "at": "2026-12-28T06:20:33.838Z",
+   "clock": "2026-12-28 01:20",
+   "location": "home",
+   "text": "zzz... my fingers are filing a report...",
+   "source": "instinct",
+   "weather": "cloudy, -4°C (feels -8°C), wind 8 km/h"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My long fingers love shaping wood, and I treasure every letter from visitors, though I remain quite suspicious of drifting renovation dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my hands to the workbench.",
@@ -5731,9 +5731,40 @@
     "location": "library",
     "activity": "photographing the library Christmas tree",
     "file": "2.jpg"
+   },
+   {
+    "id": 3,
+    "caption": "Winterpeg in the daytime. My whole world, behaving itself.",
+    "takenAt": "2026-12-28T06:20:33.838Z",
+    "clock": "2026-12-28 01:20",
+    "location": "town",
+    "activity": "photographing Winterpeg",
+    "file": null,
+    "shot": {
+     "key": "wide-daytime-v2",
+     "view": "townWide",
+     "exposure": 0.78,
+     "fog": 0.35,
+     "preview": "winter"
+    }
+   },
+   {
+    "id": 4,
+    "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
+    "takenAt": "2026-12-28T06:20:33.838Z",
+    "clock": "2026-12-28 01:20",
+    "location": "library",
+    "activity": "photographing the library Christmas tree",
+    "file": null,
+    "shot": {
+     "key": "library-tree-v2",
+     "view": "libraryTree",
+     "preview": "winter",
+     "season": "christmas"
+    }
    }
   ],
-  "nextId": 3,
+  "nextId": 5,
   "lastDay": null,
   "todayCount": 0
  },
