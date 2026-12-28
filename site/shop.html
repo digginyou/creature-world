@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noodle's Shop (coming soon, probably)</title>
+  <style>
+    :root { --ink:#f3e6cc; --dim:#c0ac8a; --edge:rgba(214,170,104,.35); --flame:#ffbe66; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; background: radial-gradient(ellipse at 50% 0%, #2a1c10, #0d0906 70%); color:var(--ink); font:16px/1.5 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; display:flex; flex-direction:column; align-items:center; padding:24px 16px 48px; }
+    h1 { margin:8px 0 0; font-size:28px; letter-spacing:.5px; text-align:center; }
+    .sign { color:var(--dim); font-style:italic; margin:4px 0 20px; text-align:center; }
+    .stage { position:relative; width:min(420px,92vw); margin-top:96px; }
+    .bubble { position:absolute; left:50%; top:-92px; transform:translateX(-30%); width:min(340px,86vw); background:#f7ecd5; color:#2b1d0e; border-radius:22px; padding:14px 18px; font-size:15px; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+    .dot { position:absolute; background:#f7ecd5; border-radius:50%; box-shadow:0 2px 8px rgba(0,0,0,.4); }
+    .d1 { width:16px; height:16px; left:44%; top:-14px; } .d2 { width:9px; height:9px; left:41%; top:-2px; }
+    svg { width:100%; height:auto; display:block; }
+    form { width:min(420px,92vw); margin-top:12px; display:grid; gap:10px; }
+    textarea, input[type=text] { width:100%; font:inherit; color:var(--ink); background:rgba(24,17,11,.78); border:1px solid var(--edge); border-radius:10px; padding:10px 12px; }
+    textarea { min-height:84px; resize:vertical; }
+    button, .back { font:inherit; color:var(--ink); background:rgba(24,17,11,.78); border:1px solid var(--edge); border-radius:10px; padding:10px 14px; cursor:pointer; text-decoration:none; text-align:center; }
+    button:hover, .back:hover { border-color:var(--flame); }
+    button:disabled { opacity:.5; cursor:default; }
+    .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+    #hint { min-height:1.4em; color:var(--dim); font-style:italic; text-align:center; }
+    .back { margin-top:22px; display:inline-block; }
+    .shelf { width:min(420px,92vw); margin-top:8px; border-top:6px solid #5b3a1e; border-radius:3px; padding:10px; text-align:center; color:var(--dim); font-style:italic; background:rgba(24,17,11,.5); }
+  </style>
+</head>
+<body>
+  <h1>Noodle's Shop</h1>
+  <p class="sign">Grand opening: soon. Possibly. The sign is ready, which is most of a shop.</p>
+
+  <div class="stage">
+    <div class="bubble" role="status"><span id="line"></span><span class="dot d1"></span><span class="dot d2"></span></div>
+    <svg viewBox="0 0 300 330" role="img" aria-label="Noodle: a small creature with a round white porcelain head, big brown eyes, stitched ears, a dark vest and very long thin arms">
+      <ellipse cx="150" cy="316" rx="78" ry="9" fill="#000" opacity=".35"/>
+      <!-- legs -->
+      <rect x="128" y="250" width="14" height="60" rx="6" fill="#2a2018"/><rect x="158" y="250" width="14" height="60" rx="6" fill="#2a2018"/>
+      <!-- arms: very long and thin -->
+      <path d="M110 190 C70 215 52 262 46 306" stroke="#efe6d6" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M190 190 C230 150 252 118 232 74" stroke="#efe6d6" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g stroke="#efe6d6" stroke-width="3" stroke-linecap="round"><path d="M232 74 l-9 -14 M232 74 l-2 -17 M232 74 l6 -16 M232 74 l13 -12"/><path d="M46 306 l-7 4 M46 306 l-1 6 M46 306 l5 5"/></g>
+      <!-- vest and body -->
+      <path d="M108 176 Q150 164 192 176 L198 258 Q150 270 102 258 Z" fill="#33261b" stroke="#1d1510" stroke-width="2"/>
+      <path d="M150 170 L150 262" stroke="#1d1510" stroke-width="2"/><circle cx="141" cy="206" r="2.5" fill="#c9a455"/><circle cx="141" cy="228" r="2.5" fill="#c9a455"/>
+      <!-- head -->
+      <circle cx="150" cy="112" r="64" fill="#f6f1e7" stroke="#d9cfbb" stroke-width="2"/>
+      <ellipse cx="128" cy="76" rx="22" ry="12" fill="#fff" opacity=".55"/>
+      <!-- stitched ears -->
+      <circle cx="88" cy="96" r="16" fill="#f1e9da" stroke="#d9cfbb" stroke-width="2"/><circle cx="212" cy="96" r="16" fill="#f1e9da" stroke="#d9cfbb" stroke-width="2"/>
+      <g stroke="#7a5a3a" stroke-width="2" stroke-dasharray="3 3" fill="none"><circle cx="88" cy="96" r="11"/><circle cx="212" cy="96" r="11"/></g>
+      <!-- eyes -->
+      <ellipse cx="128" cy="116" rx="13" ry="16" fill="#4a2a14"/><ellipse cx="172" cy="116" rx="13" ry="16" fill="#4a2a14"/>
+      <circle cx="124" cy="110" r="4.5" fill="#fff"/><circle cx="168" cy="110" r="4.5" fill="#fff"/>
+      <path d="M138 148 Q150 156 162 148" stroke="#7a5a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="shelf">The shelves are empty. He has dusted them twice.</div>
+
+  <form id="idea" autocomplete="off">
+    <input type="text" id="name" maxlength="28" placeholder="Your name (optional)" aria-label="Your name">
+    <textarea id="text" maxlength="200" placeholder="What should Noodle sell? Tiny figurines, paper hats, haunted spoons…" aria-label="Your shop idea"></textarea>
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1"></label></div>
+    <button id="send" type="submit">Tell Noodle</button>
+    <div id="hint" role="status"></div>
+  </form>
+  <a class="back" href="./">← Back to Noodle's world</a>
+
+  <script>
+    const LINES = [
+      'I am opening a shop. I have a counter, a sign and no stock. I am told that is "a start."',
+      'What would YOU buy from a small porcelain person? Please be specific. The squirrel keeps saying "nuts" and it is not helping.',
+      'I am thinking figurines of me. Tiny me. Slightly smaller me. Me, but as a spoon. Help.',
+      'A shop needs customers. I have one customer, and he is the mirror. He keeps leaving without buying.',
+      'Tell me what to sell and I shall sell it. Within reason. And also somewhat outside it.'
+    ];
+    document.getElementById('line').textContent = LINES[Math.floor(Math.random() * LINES.length)] + ' ';
+    const $ = (id) => document.getElementById(id);
+    $('idea').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = $('text').value.trim();
+      if (!text) { $('hint').textContent = 'He cannot read blank paper. He has tried.'; return; }
+      $('send').disabled = true; $('hint').textContent = 'Delivering…';
+      try {
+        const res = await fetch('https://creature-world-guestbook.boosttor.workers.dev', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: $('name').value.trim() || 'a customer', item: '', message: 'Shop idea: ' + text, website: $('website').value }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'delivery failed');
+        $('hint').textContent = 'Delivered! Noodle will read it in his mailbox and reply in his diary.';
+        $('text').value = '';
+      } catch (err) { $('hint').textContent = 'That did not go through (' + err.message + '). Try again in a moment.'; }
+      finally { $('send').disabled = false; }
+    });
+  </script>
+</body>
+</html>

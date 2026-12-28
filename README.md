@@ -95,3 +95,8 @@ system prompt says so. Nothing he reads can spend, post or publish anything: tho
 
 **Tests that must not read live state.** `tests/giftRealObjects.test.mjs` used to read `site/state/world.json`, which
 changes every few minutes; it now uses a fixed shelf. A failing `npm test` blocks the push-triggered deploy.
+
+## His shop page and social page (Dec 27)
+- `site/shop.html`: an empty shop with Noodle asking visitors what he should sell. Ideas go through the guestbook worker as notes ("Shop idea: …") and he replies to them in his diary.
+- `brain/social.mjs`, `brain/bluesky.mjs`: once a day (after 9 am Winnipeg) he drafts one post about his own day, Gemini paints a picture, and the first 10 wait as GitHub issues for the repo owner to comment "approve". After 10 approved posts he posts on his own, one a day. Built only from his own day, never from visitor mail; no links, mentions or hashtags. Set repo variable `SOCIAL_PAUSED=1` to stop everything.
+- Needs a person: create the Bluesky account (mark it as automated in settings), make an **app password**, and add Actions secrets `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD`. Until then posts are drafted and approved but not published.

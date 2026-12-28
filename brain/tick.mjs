@@ -3,10 +3,12 @@
 // so a five minute wake does not turn into a five minute attention span.
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { join, dirname } from 'node:path';
 import { fetchWeather, localTime, snowpackAfter } from './weather.mjs';
 import { processMail } from './mail.mjs';
 import { applyAgency } from './agency.mjs';
 import { syncOutbox } from './outbox.mjs';
+import { draftPost, syncSocial } from './social.mjs';
 import { migrateShelfCoins } from './coinGifts.mjs';
 import { lookUp } from './library.mjs';
 import { think, redact } from './gemini.mjs';
@@ -230,6 +232,12 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     try { next = await applyAgency({ state: next, decision, now, key: env.GEMINI_API_KEY?.trim(), fetchImpl, log }); } catch (error) { log(`::warning::Town errand failed: ${redact(error.message, env.GEMINI_API_KEY?.trim())}`); }
   }
   try { next = (await syncOutbox(next, { fetchImpl, env, now, log })).state; } catch { /* next wake */ }
+  // his social page: one draft a day, approval first, then it posts on its own
+  try {
+    const socialDir = join(dirname(file), '..', 'social');
+    next = await draftPost(next, { key: env.GEMINI_API_KEY?.trim(), fetchImpl, env, now, dir: socialDir, log });
+    next = (await syncSocial(next, { fetchImpl, env, now, dir: socialDir, log })).state;
+  } catch { /* next wake */ }
   await save(file, next);
   log(`${time.clock} ${next.now.location}: ${next.now.thought}`);
   return next;

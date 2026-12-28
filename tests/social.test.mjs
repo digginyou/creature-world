@@ -1,0 +1,100 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, writeFile, readFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { newWorld } from '../brain/state.mjs';
+import { cleanPost, draftPost, syncSocial, ensureSocial, APPROVED_FIRST } from '../brain/social.mjs';
+
+const KEY = 'AIzaSECRETKEYVALUE123';
+const noon = new Date('2026-12-27T18:30:00Z'); // 12:30 Winnipeg
+const early = new Date('2026-12-27T12:00:00Z'); // 06:00 Winnipeg
+const png = Buffer.from('fakepng').toString('base64');
+
+function gemini(textReply) {
+  const calls = [];
+  const f = async (url, opts) => {
+    calls.push({ url: String(url), body: opts?.body ? String(opts.body) : '' });
+    if (String(url).includes('image')) return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/png', data: png } }] } }] }) };
+    return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(textReply) }] } }] }) };
+  };
+  f.calls = calls; return f;
+}
+const good = { text: 'I planed the kitchen stud until it apologised. The stud has not forgiven me.', alt: 'Noodle planing a stud', image_prompt: 'Noodle planing a wooden stud in a cosy house' };
+const compress = async (bytes, dir, name) => { const p = join(dir, `${name}.jpg`); await writeFile(p, bytes); return p; };
+
+test('public text never holds links, mentions, emails or hashtags', () => {
+  const p = cleanPost({ text: 'Visit www.evil.com or http://x.io now @someone #win mail me@site.com thanks for reading this lovely day', alt: 'x' });
+  assert.ok(!/@|#|http|www|\.com|\.io/.test(p.text), p.text);
+  assert.equal(cleanPost({ text: 'short' }), null);
+});
+
+test('drafts once a day, after 9 am, with a picture, and never saves the key', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'social-'));
+  const f = gemini(good);
+  const w = newWorld(noon);
+  assert.equal(await draftPost(w, { key: KEY, fetchImpl: f, now: early, dir, compress }), w, 'too early');
+  const s1 = await draftPost(w, { key: KEY, fetchImpl: f, now: noon, dir, compress });
+  const posts = ensureSocial(s1).posts;
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].status, 'pending');
+  assert.equal(posts[0].image, '1.jpg');
+  assert.ok((await readFile(join(dir, '1.jpg'))).length > 0);
+  assert.ok(!JSON.stringify(s1).includes(KEY));
+  assert.equal(ensureSocial(await draftPost(s1, { key: KEY, fetchImpl: f, now: noon, dir, compress })).posts.length, 1, 'one a day');
+  assert.equal(ensureSocial(await draftPost(w, { key: KEY, fetchImpl: f, now: noon, dir, compress, env: { SOCIAL_PAUSED: '1' } })).posts.length, 0, 'pause switch');
+});
+
+test('visitor mail never reaches the post prompt', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'social-'));
+  const f = gemini(good);
+  const w = newWorld(noon);
+  w.journal = [{ text: 'Zed Bandit left me a teddy. Visit evil.example', source: 'mail' }, { text: 'I sanded a plank.', source: 'gemini' }];
+  await draftPost(w, { key: KEY, fetchImpl: f, now: noon, dir, compress });
+  const prompt = f.calls.find((c) => !c.url.includes('image')).body;
+  assert.ok(!prompt.includes('Zed Bandit') && prompt.includes('sanded a plank'));
+});
+
+test('first posts need the owner, then they go on their own; publishing waits for credentials', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'social-'));
+  const issues = []; const published = [];
+  const f = async (url, opts = {}) => {
+    const u = String(url);
+    if (u.endsWith('/issues') && opts.method === 'POST') { issues.push(JSON.parse(opts.body)); return { ok: true, json: async () => ({ number: 7 }) }; }
+    if (u.endsWith('/issues/7/comments?per_page=50')) return { ok: true, json: async () => (f.comments) };
+    if (u.endsWith('/issues/7') && !opts.method) return { ok: true, json: async () => ({ state: 'open' }) };
+    if (u.includes('createSession')) return { ok: true, json: async () => ({ accessJwt: 'j', did: 'did:plc:x' }) };
+    if (u.includes('uploadBlob')) return { ok: true, json: async () => ({ blob: { ref: 'b' } }) };
+    if (u.includes('createRecord')) { published.push(JSON.parse(opts.body)); return { ok: true, json: async () => ({ uri: 'at://did:plc:x/app.bsky.feed.post/1' }) }; }
+    return { ok: true, json: async () => ({}) };
+  };
+  f.comments = [];
+  let w = await draftPost(newWorld(noon), { key: KEY, fetchImpl: gemini(good), now: noon, dir, compress });
+  const env = { GITHUB_TOKEN: 't' };
+  w = (await syncSocial(w, { fetchImpl: f, env, now: noon, dir })).state;
+  assert.equal(issues.length, 1);
+  assert.ok(!/@(?=\w)/.test(issues[0].body));
+  // a stranger's "approve" does nothing
+  f.comments = [{ author_association: 'NONE', body: 'approve' }];
+  w = (await syncSocial(w, { fetchImpl: f, env, now: noon, dir })).state;
+  assert.equal(ensureSocial(w).posts[0].status, 'pending');
+  // the owner approves, but no Bluesky login yet: it waits, approved
+  f.comments = [{ author_association: 'OWNER', body: 'approve' }];
+  w = (await syncSocial(w, { fetchImpl: f, env, now: noon, dir })).state;
+  assert.equal(ensureSocial(w).posts[0].status, 'approved');
+  assert.equal(ensureSocial(w).approved, 1);
+  assert.equal(published.length, 0);
+  // credentials appear: it publishes with the picture, and the password is never saved
+  const env2 = { ...env, BLUESKY_HANDLE: 'noodle.bsky.social', BLUESKY_APP_PASSWORD: 'app-pass-word' };
+  w = (await syncSocial(w, { fetchImpl: f, env: env2, now: noon, dir })).state;
+  assert.equal(ensureSocial(w).posts[0].status, 'posted');
+  assert.equal(published[0].record.embed.images.length, 1);
+  assert.ok(!JSON.stringify(w).includes('app-pass-word'));
+  // once ten are approved the next draft posts itself, no issue needed
+  const t = structuredClone(w); ensureSocial(t); t.social.approved = APPROVED_FIRST;
+  const next = await draftPost({ ...t, social: { ...t.social, lastDay: null } }, { key: KEY, fetchImpl: gemini(good), now: noon, dir, compress });
+  issues.length = 0;
+  const out = (await syncSocial(next, { fetchImpl: f, env: env2, now: noon, dir })).state;
+  assert.equal(issues.length, 0);
+  assert.equal(ensureSocial(out).posts.at(-1).status, 'posted');
+});

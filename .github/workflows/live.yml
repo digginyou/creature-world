@@ -40,6 +40,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GITHUB_TOKEN: ${{ github.token }}
+          # his social page: Bluesky app password (never his real one); empty = drafts only
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
+          SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}   # set to 1 to stop all posting
           # a late or doubled wake up must never make him live twice in a row
           MIN_GAP_MINUTES: '4'
           # he wakes every five minutes but only chooses a new activity this often
@@ -52,6 +57,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/state/world.json
+          if [ -d site/social ]; then git add site/social; fi
           if git diff --cached --quiet; then
             echo "Nothing changed this time; leaving the world alone."
             echo "changed=false" >> "$GITHUB_OUTPUT"
