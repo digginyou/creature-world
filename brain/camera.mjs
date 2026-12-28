@@ -45,14 +45,14 @@ export function applyCamera({ state, decision, now = new Date(), log = () => {} 
 // scripts/photo.mjs in the runner's Chrome at a named view in daytime preview light.
 // Seeded once (idempotent by shot.key); never AI-painted, never counts against his daily photos.
 export const MANUAL_SHOTS = [
-  { key: 'wide-daytime-v3', caption: 'Winterpeg in the daytime. My whole world, behaving itself.', location: 'town', activity: 'photographing Winterpeg', shot: { key: 'wide-daytime-v3', view: 'townWide', preview: 'winter', exposure: 0.7, fog: 0.25 } },
+  { key: 'wide-daytime-v4', caption: 'My home and the park, with Winterpeg behind them. Everything I know, in one look.', location: 'park', activity: 'photographing home, park and Winterpeg', shot: { key: 'wide-daytime-v4', view: 'homeParkWide', preview: 'winter', exposure: 0.55, fog: 0.2 } },
   { key: 'library-tree-v2', caption: 'The Christmas tree in the grand library. It has read more than me and it shows.', location: 'library', activity: 'photographing the library Christmas tree', shot: { key: 'library-tree-v2', view: 'libraryTree', preview: 'winter', season: 'christmas' } },
 ];
 export function seedManualPhotos(state, now = new Date()) {
   const a = ensureAlbum(state);
   const missing = MANUAL_SHOTS.filter((m) => !a.photos.some((ph) => ph.shot?.key === m.key));
   // rejected shots: v1 pair (shot stripped by cleaner, ids 1-2, no shot) + v2 wide (blank wall)
-  const rejected = (ph) => ['wide-daytime', 'library-tree', 'wide-daytime-v2'].includes(ph.shot?.key)
+  const rejected = (ph) => ['wide-daytime', 'library-tree', 'wide-daytime-v2', 'wide-daytime-v3'].includes(ph.shot?.key)
     || ((ph.id === 1 || ph.id === 2) && !ph.shot);
   const stale = a.photos.some(rejected);
   if (!missing.length && !stale) return state;

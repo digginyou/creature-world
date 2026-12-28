@@ -940,7 +940,7 @@ export function cleanState(raw, now = new Date()) {
       location: typeof ph.location === 'string' ? text(ph.location, 20) : '',
       activity: typeof ph.activity === 'string' ? text(ph.activity, 80) : '',
       file: fileOr(ph.file),
-      ...(isObj(ph.shot) && oneOf(ph.shot.key, ['wide-daytime-v3', 'library-tree-v2'], null) ? { shot: { key: ph.shot.key, view: oneOf(ph.shot.view, ['townWide', 'libraryTree'], 'townWide'), ...(typeof ph.shot.exposure === 'number' ? { exposure: ph.shot.exposure } : {}), ...(typeof ph.shot.fog === 'number' ? { fog: ph.shot.fog } : {}), ...(oneOf(ph.shot.preview, ['winter', 'summer', 'spring', 'autumn'], null) ? { preview: ph.shot.preview } : {}), ...(ph.shot.season === 'christmas' ? { season: 'christmas' } : {}) } } : {}),
+      ...(isObj(ph.shot) && oneOf(ph.shot.key, ['wide-daytime-v4', 'library-tree-v2'], null) ? { shot: { key: ph.shot.key, view: oneOf(ph.shot.view, ['homeParkWide', 'townWide', 'libraryTree'], 'townWide'), ...(typeof ph.shot.exposure === 'number' ? { exposure: ph.shot.exposure } : {}), ...(typeof ph.shot.fog === 'number' ? { fog: ph.shot.fog } : {}), ...(oneOf(ph.shot.preview, ['winter', 'summer', 'spring', 'autumn'], null) ? { preview: ph.shot.preview } : {}), ...(ph.shot.season === 'christmas' ? { season: 'christmas' } : {}) } } : {}),
       ...(ph.failed === true ? { failed: true } : {}),
     })),
     nextId: intOr(src.album.nextId, 1, 100000, 1),
