@@ -55,7 +55,7 @@ export function seedManualPhotos(state, now = new Date()) {
   // tree (barely ok). Delete all rejected wide attempts (v1-v4, ids 1,2,3,5,6),
   // keep ONLY library-tree-v2 until a v5 wide passes the quality gate + viewing.
   const rejected = (ph) => ['wide-daytime', 'library-tree', 'wide-daytime-v2', 'wide-daytime-v3', 'wide-daytime-v4'].includes(ph.shot?.key)
-    || ([1, 2, 3, 5, 6].includes(ph.id) && ph.shot?.key !== 'library-tree-v2');
+    || ([1, 2, 3, 5, 6].includes(ph.id) && !MANUAL_SHOTS.some((m) => m.key === ph.shot?.key));
   const stale = a.photos.some(rejected);
   if (!missing.length && !stale) return state;
   const next = structuredClone(state);
