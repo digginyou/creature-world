@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-27T23:30:19.927Z",
- "lastDecisionAt": "2026-12-27T23:30:19.927Z",
- "ticks": 575,
+ "updatedAt": "2026-12-28T00:15:29.994Z",
+ "lastDecisionAt": "2026-12-28T00:15:29.994Z",
+ "ticks": 576,
  "name": "Noodle",
- "energy": 52,
+ "energy": 49,
  "needs": {
-  "hunger": 24,
-  "happiness": 80,
-  "curiosity": 70
+  "hunger": 30,
+  "happiness": 82,
+  "curiosity": 74
  },
  "personality": {
   "traits": {
@@ -17,53 +17,48 @@
    "pride": 63.44,
    "sentimentality": 74.45,
    "mischief": 46,
-   "sociability": 62.4
+   "sociability": 62.46
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -62.2,
+    "strength": -62.1,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.4,
+    "strength": 42.3,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.7,
+    "strength": 41.6,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 34.5,
+    "strength": 34.4,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.5,
+    "strength": 26.4,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -26.2,
+    "strength": -26.1,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 8.9,
+    "strength": 8.8,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 3.3,
+    "strength": 3.2,
     "kind": "food"
-   },
-   {
-    "thing": "Winterpeg Main Street",
-    "strength": 2,
-    "kind": "place"
    }
   ],
   "quirks": [
@@ -84,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -3.5,
+  "temp": -3.3,
   "feels": -8.5,
-  "wind": 14.7,
-  "gust": 27.4,
-  "visibility": 17800,
+  "wind": 15.8,
+  "gust": 27.7,
+  "visibility": 18500,
   "snowDepth": 0.0318,
   "snowfall": 0,
   "code": 3,
@@ -97,20 +92,34 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -3°C (feels -8°C), wind 15 km/h",
+  "summary": "cloudy, -3°C (feels -8°C), wind 16 km/h",
   "seedSnowpack": 0.0123,
-  "fetchedAt": "2026-12-28T00:00:20.118Z",
+  "fetchedAt": "2026-12-28T00:15:30.730Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "building a candle holder",
-  "thought": "I have devised an ingenious pulley system using leftover yarn and a soup spoon to deliver a candle directly to the center of the room without moving my feet. It is magnificent and entirely perilous.",
-  "say": "Engineering is just falling down with strings attached.",
-  "mood": "proud",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buying supplies at Timber and Tack",
+  "thought": "I stretched my long, dark arms out to reach the shop counter while my porcelain head nodded solemnly to Walter. My stitched ears twitched at the winter wind outside as I traded coins for proper renovation supplies.",
+  "say": "Good day, Walter. I require building materials that do not judge my carpentry.",
+  "mood": "determined",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  },
+  "keeper": {
+   "id": "walter",
+   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
+  },
+  "friendship": {
+   "kind": "joke",
+   "keeper": "walter",
+   "text": "Walter measured me for a shelf. I fit. We both pretended that was normal.",
+   "at": "2026-12-28T00:15:29.994Z"
+  }
  },
- "nextCuriosity": "combustion dynamics",
+ "nextCuriosity": "thermal expansion of doorframes",
  "books": [
   {
    "id": "book-2",
@@ -2170,16 +2179,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-15T00:30:13.542Z",
-   "clock": "2026-12-14 19:30",
-   "location": "home",
-   "activity": "Reading his mail",
-   "thought": "A visitor returned to collect their overdue debt of laughter, reminding me that porcelain has a reputation for being dry, which I suppose is quite accurate since I am baked solid.",
-   "text": "A visitor returned to collect their overdue debt of laughter, reminding me that porcelain has a reputation for being dry, which I suppose is quite accurate since I am baked solid.",
-   "source": "mail",
-   "weather": "clear, -11°C (feels -17°C), wind 16 km/h"
-  },
   {
    "at": "2026-12-15T00:45:25.751Z",
    "clock": "2026-12-14 19:45",
@@ -5397,6 +5396,14 @@
    "text": "I have devised an ingenious pulley system using leftover yarn and a soup spoon to deliver a candle directly to the center of the room without moving my feet. It is magnificent and entirely perilous.",
    "weather": "cloudy, -3°C (feels -8°C), wind 13 km/h",
    "source": "gemini"
+  },
+  {
+   "at": "2026-12-28T00:15:29.994Z",
+   "clock": "2026-12-27 19:15",
+   "location": "shops",
+   "text": "I stretched my long, dark arms out to reach the shop counter while my porcelain head nodded solemnly to Walter. My stitched ears twitched at the winter wind outside as I traded coins for proper renovation supplies.",
+   "weather": "cloudy, -3°C (feels -8°C), wind 16 km/h",
+   "source": "gemini"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -6061,7 +6068,7 @@
   22
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 37,
+ "coins": 35,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -6385,9 +6392,23 @@
    "shop": "hardware",
    "at": "2026-12-27T21:10:16.561Z",
    "clock": "2026-12-27 16:10"
+  },
+  {
+   "kind": "buy",
+   "item": "plank",
+   "name": "a plank",
+   "coins": 2,
+   "shop": "hardware",
+   "at": "2026-12-28T00:15:29.994Z",
+   "clock": "2026-12-27 19:15"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "plank"
+  ],
+  "at": "2026-12-28T00:15:29.994Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6427,17 +6448,17 @@
    "lastGiftAt": null
   },
   "walter": {
-   "visits": 5,
-   "purchases": 5,
+   "visits": 6,
+   "purchases": 6,
    "jobs": 0,
-   "familiarity": 35,
-   "lastAt": "2026-12-27T21:10:16.561Z",
-   "lastItem": "a tin of nails",
+   "familiarity": 41,
+   "lastAt": "2026-12-28T00:15:29.994Z",
+   "lastItem": "a plank",
    "favours": 1,
    "giftsGiven": 0,
    "giftsReceived": 0,
-   "sharedJokes": 0,
-   "preference": "a tin of nails",
+   "sharedJokes": 1,
+   "preference": "a plank",
    "lastFavourAt": "2026-12-27T21:10:16.561Z",
    "lastGiftAt": null
   },
@@ -6476,7 +6497,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-27T23:30:19.927Z"
+  "at": "2026-12-28T00:15:29.994Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6509,9 +6530,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My hammer has a very strong opinion about today's date.",
-  "Sawdust is simply tree glitter.",
-  "My coins are judging my arithmetic.",
   "Hardware smells like excellent decisions.",
   "If a board argues, I simply stare it down.",
   "I have measured this twice and it still disagrees.",
@@ -6522,13 +6540,16 @@
   "Everything is slightly crooked.",
   "That screw winked at me.",
   "My gravity is set too high today.",
-  "The dust has formed a union."
+  "The dust has formed a union.",
+  "My fingers are practically coat racks.",
+  "Porcelain does not retain heat, but it does hold grudges against cold drafts.",
+  "A very long arm saves on stretching."
  ],
  "mindProblem": null,
  "noProjectTicks": 0,
  "christmasSeenYear": 2026,
  "humour": {
-  "level": 2,
+  "level": 2.1,
   "styles": [
    "literal misunderstandings",
    "deadpan documentary narration"
