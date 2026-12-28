@@ -15,12 +15,18 @@ export const STEP_UP = 0.3;
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
-// spatial grid over the blocker set, cached by array identity so
-// the per-frame cost stays tiny even on Low (thousands of boxes)
+// Spatial grid over the blocker set, cached by array identity so
+// the per-frame cost stays tiny even on Low (thousands of boxes).
+// Shared by Noodle (below), the visitor (firstPerson.js) and the
+// Follow camera (followCam.js) — audit H11: none of them may scan
+// the whole blocker list per frame. Callers that change the set
+// (main.js swapping seasonal props in/out) must assign a NEW array
+// rather than mutating in place; a length change is also detected
+// and rebuilt, but a same-length in-place edit is not.
 const grids = new WeakMap();
 function gridFor(blockers) {
   let g = grids.get(blockers);
-  if (g) return g;
+  if (g && g.length === blockers.length) return g;
   const cell = 4;
   const map = new Map();
   blockers.forEach((b, i) => {
@@ -40,19 +46,36 @@ function gridFor(blockers) {
       map.get(k).push(i);
     }
   });
-  g = { cell, map };
+  g = { cell, map, length: blockers.length };
   grids.set(blockers, g);
   return g;
 }
-function nearBlockers(blockers, x, z, r = 1.2) {
+// Every blocker whose xz rect overlaps the query rect, plus the
+// always-check huge boxes — a superset of the boxes that can touch
+// anything inside the rect, in original array order so sequential
+// push-out settles exactly as a full scan would.
+function blockersInRect(blockers, qx0, qz0, qx1, qz1) {
   const { cell, map } = gridFor(blockers);
   const seen = new Set(map.get('big') ?? []);
-  const x0 = Math.floor((x - r) / cell); const x1 = Math.floor((x + r) / cell);
-  const z0 = Math.floor((z - r) / cell); const z1 = Math.floor((z + r) / cell);
+  const x0 = Math.floor(qx0 / cell); const x1 = Math.floor(qx1 / cell);
+  const z0 = Math.floor(qz0 / cell); const z1 = Math.floor(qz1 / cell);
   for (let cx = x0; cx <= x1; cx += 1) for (let cz = z0; cz <= z1; cz += 1) {
     for (const i of map.get(`${cx},${cz}`) ?? []) seen.add(i);
   }
-  return [...seen].map((i) => blockers[i]);
+  return [...seen].sort((a, b) => a - b).map((i) => blockers[i]);
+}
+// Blockers that could touch a disc of radius r at (x, z).
+export function nearBlockers(blockers, x, z, r = 1.2) {
+  return blockersInRect(blockers, x - r, z - r, x + r, z + r);
+}
+// Blockers that could touch segment a->b ({x, y, z} points) expanded
+// by margin in xz: the segment's bounding rect, grid-queried. Any
+// box the expanded segment enters overlaps that rect, so the
+// earliest-hit result over this subset equals the full scan's.
+export function segmentBlockers(blockers, a, b, margin = 0) {
+  return blockersInRect(blockers,
+    Math.min(a.x, b.x) - margin, Math.min(a.z, b.z) - margin,
+    Math.max(a.x, b.x) + margin, Math.max(a.z, b.z) + margin);
 }
 
 // Is this box solid for him at root height y? Floors, thresholds
@@ -204,7 +227,7 @@ export function steerWaypoint(a, b, blockers, opts = {}, depth = 0) {
   }
   // a detour must stand on something: never steer him off the
   // loft edge or a deck into air just because air is "clear"
-  const hasSupport = (c) => c[1] <= 0.35 || blockers.some((b) =>
+  const hasSupport = (c) => c[1] <= 0.35 || nearBlockers(blockers, c[0], c[2], 0.01).some((b) =>
     c[0] >= b.x0 && c[0] <= b.x1 && c[2] >= b.z0 && c[2] <= b.z1
     && b.y1 <= c[1] + 0.35 && b.y1 >= c[1] - 1.2);
   let best = null;

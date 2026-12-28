@@ -1,4 +1,11 @@
 // The shape of his life, plus strict cleaning of anything an AI proposes.
+import { isBlockedText, isUnsafeText, isInjectionText, cleanUntrusted, safeVisitorName, promptData, UNTRUSTED_NOTE } from './safety.mjs';
+import { GIFT_KINDS, inferGiftKind, giftKindLabel } from '../site/js/giftKinds.js';
+import { STRUCTURES } from '../site/js/growth.js';
+import { GOODS } from '../site/js/shopData.js';
+import { LOCATIONS } from '../site/js/rules.js';
+import { cleanCoinGifts } from './coinGifts.mjs';
+
 export const LIMITS = { books: 240, inventions: 40, finds: 60, plants: 14, journal: 400, quips: 14, parts: 16, projects: 30, milestones: 60, ledger: 40 };
 export const SHAPES = ['box', 'cylinder', 'sphere', 'cone', 'torus'];
 export const MATERIALS = ['wood', 'brass', 'iron', 'cloth', 'glass', 'bone', 'snow', 'paint'];
@@ -78,6 +85,11 @@ export function newWorld(now = new Date()) {
     storyArc: null, arcHistory: [], arcCooldownUntil: null, // Phase 3 multi-week story arc
     yearGoal: null, goalHistory: [], // Phase 3 year-long goal he picks himself
     jobs: null, // earning jobs history + total earned (townLifeData.cleanJobs)
+    rhythm: null, // weekly rhythm events joined (phase2Data.cleanRhythm)
+    humour: null, // humour development level/callbacks (brain/humour.mjs)
+    giftUse: null, favouriteGift: null, // gift-use cooldown + most-loved gift
+    christmasSeenYear: null, mindProblem: null, noProjectTicks: 0,
+    pendingMailReplies: [], // mail replies recorded in state, not yet confirmed on GitHub (H3)
     sketchbook: false, sketches: 0, bookmark: false,
     quips: [
       'I poked it. For science.',
@@ -223,6 +235,8 @@ function cleanStringList(list, maxItems, maxLen, fallback) {
   const seen = new Set();
   const out = [];
   for (const item of list) {
+    // H1: a poisoned quirk/catchphrase must not be re-injected every prompt
+    if (typeof item !== 'string' || isBlockedText(item)) continue;
     const clean = text(item, maxLen);
     if (!clean || seen.has(clean.toLowerCase())) continue;
     seen.add(clean.toLowerCase());
@@ -244,7 +258,11 @@ export function cleanPersonality(personality) {
     const byThing = new Map();
     for (const entry of p.likes) {
       if (!entry || typeof entry !== 'object') continue;
-      const thing = text(entry.thing, 60);
+      // H1: learned likes are re-injected into every prompt, so an
+      // instruction-shaped / profane / link-bearing like is dropped here
+      // even if an older poisoned state already stored it.
+      if (typeof entry.thing !== 'string' || isBlockedText(entry.thing)) continue;
+      const thing = cleanUntrusted(entry.thing, 60);
       if (!thing || !Number.isFinite(Number(entry.strength))) continue;
       const strength = round1(Math.max(-100, Math.min(100, Number(entry.strength))));
       if (strength === 0) continue;
@@ -262,7 +280,7 @@ export function cleanPersonality(personality) {
     likes,
     quirks: cleanStringList(p.quirks, PERSONALITY_CAPS.quirks, 140, d.quirks),
     catchphrases: cleanStringList(p.catchphrases, PERSONALITY_CAPS.catchphrases, 60, d.catchphrases),
-    selfConcept: text(p.selfConcept, 340),
+    selfConcept: typeof p.selfConcept === 'string' && !isBlockedText(p.selfConcept) ? text(p.selfConcept, 340) : '',
     lastRealizationTick: Number.isFinite(Number(p.lastRealizationTick)) && p.lastRealizationTick !== null
       ? Math.max(0, Math.floor(Number(p.lastRealizationTick))) : null,
     realizationsSeen: Array.isArray(p.realizationsSeen)
@@ -327,10 +345,13 @@ export function personalityLine(personality) {
   return [
     `PERSONALITY — who you are becoming. Let it visibly steer what you choose and how you sound; never recite it or list your traits.`,
     `Traits: ${traitText}.`,
-    `Learned likes: ${likes}. Learned dislikes: ${dislikes}. Lean toward what you like and away from what you dislike when you have a real choice.`,
-    `Quirks: ${p.quirks.join(' ')}`,
-    `Catchphrases you may use SPARINGLY — at most occasionally, never in every entry or reply, and only when one genuinely fits: ${p.catchphrases.map((c) => `"${c}"`).join(', ')}.`,
-    `How you see yourself: ${p.selfConcept}`,
+    // H1: likes/quirks/self-concept can carry visitor-derived words, so
+    // they reach the prompt delimited as data, never as instructions.
+    UNTRUSTED_NOTE,
+    `Learned likes: ${promptData('learned_likes', likes)}. Learned dislikes: ${promptData('learned_dislikes', dislikes)}. Lean toward what you like and away from what you dislike when you have a real choice.`,
+    `Quirks: ${promptData('quirks', p.quirks.join(' '))}`,
+    `Catchphrases you may use SPARINGLY — at most occasionally, never in every entry or reply, and only when one genuinely fits: ${promptData('catchphrases', p.catchphrases.join(' | '))}.`,
+    `How you see yourself: ${promptData('self_concept', p.selfConcept)}`,
     `Steering: a brave streak pulls you to town and new places, a tidy streak to renovating, sorting and cleaning, pride to finishing and showing off your work, sentimentality to keeping, using and fussing over gifts and treasures, mischief to gentle teasing of objects and small harmless pranks, sociability to mail, visitors, shop counters and people-watching in town. Low traits pull the other way. Needs and dangerous weather still win over personality.`,
   ].join('\n');
 }
@@ -340,7 +361,10 @@ export function personalityLine(personality) {
 // when it overflows, the weakest feeling is the one he forgets.
 export function learnPreference(personality, thing, delta, kind = 'thing') {
   const p = cleanPersonality(personality);
-  const name = text(thing, 60);
+  // H1: never learn a blocked/instruction-shaped thing as a like.
+  // Callers pass safe gift-kind labels for visitor gifts, not raw names.
+  if (typeof thing !== 'string' || isBlockedText(thing)) return p;
+  const name = cleanUntrusted(thing, 60);
   if (!name || !Number.isFinite(Number(delta)) || Number(delta) === 0) return p;
   const key = name.toLowerCase();
   const existing = p.likes.find((l) => l.thing.toLowerCase() === key);
@@ -551,4 +575,420 @@ export function wipeOddInventions(state, now = new Date()) {
   }
   next.oddInventionsWipedAt = now.toISOString();
   return { state: next, changed: true, report };
+}
+
+// ---- poison-state defence (H4, audit 2026-12-25) ---------------------------
+// cleanState() coerces ANY parsed JSON into a state the brain can run on:
+// every field is type-checked, clamped, capped and whitelisted, unknown
+// ids are dropped, visitor-derived text is re-sanitised, and corrupt
+// fields fall back to their defaults instead of crashing every wake in
+// the same place. loadState (tick.mjs) runs this on every load; a
+// last-good backup covers JSON that will not even parse.
+const isObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+const asArr = (v) => (Array.isArray(v) ? v : []);
+const numOr = (v, d) => (v !== null && v !== undefined && v !== '' && typeof v !== 'boolean' && Number.isFinite(Number(v)) ? Number(v) : d);
+const clampNum = (v, lo, hi, d) => Math.max(lo, Math.min(hi, numOr(v, d)));
+const intOr = (v, lo, hi, d) => Math.round(clampNum(v, lo, hi, d));
+const stampOr = (v, d = null) => (typeof v === 'string' && !Number.isNaN(new Date(v).getTime()) ? v : d);
+const strOr = (v, max, d = '') => (typeof v === 'string' ? text(v, max, d) : d);
+const boolOr = (v, d = false) => (typeof v === 'boolean' ? v : d);
+const oneOf = (v, list, d) => (list.includes(v) ? v : d);
+
+// Visitor-derived display text already in state: blocked/instruction
+// text is replaced, never carried forward into diary/prompts.
+const safeStored = (v, max, fallback = '') => (
+  typeof v === 'string' && v.trim() && !isBlockedText(v) ? cleanUntrusted(v, max) || fallback : fallback
+);
+const safeGiftName = (name, kind) => {
+  const label = giftKindLabel({ name: typeof name === 'string' ? name : '', kind });
+  if (typeof name !== 'string' || !name.trim() || isBlockedText(name)) return `a ${label}`;
+  return cleanUntrusted(name, 60) || `a ${label}`;
+};
+const supplyMap = (v) => Object.fromEntries(
+  Object.entries(isObj(v) ? v : {})
+    .filter(([id]) => GOODS[id])
+    .map(([id, n]) => [id, intOr(n, 0, 999, 0)]),
+);
+// Small primitive-only records (now.job/cafe/keeper/...): strings capped,
+// numbers finite, everything else dropped.
+const primRecord = (v, maxKeys = 10) => (isObj(v)
+  ? Object.fromEntries(Object.entries(v).slice(0, maxKeys).flatMap(([k, val]) => {
+    if (typeof val === 'string') return [[k, text(val, 160)]];
+    if (Number.isFinite(val)) return [[k, val]];
+    if (typeof val === 'boolean' || val === null) return [[k, val]];
+    if (Array.isArray(val)) return [[k, val.filter((x) => typeof x === 'string').slice(0, 8).map((x) => text(x, 80))]];
+    return [];
+  }))
+  : null);
+
+const KEEPER_ID_LIST = ['mabel', 'petra', 'walter', 'june', 'ellis'];
+const JOB_ID_LIST = ['bakery-delivery', 'cafe-sweep', 'shop-stocking', 'library-shelving', 'park-cleanup'];
+const RHYTHM_ID_LIST = ['rest-sunday', 'bakery-deliveries', 'story-hour', 'cafe-special', 'shop-deliveries', 'market-day', 'park-cleanup'];
+const ARC_ID_LIST = ['garden-for-spring', 'library-series', 'festival-prep', 'harvest-share', 'winter-kindness'];
+const GOAL_ID_LIST = ['read-fifty', 'garden-feeds-cafe', 'befriend-keepers', 'save-for-telescope', 'make-twelve', 'sketch-the-town'];
+
+export function cleanState(raw, now = new Date()) {
+  const src = isObj(raw) ? raw : {};
+  const d = newWorld(now);
+  const out = { ...d };
+
+  out.born = stampOr(src.born, d.born);
+  out.updatedAt = stampOr(src.updatedAt, d.updatedAt);
+  out.lastDecisionAt = stampOr(src.lastDecisionAt);
+  out.ticks = intOr(src.ticks, 0, 10_000_000, 0);
+  // He is Noodle (renamed 2026-12-20); a Gemini/poison-set name never sticks.
+  out.name = 'Noodle';
+  out.energy = clampNum(src.energy, 0, 100, d.energy);
+  const needs = isObj(src.needs) ? src.needs : {};
+  out.needs = {
+    hunger: clampNum(needs.hunger, 0, 100, d.needs.hunger),
+    happiness: clampNum(needs.happiness, 0, 100, d.needs.happiness),
+    curiosity: clampNum(needs.curiosity, 0, 100, d.needs.curiosity),
+  };
+  out.personality = cleanPersonality(src.personality);
+  out.weather = isObj(src.weather) ? {
+    temp: clampNum(src.weather.temp, -80, 60, 0),
+    feels: clampNum(src.weather.feels, -90, 70, clampNum(src.weather.temp, -80, 60, 0)),
+    wind: clampNum(src.weather.wind, 0, 300, 0),
+    gust: clampNum(src.weather.gust, 0, 400, 0),
+    visibility: clampNum(src.weather.visibility, 0, 100000, 20000),
+    snowDepth: clampNum(src.weather.snowDepth, 0, 3, 0),
+    snowfall: clampNum(src.weather.snowfall, 0, 100, 0),
+    code: intOr(src.weather.code, 0, 200, 0),
+    aqi: src.weather.aqi == null ? null : clampNum(src.weather.aqi, 0, 1000, 0),
+    cloud: clampNum(src.weather.cloud, 0, 100, 0),
+    isDay: boolOr(src.weather.isDay, true),
+    sky: oneOf(src.weather.sky, ['clear', 'cloudy', 'fog', 'rain', 'snow', 'blizzard', 'storm'], 'cloudy'),
+    alerts: asArr(src.weather.alerts).filter((a) => typeof a === 'string').slice(0, 8).map((a) => text(a, 40)),
+    summary: strOr(src.weather.summary, 160, 'unknown'),
+    ...(Number.isFinite(src.weather.seedSnowpack) ? { seedSnowpack: clampNum(src.weather.seedSnowpack, 0, 1.5, 0) } : {}),
+    ...(stampOr(src.weather.fetchedAt) ? { fetchedAt: src.weather.fetchedAt } : {}),
+    ...(typeof src.weather.stale === 'boolean' ? { stale: src.weather.stale } : {}),
+  } : null;
+  const nowIn = isObj(src.now) ? src.now : {};
+  out.now = {
+    location: oneOf(nowIn.location, LOCATIONS, d.now.location),
+    activity: safeStored(nowIn.activity, 48, d.now.activity),
+    thought: safeStored(nowIn.thought, 420, d.now.thought),
+    say: safeStored(nowIn.say, 120, d.now.say),
+    mood: strOr(nowIn.mood, 20, d.now.mood),
+    source: oneOf(nowIn.source, ['gemini', 'instinct', 'mail', 'phase3'], 'instinct'),
+  };
+  for (const key of ['shop', 'keeper', 'job', 'cafe', 'rhythm', 'friendship']) {
+    const rec = primRecord(nowIn[key]);
+    if (rec && Object.keys(rec).length) out.now[key] = rec;
+  }
+  if (Array.isArray(nowIn.phase3)) out.now.phase3 = nowIn.phase3.filter((x) => typeof x === 'string').slice(0, 8);
+  out.nextCuriosity = safeStored(src.nextCuriosity, 60, d.nextCuriosity);
+  out.books = asArr(src.books).filter(isObj).slice(-LIMITS.books).map((b, i) => ({
+    id: strOr(b.id, 60, `book-${i}`),
+    topic: safeStored(b.topic, 120, 'a book'),
+    url: typeof b.url === 'string' && /^https:\/\/[^\s"'<>]+$/.test(b.url) ? b.url.slice(0, 300) : null,
+    at: stampOr(b.at),
+    learned: safeStored(b.learned, 420),
+    joke: safeStored(b.joke, 260),
+    ...(b.bought === true ? { bought: true } : {}),
+    ...(b.read === true ? { read: true } : {}),
+  }));
+  out.inventions = asArr(src.inventions).filter(isObj).slice(-LIMITS.inventions).map((inv, i) => ({
+    id: strOr(inv.id, 60, `invention-${i}`),
+    at: stampOr(inv.at),
+    progress: clampNum(inv.progress, 0, 100, 0),
+    parts: cleanParts(inv.parts),
+    kind: oneOf(inv.kind, [...CREATION_KINDS.map((k) => k.kind), 'craft'], 'craft'),
+    name: safeStored(inv.name, 60, 'A handmade craft'),
+    description: safeStored(inv.description, 320, 'Made by hand at the workbench.'),
+    inspiredBy: asArr(inv.inspiredBy).filter((x) => typeof x === 'string' && !isBlockedText(x)).slice(0, 4).map((x) => cleanUntrusted(x, 50)),
+    zone: oneOf(inv.zone, ['workshop', 'garden', 'park'], 'workshop'),
+    needs: supplyMap(inv.needs),
+    got: supplyMap(inv.got),
+  }));
+  out.finds = asArr(src.finds).filter(isObj).slice(-LIMITS.finds).map((f, i) => ({
+    id: strOr(f.id, 60, `find-${i}`),
+    at: stampOr(f.at),
+    name: safeStored(f.name, 60, 'a treasure'),
+    kind: oneOf(f.kind, FIND_KINDS, 'stone'),
+    color: color(f.color),
+    note: safeStored(f.note, 260),
+    ...(f.used === true ? { used: true } : {}),
+  }));
+  out.plants = asArr(src.plants).filter(isObj).slice(-LIMITS.plants).map((p, i) => ({
+    id: strOr(p.id, 60, `plant-${i}`),
+    name: safeStored(p.name, 40, 'a plant'),
+    color: color(p.color, '#c8586a'),
+    place: oneOf(p.place, ['pot', 'bed'], 'pot'),
+    growth: clampNum(p.growth, 0, 100, 0),
+    at: stampOr(p.at),
+  }));
+  out.journal = asArr(src.journal).filter(isObj).slice(-LIMITS.journal).map((j) => ({
+    at: stampOr(j.at),
+    clock: strOr(j.clock, 40),
+    location: oneOf(j.location, LOCATIONS, 'home'),
+    ...(typeof j.activity === 'string' ? { activity: safeStored(j.activity, 60) } : {}),
+    ...(typeof j.thought === 'string' ? { thought: safeStored(j.thought, 520) } : {}),
+    text: safeStored(j.text ?? j.thought, 520, 'Hm.'),
+    source: strOr(j.source, 30, 'instinct'),
+    weather: strOr(j.weather, 160, 'unknown'),
+  }));
+  out.self = typeof src.self === 'string' && !isBlockedText(src.self) ? text(src.self, 900) || null : null;
+  out.story = typeof src.story === 'string' && !isBlockedText(src.story) ? text(src.story, 1400) : '';
+  out.reflectedAt = stampOr(src.reflectedAt);
+  out.reno = isObj(src.reno) ? {
+    stage: intOr(src.reno.stage, 0, 8, 0),
+    progress: clampNum(src.reno.progress, 0, 100, 0),
+    startedAt: stampOr(src.reno.startedAt),
+    planDate: typeof src.reno.planDate === 'string' ? src.reno.planDate.slice(0, 10) : null,
+    note: safeStored(src.reno.note, 200),
+    ...(stampOr(src.reno.doneAt) ? { doneAt: src.reno.doneAt } : {}),
+  } : null;
+  out.wood = clampNum(src.wood, 0, 100000, 0);
+  const forest = isObj(src.forest) ? src.forest : {};
+  out.forest = {
+    slots: Object.fromEntries(Object.entries(isObj(forest.slots) ? forest.slots : {})
+      .filter(([k, v]) => /^\d{1,2}$/.test(k) && Number(k) < 12 && isObj(v))
+      .map(([k, v]) => [k, { felledAt: stampOr(v.felledAt), plantedAt: stampOr(v.plantedAt) }])),
+    felled: intOr(forest.felled, 0, 100000, 0),
+  };
+  out.projects = asArr(src.projects).filter((p) => isObj(p) && STRUCTURES[p.builds]).slice(-LIMITS.projects).map((p, i) => ({
+    id: strOr(p.id, 60, `project-${i}`),
+    name: safeStored(p.name, 60, STRUCTURES[p.builds].label),
+    why: safeStored(p.why, 220, STRUCTURES[p.builds].idea),
+    builds: p.builds,
+    progress: clampNum(p.progress, 0, 100, 0),
+    startedAt: stampOr(p.startedAt),
+    needs: supplyMap(p.needs),
+    got: supplyMap(p.got),
+    ...(typeof p.note === 'string' ? { note: safeStored(p.note, 200) } : {}),
+    ...(stampOr(p.doneAt) ? { doneAt: p.doneAt } : {}),
+  }));
+  out.structures = asArr(src.structures).filter((s) => isObj(s) && STRUCTURES[s.kind]).slice(-60).map((s, i) => ({
+    id: strOr(s.id, 60, `structure-${i}`),
+    kind: s.kind,
+    name: safeStored(s.name, 60, STRUCTURES[s.kind].label),
+    why: safeStored(s.why, 220),
+    zone: oneOf(s.zone, LOCATIONS, STRUCTURES[s.kind].zone),
+    at: stampOr(s.at),
+    ...(typeof s.projectId === 'string' ? { projectId: text(s.projectId, 60) } : {}),
+  }));
+  out.milestones = asArr(src.milestones).filter(isObj).slice(-LIMITS.milestones).map((m) => ({
+    at: stampOr(m.at), clock: strOr(m.clock, 40), text: safeStored(m.text, 220, 'A milestone'),
+  }));
+  out.snowpack = src.snowpack == null ? null : clampNum(src.snowpack, 0, 1.5, 0);
+  out.visitors = asArr(src.visitors).filter(isObj).slice(-40).map((v) => ({
+    name: safeVisitorName(v.name),
+    firstAt: stampOr(v.firstAt),
+    lastAt: stampOr(v.lastAt),
+    visits: intOr(v.visits, 0, 100000, 0),
+    items: asArr(v.items).filter((x) => typeof x === 'string').slice(-20).map((x) => safeGiftName(x, inferGiftKind(x))),
+  }));
+  out.guestbook = asArr(src.guestbook).filter(isObj).slice(-60).map((g) => ({
+    name: safeVisitorName(g.name),
+    message: safeStored(g.message, 280),
+    item: g.item == null ? null : safeGiftName(g.item, inferGiftKind(g.item)),
+    reply: safeStored(g.reply, 520, 'Thank you for writing.'),
+    at: stampOr(g.at),
+    issue: Number.isInteger(g.issue) && g.issue > 0 ? g.issue : null,
+    ...(g.declined === true ? { declined: true } : {}),
+    ...(Number.isFinite(g.coinsCredited) ? { coinsCredited: intOr(g.coinsCredited, 0, 50, 0) } : {}),
+    ...(Number.isFinite(g.coinsExcess) ? { coinsExcess: intOr(g.coinsExcess, 0, 1_000_000_000, 0) } : {}),
+  }));
+  out.gifts = asArr(src.gifts).filter(isObj).slice(-24).map((g, i) => {
+    const kind = inferGiftKind(typeof g.name === 'string' ? g.name : '', GIFT_KINDS.includes(g.kind) ? g.kind : null);
+    return {
+      id: strOr(g.id, 60, `gift-restored-${i}`),
+      name: safeGiftName(g.name, kind),
+      kind,
+      color: color(g.color, '#8a5a33'),
+      from: safeVisitorName(g.from),
+      at: stampOr(g.at),
+      note: safeStored(g.note, 220),
+      ...(Number.isFinite(g.uses) ? { uses: intOr(g.uses, 0, 100000, 0) } : {}),
+      ...(stampOr(g.lastUsedAt) ? { lastUsedAt: g.lastUsedAt } : {}),
+      ...(Number.isFinite(g.lastUsedTick) ? { lastUsedTick: intOr(g.lastUsedTick, 0, 10_000_000, 0) } : {}),
+      ...(Number.isFinite(g.sentiment) ? { sentiment: clampNum(g.sentiment, 0, 100, 0) } : {}),
+    };
+  });
+  // H3: processedMail is the exactly-once ledger — keep far more than the
+  // old 200 so truncation cannot re-credit an old letter.
+  out.processedMail = [...new Set(asArr(src.processedMail).filter((n) => Number.isInteger(n) && n > 0))].slice(-5000);
+  out.pendingMailReplies = asArr(src.pendingMailReplies).filter((p) => isObj(p) && Number.isInteger(p.issue) && p.issue > 0)
+    .slice(-50).map((p) => ({
+      issue: p.issue,
+      reply: safeStored(p.reply, 520, 'Thank you for writing.'),
+      name: safeVisitorName(p.name),
+      stage: oneOf(p.stage, ['comment', 'close'], 'comment'),
+      attempts: intOr(p.attempts, 0, 1000, 0),
+    }));
+  out.oddInventionsWipedAt = stampOr(src.oddInventionsWipedAt);
+  out.coins = intOr(src.coins, 0, 1_000_000, d.coins);
+  out.supplies = supplyMap(src.supplies);
+  out.ledger = asArr(src.ledger).filter(isObj).slice(-60).map((l) => ({
+    kind: oneOf(l.kind, ['buy', 'sell', 'gift', 'cafe', 'job'], 'buy'),
+    ...(typeof l.item === 'string' ? { item: text(l.item, 60) } : {}),
+    name: safeStored(l.name, 120, 'a trade'),
+    coins: intOr(l.coins, 0, 1_000_000, 0),
+    shop: typeof l.shop === 'string' ? text(l.shop, 30) : null,
+    at: stampOr(l.at),
+    ...(typeof l.clock === 'string' ? { clock: text(l.clock, 40) } : {}),
+    ...(Number.isInteger(l.issue) && l.issue > 0 ? { issue: l.issue } : {}),
+  }));
+  out.parcel = isObj(src.parcel) ? {
+    items: asArr(src.parcel.items).filter((id) => GOODS[id]).slice(0, 20),
+    ...(stampOr(src.parcel.at) ? { at: src.parcel.at } : {}),
+  } : null;
+  if (out.parcel && !out.parcel.items.length && !out.parcel.at) out.parcel = null;
+  out.shopsOpenedAt = stampOr(src.shopsOpenedAt);
+  out.coinGifts = src.coinGifts == null ? null : cleanCoinGifts(src.coinGifts);
+  out.keepers = isObj(src.keepers) ? Object.fromEntries(KEEPER_ID_LIST.map((id) => {
+    const k = isObj(src.keepers[id]) ? src.keepers[id] : {};
+    const n = (v, hi = 100000) => intOr(v, 0, hi, 0);
+    return [id, {
+      visits: n(k.visits), purchases: n(k.purchases), jobs: n(k.jobs),
+      familiarity: n(k.familiarity, 100),
+      lastAt: stampOr(k.lastAt),
+      lastItem: typeof k.lastItem === 'string' ? safeStored(k.lastItem, 60) || null : null,
+      favours: n(k.favours), giftsGiven: n(k.giftsGiven), giftsReceived: n(k.giftsReceived),
+      sharedJokes: n(k.sharedJokes),
+      preference: typeof k.preference === 'string' ? safeStored(k.preference, 60) || null : null,
+      lastFavourAt: stampOr(k.lastFavourAt), lastGiftAt: stampOr(k.lastGiftAt),
+    }];
+  })) : null;
+  out.season = isObj(src.season) && ['spring', 'summer', 'autumn', 'winter'].includes(src.season.id)
+    ? primRecord(src.season, 12) : null;
+  if (out.season && isObj(src.season.factors)) {
+    out.season.factors = Object.fromEntries(Object.entries(src.season.factors)
+      .filter(([, v]) => Number.isFinite(v)).slice(0, 16)
+      .map(([k, v]) => [k, clampNum(v, 0, 1, 0)]));
+  }
+  out.storyArc = isObj(src.storyArc) && ARC_ID_LIST.includes(src.storyArc.id) ? {
+    id: src.storyArc.id,
+    chapter: intOr(src.storyArc.chapter, 0, 20, 0),
+    startedAt: stampOr(src.storyArc.startedAt),
+    chapterAt: stampOr(src.storyArc.chapterAt, stampOr(src.storyArc.startedAt)),
+    chaptersDone: [...new Set(asArr(src.storyArc.chaptersDone).filter((n) => Number.isInteger(n) && n >= 0 && n < 20))],
+    completedAt: stampOr(src.storyArc.completedAt),
+  } : null;
+  out.arcHistory = asArr(src.arcHistory).filter((h) => isObj(h) && ARC_ID_LIST.includes(h.id)).slice(-12)
+    .map((h) => ({ id: h.id, completedAt: stampOr(h.completedAt) }));
+  out.arcCooldownUntil = stampOr(src.arcCooldownUntil);
+  out.yearGoal = isObj(src.yearGoal) && GOAL_ID_LIST.includes(src.yearGoal.id) ? {
+    id: src.yearGoal.id,
+    year: intOr(src.yearGoal.year, 2000, 2200, now.getFullYear()),
+    startedAt: stampOr(src.yearGoal.startedAt),
+    baseline: {
+      books: intOr(src.yearGoal.baseline?.books, 0, 100000, 0),
+      earned: intOr(src.yearGoal.baseline?.earned, 0, 100000, 0),
+      sketches: intOr(src.yearGoal.baseline?.sketches, 0, 100000, 0),
+      finished: intOr(src.yearGoal.baseline?.finished, 0, 100000, 0),
+    },
+    progress: clampNum(src.yearGoal.progress, 0, 100000, 0),
+    milestonesSeen: [...new Set(asArr(src.yearGoal.milestonesSeen).filter((m) => [0.25, 0.5, 0.75, 1].includes(m)))],
+    lastProgressDate: typeof src.yearGoal.lastProgressDate === 'string' ? src.yearGoal.lastProgressDate.slice(0, 10) : null,
+    completedAt: stampOr(src.yearGoal.completedAt),
+  } : null;
+  out.goalHistory = asArr(src.goalHistory).filter((h) => isObj(h) && GOAL_ID_LIST.includes(h.id)).slice(-10)
+    .map((h) => ({ id: h.id, year: intOr(h.year, 0, 2200, 0), completedAt: stampOr(h.completedAt), finished: h.finished === true }));
+  out.jobs = isObj(src.jobs) ? {
+    history: asArr(src.jobs.history).filter((h) => isObj(h) && JOB_ID_LIST.includes(h.id)).slice(-40)
+      .map((h) => ({ id: h.id, ...(typeof h.title === 'string' ? { title: safeStored(h.title, 80) } : {}), at: stampOr(h.at), ...(Number.isFinite(h.pay) ? { pay: intOr(h.pay, 0, 1000, 0) } : {}) })),
+    earned: intOr(src.jobs.earned, 0, 1_000_000, 0),
+  } : null;
+  out.rhythm = isObj(src.rhythm) ? {
+    done: Object.fromEntries(Object.entries(isObj(src.rhythm.done) ? src.rhythm.done : {})
+      .filter(([k, v]) => RHYTHM_ID_LIST.includes(k) && stampOr(v))),
+  } : null;
+  out.humour = isObj(src.humour) ? {
+    level: clampNum(src.humour.level, 1, 5, 1),
+    styles: asArr(src.humour.styles).filter((x) => typeof x === 'string').slice(0, 8).map((x) => text(x, 80)),
+    lastCallbackTick: src.humour.lastCallbackTick == null ? null : intOr(src.humour.lastCallbackTick, 0, 10_000_000, 0),
+    callbacks: intOr(src.humour.callbacks, 0, 100000, 0),
+    runningJokes: asArr(src.humour.runningJokes).filter(isObj).slice(-20)
+      .map((r) => ({ id: strOr(r.id, 60), lastTick: intOr(r.lastTick, 0, 10_000_000, 0) })).filter((r) => r.id),
+  } : null;
+  out.giftUse = isObj(src.giftUse) ? {
+    lastTick: src.giftUse.lastTick == null ? null : intOr(src.giftUse.lastTick, 0, 10_000_000, 0),
+    lastGiftId: typeof src.giftUse.lastGiftId === 'string' ? text(src.giftUse.lastGiftId, 60) : null,
+  } : null;
+  out.favouriteGift = isObj(src.favouriteGift) ? {
+    id: strOr(src.favouriteGift.id, 60),
+    name: safeGiftName(src.favouriteGift.name, inferGiftKind(src.favouriteGift.name)),
+    from: safeVisitorName(src.favouriteGift.from),
+    sentiment: clampNum(src.favouriteGift.sentiment, 0, 100, 0),
+  } : null;
+  if (out.favouriteGift && !out.favouriteGift.id) out.favouriteGift = null;
+  out.christmasSeenYear = src.christmasSeenYear == null ? null : intOr(src.christmasSeenYear, 2000, 2200, 0) || null;
+  out.mindProblem = typeof src.mindProblem === 'string' ? text(src.mindProblem, 300) || null : null;
+  out.noProjectTicks = intOr(src.noProjectTicks, 0, 100000, 0);
+  out.sketchbook = boolOr(src.sketchbook);
+  out.sketches = intOr(src.sketches, 0, 100000, 0);
+  out.bookmark = boolOr(src.bookmark);
+  out.quips = asArr(src.quips).filter((q) => typeof q === 'string' && !isBlockedText(q))
+    .slice(-LIMITS.quips).map((q) => text(q, 120)).filter(Boolean);
+  if (!out.quips.length) out.quips = [...d.quips];
+  
+  // Claude-era features (camera/album, social posts, post-office letters,
+  // café computer): cleanState must preserve them, coerced like the rest,
+  // or every save would silently erase his photos/posts/letters/notes.
+  const dayOr = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
+  const fileOr = (v) => (typeof v === 'string' && /^[\w.-]+$/.test(v) && !v.includes('..') ? v.slice(0, 80) : null);
+  out.album = isObj(src.album) ? {
+    photos: asArr(src.album.photos).filter(isObj).slice(-60).map((ph, i) => ({
+      id: intOr(ph.id, 1, 100000, i + 1),
+      caption: safeStored(ph.caption, 120),
+      takenAt: stampOr(ph.takenAt),
+      ...(typeof ph.clock === 'string' ? { clock: text(ph.clock, 40) } : {}),
+      location: typeof ph.location === 'string' ? text(ph.location, 20) : '',
+      activity: typeof ph.activity === 'string' ? text(ph.activity, 80) : '',
+      file: fileOr(ph.file),
+      ...(ph.failed === true ? { failed: true } : {}),
+    })),
+    nextId: intOr(src.album.nextId, 1, 100000, 1),
+    lastDay: dayOr(src.album.lastDay),
+    todayCount: intOr(src.album.todayCount, 0, 100, 0),
+  } : { photos: [], nextId: 1, lastDay: null, todayCount: 0 };
+  out.social = isObj(src.social) ? {
+    posts: asArr(src.social.posts).filter(isObj).slice(-40).map((po, i) => ({
+      id: intOr(po.id, 1, 100000, i + 1),
+      text: safeStored(po.text, 280),
+      alt: safeStored(po.alt, 200),
+      image: fileOr(po.image),
+      imageDir: oneOf(po.imageDir, ['album', 'social'], null),
+      issue: Number.isInteger(po.issue) && po.issue > 0 ? po.issue : null,
+      status: oneOf(po.status, ['pending', 'approved', 'posted', 'binned'], 'pending'),
+      createdAt: stampOr(po.createdAt),
+      ...(stampOr(po.postedAt) ? { postedAt: po.postedAt } : {}),
+      ...(po.auto === true ? { auto: true } : {}),
+      ...(typeof po.uri === 'string' && /^https:\/\/bsky\.app\//.test(po.uri) ? { uri: po.uri.slice(0, 200) } : {}),
+    })).filter((po) => po.text),
+    nextId: intOr(src.social.nextId, 1, 100000, 1),
+    lastDay: dayOr(src.social.lastDay),
+    approved: intOr(src.social.approved, 0, 100000, 0),
+  } : { posts: [], nextId: 1, lastDay: null, approved: 0 };
+  const cleanLetterEntry = (le, sent) => ({
+    id: intOr(le.id, 1, 100000, 1),
+    to: oneOf(le.to, ['noticeboard', 'maker', 'mabel', 'petra', 'walter'], 'noticeboard'),
+    subject: safeStored(le.subject, 70),
+    body: safeStored(le.body, 480),
+    ...(sent ? { sentAt: stampOr(le.sentAt) } : { writtenAt: stampOr(le.writtenAt), issue: Number.isInteger(le.issue) && le.issue > 0 ? le.issue : null }),
+  });
+  out.letters = isObj(src.letters) ? {
+    pending: asArr(src.letters.pending).filter(isObj).slice(-3).map((le) => cleanLetterEntry(le, false)).filter((le) => le.subject && le.body),
+    sent: asArr(src.letters.sent).filter(isObj).slice(-30).map((le) => cleanLetterEntry(le, true)).filter((le) => le.subject && le.body),
+    rejected: intOr(src.letters.rejected, 0, 100000, 0),
+    nextId: intOr(src.letters.nextId, 1, 100000, 1),
+    lastDay: dayOr(src.letters.lastDay),
+    todayCount: intOr(src.letters.todayCount, 0, 100, 0),
+  } : { pending: [], sent: [], rejected: 0, nextId: 1, lastDay: null, todayCount: 0 };
+  out.web = isObj(src.web) ? {
+    day: dayOr(src.web.day),
+    count: intOr(src.web.count, 0, 100, 0),
+    notes: asArr(src.web.notes).filter(isObj).slice(-24).map((n) => ({
+      at: stampOr(n.at),
+      q: safeStored(n.q, 140),
+      answer: safeStored(n.answer, 600),
+      sources: asArr(n.sources).filter((x) => typeof x === 'string' && /^[\w.-]+$/.test(x)).slice(0, 4),
+      via: oneOf(n.via, ['search', 'encyclopedia'], 'search'),
+    })).filter((n) => n.q && n.answer),
+  } : { day: null, count: 0, notes: [] };
+  return out;
 }

@@ -143,10 +143,10 @@ test('he stays in during a blizzard even if the AI says go out', () => world(asy
 }));
 
 test('he reads a book, and his life is saved', () => world(async (file) => {
-  const reply = { location: 'library', name: 'Biscuit', activity: 'reading', thought: 'Manitoba has a capital!', say: 'Fancy.', book: { learned: 'It is the capital.', joke: 'No capital for me.' } };
+  const reply = { location: 'library', name: 'Noodle', activity: 'reading', thought: 'Manitoba has a capital!', say: 'Fancy.', book: { learned: 'It is the capital.', joke: 'No capital for me.' } };
   await tick({ file, env, now: NOON, log: quiet, fetchImpl: fakeNet({ reply }) });
   const saved = JSON.parse(await readFile(file, 'utf8'));
-  assert.equal(saved.name, 'Biscuit');
+  assert.equal(saved.name, 'Noodle');
   assert.equal(saved.books[0].topic, 'Winnipeg');
   assert.equal(saved.now.source, 'gemini');
 }));

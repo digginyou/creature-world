@@ -5,13 +5,13 @@
 // A whole town for about twenty draw calls.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng, canvasTexture } from './kit.js?v=20261226b';
+import { rng, canvasTexture } from './kit.js?v=20261227a';
 import {
   townLayout, townTrees, SIGNPOSTS, MAIN_Z, ELM_Z, MARKET_Z, CROSS,
   TOWN_X0, TOWN_X1, MAIN_HALF, CROSS_HALF, ELM_HALF, MARKET_HALF,
-  PARK, POND, LOOKOUT, MARKET_STALLS, yardFence,
-} from './townLayout.js?v=20261226b';
-import { snowCover, capsVisible } from './snowCover.js?v=20261226b';
+  PARK, POND, LOOKOUT, MARKET_STALLS, yardFence, POWER_POLE_ROWS,
+} from './townLayout.js?v=20261227a';
+import { snowCover, capsVisible } from './snowCover.js?v=20261227a';
 
 // layout comes from townLayout.js (shared with the camera's blockers);
 // this stream only picks colours, windows and other dressing
@@ -622,13 +622,15 @@ export function buildTown(scene, anim) {
   anim.panes.push(globeMat);
 
   const wirePts = [];
-  const poleRow = (z, x0, x1) => {
-    const tops = [];
-    for (let x = x0; x < x1; x += 13) {
+  // pole coordinates are single-source layout data (POWER_POLE_ROWS,
+  // audit H9): the same rows townBlockers() collides, so a visual
+  // pole and its blocker can never drift apart again
+  const poleRow = (z, xs) => {
+    const tops = xs;
+    for (const x of xs) {
       cyl(solid, 0.11, 0.14, 6.4, 0x5e4a36, x, 3.2, z, 6);
       box(solid, 1.7, 0.1, 0.1, 0x5e4a36, x, 5.9, z);
       box(caps, 1.74, 0.09, 0.16, SNOW, x, 5.99, z);
-      tops.push(x);
     }
     for (let i = 0; i < tops.length - 1; i += 1) {
       for (const off of [-0.7, 0.7]) {
@@ -643,8 +645,7 @@ export function buildTown(scene, anim) {
       }
     }
   };
-  poleRow(MAIN_Z - 6.9, 17, 254);
-  poleRow(MARKET_Z + 6.9, 24, 254);
+  for (const { z, xs } of POWER_POLE_ROWS) poleRow(z, xs);
   const wireGeo = new THREE.BufferGeometry();
   wireGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wirePts), 3));
   scene.add(new THREE.LineSegments(wireGeo, new THREE.LineBasicMaterial({ color: 0x22262c })));

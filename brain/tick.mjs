@@ -14,19 +14,35 @@ import { migrateShelfCoins } from './coinGifts.mjs';
 import { lookUp } from './library.mjs';
 import { think, redact } from './gemini.mjs';
 import { instinct } from './instinct.mjs';
-import { newWorld, wipeOddInventions, renameCreature, ensureNeeds, ensurePersonality } from './state.mjs';
+import { newWorld, cleanState, wipeOddInventions, renameCreature, ensureNeeds, ensurePersonality } from './state.mjs';
 import { nextNeeds } from '../site/js/rules.js';
 import { SYSTEM, buildPrompt, buildReflection, applyReflection, needsReflection, applyDecision, allowedLocations, maxStay, currentStay, shapeDay, echo } from './mind.mjs';
 import { ensurePhase3 } from '../site/js/phase3Data.js';
 
 export const STATE_FILE = fileURLToPath(new URL('../site/state/world.json', import.meta.url));
 
+// H4: every load is schema-coerced (cleanState) so wrong-typed fields
+// recover instead of crashing every wake. If the file will not even
+// parse, fall back to the last-good backup written by save(); only when
+// neither can be read do we refuse (never overwrite a life we failed
+// to read). A missing file with a backup restores the backup; with no
+// backup it is a brand-new world.
+export const lastGoodFile = (file) => `${file}.bak`;
+
+async function readClean(file) {
+  return cleanState(JSON.parse(await readFile(file, 'utf8')));
+}
+
 export async function loadState(file) {
   try {
-    return { ...newWorld(), ...JSON.parse(await readFile(file, 'utf8')) };
+    return await readClean(file);
   } catch (error) {
-    if (error.code === 'ENOENT') return newWorld();
-    throw error; // never overwrite a life we failed to read
+    try {
+      return await readClean(lastGoodFile(file));
+    } catch {
+      if (error.code === 'ENOENT') return cleanState(newWorld());
+      throw error;
+    }
   }
 }
 
@@ -53,9 +69,19 @@ export function weatherChanged(was, is) {
     || Math.round((was.snowDepth ?? 0) * 50) !== Math.round((is.snowDepth ?? 0) * 50);
 }
 
+// Save only a cleaned state, atomically (tmp + rename), then refresh
+// the last-good backup to the state just saved. If the main write fails
+// the old backup stays untouched for loadState to restore.
 async function save(file, state) {
-  await writeFile(`${file}.tmp`, `${JSON.stringify(state, null, 1)}\n`);
+  const clean = cleanState(state);
+  const body = `${JSON.stringify(clean, null, 1)}\n`;
+  await writeFile(`${file}.tmp`, body);
   await rename(`${file}.tmp`, file);
+  try {
+    await writeFile(`${lastGoodFile(file)}.tmp`, body);
+    await rename(`${lastGoodFile(file)}.tmp`, lastGoodFile(file));
+  } catch { /* backup is best-effort; the main save already landed */ }
+  return clean;
 }
 
 export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = fetch, now = new Date(), log = console.log } = {}) {
@@ -133,10 +159,19 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
 
   // his mailbox is checked every wake-up, so a visitor's gift lands within minutes
   let mailDelivered = false;
+  let mailChanged = false;
   try {
-    const mail = await processMail(state, { fetchImpl, now, env, log });
-    if (mail.delivered.length) {
+    // H3: processMail persists processed+pending via save() BEFORE any
+    // GitHub reply/close, so a crash cannot lose or duplicate a gift.
+    const mail = await processMail(state, {
+      fetchImpl, now, env, log,
+      persist: async (mailState) => { await save(file, mailState); },
+    });
+    if (mail.delivered.length || mail.changed) {
       state = mail.state;
+      mailChanged = true;
+    }
+    if (mail.delivered.length) {
       mailDelivered = true;
       // a visitor's gift or note lifts him right away, mid-stretch or not
       state = { ...state, needs: nextNeeds(state.needs, { gift: true }) };
@@ -169,8 +204,9 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
         return drifted;
       }
     }
-    if (mailDelivered) {
-      // a gift or a note arrived mid-stretch: put it in his world right away
+    if (mailDelivered || mailChanged) {
+      // a gift or a note arrived mid-stretch (or pending mail state
+      // changed): put it in his world right away
       await save(file, state);
       return state;
     }

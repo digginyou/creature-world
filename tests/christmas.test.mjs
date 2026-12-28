@@ -113,7 +113,7 @@ test('first sighting is marked once a season, only in town/shops', () => {
     now: new Date('2026-12-24T20:00:00Z'), rand: () => 0.5,
   });
   let state = go(newWorld(), 'home');
-  assert.equal(state.christmasSeenYear, undefined, 'home does not count as seeing it');
+  assert.equal(state.christmasSeenYear, null, 'home does not count as seeing it');
   state = go(state, 'town');
   assert.equal(state.christmasSeenYear, 2026);
   assert.ok(state.milestones.some((m) => /Christmas tree/.test(m.text)));

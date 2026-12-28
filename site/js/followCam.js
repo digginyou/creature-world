@@ -5,6 +5,8 @@
 // him; the camera never zooms out to an overview and never leaves
 // him. Pure maths, no three.js.
 
+import { segmentBlockers } from './collision.js?v=20261227a';
+
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const damp = (cur, goal, lambda, dt) => goal + (cur - goal) * Math.exp(-lambda * dt);
 
@@ -84,10 +86,13 @@ export function desiredPos(target, face, framing, userAz = 0, userPitch = 0) {
 }
 
 // earliest t in (0,1] where segment a->b enters a blocker box
-// (expanded by margin), or null. Slab method per axis.
+// (expanded by margin), or null. Slab method per axis over the
+// spatial grid's candidates for the segment (audit H11) — the
+// subset is a superset of the boxes the segment can enter, so the
+// earliest t is identical to a full scan's.
 export function segmentBlockerT(a, b, blockers, margin = 0.4) { // Dec 25: wider margin so Follow never frames his head inside furniture
   let best = null;
-  for (const box of blockers) {
+  for (const box of segmentBlockers(blockers, a, b, margin)) {
     let t0 = 0;
     let t1 = 1;
     let ok = true;

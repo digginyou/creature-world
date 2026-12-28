@@ -6,7 +6,16 @@
 // the least-recently-used usable gift goes first, so everything on
 // the shelf gets its turn. Sentimentality raises the odds a little.
 import { cleanPersonality } from './state.mjs';
-import { giftRenderKind } from '../site/js/giftKinds.js';
+import { giftRenderKind, giftKindLabel } from '../site/js/giftKinds.js';
+import { isBlockedText, cleanUntrusted, safeVisitorName } from './safety.mjs';
+
+// H1: journal lines never carry a raw blocked/instruction gift name or giver.
+export const safeGiftForLine = (gift) => ({
+  ...gift,
+  name: typeof gift?.name === 'string' && gift.name.trim() && !isBlockedText(gift.name)
+    ? cleanUntrusted(gift.name, 60) : `a ${giftKindLabel(gift ?? {})}`,
+  from: safeVisitorName(gift?.from),
+});
 
 export const GIFT_USE_COOLDOWN_TICKS = 18; // ~1.5 hours between gift moments
 export const GIFT_USE_BASE_CHANCE = 0.3;
@@ -18,7 +27,8 @@ export const GIFT_PER_GIFT_COOLDOWN_TICKS = 288; // ~24h before same gift again 
 export const favouriteGift = (state) => [...(state.gifts ?? [])]
   .filter((g) => g && (g.sentiment ?? 0) > 0)
   .sort((a, b) => (b.sentiment ?? 0) - (a.sentiment ?? 0))[0] ?? null;
-export function giftReflection(gift) {
+export function giftReflection(rawGift) {
+  const gift = safeGiftForLine(rawGift);
   const uses = gift.uses ?? 0;
   if (uses >= 8) return `${gift.name} has been part of this house so long I cannot picture the shelf without it. ${gift.from} changed the shape of my days a little.`;
   if (uses >= 4) return `I keep coming back to ${gift.name}. ${gift.from} gave me a thing, and somehow it became a habit, and the habit became part of me.`;
@@ -134,9 +144,10 @@ export function giftUseMoment(state, { rand = Math.random } = {}) {
   if (rand() >= chance) return null;
   const use = GIFT_USES[giftRenderKind(gift)];
   const uses = gift.uses ?? 0;
+  const safeGift = safeGiftForLine(gift);
   const [thought, say] = uses >= 2
-    ? VARIANT_LINES[(uses - 2) % VARIANT_LINES.length](gift)
-    : use.line(gift);
+    ? VARIANT_LINES[(uses - 2) % VARIANT_LINES.length](safeGift)
+    : use.line(safeGift);
   return {
     location: 'home', activity: use.activity, thought, say,
     mood: 'content', giftUse: { id: gift.id, kind: giftRenderKind(gift) },
@@ -156,7 +167,8 @@ export function recordGiftUse(next, giftId, stamp) {
   const decayed = (gift.sentiment ?? 12) * Math.pow(0.995, gapDays);
   gift.sentiment = Math.round(Math.min(100, decayed + 7) * 10) / 10;
   const fav = favouriteGift(next);
-  next.favouriteGift = fav ? { id: fav.id, name: fav.name, from: fav.from, sentiment: fav.sentiment } : null;
+  const safeFav = fav ? safeGiftForLine(fav) : null;
+  next.favouriteGift = fav ? { id: fav.id, name: safeFav.name, from: safeFav.from, sentiment: fav.sentiment } : null;
   next.giftUse = { lastTick: next.ticks ?? 0, lastGiftId: giftId };
   return true;
 }
@@ -167,6 +179,7 @@ export function giftMentioned(state, decision) {
   if (!decision || decision.location !== 'home') return null;
   const text = `${decision.activity ?? ''} ${decision.thought ?? ''}`.toLowerCase();
   for (const gift of usableGifts(state)) {
+    if (isBlockedText(gift.name)) continue;
     const name = String(gift.name ?? '').toLowerCase().replace(/^(a|an|the)\s+/, '');
     if (name.length >= 4 && text.includes(name)) return gift;
   }

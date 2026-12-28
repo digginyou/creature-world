@@ -22,8 +22,8 @@
 // rect grows from 118x54 to 254x108: 4.3x the footprint, ~3.7x the
 // buildings.
 
-import { SHOPS, SHOP_DIM } from './shopData.js?v=20261226b';
-import { LIBRARY_LOT, onLibraryLot } from './grandLibraryData.js?v=20261226b';
+import { SHOPS, SHOP_DIM } from './shopData.js?v=20261227a';
+import { LIBRARY_LOT, onLibraryLot } from './grandLibraryData.js?v=20261227a';
 
 function rng(seed = 1) {
   let s = seed >>> 0;
@@ -67,6 +67,17 @@ export function lookoutGround(x, z) {
 }
 // market stalls along Market Street's north sidewalk
 export const MARKET_STALLS = [24, 44, 64, 84, 104, 128, 148, 168, 188];
+// Power poles as single-source data (audit H9): town.js builds the
+// poles + sagging wires from these rows and townBlockers() collides
+// the same coordinates. The rows start at different x (Main 17,
+// Market 24); when the blocker loop hand-copied one start for both,
+// Market Street's blockers sat 7 m west of the visual poles —
+// walk-through poles and invisible walls.
+export const POWER_POLE_ROWS = [
+  { z: MAIN_Z - 6.9, xs: Array.from({ length: 19 }, (_, i) => 17 + i * 13) }, // 17..251
+  { z: MARKET_Z + 6.9, xs: Array.from({ length: 18 }, (_, i) => 24 + i * 13) }, // 24..245
+];
+export const POWER_POLES = POWER_POLE_ROWS.flatMap(({ z, xs }) => xs.map((x) => ({ x, z })));
 // half-widths of the carriageways and how far building fronts sit
 // from the street centre line (road + sidewalk + planting strip)
 export const MAIN_HALF = 4.2;
@@ -651,7 +662,8 @@ export function townBlockers() {
     boxes.push({ x0: s.cx + f.gateHalf, x1: f.x1, y0: 0, y1: 1.0, z0: f.z - 0.09, z1: f.z + 0.09 });
   }
   // street lamps, power poles and parked cars (Dec 25: Noodle's
-  // runtime collision — positions mirror town.js exactly)
+  // runtime collision; poles are single-source POWER_POLES above,
+  // lamps/cars still mirror town.js's lists)
   const lampAt = [];
   for (let x = 12; x < 254; x += 11) { lampAt.push([x, MAIN_Z - 6.7]); lampAt.push([x + 5.5, MAIN_Z + 6.7]); }
   for (let x = 20; x < 254; x += 13) {
@@ -663,10 +675,8 @@ export function townBlockers() {
   for (const [lx, lz] of lampAt) {
     boxes.push({ name: 'street lamp', x0: lx - 0.11, x1: lx + 0.11, y0: 0, y1: 3.4, z0: lz - 0.11, z1: lz + 0.11 });
   }
-  for (const z of [MAIN_Z - 6.9, MARKET_Z + 6.9]) {
-    for (let x = 17; x < 254; x += 13) {
-      boxes.push({ name: 'power pole', x0: x - 0.16, x1: x + 0.16, y0: 0, y1: 6.4, z0: z - 0.16, z1: z + 0.16 });
-    }
+  for (const { x, z } of POWER_POLES) {
+    boxes.push({ name: 'power pole', x0: x - 0.16, x1: x + 0.16, y0: 0, y1: 6.4, z0: z - 0.16, z1: z + 0.16 });
   }
   const cars = [
     [18, 26.9, 0], [31, 33.1, Math.PI], [52, 26.9, 0], [68, 33.1, Math.PI], [92, 26.9, 0], [108, 33.1, Math.PI],

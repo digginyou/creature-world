@@ -180,11 +180,11 @@ test('the decision and reflection prompts carry his personality in words', () =>
   assert.match(prompt, /PERSONALITY/);
   assert.match(prompt, /bravery 82\/100 \(bold/);
   assert.match(prompt, /tidiness 12\/100 \(happily messy\)/);
-  assert.match(prompt, /Learned likes: making things by hand/);
-  assert.match(prompt, /Learned dislikes: blizzards/);
+  assert.match(prompt, /Learned likes:[^\n]*making things by hand/); // likes delimited as untrusted data (H1)
+  assert.match(prompt, /Learned dislikes:[^\n]*blizzards/);
   assert.match(prompt, /Counts his coins twice/);
   assert.match(prompt, /SPARINGLY — at most occasionally, never in every entry or reply/);
-  assert.match(prompt, /How you see yourself: I am Noodle:/);
+  assert.match(prompt, /How you see yourself:[^\n]*I am Noodle:/);
   assert.match(prompt, /brave streak pulls you to town/);
   const reflection = buildReflection({ state, time: TIME });
   assert.match(reflection, /PERSONALITY/);
@@ -258,7 +258,7 @@ test('mail carries personality into the Gemini prompt, the fallback reply and hi
   assert.match(prompts[0], /SPARINGLY/);
   assert.ok(result.state.personality.traits.sociability > DEFAULT_TRAITS.sociability, 'a visitor makes him more sociable');
   assert.ok(result.state.personality.traits.sentimentality > DEFAULT_TRAITS.sentimentality);
-  assert.ok(result.state.personality.likes.some((l) => l.thing === 'a small teddy bear'));
+  assert.ok(result.state.personality.likes.some((l) => l.thing === 'teddy bear gifts'), 'learned like is the safe kind, not the raw gift name (H1)');
   // instinct fallback reply is trait-flavored about one time in three
   const sentimental = withTraits({ sentimentality: 90 });
   const flavored = instinctReply({ name: 'Maya', item: 'a small teddy bear', kind: 'teddy', seed: 9, personality: sentimental });

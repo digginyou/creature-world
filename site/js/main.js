@@ -6,39 +6,39 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261226b';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261226b';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261226b';
-import { makeRenovation } from './renovation.js?v=20261226b';
-import { makeGrove } from './grove.js?v=20261226b';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261226b';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261226b';
-import { lookoutGround } from './townLayout.js?v=20261226b';
-import { shopFloorY } from './shopData.js?v=20261226b';
-import { buildShops } from './shops.js?v=20261226b';
-import { buildTown } from './town.js?v=20261226b';
-import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261226b';
-import { keeperBlockers } from './townLifeData.js?v=20261226b';
-import { giftBlockers } from './giftSpots.js?v=20261226b';
-import { venueFloorY } from './townLifeData.js?v=20261226b';
-import { buildChristmas } from './christmas.js?v=20261226b';
-import { buildSeasonal } from './seasonal.js?v=20261226b';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261226b';
-import { makeSky, winnipegNow } from './sky.js?v=20261226b';
-import { expressionFor, WONDER_LINES } from './expression.js?v=20261226b';
-import { makeCreature } from './creature.js?v=20261226b';
-import { makeBelongings } from './belongings.js?v=20261226b';
-import { makeWalker, SPOTS } from './nav.js?v=20261226b';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261226b';
-import { dangerOutside, INDOORS } from './rules.js?v=20261226b';
-import { makeUI } from './ui.js?v=20261226b';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights } from './quality.js?v=20261226b';
-import { makeControls } from './controls.js?v=20261226b';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261226b';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261226b';
-import { BUILDINGS } from './interiors.js?v=20261226b';
-import { groundHeight } from './terrain.js?v=20261226b';
-import { setLowDetail, mergeStatic } from './kit.js?v=20261226b';
+import { buildHouse } from './house.js?v=20261227a';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261227a';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261227a';
+import { makeRenovation } from './renovation.js?v=20261227a';
+import { makeGrove } from './grove.js?v=20261227a';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261227a';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261227a';
+import { lookoutGround } from './townLayout.js?v=20261227a';
+import { shopFloorY } from './shopData.js?v=20261227a';
+import { buildShops } from './shops.js?v=20261227a';
+import { buildTown } from './town.js?v=20261227a';
+import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261227a';
+import { keeperBlockers } from './townLifeData.js?v=20261227a';
+import { giftBlockers } from './giftSpots.js?v=20261227a';
+import { venueFloorY } from './townLifeData.js?v=20261227a';
+import { buildChristmas } from './christmas.js?v=20261227a';
+import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261227a';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261227a';
+import { makeSky, winnipegNow } from './sky.js?v=20261227a';
+import { expressionFor, WONDER_LINES } from './expression.js?v=20261227a';
+import { makeCreature } from './creature.js?v=20261227a';
+import { makeBelongings } from './belongings.js?v=20261227a';
+import { makeWalker, SPOTS } from './nav.js?v=20261227a';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261227a';
+import { dangerOutside, INDOORS } from './rules.js?v=20261227a';
+import { makeUI } from './ui.js?v=20261227a';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261227a';
+import { makeControls } from './controls.js?v=20261227a';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261227a';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261227a';
+import { BUILDINGS } from './interiors.js?v=20261227a';
+import { groundHeight } from './terrain.js?v=20261227a';
+import { setLowDetail, mergeStatic } from './kit.js?v=20261227a';
 
 let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
@@ -130,7 +130,7 @@ buildLibraryCourtyard(scene, anim, snowables, { christmas: christmasOn });
 // Dec 25: this is also NOODLE's collision world (nav.js walker):
 // buildings, trees, bridge, gifts and keepers — he slides around
 // all of it, head included, instead of walking through objects
-blockers = [...BUILDINGS.flatMap((b) => b.blockers), ...TREE_BLOCKERS, ...bridgeBlockers(),
+const baseBlockers = [...BUILDINGS.flatMap((b) => b.blockers), ...TREE_BLOCKERS, ...bridgeBlockers(),
   ...giftBlockers(), ...keeperBlockers(),
   ...(christmasOn ? [...christmasBlockers(), ...grandLibraryBlockers({ christmas: true }).slice(-1)] : [])];
 // Low draw-call cut: merge static meshes by material before the
@@ -152,6 +152,19 @@ keepers.setHour(winnipegNow().hour);
 // mergeStatic pass so visibility toggles survive it (like keepers).
 // ?season=spring|summer|autumn|winter previews that dressing.
 const seasonal = buildSeasonal(scene, anim, { clock: winnipegNow() });
+// H8: seasonal/arc props collide too. seasonal.set() returns what is
+// shown; when that changes, rebuild blockers as a NEW array (the
+// collision grid is identity-cached) = base + seasonal prop boxes.
+let seasonalKey = null;
+const applySeasonal = (args) => {
+  const state = seasonal.set(args);
+  const key = `${state.shown}|${state.arcProp}`;
+  if (key !== seasonalKey) {
+    seasonalKey = key;
+    blockers = [...baseBlockers, ...seasonalBlockers(state)];
+  }
+};
+applySeasonal({ clock: winnipegNow() });
 const SEASON_PREVIEW = { spring: { month: 4, day: 20 }, summer: { month: 7, day: 15 }, autumn: { month: 10, day: 6 }, winter: { month: 1, day: 20 } };
 const sky = makeSky(scene, renderer, snowables, quality);
 const creature = makeCreature();
@@ -346,11 +359,27 @@ function buildThoughts() {
   return [...new Set(sentences.filter(Boolean))];
 }
 
+// H5: refresh runs on a timer, on preview picks and inside load();
+// one throw (sky/seasonal/UI) must not kill the caller or the boot
+// sequence. Keep the last good view, warn, and surface a notice only
+// if it keeps failing — a single transient is not visitor news.
+let refreshErrors = 0;
 function refresh() {
+  try {
+    refreshBody();
+    refreshErrors = 0;
+  } catch (error) {
+    refreshErrors += 1;
+    console.warn('refresh failed; keeping the last good view', error);
+    if (refreshErrors >= 2) showRenderNotice('The world hit a snag updating itself; it will keep trying.');
+  }
+}
+
+function refreshBody() {
   const scenario = preview ? PREVIEWS[preview] : null;
   sky_state = sky.apply(scenario?.weather ?? world?.weather, scenario?.clock ?? winnipegNow());
   keepers.setHour((scenario?.clock ?? winnipegNow()).hour);
-  seasonal.set({
+  applySeasonal({
     clock: SEASON_PREVIEW[seasonParam] ? { year: winnipegNow().year, hour: 12, ...SEASON_PREVIEW[seasonParam] } : (scenario?.clock ?? winnipegNow()),
     weather: scenario?.weather ?? world?.weather,
     world,
@@ -364,12 +393,24 @@ function refresh() {
   ui.render(world, { preview, weather: sky_state.weather });
 }
 
+// H5: polls overlap (20s timer + visibilitychange + boot), a fetch
+// can hang, and a bad/stale payload must never replace the last good
+// world. In-flight guard, hard timeout, shape validation, and a
+// monotonic ticks/updatedAt regression guard, in that order.
+let loadInFlight = false;
 async function load() {
+  if (loadInFlight) return;
+  loadInFlight = true;
   try {
-    const res = await fetch(`state/world.json?t=${Date.now()}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`${res.status}`);
-    const next = await res.json();
+    const raw = await fetchJsonWithTimeout((url, opts) => fetch(url, opts), `state/world.json?t=${Date.now()}`, 10_000);
+    const checked = validateWorld(raw);
+    if (!checked.ok) throw new Error(`bad world data: ${checked.reason}`);
+    const next = checked.world;
     const prev = world;
+    if (isStateRegression(prev, next)) {
+      console.warn('ignoring stale world state', { prevTicks: prev.ticks, nextTicks: next.ticks, prevUpdatedAt: prev.updatedAt, nextUpdatedAt: next.updatedAt });
+      return;
+    }
     // a weather drift between decisions is still news: new sky, new snow, same tick count
     const fresh = !prev || next.ticks !== prev.ticks || next.updatedAt !== prev.updatedAt
       || next.weather?.fetchedAt !== prev.weather?.fetchedAt
@@ -392,23 +433,25 @@ async function load() {
         const colors = ['#c76a2b', '#8c8a82', '#d8d2c0', '#6b4a2a', '#c23a2e', '#c9a455', '#7ac7e8', '#5c4033', '#6a4a2c', '#8b4513', '#e8c8b0', '#c9a455'];
         world = { ...world, finds: kinds.map((kind, i) => ({ id: `d${i}`, at: new Date().toISOString(), name: `${kind} (demo)`, kind, color: colors[i], note: 'demo' })) };
       }
-      belongings.set(world);
+      try { belongings.set(world); } catch (error) { console.warn('belongings update failed', error); }
       // ?grove=demo shows trees felled 0, 3, 12 and 40 days ago (for looking only)
       if (params.get('grove') === 'demo') {
         const ago = (d) => new Date(Date.now() - d * 86400000).toISOString();
         const slots = { 0: { felledAt: ago(0), plantedAt: ago(0) }, 1: { felledAt: ago(3), plantedAt: ago(3) }, 2: { felledAt: ago(12), plantedAt: ago(12) }, 3: { felledAt: ago(40), plantedAt: ago(40) }, 4: { felledAt: ago(20), plantedAt: ago(20) } };
         world = { ...world, forest: { slots, felled: 5 }, wood: 42 };
       }
-      grove.set(world);
+      try { grove.set(world); } catch (error) { console.warn('grove update failed', error); }
       // ?reno=3:60 shows stage 3 at 60%, ?reno=done the finished extension (for looking only)
       const peek = params.get('reno');
       const [pStage, pProgress] = peek ? peek.split(':') : [];
-      renovation.set(peek === 'done' ? { stage: 8, progress: 100, doneAt: 'preview' } : peek ? { stage: Number(pStage), progress: Number(pProgress ?? 50) } : world.reno);
+      try { renovation.set(peek === 'done' ? { stage: 8, progress: 100, doneAt: 'preview' } : peek ? { stage: Number(pStage), progress: Number(pProgress ?? 50) } : world.reno); } catch (error) { console.warn('renovation update failed', error); }
       refresh();
       ui.say(newGuest ? newGuest.reply : world.now.say, 9);
     }
   } catch (error) {
     ui.problem(`Can't reach his world right now (${error.message}). Trying again shortly.`);
+  } finally {
+    loadInFlight = false;
   }
 }
 
@@ -559,17 +602,36 @@ function watchFrame(seconds) {
 
 // Menu diagnostic line, so a screenshot says what the machine actually
 // got: tier, GPU class, fps, pixel ratio, lights on, plain/composer.
+// H10: it lives inside the menu, so it only updates while the menu is
+// open and at most twice a second; the GPU/hardware/saved-tier facts
+// are probed once (gpuName/hardwareCap cache in quality.js) and the
+// static text is built once. Closed menu = one class check per call.
 let fpsEma = 0;
-function updateDiag(dt) {
+let diagEl = null;
+let toolsEl = null;
+let diagLastAt = 0;
+let diagStatic = null;
+function updateDiag(dt, force = false) {
   if (dt > 0) fpsEma = fpsEma ? fpsEma * 0.7 + (1 / dt) * 0.3 : 1 / dt;
-  const el = document.getElementById('diag');
-  if (!el) return;
-  const gpu = gpuName();
-  const saved = savedTier();
-  const capped = hardwareCap() && saved && saved !== 'low' && !params.get('quality');
+  toolsEl ??= document.getElementById('tools');
+  const now = performance.now();
+  if (!diagDue({ menuOpen: Boolean(toolsEl?.classList.contains('open')), now, lastAt: diagLastAt, force })) return;
+  diagEl ??= document.getElementById('diag');
+  if (!diagEl) return;
+  diagLastAt = now;
+  if (!diagStatic) {
+    const gpu = gpuName();
+    const saved = savedTier();
+    const capped = hardwareCap() && saved && saved !== 'low' && !params.get('quality');
+    diagStatic = `${tier} · ${classifyGpu(gpu)} GPU${gpu ? ` (${gpu.slice(0, 42)})` : ''}`;
+    if (capped) diagStatic += ` · saved ${saved} ignored`;
+  }
   const on = pointLights.filter((l) => l.visible).length;
-  el.textContent = `${tier} · ${classifyGpu(gpu)} GPU${gpu ? ` (${gpu.slice(0, 42)})` : ''} · ${fpsEma ? Math.round(fpsEma) : '–'} fps · ratio ${pixelRatio.toFixed(2)} · lights ${on}/${pointLights.length} · ${plainRender ? 'plain' : 'composer'}${capped ? ` · saved ${saved} ignored` : ''}`;
+  diagEl.textContent = `${diagStatic} · ${fpsEma ? Math.round(fpsEma) : '–'} fps · ratio ${pixelRatio.toFixed(2)} · lights ${on}/${pointLights.length} · ${plainRender ? 'plain' : 'composer'}`;
 }
+// Populate the line the moment the menu opens, not up to a second
+// later; ui.js toggles the menu first (its listener registered first).
+document.getElementById('menuBtn')?.addEventListener('click', () => updateDiag(0, true));
 
 // the ground under the visitor's feet: terrain, or a bridge deck
 // where the park path crosses the creek
@@ -591,9 +653,40 @@ function placeExploreCamera(dt) {
   camera.rotation.set(visitor.pitch, visitor.yaw, 0);
 }
 
+// H5: schedule the next frame FIRST and guard the whole body. One
+// exception anywhere in a frame (walker, pose, sky, bubbles — only
+// render was caught before, and rAF was scheduled last) used to
+// freeze the world silently with the watchdog already stood down.
+// Recovery: drop the composer (the most fragile part, same as the
+// render catch), keep drawing plain, and tell the visitor only if
+// frames keep failing — a one-off transient recovers invisibly.
+let frameErrors = 0;
+let frameErrorStreak = 0;
+function noteFrameError(error) {
+  frameErrors += 1;
+  frameErrorStreak += 1;
+  if (frameErrors === 1 || frameErrors % 120 === 0) {
+    console.warn('frame failed; world keeps going', error);
+  }
+  if (composer && !plainRender) plainRender = true;
+  if (frameErrorStreak >= 3) {
+    showRenderNotice('Something in the world hit a snag and recovered.');
+  }
+}
+
 function frame(now) {
+  requestAnimationFrame(frame);
+  try {
+    frameBody(now);
+    frameErrorStreak = 0;
+  } catch (error) {
+    noteFrameError(error);
+  }
+}
+
+function frameBody(now) {
   const busy = now - lastInput < 2500 || walker.walking || visitor.speed > 0.05;
-  if (now - last < (busy ? 12 : 20)) { requestAnimationFrame(frame); return; }
+  if (now - last < (busy ? 12 : 20)) return;
   frameNo += 1;
   const rawDt = (now - last) / 1000;
   // cap only against tab-switch gaps; walking substeps internally
@@ -730,7 +823,6 @@ function frame(now) {
   const bubbleY = ((1 - head.y) / 2) * innerHeight;
   ui.placeBubble(bubbleX, bubbleY, inFront && head.z < 1);
   ui.placeThought(bubbleX, bubbleY - 86, inFront && head.z < 1);
-  requestAnimationFrame(frame);
 }
 
 const apply = sky.apply;
@@ -773,7 +865,7 @@ if (params.has('photo')) {
   setTimeout(() => { window.__photoReady = true; }, 6000);
 }
 if (PREVIEWS[params.get('preview')]) { preview = params.get('preview'); refresh(); walker.teleport(mainSpot()); }
-setInterval(load, 20_000);
+setInterval(() => { if (!document.hidden) load(); }, 20_000); // M11: no 200KB poll for a hidden tab
 addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(refresh, 5 * 60_000);
 if (params.has('debug')) {

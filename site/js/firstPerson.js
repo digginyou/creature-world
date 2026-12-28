@@ -6,7 +6,8 @@
 // rotation order 'YXZ' and rotation.y = yaw. Forward is
 // (-sin yaw, -cos yaw) in xz. Pitch positive looks up.
 
-import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261226b';
+import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261227a';
+import { nearBlockers } from './collision.js?v=20261227a';
 
 export const EYE = 1.7;
 export const CAMERA_FOV = 62; // exact pre-controls FOV restored Dec 24
@@ -41,13 +42,20 @@ export function look(v, dxPx, dyPx) {
 // circle-vs-AABB push-out, iterated so corners settle; the push is
 // along the shallowest axis, which is what makes walls slide instead
 // of stick. Only boxes crossing body height count: headers, roofs
-// and floors never block a walker.
+// and floors never block a walker. Candidates come from collision.js's
+// spatial grid (audit H11), re-queried each pass around the walker's
+// current position — never a scan of the whole blocker list. The
+// query radius covers any box whose BODY_R-expanded rect can contain
+// the walker, plus room for a push to land beside a neighbour box;
+// a deeper push (teleport into a building) is caught by the next
+// pass's fresh query, so the pass cap is generous and only reached
+// while still moving.
 export function resolveCollisions(v, blockers, groundY = 0) {
   const lo = groundY + 0.25;
   const hi = groundY + EYE + 0.05;
-  for (let pass = 0; pass < 3; pass += 1) {
+  for (let pass = 0; pass < 8; pass += 1) {
     let moved = false;
-    for (const b of blockers) {
+    for (const b of nearBlockers(blockers, v.x, v.z, BODY_R + 0.85)) {
       if (b.y1 <= lo || b.y0 >= hi) continue;
       const x0 = b.x0 - BODY_R; const x1 = b.x1 + BODY_R;
       const z0 = b.z0 - BODY_R; const z1 = b.z1 + BODY_R;

@@ -14,7 +14,7 @@
 // the blockers below are the same boxes the visitor slides along
 // and the nav audit sweeps.
 
-import { shopLocal } from './shopData.js?v=20261226b';
+import { shopLocal } from './shopData.js?v=20261227a';
 
 export const VENUES = {
   cafe: {
@@ -293,8 +293,11 @@ const hoursSince = (iso, now) => (iso ? (now - new Date(iso)) / 3600e3 : Infinit
 
 export function eligibleJobs(state, { now = new Date(), allowed = [], hour = 12 } = {}) {
   const jobs = cleanJobs(state.jobs);
-  const today = now.toISOString().slice(0, 10);
-  const doneToday = jobs.history.filter((h) => String(h.at).slice(0, 10) === today).length;
+  // M1: the 2-jobs cap is per Winnipeg day, not UTC (UTC let him work
+  // 4 jobs in one Winnipeg evening across the UTC midnight line).
+  const winnipegDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winnipeg', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  const today = winnipegDay(now);
+  const doneToday = jobs.history.filter((h) => h.at && winnipegDay(new Date(h.at)) === today).length;
   if (doneToday >= JOBS_PER_DAY) return [];
   if ((state.energy ?? 80) < 25) return [];
   if ((state.needs?.hunger ?? 0) >= 85) return []; // eat first, work after

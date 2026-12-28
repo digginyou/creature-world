@@ -1,13 +1,13 @@
 // The things he makes of the place: books he has read, inventions, treasures, plants.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, canvasTexture } from './kit.js?v=20261226b';
-import { BOOK_COLORS } from './house.js?v=20261226b';
-import { pot } from './outdoors.js?v=20261226b';
-import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js?v=20261226b';
-import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, surfaceContactFromBoxes, pickSurfaceContact, pickFittingContact, creationPartBoxes, RENO_STAND, toolForReno } from './buildStages.js?v=20261226b';
-import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js?v=20261226b';
-import { buildGift } from './gifts.js?v=20261226b';
-import { GIFT_SPOTS, giftLabelSize } from './giftSpots.js?v=20261226b';
-import { giftRenderKind, giftKindLabel } from './giftKinds.js?v=20261226b';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, canvasTexture, glowTexture } from './kit.js?v=20261227a';
+import { BOOK_COLORS } from './house.js?v=20261227a';
+import { pot } from './outdoors.js?v=20261227a';
+import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js?v=20261227a';
+import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, surfaceContactFromBoxes, pickSurfaceContact, pickFittingContact, creationPartBoxes, RENO_STAND, toolForReno } from './buildStages.js?v=20261227a';
+import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js?v=20261227a';
+import { buildGift } from './gifts.js?v=20261227a';
+import { GIFT_SPOTS, giftLabelSize } from './giftSpots.js?v=20261227a';
+import { giftRenderKind, giftKindLabel } from './giftKinds.js?v=20261227a';
 
 
 // a small cream name card floating over each gift, readable at eye level
@@ -39,15 +39,66 @@ const SLOTS = {
   park: [[13.6, 0, 5.4], [20.8, 0, -4.9], [12.0, 0, -0.6], [23.4, 0, 3.4]],
 };
 
-function dispose(root) {
+// Textures that outlive any one belongings rebuild: the kit's shared
+// surfaces, the glow sprite art, and (added lazily below) the dust-puff
+// art. Disposing one of these would blank the static world, so the
+// rebuild disposal guards them by identity.
+const SHARED_TEXTURES = new Set([...Object.values(TEX), glowTexture]);
+
+// H12: material.dispose() does NOT free its maps — every rebuild used
+// to leak the per-build canvas textures (gift labels/art, collection
+// art, dial faces) on the GPU for the life of the page. Dispose the
+// maps of owned materials too: meshes flagged ownMaterial (the
+// builders' convention for per-build materials) and sprites (gift
+// labels, glows, puffs), guarding shared textures by identity and
+// de-duping so a texture shared inside the subtree frees once.
+// Memoised builder art (craft labels, coin/dial faces) on an owned
+// mesh may be disposed here; THREE re-uploads a canvas texture on
+// next use, so that costs one re-upload, never a blank surface.
+export function disposeBelongings(root, sharedTextures = SHARED_TEXTURES) {
+  const slots = ['map', 'alphaMap', 'aoMap', 'bumpMap', 'displacementMap', 'emissiveMap',
+    'envMap', 'lightMap', 'metalnessMap', 'normalMap', 'roughnessMap', 'specularMap',
+    'gradientMap', 'matcap', 'clearcoatMap', 'clearcoatNormalMap', 'clearcoatRoughnessMap',
+    'sheenColorMap', 'sheenRoughnessMap', 'specularColorMap', 'specularIntensityMap',
+    'transmissionMap', 'thicknessMap', 'iridescenceMap', 'iridescenceThicknessMap', 'anisotropyMap'];
+  const geometries = new Set();
+  const materials = new Set();
+  const textures = new Set();
+  const freeTexture = (tex) => {
+    if (!tex?.isTexture || sharedTextures.has(tex) || textures.has(tex)) return;
+    textures.add(tex);
+    tex.dispose();
+  };
   root.traverse((o) => {
     // geometries here are made per object; shared materials are left alone
-    if (o.isMesh || o.isInstancedMesh) {
+    if ((o.isMesh || o.isInstancedMesh) && o.geometry && !geometries.has(o.geometry)) {
+      geometries.add(o.geometry);
       o.geometry.dispose();
-      if (o.userData.ownMaterial) o.material.dispose();
-    } else if (o.isSprite) o.material.dispose();
+      if (o.isInstancedMesh) o.dispose?.();
+    }
+    if (!o.material || !(o.userData?.ownMaterial || o.isSprite)) return;
+    for (const material of Array.isArray(o.material) ? o.material : [o.material]) {
+      if (!material || materials.has(material)) continue;
+      materials.add(material);
+      for (const slot of slots) freeTexture(material[slot]);
+      if (material.uniforms) for (const uniform of Object.values(material.uniforms)) freeTexture(uniform?.value);
+      material.dispose();
+    }
   });
   root.clear();
+}
+
+const dispose = disposeBelongings;
+
+// H12 diff key for one belongings section: identical slice, identical
+// key, no rebuild. Returns null when the slice cannot be keyed, which
+// the caller treats as "always rebuild" rather than risk stale props.
+export function belongingsSectionKey(value) {
+  try {
+    return JSON.stringify(value) ?? 'undefined';
+  } catch {
+    return null;
+  }
 }
 
 export function makeBelongings(scene) {
@@ -66,12 +117,23 @@ export function makeBelongings(scene) {
   let hubs = [];
   let work = null; // { contact, tool, fitting, fittingY, puff, baseY }
   buildCabinet(scene);
+  // H12: sections rebuild only when their slice of the world changes
+  // (see set()), so click targets and spinners are kept per section —
+  // a skipped section keeps its entries instead of losing them to a
+  // blanket reset, and a rebuilt section replaces only its own.
   let spinners = [];
+  const spinnersBySection = {};
   let giftLabels = [];
   let clickable = [];
+  const clickableBySection = {};
+  const sectionKeys = {};
+  let currentSection = null;
   const tag = (object, info) => {
     object.userData.info = info;
-    clickable.push(object);
+    (clickableBySection[currentSection] ??= []).push(object);
+  };
+  const addSpinners = (list) => {
+    (spinnersBySection[currentSection] ??= []).push(...list);
   };
 
   // his own shelf by the library, one book per thing learned
@@ -97,7 +159,6 @@ export function makeBelongings(scene) {
 
   function setInventions(list) {
     dispose(inventions);
-    spinners = [];
     const info = (item) => ({ kind: item.progress >= 100 ? 'Creation' : `Creation, ${item.progress}% built`, title: item.name, body: item.description, extra: item.inspiredBy?.length ? `Made from: ${item.inspiredBy.join(', ')}` : undefined });
     // full-size pieces stand where he built them
     const used = { workshop: [], garden: [], park: [] };
@@ -105,7 +166,7 @@ export function makeBelongings(scene) {
     for (const [zone, items] of Object.entries(used)) {
       items.slice(-SLOTS[zone].length).forEach((item, n) => {
         const built = buildInvention(inventions, item, { pos: SLOTS[zone][n] });
-        spinners.push(...built.spinners);
+        addSpinners(built.spinners);
         tag(built.root, info(item));
       });
     }
@@ -115,7 +176,7 @@ export function makeBelongings(scene) {
       const tier = i < 6 ? 1 : 2;
       const col = i % 6;
       const built = buildInvention(inventions, item, { scale: 0.64, pos: [CABINET.x - 1.75 + col * 0.7, SHELF_Y[tier], CABINET.z + 0.02] });
-      spinners.push(...built.spinners);
+      addSpinners(built.spinners);
       tag(built.root, info(item));
     });
     if (shelved.length <= 6) shelfDecor(inventions);
@@ -370,7 +431,7 @@ export function makeBelongings(scene) {
       if (chosen.source === 'creation') {
         const invention = chosen.item;
         const builtInv = buildInvention(rock, invention, { bench: true, scale: 0.55 });
-        spinners.push(...builtInv.spinners);
+        addSpinners(builtInv.spinners);
         fitting = builtInv.fitting;
         const pieceHits = surfaceHits(builtInv.root, holder, fitting);
         const fitPick = fitting ? pickFittingContact(surfaceHits(fitting, holder), pieceHits) : null;
@@ -441,6 +502,7 @@ export function makeBelongings(scene) {
       c.fillStyle = grad;
       c.fillRect(0, 0, w, h);
     });
+    SHARED_TEXTURES.add(puffTex); // reused by every puff; never freed on rebuild
     return puffTex;
   }
 
@@ -503,25 +565,56 @@ export function makeBelongings(scene) {
       giftLabels.push(label);
       const kind = giftRenderKind(gift);
       if (kind === 'teddy' || kind === 'critter') swayers.push(g);
-      g.traverse((o) => { if (o.name === 'giftSpinner') spinners.push(o); });
+      g.traverse((o) => { if (o.name === 'giftSpinner') addSpinners([o]); });
       tag(g, { kind: 'Gift', title: gift.name, body: `A real ${giftKindLabel(gift)} · left by ${gift.from} · ${spot.place}${gift.uses ? ` · used ${gift.uses}x` : ''}`, extra: gift.note });
     });
   }
 
+  // H12: rebuild a section only when its slice of the world changed.
+  // A fresh poll (weather drift, a new thought) used to rebuild every
+  // shelf, leaking textures and hitching; now unchanged sections keep
+  // their meshes, click targets and spinners untouched. The key is
+  // recorded only on success, so a failed section retries next poll.
+  function runSection(name, slice, build, onError) {
+    const key = belongingsSectionKey(slice);
+    if (key !== null && sectionKeys[name] === key) return;
+    clickableBySection[name] = [];
+    spinnersBySection[name] = [];
+    currentSection = name;
+    try {
+      build();
+      if (key !== null) sectionKeys[name] = key;
+    } catch (error) {
+      onError?.(error);
+    } finally {
+      currentSection = null;
+    }
+  }
+
   function set(world) {
-    clickable = [];
     // work first, each guarded: a cosmetic build failure must never
     // starve the bench of its workpiece (bench round 5)
-    try { setBenchWork(world); } catch (error) { workError = String(error?.message ?? error).slice(0, 60); }
-    try { setRenoWork(world); } catch { /* reno timber is rebuilt next set */ }
-    const guard = (fn) => { try { fn(); } catch { /* one shelf failing must not blank the rest */ } };
-    guard(() => setStructures(world.structures ?? [], world.projects ?? []));
-    guard(() => setBooks(world.books ?? []));
-    guard(() => setInventions(world.inventions ?? []));
-    guard(() => setFinds(world.finds ?? []));
-    guard(() => setPlants(world.plants ?? []));
-    guard(() => setGifts(world.gifts ?? []));
-    guard(() => setShopping(world));
+    runSection('bench',
+      [world.now?.activity, world.inventions ?? [], world.projects ?? []],
+      () => setBenchWork(world),
+      (error) => { workError = String(error?.message ?? error).slice(0, 60); });
+    runSection('reno',
+      [world.reno ?? null, world.now?.activity],
+      () => setRenoWork(world)); // reno timber is rebuilt next set on failure
+    const guard = (name, slice, build) => runSection(name, slice, build);
+    // one shelf failing must not blank the rest (runSection catches)
+    guard('structures', [world.structures ?? [], world.projects ?? []],
+      () => setStructures(world.structures ?? [], world.projects ?? []));
+    guard('books', world.books ?? [], () => setBooks(world.books ?? []));
+    guard('inventions', world.inventions ?? [], () => setInventions(world.inventions ?? []));
+    guard('finds', world.finds ?? [], () => setFinds(world.finds ?? []));
+    guard('plants', world.plants ?? [], () => setPlants(world.plants ?? []));
+    guard('gifts', world.gifts ?? [], () => setGifts(world.gifts ?? []));
+    guard('shopping',
+      [world.sketchbook, world.bookmark, world.sketches, world.supplies ?? null, world.plants ?? []],
+      () => setShopping(world));
+    clickable = Object.values(clickableBySection).flat();
+    spinners = Object.values(spinnersBySection).flat();
   }
 
   const labelWorld = new THREE.Vector3();

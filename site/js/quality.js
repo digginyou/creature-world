@@ -4,17 +4,32 @@
 const KEY = 'creature-world-quality';
 export const TIERS = ['max', 'optimal', 'low'];
 
+// H10: probing the GPU creates a throwaway WebGL context. The answer
+// cannot change during a visit, so probe once and cache it — the menu
+// diagnostic used to re-probe (twice, via hardwareCap) every 30 frames
+// with the menu closed, janking exactly the weak machines Low exists for.
+let cachedGpuName; // undefined = not probed yet
+let cachedHardwareCap; // undefined = not computed yet (no-env call only)
+
 export function gpuName() {
+  if (cachedGpuName !== undefined) return cachedGpuName;
   try {
     const gl = document.createElement('canvas').getContext('webgl');
     const info = gl.getExtension('WEBGL_debug_renderer_info');
     const name = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '';
     const lose = gl.getExtension('WEBGL_lose_context');
     if (lose) lose.loseContext();
-    return String(name || '');
+    cachedGpuName = String(name || '');
   } catch {
-    return '';
+    cachedGpuName = '';
   }
+  return cachedGpuName;
+}
+
+// Test seam only: lets a test stub `document` and count context probes.
+export function resetGpuCacheForTests() {
+  cachedGpuName = undefined;
+  cachedHardwareCap = undefined;
 }
 
 export function classifyGpu(name) {
@@ -58,17 +73,26 @@ export function guessTier(env) { return hardwareTier(env); }
 // explicit ?quality= in the URL still wins for that visit only; picking
 // above the cap in the menu is likewise session-only (not remembered).
 export function hardwareCap(env = {}) {
+  // The no-env answer is a property of the machine, not the moment:
+  // cache it so per-frame/diagnostic callers never re-probe. Calls
+  // with explicit env overrides (tests) always compute fresh.
+  const hasEnv = env && (env.gpu !== undefined || env.coarse !== undefined || env.small !== undefined);
+  if (!hasEnv && cachedHardwareCap !== undefined) return cachedHardwareCap;
   const kind = classifyGpu(env.gpu ?? gpuName());
-  if (kind === 'software' || kind === 'modest') return 'low';
-  // Dec 24 phone report: HUD up, canvas pure black in Follow. A real
-  // phone GPU/memory budget chokes on ~6.2M tris + 37 point lights +
-  // HalfFloat composer where the checker renders fine. Coarse-pointer
-  // devices cap at Low too (plain renderer, 8 lights, ratio <=0.75,
-  // far 340); Optimal/Max remain a session-only manual pick.
-  const coarse = env.coarse ?? mq('(pointer: coarse)');
-  const small = env.small ?? mq('(max-width: 820px)');
-  if (coarse || small) return 'low';
-  return null;
+  let cap = null;
+  if (kind === 'software' || kind === 'modest') cap = 'low';
+  else {
+    // Dec 24 phone report: HUD up, canvas pure black in Follow. A real
+    // phone GPU/memory budget chokes on ~6.2M tris + 37 point lights +
+    // HalfFloat composer where the checker renders fine. Coarse-pointer
+    // devices cap at Low too (plain renderer, 8 lights, ratio <=0.75,
+    // far 340); Optimal/Max remain a session-only manual pick.
+    const coarse = env.coarse ?? mq('(pointer: coarse)');
+    const small = env.small ?? mq('(max-width: 820px)');
+    if (coarse || small) cap = 'low';
+  }
+  if (!hasEnv) cachedHardwareCap = cap;
+  return cap;
 }
 
 export function savedTier() {
@@ -142,4 +166,92 @@ export function selectLights(lights, cam, budget) {
     .sort((a, b) => b.score - a.score)
     .slice(0, budget)
     .map((s) => s.i);
+}
+
+// H10: the diagnostic line only matters while the menu is open, and
+// even then twice a second is plenty for a screenshot. Pure, so the
+// throttle rule is testable without a DOM.
+export function diagDue({ menuOpen, now, lastAt = 0, force = false, intervalMs = 500 } = {}) {
+  if (!menuOpen) return false;
+  return Boolean(force) || now - lastAt >= intervalMs;
+}
+
+// ---- H5 load guards -------------------------------------------------
+// Pure frame/load resilience helpers live here because this is the one
+// browser-free module main already imports, so they stay unit-testable
+// in Node (main.js itself touches the DOM at import time).
+
+const isPlainObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+// Shape-check a fetched world.json before it replaces the last good
+// state. Core fields main dereferences unguarded (now.location/activity,
+// ticks, updatedAt, books, structures) reject the whole payload, so a
+// truncated/poisoned save keeps the last good world on screen instead
+// of crashing every frame. Optional collections with the wrong type
+// are normalised to empty rather than rejecting an otherwise good save.
+export function validateWorld(next) {
+  if (!isPlainObject(next)) return { ok: false, reason: 'world is not an object' };
+  if (!isPlainObject(next.now)) return { ok: false, reason: 'world.now is missing' };
+  if (typeof next.now.location !== 'string' || !next.now.location) return { ok: false, reason: 'world.now.location is missing' };
+  if (typeof next.now.activity !== 'string' || !next.now.activity) return { ok: false, reason: 'world.now.activity is missing' };
+  if (!Number.isFinite(next.ticks) || next.ticks < 0) return { ok: false, reason: 'world.ticks is not a count' };
+  if (typeof next.updatedAt !== 'string' || !Number.isFinite(Date.parse(next.updatedAt))) return { ok: false, reason: 'world.updatedAt is not a date' };
+  if (!Array.isArray(next.books)) return { ok: false, reason: 'world.books is not a list' };
+  if (!Array.isArray(next.structures)) return { ok: false, reason: 'world.structures is not a list' };
+  if (next.weather !== undefined && next.weather !== null && !isPlainObject(next.weather)) return { ok: false, reason: 'world.weather is not an object' };
+  const list = (v) => (Array.isArray(v) ? v : []);
+  const world = {
+    ...next,
+    now: {
+      ...next.now,
+      thought: typeof next.now.thought === 'string' ? next.now.thought : '',
+      say: typeof next.now.say === 'string' ? next.now.say : '',
+    },
+    guestbook: list(next.guestbook),
+    gifts: list(next.gifts),
+    inventions: list(next.inventions),
+    finds: list(next.finds),
+    plants: list(next.plants),
+    projects: list(next.projects),
+    quips: list(next.quips),
+    journal: list(next.journal),
+  };
+  if (next.needs !== undefined && !isPlainObject(next.needs)) delete world.needs;
+  return { ok: true, world };
+}
+
+// A poll that resolves late must never overwrite newer state with
+// older: ticks and updatedAt only move forward in a live world.
+// Equal values are fine (weather can drift inside one decision).
+export function isStateRegression(prev, next) {
+  if (!prev || !next) return false;
+  const prevAt = Date.parse(prev.updatedAt);
+  const nextAt = Date.parse(next.updatedAt);
+  if (Number.isFinite(prevAt) && Number.isFinite(nextAt) && nextAt < prevAt) return true;
+  if (Number.isFinite(prev.ticks) && Number.isFinite(next.ticks) && next.ticks < prev.ticks) return true;
+  return false;
+}
+
+// Fetch JSON with a hard timeout: abort the request and reject even
+// if the underlying fetch ignores the signal, so a hung world.json
+// can never wedge the poll loop (or hold the in-flight guard) forever.
+export async function fetchJsonWithTimeout(fetchFn, url, timeoutMs = 10_000) {
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  let timer = null;
+  const timedOut = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      try { controller?.abort(); } catch { /* already settled */ }
+      reject(new Error(`timed out after ${timeoutMs}ms`));
+    }, timeoutMs);
+  });
+  try {
+    const res = await Promise.race([
+      fetchFn(url, { cache: 'no-store', signal: controller?.signal }),
+      timedOut,
+    ]);
+    if (!res.ok) throw new Error(`${res.status}`);
+    return await Promise.race([res.json(), timedOut]);
+  } finally {
+    clearTimeout(timer);
+  }
 }

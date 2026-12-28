@@ -1,3 +1,5 @@
+import { isBlockedText, cleanUntrusted, safeVisitorName } from './safety.mjs';
+import { giftKindLabel } from '../site/js/giftKinds.js';
 // Humour that develops over time (Dec 25): style unlocks with age,
 // experience, keeper familiarity and gift fondness; callbacks to past
 // events and running jokes, both with cooldowns so they stay funny.
@@ -39,7 +41,11 @@ export function callbackMoment(state, { rand = Math.random } = {}) {
   const old = (state.journal ?? []).slice(0, -40);
   const gift = state.favouriteGift;
   const options = [];
-  if (gift) options.push(`Callback: ${gift.name} from ${gift.from} is still running this house. I merely live here.`);
+  if (gift) {
+    const giftName = typeof gift.name === 'string' && gift.name.trim() && !isBlockedText(gift.name)
+      ? cleanUntrusted(gift.name, 60) : `a ${giftKindLabel(gift)}`;
+    options.push(`Callback: ${giftName} from ${safeVisitorName(gift.from)} is still running this house. I merely live here.`);
+  }
   if (old.length) {
     const entry = old[Math.floor(rand() * old.length)];
     if (entry?.location) options.push(`I still think about that day in the ${entry.location}. Past me had no idea. Present me barely does.`);

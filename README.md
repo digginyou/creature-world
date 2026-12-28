@@ -41,10 +41,24 @@ Drag to look around, pinch or scroll to zoom. Tap him for a remark, or tap his b
 ## Working on it
 
 ```
-npm test        # brain and rules
-npm run serve   # view at http://localhost:8080
-npm run tick    # live one half hour (needs GEMINI_API_KEY in the environment)
+npm test             # brain and rules
+npm install          # once: three.js for the headless checks below
+                     # (pinned in package.json to the version the
+                     # site loads from its CDN importmap)
+npm run harness      # build the whole 3D world headlessly, every
+                     # builder main.js runs, in main.js order
+npm run audit:low    # Low-tier mesh/triangle counts + merge pass
+npm run audit        # full-detail counts
+npm run serve        # view at http://localhost:8080
+npm run tick         # live one half hour (needs GEMINI_API_KEY in the environment)
 ```
+
+`harness.mjs` and `audit.mjs` read the site's current `?v=` cache
+version from `site/js/main.js` at runtime and import `kit.js` and the
+builders with that same suffix, so they always share the one kit
+instance the builders use (a different suffix is a different module
+with its own Low flag). Bumping the site cache version needs no edit
+to either file; do not hardcode a version in them.
 
 Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, free for non-commercial use). Library text from [Wikipedia](https://en.wikipedia.org/) (CC BY-SA). 3D by [three.js](https://threejs.org/).
 
