@@ -35,6 +35,15 @@ jobs:
       - name: Check the brain
         if: github.event_name == 'push'
         run: npm test
+      - name: Install pinned three for verification
+        if: github.event_name == 'push'
+        run: npm install --ignore-scripts
+      - name: Builder harness
+        if: github.event_name == 'push'
+        run: npm run harness
+      - name: Low audit
+        if: github.event_name == 'push'
+        run: npm run audit:low
       - name: Live
         if: github.event_name != 'push'
         env:
