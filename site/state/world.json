@@ -1,58 +1,58 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-28T18:20:39.617Z",
- "lastDecisionAt": "2026-12-28T18:20:39.617Z",
- "ticks": 596,
+ "updatedAt": "2026-12-28T19:10:20.039Z",
+ "lastDecisionAt": "2026-12-28T19:10:20.039Z",
+ "ticks": 597,
  "name": "Noodle",
- "energy": 70,
+ "energy": 67,
  "needs": {
-  "hunger": 64,
-  "happiness": 77,
-  "curiosity": 50
+  "hunger": 70,
+  "happiness": 75,
+  "curiosity": 46
  },
  "personality": {
   "traits": {
    "bravery": 39.51,
-   "tidiness": 70.38,
-   "pride": 64.25,
+   "tidiness": 70.44,
+   "pride": 64.3,
    "sentimentality": 74.51,
    "mischief": 46,
-   "sociability": 62.46
+   "sociability": 62.43
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -66.5,
+    "strength": -67.1,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.6,
+    "strength": 42.5,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.6,
+    "strength": 39.5,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 32.4,
+    "strength": 32.3,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.7,
+    "strength": 26.6,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -24.1,
+    "strength": -24,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6.8,
+    "strength": 6.7,
     "kind": "thing"
    }
   ],
@@ -89,26 +89,18 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -9°C), wind 12 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-28T19:00:18.946Z",
+  "fetchedAt": "2026-12-28T19:10:21.190Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying fabric at Timber & Tack",
-  "thought": "My long arms have many joints, none of which were consulted before I decided to carry a bolt of cloth across town in a bitter wind. Walter says my posture is terrifying.",
-  "say": "I require precisely one bolt of cloth, Walter, handled with utmost respect.",
-  "mood": "determined",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  },
-  "keeper": {
-   "id": "walter",
-   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
-  }
+  "location": "home",
+  "activity": "working on roof extension",
+  "thought": "Do cedar shingles have opinions about the wind, or do they simply pretend they are still part of a very flat tree? I am nailing them down with intense suspicion.",
+  "say": "These shingles are far too dry to be trusted in a snowstorm.",
+  "mood": "earnest",
+  "source": "gemini"
  },
- "nextCuriosity": "whether wool knows it is warm",
+ "nextCuriosity": "Do shingles dream of rain?",
  "books": [
   {
    "id": "book-2",
@@ -2167,14 +2159,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-16T01:55:12.245Z",
-   "clock": "2026-12-15 20:55",
-   "location": "workbench",
-   "text": "I shall construct a pneumatic automated seed-dispensing catapult system inside the birdhouse. The birds will simply learn to dodge.",
-   "source": "gemini",
-   "weather": "cloudy, -7°C (feels -14°C), wind 22 km/h"
-  },
   {
    "at": "2026-12-16T02:40:12.782Z",
    "clock": "2026-12-15 21:40",
@@ -5392,6 +5376,14 @@
    "text": "My long arms have many joints, none of which were consulted before I decided to carry a bolt of cloth across town in a bitter wind. Walter says my posture is terrifying.",
    "source": "gemini",
    "weather": "cloudy, -3°C (feels -7°C), wind 8 km/h"
+  },
+  {
+   "at": "2026-12-28T19:10:20.039Z",
+   "clock": "2026-12-28 14:10",
+   "location": "home",
+   "text": "Do cedar shingles have opinions about the wind, or do they simply pretend they are still part of a very flat tree? I am nailing them down with intense suspicion.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -9°C), wind 12 km/h"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My long fingers love shaping wood, and I treasure every letter from visitors, though I remain quite suspicious of drifting renovation dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my hands to the workbench.",
@@ -5399,12 +5391,12 @@
  "reflectedAt": "2026-12-28T05:31:56.664Z",
  "reno": {
   "stage": 4,
-  "progress": 18,
+  "progress": 21,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted the roof extension boards securely against the frost."
+  "note": "Nailed down the second row of cedar shingles on the extension roof."
  },
- "wood": 20.5,
+ "wood": 19,
  "forest": {
   "slots": {
    "0": {
@@ -5538,7 +5530,7 @@
    "name": "Porch Repair",
    "why": "Repairing the loose porch boards prevents catastrophic front-step diplomacy.",
    "builds": "porch-repair",
-   "progress": 27,
+   "progress": 32,
    "startedAt": "2026-12-27T17:55:31.021Z",
    "needs": {
     "plank": 2,
@@ -5550,7 +5542,7 @@
     "plank": 2,
     "paint": 1
    },
-   "note": "Secured another loose board on the porch frame."
+   "note": "Fitted more roof boards onto the porch extension."
   }
  ],
  "structures": [
@@ -5718,24 +5710,6 @@
  "album": {
   "photos": [
    {
-    "id": 1,
-    "caption": "Winterpeg in the daytime, from the lookout. My whole world, behaving itself.",
-    "takenAt": "2026-12-28T05:31:56.664Z",
-    "clock": "2026-12-28 00:31",
-    "location": "town",
-    "activity": "photographing Winterpeg",
-    "file": "1.jpg"
-   },
-   {
-    "id": 2,
-    "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
-    "takenAt": "2026-12-28T05:31:56.664Z",
-    "clock": "2026-12-28 00:31",
-    "location": "library",
-    "activity": "photographing the library Christmas tree",
-    "file": "2.jpg"
-   },
-   {
     "id": 3,
     "caption": "Winterpeg in the daytime. My whole world, behaving itself.",
     "takenAt": "2026-12-28T06:20:33.838Z",
@@ -5758,9 +5732,25 @@
      "preview": "winter",
      "season": "christmas"
     }
+   },
+   {
+    "id": 5,
+    "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
+    "takenAt": "2026-12-28T19:10:20.039Z",
+    "clock": "2026-12-28 14:10",
+    "location": "park",
+    "activity": "photographing home, park and Winterpeg",
+    "file": "5.jpg",
+    "shot": {
+     "key": "wide-daytime-v4",
+     "view": "homeParkWide",
+     "exposure": 0.55,
+     "fog": 0.2,
+     "preview": "winter"
+    }
    }
   ],
-  "nextId": 5,
+  "nextId": 6,
   "lastDay": null,
   "todayCount": 0
  },
@@ -6158,7 +6148,7 @@
   "paint": 0,
   "string": 0,
   "plank": 0,
-  "fabric": 0,
+  "fabric": 1,
   "labels": 0,
   "nails": 0
  },
@@ -6513,12 +6503,7 @@
    "clock": "2026-12-28 13:20"
   }
  ],
- "parcel": {
-  "items": [
-   "fabric"
-  ],
-  "at": "2026-12-28T18:20:39.617Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6607,7 +6592,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-28T18:20:39.617Z"
+  "at": "2026-12-28T19:10:20.039Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6665,9 +6650,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My feet are currently competing for the record of coldest toes in town.",
-  "I'm perfectly symmetrical on the inside, I assure you.",
-  "Precision is just a fancy word for not hitting my own thumb.",
   "The frost on the window is clearly trying to write me a letter.",
   "My hands are long, my work is hard, but my coins are ready.",
   "I measure twice and sigh thrice.",
@@ -6678,6 +6660,9 @@
   "Do not look at my bowl.",
   "My elbows have opinions about winter weather.",
   "Porcelain does not tan; it merely acquires character.",
-  "Stitched ears hear the very concept of snow."
+  "Stitched ears hear the very concept of snow.",
+  "My fingers are not icicles, they are just very confused twigs.",
+  "Show me a roof that asks questions and I will show you a bucket.",
+  "Arithmetic is merely a rumor started by people indoors."
  ]
 }
