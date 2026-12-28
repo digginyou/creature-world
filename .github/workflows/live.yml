@@ -43,7 +43,6 @@ jobs:
           # his social page: Bluesky app password (never his real one); empty = drafts only
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
-          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
           SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}   # set to 1 to stop all posting
           # a late or doubled wake up must never make him live twice in a row
           MIN_GAP_MINUTES: '4'

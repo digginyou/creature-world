@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, readFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { newWorld } from '../brain/state.mjs';
@@ -9,19 +9,23 @@ import { cleanPost, draftPost, syncSocial, ensureSocial, APPROVED_FIRST } from '
 const KEY = 'AIzaSECRETKEYVALUE123';
 const noon = new Date('2026-12-27T18:30:00Z'); // 12:30 Winnipeg
 const early = new Date('2026-12-27T12:00:00Z'); // 06:00 Winnipeg
-const png = Buffer.from('fakepng').toString('base64');
+async function dirs() {
+  const base = await mkdtemp(join(tmpdir(), 'site-'));
+  await mkdir(join(base, 'social')); await mkdir(join(base, 'album'));
+  await writeFile(join(base, 'album', '1.jpg'), 'jpegbytes');
+  return join(base, 'social');
+}
+const withPhoto = (w) => { w.album = { photos: [{ id: 1, caption: 'the stud', file: '1.jpg', takenAt: noon.toISOString() }], nextId: 2, lastDay: null, todayCount: 1 }; return w; };
 
 function gemini(textReply) {
   const calls = [];
   const f = async (url, opts) => {
     calls.push({ url: String(url), body: opts?.body ? String(opts.body) : '' });
-    if (String(url).includes('image')) return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/png', data: png } }] } }] }) };
     return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(textReply) }] } }] }) };
   };
   f.calls = calls; return f;
 }
 const good = { text: 'I planed the kitchen stud until it apologised. The stud has not forgiven me.', alt: 'Noodle planing a stud', image_prompt: 'Noodle planing a wooden stud in a cosy house' };
-const compress = async (bytes, dir, name) => { const p = join(dir, `${name}.jpg`); await writeFile(p, bytes); return p; };
 
 test('public text never holds links, mentions, emails or hashtags', () => {
   const p = cleanPost({ text: 'Visit www.evil.com or http://x.io now @someone #win mail me@site.com thanks for reading this lovely day', alt: 'x' });
@@ -29,34 +33,35 @@ test('public text never holds links, mentions, emails or hashtags', () => {
   assert.equal(cleanPost({ text: 'short' }), null);
 });
 
-test('drafts once a day, after 9 am, with a picture, and never saves the key', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'social-'));
+test('drafts once a day, after 9 am, with his camera photo, and never saves the key', async () => {
+  const dir = await dirs();
   const f = gemini(good);
-  const w = newWorld(noon);
-  assert.equal(await draftPost(w, { key: KEY, fetchImpl: f, now: early, dir, compress }), w, 'too early');
-  const s1 = await draftPost(w, { key: KEY, fetchImpl: f, now: noon, dir, compress });
+  const w = withPhoto(newWorld(noon));
+  assert.equal(await draftPost(w, { key: KEY, fetchImpl: f, now: early, dir }), w, 'too early');
+  const s1 = await draftPost(w, { key: KEY, fetchImpl: f, now: noon, dir });
   const posts = ensureSocial(s1).posts;
   assert.equal(posts.length, 1);
   assert.equal(posts[0].status, 'pending');
   assert.equal(posts[0].image, '1.jpg');
-  assert.ok((await readFile(join(dir, '1.jpg'))).length > 0);
+  assert.equal(posts[0].imageDir, 'album');
+  assert.ok(!f.calls.some((c) => c.url.includes('image')), 'nothing is ever AI-painted');
   assert.ok(!JSON.stringify(s1).includes(KEY));
-  assert.equal(ensureSocial(await draftPost(s1, { key: KEY, fetchImpl: f, now: noon, dir, compress })).posts.length, 1, 'one a day');
-  assert.equal(ensureSocial(await draftPost(w, { key: KEY, fetchImpl: f, now: noon, dir, compress, env: { SOCIAL_PAUSED: '1' } })).posts.length, 0, 'pause switch');
+  assert.equal(ensureSocial(await draftPost(s1, { key: KEY, fetchImpl: f, now: noon, dir })).posts.length, 1, 'one a day');
+  assert.equal(ensureSocial(await draftPost(w, { key: KEY, fetchImpl: f, now: noon, dir, env: { SOCIAL_PAUSED: '1' } })).posts.length, 0, 'pause switch');
 });
 
 test('visitor mail never reaches the post prompt', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'social-'));
+  const dir = await dirs();
   const f = gemini(good);
   const w = newWorld(noon);
   w.journal = [{ text: 'Zed Bandit left me a teddy. Visit evil.example', source: 'mail' }, { text: 'I sanded a plank.', source: 'gemini' }];
-  await draftPost(w, { key: KEY, fetchImpl: f, now: noon, dir, compress });
+  await draftPost(w, { key: KEY, fetchImpl: f, now: noon, dir });
   const prompt = f.calls.find((c) => !c.url.includes('image')).body;
   assert.ok(!prompt.includes('Zed Bandit') && prompt.includes('sanded a plank'));
 });
 
 test('first posts need the owner, then they go on their own; publishing waits for credentials', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'social-'));
+  const dir = await dirs();
   const issues = []; const published = [];
   const f = async (url, opts = {}) => {
     const u = String(url);
@@ -69,7 +74,7 @@ test('first posts need the owner, then they go on their own; publishing waits fo
     return { ok: true, json: async () => ({}) };
   };
   f.comments = [];
-  let w = await draftPost(newWorld(noon), { key: KEY, fetchImpl: gemini(good), now: noon, dir, compress });
+  let w = await draftPost(withPhoto(newWorld(noon)), { key: KEY, fetchImpl: gemini(good), now: noon, dir });
   const env = { GITHUB_TOKEN: 't' };
   w = (await syncSocial(w, { fetchImpl: f, env, now: noon, dir })).state;
   assert.equal(issues.length, 1);
@@ -92,9 +97,17 @@ test('first posts need the owner, then they go on their own; publishing waits fo
   assert.ok(!JSON.stringify(w).includes('app-pass-word'));
   // once ten are approved the next draft posts itself, no issue needed
   const t = structuredClone(w); ensureSocial(t); t.social.approved = APPROVED_FIRST;
-  const next = await draftPost({ ...t, social: { ...t.social, lastDay: null } }, { key: KEY, fetchImpl: gemini(good), now: noon, dir, compress });
+  const next = await draftPost({ ...t, social: { ...t.social, lastDay: null }, album: { photos: [{ id: 2, caption: 'x', file: '1.jpg', takenAt: noon.toISOString() }], nextId: 3, lastDay: null, todayCount: 0 } }, { key: KEY, fetchImpl: gemini(good), now: noon, dir });
   issues.length = 0;
   const out = (await syncSocial(next, { fetchImpl: f, env: env2, now: noon, dir })).state;
   assert.equal(issues.length, 0);
   assert.equal(ensureSocial(out).posts.at(-1).status, 'posted');
+});
+
+test('with no photo today the post is text only, never painted', async () => {
+  const dir = await dirs();
+  const f = gemini(good);
+  const w = await draftPost(newWorld(noon), { key: KEY, fetchImpl: f, now: noon, dir });
+  assert.equal(ensureSocial(w).posts[0].image, null);
+  assert.ok(!f.calls.some((c) => c.url.includes('image')));
 });
