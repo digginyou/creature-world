@@ -354,6 +354,13 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
         ...[...world.finds].reverse().map((f) => entry(f.name, f.note, `treasure · ${when(f.at)}`)),
         ...[...world.plants].reverse().map((p) => entry(p.name, `${Math.round(p.growth)}% grown`, p.place === 'pot' ? 'windowsill' : 'garden bed')),
       ],
+      album: () => [...(world.album?.photos ?? [])].filter((p) => p.file && /^\d+\.jpg$/.test(p.file)).reverse().map((p) => {
+        const li = entry(p.caption, '', `${p.clock ?? ''} · ${p.location ?? ''}`);
+        const img = document.createElement('img');
+        img.src = `album/${p.file}`; img.alt = p.caption; img.loading = 'lazy'; img.style.cssText = 'width:100%;border-radius:8px;margin-top:6px';
+        li.append(img);
+        return li;
+      }),
       guests: () => [
         ...[...(world.letters?.sent ?? [])].reverse().map((l) => entry(`His letter: ${l.subject}`, l.body, `to ${l.to === 'noticeboard' ? 'the town noticeboard' : l.to} · sent ${when(l.sentAt)}`)),
         ...(world.letters?.pending ?? []).map((l) => entry(`Waiting for his maker's OK: ${l.subject}`, l.body, `a letter to ${l.to}, not sent yet`)),
@@ -431,7 +438,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
         ].filter(Boolean);
       },
     }[tab]();
-    const empty = { him: 'He is still working out who he is. Ask again after his first night.', journal: 'Nothing written yet. His first half hour is coming.', books: 'No books finished yet.', made: 'The workbench has not produced anything yet.', found: 'No treasures or plants yet.', guests: 'No visitors yet. Be the first — the gift button is in the menu, and he replies to everyone.', shops: 'The shops stand scattered across Winterpeg. He has not been yet.' }[tab];
+    const empty = { him: 'He is still working out who he is. Ask again after his first night.', journal: 'Nothing written yet. His first half hour is coming.', books: 'No books finished yet.', made: 'The workbench has not produced anything yet.', found: 'No treasures or plants yet.', album: 'His camera has not taken a photo yet. He will, when something is worth remembering.', guests: 'No visitors yet. Be the first — the gift button is in the menu, and he replies to everyone.', shops: 'The shops stand scattered across Winterpeg. He has not been yet.' }[tab];
     $('entries').replaceChildren(...(rows.length ? rows : [el('li', 'empty', empty)]));
   }
 

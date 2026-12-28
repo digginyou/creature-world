@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { newWorld } from '../brain/state.mjs';
+import { applyCamera, cameraLines, photosLeft, ensureAlbum, PHOTOS_PER_DAY } from '../brain/camera.mjs';
+
+const now = new Date('2026-12-27T18:30:00Z');
+const awake = () => { const w = newWorld(now); w.now = { ...w.now, activity: 'reading by the window', location: 'home' }; return w; };
+
+test('a photo wish is recorded with its caption, place and moment; the file comes later', () => {
+  const w = applyCamera({ state: awake(), decision: { photo: { caption: 'The kitchen stud, freshly apologised to <b>x</b> http://evil.example' } }, now });
+  const p = ensureAlbum(w).photos[0];
+  assert.equal(p.file, null);
+  assert.equal(p.location, 'home');
+  assert.ok(!/[<>]|http/.test(p.caption), p.caption);
+});
+
+test('no photos while asleep, with a junk caption, or past the daily and waiting limits', () => {
+  const asleep = awake(); asleep.now.activity = 'sleeping';
+  assert.equal(applyCamera({ state: asleep, decision: { photo: { caption: 'zzzz zzzz' } }, now }), asleep);
+  const w = awake();
+  assert.equal(applyCamera({ state: w, decision: { photo: { caption: 'ab' } }, now }), w);
+  let s = w;
+  for (let i = 0; i < 6; i++) s = applyCamera({ state: s, decision: { photo: { caption: `picture number ${i}` } }, now });
+  assert.ok(ensureAlbum(s).photos.length <= Math.min(3, PHOTOS_PER_DAY), 'capped');
+  s.album.photos.forEach((p) => { p.file = `${p.id}.jpg`; });
+  assert.equal(photosLeft(s, now), 0, 'daily cap reached even when the shots are done');
+});
+
+test('his prompt tells him about the camera and his latest shots', () => {
+  const w = applyCamera({ state: awake(), decision: { photo: { caption: 'my first photograph' } }, now });
+  w.album.photos[0].file = '1.jpg';
+  const line = cameraLines(w, now);
+  assert.match(line, /camera/i);
+  assert.match(line, /my first photograph/);
+});

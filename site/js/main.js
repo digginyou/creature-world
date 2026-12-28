@@ -767,6 +767,11 @@ if (walker.target) {
     camera.lookAt(follow.look.x, follow.look.y, follow.look.z);
   }
 }
+// ?photo=1: the camera's view (scripts/photo.mjs): no interface, and a flag once the shot has settled
+if (params.has('photo')) {
+  document.body.classList.add('photo');
+  setTimeout(() => { window.__photoReady = true; }, 6000);
+}
 if (PREVIEWS[params.get('preview')]) { preview = params.get('preview'); refresh(); walker.teleport(mainSpot()); }
 setInterval(load, 20_000);
 addEventListener('visibilitychange', () => { if (!document.hidden) load(); });

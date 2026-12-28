@@ -86,14 +86,17 @@ export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now =
   if (!post) return state;
   const id = s.nextId;
   let imageFile = null;
-  const bytes = post.imagePrompt ? await paint({ key, prompt: post.imagePrompt, fetchImpl, env }) : null;
-  if (bytes) {
+  // a real photo from his camera beats a painted one
+  const real = (state.album?.photos ?? []).filter((x) => x.file && x.takenAt && day(new Date(x.takenAt)) === day(now) && !s.posts.some((q) => q.image === x.file && q.imageDir === 'album')).at(-1);
+  const bytes = real ? null : post.imagePrompt ? await paint({ key, prompt: post.imagePrompt, fetchImpl, env }) : null;
+  if (real) imageFile = real.file;
+  else if (bytes) {
     await mkdir(dir, { recursive: true });
     try { imageFile = `${id}.jpg`; await compress(bytes, dir, String(id)); } catch { imageFile = null; }
   }
   const next = structuredClone(state);
   const n = ensureSocial(next);
-  n.posts.push({ id, text: post.text, alt: post.alt, image: imageFile, issue: null, status: 'pending', createdAt: now.toISOString() });
+  n.posts.push({ id, text: post.text, alt: post.alt, image: imageFile, imageDir: real ? 'album' : 'social', issue: null, status: 'pending', createdAt: now.toISOString() });
   n.nextId += 1; n.lastDay = day(now);
   n.posts = n.posts.slice(-POSTED_KEPT);
   next.social = n;
@@ -115,7 +118,7 @@ export async function syncSocial(state, { fetchImpl = fetch, env = {}, now = new
       if (p.status === 'pending' && s.approved >= APPROVED_FIRST) { p.status = 'approved'; p.auto = true; log(`Post ${p.id} goes out on its own.`); }
       else if (p.status === 'pending' && token) {
         if (!p.issue) {
-          const img = p.image ? `\n\n![picture](${RAW}/${p.image})\n(the picture is committed on this wake; refresh in a few minutes if it is blank)` : '';
+          const img = p.image ? `\n\n![picture](${RAW.replace('/social', '/' + (p.imageDir ?? 'social'))}/${p.image})\n(the picture is committed on this wake; refresh in a few minutes if it is blank)` : '';
           const res = await fetchImpl(`${API}/issues`, { method: 'POST', headers: headers(token), signal: AbortSignal.timeout(15000), body: JSON.stringify({
             title: `Post from Noodle awaiting your OK (${s.approved}/${APPROVED_FIRST} approved so far)`,
             body: `> ${defang(p.text)}${img}\n\nAlt text: ${defang(p.alt)}\n\n---\nComment **approve** to publish it. Close the issue to bin it. After ${APPROVED_FIRST} approved posts he posts on his own, one a day; set the repo variable SOCIAL_PAUSED to 1 to stop everything.` }) });
@@ -131,7 +134,7 @@ export async function syncSocial(state, { fetchImpl = fetch, env = {}, now = new
         else if (issue.state === 'closed') { p.status = 'binned'; log(`Post ${p.id} was binned.`); }
       }
       if (p.status === 'approved' && hasBluesky(env) && dir) {
-        const posted = await publishPost({ text: p.text, alt: p.alt, imagePath: p.image ? join(dir, p.image) : null, env, fetchImpl, now });
+        const posted = await publishPost({ text: p.text, alt: p.alt, imagePath: p.image ? (p.imageDir === 'album' ? join(dir, '..', 'album', p.image) : join(dir, p.image)) : null, env, fetchImpl, now });
         p.status = 'posted'; p.uri = posted.uri; p.postedAt = now.toISOString();
         log(`Post ${p.id} published.`);
         if (token && p.issue) {

@@ -13,6 +13,7 @@ import { KEEPERS, KEEPER_IDS, VENUES, JOBS, eligibleJobs, applyJob, applyOrder, 
 import { WEEK, DAY_NAMES, weekdayIndex, recordRhythm, friendshipBeat, friendshipTier, HOME_PROJECTS, isHomeProject, activeHomeProject, chooseHomeProject, projectStage } from '../site/js/phase2Data.js';
 import { webLines } from './web.mjs';
 import { letterLines } from './outbox.mjs';
+import { cameraLines } from './camera.mjs';
 import { FENCE_RULE } from './untrusted.mjs';
 import { phase3Lines, advancePhase3 } from '../site/js/phase3Data.js';
 
@@ -272,6 +273,7 @@ export function buildPrompt({ state, weather, time, allowed, reason, book, stuck
     phase3Lines(state, time, weather),
     webLines(state, allowed, new Date()),
     letterLines(state, allowed, new Date()),
+    cameraLines(state, new Date()),
     isChristmas(time) ? christmasLine(state, time) : '',
     `Books read: ${state.books.slice(-12).map((b) => b.topic).join(', ') || 'none'}.`,
     `Creations you have made: ${state.inventions.slice(-8).map((i) => `${i.name} (${i.progress}%)`).join(', ') || 'none'}.`,

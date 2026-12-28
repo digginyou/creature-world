@@ -50,6 +50,18 @@ jobs:
           # he wakes every five minutes but only chooses a new activity this often
           DECIDE_EVERY_MINUTES: ${{ vars.DECIDE_EVERY_MINUTES || '45' }}
         run: node brain/tick.mjs
+      # his camera: photos he asked for are shot in the runner's Chrome; never allowed to break the wake chain
+      - name: Take his photos
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          if node -e "const w=require('./site/state/world.json');process.exit((w.album?.photos||[]).some(p=>!p.file&&!p.failed)?0:1)"; then
+            npm install --no-save --no-audit --no-fund --prefix /tmp/pw playwright-core@1.49.1
+            node scripts/photo.mjs
+          else
+            echo "No photos waiting."
+          fi
       - name: Remember
         id: remember
         if: github.event_name != 'push'
@@ -58,6 +70,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/state/world.json
           if [ -d site/social ]; then git add site/social; fi
+          if [ -d site/album ]; then git add -A site/album; fi
           if git diff --cached --quiet; then
             echo "Nothing changed this time; leaving the world alone."
             echo "changed=false" >> "$GITHUB_OUTPUT"
