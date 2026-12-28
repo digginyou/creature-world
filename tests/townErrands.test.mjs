@@ -196,3 +196,9 @@ test('visitor notes reach his prompt fenced, with angle brackets removed so a no
   assert.match(prompt, /<visitor_note>\n[^<>]*\n<\/visitor_note>/);
   assert.equal((prompt.match(/<\/visitor_note>/g) ?? []).length, 1, 'the note could not add its own closing tag');
 });
+
+test('defang stops the bot @-mentioning strangers', async () => {
+  const { defang } = await import('../brain/untrusted.mjs');
+  assert.ok(!/@(?=\w)/.test(defang('thanks @someone and @other')), 'no live @mention survives');
+  assert.equal(defang('no mentions'), 'no mentions');
+});

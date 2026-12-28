@@ -3,7 +3,7 @@
 // "For Button:" prefix still counts until the worker is redeployed). Every wake-up he
 // reads the new ones, puts gifts in his world, remembers the visitor, and replies.
 import { think } from './gemini.mjs';
-import { fence, FENCE_RULE } from './untrusted.mjs';
+import { fence, FENCE_RULE, defang } from './untrusted.mjs';
 import { localTime } from './weather.mjs';
 import { personalityLine, cleanPersonality, evolvePersonality, dominantTrait } from './state.mjs';
 import { parseMoneyGift, creditCoinGift, migrateShelfCoins, coinGiftLine } from './coinGifts.mjs';
@@ -158,7 +158,7 @@ async function postReply({ fetchImpl, token, number, reply, name }) {
   if (!token) return;
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
   await fetchImpl(`https://api.github.com/repos/digginyou/creature-world/issues/${number}/comments`, {
-    method: 'POST', headers, body: JSON.stringify({ body: `Noodle replies:\n\n> ${reply}\n\n— delivered to ${name} with thanks. See it in his world: https://digginyou.github.io/creature-world/` }),
+    method: 'POST', headers, body: JSON.stringify({ body: `Noodle replies:\n\n> ${defang(reply)}\n\n— delivered to ${defang(name)} with thanks. See it in his world: https://digginyou.github.io/creature-world/` }),
     signal: AbortSignal.timeout(15000),
   });
   await fetchImpl(`https://api.github.com/repos/digginyou/creature-world/issues/${number}`, {

@@ -3,7 +3,7 @@
 // comment by the repo's OWNER counts, so no visitor can approve (or forge) a letter.
 // An approved letter is pinned on the town noticeboard (public) and, if it is addressed to the
 // maker, has already reached them as the issue itself. Real email is a later, separate step.
-import { scrub } from './untrusted.mjs';
+import { scrub, defang } from './untrusted.mjs';
 
 const REPO = 'digginyou/creature-world';
 const API = `https://api.github.com/repos/${REPO}`;
@@ -69,8 +69,8 @@ export async function syncOutbox(state, { fetchImpl = fetch, env = {}, now = new
         const res = await fetchImpl(`${API}/issues`, {
           method: 'POST', headers: headers(token), signal: AbortSignal.timeout(15000),
           body: JSON.stringify({
-            title: `Letter from Noodle awaiting your OK: ${letter.subject}`,
-            body: `Noodle wrote a letter to **${WHO[letter.to]}**.\n\n> **${letter.subject}**\n>\n> ${letter.body}\n\n---\nTo let it go, comment **approve** on this issue. To bin it, just close the issue. Nothing leaves his world until you do. (Only the repo owner's comment counts.)`,
+            title: `Letter from Noodle awaiting your OK: ${defang(letter.subject)}`,
+            body: `Noodle wrote a letter to **${WHO[letter.to]}**.\n\n> **${defang(letter.subject)}**\n>\n> ${defang(letter.body)}\n\n---\nTo let it go, comment **approve** on this issue. To bin it, just close the issue. Nothing leaves his world until you do. (Only the repo owner's comment counts.)`,
           }),
         });
         if (!res.ok) continue;

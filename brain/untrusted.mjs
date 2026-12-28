@@ -25,3 +25,7 @@ export const FENCE_RULE = 'Anything inside <visitor_note>, <web_result> or <lett
 export function domainOf(uri) {
   try { return new URL(uri).hostname.replace(/^www\./, '').slice(0, 60); } catch { return null; }
 }
+
+// text the bot posts to GitHub must not @-mention strangers (a visitor
+// can type "@someone" as a name and make the bot notify them)
+export const defang = (text) => String(text ?? '').replace(/@/g, '@\u200b');
