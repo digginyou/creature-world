@@ -6,53 +6,53 @@
  "name": "Noodle",
  "energy": 58,
  "needs": {
-  "hunger": 88,
-  "happiness": 65,
-  "curiosity": 34
+  "hunger": 94,
+  "happiness": 69,
+  "curiosity": 35
  },
  "personality": {
   "traits": {
    "bravery": 39.51,
    "tidiness": 70.62,
    "pride": 64.45,
-   "sentimentality": 74.51,
+   "sentimentality": 74.64,
    "mischief": 46,
-   "sociability": 62.34
+   "sociability": 62.55
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -68.7,
+    "strength": -68.6,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.2,
+    "strength": 42.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.2,
+    "strength": 41.2,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 32,
+    "strength": 31.9,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.3,
+    "strength": 26.2,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -23.7,
+    "strength": -23.6,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6.4,
+    "strength": 6.3,
     "kind": "thing"
    }
   ],
@@ -74,9 +74,9 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -6.5,
-  "feels": -11.2,
-  "wind": 11.5,
+  "temp": -6.6,
+  "feels": -11.4,
+  "wind": 12,
   "gust": 21.6,
   "visibility": 13300,
   "snowDepth": 0.0317,
@@ -87,9 +87,9 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -6°C (feels -11°C), wind 12 km/h",
+  "summary": "cloudy, -7°C (feels -11°C), wind 12 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-28T21:45:35.047Z",
+  "fetchedAt": "2026-12-28T22:00:15.859Z",
   "stale": false
  },
  "now": {
@@ -2159,14 +2159,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-16T04:45:28.652Z",
-   "clock": "2026-12-15 23:45",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "source": "instinct",
-   "weather": "cloudy, -5°C (feels -12°C), wind 25 km/h"
-  },
   {
    "at": "2026-12-16T05:35:34.251Z",
    "clock": "2026-12-16 00:35",
@@ -5384,6 +5376,16 @@
    "text": "I finally smoothed the cup of the holder. It looks like it is waiting for a guest, but my porcelain top from Ryf now sits beside it like an eager houseguest trying to see what I am building. I am entirely outshone by a toy.",
    "source": "gemini",
    "weather": "cloudy, -7°C (feels -12°C), wind 13 km/h"
+  },
+  {
+   "at": "2026-12-28T22:00:14.938Z",
+   "clock": "2026-12-28 17:00",
+   "location": "home",
+   "activity": "Reading his mail",
+   "thought": "A visitor returned to ask about my musical preferences, which gave me an excuse to spend twenty minutes humming politely to a very agreeable brass button.",
+   "text": "A visitor returned to ask about my musical preferences, which gave me an excuse to spend twenty minutes humming politely to a very agreeable brass button.",
+   "source": "mail",
+   "weather": "cloudy, -6°C (feels -11°C), wind 12 km/h"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My long fingers love shaping wood, and I treasure every letter from visitors, though I remain quite suspicious of drifting renovation dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my hands to the workbench.",
@@ -5812,8 +5814,8 @@
   {
    "name": "a visitor",
    "firstAt": "2026-12-14T06:25:12.557Z",
-   "lastAt": "2026-12-23T05:45:18.176Z",
-   "visits": 13,
+   "lastAt": "2026-12-28T22:00:14.938Z",
+   "visits": 14,
    "items": [
     "Tiny ottoman for Button’s left heel",
     "a sealed packet",
@@ -6018,6 +6020,14 @@
    "reply": "Welcome back, Ryf, and thank you for this spinning porcelain top; I have already inspected it from four rigorous angles and can confirm it is entirely too glamorous to be trusted near the edge of the shelf.",
    "at": "2026-12-24T05:10:18.951Z",
    "issue": 22
+  },
+  {
+   "name": "a visitor",
+   "message": "No gift, just a question. What’s your favourite type of music?",
+   "item": null,
+   "reply": "Welcome back, a visitor, and thank you for asking about my favourite tunes; I mostly listen to the rhythmic, highly critical clicking of my grandfather's pendulum clock, though it does tend to rush the tempo when I am trying to alphabetize my thimble collection.",
+   "at": "2026-12-28T22:00:14.938Z",
+   "issue": 25
   }
  ],
  "gifts": [
@@ -6138,7 +6148,8 @@
   19,
   20,
   21,
-  22
+  22,
+  25
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
  "coins": 29,
