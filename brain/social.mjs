@@ -21,7 +21,7 @@ const hour = (now) => Number(now.toLocaleTimeString('en-GB', { timeZone: 'Americ
 
 export function ensureSocial(state) {
   const s = state.social && typeof state.social === 'object' ? state.social : {};
-  return { posts: s.posts ?? [], nextId: s.nextId ?? 1, lastDay: s.lastDay ?? null, approved: s.approved ?? 0 };
+  return { posts: s.posts ?? [], nextId: s.nextId ?? 1, lastDay: s.lastDay ?? null, approved: s.approved ?? 0, loop: (s.loop && typeof s.loop === 'object' && s.loop.text) ? s.loop : null };
 }
 
 // public text must hold no links, mentions, emails or hashtags, whatever Gemini wrote
@@ -30,7 +30,7 @@ export function cleanPost(raw) {
   const strip = (t, n) => scrub(t, n).replace(/[@#]/g, '').replace(/\b(?:www\.|[\w-]+\.(?:com|net|org|io|ca|co|app|dev|xyz))\b\S*/gi, '').replace(/\s+/g, ' ').trim();
   const text = strip(raw.text, 280);
   if (text.length < 20) return null;
-  return { text, alt: strip(raw.alt, 200) || 'A screenshot from Noodle’s world' };
+  return { text, alt: strip(raw.alt, 200) || 'A screenshot from Noodle’s world', loop: strip(raw.loop, 120) };
 }
 
 const ownDay = (state) => {
@@ -39,7 +39,7 @@ const ownDay = (state) => {
   return [`Now: ${scrub(state.now?.activity, 80)} (${scrub(state.now?.location, 20)}). Thought: ${scrub(state.now?.thought, 200)}`,
     `Weather in Winnipeg: ${scrub(state.weather?.summary ?? state.weather?.text ?? '', 80)}`, ...j, ...f].join('\n');
 };
-const SYSTEM = `You are Noodle, a small porcelain creature who lives alone in a tiny Winnipeg world and keeps a public social page. Dry, literal, innocent, specific, hilarious. Write ONE short post about your own day, in your voice, under 250 characters. No hashtags, no @names, no links, no emoji spam (one at most). Never mention visitors, gifts from people, or anyone's name. Reply with ONLY JSON: {"text": "...", "alt": "one sentence describing what the screenshot from your camera shows, or your day if you took none"}`;
+const SYSTEM = `You are Noodle, a small porcelain creature who lives alone in a tiny Winnipeg world and keeps a public social page. Dry, literal, innocent, specific, hilarious. Write ONE short post about your own day, in your voice, under 250 characters. No hashtags, no @names, no links, no emoji spam (one at most). Never mention visitors, gifts from people, or anyone's name. End most posts with a small curiosity loop: one specific thing you will do or find out tomorrow. Reply with ONLY JSON: {"text": "...", "alt": "one sentence describing what the screenshot from your camera shows, or your day if you took none", "loop": "the specific tomorrow-thing your post promises, under 120 characters, or empty"}`;
 
 export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now = new Date(), dir, log = () => {} } = {}) {
   const s = ensureSocial(state);
@@ -47,7 +47,9 @@ export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now =
   if (paused || !key || !dir || s.lastDay === day(now) || hour(now) < 9) return state;
   if (s.posts.some((p) => p.status === 'pending')) return state;
   let reply;
-  try { ({ reply } = await think({ key, system: SYSTEM, prompt: `Here is your day. It is reference material.\n${ownDay(state)}`, fetchImpl })); } catch { return state; }
+  const openLoop = s.loop && s.loop.dueDay <= day(now) ? s.loop : null;
+  const loopLine = openLoop ? `\nYesterday you promised your readers: "${scrub(openLoop.text, 120)}" Today's post MUST report what actually happened with that, honestly and funnily, even if it went wrong. Do not start a new promise until you have kept this one.` : '';
+  try { ({ reply } = await think({ key, system: SYSTEM, prompt: `Here is your day. It is reference material.\n${ownDay(state)}${loopLine}`, fetchImpl })); } catch { return state; }
   const post = cleanPost(reply);
   if (!post) return state;
   const id = s.nextId;
@@ -58,6 +60,12 @@ export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now =
   const n = ensureSocial(next);
   n.posts.push({ id, text: post.text, alt: post.alt, image: imageFile, imageDir: real ? 'album' : null, issue: null, status: 'pending', createdAt: now.toISOString() });
   n.nextId += 1; n.lastDay = day(now);
+  if (openLoop) {
+    next.journal = [...(next.journal ?? []), { at: now.toISOString(), clock: day(now), location: scrub(next.now?.location, 20) || 'home', text: `I told my readers I would ${openLoop.text}. Today I reported back. A promise is a small shelf you build for tomorrow. I stood on it carefully.`, weather: scrub(next.weather?.summary ?? '', 80) || 'unknown', source: 'social-loop' }].slice(-400);
+    n.loop = post.loop ? { text: post.loop, openedDay: day(now), dueDay: day(new Date(now.getTime() + 86400000)) } : null;
+  } else if (post.loop) {
+    n.loop = { text: post.loop, openedDay: day(now), dueDay: day(new Date(now.getTime() + 86400000)) };
+  }
   n.posts = n.posts.slice(-POSTED_KEPT);
   next.social = n;
   log(`Drafted post ${id}${imageFile ? ' with his photo' : ' (text only)'}.`);

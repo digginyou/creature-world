@@ -963,7 +963,9 @@ export function cleanState(raw, now = new Date()) {
     nextId: intOr(src.social.nextId, 1, 100000, 1),
     lastDay: dayOr(src.social.lastDay),
     approved: intOr(src.social.approved, 0, 100000, 0),
-  } : { posts: [], nextId: 1, lastDay: null, approved: 0 };
+    loop: (isObj(src.social.loop) && safeStored(src.social.loop.text, 120) && dayOr(src.social.loop.dueDay))
+      ? { text: safeStored(src.social.loop.text, 120), openedDay: dayOr(src.social.loop.openedDay), dueDay: dayOr(src.social.loop.dueDay) } : null,
+  } : { posts: [], nextId: 1, lastDay: null, approved: 0, loop: null };
   const cleanLetterEntry = (le, sent) => ({
     id: intOr(le.id, 1, 100000, 1),
     to: oneOf(le.to, ['noticeboard', 'maker', 'mabel', 'petra', 'walter'], 'noticeboard'),
