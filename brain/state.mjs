@@ -956,7 +956,8 @@ export function cleanState(raw, now = new Date()) {
       imageDir: oneOf(po.imageDir, ['album', 'social'], null),
       issue: Number.isInteger(po.issue) && po.issue > 0 ? po.issue : null,
       status: oneOf(po.status, ['pending', 'approved', 'posted', 'binned'], 'pending'),
-      ...(oneOf(po.kind, ['intro', 'daily'], null) ? { kind: po.kind } : {}),
+      ...(oneOf(po.kind, ['intro', 'daily', 'event'], null) ? { kind: po.kind } : {}),
+      ...(typeof po.eventKey === 'string' ? { eventKey: safeStored(po.eventKey, 120) } : {}),
       createdAt: stampOr(po.createdAt),
       ...(stampOr(po.postedAt) ? { postedAt: po.postedAt } : {}),
       ...(po.auto === true ? { auto: true } : {}),
@@ -965,9 +966,11 @@ export function cleanState(raw, now = new Date()) {
     nextId: intOr(src.social.nextId, 1, 100000, 1),
     lastDay: dayOr(src.social.lastDay),
     approved: intOr(src.social.approved, 0, 100000, 0),
+    announced: asArr(src.social.announced).filter((x) => typeof x === 'string').map((x) => safeStored(x, 120)).filter(Boolean).slice(-60),
+    lastEventDay: dayOr(src.social.lastEventDay),
     loop: (isObj(src.social.loop) && safeStored(src.social.loop.text, 120) && dayOr(src.social.loop.dueDay))
       ? { text: safeStored(src.social.loop.text, 120), openedDay: dayOr(src.social.loop.openedDay), dueDay: dayOr(src.social.loop.dueDay) } : null,
-  } : { posts: [], nextId: 1, lastDay: null, approved: 0, loop: null };
+  } : { posts: [], nextId: 1, lastDay: null, approved: 0, loop: null, announced: [], lastEventDay: null };
   const cleanLetterEntry = (le, sent) => ({
     id: intOr(le.id, 1, 100000, 1),
     to: oneOf(le.to, ['noticeboard', 'maker', 'mabel', 'petra', 'walter'], 'noticeboard'),

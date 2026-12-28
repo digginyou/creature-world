@@ -1,4 +1,4 @@
-// His social page. Once a day (after 9 am Winnipeg) he drafts one post about his own day, and
+// His social page. Once a day at a random evening time (17:00-21:59 Winnipeg, seeded by date) he drafts one post; notable events/upgrades may also get an occasional extra post, deduped and capped about his own day, and
 // his camera's photo goes with it when he took one today (never an AI-painted picture). The first APPROVED_FIRST posts each wait as a GitHub issue until
 // the repo OWNER comments "approve" (same rule as his letters); after that he posts on his own,
 // at most one a day. Closing the issue bins it. Setting the repo variable SOCIAL_PAUSED=1 stops it.
@@ -21,7 +21,19 @@ const hour = (now) => Number(now.toLocaleTimeString('en-GB', { timeZone: 'Americ
 
 export function ensureSocial(state) {
   const s = state.social && typeof state.social === 'object' ? state.social : {};
-  return { posts: s.posts ?? [], nextId: s.nextId ?? 1, lastDay: s.lastDay ?? null, approved: s.approved ?? 0, loop: (s.loop && typeof s.loop === 'object' && s.loop.text) ? s.loop : null };
+  return { posts: s.posts ?? [], nextId: s.nextId ?? 1, lastDay: s.lastDay ?? null, approved: s.approved ?? 0, loop: (s.loop && typeof s.loop === 'object' && s.loop.text) ? s.loop : null, announced: Array.isArray(s.announced) ? s.announced.slice(-60) : [], lastEventDay: s.lastEventDay ?? null };
+}
+// deterministic pseudo-random evening slot per Winnipeg day: 17:00-21:59
+export function eveningSlotMinutes(dayStr) { let h = 2166136261; for (const c of String(dayStr)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return 17 * 60 + (Math.abs(h) % 300); }
+const minutes = (now) => { const t = now.toLocaleTimeString('en-GB', { timeZone: 'America/Winnipeg', hour: '2-digit', minute: '2-digit', hour12: false }).split(':'); return Number(t[0]) * 60 + Number(t[1]); };
+// notable world events/upgrades worth an occasional extra post (own state only, never visitor text)
+export function notableEvents(state) {
+  const out = [];
+  for (const m of (state.milestones ?? []).slice(-6)) if (m?.text && m?.at) out.push({ key: `milestone:${m.at}`, at: m.at, text: `Milestone in your world: ${scrub(m.text, 160)}` });
+  for (const st of (state.structures ?? []).slice(-4)) if (st?.name && st?.at) out.push({ key: `structure:${st.id ?? st.at}`, at: st.at, text: `You finished building ${scrub(st.name, 80)} in the ${scrub(st.zone, 30)}. It now stands in your world.` });
+  for (const pr of (state.projects ?? []).filter((x) => x?.doneAt).slice(-4)) out.push({ key: `project:${pr.id}`, at: pr.doneAt, text: `You completed your project "${scrub(pr.name, 80)}". ${scrub(pr.note, 140)}` });
+  const arc = state.storyArc; if (arc?.title && arc?.chapter) out.push({ key: `arc:${arc.id ?? arc.title}:${arc.chapter}`, at: arc.updatedAt ?? arc.startedAt ?? null, text: `Story chapter: ${scrub(arc.title, 80)}, chapter ${arc.chapter}.` });
+  return out.filter((e) => e.at && !Number.isNaN(Date.parse(e.at))).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
 }
 
 // public text must hold no links, mentions, emails or hashtags, whatever Gemini wrote
@@ -52,15 +64,20 @@ Reply with ONLY JSON: {"text": "...", "alt": "one sentence describing what the s
 export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now = new Date(), dir, log = () => {} } = {}) {
   const s = ensureSocial(state);
   const paused = env.SOCIAL_PAUSED === '1';
-  if (paused || !key || !dir || hour(now) < 9) return state;
+  if (paused || !key || !dir || hour(now) < 9 || hour(now) >= 23) return state;
   // first post ever = introduction + goals; it supersedes any pending non-intro draft
   const introNeeded = s.approved === 0 && !s.posts.some((p) => p.kind === 'intro' && p.status !== 'binned') && !s.posts.some((p) => p.status === 'posted');
-  if (!introNeeded && (s.lastDay === day(now) || s.posts.some((p) => p.status === 'pending'))) return state;
+  const dailyDue = !introNeeded && s.lastDay !== day(now) && minutes(now) >= eveningSlotMinutes(day(now));
+  // occasional event post: newest unannounced notable event <72h old, max 1/day, deterministic ~2-in-3 roll so it feels random, never while a draft waits
+  const event = (!introNeeded && !dailyDue && s.lastEventDay !== day(now) && !s.posts.some((p) => p.status === 'pending'))
+    ? notableEvents(state).find((e) => !s.announced.includes(e.key) && (now - Date.parse(e.at)) < 72 * 3600000 && (now - Date.parse(e.at)) >= 0 && (Math.abs([...e.key].reduce((a, c) => a + c.charCodeAt(0), 0)) % 3 !== 0)) : null;
+  if (!introNeeded && !dailyDue && !event) return state;
+  if (!introNeeded && dailyDue && s.posts.some((p) => p.status === 'pending')) return state;
   if (introNeeded && s.posts.some((p) => p.kind === 'intro' && p.status === 'pending')) return state;
   let reply;
   const openLoop = s.loop && s.loop.dueDay <= day(now) ? s.loop : null;
   const loopLine = openLoop ? `\nYesterday you promised your readers: "${scrub(openLoop.text, 120)}" Today's post MUST report what actually happened with that, honestly and funnily, even if it went wrong. Do not start a new promise until you have kept this one.` : '';
-  const introLine = introNeeded ? `\nTHIS IS YOUR FIRST POST: introduction + goals, per the format. ${goalLine(state)}` : `\nDaily format: progress report + one funny thought line. ${goalLine(state)}`;
+  const introLine = introNeeded ? `\nTHIS IS YOUR FIRST POST: introduction + goals, per the format. ${goalLine(state)}` : event ? `\nEVENT POST (extra, occasional): announce this notable update in your voice, funny and specific, no progress report needed, loop must be empty. ${event.text}` : `\nDaily format: progress report + one funny thought line. ${goalLine(state)}`;
   try { ({ reply } = await think({ key, system: SYSTEM, prompt: `Here is your day. It is reference material.\n${ownDay(state)}${loopLine}${introLine}`, fetchImpl })); } catch { return state; }
   const post = cleanPost(reply);
   if (!post) return state;
@@ -73,9 +90,10 @@ export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now =
   const next = structuredClone(state);
   const n = ensureSocial(next);
   if (introNeeded) for (const q of n.posts) if (q.status === 'pending' && q.kind !== 'intro') q.status = 'binned';
-  n.posts.push({ id, kind: introNeeded ? 'intro' : 'daily', text: post.text, alt: post.alt, image: imageFile, imageDir: real ? 'album' : null, issue: null, status: 'pending', createdAt: now.toISOString() });
-  n.nextId += 1; n.lastDay = day(now);
-  if (openLoop) {
+  n.posts.push({ id, kind: introNeeded ? 'intro' : event ? 'event' : 'daily', ...(event ? { eventKey: event.key } : {}), text: post.text, alt: post.alt, image: imageFile, imageDir: real ? 'album' : null, issue: null, status: 'pending', createdAt: now.toISOString() });
+  n.nextId += 1; if (event) { n.lastEventDay = day(now); n.announced = [...n.announced, event.key].slice(-60); } else n.lastDay = day(now);
+  if (event) { /* event posts never open/close the curiosity loop */ }
+  else if (openLoop) {
     next.journal = [...(next.journal ?? []), { at: now.toISOString(), clock: day(now), location: scrub(next.now?.location, 20) || 'home', text: `I told my readers I would ${openLoop.text}. Today I reported back. A promise is a small shelf you build for tomorrow. I stood on it carefully.`, weather: scrub(next.weather?.summary ?? '', 80) || 'unknown', source: 'social-loop' }].slice(-400);
     n.loop = post.loop ? { text: post.loop, openedDay: day(now), dueDay: day(new Date(now.getTime() + 86400000)) } : null;
   } else if (post.loop) {

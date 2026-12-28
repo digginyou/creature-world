@@ -97,7 +97,7 @@ test('first posts need the owner, then they go on their own; publishing waits fo
   assert.ok(!JSON.stringify(w).includes('app-pass-word'));
   // once ten are approved the next draft posts itself, no issue needed
   const t = structuredClone(w); ensureSocial(t); t.social.approved = APPROVED_FIRST;
-  const next = await draftPost({ ...t, social: { ...t.social, lastDay: null }, album: { photos: [{ id: 2, caption: 'x', file: '1.jpg', takenAt: noon.toISOString() }], nextId: 3, lastDay: null, todayCount: 0 } }, { key: KEY, fetchImpl: gemini(good), now: noon, dir });
+  const next = await draftPost({ ...t, social: { ...t.social, lastDay: null }, album: { photos: [{ id: 2, caption: 'x', file: '1.jpg', takenAt: noon.toISOString() }], nextId: 3, lastDay: null, todayCount: 0 } }, { key: KEY, fetchImpl: gemini(good), now: new Date('2026-12-28T03:00:00Z'), dir });
   issues.length = 0;
   const out = (await syncSocial(next, { fetchImpl: f, env: env2, now: noon, dir })).state;
   assert.equal(issues.length, 0);
@@ -130,7 +130,29 @@ test('first post is intro+goals superseding pending draft; daily is progress+fun
   const w2 = structuredClone(s1); w2.social.approved = 1; w2.social.lastDay = null;
   w2.social.posts.at(-1).status = 'posted';
   const f2 = gemini(good);
-  const s2 = await draftPost(w2, { key: KEY, fetchImpl: f2, now: noon, dir });
+  const s2 = await draftPost(w2, { key: KEY, fetchImpl: f2, now: new Date('2026-12-28T03:00:00Z'), dir });
   assert.equal(ensureSocial(s2).posts.at(-1).kind, 'daily');
   assert.match(f2.calls[0].body, /progress report \+ one funny thought/);
+});
+
+import { eveningSlotMinutes, notableEvents } from '../brain/social.mjs';
+test('daily slot is random evening Winnipeg; event posts deduped/capped', async () => {
+  for (const d of ['2026-12-28','2026-12-29','2027-01-15']) { const m = eveningSlotMinutes(d); assert.ok(m >= 17*60 && m < 22*60, d); }
+  assert.notEqual(eveningSlotMinutes('2026-12-28'), eveningSlotMinutes('2026-12-29'));
+  const dir = await dirs(); const evening = new Date('2026-12-28T02:30:00Z'); // 21:30 Winnipeg Dec 27
+  const w = newWorld(noon); w.social = { posts: [{ id:1, text:'intro post already posted here ok', alt:'x', image:null, imageDir:null, issue:null, status:'posted', kind:'intro', createdAt:noon.toISOString() }], nextId:2, lastDay:null, approved:1, loop:null, announced:[], lastEventDay:null };
+  assert.equal(ensureSocial(await draftPost(w, { key: KEY, fetchImpl: gemini(good), now: noon, dir })).posts.length, 1, 'no daily at noon');
+  const s1 = await draftPost(w, { key: KEY, fetchImpl: gemini(good), now: evening, dir });
+  assert.equal(ensureSocial(s1).posts.at(-1).kind, 'daily');
+  // event: fresh milestone, daily already done, no pending
+  const w2 = structuredClone(s1); w2.social.posts.at(-1).status='posted';
+  w2.milestones = [{ at: new Date(evening.getTime()+1000).toISOString(), clock:'x', text:'Finished building: Pantry Shelves' }];
+  assert.ok(notableEvents(w2).length >= 1);
+  const f = gemini({ text:'The pantry shelves stand. Jars now have a wooden home and opinions.', alt:'shelves', loop:'' });
+  const s2 = await draftPost(w2, { key: KEY, fetchImpl: f, now: new Date(evening.getTime()+1800000), dir });
+  const ev = ensureSocial(s2).posts.at(-1); assert.equal(ev.kind, 'event'); assert.ok(ev.eventKey);
+  assert.match(f.calls[0].body, /EVENT POST/);
+  const w3 = structuredClone(s2); w3.social.posts.at(-1).status='posted'; w3.social.lastEventDay=null;
+  const s3 = await draftPost(w3, { key: KEY, fetchImpl: gemini(good), now: new Date(evening.getTime()+3600000), dir });
+  assert.equal(ensureSocial(s3).posts.length, ensureSocial(s2).posts.length, 'announced event never repeats');
 });
