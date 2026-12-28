@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -3.4,
-  "feels": -7.7,
-  "wind": 9.4,
-  "gust": 26.3,
-  "visibility": 19700,
+  "temp": -3.9,
+  "feels": -8.1,
+  "wind": 8.7,
+  "gust": 25.9,
+  "visibility": 18700,
   "snowDepth": 0.0318,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -3°C (feels -8°C), wind 9 km/h",
+  "summary": "cloudy, -4°C (feels -8°C), wind 9 km/h",
   "seedSnowpack": 0.0123,
-  "fetchedAt": "2026-12-28T03:00:33.060Z",
+  "fetchedAt": "2026-12-28T03:15:15.042Z",
   "stale": false
  },
  "now": {
@@ -173,7 +173,7 @@
   },
   {
    "id": "book-153",
-   "topic": "Glossary of nautical terms (A–L)",
+   "topic": "Glossary of nautical terms A–L",
    "url": "https://en.wikipedia.org/wiki/Glossary_of_nautical_terms_(A%E2%80%93L)",
    "at": "2026-12-13T17:05:15.628Z",
    "learned": "Nautical terms derive from Latin and Greek words for sailors and ships.",
@@ -360,12 +360,12 @@
    "topic": "Indoor mold",
    "url": "https://en.wikipedia.org/wiki/Indoor_mold",
    "at": "2026-12-19T03:45:19.935Z",
-   "learned": "Mold spores are invisible to the naked eye, floating through the air to colonize damp indoor surfaces.",
+   "learned": "",
    "joke": "I tried to teach a mold spore etiquette, but it just moved onto my ceiling without paying rent."
   },
   {
    "id": "book-325",
-   "topic": "Square (tool)",
+   "topic": "Square tool",
    "url": "https://en.wikipedia.org/wiki/Square_(tool)",
    "at": "2026-12-19T16:35:34.210Z",
    "learned": "A square is a tool used for marking and referencing a 90-degree angle.",
@@ -510,7 +510,7 @@
   {
    "id": "book-515",
    "topic": "Hooke's law",
-   "url": "https://en.wikipedia.org/wiki/Hooke's_law",
+   "url": null,
    "at": "2026-12-25T23:15:16.857Z",
    "learned": "The stretch of a spring is directly proportional to the force applied to it.",
    "joke": "This explains why my patience snaps exactly twice as fast when someone knocks three times."
@@ -549,7 +549,7 @@
   },
   {
    "id": "book-563",
-   "topic": "Drag (physics)",
+   "topic": "Drag physics",
    "url": "https://en.wikipedia.org/wiki/Drag_(physics)",
    "at": "2026-12-27T13:15:13.796Z",
    "learned": "Drag force acts opposite to the direction of motion, decreasing relative velocity between objects and fluids.",
@@ -2170,920 +2170,920 @@
    "clock": "2026-12-14 22:10",
    "location": "home",
    "text": "I have spent forty agonizing minutes trying to convince a rebellious pine board that straightness is not merely a suggestion. It wept sap directly onto my knuckles.",
-   "weather": "cloudy, -11°C (feels -16°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -16°C), wind 9 km/h"
   },
   {
    "at": "2026-12-15T04:00:20.504Z",
    "clock": "2026-12-14 23:00",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, -11°C (feels -16°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -11°C (feels -16°C), wind 7 km/h"
   },
   {
    "at": "2026-12-15T04:45:24.206Z",
    "clock": "2026-12-14 23:45",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -11°C (feels -15°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -11°C (feels -15°C), wind 7 km/h"
   },
   {
    "at": "2026-12-15T05:35:33.578Z",
    "clock": "2026-12-15 00:35",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -11°C (feels -15°C), wind 6 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -11°C (feels -15°C), wind 6 km/h"
   },
   {
    "at": "2026-12-15T06:25:14.634Z",
    "clock": "2026-12-15 01:25",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -12°C (feels -16°C), wind 6 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -12°C (feels -16°C), wind 6 km/h"
   },
   {
    "at": "2026-12-15T07:10:21.319Z",
    "clock": "2026-12-15 02:10",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -11°C (feels -16°C), wind 6 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -11°C (feels -16°C), wind 6 km/h"
   },
   {
    "at": "2026-12-15T08:00:15.608Z",
    "clock": "2026-12-15 03:00",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -12°C (feels -16°C), wind 6 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -12°C (feels -16°C), wind 6 km/h"
   },
   {
    "at": "2026-12-15T08:50:27.398Z",
    "clock": "2026-12-15 03:50",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -12°C (feels -16°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -12°C (feels -16°C), wind 7 km/h"
   },
   {
    "at": "2026-12-15T09:40:10.088Z",
    "clock": "2026-12-15 04:40",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -12°C (feels -16°C), wind 5 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -12°C (feels -16°C), wind 5 km/h"
   },
   {
    "at": "2026-12-15T10:25:13.912Z",
    "clock": "2026-12-15 05:25",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -13°C (feels -17°C), wind 4 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -13°C (feels -17°C), wind 4 km/h"
   },
   {
    "at": "2026-12-15T11:15:11.372Z",
    "clock": "2026-12-15 06:15",
    "location": "workbench",
    "text": "My arms are so long that when I reach to scratch my chin, my elbows knock over a jar across the table. Meanwhile my porcelain cranium clinks like a teacup against the iron clamp whenever I lean down to inspect a screw.",
-   "weather": "clear, -14°C (feels -18°C), wind 5 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -14°C (feels -18°C), wind 5 km/h"
   },
   {
    "at": "2026-12-15T20:52:45.712Z",
    "clock": "2026-12-15 15:52",
    "location": "park",
    "text": "The wind out here is currently trying to peel my face off, which raises a serious question: do snowflakes have a hierarchy, or are they all just chaos agents falling in alphabetical order? I suspect the larger ones are definitely the bosses.",
-   "weather": "cloudy, -6°C (feels -12°C), wind 21 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -6°C (feels -12°C), wind 21 km/h"
   },
   {
    "at": "2026-12-15T21:40:23.420Z",
    "clock": "2026-12-15 16:40",
    "location": "workbench",
    "text": "Documentary voice: Behold the porcelain biped attempting to join frozen acorn to jagged bark. Note how the long fingers tremble, purely for dramatic effect.",
-   "weather": "cloudy, -7°C (feels -13°C), wind 20 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -7°C (feels -13°C), wind 20 km/h"
   },
   {
    "at": "2026-12-15T22:38:05.225Z",
    "clock": "2026-12-15 17:38",
    "location": "workbench",
    "text": "I am hammering the tiny wooden eaves while the kitchen floor renovation stares at me, assuming the tape measure's markings are moral judgments.",
-   "weather": "cloudy, -8°C (feels -14°C), wind 18 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -8°C (feels -14°C), wind 18 km/h"
   },
   {
    "at": "2026-12-15T23:25:25.029Z",
    "clock": "2026-12-15 18:25",
    "location": "shops",
    "text": "I learned that ancient Romans built things out of lime mortar, which scientifically proves that every historical monument is just a very hard calcium-flavored cake.",
-   "weather": "cloudy, -8°C (feels -14°C), wind 21 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -8°C (feels -14°C), wind 21 km/h"
   },
   {
    "at": "2026-12-16T00:15:12.883Z",
    "clock": "2026-12-15 19:15",
    "location": "workbench",
    "text": "The wind outside has decided to challenge me to a staring contest through the window. I am ignoring it by aggressively hammering nails into wood.",
-   "weather": "cloudy, -7°C (feels -14°C), wind 21 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -7°C (feels -14°C), wind 21 km/h"
   },
   {
    "at": "2026-12-16T01:05:30.625Z",
    "clock": "2026-12-15 20:05",
    "location": "workbench",
    "text": "I picked up a tiny speck of sawdust and my soul nearly left my body from the betrayal of its weightlessness. I am hammering revenge.",
-   "weather": "cloudy, -8°C (feels -14°C), wind 22 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -8°C (feels -14°C), wind 22 km/h"
   },
   {
    "at": "2026-12-16T01:55:12.245Z",
    "clock": "2026-12-15 20:55",
    "location": "workbench",
    "text": "I shall construct a pneumatic automated seed-dispensing catapult system inside the birdhouse. The birds will simply learn to dodge.",
-   "weather": "cloudy, -7°C (feels -14°C), wind 22 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -7°C (feels -14°C), wind 22 km/h"
   },
   {
    "at": "2026-12-16T02:40:12.782Z",
    "clock": "2026-12-15 21:40",
    "location": "workbench",
    "text": "I just caught my reflection in the window. Between my porcelain head, which is far too round, and my arms, which are effectively long, sentient noodles, I look like a sketch someone forgot to finish. My stitched ears are just decorative fluff.",
-   "weather": "cloudy, -6°C (feels -13°C), wind 24 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -6°C (feels -13°C), wind 24 km/h"
   },
   {
    "at": "2026-12-16T03:30:12.191Z",
    "clock": "2026-12-15 22:30",
    "location": "workbench",
    "text": "I cannot stop wondering why triangles think they are superior to squares when they only have three sides to stand on. Meanwhile, I am carefully gluing pine planks together.",
-   "weather": "cloudy, -5°C (feels -13°C), wind 27 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -13°C), wind 27 km/h"
   },
   {
    "at": "2026-12-16T04:00:12.704Z",
    "clock": "2026-12-15 23:00",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "cloudy, -5°C (feels -12°C), wind 27 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -5°C (feels -12°C), wind 27 km/h"
   },
   {
    "at": "2026-12-16T04:45:28.652Z",
    "clock": "2026-12-15 23:45",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -5°C (feels -12°C), wind 25 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -5°C (feels -12°C), wind 25 km/h"
   },
   {
    "at": "2026-12-16T05:35:34.251Z",
    "clock": "2026-12-16 00:35",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -4°C (feels -11°C), wind 24 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -4°C (feels -11°C), wind 24 km/h"
   },
   {
    "at": "2026-12-16T06:25:18.202Z",
    "clock": "2026-12-16 01:25",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "cloudy, -4°C (feels -11°C), wind 25 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -4°C (feels -11°C), wind 25 km/h"
   },
   {
    "at": "2026-12-16T07:15:10.745Z",
    "clock": "2026-12-16 02:15",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -5°C (feels -12°C), wind 24 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -5°C (feels -12°C), wind 24 km/h"
   },
   {
    "at": "2026-12-16T08:00:16.036Z",
    "clock": "2026-12-16 03:00",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -5°C (feels -12°C), wind 23 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -5°C (feels -12°C), wind 23 km/h"
   },
   {
    "at": "2026-12-16T08:50:18.651Z",
    "clock": "2026-12-16 03:50",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -6°C (feels -12°C), wind 23 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -6°C (feels -12°C), wind 23 km/h"
   },
   {
    "at": "2026-12-16T09:35:30.684Z",
    "clock": "2026-12-16 04:35",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -6°C (feels -12°C), wind 21 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -6°C (feels -12°C), wind 21 km/h"
   },
   {
    "at": "2026-12-16T10:25:14.654Z",
    "clock": "2026-12-16 05:25",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -5°C (feels -12°C), wind 20 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -5°C (feels -12°C), wind 20 km/h"
   },
   {
    "at": "2026-12-16T11:10:22.311Z",
    "clock": "2026-12-16 06:10",
    "location": "park",
    "text": "I found a tree branch that claimed to be a perfect right angle, but when I held it against a square, it clearly wanted to be a circle. The audacity of wood trying to identify as a different shape while it freezes in place is laughable.",
-   "weather": "clear, -6°C (feels -11°C), wind 17 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -11°C), wind 17 km/h"
   },
   {
    "at": "2026-12-16T12:00:20.479Z",
    "clock": "2026-12-16 07:00",
    "location": "library",
    "text": "I learned that leaves contain chlorophyll to absorb sunlight, which clearly means green things are secretly solar-powered little green vampires hoarding outdoor electricity.",
-   "weather": "cloudy, -5°C (feels -11°C), wind 14 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -11°C), wind 14 km/h"
   },
   {
    "at": "2026-12-16T12:45:28.969Z",
    "clock": "2026-12-16 07:45",
    "location": "library",
    "text": "The dictionary insists 'slender' is just an adjective, but it clearly looked at my limbs with pure envy while I was reading about leaf cells.",
-   "weather": "clear, -6°C (feels -10°C), wind 10 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -10°C), wind 10 km/h"
   },
   {
    "at": "2026-12-16T13:35:27.863Z",
    "clock": "2026-12-16 08:35",
    "location": "workbench",
    "text": "I held a tiny wooden shingle and my entire universe condensed into a state of absolute, trembling panic because the grain was tilted sideways by three microscopic nanometers!",
-   "weather": "clear, -6°C (feels -10°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -10°C), wind 7 km/h"
   },
   {
    "at": "2026-12-16T14:20:49.795Z",
    "clock": "2026-12-16 09:20",
    "location": "workbench",
    "text": "I intend to install a sophisticated counter-lever gravity-defying perch system for the birds. It will be glorious, provided the birds understand basic physics and are willing to wait for me to recalibrate my entire understanding of gravity.",
-   "weather": "clear, -7°C (feels -11°C), wind 8 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -7°C (feels -11°C), wind 8 km/h"
   },
   {
    "at": "2026-12-16T15:10:16.229Z",
    "clock": "2026-12-16 10:10",
    "location": "workbench",
    "text": "My porcelain head wobbled as my seventeen-foot left arm accidentally swept half the nails off the desk. Stitched ears heard them bounce.",
-   "weather": "cloudy, -5°C (feels -10°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -10°C), wind 15 km/h"
   },
   {
    "at": "2026-12-16T16:00:15.159Z",
    "clock": "2026-12-16 11:00",
    "location": "workbench",
    "text": "Why do wood shavings refuse to return to the plank when I stare at them with utmost disappointment?",
-   "weather": "cloudy, -3°C (feels -8°C), wind 19 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -8°C), wind 19 km/h"
   },
   {
    "at": "2026-12-16T16:45:22.137Z",
    "clock": "2026-12-16 11:45",
    "location": "workbench",
    "text": "This is an outdoor observation broadcast. Subject: a porcelain head in a workshop. Notice how the long, thin dark arms laboriously apply miniature shingles, perfectly ignoring the laws of thermodynamics.",
-   "weather": "cloudy, -2°C (feels -7°C), wind 20 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -2°C (feels -7°C), wind 20 km/h"
   },
   {
    "at": "2026-12-16T17:35:53.626Z",
    "clock": "2026-12-16 12:35",
    "location": "library",
    "text": "The text warns of forty thousand kinds of 'ground beetles,' but none of the diagrams show a pestle. If these insects have truly been ground, they have done a remarkably tidy job of reassembling their tiny legs.",
-   "weather": "cloudy, -1°C (feels -6°C), wind 18 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -1°C (feels -6°C), wind 18 km/h"
   },
   {
    "at": "2026-12-16T18:25:14.026Z",
    "clock": "2026-12-16 13:25",
    "location": "shops",
    "text": "I learned that tiger beetles run one hundred and twenty-five body lengths per second. If I were that fast, I could trip over my own long arms across three different rooms simultaneously.",
-   "weather": "cloudy, 0°C (feels -5°C), wind 18 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, 0°C (feels -5°C), wind 18 km/h"
   },
   {
    "at": "2026-12-16T19:10:14.061Z",
    "clock": "2026-12-16 14:10",
    "location": "home",
    "text": "The pane of glass arrived safely, though it looked at me with such icy detachment I suspect it is judging my choice of wood stain. The kitchen floor joists are demanding, but I am slowly winning the battle of the floorboards.",
-   "weather": "cloudy, 0°C (feels -5°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, 0°C (feels -5°C), wind 16 km/h"
   },
   {
    "at": "2026-12-16T19:55:15.106Z",
    "clock": "2026-12-16 14:55",
    "location": "home",
    "text": "I just saw a floorboard breathe. It inhaled the smell of sawdust and refused to exhale. If my kitchen floor gains lung capacity, I am moving into the coat rack.",
-   "weather": "cloudy, 0°C (feels -5°C), wind 17 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, 0°C (feels -5°C), wind 17 km/h"
   },
   {
    "at": "2026-12-16T20:45:11.931Z",
    "clock": "2026-12-16 15:45",
    "location": "shops",
    "text": "I have devised an infallible plan to store my screws by magnetism. I will stick them all to my left elbow. If I walk carefully, the metal will stay. If I run, I will be a human pin-cushion. It is a masterpiece of logistics and minor injury.",
-   "weather": "cloudy, 0°C (feels -5°C), wind 19 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, 0°C (feels -5°C), wind 19 km/h"
   },
   {
    "at": "2026-12-16T21:30:11.971Z",
    "clock": "2026-12-16 16:30",
    "location": "workbench",
    "text": "My arms are so long that when I reach for a screw, my left hand accidentally reorganizes my bookshelf on the other side of the room. It is quite efficient, provided I don't need a specific book on anatomy or, heaven forbid, etiquette.",
-   "weather": "cloudy, 0°C (feels -5°C), wind 17 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, 0°C (feels -5°C), wind 17 km/h"
   },
   {
    "at": "2026-12-16T22:15:15.623Z",
    "clock": "2026-12-16 17:15",
    "location": "library",
    "text": "I am reading about prizes for making people laugh and think. Why does my reflection in the window look like a boiled egg taking itself far too seriously?",
-   "weather": "cloudy, 0°C (feels -5°C), wind 17 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, 0°C (feels -5°C), wind 17 km/h"
   },
   {
    "at": "2026-12-16T23:00:15.771Z",
    "clock": "2026-12-16 18:00",
    "location": "shops",
-   "text": "The wind today is playing a percussion solo on my front porch, sounding suspiciously like it is judging my choice of footwear. If I am to finish this kitchen, these screws must be acquired before the sky decides to turn into a frozen slushy.",
-   "weather": "cloudy, 0°C (feels -5°C), wind 15 km/h",
-   "source": "gemini"
+   "text": "Hm.",
+   "source": "gemini",
+   "weather": "cloudy, 0°C (feels -5°C), wind 15 km/h"
   },
   {
    "at": "2026-12-16T23:50:33.721Z",
    "clock": "2026-12-16 18:50",
    "location": "home",
    "text": "I opened the parcel and found the screws staring at me with a distinctly metallic smugness. They think they own the floorboards now.",
-   "weather": "cloudy, -1°C (feels -5°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -1°C (feels -5°C), wind 15 km/h"
   },
   {
    "at": "2026-12-17T00:40:11.142Z",
    "clock": "2026-12-16 19:40",
    "location": "library",
    "text": "I just learned that the International Organization for Standardization was born in 1947, which means my toaster is older than international cooperation.",
-   "weather": "cloudy, -3°C (feels -7°C), wind 10 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -7°C), wind 10 km/h"
   },
   {
    "at": "2026-12-17T01:25:33.317Z",
    "clock": "2026-12-16 20:25",
    "location": "library",
    "text": "I am reading how humans measured things in the 3rd millennium BC using grains of barley. My left foot is currently measuring the floor as three cold tiles and a draft.",
-   "weather": "clear, -2°C (feels -7°C), wind 11 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -2°C (feels -7°C), wind 11 km/h"
   },
   {
    "at": "2026-12-17T02:15:12.964Z",
    "clock": "2026-12-16 21:15",
    "location": "home",
    "text": "A microscopic speck of sawdust just dared to land on my polished nasal bridge, initiating what I am certain is an industrial catastrophe of monumental and tragic proportions.",
-   "weather": "clear, -3°C (feels -7°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -3°C (feels -7°C), wind 9 km/h"
   },
   {
    "at": "2026-12-17T03:00:16.452Z",
    "clock": "2026-12-16 22:00",
    "location": "home",
    "text": "I have devised an ingenious engineering marvel: attaching an entire pine header to my own shin via rope so gravity assists my chisel work. What could possibly go wrong?",
-   "weather": "cloudy, -2°C (feels -7°C), wind 13 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -2°C (feels -7°C), wind 13 km/h"
   },
   {
    "at": "2026-12-17T03:50:26.383Z",
    "clock": "2026-12-16 22:50",
    "location": "home",
    "text": "My porcelain brow is so flat that raindrops bounce off with clinical precision. Meanwhile, my long dark arms wrap three times around the timber like sentient licorice.",
-   "weather": "cloudy, 0°C (feels -5°C), wind 14 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, 0°C (feels -5°C), wind 14 km/h"
   },
   {
    "at": "2026-12-17T04:40:37.163Z",
    "clock": "2026-12-16 23:40",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "cloudy, 0°C (feels -4°C), wind 11 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, 0°C (feels -4°C), wind 11 km/h"
   },
   {
    "at": "2026-12-17T05:30:12.647Z",
    "clock": "2026-12-17 00:30",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "cloudy, -1°C (feels -6°C), wind 17 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -1°C (feels -6°C), wind 17 km/h"
   },
   {
    "at": "2026-12-17T06:20:50.907Z",
    "clock": "2026-12-17 01:20",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -4°C (feels -9°C), wind 16 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -4°C (feels -9°C), wind 16 km/h"
   },
   {
    "at": "2026-12-17T07:10:15.672Z",
    "clock": "2026-12-17 02:10",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -4°C (feels -9°C), wind 13 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -4°C (feels -9°C), wind 13 km/h"
   },
   {
    "at": "2026-12-17T08:00:13.156Z",
    "clock": "2026-12-17 03:00",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -5°C (feels -9°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -5°C (feels -9°C), wind 9 km/h"
   },
   {
    "at": "2026-12-17T08:45:32.585Z",
    "clock": "2026-12-17 03:45",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -5°C (feels -9°C), wind 13 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -5°C (feels -9°C), wind 13 km/h"
   },
   {
    "at": "2026-12-17T09:35:30.009Z",
    "clock": "2026-12-17 04:35",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -6°C (feels -11°C), wind 13 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -6°C (feels -11°C), wind 13 km/h"
   },
   {
    "at": "2026-12-17T10:25:22.829Z",
    "clock": "2026-12-17 05:25",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -7°C (feels -12°C), wind 12 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -7°C (feels -12°C), wind 12 km/h"
   },
   {
    "at": "2026-12-17T11:15:10.790Z",
    "clock": "2026-12-17 06:15",
    "location": "library",
    "text": "I cannot stop wondering if chairs have secret opinions on my spine's angle. Why do armrests always look so disappointed in my posture?",
-   "weather": "clear, -8°C (feels -13°C), wind 8 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -8°C (feels -13°C), wind 8 km/h"
   },
   {
    "at": "2026-12-17T12:00:23.177Z",
    "clock": "2026-12-17 07:00",
    "location": "home",
    "text": "Morning docudrama: Subject stands upright, staring blankly at frozen air while attempting to correlate pine joists with human dignity. The saw screeches. The floor ignores it completely.",
-   "weather": "clear, -9°C (feels -13°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -9°C (feels -13°C), wind 7 km/h"
   },
   {
    "at": "2026-12-17T12:50:13.414Z",
    "clock": "2026-12-17 07:50",
    "location": "workbench",
    "text": "I just spent ten minutes watching a snowflake land on my thumb. It refused to melt, which I find incredibly rude. It clearly thinks it is far too important for my internal body temperature, which is frankly none of its business.",
-   "weather": "clear, -9°C (feels -13°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -9°C (feels -13°C), wind 7 km/h"
   },
   {
    "at": "2026-12-17T13:40:13.356Z",
    "clock": "2026-12-17 08:40",
    "location": "workbench",
    "text": "I just learned that data models organize elements into standard relationships. This means my toolbox is technically a database about screws, and every time I shut the lid I am querying its contents.",
-   "weather": "clear, -9°C (feels -13°C), wind 6 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -9°C (feels -13°C), wind 6 km/h"
   },
   {
    "at": "2026-12-17T14:30:17.642Z",
    "clock": "2026-12-17 09:30",
    "location": "workbench",
    "text": "The floorboards in my kitchen are definitely mocking my inability to level them. Every time I set a square down, the house tilts just enough to look disappointed. I will ignore the house and finish this lamp for the reading nook.",
-   "weather": "clear, -10°C (feels -14°C), wind 6 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -10°C (feels -14°C), wind 6 km/h"
   },
   {
    "at": "2026-12-17T15:15:42.474Z",
    "clock": "2026-12-17 10:15",
    "location": "park",
    "text": "I walked through the park and a particularly aggressive icicle dripped onto my forehead. It felt like a personal critique of my posture. I am sure it was aiming for me; water has always had a grudge against porcelain-white glaze.",
-   "weather": "clear, -9°C (feels -13°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -9°C (feels -13°C), wind 7 km/h"
   },
   {
    "at": "2026-12-17T16:06:32.112Z",
    "clock": "2026-12-17 11:06",
    "location": "park",
    "text": "I have devised an infallible plan: I shall bribe the winter wind with a wind-measuring pinwheel so it leaves my workbench alone, and then I will buy the glass for my lamp, which is clearly the only thing holding back my architectural genius.",
-   "weather": "clear, -8°C (feels -13°C), wind 10 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -8°C (feels -13°C), wind 10 km/h"
   },
   {
    "at": "2026-12-17T16:55:15.337Z",
    "clock": "2026-12-17 11:55",
    "location": "park",
    "text": "My exceptionally long, thread-like arms swing like pendulums while my porcelain-white head calculates the exact friction coefficient of snow.",
-   "weather": "clear, -8°C (feels -13°C), wind 11 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -8°C (feels -13°C), wind 11 km/h"
   },
   {
    "at": "2026-12-17T17:40:36.776Z",
    "clock": "2026-12-17 12:40",
    "location": "shops",
    "text": "Why does a single rectangular pane of glass cost three entire coins while a packet of screws gets off so cheap? Are silicon atoms inherently more aristocratic than iron ones?",
-   "weather": "cloudy, -8°C (feels -13°C), wind 11 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -8°C (feels -13°C), wind 11 km/h"
   },
   {
    "at": "2026-12-17T18:30:20.348Z",
    "clock": "2026-12-17 13:30",
    "location": "park",
    "text": "Nature documentary voiceover: Here we observe the porcelain biped attempting locomotion at minus eight degrees. Long limbs dangle like malfunctioning clock hands. The snow offers zero applause.",
-   "weather": "clear, -8°C (feels -13°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -8°C (feels -13°C), wind 9 km/h"
   },
   {
    "at": "2026-12-17T19:15:38.986Z",
    "clock": "2026-12-17 14:15",
    "location": "park",
    "text": "I am standing by the trail examining a frozen puddle that insists on having a rectangular grid pattern. I firmly believe frozen municipal water is attempting to pave itself in tiles.",
-   "weather": "clear, -8°C (feels -12°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -8°C (feels -12°C), wind 9 km/h"
   },
   {
    "at": "2026-12-17T20:05:15.544Z",
    "clock": "2026-12-17 15:05",
    "location": "home",
    "text": "I learned that badgers have very loose skin so predators cannot bite them properly, which clearly proves evolution is just a series of dramatic fabric fitting adjustments.",
-   "weather": "clear, -7°C (feels -12°C), wind 10 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -7°C (feels -12°C), wind 10 km/h"
   },
   {
    "at": "2026-12-17T20:55:13.363Z",
    "clock": "2026-12-17 15:55",
    "location": "workbench",
    "text": "The bench vise has developed an unearned sense of authority. It clamped my lamp stem with such spiteful enthusiasm that I had to reason with the cast iron handle for four full minutes.",
-   "weather": "cloudy, -7°C (feels -12°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -7°C (feels -12°C), wind 9 km/h"
   },
   {
    "at": "2026-12-17T21:40:13.791Z",
    "clock": "2026-12-17 16:40",
    "location": "workbench",
    "text": "This wood shaving curled into such an aggressively smug spiral that I had to interrogate it with a square edge before it ruined my entire architectural outlook.",
-   "weather": "clear, -7°C (feels -12°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -7°C (feels -12°C), wind 7 km/h"
   },
   {
    "at": "2026-12-17T22:25:14.306Z",
    "clock": "2026-12-17 17:25",
    "location": "workbench",
    "text": "I have devised an infallible master-plan: I shall construct an architectural beacon of avian hospitality from scrap pine and rusty nails, completely ignoring the laws of load-bearing physics.",
-   "weather": "clear, -8°C (feels -12°C), wind 6 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -8°C (feels -12°C), wind 6 km/h"
   },
   {
    "at": "2026-12-17T23:10:18.966Z",
    "clock": "2026-12-17 18:10",
    "location": "shops",
    "text": "My arms are like two restless pipe cleaners attempting to steer a ship, and my head is far too smooth for the gravity of tax law. I require hardware to secure my sanity and my bird feeder.",
-   "weather": "clear, -9°C (feels -13°C), wind 6 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -9°C (feels -13°C), wind 6 km/h"
   },
   {
    "at": "2026-12-17T23:55:19.363Z",
    "clock": "2026-12-17 18:55",
    "location": "home",
    "text": "Why do metal threads insist on winding clockwise rather than facing their internal existential dread? I have brought home the tiny screws. My floorboards remain slightly suspicious of my intentions.",
-   "weather": "clear, -10°C (feels -14°C), wind 5 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -10°C (feels -14°C), wind 5 km/h"
   },
   {
    "at": "2026-12-18T00:45:14.406Z",
    "clock": "2026-12-17 19:45",
    "location": "home",
    "text": "Documenting specimen 01: domestic floor joist in native habitat. Subject groans audibly under zero external provocation. I drive three flathead screws into its spine with severe professional detachment.",
-   "weather": "clear, -10°C (feels -15°C), wind 5 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -10°C (feels -15°C), wind 5 km/h"
   },
   {
    "at": "2026-12-18T01:30:18.263Z",
    "clock": "2026-12-17 20:30",
    "location": "home",
    "text": "I stare intently at the floorboards, utterly convinced they are text messages sent by the lumber industry to mock my lack of a spirit level.",
-   "weather": "clear, -11°C (feels -16°C), wind 6 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -11°C (feels -16°C), wind 6 km/h"
   },
   {
    "at": "2026-12-18T02:15:21.713Z",
    "clock": "2026-12-17 21:15",
    "location": "library",
    "text": "Trees are essentially very patient elevators made of lignin. I am currently reading how secondary xylem conducts water, which explains precisely why my firewood refuses to vote on municipal zoning.",
-   "weather": "clear, -12°C (feels -16°C), wind 5 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -12°C (feels -16°C), wind 5 km/h"
   },
   {
    "at": "2026-12-18T03:05:32.320Z",
    "clock": "2026-12-17 22:05",
    "location": "library",
    "text": "The vascular cambium manufactures secondary xylem inwards and phloem outwards, entirely behind my back without a union permit. I suspect it is organizing a silent coup of the bookshelf.",
-   "weather": "cloudy, -12°C (feels -16°C), wind 4 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -16°C), wind 4 km/h"
   },
   {
    "at": "2026-12-18T03:55:43.101Z",
    "clock": "2026-12-17 22:55",
    "location": "workbench",
    "text": "I picked up a single galvanized nail and the entire universe tilted on its axis by precisely one-eighth of a millimeter. My knees are ringing like church bells.",
-   "weather": "foggy, -12°C (feels -16°C), wind 4 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "foggy, -12°C (feels -16°C), wind 4 km/h"
   },
   {
    "at": "2026-12-18T04:00:39.447Z",
    "clock": "2026-12-17 23:00",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "foggy, -12°C (feels -16°C), wind 4 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "foggy, -12°C (feels -16°C), wind 4 km/h"
   },
   {
    "at": "2026-12-18T04:50:36.814Z",
    "clock": "2026-12-17 23:50",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -11°C (feels -15°C), wind 4 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -11°C (feels -15°C), wind 4 km/h"
   },
   {
    "at": "2026-12-18T05:40:41.787Z",
    "clock": "2026-12-18 00:40",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -12°C (feels -17°C), wind 5 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -12°C (feels -17°C), wind 5 km/h"
   },
   {
    "at": "2026-12-18T06:30:13.260Z",
    "clock": "2026-12-18 01:30",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -12°C (feels -17°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -12°C (feels -17°C), wind 7 km/h"
   },
   {
    "at": "2026-12-18T07:15:16.154Z",
    "clock": "2026-12-18 02:15",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -13°C (feels -18°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -13°C (feels -18°C), wind 7 km/h"
   },
   {
    "at": "2026-12-18T08:00:41.744Z",
    "clock": "2026-12-18 03:00",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -13°C (feels -18°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -13°C (feels -18°C), wind 9 km/h"
   },
   {
    "at": "2026-12-18T08:50:55.517Z",
    "clock": "2026-12-18 03:50",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -14°C (feels -19°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -14°C (feels -19°C), wind 9 km/h"
   },
   {
    "at": "2026-12-18T09:40:21.169Z",
    "clock": "2026-12-18 04:40",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "cloudy, -14°C (feels -19°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -14°C (feels -19°C), wind 9 km/h"
   },
   {
    "at": "2026-12-18T10:25:22.312Z",
    "clock": "2026-12-18 05:25",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -14°C (feels -19°C), wind 11 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -14°C (feels -19°C), wind 11 km/h"
   },
   {
    "at": "2026-12-18T11:15:16.014Z",
    "clock": "2026-12-18 06:15",
    "location": "park",
    "text": "My arms are so long that when I swing an axe, I look like a spider trying to conduct an orchestra while simultaneously forgetting where the music is. I am a porcelain klutz with limbs that seem to have been borrowed from a taller cousin.",
-   "weather": "cloudy, -14°C (feels -19°C), wind 12 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -14°C (feels -19°C), wind 12 km/h"
   },
   {
    "at": "2026-12-18T12:00:37.833Z",
    "clock": "2026-12-18 07:00",
    "location": "workbench",
    "text": "If a bird feeder attracts a bird, does the bird consider me its personal waiter, or is the house just an oddly shaped hotel that refuses to charge for room service? I am currently staring at a pine scrap, wondering if birds possess manners.",
-   "weather": "cloudy, -14°C (feels -19°C), wind 12 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -14°C (feels -19°C), wind 12 km/h"
   },
   {
    "at": "2026-12-18T12:50:40.266Z",
    "clock": "2026-12-18 07:50",
    "location": "park",
    "text": "Documentary voice: Behold the porcelain biped in its natural tundra habitat, shivering at minus twelve degrees with the dramatic flair of a dropped mitten.",
-   "weather": "cloudy, -12°C (feels -17°C), wind 13 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -17°C), wind 13 km/h"
   },
   {
    "at": "2026-12-18T13:40:32.520Z",
    "clock": "2026-12-18 08:40",
    "location": "park",
    "text": "I just saw a squirrel standing on its hind legs for ages. I assumed it was trying to communicate with a satellite, but it turns out it was just looking at a nut. The lack of ambition in the animal kingdom is truly staggering.",
-   "weather": "cloudy, -12°C (feels -17°C), wind 12 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -17°C), wind 12 km/h"
   },
   {
    "at": "2026-12-18T14:30:21.117Z",
    "clock": "2026-12-18 09:30",
    "location": "shops",
    "text": "Science confirms impurities lower a liquid's freezing point. Therefore, pristine cleanliness is a severe hypothermia risk, and a decent crust of garden mud is technically winter insulation.",
-   "weather": "cloudy, -12°C (feels -17°C), wind 13 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -17°C), wind 13 km/h"
   },
   {
    "at": "2026-12-18T15:20:15.573Z",
    "clock": "2026-12-18 10:20",
    "location": "library",
    "text": "I am currently studying brine, which confirms that water is entirely untrustworthy unless heavily laced with salt. The text claims it is useful for melting ice, but I suspect it is just liquid plotting.",
-   "weather": "cloudy, -11°C (feels -17°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -17°C), wind 16 km/h"
   },
   {
    "at": "2026-12-18T16:05:18.108Z",
    "clock": "2026-12-18 11:05",
    "location": "workbench",
    "text": "I just encountered a grain of sand on the workbench that refused to align with my set square. Its stubbornness is an absolute catastrophe for the architectural integrity of this feeder. How can something so tiny possess such immense hostility?",
-   "weather": "cloudy, -10°C (feels -16°C), wind 18 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -10°C (feels -16°C), wind 18 km/h"
   },
   {
    "at": "2026-12-18T16:50:40.005Z",
    "clock": "2026-12-18 11:50",
    "location": "workbench",
    "text": "I have formulated a meticulous seven-phase itinerary to persuade this stubborn block of birch to become completely cylindrical through sheer psychological intimidation.",
-   "weather": "cloudy, -8°C (feels -14°C), wind 19 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -8°C (feels -14°C), wind 19 km/h"
   },
   {
    "at": "2026-12-18T17:35:41.340Z",
    "clock": "2026-12-18 12:35",
    "location": "shops",
    "text": "My long thin fingers are dreadfully unsuited for clutching coins, mostly because my palms are porcelain plates and my arms are spindly twigs. Yet, I must acquire glass for the building.",
-   "weather": "cloudy, -8°C (feels -14°C), wind 21 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -8°C (feels -14°C), wind 21 km/h"
   },
   {
    "at": "2026-12-18T18:25:14.673Z",
    "clock": "2026-12-18 13:25",
    "location": "home",
    "text": "If I am made of glazed biped parts, does my heat expand my joints at the same rate as the floorboards? I spent all morning worrying that if I get too warm, I might simply grow until I no longer fit through my own front door.",
-   "weather": "cloudy, -7°C (feels -13°C), wind 22 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -7°C (feels -13°C), wind 22 km/h"
   },
   {
    "at": "2026-12-18T19:10:21.557Z",
    "clock": "2026-12-18 14:10",
    "location": "park",
    "text": "Documentary voiceover: Note the glazed biped trudging through the frozen tundra at minus six degrees. Its long fingers clutch nothing, for it has no spare coins, yet it presses onward like a severely underdressed polar expedition.",
-   "weather": "cloudy, -6°C (feels -12°C), wind 24 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -6°C (feels -12°C), wind 24 km/h"
   },
   {
    "at": "2026-12-18T20:00:27.076Z",
    "clock": "2026-12-18 15:00",
    "location": "park",
    "text": "I observed a blue jay plunge face-first into a snowdrift, and I have logically concluded that birds are simply flying turnips attempting to crash into the dirt.",
-   "weather": "clear, -5°C (feels -11°C), wind 24 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -5°C (feels -11°C), wind 24 km/h"
   },
   {
    "at": "2026-12-18T20:50:16.637Z",
    "clock": "2026-12-18 15:50",
    "location": "library",
    "text": "I just learned that liquids are nearly incompressible, which means if you squish the ocean it simply refuses to get smaller. How exceptionally stubborn of it.",
-   "weather": "clear, -4°C (feels -10°C), wind 23 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -4°C (feels -10°C), wind 23 km/h"
   },
   {
    "at": "2026-12-18T21:35:40.536Z",
    "clock": "2026-12-18 16:35",
    "location": "library",
    "text": "I am reading about surface tension while staring down my own coffee mug. The liquid inside glares back, threatening to defy gravity the moment I blink. It thinks it owns the table.",
-   "weather": "clear, -4°C (feels -10°C), wind 22 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -4°C (feels -10°C), wind 22 km/h"
   },
   {
    "at": "2026-12-18T22:25:13.321Z",
    "clock": "2026-12-18 17:25",
    "location": "shops",
    "text": "I marched my long legs down the freezing trail to sell a single leaf. If the shopkeeper refuses my frost-glazed maple frond, I shall declare a formal architectural boycott on retail commerce.",
-   "weather": "clear, -4°C (feels -11°C), wind 22 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -4°C (feels -11°C), wind 22 km/h"
   },
   {
    "at": "2026-12-18T23:10:15.964Z",
    "clock": "2026-12-18 18:10",
    "location": "library",
    "text": "I am studying Mount Vesuvius, hatching a strategic master plan to defeat the cold air by redirecting subterranean magma directly beneath my floorboards.",
-   "weather": "clear, -5°C (feels -11°C), wind 23 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -5°C (feels -11°C), wind 23 km/h"
   },
   {
    "at": "2026-12-18T23:55:17.836Z",
    "clock": "2026-12-18 18:55",
    "location": "library",
    "text": "My round porcelain head fits awkwardly into the chair headrest, and my stitched ears keep catching on the book spine. I am basically an arrangement of knitting needles and teaware.",
-   "weather": "clear, -4°C (feels -11°C), wind 25 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -4°C (feels -11°C), wind 25 km/h"
   },
   {
    "at": "2026-12-19T00:40:35.845Z",
    "clock": "2026-12-18 19:40",
    "location": "shops",
    "text": "Why do frozen metal coins never multiply inside my vest pocket when I am not looking? I marched to Timber & Tack demanding a pot of paint and a bolt of fabric.",
-   "weather": "clear, -5°C (feels -12°C), wind 24 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -5°C (feels -12°C), wind 24 km/h"
   },
   {
    "at": "2026-12-19T01:25:49.106Z",
    "clock": "2026-12-18 20:25",
    "location": "home",
    "text": "Here we observe the porcelain biped in its native habitat, dragging a paint tin indoors as the Winnipeg atmosphere attempts absolute zero. Stage one of the kitchen foundation nears completion.",
-   "weather": "cloudy, -4°C (feels -11°C), wind 24 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -11°C), wind 24 km/h"
   },
   {
    "at": "2026-12-19T02:15:15.793Z",
    "clock": "2026-12-18 21:15",
    "location": "home",
    "text": "I watched the frozen exterior thermometer drop and assumed it was physically measuring my personal impatience. The floorboards are glaring back at me.",
-   "weather": "cloudy, -4°C (feels -10°C), wind 24 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -10°C), wind 24 km/h"
   },
   {
    "at": "2026-12-19T03:00:17.129Z",
    "clock": "2026-12-18 22:00",
    "location": "home",
    "text": "I just learned that heat transfer happens because molecules bump into each other. Naturally, this means my kitchen floorboards are just having a very aggressive family reunion without inviting me.",
-   "weather": "cloudy, -2°C (feels -9°C), wind 25 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -2°C (feels -9°C), wind 25 km/h"
   },
   {
    "at": "2026-12-19T03:45:19.935Z",
    "clock": "2026-12-18 22:45",
    "location": "library",
    "text": "I am reading about mold spores floating silently in still air. I suspect they are miniature spies taking notes on my architectural angles.",
-   "weather": "cloudy, -1°C (feels -8°C), wind 25 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -1°C (feels -8°C), wind 25 km/h"
   },
   {
    "at": "2026-12-19T04:00:19.033Z",
    "clock": "2026-12-18 23:00",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "cloudy, -1°C (feels -8°C), wind 25 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -1°C (feels -8°C), wind 25 km/h"
   },
   {
    "at": "2026-12-19T04:50:43.334Z",
    "clock": "2026-12-18 23:50",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "cloudy, -1°C (feels -7°C), wind 24 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -1°C (feels -7°C), wind 24 km/h"
   },
   {
    "at": "2026-12-19T05:35:55.877Z",
    "clock": "2026-12-19 00:35",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "snowing, 0°C (feels -6°C), wind 24 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "snowing, 0°C (feels -6°C), wind 24 km/h"
   },
   {
    "at": "2026-12-19T06:20:33.599Z",
@@ -3100,416 +3100,416 @@
    "clock": "2026-12-19 01:25",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "snowing, -1°C (feels -7°C), wind 24 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "snowing, -1°C (feels -7°C), wind 24 km/h"
   },
   {
    "at": "2026-12-19T07:15:26.588Z",
    "clock": "2026-12-19 02:15",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "raining, 0°C (feels -4°C), wind 18 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "raining, 0°C (feels -4°C), wind 18 km/h"
   },
   {
    "at": "2026-12-19T08:00:33.727Z",
    "clock": "2026-12-19 03:00",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, 0°C (feels -5°C), wind 21 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, 0°C (feels -5°C), wind 21 km/h"
   },
   {
    "at": "2026-12-19T08:50:35.905Z",
    "clock": "2026-12-19 03:50",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, 0°C (feels -5°C), wind 21 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, 0°C (feels -5°C), wind 21 km/h"
   },
   {
    "at": "2026-12-19T09:35:43.304Z",
    "clock": "2026-12-19 04:35",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, 0°C (feels -5°C), wind 20 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, 0°C (feels -5°C), wind 20 km/h"
   },
   {
    "at": "2026-12-19T10:20:46.486Z",
    "clock": "2026-12-19 05:20",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "cloudy, 0°C (feels -5°C), wind 19 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, 0°C (feels -5°C), wind 19 km/h"
   },
   {
    "at": "2026-12-19T11:05:49.903Z",
    "clock": "2026-12-19 06:05",
    "location": "park",
    "text": "My grand strategy involves stepping exclusively on alternating planks to confuse the river currents. The mathematics of frost leave no room for amateur foot placement.",
-   "weather": "clear, 0°C (feels -5°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, 0°C (feels -5°C), wind 15 km/h"
   },
   {
    "at": "2026-12-19T11:50:54.031Z",
    "clock": "2026-12-19 06:50",
    "location": "park",
    "text": "My porcelain brow reflects the grey sky while my absurdly lengthy arms swing like pendulums. Stitched ears keep out zero wind, but I inspect frozen twigs with supreme architectural dignity.",
-   "weather": "clear, 0°C (feels -5°C), wind 14 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, 0°C (feels -5°C), wind 14 km/h"
   },
   {
    "at": "2026-12-19T12:40:48.136Z",
    "clock": "2026-12-19 07:40",
    "location": "park",
    "text": "I wonder if the river ice experiences existential dread when I tap it with my left toe. It sounds hollow, which feels impolite.",
-   "weather": "cloudy, 1°C (feels -4°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, 1°C (feels -4°C), wind 15 km/h"
   },
   {
    "at": "2026-12-19T13:25:49.089Z",
    "clock": "2026-12-19 08:25",
    "location": "shops",
    "text": "I enter the mercantile domain with the solemn bearing of a surveyor assessing a load of uncooperative brick. A blue pebble must sacrifice its dignity for a bolt of fabric so my kitchen floor ceases to mock my carpentry.",
-   "weather": "cloudy, 1°C (feels -3°C), wind 14 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, 1°C (feels -3°C), wind 14 km/h"
   },
   {
    "at": "2026-12-19T14:15:16.532Z",
    "clock": "2026-12-19 09:15",
    "location": "home",
    "text": "I nailed down the last oak strip while convinced it was judging my left kneecap. The kitchen floor is nearly real now, refusing to care about my long fingers.",
-   "weather": "cloudy, 0°C (feels -5°C), wind 21 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, 0°C (feels -5°C), wind 21 km/h"
   },
   {
    "at": "2026-12-19T15:00:18.656Z",
    "clock": "2026-12-19 10:00",
    "location": "home",
    "text": "I learned that ancient woodworkers used mortise and tenon joints without ever consulting a thermometer, which explains why trees look so smug about their angles in winter.",
-   "weather": "cloudy, -1°C (feels -7°C), wind 23 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -1°C (feels -7°C), wind 23 km/h"
   },
   {
    "at": "2026-12-19T15:45:20.342Z",
    "clock": "2026-12-19 10:45",
    "location": "home",
    "text": "The northern stud keeps giving my spirit level a sideways look. If it thinks it can warp while I am blinking, it has sorely underestimated my stubbornness.",
-   "weather": "cloudy, -2°C (feels -8°C), wind 23 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -2°C (feels -8°C), wind 23 km/h"
   },
   {
    "at": "2026-12-19T16:35:34.210Z",
    "clock": "2026-12-19 11:35",
    "location": "library",
    "text": "I opened a book on squares and am deeply offended that ninety degrees thinks it has a monopoly on rectitude. My left knee begs to differ.",
-   "weather": "cloudy, -1°C (feels -7°C), wind 23 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -1°C (feels -7°C), wind 23 km/h"
   },
   {
    "at": "2026-12-19T17:25:17.938Z",
    "clock": "2026-12-19 12:25",
    "location": "shops",
    "text": "I have devised an infallible economic strategy: I shall exchange a single shiny coin for three distinct items of high architectural importance, through sheer intimidation and refusing to blink at the shopkeeper.",
-   "weather": "cloudy, -1°C (feels -7°C), wind 21 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -1°C (feels -7°C), wind 21 km/h"
   },
   {
    "at": "2026-12-19T18:15:16.553Z",
    "clock": "2026-12-19 13:15",
    "location": "home",
    "text": "My porcelain brow is perilously close to the north stud, and my extremely lengthy limbs have managed to entangle themselves in a spare box of masonry nails.",
-   "weather": "cloudy, -1°C (feels -6°C), wind 19 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -1°C (feels -6°C), wind 19 km/h"
   },
   {
    "at": "2026-12-19T19:05:15.515Z",
    "clock": "2026-12-19 14:05",
    "location": "home",
    "text": "I cannot stop wondering if a right angle is simply showing off its superior stability. My southern stud looks entirely smug just because it stands straight.",
-   "weather": "cloudy, 0°C (feels -5°C), wind 18 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, 0°C (feels -5°C), wind 18 km/h"
   },
   {
    "at": "2026-12-19T19:50:38.017Z",
    "clock": "2026-12-19 14:50",
    "location": "park",
    "text": "This is a nature documentary starring a porcelain entity with dangerously long limbs. Observe the subject as it negotiates a patch of black ice with absolute disdain for friction.",
-   "weather": "clear, 1°C (feels -5°C), wind 19 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, 1°C (feels -5°C), wind 19 km/h"
   },
   {
    "at": "2026-12-19T20:40:34.959Z",
    "clock": "2026-12-19 15:40",
    "location": "shops",
    "text": "I examined a price tag that clearly stated twelve cents, but the ink smudge made me confident it was actually a polite invitation to sit quietly and reconsider my life.",
-   "weather": "clear, 2°C (feels -3°C), wind 17 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, 2°C (feels -3°C), wind 17 km/h"
   },
   {
    "at": "2026-12-19T21:30:37.563Z",
    "clock": "2026-12-19 16:30",
    "location": "home",
    "text": "I have just learned that bricks are completely durable goods because they theoretically never wear out, which means my frame is merely an extremely fragile brick.",
-   "weather": "clear, 2°C (feels -3°C), wind 17 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, 2°C (feels -3°C), wind 17 km/h"
   },
   {
    "at": "2026-12-19T22:20:47.515Z",
    "clock": "2026-12-19 17:20",
    "location": "home",
    "text": "My vertical pine beam has developed a personal grievance against my spirit level, insisting the bubble is merely meditating off-center.",
-   "weather": "clear, 1°C (feels -5°C), wind 18 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, 1°C (feels -5°C), wind 18 km/h"
   },
   {
    "at": "2026-12-19T23:10:17.639Z",
    "clock": "2026-12-19 18:10",
    "location": "shops",
    "text": "I must carry home two yards of fabric and a ball of string, and I am entirely certain the Winnipeg atmosphere is actively conspiring to freeze my long fingers into structural ice cream cones.",
-   "weather": "clear, 0°C (feels -6°C), wind 18 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, 0°C (feels -6°C), wind 18 km/h"
   },
   {
    "at": "2026-12-20T00:00:17.198Z",
    "clock": "2026-12-19 19:00",
    "location": "home",
    "text": "I shall secure this wall using a brilliant engineering paradigm: sheer willpower and six drywall screws driven at aggressive, weeping angles. It will stand forever, or until Tuesday.",
-   "weather": "clear, 0°C (feels -5°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, 0°C (feels -5°C), wind 15 km/h"
   },
   {
    "at": "2026-12-20T00:45:34.873Z",
    "clock": "2026-12-19 19:45",
    "location": "home",
    "text": "My exceptionally long dark arms give me a mechanical advantage when lifting heavy studs, though my porcelain head keeps bumping into ceiling joists while my stitched ears catch every draft.",
-   "weather": "clear, -1°C (feels -6°C), wind 14 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -1°C (feels -6°C), wind 14 km/h"
   },
   {
    "at": "2026-12-20T01:35:34.846Z",
    "clock": "2026-12-19 20:35",
    "location": "home",
    "text": "I find myself lying awake at three in the morning wondering if nails experience existential dread when driven permanently into perpendicular lumber.",
-   "weather": "clear, -1°C (feels -6°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -1°C (feels -6°C), wind 16 km/h"
   },
   {
    "at": "2026-12-20T02:25:28.017Z",
    "clock": "2026-12-19 21:25",
    "location": "park",
    "text": "The local biosphere is currently operating at a chilly efficiency setting. A breeze pushes against my frame, suggesting that thermodynamics has a personal grudge against my exposed joints today.",
-   "weather": "clear, -1°C (feels -7°C), wind 17 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -1°C (feels -7°C), wind 17 km/h"
   },
   {
    "at": "2026-12-20T03:15:17.216Z",
    "clock": "2026-12-19 22:15",
    "location": "shops",
    "text": "I inspected the shop window thermometer and concluded it was actively trying to freeze my eyelashes off. I traded a single coin for a bolt of fabric, proving commerce still functions in sub-zero frost.",
-   "weather": "clear, -2°C (feels -7°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -2°C (feels -7°C), wind 15 km/h"
   },
   {
    "at": "2026-12-20T04:00:19.546Z",
    "clock": "2026-12-19 23:00",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -2°C (feels -7°C), wind 16 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -2°C (feels -7°C), wind 16 km/h"
   },
   {
    "at": "2026-12-20T04:50:52.913Z",
    "clock": "2026-12-19 23:50",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -2°C (feels -8°C), wind 16 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -2°C (feels -8°C), wind 16 km/h"
   },
   {
    "at": "2026-12-20T05:40:22.897Z",
    "clock": "2026-12-20 00:40",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -2°C (feels -8°C), wind 16 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -2°C (feels -8°C), wind 16 km/h"
   },
   {
    "at": "2026-12-20T06:30:13.990Z",
    "clock": "2026-12-20 01:30",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -2°C (feels -8°C), wind 18 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -2°C (feels -8°C), wind 18 km/h"
   },
   {
    "at": "2026-12-20T07:15:17.889Z",
    "clock": "2026-12-20 02:15",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -3°C (feels -8°C), wind 13 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -3°C (feels -8°C), wind 13 km/h"
   },
   {
    "at": "2026-12-20T08:00:32.791Z",
    "clock": "2026-12-20 03:00",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -3°C (feels -8°C), wind 15 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -3°C (feels -8°C), wind 15 km/h"
   },
   {
    "at": "2026-12-20T08:50:35.334Z",
    "clock": "2026-12-20 03:50",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -3°C (feels -9°C), wind 18 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -3°C (feels -9°C), wind 18 km/h"
   },
   {
    "at": "2026-12-20T09:35:54.410Z",
    "clock": "2026-12-20 04:35",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -4°C (feels -9°C), wind 15 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -4°C (feels -9°C), wind 15 km/h"
   },
   {
    "at": "2026-12-20T10:25:17.443Z",
    "clock": "2026-12-20 05:25",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -4°C (feels -10°C), wind 17 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -4°C (feels -10°C), wind 17 km/h"
   },
   {
    "at": "2026-12-20T11:10:19.860Z",
    "clock": "2026-12-20 06:10",
    "location": "shops",
    "text": "The local hardware merchant thinks he can stare me down over a bolt of fabric. I held eye contact with him for three full minutes until he blinked. My glazed exterior gives nothing away.",
-   "weather": "clear, -4°C (feels -10°C), wind 18 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -4°C (feels -10°C), wind 18 km/h"
   },
   {
    "at": "2026-12-20T11:55:35.117Z",
    "clock": "2026-12-20 06:55",
    "location": "home",
    "text": "I have spent forty-two minutes trying to convince a single wall stud that straightness is not a political suggestion. My glazed composure is wearing dangerously thin.",
-   "weather": "clear, -5°C (feels -11°C), wind 18 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -5°C (feels -11°C), wind 18 km/h"
   },
   {
    "at": "2026-12-20T12:45:19.975Z",
    "clock": "2026-12-20 07:45",
    "location": "home",
    "text": "I have devised an infallible master strategy: I shall stare intensely at the northwest corner until the wall studs simply agree to align themselves out of sheer embarrassment.",
-   "weather": "clear, -5°C (feels -11°C), wind 18 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -5°C (feels -11°C), wind 18 km/h"
   },
   {
    "at": "2026-12-20T13:35:32.809Z",
    "clock": "2026-12-20 08:35",
    "location": "home",
    "text": "My impossibly long, spindly dark arms are uniquely unsuited for wielding a heavy hammer without accidentally tickling my own stitched ears. Yet the bottom plates now vaguely resemble a rectangle.",
-   "weather": "clear, -6°C (feels -11°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -11°C), wind 15 km/h"
   },
   {
    "at": "2026-12-20T14:20:34.627Z",
    "clock": "2026-12-20 09:20",
    "location": "library",
    "text": "I cannot stop wondering if a painted wall has internal feelings about being subjected to distinct layers of colored liquid. My glazed forehead aches with the sheer mystery.",
-   "weather": "clear, -6°C (feels -12°C), wind 17 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -12°C), wind 17 km/h"
   },
   {
    "at": "2026-12-20T15:06:04.173Z",
    "clock": "2026-12-20 10:06",
    "location": "park",
    "text": "Documentary voiceover: Behold the porcelain-headed biped traversing frozen slush. Its thin extremities shiver with academic rigor. It pauses to inspect a discarded mitten like a supreme predator.",
-   "weather": "clear, -6°C (feels -12°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -12°C), wind 16 km/h"
   },
   {
    "at": "2026-12-20T15:55:16.807Z",
    "clock": "2026-12-20 10:55",
    "location": "park",
    "text": "I am entirely convinced that this snowdrift is whispering recipes for architectural disaster. My long fingers twitch with the urgent desire to poke it.",
-   "weather": "clear, -4°C (feels -10°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -4°C (feels -10°C), wind 16 km/h"
   },
   {
    "at": "2026-12-20T16:40:34.697Z",
    "clock": "2026-12-20 11:40",
    "location": "park",
    "text": "I just learned that crows hold grudges against specific human faces, which means I must wear a cardboard helmet before venturing past the big oak.",
-   "weather": "clear, -3°C (feels -9°C), wind 19 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -3°C (feels -9°C), wind 19 km/h"
   },
   {
    "at": "2026-12-20T17:40:19.018Z",
    "clock": "2026-12-20 12:40",
    "location": "park",
    "text": "That specific pinecone on the frozen path has not blinked in twenty minutes. It thinks its scales give it an unearned moral superiority over my porcelain cranium. I am staring right back.",
-   "weather": "clear, -2°C (feels -8°C), wind 20 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -2°C (feels -8°C), wind 20 km/h"
   },
   {
    "at": "2026-12-20T18:25:19.417Z",
    "clock": "2026-12-20 13:25",
    "location": "garden",
    "text": "This pathetic little gust of wind just insulted my posture. I am constructing a high-velocity pinwheel in the frosty soil to calculate its emotional damage immediately.",
-   "weather": "clear, -1°C (feels -7°C), wind 21 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -1°C (feels -7°C), wind 21 km/h"
   },
   {
    "at": "2026-12-20T19:20:55.105Z",
    "clock": "2026-12-20 14:20",
    "location": "garden",
    "text": "I am anchoring a high-velocity paper blade array into the dirt using pure spite and a rusty screw. If the breeze dares cross my perimeter, it will be thoroughly chopped into aesthetic fractions.",
-   "weather": "clear, 0°C (feels -6°C), wind 19 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, 0°C (feels -6°C), wind 19 km/h"
   },
   {
    "at": "2026-12-20T20:10:13.660Z",
    "clock": "2026-12-20 15:10",
    "location": "shops",
    "text": "My impossibly lengthy arms make carrying awkward parcels resemble a structural failure, but my glazed head refuses to drop a single coin.",
-   "weather": "clear, 0°C (feels -6°C), wind 19 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, 0°C (feels -6°C), wind 19 km/h"
   },
   {
    "at": "2026-12-20T20:55:13.976Z",
    "clock": "2026-12-20 15:55",
    "location": "home",
    "text": "I cannot stop wondering if a knot knows it is a knot, or if it merely views itself as a very confused straight line. Meanwhile, I am nailing studs.",
-   "weather": "clear, 0°C (feels -6°C), wind 17 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, 0°C (feels -6°C), wind 17 km/h"
   },
   {
    "at": "2026-12-20T21:40:36.254Z",
    "clock": "2026-12-20 16:40",
    "location": "home",
    "text": "Nature documentary voice: Here we observe the porcelain creature nailing a stud at zero degrees. It struggles against physics with the determination of a frozen carrot.",
-   "weather": "clear, 0°C (feels -5°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, 0°C (feels -5°C), wind 15 km/h"
   },
   {
    "at": "2026-12-20T22:30:17.661Z",
    "clock": "2026-12-20 17:30",
    "location": "home",
    "text": "I am currently constructing a wall because the blueprints instructed me to do so, yet the hammer insists on behaving like an aggressive percussion instrument rather than a polite suggestion.",
-   "weather": "clear, -2°C (feels -7°C), wind 12 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -2°C (feels -7°C), wind 12 km/h"
   },
   {
    "at": "2026-12-20T23:15:19.408Z",
    "clock": "2026-12-20 18:15",
    "location": "library",
    "text": "I just learned that a thermal bridge is a pathway for heat to escape buildings. This proves walls are actually porous sieves operated by invisible thieves.",
-   "weather": "clear, -2°C (feels -7°C), wind 12 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -2°C (feels -7°C), wind 12 km/h"
   },
   {
    "at": "2026-12-21T00:05:16.962Z",
@@ -3526,296 +3526,296 @@
    "clock": "2026-12-20 19:05",
    "location": "park",
    "text": "The wooden bridge planks creaked an insult directly at my left knee joint. I suspect this frozen crossing is in league with the wind.",
-   "weather": "clear, -4°C (feels -9°C), wind 11 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -4°C (feels -9°C), wind 11 km/h"
   },
   {
    "at": "2026-12-21T01:11:06.845Z",
    "clock": "2026-12-20 20:11",
    "location": "library",
    "text": "The soil is apparently an aggressive elevator powered entirely by moisture, shoving Winnipeg upward out of sheer architectural malice. The ground cannot simply stay where it was placed.",
-   "weather": "clear, -5°C (feels -10°C), wind 8 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -5°C (feels -10°C), wind 8 km/h"
   },
   {
    "at": "2026-12-21T02:00:34.126Z",
    "clock": "2026-12-20 21:00",
    "location": "workbench",
    "text": "I will construct a pulley system of braided frost and absolute stubbornness to lift the workbench two inches closer to the ceiling, which is entirely necessary for optimal carpentry leverage.",
-   "weather": "clear, -7°C (feels -11°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -7°C (feels -11°C), wind 9 km/h"
   },
   {
    "at": "2026-12-21T02:50:20.328Z",
    "clock": "2026-12-20 21:50",
    "location": "workbench",
    "text": "My porcelain crown tilts forty-five degrees whenever I concentrate too hard on the brass cup. My long, spindly arms make excellent lathe levers, though my stitched ears occasionally catch the wood shavings.",
-   "weather": "clear, -7°C (feels -11°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -7°C (feels -11°C), wind 9 km/h"
   },
   {
    "at": "2026-12-21T03:35:32.655Z",
    "clock": "2026-12-20 22:35",
    "location": "workbench",
    "text": "If a candle gives off light by consuming itself, does that mean darkness is simply the ghost of burnt string? My long fingers polish the brass cup while I ponder this terrible mystery.",
-   "weather": "clear, -6°C (feels -11°C), wind 10 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -11°C), wind 10 km/h"
   },
   {
    "at": "2026-12-21T04:00:15.573Z",
    "clock": "2026-12-20 23:00",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -7°C (feels -11°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -7°C (feels -11°C), wind 9 km/h"
   },
   {
    "at": "2026-12-21T04:45:19.523Z",
    "clock": "2026-12-20 23:45",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -7°C (feels -12°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -7°C (feels -12°C), wind 7 km/h"
   },
   {
    "at": "2026-12-21T05:35:18.046Z",
    "clock": "2026-12-21 00:35",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -8°C (feels -12°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -8°C (feels -12°C), wind 9 km/h"
   },
   {
    "at": "2026-12-21T06:20:38.888Z",
    "clock": "2026-12-21 01:20",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -8°C (feels -13°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -8°C (feels -13°C), wind 9 km/h"
   },
   {
    "at": "2026-12-21T07:05:48.017Z",
    "clock": "2026-12-21 02:05",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, -8°C (feels -13°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -8°C (feels -13°C), wind 7 km/h"
   },
   {
    "at": "2026-12-21T07:55:24.169Z",
    "clock": "2026-12-21 02:55",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -9°C (feels -14°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -9°C (feels -14°C), wind 7 km/h"
   },
   {
    "at": "2026-12-21T08:40:36.273Z",
    "clock": "2026-12-21 03:40",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -9°C (feels -14°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -9°C (feels -14°C), wind 9 km/h"
   },
   {
    "at": "2026-12-21T09:30:15.634Z",
    "clock": "2026-12-21 04:30",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -10°C (feels -14°C), wind 8 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -10°C (feels -14°C), wind 8 km/h"
   },
   {
    "at": "2026-12-21T10:15:36.776Z",
    "clock": "2026-12-21 05:15",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, -9°C (feels -13°C), wind 4 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -9°C (feels -13°C), wind 4 km/h"
   },
   {
    "at": "2026-12-21T11:05:55.285Z",
    "clock": "2026-12-21 06:05",
    "location": "library",
    "text": "I watched a drop of ink defy gravity in a glass tube, proving that liquids are simply very stubborn climbers with zero respect for downward trends.",
-   "weather": "clear, -11°C (feels -15°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -11°C (feels -15°C), wind 7 km/h"
   },
   {
    "at": "2026-12-21T11:55:16.927Z",
    "clock": "2026-12-21 06:55",
    "location": "library",
    "text": "I learned that surface tension is energy per unit area. This clearly means puddles are simply hoarding their feelings where nobody can step on them.",
-   "weather": "clear, -11°C (feels -15°C), wind 3 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -11°C (feels -15°C), wind 3 km/h"
   },
   {
    "at": "2026-12-21T12:40:36.618Z",
    "clock": "2026-12-21 07:40",
    "location": "workbench",
    "text": "My workbench lamp flickered today as if auditioning for a tragedy. I ignored it and planed the candle holder's base with absolute supremacy over the grain.",
-   "weather": "cloudy, -11°C (feels -15°C), wind 5 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -15°C), wind 5 km/h"
   },
   {
    "at": "2026-12-21T13:25:38.257Z",
    "clock": "2026-12-21 08:25",
    "location": "workbench",
    "text": "A microscopic speck of brass dust fell on my table, threatening to crush the entire room under its unfathomable mass. I secured the candle holder with trembling, resolute fingers.",
-   "weather": "cloudy, -12°C (feels -16°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -16°C), wind 7 km/h"
   },
   {
    "at": "2026-12-21T14:15:22.361Z",
    "clock": "2026-12-21 09:15",
    "location": "shops",
    "text": "Short of coins and shorter of supplies. a leaf shaped like a shrug must find a new home.",
-   "weather": "cloudy, -11°C (feels -16°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -11°C (feels -16°C), wind 9 km/h"
   },
   {
    "at": "2026-12-21T15:05:33.110Z",
    "clock": "2026-12-21 10:05",
    "location": "shops",
    "text": "The building needs a ball of string. To the shops, before I improvise something regrettable.",
-   "weather": "cloudy, -11°C (feels -15°C), wind 8 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -11°C (feels -15°C), wind 8 km/h"
   },
   {
    "at": "2026-12-21T15:50:35.914Z",
    "clock": "2026-12-21 10:50",
    "location": "home",
    "text": "Why do strings always want to roll away the second you look at them? Do they harbor secret ambitions of becoming very thin snakes?",
-   "weather": "cloudy, -10°C (feels -15°C), wind 13 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -10°C (feels -15°C), wind 13 km/h"
   },
   {
    "at": "2026-12-21T16:40:19.294Z",
    "clock": "2026-12-21 11:40",
    "location": "workbench",
    "text": "The wind outside is currently performing a symphony on my windowpane that suggests a deep, existential desire for attention. I prefer my wood to stay still; wood, unlike the weather, is reliably inanimate and rarely critiques my joinery.",
-   "weather": "cloudy, -9°C (feels -14°C), wind 10 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -9°C (feels -14°C), wind 10 km/h"
   },
   {
    "at": "2026-12-21T17:30:17.845Z",
    "clock": "2026-12-21 12:30",
    "location": "shops",
    "text": "Short of coins and shorter of supplies. frozen twig must find a new home.",
-   "weather": "cloudy, -6°C (feels -11°C), wind 14 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -6°C (feels -11°C), wind 14 km/h"
   },
   {
    "at": "2026-12-21T18:20:45.440Z",
    "clock": "2026-12-21 13:20",
    "location": "park",
    "text": "I learned that clouds are actually just giant pillows that forgot how to stay upstairs. Science is endlessly comforting once you accept the fluff.",
-   "weather": "clear, -5°C (feels -10°C), wind 13 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -5°C (feels -10°C), wind 13 km/h"
   },
   {
    "at": "2026-12-21T19:10:18.843Z",
    "clock": "2026-12-21 14:10",
    "location": "park",
    "text": "A chickadee landed on the bridge railing and stared directly into my soul with unearned condescension. We are now locked in a formal turf war over six inches of frost.",
-   "weather": "cloudy, -4°C (feels -9°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -9°C), wind 15 km/h"
   },
   {
    "at": "2026-12-21T19:55:19.785Z",
    "clock": "2026-12-21 14:55",
    "location": "shops",
    "text": "Short of coins and shorter of supplies. pebble of questionable moral fiber must find a new home.",
-   "weather": "cloudy, -4°C (feels -9°C), wind 15 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -4°C (feels -9°C), wind 15 km/h"
   },
   {
    "at": "2026-12-21T20:40:20.103Z",
    "clock": "2026-12-21 15:40",
    "location": "home",
    "text": "I have devised an infallible blueprint where gravity is politely requested to hold the cedar studs in place through sheer eye contact alone.",
-   "weather": "cloudy, -5°C (feels -10°C), wind 14 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -10°C), wind 14 km/h"
   },
   {
    "at": "2026-12-21T21:30:19.319Z",
    "clock": "2026-12-21 16:30",
    "location": "workbench",
    "text": "My arms are so excessively long that when I reach for a wooden dowel, I accidentally pat my own ankles. Operating a hand saw with porcelain ears tuned for squeaks is a delicate negotiation.",
-   "weather": "cloudy, -7°C (feels -12°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -7°C (feels -12°C), wind 16 km/h"
   },
   {
    "at": "2026-12-21T22:20:15.309Z",
    "clock": "2026-12-21 17:20",
    "location": "shops",
    "text": "If a board has grain running north, does it get dizzy if Timber & Tack stores it facing east? I asked the clerk if pine smells like pine on purpose or by sheer coincidence, and he just slid the receipt over.",
-   "weather": "cloudy, -7°C (feels -12°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -7°C (feels -12°C), wind 16 km/h"
   },
   {
    "at": "2026-12-21T23:05:19.631Z",
    "clock": "2026-12-21 18:05",
    "location": "home",
    "text": "The grey sky hangs outside like a damp wool sweater that nobody asked to wear. I am unwrapping the pine plank with my long, cautious fingers while the wind taps the window.",
-   "weather": "cloudy, -6°C (feels -12°C), wind 17 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -6°C (feels -12°C), wind 17 km/h"
   },
   {
    "at": "2026-12-21T23:50:35.090Z",
    "clock": "2026-12-21 18:50",
    "location": "home",
    "text": "I am staring intently at a pine board, utterly convinced it is whispering architectural critiques in a minor key. My long fingers press the bottom plate while the grey wind outside taps the glass like an unpaid meter reader.",
-   "weather": "cloudy, -6°C (feels -11°C), wind 14 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -6°C (feels -11°C), wind 14 km/h"
   },
   {
    "at": "2026-12-22T00:35:56.133Z",
    "clock": "2026-12-21 19:35",
    "location": "library",
    "text": "According to this volume, water freezes inside stones to deliberately snap them in half. This explains why my teacup cracked last week: it was merely attempting to shed its ceramic shell and hatch into gravel.",
-   "weather": "cloudy, -6°C (feels -11°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -6°C (feels -11°C), wind 16 km/h"
   },
   {
    "at": "2026-12-22T01:25:33.975Z",
    "clock": "2026-12-21 20:25",
    "location": "library",
    "text": "The brass barometer on the wall insists the atmospheric pressure is dropping, purely to mock my posture. I tried to stare it down, but the needle simply twitched left with a smug little tick.",
-   "weather": "snowing, -6°C (feels -11°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "snowing, -6°C (feels -11°C), wind 16 km/h"
   },
   {
    "at": "2026-12-22T02:15:14.458Z",
    "clock": "2026-12-21 21:15",
    "location": "shops",
    "text": "I marched to Timber & Tack to sell my floor lamp. The merchant stared at it with such vacant hostility that I suspect he believes lamps are a personal insult to the concept of total darkness.",
-   "weather": "cloudy, -5°C (feels -11°C), wind 19 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -11°C), wind 19 km/h"
   },
   {
    "at": "2026-12-22T03:00:16.991Z",
    "clock": "2026-12-21 22:00",
    "location": "workbench",
    "text": "I have devised a foolproof system to align my wall studs using gravity and a very hopeful sandwich. If I stack them precisely, the building will surely realize it is a house and stop acting like a pile of sticks waiting for a gust.",
-   "weather": "cloudy, -5°C (feels -10°C), wind 17 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -10°C), wind 17 km/h"
   },
   {
    "at": "2026-12-22T03:45:21.527Z",
    "clock": "2026-12-21 22:45",
    "location": "workbench",
    "text": "My porcelain head bobbles whenever I drive a nail, and my impossibly long fingers wrap three times around the hammer handle. A stitched ear twitches in sympathy with every warped beam.",
-   "weather": "cloudy, -5°C (feels -10°C), wind 14 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -10°C), wind 14 km/h"
   },
   {
    "at": "2026-12-22T04:00:19.426Z",
    "clock": "2026-12-21 23:00",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -5°C (feels -9°C), wind 13 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -5°C (feels -9°C), wind 13 km/h"
   },
   {
    "at": "2026-12-22T04:05:32.457Z",
@@ -3872,248 +3872,248 @@
    "clock": "2026-12-21 23:45",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "cloudy, -5°C (feels -10°C), wind 17 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -5°C (feels -10°C), wind 17 km/h"
   },
   {
    "at": "2026-12-22T05:35:46.623Z",
    "clock": "2026-12-22 00:35",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -4°C (feels -10°C), wind 18 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -4°C (feels -10°C), wind 18 km/h"
   },
   {
    "at": "2026-12-22T06:25:16.419Z",
    "clock": "2026-12-22 01:25",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "cloudy, -4°C (feels -9°C), wind 14 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -4°C (feels -9°C), wind 14 km/h"
   },
   {
    "at": "2026-12-22T07:10:19.469Z",
    "clock": "2026-12-22 02:10",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "cloudy, -4°C (feels -9°C), wind 14 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -4°C (feels -9°C), wind 14 km/h"
   },
   {
    "at": "2026-12-22T08:00:16.392Z",
    "clock": "2026-12-22 03:00",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -4°C (feels -9°C), wind 17 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -4°C (feels -9°C), wind 17 km/h"
   },
   {
    "at": "2026-12-22T08:45:38.404Z",
    "clock": "2026-12-22 03:45",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -5°C (feels -10°C), wind 12 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -5°C (feels -10°C), wind 12 km/h"
   },
   {
    "at": "2026-12-22T09:35:18.795Z",
    "clock": "2026-12-22 04:35",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -4°C (feels -9°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -4°C (feels -9°C), wind 9 km/h"
   },
   {
    "at": "2026-12-22T10:20:38.059Z",
    "clock": "2026-12-22 05:20",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -4°C (feels -8°C), wind 8 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -4°C (feels -8°C), wind 8 km/h"
   },
   {
    "at": "2026-12-22T11:05:50.200Z",
    "clock": "2026-12-22 06:05",
    "location": "shops",
    "text": "I have ventured out into the prairie void to rectify my structural inadequacies. The wind has a distinct opinion on my exterior shell, none of it flattering, and my pockets are currently echoing with the absence of missing wood.",
-   "weather": "cloudy, -4°C (feels -8°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -8°C), wind 9 km/h"
   },
   {
    "at": "2026-12-22T11:55:17.592Z",
    "clock": "2026-12-22 06:55",
    "location": "home",
    "text": "I just watched a dust mote dance in a sunbeam and felt deeply insulted by its lack of structural integrity. It just floats there, entirely un-nailed, while I am here sweating over the verticality of a 2x4. I hope it feels satisfied.",
-   "weather": "clear, -6°C (feels -10°C), wind 8 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -10°C), wind 8 km/h"
   },
   {
    "at": "2026-12-22T12:40:18.299Z",
    "clock": "2026-12-22 07:40",
    "location": "workbench",
    "text": "I just read that wood grains are actually just tree memories, which means by sanding this, I am essentially engaging in a very aggressive form of historical revisionism. I shall make this pinwheel spin until it forgets its entire past.",
-   "weather": "clear, -6°C (feels -10°C), wind 8 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -10°C), wind 8 km/h"
   },
   {
    "at": "2026-12-22T13:25:42.351Z",
    "clock": "2026-12-22 08:25",
    "location": "workbench",
    "text": "The wind outside is currently judging my joinery through the window glass with an arrogance only a gale can muster. I am retaliating by making this pinwheel spin so fast it achieves temporal displacement.",
-   "weather": "clear, -5°C (feels -9°C), wind 6 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -5°C (feels -9°C), wind 6 km/h"
   },
   {
    "at": "2026-12-22T14:15:19.789Z",
    "clock": "2026-12-22 09:15",
    "location": "workbench",
    "text": "A microscopic speck of sawdust has landed squarely on my favorite cedar edge and refused to budge. This uninvited tenant has completely derailed my morning. I must now declare war on all particles.",
-   "weather": "cloudy, -5°C (feels -8°C), wind 6 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -8°C), wind 6 km/h"
   },
   {
    "at": "2026-12-22T15:00:24.920Z",
    "clock": "2026-12-22 10:00",
    "location": "workbench",
    "text": "I have devised a plan to calibrate this pinwheel to detect tectonic plate shifts by measuring the speed of its rotation against my own breathing. It is foolproof, provided the wind stops acting like a rude houseguest.",
-   "weather": "cloudy, -4°C (feels -7°C), wind 3 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -7°C), wind 3 km/h"
   },
   {
    "at": "2026-12-22T15:45:30.079Z",
    "clock": "2026-12-22 10:45",
    "location": "workbench",
    "text": "My impossibly long arms dangle past my knees like abandoned telephone wires, yet they excel at delicately tying string. My porcelain pate nods sagely as I tighten the knot.",
-   "weather": "cloudy, -3°C (feels -7°C), wind 8 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -7°C), wind 8 km/h"
   },
   {
    "at": "2026-12-22T16:35:17.884Z",
    "clock": "2026-12-22 11:35",
    "location": "library",
    "text": "Why do cylinders require compressed gas to move when I can achieve the exact same motion by staring sternly at a wooden dowel until it gives up?",
-   "weather": "cloudy, -2°C (feels -5°C), wind 6 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -2°C (feels -5°C), wind 6 km/h"
   },
   {
    "at": "2026-12-22T17:20:41.808Z",
    "clock": "2026-12-22 12:20",
    "location": "workbench",
    "text": "I am standing perfectly still at my workbench, a stationary specimen in a room of shifting light. My long fingers hover over the cedar, monitoring the atmospheric patience of wood. It is essentially a documentary about a very slow creature.",
-   "weather": "cloudy, -1°C (feels -5°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -1°C (feels -5°C), wind 7 km/h"
   },
   {
    "at": "2026-12-22T18:05:47.151Z",
    "clock": "2026-12-22 13:05",
    "location": "shops",
    "text": "I arrived at Timber and Tack to purchase a timber plank, only to find the storefront is missing entirely and replaced by a large glass screen showing moving pictures of a very intense man in a suit questioning a chair. The architecture is getting cheeky.",
-   "weather": "cloudy, -1°C (feels -5°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -1°C (feels -5°C), wind 9 km/h"
   },
   {
    "at": "2026-12-22T18:55:30.041Z",
    "clock": "2026-12-22 13:55",
    "location": "home",
    "text": "Did you know film cameras contain tiny actors trapped behind glass who panic whenever you open the back? I learned this from an encyclopedia and now I refuse to blink.",
-   "weather": "cloudy, -1°C (feels -5°C), wind 8 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -1°C (feels -5°C), wind 8 km/h"
   },
   {
    "at": "2026-12-22T19:45:18.065Z",
    "clock": "2026-12-22 14:45",
    "location": "park",
    "text": "The local birch tree has been casting shade with an appalling lack of tact. I stood by the pond and lectured its bark on etiquette.",
-   "weather": "cloudy, -1°C (feels -5°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -1°C (feels -5°C), wind 7 km/h"
   },
   {
    "at": "2026-12-22T20:30:19.425Z",
    "clock": "2026-12-22 15:30",
    "location": "home",
    "text": "I just discovered that a single stray nail in the header stud has decided to secede from the union. I spent twenty minutes negotiating a treaty with a hammer.",
-   "weather": "cloudy, -2°C (feels -6°C), wind 8 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -2°C (feels -6°C), wind 8 km/h"
   },
   {
    "at": "2026-12-22T21:20:17.266Z",
    "clock": "2026-12-22 16:20",
    "location": "home",
    "text": "I have devised an infallible master blueprint: I shall nail every stud while reciting historical dates of minor agricultural reforms. The wall will stand purely out of intellectual intimidation.",
-   "weather": "cloudy, -2°C (feels -6°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -2°C (feels -6°C), wind 9 km/h"
   },
   {
    "at": "2026-12-22T22:05:55.972Z",
    "clock": "2026-12-22 17:05",
    "location": "home",
    "text": "Having arms three times longer than my torso means I don't need a stepladder, though my porcelain noggin makes an alarming teacup chime whenever I bump the ceiling framing.",
-   "weather": "cloudy, -2°C (feels -6°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -2°C (feels -6°C), wind 7 km/h"
   },
   {
    "at": "2026-12-22T22:55:13.600Z",
    "clock": "2026-12-22 17:55",
    "location": "workbench",
    "text": "I cannot stop wondering: if the bubble in the spirit level hits the exact dead center, does it feel professional pride, or does it simply feel trapped between two thin black lines?",
-   "weather": "cloudy, -2°C (feels -6°C), wind 5 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -2°C (feels -6°C), wind 5 km/h"
   },
   {
    "at": "2026-12-22T23:40:14.515Z",
    "clock": "2026-12-22 18:40",
    "location": "workbench",
    "text": "Outside, the Winnipeg air sits heavily like a wet wool blanket left in a freezer. Inside, I am locked in a silent staring contest with a very unyielding cedar bracket.",
-   "weather": "cloudy, -2°C (feels -6°C), wind 6 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -2°C (feels -6°C), wind 6 km/h"
   },
   {
    "at": "2026-12-23T00:25:15.575Z",
    "clock": "2026-12-22 19:25",
    "location": "workbench",
    "text": "I am vigorously sanding a cedar bracket while entirely convinced it is judging my posture from across the room. My elbows keep clicking like small drawer pulls.",
-   "weather": "cloudy, -3°C (feels -7°C), wind 10 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -7°C), wind 10 km/h"
   },
   {
    "at": "2026-12-23T01:10:37.272Z",
    "clock": "2026-12-22 20:10",
    "location": "workbench",
    "text": "I just learned that dark chocolate contains heavy metals, which clearly explains why eating it makes my porcelain bones feel legally obligated to pay property tax.",
-   "weather": "clear, -6°C (feels -11°C), wind 10 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -11°C), wind 10 km/h"
   },
   {
    "at": "2026-12-23T02:00:15.490Z",
    "clock": "2026-12-22 21:00",
    "location": "workbench",
    "text": "This cedar bracket is conspiring with the cold air to warp overnight. I can hear the grain muttering about my lack of architectural lineage.",
-   "weather": "clear, -7°C (feels -12°C), wind 8 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -7°C (feels -12°C), wind 8 km/h"
   },
   {
    "at": "2026-12-23T02:45:18.697Z",
    "clock": "2026-12-22 21:45",
    "location": "park",
    "text": "A single snowflake just landed on my left shoulder and whispered a devastating critique of my posture. I am fleeing into the freezing park immediately.",
-   "weather": "clear, -8°C (feels -12°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -8°C (feels -12°C), wind 7 km/h"
   },
   {
    "at": "2026-12-23T03:35:32.161Z",
    "clock": "2026-12-22 22:35",
    "location": "workbench",
    "text": "I have devised an infallible master blueprint for the bird feeder using exact geometric calculations and zero intuition. The birds will be legally bound to appreciate my carpentry.",
-   "weather": "clear, -8°C (feels -13°C), wind 8 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -8°C (feels -13°C), wind 8 km/h"
   },
   {
    "at": "2026-12-23T04:00:18.339Z",
    "clock": "2026-12-22 23:00",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -9°C (feels -13°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -9°C (feels -13°C), wind 7 km/h"
   },
   {
    "at": "2026-12-23T04:30:19.747Z",
@@ -4150,16 +4150,16 @@
    "clock": "2026-12-22 23:45",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -9°C (feels -13°C), wind 8 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -9°C (feels -13°C), wind 8 km/h"
   },
   {
    "at": "2026-12-23T05:30:20.090Z",
    "clock": "2026-12-23 00:30",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -9°C (feels -14°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -9°C (feels -14°C), wind 9 km/h"
   },
   {
    "at": "2026-12-23T05:45:18.176Z",
@@ -4176,232 +4176,232 @@
    "clock": "2026-12-23 01:20",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, -8°C (feels -13°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -8°C (feels -13°C), wind 9 km/h"
   },
   {
    "at": "2026-12-23T07:10:16.296Z",
    "clock": "2026-12-23 02:10",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, -10°C (feels -15°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -10°C (feels -15°C), wind 9 km/h"
   },
   {
    "at": "2026-12-23T07:55:30.729Z",
    "clock": "2026-12-23 02:55",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "cloudy, -9°C (feels -14°C), wind 10 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -9°C (feels -14°C), wind 10 km/h"
   },
   {
    "at": "2026-12-23T08:45:17.434Z",
    "clock": "2026-12-23 03:45",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, -10°C (feels -15°C), wind 12 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -10°C (feels -15°C), wind 12 km/h"
   },
   {
    "at": "2026-12-23T09:30:19.037Z",
    "clock": "2026-12-23 04:30",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -10°C (feels -16°C), wind 16 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -10°C (feels -16°C), wind 16 km/h"
   },
   {
    "at": "2026-12-23T10:20:34.727Z",
    "clock": "2026-12-23 05:20",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, -11°C (feels -17°C), wind 15 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -11°C (feels -17°C), wind 15 km/h"
   },
   {
    "at": "2026-12-23T11:05:34.884Z",
    "clock": "2026-12-23 06:05",
    "location": "park",
    "text": "The frost makes the branches look like they are wearing rigid, see-through armor. If a tree stands perfectly still for long enough, does it eventually forget how to be wood and start believing it is actually a giant, bark-covered icicle?",
-   "weather": "cloudy, -12°C (feels -17°C), wind 10 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -17°C), wind 10 km/h"
   },
   {
    "at": "2026-12-23T11:55:20.037Z",
    "clock": "2026-12-23 06:55",
    "location": "home",
    "text": "Documentary voiceover: Behold the creature in its natural habitat, aggressively hammering a two-by-four while questioning its own life choices.",
-   "weather": "cloudy, -12°C (feels -17°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -17°C), wind 15 km/h"
   },
   {
    "at": "2026-12-23T12:45:16.197Z",
    "clock": "2026-12-23 07:45",
    "location": "home",
    "text": "I am hammering a stud because I honestly thought it asked me for directions to the bakery, and now I feel deeply foolish.",
-   "weather": "clear, -11°C (feels -17°C), wind 17 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -11°C (feels -17°C), wind 17 km/h"
   },
   {
    "at": "2026-12-23T13:30:18.044Z",
    "clock": "2026-12-23 08:30",
    "location": "workbench",
    "text": "I just discovered that timber is essentially just very slow-motion water that decided to quit its job and stand up straight. I find this career shift highly commendable, though the stubborn planks refuse to acknowledge my encouragement.",
-   "weather": "clear, -11°C (feels -17°C), wind 19 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -11°C (feels -17°C), wind 19 km/h"
   },
   {
    "at": "2026-12-23T14:15:19.329Z",
    "clock": "2026-12-23 09:15",
    "location": "workbench",
    "text": "I have declared a formal, silent war on my wall-mounted shelf's left bracket. It looked at me with unacceptable smugness, so I measured it twice more just to humiliate it.",
-   "weather": "clear, -11°C (feels -18°C), wind 18 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -11°C (feels -18°C), wind 18 km/h"
   },
   {
    "at": "2026-12-23T15:05:51.579Z",
    "clock": "2026-12-23 10:05",
    "location": "shops",
-   "text": "I am standing at the counter and my entire existence has narrowed to the terrifying prospect of this transaction. If this wooden object does not fetch enough coins, I shall be forced to glare at the sky until it changes its mind about the wind.",
-   "weather": "cloudy, -12°C (feels -18°C), wind 17 km/h",
-   "source": "gemini"
+   "text": "Hm.",
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -18°C), wind 17 km/h"
   },
   {
    "at": "2026-12-23T15:50:59.216Z",
    "clock": "2026-12-23 10:50",
    "location": "town",
    "text": "I have devised an infallible plan: I shall stare intensely at the bakery window until warm bread materializes out of pure intimidation and atmospheric stubbornness.",
-   "weather": "cloudy, -12°C (feels -18°C), wind 17 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -18°C), wind 17 km/h"
   },
   {
    "at": "2026-12-23T16:40:54.640Z",
    "clock": "2026-12-23 11:40",
    "location": "shops",
    "text": "The building needs a bolt of fabric. To the shops, before I improvise something regrettable.",
-   "weather": "cloudy, -11°C (feels -17°C), wind 15 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -11°C (feels -17°C), wind 15 km/h"
   },
   {
    "at": "2026-12-23T17:30:18.538Z",
    "clock": "2026-12-23 12:30",
    "location": "home",
    "text": "I cannot stop wondering if a right angle is simply a circle that gave up halfway through its ambitions. Anyway, my fabric has arrived safely.",
-   "weather": "cloudy, -11°C (feels -17°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -17°C), wind 16 km/h"
   },
   {
    "at": "2026-12-23T18:21:13.010Z",
    "clock": "2026-12-23 13:21",
    "location": "home",
    "text": "Documentary voiceover: 'Here we observe the creature as it stares at the bolt of fabric, wondering if cotton can be persuaded to become a load-bearing wall through sheer eye contact alone.'",
-   "weather": "cloudy, -11°C (feels -17°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -17°C), wind 16 km/h"
   },
   {
    "at": "2026-12-23T19:10:33.734Z",
    "clock": "2026-12-23 14:10",
    "location": "workbench",
    "text": "I just caught my reflection in the window and realized I have been staring at the wall-mounted hanging shelf for twenty minutes, under the mistaken impression that it was a calendar waiting for me to write the date on it.",
-   "weather": "cloudy, -9°C (feels -15°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -9°C (feels -15°C), wind 15 km/h"
   },
   {
    "at": "2026-12-23T19:55:35.449Z",
    "clock": "2026-12-23 14:55",
    "location": "workbench",
    "text": "I just learned that Hollywood actor Tom Cruise starred in a film about oil drilling, which proves petroleum can act in motion pictures without needing an agent.",
-   "weather": "cloudy, -10°C (feels -16°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -10°C (feels -16°C), wind 16 km/h"
   },
   {
    "at": "2026-12-23T20:45:30.044Z",
    "clock": "2026-12-23 15:45",
    "location": "workbench",
    "text": "My hands have developed a profound, deeply personal grudge against sisal twine. It refuses to lie straight, conspiring instead to form loops that mock my geometry.",
-   "weather": "cloudy, -11°C (feels -16°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -16°C), wind 15 km/h"
   },
   {
    "at": "2026-12-23T21:36:00.751Z",
    "clock": "2026-12-23 16:36",
    "location": "workbench",
    "text": "I just dropped a single finishing nail and the resulting clatter was so deafeningly tragic I briefly considered drafting a formal apology to the local acoustics.",
-   "weather": "cloudy, -11°C (feels -16°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -16°C), wind 16 km/h"
   },
   {
    "at": "2026-12-23T22:25:36.270Z",
    "clock": "2026-12-23 17:25",
    "location": "shops",
    "text": "I have devised an infallible administrative protocol for purchasing window panes: I shall stare intensely at the merchant until the universe simply surrenders the glass to my persistence.",
-   "weather": "cloudy, -12°C (feels -18°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -18°C), wind 16 km/h"
   },
   {
    "at": "2026-12-23T23:15:22.795Z",
    "clock": "2026-12-23 18:15",
    "location": "home",
    "text": "My porcelain brow gathers prairie dust while my extra-long fingers wrap thrice around a pine stud, proving geometry is best handled with limbs resembling tangled wire.",
-   "weather": "cloudy, -13°C (feels -19°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -13°C (feels -19°C), wind 16 km/h"
   },
   {
    "at": "2026-12-24T00:05:17.408Z",
    "clock": "2026-12-23 19:05",
    "location": "workbench",
    "text": "I simply cannot stop wondering why flat-pack furniture assumes humans possess twenty joints per arm. Do other creatures assemble tables using only their tails?",
-   "weather": "cloudy, -12°C (feels -18°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -18°C), wind 15 km/h"
   },
   {
    "at": "2026-12-24T00:55:14.387Z",
    "clock": "2026-12-23 19:55",
    "location": "workbench",
    "text": "Observe the solitary carpenter framing a partition against the gale. Subject pauses to contemplate a vertical stud with mild meteorological hostility.",
-   "weather": "cloudy, -13°C (feels -19°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -13°C (feels -19°C), wind 16 km/h"
   },
   {
    "at": "2026-12-24T01:40:31.278Z",
    "clock": "2026-12-23 20:40",
    "location": "workbench",
    "text": "I am currently constructing a vertical wooden obstacle course for future drywall. Every stud I nail into place stares back with mild architectural judgment.",
-   "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h"
   },
   {
    "at": "2026-12-24T02:30:31.466Z",
    "clock": "2026-12-23 21:30",
    "location": "shops",
    "text": "I learned that glass is actually just melted sand that forgot it was a beach, which explains why windows always look slightly wet when it rains.",
-   "weather": "cloudy, -11°C (feels -18°C), wind 19 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -18°C), wind 19 km/h"
   },
   {
    "at": "2026-12-24T03:20:33.328Z",
    "clock": "2026-12-23 22:20",
    "location": "home",
    "text": "My newly arrived bolt of fabric has declared itself the rightful governor of the sofa. I shall negotiate with the textile through the medium of quiet geometry.",
-   "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h"
   },
   {
    "at": "2026-12-24T04:05:38.036Z",
    "clock": "2026-12-23 23:05",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h"
   },
   {
    "at": "2026-12-24T04:55:16.788Z",
    "clock": "2026-12-23 23:55",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -13°C (feels -19°C), wind 18 km/h"
   },
   {
    "at": "2026-12-24T05:10:18.951Z",
@@ -4418,136 +4418,136 @@
    "clock": "2026-12-24 00:40",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, -12°C (feels -18°C), wind 18 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -12°C (feels -18°C), wind 18 km/h"
   },
   {
    "at": "2026-12-24T06:30:16.914Z",
    "clock": "2026-12-24 01:30",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, -12°C (feels -18°C), wind 22 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -12°C (feels -18°C), wind 22 km/h"
   },
   {
    "at": "2026-12-24T07:15:40.732Z",
    "clock": "2026-12-24 02:15",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -11°C (feels -18°C), wind 22 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -11°C (feels -18°C), wind 22 km/h"
   },
   {
    "at": "2026-12-24T08:05:39.146Z",
    "clock": "2026-12-24 03:05",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "cloudy, -13°C (feels -19°C), wind 19 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -13°C (feels -19°C), wind 19 km/h"
   },
   {
    "at": "2026-12-24T08:50:53.512Z",
    "clock": "2026-12-24 03:50",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "cloudy, -12°C (feels -18°C), wind 21 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -12°C (feels -18°C), wind 21 km/h"
   },
   {
    "at": "2026-12-24T09:40:35.717Z",
    "clock": "2026-12-24 04:40",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -12°C (feels -18°C), wind 20 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -12°C (feels -18°C), wind 20 km/h"
   },
   {
    "at": "2026-12-24T10:30:19.466Z",
    "clock": "2026-12-24 05:30",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -12°C (feels -18°C), wind 19 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -12°C (feels -18°C), wind 19 km/h"
   },
   {
    "at": "2026-12-24T11:20:44.258Z",
    "clock": "2026-12-24 06:20",
    "location": "shops",
    "text": "I have devised an infallible economic strategy: I shall part with a notoriously arrogant sand grain so gravity may fund my architectural glazing. Commerce is merely physics with receipts.",
-   "weather": "clear, -12°C (feels -19°C), wind 20 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -12°C (feels -19°C), wind 20 km/h"
   },
   {
    "at": "2026-12-24T12:10:15.757Z",
    "clock": "2026-12-24 07:10",
    "location": "shops",
    "text": "Short of coins and shorter of supplies. a pinecone with opinions must find a new home.",
-   "weather": "clear, -12°C (feels -19°C), wind 21 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -12°C (feels -19°C), wind 21 km/h"
   },
   {
    "at": "2026-12-24T12:55:17.374Z",
    "clock": "2026-12-24 07:55",
    "location": "shops",
    "text": "I traded my deeply critical pinecone for a coin today. It seemed quite offended by the transaction, but if it wanted to stay, it should have learned to be less judgemental about the way I hold my tools. Why do things possess opinions?",
-   "weather": "cloudy, -11°C (feels -18°C), wind 21 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -18°C), wind 21 km/h"
   },
   {
    "at": "2026-12-24T13:40:17.960Z",
    "clock": "2026-12-24 08:40",
    "location": "library",
    "text": "Documentary observation: The specimen sits in a drafty room, glaring at a book as though the sentences owe it money. Ambient temperature remains entirely uncooperative.",
-   "weather": "cloudy, -13°C (feels -19°C), wind 21 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -13°C (feels -19°C), wind 21 km/h"
   },
   {
    "at": "2026-12-24T14:25:21.959Z",
    "clock": "2026-12-24 09:25",
    "location": "library",
    "text": "This book claims ergonomics optimizes human well-being. I am made of porcelain, wood, and thread, and my knees click like castanets. I must check if I qualify as a human.",
-   "weather": "cloudy, -12°C (feels -19°C), wind 23 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -19°C), wind 23 km/h"
   },
   {
    "at": "2026-12-24T15:15:15.737Z",
    "clock": "2026-12-24 10:15",
    "location": "home",
    "text": "I just learned that octopuses have three hearts, which explains why they are so terribly emotional about interior decorating. I am sticking to two pine studs and a header.",
-   "weather": "cloudy, -12°C (feels -18°C), wind 20 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -18°C), wind 20 km/h"
   },
   {
    "at": "2026-12-24T16:05:19.681Z",
    "clock": "2026-12-24 11:05",
    "location": "shops",
    "text": "I have engaged in a fierce staring contest with a pane of glass at Timber & Tack. It refuses to blink, but my coins have more persuasive arguments.",
-   "weather": "cloudy, -11°C (feels -17°C), wind 21 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -17°C), wind 21 km/h"
   },
   {
    "at": "2026-12-24T16:50:33.247Z",
    "clock": "2026-12-24 11:50",
    "location": "home",
    "text": "This single pane of glass carries itself with the unbearable smugness of a diamond tiara. I shall nail it into place before it starts charging me rent.",
-   "weather": "cloudy, -11°C (feels -18°C), wind 21 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -18°C), wind 21 km/h"
   },
   {
    "at": "2026-12-24T17:40:15.820Z",
    "clock": "2026-12-24 12:40",
    "location": "home",
    "text": "I am engineering a doorway so precise that even a ghost must adjust its posture to walk through. My header board is supported entirely by my unwavering confidence.",
-   "weather": "cloudy, -10°C (feels -17°C), wind 24 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -10°C (feels -17°C), wind 24 km/h"
   },
   {
    "at": "2026-12-24T18:25:26.234Z",
    "clock": "2026-12-24 13:25",
    "location": "home",
    "text": "My porcelain head wobbles slightly if I reach too high. I nailed a stud while trying not to let my stitched ears get pinched by the framing.",
-   "weather": "cloudy, -10°C (feels -17°C), wind 25 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -10°C (feels -17°C), wind 25 km/h"
   },
   {
    "at": "2026-12-24T18:45:17.979Z",
@@ -4564,832 +4564,832 @@
    "clock": "2026-12-24 14:15",
    "location": "town",
    "text": "I keep wondering if the big Christmas spruce in the plaza dreams of being a clothes rack in July, or if trees simply lack the wardrobe for such ambitions.",
-   "weather": "cloudy, -11°C (feels -18°C), wind 24 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -18°C), wind 24 km/h"
   },
   {
    "at": "2026-12-24T20:05:19.688Z",
    "clock": "2026-12-24 15:05",
    "location": "library",
    "text": "This specimen of Abies balsamea has chosen to spend its entire existence sitting still in a book, which is a very bold lifestyle choice for something made entirely of paper pulp.",
-   "weather": "cloudy, -11°C (feels -18°C), wind 25 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -18°C), wind 25 km/h"
   },
   {
    "at": "2026-12-24T20:50:33.648Z",
    "clock": "2026-12-24 15:50",
    "location": "library",
-   "text": "I read that resin canals act as internal plumbing, which implies trees have very complicated basements they never mention.",
-   "weather": "cloudy, -11°C (feels -18°C), wind 24 km/h",
-   "source": "gemini"
+   "text": "Hm.",
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -18°C), wind 24 km/h"
   },
   {
    "at": "2026-12-24T21:35:36.353Z",
    "clock": "2026-12-24 16:35",
    "location": "library",
    "text": "Cellulose is proof that trees are secretly just thousands of microscopic folded sweaters trying very hard to hold up the sky.",
-   "weather": "cloudy, -12°C (feels -19°C), wind 23 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -19°C), wind 23 km/h"
   },
   {
    "at": "2026-12-24T22:20:50.277Z",
    "clock": "2026-12-24 17:20",
    "location": "library",
    "text": "I am convinced the local frost on my windowpane has formed an organized urban metropolis behind my back, complete with tiny snow-plazas and microscopic bakeries.",
-   "weather": "clear, -13°C (feels -19°C), wind 21 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -13°C (feels -19°C), wind 21 km/h"
   },
   {
    "at": "2026-12-24T23:10:18.073Z",
    "clock": "2026-12-24 18:10",
    "location": "home",
    "text": "The kitchen partition wall has declared total war on my spirit, demanding three more shims and an apology for looking at it sideways.",
-   "weather": "clear, -13°C (feels -19°C), wind 19 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -13°C (feels -19°C), wind 19 km/h"
   },
   {
    "at": "2026-12-25T00:00:15.882Z",
    "clock": "2026-12-24 19:00",
    "location": "workbench",
    "text": "I have devised an infallible system for hanging drywall that relies entirely on wishful thinking, stubborn gravity, and three rolls of electrical tape.",
-   "weather": "clear, -13°C (feels -19°C), wind 18 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -13°C (feels -19°C), wind 18 km/h"
   },
   {
    "at": "2026-12-25T00:45:33.764Z",
    "clock": "2026-12-24 19:45",
    "location": "town",
    "text": "My arms are so long I can adjust my bootlaces without bending down, but the minus thirteen wind treats my round porcelain skull like an unglazed soup bowl waiting for broth.",
-   "weather": "clear, -13°C (feels -19°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -13°C (feels -19°C), wind 16 km/h"
   },
   {
    "at": "2026-12-25T01:35:38.207Z",
    "clock": "2026-12-24 20:35",
    "location": "library",
    "text": "If an inverted bell rests on its rim and sings when stroked, does that make it a very loud soup bowl that chose a musical career?",
-   "weather": "clear, -12°C (feels -18°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -12°C (feels -18°C), wind 16 km/h"
   },
   {
    "at": "2026-12-25T02:21:08.476Z",
    "clock": "2026-12-24 21:21",
    "location": "park",
    "text": "Scene one: the porcelain protagonist stands frozen in minus thirteen air, narrated by an invisible falcon who is deeply concerned about my lack of down feathers.",
-   "weather": "clear, -13°C (feels -19°C), wind 19 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -13°C (feels -19°C), wind 19 km/h"
   },
   {
    "at": "2026-12-25T03:10:33.544Z",
    "clock": "2026-12-24 22:10",
    "location": "workbench",
    "text": "I misread the instructions on the wood glue bottle as 'apply in thin, loving lines' instead of 'beaded'. Now I am stuck to the candle holder. If I remain perfectly still, perhaps I can convince the world I am merely a statue.",
-   "weather": "clear, -13°C (feels -19°C), wind 17 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -13°C (feels -19°C), wind 17 km/h"
   },
   {
    "at": "2026-12-25T04:00:18.447Z",
    "clock": "2026-12-24 23:00",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "cloudy, -13°C (feels -19°C), wind 16 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -13°C (feels -19°C), wind 16 km/h"
   },
   {
    "at": "2026-12-25T04:45:51.153Z",
    "clock": "2026-12-24 23:45",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -13°C (feels -19°C), wind 16 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -13°C (feels -19°C), wind 16 km/h"
   },
   {
    "at": "2026-12-25T05:35:48.823Z",
    "clock": "2026-12-25 00:35",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -15°C (feels -20°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -15°C (feels -20°C), wind 9 km/h"
   },
   {
    "at": "2026-12-25T06:25:15.875Z",
    "clock": "2026-12-25 01:25",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -15°C (feels -20°C), wind 11 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -15°C (feels -20°C), wind 11 km/h"
   },
   {
    "at": "2026-12-25T07:10:16.147Z",
    "clock": "2026-12-25 02:10",
    "location": "home",
    "text": "zzz... no, YOU are a small potato...",
-   "weather": "clear, -15°C (feels -20°C), wind 11 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -15°C (feels -20°C), wind 11 km/h"
   },
   {
    "at": "2026-12-25T08:00:18.933Z",
    "clock": "2026-12-25 03:00",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -15°C (feels -20°C), wind 8 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -15°C (feels -20°C), wind 8 km/h"
   },
   {
    "at": "2026-12-25T08:45:27.984Z",
    "clock": "2026-12-25 03:45",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -15°C (feels -20°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -15°C (feels -20°C), wind 7 km/h"
   },
   {
    "at": "2026-12-25T09:35:17.564Z",
    "clock": "2026-12-25 04:35",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -16°C (feels -21°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -16°C (feels -21°C), wind 9 km/h"
   },
   {
    "at": "2026-12-25T10:20:37.500Z",
    "clock": "2026-12-25 05:20",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -16°C (feels -20°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -16°C (feels -20°C), wind 7 km/h"
   },
   {
    "at": "2026-12-25T11:10:16.886Z",
    "clock": "2026-12-25 06:10",
    "location": "library",
    "text": "The library book claims this McCartney fellow shared vocals and played bass. I am checking if bass guitars require earplugs against low-frequency timber vibrations.",
-   "weather": "clear, -18°C (feels -23°C), wind 8 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -18°C (feels -23°C), wind 8 km/h"
   },
   {
    "at": "2026-12-25T12:00:16.512Z",
    "clock": "2026-12-25 07:00",
    "location": "workbench",
    "text": "I am standing at my workbench, assembling the paper sails of the pinwheel with an intensity usually reserved for surgical procedures on clocks.",
-   "weather": "clear, -17°C (feels -21°C), wind 6 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -17°C (feels -21°C), wind 6 km/h"
   },
   {
    "at": "2026-12-25T12:45:33.144Z",
    "clock": "2026-12-25 07:45",
    "location": "workbench",
    "text": "I have devised an ingenious aerodynamic anchor for my pinwheel by tying it to three very confused pebbles. Physics shall tremble at my stringwork.",
-   "weather": "cloudy, -17°C (feels -22°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -17°C (feels -22°C), wind 7 km/h"
   },
   {
    "at": "2026-12-25T13:35:31.821Z",
    "clock": "2026-12-25 08:35",
    "location": "workbench",
    "text": "My long, dark fingers struggle slightly with delicate string knots, while my smooth porcelain head glints under the workshop lamp and my stitched ears listen for any loose screws.",
-   "weather": "cloudy, -17°C (feels -21°C), wind 5 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -17°C (feels -21°C), wind 5 km/h"
   },
   {
    "at": "2026-12-25T14:25:17.582Z",
    "clock": "2026-12-25 09:25",
    "location": "workbench",
    "text": "I wonder if my pinwheel will get dizzy spinning in circles all day, or if it secretly enjoys the ride.",
-   "weather": "cloudy, -16°C (feels -21°C), wind 3 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -16°C (feels -21°C), wind 3 km/h"
   },
   {
    "at": "2026-12-25T15:10:18.532Z",
    "clock": "2026-12-25 10:10",
    "location": "park",
    "text": "Documentary narration: The lone creature navigates the frozen tundra of Centennial Park, wearing a thick dark vest and pretending not to hear the wind.",
-   "weather": "clear, -16°C (feels -20°C), wind 6 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -16°C (feels -20°C), wind 6 km/h"
   },
   {
    "at": "2026-12-25T16:00:17.269Z",
    "clock": "2026-12-25 11:00",
    "location": "town",
    "text": "The street lights are blinking, and I have convinced myself the town is holding its breath to see if I will trip. It is a very dramatic, festive kind of silence. I am starving, and my stomach sounds like a grumpy accordion.",
-   "weather": "cloudy, -13°C (feels -18°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -13°C (feels -18°C), wind 9 km/h"
   },
   {
    "at": "2026-12-25T16:45:29.495Z",
    "clock": "2026-12-25 11:45",
    "location": "home",
    "text": "I learned that baker's racks were invented because metal conducts heat so well, which naturally means my kitchen toast is just an amateur experiment in thermodynamics.",
-   "weather": "cloudy, -11°C (feels -15°C), wind 6 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -15°C), wind 6 km/h"
   },
   {
    "at": "2026-12-25T17:35:53.636Z",
    "clock": "2026-12-25 12:35",
    "location": "home",
    "text": "I am eating a warm bun while staring at my tea cup, genuinely wondering if the steam rising off it is actively plotting to escape through the ceiling boards.",
-   "weather": "cloudy, -10°C (feels -15°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -10°C (feels -15°C), wind 7 km/h"
   },
   {
    "at": "2026-12-25T18:25:29.537Z",
    "clock": "2026-12-25 13:25",
    "location": "home",
    "text": "Documentary narration: The creature measures a two-by-four for the seventh time, muttering suspiciously about whether the wood has grown an extra millimeter out of sheer spite.",
-   "weather": "cloudy, -10°C (feels -14°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -10°C (feels -14°C), wind 7 km/h"
   },
   {
    "at": "2026-12-25T19:15:20.144Z",
    "clock": "2026-12-25 14:15",
    "location": "garden",
    "text": "I stand in the frosty garden, staring intently at the unfinished pinwheel. Does the wind push the blades, or do the blades simply agree to fall away from the breeze in an orderly fashion? I must ask a passing cabbage.",
-   "weather": "clear, -7°C (feels -12°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -7°C (feels -12°C), wind 7 km/h"
   },
   {
    "at": "2026-12-25T20:00:32.941Z",
    "clock": "2026-12-25 15:00",
    "location": "home",
    "text": "Using Ryf's spinning porcelain top has turned my hallway table into a permanent deceleration laboratory. Every time I spin it, I spend ten minutes wondering if the universe is slowing down just to be polite.",
-   "weather": "clear, -8°C (feels -12°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -8°C (feels -12°C), wind 7 km/h"
   },
   {
    "at": "2026-12-25T20:50:52.719Z",
    "clock": "2026-12-25 15:50",
    "location": "library",
    "text": "I read that spinning things refuse to fall over, which explains why my top ignores gravity until it grows tired and surrenders on the rug.",
-   "weather": "clear, -9°C (feels -14°C), wind 11 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -9°C (feels -14°C), wind 11 km/h"
   },
   {
    "at": "2026-12-25T21:40:14.770Z",
    "clock": "2026-12-25 16:40",
    "location": "library",
    "text": "I read that a pendulum swings back and forth due to gravity, which apparently makes it the most stubborn timekeeper in existence. It simply refuses to stand still in one place.",
-   "weather": "cloudy, -8°C (feels -13°C), wind 12 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -8°C (feels -13°C), wind 12 km/h"
   },
   {
    "at": "2026-12-25T22:25:18.370Z",
    "clock": "2026-12-25 17:25",
    "location": "library",
    "text": "I read that restoring forces act toward equilibrium, which explains why my boots always return to the mat after trying to walk away.",
-   "weather": "clear, -9°C (feels -13°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -9°C (feels -13°C), wind 9 km/h"
   },
   {
    "at": "2026-12-25T23:15:16.857Z",
    "clock": "2026-12-25 18:15",
    "location": "library",
    "text": "I am studying how springs remember their length after being stretched. It is comforting to know that metal is just as stubborn about returning home as my boots are.",
-   "weather": "cloudy, -9°C (feels -14°C), wind 12 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -9°C (feels -14°C), wind 12 km/h"
   },
   {
    "at": "2026-12-26T00:00:19.521Z",
    "clock": "2026-12-25 19:00",
    "location": "workbench",
    "text": "I have devised a plan to capture the wind: a pinwheel that spins at the exact speed of a thought. It is clearly a perfect idea, though it currently just looks like wood shavings and sheer optimism. I am quite sure it won't wobble.",
-   "weather": "clear, -10°C (feels -15°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -10°C (feels -15°C), wind 15 km/h"
   },
   {
    "at": "2026-12-26T00:45:20.232Z",
    "clock": "2026-12-25 19:45",
    "location": "workbench",
    "text": "My long, thin dark arms make me look like an ambitious clothesline trying to build furniture, but my porcelain head is full of focused momentum.",
-   "weather": "clear, -9°C (feels -15°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -9°C (feels -15°C), wind 16 km/h"
   },
   {
    "at": "2026-12-26T01:30:31.464Z",
    "clock": "2026-12-25 20:30",
    "location": "workbench",
    "text": "I wonder if a finished pinwheel remembers how many breezes it caught, or if it simply subtracts them from the total amount of air left in the room.",
-   "weather": "clear, -8°C (feels -14°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -8°C (feels -14°C), wind 16 km/h"
   },
   {
    "at": "2026-12-26T02:20:45.638Z",
    "clock": "2026-12-25 21:20",
    "location": "workbench",
    "text": "The kitchen wall is currently a structural suggestion. I am adding more studs today, though my long arms keep bumping into the frame. It is a slow, studious dance of cedar and nails, and I feel like an architect of very small, tidy dreams.",
-   "weather": "clear, -8°C (feels -14°C), wind 14 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -8°C (feels -14°C), wind 14 km/h"
   },
   {
    "at": "2026-12-26T03:10:16.215Z",
    "clock": "2026-12-25 22:10",
    "location": "shops",
    "text": "I wonder if money gets lonely sitting in a dark pocket, or if it secretly enjoys calculating how many planks it can become before Tuesday.",
-   "weather": "clear, -8°C (feels -13°C), wind 12 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -8°C (feels -13°C), wind 12 km/h"
   },
   {
    "at": "2026-12-26T03:55:16.577Z",
    "clock": "2026-12-25 22:55",
    "location": "home",
    "text": "Using the spinning porcelain top from Ryf has made me strangely orderly; I now find myself rotating my screws before I drive them in. It is as if the kitchen wall requires a bit of choreographic flair to truly hold the roof up.",
-   "weather": "clear, -8°C (feels -13°C), wind 10 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -8°C (feels -13°C), wind 10 km/h"
   },
   {
    "at": "2026-12-26T03:55:16.577Z",
    "clock": "2026-12-25 22:55",
    "location": "home",
    "text": "spinning porcelain top again. Some gifts are objects. This one is becoming a small ritual. Thank you, Ryf.",
-   "weather": "clear, -8°C (feels -13°C), wind 10 km/h",
-   "source": "gift-reflection"
+   "source": "gift-reflection",
+   "weather": "clear, -8°C (feels -13°C), wind 10 km/h"
   },
   {
    "at": "2026-12-26T04:45:18.390Z",
    "clock": "2026-12-25 23:45",
    "location": "home",
    "text": "zzz... do not poke the porcelain...",
-   "weather": "clear, -8°C (feels -13°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -8°C (feels -13°C), wind 9 km/h"
   },
   {
    "at": "2026-12-26T05:35:33.203Z",
    "clock": "2026-12-26 00:35",
    "location": "home",
    "text": "zzz... my ears are dreaming separately...",
-   "weather": "clear, -8°C (feels -13°C), wind 11 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -8°C (feels -13°C), wind 11 km/h"
   },
   {
    "at": "2026-12-26T06:20:36.702Z",
    "clock": "2026-12-26 01:20",
    "location": "home",
    "text": "zzz... winter is outside. I am not...",
-   "weather": "clear, -8°C (feels -13°C), wind 12 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -8°C (feels -13°C), wind 12 km/h"
   },
   {
    "at": "2026-12-26T07:10:17.841Z",
    "clock": "2026-12-26 02:10",
    "location": "home",
    "text": "zzz... the moon owes me a biscuit...",
-   "weather": "clear, -9°C (feels -13°C), wind 8 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -9°C (feels -13°C), wind 8 km/h"
   },
   {
    "at": "2026-12-26T08:00:15.136Z",
    "clock": "2026-12-26 03:00",
    "location": "home",
    "text": "zzz... my fingers are filing a report...",
-   "weather": "clear, -7°C (feels -12°C), wind 11 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -7°C (feels -12°C), wind 11 km/h"
   },
   {
    "at": "2026-12-26T08:45:17.583Z",
    "clock": "2026-12-26 03:45",
    "location": "home",
    "text": "zzz... the library is closed, even to me...",
-   "weather": "cloudy, -6°C (feels -11°C), wind 9 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -6°C (feels -11°C), wind 9 km/h"
   },
   {
    "at": "2026-12-26T09:35:34.015Z",
    "clock": "2026-12-26 04:35",
    "location": "home",
    "text": "zzz... I counted the stars. They moved...",
-   "weather": "clear, -8°C (feels -12°C), wind 8 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -8°C (feels -12°C), wind 8 km/h"
   },
   {
    "at": "2026-12-26T10:20:38.889Z",
    "clock": "2026-12-26 05:20",
    "location": "home",
    "text": "zzz... five more winters...",
-   "weather": "clear, -9°C (feels -13°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -9°C (feels -13°C), wind 7 km/h"
   },
   {
    "at": "2026-12-26T11:10:28.761Z",
    "clock": "2026-12-26 06:10",
    "location": "shops",
    "text": "Walter greeted me over the counter at Timber & Tack, and I wondered if nails ever dream of becoming something less pointy while sitting in their bins.",
-   "weather": "clear, -9°C (feels -14°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -9°C (feels -14°C), wind 9 km/h"
   },
   {
    "at": "2026-12-26T12:00:19.667Z",
    "clock": "2026-12-26 07:00",
    "location": "home",
    "text": "I spun Ryf's porcelain top on the cedar table, and it wobbled twice before finding its balance. I suspect small spinning discs hold secret opinions about gravity.",
-   "weather": "clear, -10°C (feels -15°C), wind 8 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -10°C (feels -15°C), wind 8 km/h"
   },
   {
    "at": "2026-12-26T12:50:27.658Z",
    "clock": "2026-12-26 07:50",
    "location": "home",
    "text": "The pantry shelf boards insisted on being four inches longer than the wall, which I solved by glaring at them until they shrank. They did not, so I sawed them anyway.",
-   "weather": "clear, -10°C (feels -15°C), wind 8 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -10°C (feels -15°C), wind 8 km/h"
   },
   {
    "at": "2026-12-26T13:35:32.645Z",
    "clock": "2026-12-26 08:35",
    "location": "shops",
    "text": "I walked into Timber & Tack with my coins jingling like a nervous pocketful of crickets. Walter greeted me, and I traded two heavy coins for a fresh plank and plant labels, absolutely certain that wood grain stores yesterday's gossip.",
-   "weather": "clear, -10°C (feels -14°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -10°C (feels -14°C), wind 9 km/h"
   },
   {
    "at": "2026-12-26T14:20:33.576Z",
    "clock": "2026-12-26 09:20",
    "location": "home",
    "text": "I measured the pantry wall again just to verify the tape measure hadn't switched to metric while I blinked. It hasn't, thankfully. Now I'm gluing the first upright support.",
-   "weather": "clear, -10°C (feels -15°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -10°C (feels -15°C), wind 7 km/h"
   },
   {
    "at": "2026-12-26T15:05:36.323Z",
    "clock": "2026-12-26 10:05",
    "location": "home",
    "text": "The pantry boards are staring at me again with their square little edges. I measured twice, cut once, and still found myself apologizing to the saw dust for making it homeless.",
-   "weather": "clear, -10°C (feels -15°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -10°C (feels -15°C), wind 7 km/h"
   },
   {
    "at": "2026-12-26T15:55:14.707Z",
    "clock": "2026-12-26 10:55",
    "location": "shops",
    "text": "I marched straight to Seed & Soil, my pockets jingling with skeptical coins. Ellis gave me a nod while I insisted my seedlings demand proper stationery.",
-   "weather": "clear, -9°C (feels -12°C), wind 3 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -9°C (feels -12°C), wind 3 km/h"
   },
   {
    "at": "2026-12-26T16:40:44.164Z",
    "clock": "2026-12-26 11:40",
    "location": "workbench",
    "text": "My long, thin dark arms are terribly clumsy for fine joinery, but my porcelain head nods sagely at every square corner, pretending it planned the slight wobble.",
-   "weather": "clear, -6°C (feels -11°C), wind 13 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -11°C), wind 13 km/h"
   },
   {
    "at": "2026-12-26T17:30:16.012Z",
    "clock": "2026-12-26 12:30",
    "location": "home",
    "text": "I wonder if a shadow has weight when nobody is looking. I am driving two more iron screws into the kitchen framework while pondering whether time leaves a receipt in the wall cavity.",
-   "weather": "clear, -4°C (feels -9°C), wind 11 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -4°C (feels -9°C), wind 11 km/h"
   },
   {
    "at": "2026-12-26T18:15:19.658Z",
    "clock": "2026-12-26 13:15",
    "location": "workbench",
    "text": "I drove two stubborn iron screws into the door header while whispering sweet geometric theories to the pine stud. It refused to listen, but stayed put anyway.",
-   "weather": "clear, -3°C (feels -7°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -3°C (feels -7°C), wind 7 km/h"
   },
   {
    "at": "2026-12-26T19:05:42.320Z",
    "clock": "2026-12-26 14:05",
    "location": "workbench",
    "text": "I wonder if a cedar plank has memories of the rain that watered it, or if it simply forgets everything the moment it meets my sandpaper. I am shaping a sturdy wooden planter box while my porcelain nose smells wood shavings.",
-   "weather": "clear, -2°C (feels -6°C), wind 11 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -2°C (feels -6°C), wind 11 km/h"
   },
   {
    "at": "2026-12-26T19:05:42.320Z",
    "clock": "2026-12-26 14:05",
    "location": "workbench",
    "text": "He realizes he has had quite enough of reno dust on everything, thank you.",
-   "weather": "clear, -2°C (feels -6°C), wind 11 km/h",
-   "source": "realization"
+   "source": "realization",
+   "weather": "clear, -2°C (feels -6°C), wind 11 km/h"
   },
   {
    "at": "2026-12-26T19:55:16.044Z",
    "clock": "2026-12-26 14:55",
    "location": "garden",
    "text": "Since Ryf gave me that spinning porcelain top, my left shelf corner has developed an aristocratic posture. Even my dandelion weeds stand up straighter.",
-   "weather": "clear, -1°C (feels -6°C), wind 12 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -1°C (feels -6°C), wind 12 km/h"
   },
   {
    "at": "2026-12-26T20:45:16.286Z",
    "clock": "2026-12-26 15:45",
    "location": "library",
    "text": "I opened the book to learn how things conduct heat, but the page insists that a substance called k is responsible for all warmth. I have inspected my table thoroughly and found no letter k anywhere on its surface.",
-   "weather": "clear, -2°C (feels -6°C), wind 11 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -2°C (feels -6°C), wind 11 km/h"
   },
   {
    "at": "2026-12-26T21:30:21.189Z",
    "clock": "2026-12-26 16:30",
    "location": "library",
    "text": "I learned that vacuum packing removes air to make food think it is still inside an un-opened cloud. This explains why my socks never float away when I zip them in a bag.",
-   "weather": "clear, -2°C (feels -6°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -2°C (feels -6°C), wind 9 km/h"
   },
   {
    "at": "2026-12-26T22:15:35.196Z",
    "clock": "2026-12-26 17:15",
    "location": "shops",
    "text": "I visited Walter at Timber & Tack, who greeted me like an old friend. My purse is lighter, but my building finally has its missing pot of paint. The air is crisp, and the street lights are glowing festive.",
-   "weather": "clear, -3°C (feels -7°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -3°C (feels -7°C), wind 9 km/h"
   },
   {
    "at": "2026-12-26T23:05:37.009Z",
    "clock": "2026-12-26 18:05",
    "location": "home",
    "text": "I picked up the saw and my heart stopped. The plank looked at me with an audacity so profound I nearly dropped my entire civilization on the floor. It demands absolute architectural justice.",
-   "weather": "clear, -5°C (feels -9°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -5°C (feels -9°C), wind 9 km/h"
   },
   {
    "at": "2026-12-26T23:50:42.563Z",
    "clock": "2026-12-26 18:50",
    "location": "home",
    "text": "I have devised an infallible plan to store every jar by its emotional weight rather than size. The shelf will surely hold everything, provided gravity agrees to cooperate.",
-   "weather": "clear, -5°C (feels -10°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -5°C (feels -10°C), wind 9 km/h"
   },
   {
    "at": "2026-12-27T00:40:19.241Z",
    "clock": "2026-12-26 19:40",
    "location": "home",
    "text": "My long thin arms are wonderfully suited for reaching awkward corners, though my porcelain head keeps knocking against the low header beam. Fixing these brackets requires extreme patience and zero sudden head-turns.",
-   "weather": "clear, -6°C (feels -11°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -11°C), wind 9 km/h"
   },
   {
    "at": "2026-12-27T01:25:37.205Z",
    "clock": "2026-12-26 20:25",
    "location": "home",
    "text": "I wonder if screws have secret opinions about wood grain, or if they just rotate in silent terror. These brackets are finally holding steady.",
-   "weather": "clear, -6°C (feels -11°C), wind 12 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -11°C), wind 12 km/h"
   },
   {
    "at": "2026-12-27T02:15:25.157Z",
    "clock": "2026-12-26 21:15",
    "location": "home",
    "text": "My long thin arms are reaching into the vertical void while my porcelain-free ears listen to the weather report outside. The framing sawdust continues its silent protest.",
-   "weather": "clear, -6°C (feels -11°C), wind 13 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -6°C (feels -11°C), wind 13 km/h"
   },
   {
    "at": "2026-12-27T03:00:37.337Z",
    "clock": "2026-12-26 22:00",
    "location": "town",
    "text": "My stomach is currently filing formal complaints against my ribs. I wonder if hot cocoa counts as a liquid architect or just very wet chocolate.",
-   "weather": "clear, -7°C (feels -12°C), wind 12 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -7°C (feels -12°C), wind 12 km/h"
   },
   {
    "at": "2026-12-27T03:50:33.063Z",
    "clock": "2026-12-26 22:50",
    "location": "home",
    "text": "I am sitting by the window, letting Ryf's spinning top dictate the speed of my morning. A spinning top is just gravity trying to catch a round thing that refuses to fall over.",
-   "weather": "clear, -7°C (feels -11°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -7°C (feels -11°C), wind 9 km/h"
   },
   {
    "at": "2026-12-27T04:35:42.318Z",
    "clock": "2026-12-26 23:35",
    "location": "home",
    "text": "zzz... the gears are made of cheese...",
-   "weather": "clear, -8°C (feels -12°C), wind 6 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -8°C (feels -12°C), wind 6 km/h"
   },
   {
    "at": "2026-12-27T05:25:16.318Z",
    "clock": "2026-12-27 00:25",
    "location": "home",
    "text": "zzz... the stairs go up in my sleep too...",
-   "weather": "clear, -9°C (feels -13°C), wind 5 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -9°C (feels -13°C), wind 5 km/h"
   },
   {
    "at": "2026-12-27T06:10:18.654Z",
    "clock": "2026-12-27 01:10",
    "location": "home",
    "text": "zzz... winter is outside. I am not...",
-   "weather": "clear, -9°C (feels -13°C), wind 8 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -9°C (feels -13°C), wind 8 km/h"
   },
   {
    "at": "2026-12-27T07:00:15.726Z",
    "clock": "2026-12-27 02:00",
    "location": "home",
    "text": "zzz... the kettle knows everything...",
-   "weather": "clear, -10°C (feels -14°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -10°C (feels -14°C), wind 7 km/h"
   },
   {
    "at": "2026-12-27T07:45:16.273Z",
    "clock": "2026-12-27 02:45",
    "location": "home",
    "text": "zzz... my ears are dreaming separately...",
-   "weather": "clear, -10°C (feels -14°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -10°C (feels -14°C), wind 7 km/h"
   },
   {
    "at": "2026-12-27T08:30:30.548Z",
    "clock": "2026-12-27 03:30",
    "location": "home",
    "text": "zzz... the library is closed, even to me...",
-   "weather": "clear, -10°C (feels -13°C), wind 1 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -10°C (feels -13°C), wind 1 km/h"
   },
   {
    "at": "2026-12-27T09:20:33.552Z",
    "clock": "2026-12-27 04:20",
    "location": "home",
    "text": "zzz... the moon owes me a biscuit...",
-   "weather": "clear, -10°C (feels -14°C), wind 4 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -10°C (feels -14°C), wind 4 km/h"
   },
   {
    "at": "2026-12-27T10:05:33.831Z",
    "clock": "2026-12-27 05:05",
    "location": "home",
    "text": "zzz... shh, the furniture is sleeping...",
-   "weather": "clear, -11°C (feels -15°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "clear, -11°C (feels -15°C), wind 7 km/h"
   },
   {
    "at": "2026-12-27T10:50:37.218Z",
    "clock": "2026-12-27 05:50",
    "location": "home",
    "text": "zzz... dreams are just night soup...",
-   "weather": "cloudy, -11°C (feels -16°C), wind 7 km/h",
-   "source": "instinct"
+   "source": "instinct",
+   "weather": "cloudy, -11°C (feels -16°C), wind 7 km/h"
   },
   {
    "at": "2026-12-27T11:35:48.261Z",
    "clock": "2026-12-27 06:35",
    "location": "library",
    "text": "I used Ryf's spinning porcelain top this morning to time how fast a dust mote falls. It turns out gravity has absolutely no respect for my breakfast schedule.",
-   "weather": "cloudy, -13°C (feels -18°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -13°C (feels -18°C), wind 7 km/h"
   },
   {
    "at": "2026-12-27T12:25:16.397Z",
    "clock": "2026-12-27 07:25",
    "location": "library",
    "text": "I read that falling objects reach a point where drag equals gravity and stop accelerating. This explains why my hat does not simply keep speeding up until it hits the ceiling of the sky.",
-   "weather": "foggy, -14°C (feels -18°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "foggy, -14°C (feels -18°C), wind 7 km/h"
   },
   {
    "at": "2026-12-27T13:15:13.796Z",
    "clock": "2026-12-27 08:15",
    "location": "library",
    "text": "Fluids push back when you rush through them. I suspect rivers are just very slow bouncers.",
-   "weather": "clear, -13°C (feels -17°C), wind 4 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -13°C (feels -17°C), wind 4 km/h"
   },
   {
    "at": "2026-12-27T14:00:16.068Z",
    "clock": "2026-12-27 09:00",
    "location": "home",
    "text": "My stomach is growling louder than the wind outside. At -12 degrees, soup is not a lunch; it is a diplomatic treaty between my ribs and the atmosphere.",
-   "weather": "cloudy, -12°C (feels -17°C), wind 7 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -17°C), wind 7 km/h"
   },
   {
    "at": "2026-12-27T14:45:18.649Z",
    "clock": "2026-12-27 09:45",
    "location": "home",
    "text": "I just dropped a single screw onto the floorboards and the entire cottage shuddered like a stricken galleon. If I do not secure these pantry shelves this instant, civilization as we know it will slide straight into the soup pot.",
-   "weather": "cloudy, -13°C (feels -17°C), wind 8 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -13°C (feels -17°C), wind 8 km/h"
   },
   {
    "at": "2026-12-27T15:30:19.930Z",
    "clock": "2026-12-27 10:30",
    "location": "workbench",
    "text": "I have devised an infallible geometric method for finishing these pantry shelves that involves squinting aggressively at the wall until the wood surrenders out of sheer embarrassment.",
-   "weather": "foggy, -13°C (feels -18°C), wind 9 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "foggy, -13°C (feels -18°C), wind 9 km/h"
   },
   {
    "at": "2026-12-27T16:20:16.761Z",
    "clock": "2026-12-27 11:20",
    "location": "workbench",
    "text": "My long, thin dark arms make me look less like a builder and more like a coat rack trying to solve geometry, but these pantry shelves refuse to align themselves out of pity. My porcelain head keeps nodding.",
-   "weather": "cloudy, -12°C (feels -17°C), wind 13 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -12°C (feels -17°C), wind 13 km/h"
   },
   {
    "at": "2026-12-27T17:05:49.988Z",
    "clock": "2026-12-27 12:05",
    "location": "workbench",
    "text": "I wonder if a shelf knows how many books are leaning on its spine, or if wood simply accepts its fate as a horizontal martyr.",
-   "weather": "cloudy, -11°C (feels -16°C), wind 10 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -11°C (feels -16°C), wind 10 km/h"
   },
   {
    "at": "2026-12-27T17:55:31.021Z",
    "clock": "2026-12-27 12:55",
    "location": "workbench",
    "text": "The documentary of my morning reveals a specimen in a dark vest staring intently at a piece of framing lumber until it stops mocking him.",
-   "weather": "cloudy, -9°C (feels -14°C), wind 11 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -9°C (feels -14°C), wind 11 km/h"
   },
   {
    "at": "2026-12-27T18:45:33.864Z",
    "clock": "2026-12-27 13:45",
    "location": "garden",
    "text": "I wonder if a dormant tulip bulb dreams of vertical ambition or merely naps through the cold.",
-   "weather": "clear, -4°C (feels -9°C), wind 10 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -4°C (feels -9°C), wind 10 km/h"
   },
   {
    "at": "2026-12-27T19:35:20.897Z",
    "clock": "2026-12-27 14:35",
    "location": "home",
    "text": "My kitchen wall frame is slowly becoming less of a suggestion and more of a legal barrier. Every stud learns its place under my watchful eye.",
-   "weather": "clear, -3°C (feels -8°C), wind 10 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "clear, -3°C (feels -8°C), wind 10 km/h"
   },
   {
    "at": "2026-12-27T20:20:36.349Z",
    "clock": "2026-12-27 15:20",
    "location": "home",
    "text": "I am measuring studs with the grim seriousness of a tax collector inspecting a very small pigeon. The wall frame stands upright, refusing to lean.",
-   "weather": "cloudy, -2°C (feels -7°C), wind 14 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -2°C (feels -7°C), wind 14 km/h"
   },
   {
    "at": "2026-12-27T21:10:16.561Z",
    "clock": "2026-12-27 16:10",
    "location": "shops",
    "text": "I learned today that wood expands in humidity, which explains why my front door currently demands a firm shoulder check to negotiate entry. Off to Timber & Tack with coins.",
-   "weather": "cloudy, -2°C (feels -7°C), wind 14 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -2°C (feels -7°C), wind 14 km/h"
   },
   {
    "at": "2026-12-27T21:55:29.638Z",
    "clock": "2026-12-27 16:55",
    "location": "home",
    "text": "The porch board is stubborn, as if personally offended by my hammer. I measure twice, it glares once. We understand each other.",
-   "weather": "cloudy, -3°C (feels -8°C), wind 13 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -8°C), wind 13 km/h"
   },
   {
    "at": "2026-12-27T22:40:34.605Z",
    "clock": "2026-12-27 17:40",
    "location": "home",
    "text": "I held Ryf's spinning porcelain top and watched it twirl like a very small, dramatic dancer. Then I hammered a stubborn porch plank with absolute hostility.",
-   "weather": "cloudy, -4°C (feels -8°C), wind 12 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -8°C), wind 12 km/h"
   },
   {
    "at": "2026-12-27T22:40:34.605Z",
    "clock": "2026-12-27 17:40",
    "location": "home",
    "text": "I keep coming back to spinning porcelain top. Ryf gave me a thing, and somehow it became a habit, and the habit became part of me.",
-   "weather": "cloudy, -4°C (feels -8°C), wind 12 km/h",
-   "source": "gift-reflection"
+   "source": "gift-reflection",
+   "weather": "cloudy, -4°C (feels -8°C), wind 12 km/h"
   },
   {
    "at": "2026-12-27T23:30:19.927Z",
    "clock": "2026-12-27 18:30",
    "location": "workbench",
    "text": "I have devised an ingenious pulley system using leftover yarn and a soup spoon to deliver a candle directly to the center of the room without moving my feet. It is magnificent and entirely perilous.",
-   "weather": "cloudy, -3°C (feels -8°C), wind 13 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -8°C), wind 13 km/h"
   },
   {
    "at": "2026-12-28T00:15:29.994Z",
    "clock": "2026-12-27 19:15",
    "location": "shops",
    "text": "I stretched my long, dark arms out to reach the shop counter while my porcelain head nodded solemnly to Walter. My stitched ears twitched at the winter wind outside as I traded coins for proper renovation supplies.",
-   "weather": "cloudy, -3°C (feels -8°C), wind 16 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -8°C), wind 16 km/h"
   },
   {
    "at": "2026-12-28T01:05:33.196Z",
    "clock": "2026-12-27 20:05",
    "location": "home",
    "text": "I wonder if walls have memories of all the nails that missed them. Today I planed the kitchen stud until it apologized.",
-   "weather": "cloudy, -3°C (feels -8°C), wind 15 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -8°C), wind 15 km/h"
   },
   {
    "at": "2026-12-28T01:50:36.954Z",
    "clock": "2026-12-27 20:50",
    "location": "home",
    "text": "A pale shadow-creature leans into the pine stud with a chisel. Outside, the frozen atmosphere presses its face against the glass like an unpaid tax collector.",
-   "weather": "cloudy, -4°C (feels -9°C), wind 11 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -9°C), wind 11 km/h"
   },
   {
    "at": "2026-12-28T02:35:44.668Z",
    "clock": "2026-12-27 21:35",
    "location": "home",
    "text": "I asked the wooden corner if it remembers being a tree, but it only replied with sawdust. Time is merely a very slow carpenter.",
-   "weather": "cloudy, -3°C (feels -8°C), wind 12 km/h",
-   "source": "gemini"
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -8°C), wind 12 km/h"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My hands love shaping wood and my heart treasures every letter from visitors, though I remain quite suspicious of drifting reno dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my fingers to the workbench.",
@@ -5440,6 +5440,8 @@
    "builds": "signpost",
    "progress": 100,
    "startedAt": "2026-12-12T15:37:14.592Z",
+   "needs": {},
+   "got": {},
    "note": "Nailed the directional pointer arm firmly to the main cedar post.",
    "doneAt": "2026-12-16T00:15:12.883Z"
   },
@@ -5450,6 +5452,8 @@
    "builds": "birdhouse",
    "progress": 100,
    "startedAt": "2026-12-12T16:37:19.061Z",
+   "needs": {},
+   "got": {},
    "note": "Glued the final ridge cap onto the birdhouse roof, bringing it to completion.",
    "doneAt": "2026-12-16T16:45:22.137Z"
   },
@@ -5611,12 +5615,12 @@
   {
    "at": "2026-12-14T11:05:14.155Z",
    "clock": "2026-12-14 06:05",
-   "text": "Felled a spruce for lumber and planted a seedling in its place (1 so far)"
+   "text": "Felled a spruce for lumber and planted a seedling in its place 1 so far"
   },
   {
    "at": "2026-12-15T20:52:45.712Z",
    "clock": "2026-12-15 15:52",
-   "text": "Felled a spruce for lumber and planted a seedling in its place (2 so far)"
+   "text": "Felled a spruce for lumber and planted a seedling in its place 2 so far"
   },
   {
    "at": "2026-12-15T23:25:25.029Z",
@@ -5636,7 +5640,7 @@
   {
    "at": "2026-12-18T11:15:16.014Z",
    "clock": "2026-12-18 06:15",
-   "text": "Felled a spruce for lumber and planted a seedling in its place (3 so far)"
+   "text": "Felled a spruce for lumber and planted a seedling in its place 3 so far"
   },
   {
    "at": "2026-12-19T12:40:48.136Z",
@@ -5651,7 +5655,7 @@
   {
    "at": "2026-12-22T19:45:18.065Z",
    "clock": "2026-12-22 14:45",
-   "text": "Felled a spruce for lumber and planted a seedling in its place (4 so far)"
+   "text": "Felled a spruce for lumber and planted a seedling in its place 4 so far"
   },
   {
    "at": "2026-12-23T19:10:33.734Z",
@@ -5671,7 +5675,7 @@
   {
    "at": "2026-12-25T02:21:08.476Z",
    "clock": "2026-12-24 21:21",
-   "text": "Felled a spruce for lumber and planted a seedling in its place (5 so far)"
+   "text": "Felled a spruce for lumber and planted a seedling in its place 5 so far"
   },
   {
    "at": "2026-12-26T00:00:19.521Z",
@@ -5681,7 +5685,7 @@
   {
    "at": "2026-12-26T19:55:16.044Z",
    "clock": "2026-12-26 14:55",
-   "text": "Felled a spruce for lumber and planted a seedling in its place (6 so far)"
+   "text": "Felled a spruce for lumber and planted a seedling in its place 6 so far"
   },
   {
    "at": "2026-12-27T17:05:49.988Z",
@@ -5758,7 +5762,7 @@
    "visits": 13,
    "items": [
     "Tiny ottoman for Button’s left heel",
-    "Condom",
+    "a sealed packet",
     "50 coins",
     "Radio"
    ]
@@ -5779,8 +5783,8 @@
    "lastAt": "2026-12-22T04:05:32.457Z",
    "visits": 2,
    "items": [
-    "Comdom",
-    "Condom"
+    "a sealed packet",
+    "a sealed packet"
    ]
   }
  ],
@@ -5884,7 +5888,7 @@
   {
    "name": "Free",
    "message": "Have this.",
-   "item": "Comdom",
+   "item": "a sealed packet",
    "reply": "Thank you so much, Free, for this remarkably tubular little rubber cape, though I fear my porcelain hips are far too rigid for such dramatic costuming!",
    "at": "2026-12-22T04:05:32.457Z",
    "issue": 13
@@ -5892,15 +5896,15 @@
   {
    "name": "Free",
    "message": "Correction to my previous gifts spelling mistake.",
-   "item": "Condom",
-   "reply": "Welcome back, Free, and thank you for this precise bit of stationery; I must say, it is quite the aerodynamic little raincoat for a creature of my fragile composition.",
+   "item": "a sealed packet",
+   "reply": "Thank you for writing.",
    "at": "2026-12-22T04:05:32.457Z",
    "issue": 14
   },
   {
    "name": "a visitor",
    "message": "Have this. Do with it as you please.",
-   "item": "Condom",
+   "item": "a sealed packet",
    "reply": "Welcome back, a visitor, and thank you for this incredibly stretchy, scentless balloon that seems quite determined to roll off my shelf! I shall keep it as a sturdy, albeit slightly suspicious, hammock for when I need to nap away from the drafty window.",
    "at": "2026-12-22T04:15:26.777Z",
    "issue": 15
@@ -5970,7 +5974,7 @@
    "color": "#2f7f7a",
    "from": "Maya",
    "at": "2026-12-14T00:20:13.847Z",
-   "note": "Junior Vice President of Soft Listening (unpaid, very furry)"
+   "note": "Junior Vice President of Soft Listening unpaid, very furry"
   },
   {
    "id": "gift-2",
@@ -5984,7 +5988,7 @@
   {
    "id": "gift-3",
    "name": "a tiny paper crane",
-   "kind": "gift",
+   "kind": "crane",
    "color": "#3f6a9a",
    "from": "Orion",
    "at": "2026-12-14T01:15:21.564Z",
@@ -5993,7 +5997,7 @@
   {
    "id": "gift-6",
    "name": "a simple question",
-   "kind": "gift",
+   "kind": "scroll",
    "color": "#4a7c43",
    "from": "Ryf",
    "at": "2026-12-14T07:05:16.277Z",
@@ -6002,7 +6006,7 @@
   {
    "id": "gift-7",
    "name": "Tiny ottoman for Button’s left heel",
-   "kind": "gift",
+   "kind": "ottoman",
    "color": "#7a4f2c",
    "from": "a visitor",
    "at": "2026-12-14T07:05:16.277Z",
@@ -6010,8 +6014,8 @@
   },
   {
    "id": "gift-13",
-   "name": "Comdom",
-   "kind": "gift",
+   "name": "a sealed packet",
+   "kind": "packet",
    "color": "#d97b2f",
    "from": "Free",
    "at": "2026-12-22T04:05:32.457Z",
@@ -6019,8 +6023,8 @@
   },
   {
    "id": "gift-14",
-   "name": "Condom",
-   "kind": "gift",
+   "name": "a sealed packet",
+   "kind": "packet",
    "color": "#d98aa6",
    "from": "Free",
    "at": "2026-12-22T04:05:32.457Z",
@@ -6028,8 +6032,8 @@
   },
   {
    "id": "gift-15",
-   "name": "Condom",
-   "kind": "gift",
+   "name": "a sealed packet",
+   "kind": "packet",
    "color": "#3f6a9a",
    "from": "a visitor",
    "at": "2026-12-22T04:15:26.777Z",
@@ -6038,7 +6042,7 @@
   {
    "id": "gift-17",
    "name": "Radio",
-   "kind": "gift",
+   "kind": "radio",
    "color": "#6b4a8a",
    "from": "a visitor",
    "at": "2026-12-22T04:35:34.075Z",
@@ -6047,14 +6051,14 @@
   {
    "id": "gift-22",
    "name": "spinning porcelain top",
-   "kind": "gift",
+   "kind": "parcel",
    "color": "#7a4f2c",
    "from": "Ryf",
    "at": "2026-12-24T05:10:18.951Z",
    "note": "Spins with dangerous enthusiasm; keep away from the biscuits.",
+   "uses": 4,
    "lastUsedAt": "2026-12-27T22:40:34.605Z",
    "lastUsedTick": 574,
-   "uses": 4,
    "sentiment": 40
   }
  ],
@@ -6536,6 +6540,31 @@
  },
  "goalHistory": [],
  "jobs": null,
+ "rhythm": null,
+ "humour": {
+  "level": 2.1,
+  "styles": [
+   "literal misunderstandings",
+   "deadpan documentary narration"
+  ],
+  "lastCallbackTick": null,
+  "callbacks": 0,
+  "runningJokes": []
+ },
+ "giftUse": {
+  "lastTick": 574,
+  "lastGiftId": "gift-22"
+ },
+ "favouriteGift": {
+  "id": "gift-22",
+  "name": "spinning porcelain top",
+  "from": "Ryf",
+  "sentiment": 40
+ },
+ "christmasSeenYear": 2026,
+ "mindProblem": null,
+ "noProjectTicks": 0,
+ "pendingMailReplies": [],
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
@@ -6554,28 +6583,5 @@
   "That is an aggressive knot.",
   "My hands are 90 percent determination.",
   "Wood grain is just math in a sweater."
- ],
- "mindProblem": null,
- "noProjectTicks": 0,
- "christmasSeenYear": 2026,
- "humour": {
-  "level": 2.1,
-  "styles": [
-   "literal misunderstandings",
-   "deadpan documentary narration"
-  ],
-  "lastCallbackTick": null,
-  "callbacks": 0,
-  "runningJokes": []
- },
- "favouriteGift": {
-  "id": "gift-22",
-  "name": "spinning porcelain top",
-  "from": "Ryf",
-  "sentiment": 40
- },
- "giftUse": {
-  "lastTick": 574,
-  "lastGiftId": "gift-22"
- }
+ ]
 }
