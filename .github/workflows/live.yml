@@ -23,7 +23,7 @@ jobs:
   live:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-     outputs:
+    outputs:
       changed: ${{ steps.remember.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
