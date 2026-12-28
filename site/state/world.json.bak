@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-28T22:20:40.170Z",
- "lastDecisionAt": "2026-12-28T22:20:40.170Z",
- "ticks": 601,
+ "updatedAt": "2026-12-28T23:10:18.237Z",
+ "lastDecisionAt": "2026-12-28T23:10:18.237Z",
+ "ticks": 602,
  "name": "Noodle",
- "energy": 55,
+ "energy": 52,
  "needs": {
-  "hunger": 52,
-  "happiness": 75,
-  "curiosity": 45
+  "hunger": 58,
+  "happiness": 73,
+  "curiosity": 41
  },
  "personality": {
   "traits": {
    "bravery": 39.66,
-   "tidiness": 70.62,
-   "pride": 64.45,
+   "tidiness": 70.68,
+   "pride": 64.5,
    "sentimentality": 74.64,
    "mischief": 46,
-   "sociability": 62.64
+   "sociability": 62.61
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -68.5,
+    "strength": -69,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42,
+    "strength": 41.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.1,
+    "strength": 41,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 31.8,
+    "strength": 31.7,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.1,
+    "strength": 26,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -23.5,
+    "strength": -23.4,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 6.2,
+    "strength": 6.1,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 5.9,
+    "strength": 5.8,
     "kind": "food"
    }
   ],
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -8°C (feels -12°C), wind 12 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-28T23:00:18.469Z",
+  "fetchedAt": "2026-12-28T23:10:19.153Z",
   "stale": false
  },
  "now": {
-  "location": "town",
-  "activity": "joining the bakery delivery",
-  "thought": "I arrived at Elm Avenue just in time to watch people take warm rolls from the counter as if they were important documents that required signing.",
-  "say": "That roll has a very firm opinion about being eaten.",
-  "mood": "content",
+  "location": "home",
+  "activity": "working on porch repair",
+  "thought": "I learned from a discarded television script that human legal battles are just dramatic meetings about paperwork. Fitting this second cedar plank reminds me that my porch boards have far fewer objections.",
+  "say": "Boards are remarkably cooperative when you do not ask them for their legal history.",
+  "mood": "sentimental",
   "source": "gemini"
  },
- "nextCuriosity": "how flour decides to become solid",
+ "nextCuriosity": "how television shows store their arguments",
  "books": [
   {
    "id": "book-2",
@@ -2164,14 +2164,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-16T06:25:18.202Z",
-   "clock": "2026-12-16 01:25",
-   "location": "home",
-   "text": "zzz... five more winters...",
-   "source": "instinct",
-   "weather": "cloudy, -4°C (feels -11°C), wind 25 km/h"
-  },
   {
    "at": "2026-12-16T07:15:10.745Z",
    "clock": "2026-12-16 02:15",
@@ -5391,6 +5383,14 @@
    "text": "I arrived at Elm Avenue just in time to watch people take warm rolls from the counter as if they were important documents that required signing.",
    "source": "gemini",
    "weather": "cloudy, -7°C (feels -12°C), wind 12 km/h"
+  },
+  {
+   "at": "2026-12-28T23:10:18.237Z",
+   "clock": "2026-12-28 18:10",
+   "location": "home",
+   "text": "I learned from a discarded television script that human legal battles are just dramatic meetings about paperwork. Fitting this second cedar plank reminds me that my porch boards have far fewer objections.",
+   "source": "gemini",
+   "weather": "cloudy, -8°C (feels -12°C), wind 12 km/h"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My long fingers love shaping wood, and I treasure every letter from visitors, though I remain quite suspicious of drifting renovation dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my hands to the workbench.",
@@ -5398,12 +5398,12 @@
  "reflectedAt": "2026-12-28T05:31:56.664Z",
  "reno": {
   "stage": 4,
-  "progress": 24,
+  "progress": 27,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Worked on fitting the fourth row of cedar shingles, despite the wind tugging at my vest."
+  "note": "Nailed two more cedar roof shingles onto the eaves extension while the temperature hovered near freezing."
  },
- "wood": 17.5,
+ "wood": 16,
  "forest": {
   "slots": {
    "0": {
@@ -5537,7 +5537,7 @@
    "name": "Porch Repair",
    "why": "Repairing the loose porch boards prevents catastrophic front-step diplomacy.",
    "builds": "porch-repair",
-   "progress": 47,
+   "progress": 52,
    "startedAt": "2026-12-27T17:55:31.021Z",
    "needs": {
     "plank": 2,
@@ -5549,7 +5549,7 @@
     "plank": 2,
     "paint": 1
    },
-   "note": "Reinforced the porch floorboards with extra screws."
+   "note": "Fitted a fresh pine board to the porch edge and hammered three galvanized nails in a row."
   }
  ],
  "structures": [
@@ -5717,15 +5717,6 @@
  "album": {
   "photos": [
    {
-    "id": 3,
-    "caption": "Winterpeg in the daytime. My whole world, behaving itself.",
-    "takenAt": "2026-12-28T06:20:33.838Z",
-    "clock": "2026-12-28 01:20",
-    "location": "town",
-    "activity": "photographing Winterpeg",
-    "file": "3.jpg"
-   },
-   {
     "id": 4,
     "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
     "takenAt": "2026-12-28T06:20:33.838Z",
@@ -5741,16 +5732,24 @@
     }
    },
    {
-    "id": 5,
+    "id": 6,
     "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-28T19:10:20.039Z",
-    "clock": "2026-12-28 14:10",
+    "takenAt": "2026-12-28T23:10:18.237Z",
+    "clock": "2026-12-28 18:10",
     "location": "park",
     "activity": "photographing home, park and Winterpeg",
-    "file": "5.jpg"
+    "file": null,
+    "diaryId": "photo-6",
+    "shot": {
+     "key": "wide-daytime-v5",
+     "view": "homeParkWide",
+     "exposure": 0.42,
+     "fog": 0.35,
+     "preview": "winter"
+    }
    }
   ],
-  "nextId": 6,
+  "nextId": 7,
   "lastDay": null,
   "todayCount": 0
  },
@@ -6601,7 +6600,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-28T22:20:40.170Z"
+  "at": "2026-12-28T23:10:18.237Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6663,9 +6662,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Show me a roof that asks questions and I will show you a bucket.",
-  "Arithmetic is merely a rumor started by people indoors.",
-  "I am just consulting the structural integrity of the air.",
   "Nails have very sharp points of view.",
   "My long fingers do not approve of sudden gravity.",
   "My fingers are eighty percent determination and twenty percent sawdust.",
@@ -6676,6 +6672,9 @@
   "If I were a tree, I would certainly be a very confused one.",
   "I am just standing here until gravity notices me.",
   "Do not trust a button that refuses to rattle.",
-  "My long fingers are strictly decorative today."
+  "My long fingers are strictly decorative today.",
+  "My thimbles are staging a silent protest.",
+  "The porch smells satisfyingly like pine sap and future integrity.",
+  "I could explain carpentry, but the saw has better timing."
  ]
 }
