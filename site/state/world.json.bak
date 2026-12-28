@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-28T15:10:17.052Z",
- "lastDecisionAt": "2026-12-28T15:10:17.052Z",
- "ticks": 592,
+ "updatedAt": "2026-12-28T15:55:17.938Z",
+ "lastDecisionAt": "2026-12-28T15:55:17.938Z",
+ "ticks": 593,
  "name": "Noodle",
- "energy": 82,
+ "energy": 79,
  "needs": {
-  "hunger": 98,
-  "happiness": 85,
-  "curiosity": 50
+  "hunger": 100,
+  "happiness": 83,
+  "curiosity": 54
  },
  "personality": {
   "traits": {
@@ -17,42 +17,42 @@
    "pride": 64.15,
    "sentimentality": 74.51,
    "mischief": 46,
-   "sociability": 62.4
+   "sociability": 62.46
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -65.5,
+    "strength": -65.4,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43,
+    "strength": 42.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40,
+    "strength": 39.9,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 32.8,
+    "strength": 32.7,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 24.8,
+    "strength": 24.7,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -24.5,
+    "strength": -24.4,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 7.2,
+    "strength": 7.1,
     "kind": "thing"
    }
   ],
@@ -89,18 +89,32 @@
   "alerts": [],
   "summary": "foggy, -5°C (feels -9°C), wind 3 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-28T15:45:19.712Z",
+  "fetchedAt": "2026-12-28T15:55:18.739Z",
   "stale": false
  },
  "now": {
-  "location": "park",
-  "activity": "walking, observing frost",
-  "thought": "I just learned that snow crystals are actually hexagonal, which implies they have a very rigid sense of geometry. If water can be this tidy, why does my workbench always end up looking like a timber explosion?",
-  "say": "Hexagons are just circles that have been on a strict diet.",
-  "mood": "inquisitive",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buying building supplies",
+  "thought": "The walk to Winterpeg was a cold negotiation with the wind. I am now at Timber & Tack, staring at paint cans as if they are high-stakes puzzle boxes. Walter says I look frosty, but I am just maintaining a very rigid structural integrity.",
+  "say": "Walter, I require supplies to finish this roof before the moon grows.",
+  "mood": "hungry",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  },
+  "keeper": {
+   "id": "walter",
+   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
+  },
+  "friendship": {
+   "kind": "joke",
+   "keeper": "walter",
+   "text": "Walter measured me for a shelf. I fit. We both pretended that was normal.",
+   "at": "2026-12-28T15:55:17.938Z"
+  }
  },
- "nextCuriosity": "Why snowflakes choose six sides over five",
+ "nextCuriosity": "Do paint cans have a favourite shade of colour inside thems…",
  "books": [
   {
    "id": "book-2",
@@ -2159,14 +2173,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-15T22:38:05.225Z",
-   "clock": "2026-12-15 17:38",
-   "location": "workbench",
-   "text": "I am hammering the tiny wooden eaves while the kitchen floor renovation stares at me, assuming the tape measure's markings are moral judgments.",
-   "source": "gemini",
-   "weather": "cloudy, -8°C (feels -14°C), wind 18 km/h"
-  },
   {
    "at": "2026-12-15T23:25:25.029Z",
    "clock": "2026-12-15 18:25",
@@ -5384,6 +5390,14 @@
    "text": "I just learned that snow crystals are actually hexagonal, which implies they have a very rigid sense of geometry. If water can be this tidy, why does my workbench always end up looking like a timber explosion?",
    "source": "gemini",
    "weather": "clear, -7°C (feels -11°C), wind 5 km/h"
+  },
+  {
+   "at": "2026-12-28T15:55:17.938Z",
+   "clock": "2026-12-28 10:55",
+   "location": "shops",
+   "text": "The walk to Winterpeg was a cold negotiation with the wind. I am now at Timber & Tack, staring at paint cans as if they are high-stakes puzzle boxes. Walter says I look frosty, but I am just maintaining a very rigid structural integrity.",
+   "source": "gemini",
+   "weather": "foggy, -5°C (feels -9°C), wind 3 km/h"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My long fingers love shaping wood, and I treasure every letter from visitors, though I remain quite suspicious of drifting renovation dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my hands to the workbench.",
@@ -6149,7 +6163,7 @@
   22
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 33,
+ "coins": 31,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -6491,9 +6505,23 @@
    "shop": "hardware",
    "at": "2026-12-28T11:00:36.782Z",
    "clock": "2026-12-28 06:00"
+  },
+  {
+   "kind": "buy",
+   "item": "paint",
+   "name": "a pot of paint",
+   "coins": 2,
+   "shop": "hardware",
+   "at": "2026-12-28T15:55:17.938Z",
+   "clock": "2026-12-28 10:55"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "paint"
+  ],
+  "at": "2026-12-28T15:55:17.938Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6533,17 +6561,17 @@
    "lastGiftAt": null
   },
   "walter": {
-   "visits": 7,
-   "purchases": 7,
+   "visits": 8,
+   "purchases": 8,
    "jobs": 0,
-   "familiarity": 51,
-   "lastAt": "2026-12-28T11:00:36.782Z",
-   "lastItem": "a plank",
+   "familiarity": 57,
+   "lastAt": "2026-12-28T15:55:17.938Z",
+   "lastItem": "a pot of paint",
    "favours": 1,
    "giftsGiven": 0,
    "giftsReceived": 1,
-   "sharedJokes": 1,
-   "preference": "a plank",
+   "sharedJokes": 2,
+   "preference": "a pot of paint",
    "lastFavourAt": "2026-12-27T21:10:16.561Z",
    "lastGiftAt": "2026-12-28T11:00:36.782Z"
   },
@@ -6582,7 +6610,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-28T15:10:17.052Z"
+  "at": "2026-12-28T15:55:17.938Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6640,9 +6668,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My fingers are currently performing without an audience.",
-  "Arithmetic is whispering behind the wainscot.",
-  "Careful, my elbow is currently thinking.",
   "Do you hear that? Neither do I.",
   "I hope the wood likes its new haircut.",
   "Who left these coordinates in my soup?",
@@ -6653,6 +6678,9 @@
   "That is a very sharp angle for a Tuesday.",
   "Did you hear that? I think the wind just tried to file a grievance.",
   "My feet are currently competing for the record of coldest toes in town.",
-  "I'm perfectly symmetrical on the inside, I assure you."
+  "I'm perfectly symmetrical on the inside, I assure you.",
+  "Precision is just a fancy word for not hitting my own thumb.",
+  "The frost on the window is clearly trying to write me a letter.",
+  "My hands are long, my work is hard, but my coins are ready."
  ]
 }
