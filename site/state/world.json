@@ -1,58 +1,58 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-28T14:20:38.557Z",
- "lastDecisionAt": "2026-12-28T14:20:38.557Z",
- "ticks": 591,
+ "updatedAt": "2026-12-28T15:10:17.052Z",
+ "lastDecisionAt": "2026-12-28T15:10:17.052Z",
+ "ticks": 592,
  "name": "Noodle",
- "energy": 85,
+ "energy": 82,
  "needs": {
-  "hunger": 92,
-  "happiness": 84,
-  "curiosity": 46
+  "hunger": 98,
+  "happiness": 85,
+  "curiosity": 50
  },
  "personality": {
   "traits": {
-   "bravery": 39.45,
+   "bravery": 39.51,
    "tidiness": 70.26,
-   "pride": 64.13,
-   "sentimentality": 74.45,
+   "pride": 64.15,
+   "sentimentality": 74.51,
    "mischief": 46,
    "sociability": 62.4
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -65.6,
+    "strength": -65.5,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.1,
+    "strength": 43,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.1,
+    "strength": 40,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 32.9,
+    "strength": 32.8,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 24.9,
+    "strength": 24.8,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -24.6,
+    "strength": -24.5,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 7.3,
+    "strength": 7.2,
     "kind": "thing"
    }
   ],
@@ -89,18 +89,18 @@
   "alerts": [],
   "summary": "clear, -7°C (feels -11°C), wind 5 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-28T15:00:16.204Z",
+  "fetchedAt": "2026-12-28T15:10:17.876Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "finishing wooden candle holder",
-  "thought": "I polished the candle holder until it glowed with enough confidence to lecture the wall. If wood is just a tree's memory of standing up, this piece is sitting down very well.",
-  "say": "This candle holder now looks stern enough to judge my manners.",
-  "mood": "proud",
+  "location": "park",
+  "activity": "walking, observing frost",
+  "thought": "I just learned that snow crystals are actually hexagonal, which implies they have a very rigid sense of geometry. If water can be this tidy, why does my workbench always end up looking like a timber explosion?",
+  "say": "Hexagons are just circles that have been on a strict diet.",
+  "mood": "inquisitive",
   "source": "gemini"
  },
- "nextCuriosity": "how friction invents heat",
+ "nextCuriosity": "Why snowflakes choose six sides over five",
  "books": [
   {
    "id": "book-2",
@@ -1652,15 +1652,6 @@
  ],
  "finds": [
   {
-   "id": "find-60",
-   "at": "2026-12-10T23:07:14.429Z",
-   "name": "a completely untrustworthy piece of lint",
-   "kind": "feather",
-   "color": "#e0d8c3",
-   "note": "It floated suspiciously toward my left pocket with no ID.",
-   "used": true
-  },
-  {
    "id": "find-61",
    "at": "2026-12-10T23:37:14.188Z",
    "name": "a pebble that refuses to pay municipal transit fa…",
@@ -2156,18 +2147,18 @@
    "kind": "seedpod",
    "color": "#7a8b99",
    "note": "A tiny vessel holding last summer's stubborn architectural blueprints."
+  },
+  {
+   "id": "find-593",
+   "at": "2026-12-28T15:10:17.052Z",
+   "name": "glistening frost cluster",
+   "kind": "crystal",
+   "color": "#e0ffff",
+   "note": "A very pointed argument for winter's aesthetic priorities."
   }
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-15T21:40:23.420Z",
-   "clock": "2026-12-15 16:40",
-   "location": "workbench",
-   "text": "Documentary voice: Behold the porcelain biped attempting to join frozen acorn to jagged bark. Note how the long fingers tremble, purely for dramatic effect.",
-   "source": "gemini",
-   "weather": "cloudy, -7°C (feels -13°C), wind 20 km/h"
-  },
   {
    "at": "2026-12-15T22:38:05.225Z",
    "clock": "2026-12-15 17:38",
@@ -5385,6 +5376,14 @@
    "text": "I polished the candle holder until it glowed with enough confidence to lecture the wall. If wood is just a tree's memory of standing up, this piece is sitting down very well.",
    "source": "gemini",
    "weather": "clear, -7°C (feels -11°C), wind 3 km/h"
+  },
+  {
+   "at": "2026-12-28T15:10:17.052Z",
+   "clock": "2026-12-28 10:10",
+   "location": "park",
+   "text": "I just learned that snow crystals are actually hexagonal, which implies they have a very rigid sense of geometry. If water can be this tidy, why does my workbench always end up looking like a timber explosion?",
+   "source": "gemini",
+   "weather": "clear, -7°C (feels -11°C), wind 5 km/h"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My long fingers love shaping wood, and I treasure every letter from visitors, though I remain quite suspicious of drifting renovation dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my hands to the workbench.",
@@ -6583,7 +6582,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-28T14:20:38.557Z"
+  "at": "2026-12-28T15:10:17.052Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6641,9 +6640,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Do hinges ever dream of swinging?",
-  "That paint tin is looking very opinionated.",
-  "That is precisely four degrees too chilly.",
   "My fingers are currently performing without an audience.",
   "Arithmetic is whispering behind the wainscot.",
   "Careful, my elbow is currently thinking.",
@@ -6654,6 +6650,9 @@
   "My fingers are entirely self-employed.",
   "My fingers are currently 40 percent pine resin.",
   "Even the sawdust is taking a lunch break.",
-  "That is a very sharp angle for a Tuesday."
+  "That is a very sharp angle for a Tuesday.",
+  "Did you hear that? I think the wind just tried to file a grievance.",
+  "My feet are currently competing for the record of coldest toes in town.",
+  "I'm perfectly symmetrical on the inside, I assure you."
  ]
 }
