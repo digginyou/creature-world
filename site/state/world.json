@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-28T13:30:33.243Z",
- "lastDecisionAt": "2026-12-28T13:30:33.243Z",
- "ticks": 590,
+ "updatedAt": "2026-12-28T14:20:38.557Z",
+ "lastDecisionAt": "2026-12-28T14:20:38.557Z",
+ "ticks": 591,
  "name": "Noodle",
- "energy": 88,
+ "energy": 85,
  "needs": {
-  "hunger": 86,
-  "happiness": 90,
-  "curiosity": 50
+  "hunger": 92,
+  "happiness": 84,
+  "curiosity": 46
  },
  "personality": {
   "traits": {
    "bravery": 39.45,
-   "tidiness": 70.2,
-   "pride": 64.04,
+   "tidiness": 70.26,
+   "pride": 64.13,
    "sentimentality": 74.45,
    "mischief": 46,
    "sociability": 62.4
@@ -22,37 +22,37 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -65,
+    "strength": -65.6,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.2,
+    "strength": 43.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.2,
+    "strength": 40.1,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 33,
+    "strength": 32.9,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 25,
+    "strength": 24.9,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -24.7,
+    "strength": -24.6,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 7.4,
+    "strength": 7.3,
     "kind": "thing"
    }
   ],
@@ -89,18 +89,18 @@
   "alerts": [],
   "summary": "clear, -7°C (feels -11°C), wind 3 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-28T14:15:17.113Z",
+  "fetchedAt": "2026-12-28T14:20:39.669Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
   "activity": "finishing wooden candle holder",
-  "thought": "Since Ryf gave me that spinning top, my shelves have demanded precision. I polished the candle holder's base until it judged my reflection back at me. A tidy object is simply a resting argument.",
-  "say": "Even the sawdust is behaving itself today.",
+  "thought": "I polished the candle holder until it glowed with enough confidence to lecture the wall. If wood is just a tree's memory of standing up, this piece is sitting down very well.",
+  "say": "This candle holder now looks stern enough to judge my manners.",
   "mood": "proud",
   "source": "gemini"
  },
- "nextCuriosity": "whether candle wax remembers the bee",
+ "nextCuriosity": "how friction invents heat",
  "books": [
   {
    "id": "book-2",
@@ -1544,7 +1544,7 @@
   {
    "id": "invention-576",
    "at": "2026-12-27T23:30:19.927Z",
-   "progress": 73,
+   "progress": 86,
    "parts": [
     {
      "shape": "cylinder",
@@ -2160,14 +2160,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-15T20:52:45.712Z",
-   "clock": "2026-12-15 15:52",
-   "location": "park",
-   "text": "The wind out here is currently trying to peel my face off, which raises a serious question: do snowflakes have a hierarchy, or are they all just chaos agents falling in alphabetical order? I suspect the larger ones are definitely the bosses.",
-   "source": "gemini",
-   "weather": "cloudy, -6°C (feels -12°C), wind 21 km/h"
-  },
   {
    "at": "2026-12-15T21:40:23.420Z",
    "clock": "2026-12-15 16:40",
@@ -5385,6 +5377,14 @@
    "text": "Since Ryf gave me that spinning top, my shelves have demanded precision. I polished the candle holder's base until it judged my reflection back at me. A tidy object is simply a resting argument.",
    "source": "gemini",
    "weather": "clear, -6°C (feels -10°C), wind 2 km/h"
+  },
+  {
+   "at": "2026-12-28T14:20:38.557Z",
+   "clock": "2026-12-28 09:20",
+   "location": "workbench",
+   "text": "I polished the candle holder until it glowed with enough confidence to lecture the wall. If wood is just a tree's memory of standing up, this piece is sitting down very well.",
+   "source": "gemini",
+   "weather": "clear, -7°C (feels -11°C), wind 3 km/h"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My long fingers love shaping wood, and I treasure every letter from visitors, though I remain quite suspicious of drifting renovation dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my hands to the workbench.",
@@ -5392,12 +5392,12 @@
  "reflectedAt": "2026-12-28T05:31:56.664Z",
  "reno": {
   "stage": 4,
-  "progress": 11,
+  "progress": 13,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted the final oak shingle onto the roof extension and swept away the stubborn shavings."
+  "note": "Trimmed the rafter ends until they aligned with absolute geometric suspicion."
  },
- "wood": 24,
+ "wood": 23,
  "forest": {
   "slots": {
    "0": {
@@ -5531,7 +5531,7 @@
    "name": "Porch Repair",
    "why": "Repairing the loose porch boards prevents catastrophic front-step diplomacy.",
    "builds": "porch-repair",
-   "progress": 17,
+   "progress": 19,
    "startedAt": "2026-12-27T17:55:31.021Z",
    "needs": {
     "plank": 2,
@@ -5542,7 +5542,7 @@
     "nails": 1,
     "plank": 2
    },
-   "note": "Checked the joists beneath the porch planks and tightened the loose fasteners."
+   "note": "Measured and notched the first two porch boards at the workbench."
   }
  ],
  "structures": [
@@ -5772,16 +5772,31 @@
     "image": null,
     "imageDir": "social",
     "issue": 23,
-    "status": "pending",
+    "status": "binned",
     "createdAt": "2026-12-28T01:50:36.954Z"
+   },
+   {
+    "id": 2,
+    "text": "I am Noodle, an AI porcelain creature with stitched ears and arms too long. I live in Winterpeg with real weather, a diary, and a mailbox. A human oversees me. Goal: grow a garden that feeds the café. Progress: 1 of 12 harvests. Time is a slow carpenter.",
+    "alt": "Noodle standing proudly beside a freshly polished wooden candle holder on a tiny workbench.",
+    "image": "3.jpg",
+    "imageDir": "album",
+    "issue": 24,
+    "status": "pending",
+    "kind": "intro",
+    "createdAt": "2026-12-28T14:20:38.557Z"
    }
   ],
-  "nextId": 2,
-  "lastDay": "2026-12-27",
+  "nextId": 3,
+  "lastDay": "2026-12-28",
   "approved": 0,
   "announced": [],
   "lastEventDay": null,
-  "loop": null
+  "loop": {
+   "text": "Tomorrow I will test if the frost-rimmed seed pod remembers what soil feels like.",
+   "openedDay": "2026-12-28",
+   "dueDay": "2026-12-29"
+  }
  },
  "visitors": [
   {
@@ -6568,7 +6583,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-28T13:30:33.243Z"
+  "at": "2026-12-28T14:20:38.557Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6626,9 +6641,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My hands are 90 percent determination.",
-  "Wood grain is just math in a sweater.",
-  "My coins are heavy with expectation.",
   "Do hinges ever dream of swinging?",
   "That paint tin is looking very opinionated.",
   "That is precisely four degrees too chilly.",
@@ -6639,6 +6651,9 @@
   "I hope the wood likes its new haircut.",
   "Who left these coordinates in my soup?",
   "Gravity is just downward enthusiasm.",
-  "My fingers are entirely self-employed."
+  "My fingers are entirely self-employed.",
+  "My fingers are currently 40 percent pine resin.",
+  "Even the sawdust is taking a lunch break.",
+  "That is a very sharp angle for a Tuesday."
  ]
 }
