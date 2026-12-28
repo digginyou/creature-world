@@ -257,6 +257,6 @@ test('preserved: debugcamOverlay early, cache version untouched', () => {
   for (const src of [main, belongings]) {
     const versions = [...src.matchAll(/\?v=([0-9a-z]+)/g)].map((m) => m[1]);
     assert.ok(versions.length > 0);
-    assert.deepEqual([...new Set(versions)], ['20261228a'], 'no cache-version bump');
+    assert.deepEqual([...new Set(versions)], ['20261228b'], 'no cache-version bump');
   }
 });

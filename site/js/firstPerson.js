@@ -6,8 +6,8 @@
 // rotation order 'YXZ' and rotation.y = yaw. Forward is
 // (-sin yaw, -cos yaw) in xz. Pitch positive looks up.
 
-import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261228a';
-import { nearBlockers } from './collision.js?v=20261228a';
+import { SHOP_IDS, inShopInterior } from './shopData.js?v=20261228b';
+import { nearBlockers } from './collision.js?v=20261228b';
 
 export const EYE = 1.7;
 export const CAMERA_FOV = 62; // exact pre-controls FOV restored Dec 24
@@ -122,7 +122,7 @@ export const TELEPORTS = {
   library: { x: 134, z: 63.6, face: [134, 53] }, // courtyard walkway, facing the grand doors
   libraryInside: { x: 134, z: 51.1, face: [134, 45], y: 0.22 }, // just inside the doors: stair ahead, tree east (right), fireplace left
   libraryTree: { x: 136.5, z: 51.5, face: [145.6, 47.5], y: 0.22, pitch: 0.18 }, // facing the east-hall Christmas tree (145.6,47.5), ~10m
-  townWide: { x: 175, z: 120, face: [95, 55], y: 26, pitch: -0.30 }, // elevated SE wide over town (photo shot)
+  townWide: { x: 205, z: 124, face: [110, 58], y: 34, pitch: -0.28 }, // elevated SE wide over town (photo shot; y pinned in main.js)
   libraryLoft: { x: 121.0, z: 41.5, face: [134, 48], y: 3.82 }, // deep full-width loft, over the stacks, facing the hall
   garden: { x: 2.9, z: 0.4, face: [6.5, -3.5] },
   park: { x: 14.4, z: 1.8, face: [16.6, -2.2] },
