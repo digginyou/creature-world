@@ -80,21 +80,21 @@
  },
  "weather": {
   "temp": -5.3,
-  "feels": -9.2,
-  "wind": 6.5,
-  "gust": 7.2,
-  "visibility": 14700,
+  "feels": -9.1,
+  "wind": 6.1,
+  "gust": 7.6,
+  "visibility": 14600,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
-  "aqi": 32,
+  "aqi": 30,
   "cloud": 100,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -9°C), wind 7 km/h",
+  "summary": "cloudy, -5°C (feels -9°C), wind 6 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T17:45:19.418Z",
+  "fetchedAt": "2026-12-29T18:00:22.493Z",
   "stale": false
  },
  "now": {
@@ -5456,24 +5456,24 @@
    "weather": "cloudy, -5°C (feels -9°C), wind 7 km/h"
   },
   {
-   "id": "photo-16",
-   "photoId": 16,
    "at": "2026-12-29T17:47:31.667Z",
    "clock": "2026-12-29 12:45",
    "location": "park",
    "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-   "weather": "cloudy, -5°C (feels -9°C), wind 7 km/h",
-   "source": "camera"
+   "id": "photo-16",
+   "photoId": 16,
+   "source": "camera",
+   "weather": "cloudy, -5°C (feels -9°C), wind 7 km/h"
   },
   {
-   "id": "photo-17",
-   "photoId": 17,
    "at": "2026-12-29T17:49:46.055Z",
    "clock": "2026-12-29 12:45",
    "location": "library",
    "text": "I took a photograph. The Christmas tree in the grand library. It has read more than me and it shows.",
-   "weather": "cloudy, -5°C (feels -9°C), wind 7 km/h",
-   "source": "camera"
+   "id": "photo-17",
+   "photoId": 17,
+   "source": "camera",
+   "weather": "cloudy, -5°C (feels -9°C), wind 7 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -5972,10 +5972,10 @@
     "quality": {
      "mean": 0.128,
      "white": 0,
-     "dark": 0.503,
      "detail": 0.0233,
-     "daylight": false,
      "pass": true,
+     "daylight": false,
+     "dark": 0.503,
      "width": 1920,
      "height": 1080,
      "bytes": 343334
@@ -5993,10 +5993,10 @@
     "quality": {
      "mean": 0.128,
      "white": 0,
-     "dark": 0.5,
      "detail": 0.0235,
-     "daylight": false,
      "pass": true,
+     "daylight": false,
+     "dark": 0.5,
      "width": 1920,
      "height": 1080,
      "bytes": 343981
