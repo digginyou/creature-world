@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -5.8,
-  "feels": -9.6,
-  "wind": 5.7,
-  "gust": 6.8,
-  "visibility": 13300,
+  "temp": -5.6,
+  "feels": -9.3,
+  "wind": 5.5,
+  "gust": 6.1,
+  "visibility": 12200,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -6°C (feels -10°C), wind 6 km/h",
+  "summary": "cloudy, -6°C (feels -9°C), wind 6 km/h",
   "seedSnowpack": 0.0039,
-  "fetchedAt": "2026-12-29T16:15:48.637Z",
+  "fetchedAt": "2026-12-29T16:35:38.727Z",
   "stale": false
  },
  "now": {
@@ -5816,10 +5816,10 @@
     "quality": {
      "mean": 0.001,
      "white": 0,
-     "dark": 1,
      "detail": 0.0018,
-     "daylight": false,
      "pass": false,
+     "daylight": false,
+     "dark": 1,
      "width": 1920,
      "height": 1080,
      "bytes": 65878
@@ -5843,7 +5843,7 @@
     "tries": 1,
     "failure": {
      "stage": "screenshot",
-     "message": "page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+     "message": "page.screenshot: Timeout 60000ms exceeded. Call log: - taking page screenshot - waiting for fonts to load... - fonts loaded",
      "at": "2026-12-29T16:31:33.928Z"
     }
    }
