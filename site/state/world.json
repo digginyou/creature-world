@@ -5775,7 +5775,8 @@
      "fog": 0.35,
      "preview": "winter"
     },
-    "tries": 2
+    "tries": 3,
+    "failed": true
    },
    {
     "id": 9,
@@ -5792,7 +5793,8 @@
      "preview": "winter",
      "season": "christmas"
     },
-    "tries": 2
+    "tries": 3,
+    "failed": true
    }
   ],
   "nextId": 10,
