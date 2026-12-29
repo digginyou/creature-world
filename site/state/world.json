@@ -80,10 +80,10 @@
  },
  "weather": {
   "temp": -5.3,
-  "feels": -9.1,
-  "wind": 6.9,
-  "gust": 8.6,
-  "visibility": 12400,
+  "feels": -9.3,
+  "wind": 8,
+  "gust": 9.7,
+  "visibility": 12500,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -9°C), wind 7 km/h",
+  "summary": "cloudy, -5°C (feels -9°C), wind 8 km/h",
   "seedSnowpack": 0.0039,
-  "fetchedAt": "2026-12-29T17:05:35.414Z",
+  "fetchedAt": "2026-12-29T17:21:14.580Z",
   "stale": false
  },
  "now": {
@@ -5884,13 +5884,13 @@
      "height": 1080,
      "bytes": 65878
     },
+    "failed": true,
     "tries": 3,
     "failure": {
      "stage": "ready",
      "message": "page.waitForFunction: Timeout 90000ms exceeded.",
      "at": "2026-12-29T17:07:15.742Z"
-    },
-    "failed": true
+    }
    },
    {
     "id": 13,
@@ -5901,13 +5901,13 @@
     "activity": "photographing the library Christmas tree",
     "file": null,
     "diaryId": "photo-13",
+    "failed": true,
     "tries": 3,
     "failure": {
      "stage": "screenshot",
-     "message": "page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+     "message": "page.screenshot: Timeout 60000ms exceeded. Call log: - taking page screenshot - waiting for fonts to load... - fonts loaded",
      "at": "2026-12-29T17:13:16.570Z"
-    },
-    "failed": true
+    }
    },
    {
     "id": 14,
