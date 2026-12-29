@@ -5825,11 +5825,11 @@
      "fog": 0.35,
      "preview": "winter"
     },
-    "tries": 1,
+    "tries": 2,
     "failure": {
      "stage": "screenshot",
      "message": "page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
-     "at": "2026-12-29T21:52:52.483Z"
+     "at": "2026-12-29T22:13:05.326Z"
     }
    },
    {
@@ -5847,11 +5847,11 @@
      "preview": "winter",
      "season": "christmas"
     },
-    "tries": 1,
+    "tries": 2,
     "failure": {
-     "stage": "screenshot",
-     "message": "page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
-     "at": "2026-12-29T21:55:33.516Z"
+     "stage": "ready",
+     "message": "page.waitForFunction: Timeout 90000ms exceeded.",
+     "at": "2026-12-29T22:14:48.009Z"
     }
    }
   ],
