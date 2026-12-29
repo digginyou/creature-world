@@ -79,22 +79,22 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.5,
-  "feels": -7.9,
-  "wind": 3.6,
-  "gust": 5.4,
-  "visibility": 14400,
+  "temp": -4.6,
+  "feels": -8.2,
+  "wind": 5.3,
+  "gust": 6.1,
+  "visibility": 14500,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
-  "aqi": 29,
+  "aqi": 27,
   "cloud": 100,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -8°C), wind 4 km/h",
+  "summary": "cloudy, -5°C (feels -8°C), wind 5 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T19:35:51.804Z",
+  "fetchedAt": "2026-12-29T20:00:20.778Z",
   "stale": false
  },
  "now": {
@@ -6091,13 +6091,13 @@
     "activity": "photographing the library Christmas tree",
     "file": null,
     "diaryId": "photo-21",
+    "failed": true,
     "tries": 3,
     "failure": {
      "stage": "screenshot",
-     "message": "page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+     "message": "page.screenshot: Timeout 60000ms exceeded. Call log: - taking page screenshot - waiting for fonts to load... - fonts loaded",
      "at": "2026-12-29T19:43:41.066Z"
-    },
-    "failed": true
+    }
    }
   ],
   "nextId": 22,
