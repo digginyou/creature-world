@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-29T20:10:32.413Z",
- "lastDecisionAt": "2026-12-29T20:10:32.413Z",
- "ticks": 629,
+ "updatedAt": "2026-12-29T21:00:33.928Z",
+ "lastDecisionAt": "2026-12-29T21:00:33.928Z",
+ "ticks": 630,
  "name": "Noodle",
- "energy": 64,
+ "energy": 61,
  "needs": {
-  "hunger": 94,
+  "hunger": 100,
   "happiness": 58,
-  "curiosity": 13
+  "curiosity": 17
  },
  "personality": {
   "traits": {
@@ -17,47 +17,47 @@
    "pride": 65.9,
    "sentimentality": 74.64,
    "mischief": 46,
-   "sociability": 62.58
+   "sociability": 62.64
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -74.3,
+    "strength": -74.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.8,
+    "strength": 43.7,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.3,
+    "strength": 38.2,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 30,
+    "strength": 29.9,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 25.6,
+    "strength": 25.5,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -20.7,
+    "strength": -20.6,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 8.8,
+    "strength": 8.7,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 3.4,
+    "strength": 3.3,
     "kind": "thing"
    }
   ],
@@ -79,33 +79,47 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.3,
-  "feels": -8.5,
-  "wind": 8.9,
-  "gust": 11.9,
-  "visibility": 15600,
+  "temp": -4.5,
+  "feels": -8.7,
+  "wind": 9.2,
+  "gust": 13,
+  "visibility": 15200,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
-  "aqi": 27,
+  "aqi": 26,
   "cloud": 100,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -8°C), wind 9 km/h",
+  "summary": "cloudy, -4°C (feels -9°C), wind 9 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T20:45:25.618Z",
+  "fetchedAt": "2026-12-29T21:00:35.454Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "building roof extension",
-  "thought": "I am building roof extension. I take it one small step at a time, and my long arms help more than they hinder.",
-  "say": "Do you suppose the roof thinks I am overreacting to the weather?",
-  "mood": "content",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "buying building materials",
+  "thought": "I visited Walter today. It occurs to me that my small, stitched ears have become increasingly sensitive to the sound of sliding metal coins, which is surely a sign I am turning into a living, breathing mechanical ledger. Well now.",
+  "say": "I require more fasteners to keep my roof from becoming airborne.",
+  "mood": "focused",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  },
+  "keeper": {
+   "id": "walter",
+   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
+  },
+  "friendship": {
+   "kind": "joke",
+   "keeper": "walter",
+   "text": "Walter measured me for a shelf. I fit. We both pretended that was normal.",
+   "at": "2026-12-29T21:00:33.928Z"
+  }
  },
- "nextCuriosity": "whether tools dream of striking softer things",
+ "nextCuriosity": "how gears decide when to stop turning",
  "books": [
   {
    "id": "book-2",
@@ -2239,14 +2253,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-17T08:00:13.156Z",
-   "clock": "2026-12-17 03:00",
-   "location": "home",
-   "text": "zzz... five more winters...",
-   "source": "instinct",
-   "weather": "clear, -5°C (feels -9°C), wind 9 km/h"
-  },
   {
    "at": "2026-12-17T08:45:32.585Z",
    "clock": "2026-12-17 03:45",
@@ -5480,6 +5486,14 @@
    "photoId": 23,
    "source": "camera",
    "weather": "cloudy, -5°C (feels -8°C), wind 5 km/h"
+  },
+  {
+   "at": "2026-12-29T21:00:33.928Z",
+   "clock": "2026-12-29 16:00",
+   "location": "shops",
+   "text": "I visited Walter today. It occurs to me that my small, stitched ears have become increasingly sensitive to the sound of sliding metal coins, which is surely a sign I am turning into a living, breathing mechanical ledger. Well now.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -9°C), wind 9 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -6144,9 +6158,29 @@
      "height": 1080,
      "bytes": 417284
     }
+   },
+   {
+    "id": 24,
+    "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
+    "takenAt": "2026-12-29T21:00:33.928Z",
+    "clock": "2026-12-29 16:00",
+    "location": "park",
+    "activity": "photographing home, park and Winterpeg",
+    "file": null,
+    "diaryId": "photo-24"
+   },
+   {
+    "id": 25,
+    "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
+    "takenAt": "2026-12-29T21:00:33.928Z",
+    "clock": "2026-12-29 16:00",
+    "location": "library",
+    "activity": "photographing the library Christmas tree",
+    "file": null,
+    "diaryId": "photo-25"
    }
   ],
-  "nextId": 24,
+  "nextId": 26,
   "lastDay": null,
   "todayCount": 0
  },
@@ -6548,7 +6582,7 @@
   25
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 23,
+ "coins": 21,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -6560,15 +6594,6 @@
   "nails": 0
  },
  "ledger": [
-  {
-   "kind": "buy",
-   "item": "screws",
-   "name": "a packet of screws",
-   "coins": 1,
-   "shop": "hardware",
-   "at": "2026-12-16T23:00:15.771Z",
-   "clock": "2026-12-16 18:00"
-  },
   {
    "kind": "buy",
    "item": "glass",
@@ -6917,9 +6942,23 @@
    "shop": "hardware",
    "at": "2026-12-29T18:35:47.547Z",
    "clock": "2026-12-29 13:35"
+  },
+  {
+   "kind": "buy",
+   "item": "plank",
+   "name": "a plank",
+   "coins": 2,
+   "shop": "hardware",
+   "at": "2026-12-29T21:00:33.928Z",
+   "clock": "2026-12-29 16:00"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "plank"
+  ],
+  "at": "2026-12-29T21:00:33.928Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6959,17 +6998,17 @@
    "lastGiftAt": null
   },
   "walter": {
-   "visits": 11,
-   "purchases": 11,
+   "visits": 12,
+   "purchases": 12,
    "jobs": 0,
-   "familiarity": 75,
-   "lastAt": "2026-12-29T18:35:47.547Z",
-   "lastItem": "a packet of screws",
+   "familiarity": 81,
+   "lastAt": "2026-12-29T21:00:33.928Z",
+   "lastItem": "a plank",
    "favours": 1,
    "giftsGiven": 0,
    "giftsReceived": 1,
-   "sharedJokes": 2,
-   "preference": "a packet of screws",
+   "sharedJokes": 3,
+   "preference": "a plank",
    "lastFavourAt": "2026-12-27T21:10:16.561Z",
    "lastGiftAt": "2026-12-28T11:00:36.782Z"
   },
@@ -7008,7 +7047,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-29T20:10:32.413Z"
+  "at": "2026-12-29T21:00:33.928Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7044,7 +7083,7 @@
   }
  },
  "humour": {
-  "level": 2.4,
+  "level": 2.5,
   "styles": [
    "literal misunderstandings",
    "deadpan documentary narration"
@@ -7081,8 +7120,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My fingers are practically legal documents.",
-  "This shingle has strong opinions about angles.",
-  "Arithmetic never writes back."
+  "Does this coin feel heavier than the last one?",
+  "I hope these screws don't develop an ego.",
+  "Hardware is just jewelry for people who own hammers."
  ]
 }
