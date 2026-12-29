@@ -6,41 +6,41 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261229a';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261229a';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261229a';
-import { makeRenovation } from './renovation.js?v=20261229a';
-import { makeGrove } from './grove.js?v=20261229a';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261229a';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261229a';
-import { lookoutGround } from './townLayout.js?v=20261229a';
-import { shopFloorY } from './shopData.js?v=20261229a';
-import { buildShops } from './shops.js?v=20261229a';
-import { buildTown } from './town.js?v=20261229a';
-import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261229a';
-import { keeperBlockers } from './townLifeData.js?v=20261229a';
-import { giftBlockers } from './giftSpots.js?v=20261229a';
-import { venueFloorY } from './townLifeData.js?v=20261229a';
-import { buildChristmas } from './christmas.js?v=20261229a';
-import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261229a';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261229a';
-import { makeSky, winnipegNow } from './sky.js?v=20261229a';
-import { expressionFor, WONDER_LINES } from './expression.js?v=20261229a';
-import { makeCreature } from './creature.js?v=20261229a';
-import { makeBelongings } from './belongings.js?v=20261229a';
-import { makeWalker, SPOTS } from './nav.js?v=20261229a';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261229a';
-import { dangerOutside, INDOORS } from './rules.js?v=20261229a';
-import { makeUI } from './ui.js?v=20261229a';
-import { placeFor } from './retention.js?v=20261229a';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261229a';
-import { makeControls } from './controls.js?v=20261229a';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261229a';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261229a';
-import { BUILDINGS } from './interiors.js?v=20261229a';
-import { groundHeight } from './terrain.js?v=20261229a';
-import { setLowDetail, mergeStatic } from './kit.js?v=20261229a';
-import { createCoralStyle, resolveCoralStyle, storedCoralStyle, persistCoralStyle } from './coralStyle.js?v=20261229a';
+import { buildHouse } from './house.js?v=20261229b';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261229b';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261229b';
+import { makeRenovation } from './renovation.js?v=20261229b';
+import { makeGrove } from './grove.js?v=20261229b';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261229b';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261229b';
+import { lookoutGround } from './townLayout.js?v=20261229b';
+import { shopFloorY } from './shopData.js?v=20261229b';
+import { buildShops } from './shops.js?v=20261229b';
+import { buildTown } from './town.js?v=20261229b';
+import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261229b';
+import { keeperBlockers } from './townLifeData.js?v=20261229b';
+import { giftBlockers } from './giftSpots.js?v=20261229b';
+import { venueFloorY } from './townLifeData.js?v=20261229b';
+import { buildChristmas } from './christmas.js?v=20261229b';
+import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261229b';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261229b';
+import { makeSky, winnipegNow } from './sky.js?v=20261229b';
+import { expressionFor, WONDER_LINES } from './expression.js?v=20261229b';
+import { makeCreature } from './creature.js?v=20261229b';
+import { makeBelongings } from './belongings.js?v=20261229b';
+import { makeWalker, SPOTS } from './nav.js?v=20261229b';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261229b';
+import { dangerOutside, INDOORS } from './rules.js?v=20261229b';
+import { makeUI } from './ui.js?v=20261229b';
+import { placeFor } from './retention.js?v=20261229b';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261229b';
+import { makeControls } from './controls.js?v=20261229b';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261229b';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261229b';
+import { BUILDINGS } from './interiors.js?v=20261229b';
+import { groundHeight } from './terrain.js?v=20261229b';
+import { setLowDetail, mergeStatic } from './kit.js?v=20261229b';
+import { createCoralStyle, resolveCoralStyle, storedCoralStyle, persistCoralStyle } from './coralStyle.js?v=20261229b';
 
 let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
@@ -385,7 +385,7 @@ function buildThoughts() {
   if (currentPose === 'read' && book) {
     return [`${book.topic}...`, book.learned, book.joke, ...sentences, `one more page of ${book.topic}...`].filter(Boolean);
   }
-  if (world.now.keeper?.greeting) sentences.push(world.now.keeper.greeting);
+  // keeper greeting is the keeper's voice — never Noodle's thought bubble
   if (world.now.job) sentences.push(`${world.now.job.pay} coins earned. Into the jar, where money belongs.`);
   // gifts rotate through the whole shelf (not just the newest), and
   // funny existential wonder drifts in — deduped so no line repeats
@@ -393,11 +393,11 @@ function buildThoughts() {
   const gifts = world.gifts ?? [];
   if (gifts.length) {
     const gift = gifts[(world.ticks ?? 0) % gifts.length];
-    sentences.push(gift.note, `${gift.name}... ${gift.from} has excellent taste.`);
+    if (world.now.giftUse?.id === gift.id) sentences.push(`${gift.name}... ${gift.from} has excellent taste.`);
     const fav = gifts.reduce((a, g) => ((g.sentiment ?? 0) > (a?.sentiment ?? -1) ? g : a), null);
     if (fav && (fav.sentiment ?? 0) >= 40) sentences.push(`${fav.name} is basically family now. ${fav.from} started that.`);
   }
-  sentences.push(WONDER_LINES[(world.ticks ?? 0) % WONDER_LINES.length]);
+  // no unrelated wonder line: bubbles stay about this moment
   return [...new Set(sentences.filter(Boolean))];
 }
 

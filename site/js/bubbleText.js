@@ -3,7 +3,7 @@
 // thoughts live in the diary/journal. Truncation is at clause or
 // word boundaries only, never mid-word.
 export const THOUGHT_MAX_WORDS = 12;
-export const SAY_MAX_WORDS = 14;
+export const SAY_MAX_WORDS = 12;
 export const wordCount = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean).length;
 export function shortBubble(text, maxWords = THOUGHT_MAX_WORDS) {
   const clean = String(text ?? '').replace(/\s+/g, ' ').trim();
