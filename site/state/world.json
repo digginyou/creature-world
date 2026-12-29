@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-29T14:30:16.938Z",
- "lastDecisionAt": "2026-12-29T14:30:16.938Z",
- "ticks": 622,
+ "updatedAt": "2026-12-29T15:15:21.738Z",
+ "lastDecisionAt": "2026-12-29T15:15:21.738Z",
+ "ticks": 623,
  "name": "Noodle",
- "energy": 85,
+ "energy": 82,
  "needs": {
-  "hunger": 100,
-  "happiness": 72,
-  "curiosity": 25
+  "hunger": 58,
+  "happiness": 70,
+  "curiosity": 21
  },
  "personality": {
   "traits": {
    "bravery": 39.99,
-   "tidiness": 71.22,
-   "pride": 65.57,
+   "tidiness": 71.28,
+   "pride": 65.62,
    "sentimentality": 74.64,
    "mischief": 46,
-   "sociability": 62.55
+   "sociability": 62.52
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -72.4,
+    "strength": -72.9,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44.5,
+    "strength": 44.4,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39,
+    "strength": 38.9,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 30.7,
+    "strength": 30.6,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 24,
+    "strength": 26.2,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -21.4,
+    "strength": -21.3,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 9.5,
+    "strength": 9.4,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 4.1,
+    "strength": 4,
     "kind": "thing"
    }
   ],
@@ -79,33 +79,33 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -8.1,
-  "feels": -12.1,
-  "wind": 4.7,
+  "temp": -7.7,
+  "feels": -11.7,
+  "wind": 5.6,
   "gust": 6.5,
-  "visibility": 12700,
+  "visibility": 12900,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
   "aqi": 34,
-  "cloud": 100,
+  "cloud": 91,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -8°C (feels -12°C), wind 5 km/h",
+  "summary": "cloudy, -8°C (feels -12°C), wind 6 km/h",
   "seedSnowpack": 0.0039,
-  "fetchedAt": "2026-12-29T15:00:18.147Z",
+  "fetchedAt": "2026-12-29T15:15:22.849Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "painting porch boards",
-  "thought": "I have deduced that wood grain is actually a map of how the tree spent its mornings. I feel a bit invasive painting over it, but at least the porch won't get frostbite. I am just a very tidy servant to this piece of lumber now.",
-  "say": "The wood is resting comfortably under its new coat of paint.",
-  "mood": "content",
+  "activity": "eating lunch and planning",
+  "thought": "My stomach is currently drafting a formal petition for immediate calories. I shall cook something simple before the kitchen floor starts trying to eat me.",
+  "say": "My stomach is louder than my grandfather's clock right now.",
+  "mood": "hungry",
   "source": "gemini"
  },
- "nextCuriosity": "how trees decide which way to grow",
+ "nextCuriosity": "the physics of toast sticking to the floor",
  "books": [
   {
    "id": "book-2",
@@ -2174,14 +2174,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-16T20:45:11.931Z",
-   "clock": "2026-12-16 15:45",
-   "location": "shops",
-   "text": "I have devised an infallible plan to store my screws by magnetism. I will stick them all to my left elbow. If I walk carefully, the metal will stay. If I run, I will be a human pin-cushion. It is a masterpiece of logistics and minor injury.",
-   "source": "gemini",
-   "weather": "cloudy, 0°C (feels -5°C), wind 19 km/h"
-  },
   {
    "at": "2026-12-16T21:30:11.971Z",
    "clock": "2026-12-16 16:30",
@@ -5401,6 +5393,14 @@
    "text": "I have deduced that wood grain is actually a map of how the tree spent its mornings. I feel a bit invasive painting over it, but at least the porch won't get frostbite. I am just a very tidy servant to this piece of lumber now.",
    "source": "gemini",
    "weather": "cloudy, -7°C (feels -11°C), wind 5 km/h"
+  },
+  {
+   "at": "2026-12-29T15:15:21.738Z",
+   "clock": "2026-12-29 10:15",
+   "location": "home",
+   "text": "My stomach is currently drafting a formal petition for immediate calories. I shall cook something simple before the kitchen floor starts trying to eat me.",
+   "source": "gemini",
+   "weather": "cloudy, -8°C (feels -12°C), wind 6 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -5408,12 +5408,12 @@
  "reflectedAt": "2026-12-29T04:00:14.862Z",
  "reno": {
   "stage": 4,
-  "progress": 48,
+  "progress": 50,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
   "note": "Applying a final, very precise coat of paint to the last section of the porch boards."
  },
- "wood": 5.5,
+ "wood": 4.5,
  "forest": {
   "slots": {
    "0": {
@@ -5561,6 +5561,20 @@
    },
    "note": "Completed the final paint job on the porch surface.",
    "doneAt": "2026-12-29T14:30:16.938Z"
+  },
+  {
+   "id": "project-624",
+   "name": "Home Bookshelf",
+   "why": "A proper library requires a subsidiary branch near the kettle.",
+   "builds": "bookshelf",
+   "progress": 0,
+   "startedAt": "2026-12-29T15:15:21.738Z",
+   "needs": {
+    "plank": 3,
+    "screws": 1,
+    "sandpaper": 1
+   },
+   "got": {}
   }
  ],
  "structures": [
@@ -5783,42 +5797,52 @@
     }
    },
    {
-    "id": 8,
+    "id": 10,
     "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-29T05:35:37.839Z",
-    "clock": "2026-12-29 00:35",
+    "takenAt": "2026-12-29T15:15:21.738Z",
+    "clock": "2026-12-29 10:15",
     "location": "park",
     "activity": "photographing home, park and Winterpeg",
     "file": null,
-    "diaryId": "photo-8",
+    "diaryId": "photo-10",
     "shot": {
-     "key": "wide-daytime-v7",
+     "key": "wide-daytime-v8",
      "view": "homeParkWide",
      "exposure": 0.42,
      "fog": 0.35,
      "preview": "winter"
     },
-    "failed": true
+    "tries": 1,
+    "failure": {
+     "stage": "ready",
+     "message": "page.waitForFunction: Timeout 90000ms exceeded.",
+     "at": "2026-12-29T15:17:16.057Z"
+    }
    },
    {
-    "id": 9,
+    "id": 11,
     "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
-    "takenAt": "2026-12-29T05:35:37.839Z",
-    "clock": "2026-12-29 00:35",
+    "takenAt": "2026-12-29T15:15:21.738Z",
+    "clock": "2026-12-29 10:15",
     "location": "library",
     "activity": "photographing the library Christmas tree",
     "file": null,
-    "diaryId": "photo-9",
+    "diaryId": "photo-11",
     "shot": {
-     "key": "library-tree-v3",
+     "key": "library-tree-v4",
      "view": "libraryTree",
      "preview": "winter",
      "season": "christmas"
     },
-    "failed": true
+    "tries": 1,
+    "failure": {
+     "stage": "ready",
+     "message": "page.waitForFunction: Timeout 90000ms exceeded.",
+     "at": "2026-12-29T15:18:59.089Z"
+    }
    }
   ],
-  "nextId": 10,
+  "nextId": 12,
   "lastDay": null,
   "todayCount": 0
  },
@@ -6680,7 +6704,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-29T14:30:16.938Z"
+  "at": "2026-12-29T15:15:21.738Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6739,13 +6763,20 @@
  "mindProblem": null,
  "noProjectTicks": 0,
  "pendingMailReplies": [],
+ "callbacks": {
+  "queue": [],
+  "seen": [],
+  "nextId": 1,
+  "overflow": null,
+  "diaryDay": null,
+  "diaryNamedToday": 0,
+  "diaryAggregateDay": null,
+  "socialDay": null
+ },
  "sketchbook": false,
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "The fog outside is just clouds that lost their footing.",
-  "My fingers are far too long for polite applause.",
-  "I brought my most skeptical eyebrows.",
   "The fireplace is whispering again.",
   "Do sentences have feelings?",
   "Careful! That paint is still in its liquid, opinionated phase.",
@@ -6756,6 +6787,9 @@
   "If you poke me, you might get a bit of 'Eggshell' on your jacket.",
   "Did you need that board, or was I just painting air?",
   "Careful, the color is still pondering its existence.",
-  "I am strictly a horizontal artist today."
+  "I am strictly a horizontal artist today.",
+  "I am running strictly on empty and stubbornness.",
+  "Even my shadow looks thin.",
+  "Food is just fuel with better public relations."
  ]
 }
