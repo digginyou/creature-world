@@ -79,10 +79,10 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -6.5,
-  "feels": -10,
-  "wind": 3.4,
-  "gust": 10.4,
+  "temp": -6.2,
+  "feels": -10.1,
+  "wind": 6.6,
+  "gust": 11.5,
   "visibility": 12200,
   "snowDepth": 0.0317,
   "snowfall": 0,
@@ -92,9 +92,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -6°C (feels -10°C), wind 3 km/h",
+  "summary": "cloudy, -6°C (feels -10°C), wind 7 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T06:25:45.801Z",
+  "fetchedAt": "2026-12-29T06:35:46.275Z",
   "stale": false
  },
  "now": {
@@ -5774,8 +5774,7 @@
      "exposure": 0.42,
      "fog": 0.35,
      "preview": "winter"
-    },
-    "tries": 1
+    }
    },
    {
     "id": 9,
@@ -5791,8 +5790,7 @@
      "view": "libraryTree",
      "preview": "winter",
      "season": "christmas"
-    },
-    "tries": 1
+    }
    }
   ],
   "nextId": 10,
