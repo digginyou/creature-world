@@ -1,64 +1,64 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-29T10:35:34.914Z",
- "lastDecisionAt": "2026-12-29T10:35:34.914Z",
- "ticks": 617,
+ "updatedAt": "2026-12-29T11:20:37.922Z",
+ "lastDecisionAt": "2026-12-29T11:20:37.922Z",
+ "ticks": 618,
  "name": "Noodle",
- "energy": 100,
+ "energy": 97,
  "needs": {
-  "hunger": 100,
-  "happiness": 74,
-  "curiosity": 11
+  "hunger": 76,
+  "happiness": 80,
+  "curiosity": 21
  },
  "personality": {
   "traits": {
-   "bravery": 39.75,
+   "bravery": 39.9,
    "tidiness": 71.04,
    "pride": 65.14,
    "sentimentality": 74.64,
    "mischief": 46,
-   "sociability": 62.55
+   "sociability": 62.64
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -71.1,
+    "strength": -71,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.7,
+    "strength": 42.6,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.5,
+    "strength": 39.4,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 30.2,
+    "strength": 30.1,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 24.5,
+    "strength": 24.4,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -21.9,
+    "strength": -21.8,
     "kind": "weather"
    },
    {
-    "thing": "spinning porcelain top from Ryf",
-    "strength": 4.6,
-    "kind": "thing"
+    "thing": "bakery windows",
+    "strength": 9.9,
+    "kind": "food"
    },
    {
-    "thing": "bakery windows",
-    "strength": 4.3,
-    "kind": "food"
+    "thing": "spinning porcelain top from Ryf",
+    "strength": 4.5,
+    "kind": "thing"
    }
   ],
   "quirks": [
@@ -94,18 +94,28 @@
   "alerts": [],
   "summary": "foggy, -6°C (feels -9°C), wind 2 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T11:15:20.335Z",
+  "fetchedAt": "2026-12-29T11:20:38.781Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "sleeping",
-  "thought": "zzz... five more winters...",
-  "say": "mmnh... library is closed...",
-  "mood": "sleepy",
-  "source": "instinct"
+  "location": "town",
+  "activity": "visiting Mabel's café",
+  "thought": "My stomach is drafting a formal complaint in bold letters. I shall march straight to Mabel's café for soup before my ribs attempt to autograph my spine.",
+  "say": "If this soup does not arrive promptly, I shall fade into a concept.",
+  "mood": "hungry",
+  "source": "gemini",
+  "keeper": {
+   "id": "mabel",
+   "greeting": "Noodle! The usual corner is free. Cocoa weather, I’d say. How is spinning porcelain top treating you?"
+  },
+  "cafe": {
+   "venue": "cafe",
+   "item": "soup",
+   "name": "a bowl of soup",
+   "price": 3
+  }
  },
- "nextCuriosity": "how nails calculate resistance",
+ "nextCuriosity": "Why soup cools faster in porcelain than in sorrow",
  "books": [
   {
    "id": "book-2",
@@ -2166,14 +2176,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-16T16:45:22.137Z",
-   "clock": "2026-12-16 11:45",
-   "location": "workbench",
-   "text": "This is an outdoor observation broadcast. Subject: a porcelain head in a workshop. Notice how the long, thin dark arms laboriously apply miniature shingles, perfectly ignoring the laws of thermodynamics.",
-   "source": "gemini",
-   "weather": "cloudy, -2°C (feels -7°C), wind 20 km/h"
-  },
   {
    "at": "2026-12-16T17:35:53.626Z",
    "clock": "2026-12-16 12:35",
@@ -5393,6 +5395,14 @@
    "text": "zzz... five more winters...",
    "source": "instinct",
    "weather": "foggy, -6°C (feels -9°C), wind 2 km/h"
+  },
+  {
+   "at": "2026-12-29T11:20:37.922Z",
+   "clock": "2026-12-29 06:20",
+   "location": "town",
+   "text": "My stomach is drafting a formal complaint in bold letters. I shall march straight to Mabel's café for soup before my ribs attempt to autograph my spine.",
+   "source": "gemini",
+   "weather": "foggy, -6°C (feels -9°C), wind 2 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -6197,7 +6207,7 @@
   25
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 29,
+ "coins": 26,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -6557,6 +6567,15 @@
    "shop": "hardware",
    "at": "2026-12-28T18:20:39.617Z",
    "clock": "2026-12-28 13:20"
+  },
+  {
+   "kind": "cafe",
+   "item": "soup",
+   "name": "a bowl of soup",
+   "coins": 3,
+   "shop": "cafe",
+   "at": "2026-12-29T11:20:37.922Z",
+   "clock": "2026-12-29 06:20"
   }
  ],
  "parcel": null,
@@ -6569,17 +6588,17 @@
  },
  "keepers": {
   "mabel": {
-   "visits": 1,
-   "purchases": 1,
+   "visits": 2,
+   "purchases": 2,
    "jobs": 0,
-   "familiarity": 6,
-   "lastAt": "2026-12-27T03:00:37.337Z",
-   "lastItem": "a hot cocoa",
+   "familiarity": 12,
+   "lastAt": "2026-12-29T11:20:37.922Z",
+   "lastItem": "a bowl of soup",
    "favours": 0,
    "giftsGiven": 0,
    "giftsReceived": 0,
    "sharedJokes": 0,
-   "preference": "a hot cocoa",
+   "preference": "a bowl of soup",
    "lastFavourAt": null,
    "lastGiftAt": null
   },
@@ -6648,7 +6667,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-29T03:50:46.787Z"
+  "at": "2026-12-29T11:20:37.922Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6670,9 +6689,9 @@
    "sketches": 0,
    "finished": 11
   },
-  "progress": 1,
+  "progress": 2,
   "milestonesSeen": [],
-  "lastProgressDate": "2026-12-26",
+  "lastProgressDate": "2026-12-29",
   "completedAt": null
  },
  "goalHistory": [],
@@ -6710,9 +6729,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My hammer has strong opinions on nail depth.",
-  "The roof is practically bulletproof against falling clouds.",
-  "Do not breathe; you will disrupt the thermal geometry.",
   "Cooking is merely aggressive architecture.",
   "Charcoal is simply enthusiastic browning.",
   "My knuckles keep knocking on nothing.",
@@ -6723,6 +6739,9 @@
   "Arithmetic never shivers.",
   "I have measured twice and worried four times.",
   "The timber grain is conspiring with the barometer.",
-  "My long fingers are strictly unionized against drafts."
+  "My long fingers are strictly unionized against drafts.",
+  "I am ninety percent enthusiasm and ten percent loose change.",
+  "The fog outside is just clouds that lost their footing.",
+  "My fingers are far too long for polite applause."
  ]
 }
