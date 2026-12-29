@@ -90,7 +90,7 @@ export function newWorld(now = new Date()) {
     giftUse: null, favouriteGift: null, // gift-use cooldown + most-loved gift
     christmasSeenYear: null, mindProblem: null, noProjectTicks: 0,
     pendingMailReplies: [], // mail replies recorded in state, not yet confirmed on GitHub (H3)
-    callbacks: { queue: [], seen: [], nextId: 1 }, // tomorrow-proof named callbacks (brain/callbacks.mjs)
+    callbacks: { queue: [], seen: [], nextId: 1, overflow: null, diaryDay: null, diaryNamedToday: 0, diaryAggregateDay: null, socialDay: null }, // tomorrow-proof callbacks, viral-capped (brain/callbacks.mjs)
     sketchbook: false, sketches: 0, bookmark: false,
     quips: [
       'I poked it. For science.',
@@ -969,6 +969,7 @@ export function cleanState(raw, now = new Date()) {
       ...(oneOf(po.kind, ['intro', 'daily', 'event'], null) ? { kind: po.kind } : {}),
       ...(typeof po.eventKey === 'string' ? { eventKey: safeStored(po.eventKey, 120) } : {}),
       ...(typeof po.callbackKey === 'string' ? { callbackKey: safeStored(po.callbackKey, 120) } : {}),
+      ...(Number.isInteger(po.callbackCrowd) && po.callbackCrowd > 0 ? { callbackCrowd: Math.min(100000, po.callbackCrowd) } : {}),
       ...(Number.isInteger(po.photoId) && po.photoId > 0 ? { photoId: po.photoId } : {}),
       createdAt: stampOr(po.createdAt),
       ...(stampOr(po.postedAt) ? { postedAt: po.postedAt } : {}),
@@ -1027,8 +1028,23 @@ export function cleanState(raw, now = new Date()) {
         diarisedDay: dayOr(q.diarisedDay),
         socialisedDay: dayOr(q.socialisedDay),
       })).filter((q) => q.key),
-    seen: [...new Set(asArr(src.callbacks.seen).filter((k) => typeof k === 'string').map((k) => safeStored(k, 120)).filter(Boolean))].slice(-160),
+    seen: [...new Set(asArr(src.callbacks.seen).filter((k) => typeof k === 'string').map((k) => safeStored(k, 120)).filter(Boolean))].slice(-600),
     nextId: intOr(src.callbacks.nextId, 1, 100000, 1),
-  } : { queue: [], seen: [], nextId: 1 };
+    // viral overflow bucket: counts only, or a flood would be
+    // forgotten (or worse, re-thanked) on every save
+    overflow: isObj(src.callbacks.overflow) && src.callbacks.overflow.count > 0 ? {
+      count: intOr(src.callbacks.overflow.count, 1, 100000, 1),
+      letters: intOr(src.callbacks.overflow.letters, 0, 100000, 0),
+      gifts: intOr(src.callbacks.overflow.gifts, 0, 100000, 0),
+      giftUses: intOr(src.callbacks.overflow.giftUses, 0, 100000, 0),
+      dueDay: dayOr(src.callbacks.overflow.dueDay),
+      diaryTold: intOr(src.callbacks.overflow.diaryTold, 0, 100000, 0),
+      socialTold: intOr(src.callbacks.overflow.socialTold, 0, 100000, 0),
+    } : null,
+    diaryDay: dayOr(src.callbacks.diaryDay),
+    diaryNamedToday: intOr(src.callbacks.diaryNamedToday, 0, 2, 0),
+    diaryAggregateDay: dayOr(src.callbacks.diaryAggregateDay),
+    socialDay: dayOr(src.callbacks.socialDay),
+  } : { queue: [], seen: [], nextId: 1, overflow: null, diaryDay: null, diaryNamedToday: 0, diaryAggregateDay: null, socialDay: null };
   return out;
 }
