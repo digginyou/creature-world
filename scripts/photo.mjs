@@ -125,12 +125,14 @@ try {
     if (Date.now() - stepStart > 240_000) { console.log(`Photo ${photo.id} deferred: step budget, retries next wake.`); break; }
     const page = await browser.newPage({ viewport: { width: PHOTO_HIRES.viewportWidth, height: PHOTO_HIRES.viewportHeight }, deviceScaleFactor: PHOTO_HIRES.deviceScaleFactor });
     let stage = 'goto';
+    const pageErrors = [];
+    page.on('pageerror', (e) => pageErrors.push(String(e.message).slice(0, 120)));
     try {
       const baseExposure = typeof photo.shot?.exposure === 'number' ? photo.shot.exposure : 0.72;
       const exposures = [baseExposure, baseExposure * 0.8, baseExposure * 0.62, baseExposure * 0.48];
       let best = null;
       for (const exposure of exposures) {
-        const q = new URLSearchParams({ photo: '1', quality: 'max', exposure: exposure.toFixed(3) });
+        const q = new URLSearchParams({ photo: '1', quality: 'high', exposure: exposure.toFixed(3) });
         if (VIEWS.includes(photo.shot?.view)) q.set('view', photo.shot.view);
         if (typeof photo.shot?.fog === 'number') q.set('fog', photo.shot.fog);
         if (['winter', 'summer', 'spring', 'autumn'].includes(photo.shot?.preview)) q.set('preview', photo.shot.preview);
@@ -184,7 +186,7 @@ try {
       if (photo.tries >= 3) photo.failed = true;
       // record WHY in world.json (cleaner preserves it): the 2880px
       // failures left only a truncated Actions warning nobody saw
-      photo.failure = { stage, message: String(error.message).slice(0, 200), at: new Date().toISOString() };
+      photo.failure = { stage, message: (String(error.message) + (pageErrors.length ? ` | page: ${pageErrors[0]}` : '')).slice(0, 200), at: new Date().toISOString() };
       console.log(`::warning::Photo ${photo.id} failed at ${stage} (try ${photo.tries}): ${String(error.message).slice(0, 160)}`);
     } finally { await page.close().catch(() => {}); }
   }

@@ -15,7 +15,7 @@ async function dirs() {
   await writeFile(join(base, 'album', '1.jpg'), 'jpegbytes');
   return join(base, 'social');
 }
-const withPhoto = (w) => { w.album = { photos: [{ id: 1, caption: 'Winterpeg wide', file: '1.jpg', takenAt: noon.toISOString(), shot: { key: 'wide-daytime-v8', view: 'homeParkWide' }, quality: { mean: 0.4, white: 0.1, detail: 0.03, pass: true, daylight: true } }], nextId: 2, lastDay: null, todayCount: 1 }; return w; };
+const withPhoto = (w) => { w.album = { photos: [{ id: 1, caption: 'Winterpeg wide', file: '1.jpg', takenAt: noon.toISOString(), shot: { key: 'wide-daytime-v9', view: 'homeParkWide' }, quality: { mean: 0.4, white: 0.1, detail: 0.03, pass: true, daylight: true } }], nextId: 2, lastDay: null, todayCount: 1 }; return w; };
 
 function gemini(textReply) {
   const calls = [];

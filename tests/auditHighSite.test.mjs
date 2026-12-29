@@ -179,7 +179,7 @@ test('H5 frame: rAF scheduled first, body guarded, recovery notice', () => {
 });
 
 test('H5 refresh is guarded and keeps the last good view', () => {
-  assert.match(main, /function refresh\(\) \{\s*try \{\s*refreshBody\(\);/);
+  assert.match(main, /function refresh\(\) \{[\s\S]{0,200}?try \{\s*coral\.suspend\(\);\s*refreshBody\(\);/);
   assert.match(main, /function refreshBody\(\)/);
   assert.match(main, /refreshErrors >= 2/);
 });

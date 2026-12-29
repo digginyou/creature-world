@@ -54,15 +54,15 @@ export function applyCamera({ state, decision, now = new Date(), log = () => {} 
 // scripts/photo.mjs in the runner's Chrome at a named view in daytime preview light.
 // Seeded once (idempotent by shot.key); never AI-painted, never counts against his daily photos.
 export const MANUAL_SHOTS = [
-  // v8/tree-v4: same framing the user approved, reshot at 1920x1080
+  // v9/tree-v5: same framing, reseeded after v8/tree-v4 photo-ready timeouts (ids 10/11 failed, no file); the user approved, reshot at 1920x1080
   // after the 2880x1620 v7/tree-v3 attempts failed headless (ids 8/9,
   // failed:true, no file). The v6/v2 files stay in the album until
   // their replacement is filed and gate-passed, then seedManualPhotos
   // retires them (never a gap).
-  { key: 'wide-daytime-v8', caption: 'My home and the park, with Winterpeg behind them. Everything I know, in one look.', location: 'park', activity: 'photographing home, park and Winterpeg', shot: { key: 'wide-daytime-v8', view: 'homeParkWide', preview: 'winter', exposure: 0.42, fog: 0.35 } },
-  { key: 'library-tree-v4', caption: 'The Christmas tree in the grand library. It has read more than me and it shows.', location: 'library', activity: 'photographing the library Christmas tree', shot: { key: 'library-tree-v4', view: 'libraryTree', preview: 'winter', season: 'christmas' } },
+  { key: 'wide-daytime-v9', caption: 'My home and the park, with Winterpeg behind them. Everything I know, in one look.', location: 'park', activity: 'photographing home, park and Winterpeg', shot: { key: 'wide-daytime-v9', view: 'homeParkWide', preview: 'winter', exposure: 0.42, fog: 0.35 } },
+  { key: 'library-tree-v5', caption: 'The Christmas tree in the grand library. It has read more than me and it shows.', location: 'library', activity: 'photographing the library Christmas tree', shot: { key: 'library-tree-v5', view: 'libraryTree', preview: 'winter', season: 'christmas' } },
 ];
-const SUPERSEDED = { 'wide-daytime-v6': 'wide-daytime-v8', 'library-tree-v2': 'library-tree-v4' };
+const SUPERSEDED = { 'wide-daytime-v6': 'wide-daytime-v9', 'library-tree-v2': 'library-tree-v5' };
 export function seedManualPhotos(state, now = new Date()) {
   const a = ensureAlbum(state);
   const missing = MANUAL_SHOTS.filter((m) => !a.photos.some((ph) => ph.shot?.key === m.key));
@@ -71,7 +71,7 @@ export function seedManualPhotos(state, now = new Date()) {
   // keep ONLY library-tree-v2 until a v5 wide passes the quality gate + viewing.
   const replaced = (ph) => SUPERSEDED[ph.shot?.key] && a.photos.some((x) => x.shot?.key === SUPERSEDED[ph.shot.key] && x.file && x.quality?.pass === true);
   const rejected = (ph) => ['wide-daytime', 'library-tree', 'wide-daytime-v2', 'wide-daytime-v3', 'wide-daytime-v4', 'wide-daytime-v5'].includes(ph.shot?.key)
-    || (['wide-daytime-v7', 'library-tree-v3'].includes(ph.shot?.key) && !ph.file) // 2880px attempts that never filed; v8/tree-v4 replace them
+    || (['wide-daytime-v7', 'library-tree-v3', 'wide-daytime-v8', 'library-tree-v4'].includes(ph.shot?.key) && !ph.file) // 2880px attempts that never filed; v8/tree-v4 replace them
     || replaced(ph)
     || ([1, 2, 3, 5, 6].includes(ph.id) && !MANUAL_SHOTS.some((m) => m.key === ph.shot?.key) && !SUPERSEDED[ph.shot?.key]);
   const stale = a.photos.some(rejected);

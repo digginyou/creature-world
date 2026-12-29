@@ -99,7 +99,7 @@ export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now =
   // stale drafts FIRST, before any due/pending gate: a pending intro whose
   // image was deleted (live issue #24) must bin even though introNeeded is
   // false while it sits pending, or it waits for approval forever.
-  const verifiedWide0 = (state.album?.photos ?? []).find((x) => x.file && x.shot?.key === 'wide-daytime-v8' && x.quality?.pass === true && x.quality?.daylight === true);
+  const verifiedWide0 = (state.album?.photos ?? []).find((x) => x.file && x.shot?.key === 'wide-daytime-v9' && x.quality?.pass === true && x.quality?.daylight === true);
   const albumFiles0 = new Set((state.album?.photos ?? []).filter((x) => x.file && x.quality?.pass === true).map((x) => x.file));
   const stale0 = (p) => p.status === 'pending' && p.image && (p.kind === 'intro' ? p.image !== verifiedWide0?.file : !albumFiles0.has(p.image));
   if (ensureSocial(state).posts.some(stale0)) {
@@ -138,7 +138,7 @@ export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now =
   const id = s.nextId;
   // pictures are only ever real screenshots from his camera (never AI-painted): today's newest unused photo, else text only
   const real = introNeeded
-    ? (state.album?.photos ?? []).filter((x) => x.file && x.shot?.key === 'wide-daytime-v8' && x.quality?.pass === true && x.quality?.daylight === true).at(-1) ?? null // intro waits for the real hi-res wide shot, never a substitute
+    ? (state.album?.photos ?? []).filter((x) => x.file && x.shot?.key === 'wide-daytime-v9' && x.quality?.pass === true && x.quality?.daylight === true).at(-1) ?? null // intro waits for the real hi-res wide shot, never a substitute
     : null;
   const imageFile = real ? real.file : null;
   // daily/event: snap whatever he is working on right now (Follow framing);

@@ -115,8 +115,13 @@ export function isCollectibleQuote(text) {
 }
 // sentences of a diary entry that are worth keeping (seen = journal open)
 export function quotesInText(text) {
-  return String(text ?? '').split(/(?<=[.!?])\s+/)
-    .map((s) => s.trim()).filter((s) => isCollectibleQuote(s));
+  const raw = String(text ?? '');
+  // catalog lines can span two sentences ('Thinking about thinking.
+  // Which of us is in charge?') — sentence-splitting alone loses them
+  const catalog = QUOTE_CATALOG.filter((q) => raw.includes(q));
+  const rest = catalog.reduce((s, q) => s.split(q).join(' '), raw);
+  const extra = rest.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => isCollectibleQuote(s));
+  return [...catalog, ...extra];
 }
 export function cleanQuotes(raw) {
   const seen = new Set();

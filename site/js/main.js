@@ -409,8 +409,8 @@ let refreshErrors = 0;
 function refresh() {
   // coral suspends so sky/season tinting runs on classic colours,
   // then re-derives from the fresh base (no-op while coral is off)
-  coral.suspend();
   try {
+    coral.suspend();
     refreshBody();
     refreshErrors = 0;
   } catch (error) {
@@ -941,8 +941,8 @@ if (params.has('photo')) {
     return { view: params.get('view'), preview, mode, coral: coral.enabled, night: sky_state.night, x: visitor.x, z: visitor.z, camY: camera.position.y, frame: frameNo, activity: world?.now?.activity ?? null, location: world?.now?.location ?? null, spot: walker.target ?? null, pose: currentPose, headX: +ndc.x.toFixed(3), headY: +ndc.y.toFixed(3), buffer: [renderer.domElement.width, renderer.domElement.height] };
   };
   const startFrame = frameNo;
-  const settle = () => { if (frameNo > startFrame + 20) window.__photoReady = true; else setTimeout(settle, 250); }; // 20 frames: at SwiftShader frame rates 30 could eat the whole 90s wait
-  setTimeout(settle, 3000);
+  const settle = () => { if (frameNo > startFrame + 5) window.__photoReady = true; else setTimeout(settle, 250); }; // 5 rendered frames prove preview+view; 20 at quality=max SwiftShader ate the 90s wait (v8/tree-v4 timeouts)
+  setTimeout(settle, 1000);
 }
 setInterval(() => { if (!document.hidden) load(); }, 20_000); // M11: no 200KB poll for a hidden tab
 addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
