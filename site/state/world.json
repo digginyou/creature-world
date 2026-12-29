@@ -5812,12 +5812,13 @@
      "fog": 0.35,
      "preview": "winter"
     },
-    "tries": 2,
+    "tries": 3,
     "failure": {
      "stage": "ready",
      "message": "page.waitForFunction: Timeout 90000ms exceeded.",
-     "at": "2026-12-29T15:22:47.440Z"
-    }
+     "at": "2026-12-29T15:27:25.745Z"
+    },
+    "failed": true
    },
    {
     "id": 11,
@@ -5834,12 +5835,13 @@
      "preview": "winter",
      "season": "christmas"
     },
-    "tries": 2,
+    "tries": 3,
     "failure": {
      "stage": "ready",
      "message": "page.waitForFunction: Timeout 90000ms exceeded.",
-     "at": "2026-12-29T15:24:26.572Z"
-    }
+     "at": "2026-12-29T15:29:03.720Z"
+    },
+    "failed": true
    }
   ],
   "nextId": 12,
