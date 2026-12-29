@@ -6022,19 +6022,19 @@
     "quality": {
      "mean": 0.001,
      "white": 0,
-     "detail": 0.0018,
-     "pass": false,
-     "daylight": false,
      "dark": 1,
+     "detail": 0.0018,
+     "daylight": false,
+     "pass": false,
      "width": 1920,
      "height": 1080,
-     "bytes": 65550
+     "bytes": 65526
     },
-    "tries": 1,
+    "tries": 2,
     "failure": {
      "stage": "gate",
      "message": "quality gate rejected (mean 0.001, white 0, detail 0.0018)",
-     "at": "2026-12-29T18:38:37.648Z"
+     "at": "2026-12-29T18:58:14.190Z"
     }
    },
    {
@@ -6057,11 +6057,11 @@
      "height": 1080,
      "bytes": 65628
     },
-    "tries": 1,
+    "tries": 2,
     "failure": {
-     "stage": "gate",
-     "message": "quality gate rejected (mean 0.001, white 0, detail 0.0018)",
-     "at": "2026-12-29T18:41:27.472Z"
+     "stage": "screenshot",
+     "message": "page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+     "at": "2026-12-29T19:00:28.678Z"
     }
    }
   ],
