@@ -1,14 +1,19 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261228f';
-import { GOODS, SHOPS } from './shopData.js?v=20261228f';
-import { placeBubbleBox } from './bubblePlace.js?v=20261228f';
-import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261228f';
-import { bubbleSeconds } from './bubbleTime.js?v=20261228f';
-import { meterRows } from './needsMeter.js?v=20261228f';
-import { giftPlace } from './giftSpots.js?v=20261228f';
-import { giftKindLabel } from './giftKinds.js?v=20261228f';
-import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261228f';
-import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261228f';
-import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20261228f';
+import { RENO, RENO_STAGES } from './growth.js?v=20261229a';
+import { GOODS, SHOPS } from './shopData.js?v=20261229a';
+import { placeBubbleBox } from './bubblePlace.js?v=20261229a';
+import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261229a';
+import { bubbleSeconds } from './bubbleTime.js?v=20261229a';
+import { meterRows } from './needsMeter.js?v=20261229a';
+import { giftPlace } from './giftSpots.js?v=20261229a';
+import { giftKindLabel } from './giftKinds.js?v=20261229a';
+import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261229a';
+import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261229a';
+import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20261229a';
+import {
+  FIRST_VISIT_KEY, SMALL_THING_KEY, RETURN_KEY, MAP_KEY, QUOTES_KEY,
+  SMALL_THINGS, PLACES, QUOTE_CATALOG, winnipegDay, cleanUnlocked, unlockAt,
+  cleanQuotes, collectQuote, quotesInText, catalogCount, readJson, writeJson,
+} from './retention.js?v=20261229a';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -92,7 +97,7 @@ export function aboutNoodle(state) {
 const safeLink = (url) => typeof url === 'string' && url.startsWith('https://en.wikipedia.org/');
 const when = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winnipeg', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
 
-export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
+export function makeUI({ onMode, onPreview, onPoke, onQuality, onGoPlace = () => {}, onStyle, styleOn }) {
   let bubbleUntil = 0;
   let bubbleBox = null; // measured once per line of speech, not once per frame
   let thoughtUntil = 0;
@@ -100,6 +105,31 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
   let thoughtShownAt = 0;
   let tab = 'journal';
   let world = null;
+  // Retention (Dec 29): what this visitor has found/kept, on this
+  // device only. Private mode just means nothing is remembered.
+  const storage = (() => { try { return localStorage; } catch { return null; } })();
+  let unlockedPlaces = cleanUnlocked(readJson(storage, MAP_KEY, []));
+  let keptQuotes = cleanQuotes(readJson(storage, QUOTES_KEY, []));
+  let toastTimer = 0;
+  function toast(text, ms = 5600) {
+    const box = $('toast');
+    if (!box || !text) return;
+    box.textContent = text;
+    box.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { box.hidden = true; }, ms);
+  }
+  function keepQuote(text, source, quiet = false) {
+    const { quotes, added } = collectQuote(keptQuotes, text, source);
+    if (!added) return null;
+    keptQuotes = quotes;
+    writeJson(storage, QUOTES_KEY, keptQuotes);
+    if (added.catalog && !quiet) {
+      toast(`Kept that line. Quotes: ${catalogCount(keptQuotes)} of ${QUOTE_CATALOG.length} — in his diary, under Quotes.`);
+    }
+    if (tab === 'quotes') list();
+    return added;
+  }
   // the status card's rendered bounds, so bubbles can keep clear of it;
   // refreshed when its text changes and on resize, not every frame
   let cardRect = null;
@@ -135,13 +165,13 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
     };
     $('menuBtn').addEventListener('click', (e) => { e.stopPropagation(); setMenu(!tools.classList.contains('open')); });
     document.addEventListener('click', (e) => { if (tools.classList.contains('open') && !tools.contains(e.target)) setMenu(false); });
-    tools.addEventListener('click', (e) => { if (e.target.closest('#openDiary, #openGuests, #poke')) setMenu(false); });
+    tools.addEventListener('click', (e) => { if (e.target.closest('#openDiary, #openGuests, #openMap, #poke')) setMenu(false); });
     let idleTimer = 0;
     const wake = () => {
       document.body.classList.remove('idle');
       clearTimeout(idleTimer);
       idleTimer = setTimeout(() => {
-        if ($('diary').classList.contains('open') || !$('guestForm').hidden || !$('card').hidden || tools.classList.contains('open')) { wake(); return; }
+        if ($('diary').classList.contains('open') || !$('guestForm').hidden || !$('card').hidden || !$('firstVisit').hidden || !$('mapPanel').hidden || tools.classList.contains('open')) { wake(); return; }
         document.body.classList.add('idle');
       }, 6000);
     };
@@ -171,6 +201,13 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
   }
   $('preview').addEventListener('change', (e) => { onPreview(e.target.value || null); e.target.blur(); });
   $('quality').addEventListener('change', (e) => onQuality(e.target.value));
+  // coral-porcelain prototype toggle (off by default; main.js owns
+  // persistence + the exact-look revert)
+  const coralToggle = $('coralStyle');
+  if (coralToggle) {
+    coralToggle.checked = Boolean(styleOn);
+    coralToggle.addEventListener('change', (e) => { onStyle?.(e.target.checked); e.target.blur(); });
+  }
   $('poke').addEventListener('click', onPoke);
   $('openDiary').addEventListener('click', () => {
     const open = $('diary').classList.toggle('open');
@@ -212,7 +249,8 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || 'delivery failed');
-        $('guestHint').textContent = 'Delivered! Noodle checks his mailbox every few minutes — his reply will land in the Guests tab of his diary, and any gift will appear in his world.';
+        $('guestHint').textContent = 'Delivered! Noodle checks his mailbox every few minutes — his reply will land in the Guests tab of his diary, and any gift will appear in his world. Tonight he writes the day up; come back tomorrow and he may mention you by name.';
+        writeJson(storage, RETURN_KEY, { chosenDay: winnipegDay(), kind: item ? 'gift' : 'note' });
         $('guestItem').value = '';
         $('guestMessage').value = '';
       } catch (error) {
@@ -235,9 +273,127 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
     $('openDiary').setAttribute('aria-expanded', 'false');
     $('tools').classList.remove('open');
     $('menuBtn').setAttribute('aria-expanded', 'false');
+    $('mapPanel').hidden = true;
+    $('openMap').setAttribute('aria-expanded', 'false');
     closeGuestForm();
   });
   $('closeCard').addEventListener('click', () => { $('card').hidden = true; });
+
+  // ---- retention: first minute, map, welcome back -------------------------
+  // No wall and no signup: the card floats over a live, walkable
+  // world, every choice does something at once, and the promise is
+  // always tonight's diary / tomorrow's mention.
+  function sayLine(text, seconds = 7) {
+    if (!text) return;
+    $('bubble').textContent = shortBubble(text, SAY_MAX_WORDS);
+    bubbleBox = null;
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    bubbleUntil = performance.now() + bubbleSeconds(text, seconds, { coarse, kind: 'say' }) * 1000;
+    keepQuote($('bubble').textContent, 'bubble');
+  }
+  const firstCard = $('firstVisit');
+  const markFirstSeen = (action) => writeJson(storage, FIRST_VISIT_KEY, { seenDay: winnipegDay(), action });
+  const showPromise = (text) => {
+    const p = $('firstVisitPromise');
+    p.textContent = text;
+    p.hidden = false;
+  };
+  if (!readJson(storage, FIRST_VISIT_KEY, null)) firstCard.hidden = false;
+  $('closeFirstVisit').addEventListener('click', () => { markFirstSeen('dismissed'); firstCard.hidden = true; });
+  $('firstPoke').addEventListener('click', () => {
+    markFirstSeen('poke');
+    onPoke();
+    showPromise('There. We are acquainted. Tonight I write the day up in my diary — come back tomorrow and see if you made it in.');
+  });
+  $('firstNote').addEventListener('click', () => {
+    markFirstSeen('note');
+    firstCard.hidden = true;
+    if ($('guestForm').hidden) $('openGuests').click();
+    toast('No account needed. He replies in the Guests tab, and tonight\'s diary may mention you by name.');
+  });
+  $('firstSmall').addEventListener('click', () => {
+    const box = $('smallThings');
+    const open = box.hidden;
+    box.hidden = !open;
+    $('firstSmall').setAttribute('aria-expanded', String(open));
+    if (!open || box.childElementCount) return;
+    for (const thing of SMALL_THINGS) {
+      const b = el('button', '', thing.label);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        markFirstSeen('small-thing');
+        writeJson(storage, SMALL_THING_KEY, { day: winnipegDay(), id: thing.id });
+        writeJson(storage, RETURN_KEY, { chosenDay: winnipegDay(), kind: 'small', label: thing.label });
+        if (thing.place) onGoPlace(thing.place); else onMode('follow');
+        sayLine(thing.reaction);
+        showPromise(thing.promise);
+        box.hidden = true;
+        $('firstSmall').setAttribute('aria-expanded', 'false');
+      });
+      box.append(b);
+    }
+  });
+  // welcome back: yesterday's note/gift/small thing points at the diary
+  {
+    const back = readJson(storage, RETURN_KEY, null);
+    const today = winnipegDay();
+    if (back?.chosenDay && back.chosenDay < today && back.dismissedDay !== today && firstCard.hidden) {
+      $('returnText').textContent = back.kind === 'gift'
+        ? 'Welcome back. Yesterday you left Noodle a gift — he may have used it, and mentioned you by name in the diary.'
+        : back.kind === 'note'
+          ? 'Welcome back. Yesterday you left Noodle a note — his reply, and maybe a mention by name, are in the diary.'
+          : 'Welcome back. Yesterday\'s small thing is done; last night he wrote the day up in his diary.';
+      $('returnBanner').hidden = false;
+      const dismiss = () => {
+        writeJson(storage, RETURN_KEY, { ...back, dismissedDay: today });
+        $('returnBanner').hidden = true;
+      };
+      $('returnDismiss').addEventListener('click', dismiss);
+      $('returnDiary').addEventListener('click', () => {
+        dismiss();
+        if (!$('diary').classList.contains('open')) $('openDiary').click();
+        showTab(back.kind === 'small' ? 'journal' : 'guests');
+      });
+    }
+  }
+  // the map: silhouettes until walked into, then a door to return to
+  function renderMap() {
+    $('mapCount').textContent = `${unlockedPlaces.length} of ${PLACES.length} places found`;
+    const rows = PLACES.map((place) => {
+      const found = unlockedPlaces.includes(place.id);
+      const li = el('li', found ? 'mapFound' : 'mapUndiscovered');
+      li.append(el('span', 'mapSilhouette'));
+      const text = el('span', 'mapPlaceText');
+      text.append(el('strong', '', found ? place.name : '? ? ?'));
+      text.append(el('span', '', found ? place.hint : `${place.hint} — walk inside to unlock`));
+      li.append(text);
+      if (found) {
+        const go = el('button', '', 'Go there');
+        go.type = 'button';
+        go.addEventListener('click', () => {
+          $('mapPanel').hidden = true;
+          $('openMap').setAttribute('aria-expanded', 'false');
+          onGoPlace(place.id);
+          toast(`Outside ${place.name}. The door is yours to walk through.`);
+        });
+        li.append(go);
+      }
+      return li;
+    });
+    $('mapPlaces').replaceChildren(...rows);
+  }
+  renderMap();
+  $('openMap').addEventListener('click', () => {
+    const panel = $('mapPanel');
+    panel.hidden = !panel.hidden;
+    $('openMap').setAttribute('aria-expanded', String(!panel.hidden));
+    if (!panel.hidden) renderMap();
+  });
+  $('closeMap').addEventListener('click', () => {
+    $('mapPanel').hidden = true;
+    $('openMap').setAttribute('aria-expanded', 'false');
+    $('menuBtn').focus();
+  });
   for (const button of document.querySelectorAll('[data-tab]')) {
     button.addEventListener('click', () => {
       tab = button.dataset.tab;
@@ -339,7 +495,24 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
   function list() {
     if (!world) return;
     const rows = {
-      journal: () => [...world.journal].reverse().slice(0, 60).map((j) => {
+      journal: () => {
+        // curiosity loop, surfaced: his open promise and current
+        // question pin the journal, so tonight/tomorrow has a hook
+        const pins = [];
+        const loop = world.social?.loop;
+        if (loop?.text) pins.push(entry('A promise to his readers',
+          `He said he would ${loop.text} The next diary entry tells whether he managed it.`,
+          `curiosity loop · due ${loop.dueDay ?? 'tomorrow'}`));
+        if (world.nextCuriosity) pins.push(entry('Currently wondering about',
+          `${world.nextCuriosity}. He looks these up at the library — tonight's diary may have the answer, and his take on it.`,
+          'check back tomorrow'));
+        const recent = [...world.journal].reverse().slice(0, 60);
+        // quotes seen in the diary join the set (quietly: opening the
+        // journal should not toast twenty times)
+        for (const j of recent) for (const q of quotesInText(j.text)) {
+          if (QUOTE_CATALOG.includes(q)) keepQuote(q, 'diary', true); // set lines only; diary prose is not collectible
+        }
+        return [...pins, ...recent.map((j) => {
         const li = entry(j.text, '', `${stamp(j.at) || when(j.at)} · ${j.location} · ${j.weather}`);
         if (j.id) li.id = `diary-${j.id}`;
         const photo = j.photoId ? (world.album?.photos ?? []).find((p) => p.id === j.photoId && p.file) : null;
@@ -351,7 +524,27 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
           li.append(img, a);
         }
         return li;
-      }),
+        })];
+      },
+      quotes: () => {
+        const kept = cleanQuotes(keptQuotes);
+        const heard = new Set(kept.filter((q) => q.catalog).map((q) => q.text));
+        const rows = [entry(`${catalogCount(kept)} of ${QUOTE_CATALOG.length} lines kept`,
+          'His wonder lines and catchphrases, collected by hearing them in his bubbles or reading them in the diary. The rest are still out there, being thought.',
+          'quote collectibles · kept on this device')];
+        for (const q of [...kept].reverse()) {
+          const li = entry(`“${q.text}”`, '', q.catalog ? `from the set · heard in his ${q.source}` : `kept along the way · his ${q.source}`);
+          li.classList.add('quoteKept');
+          rows.push(li);
+        }
+        for (const q of QUOTE_CATALOG) {
+          if (heard.has(q)) continue;
+          const li = entry('· · ·', 'not heard yet — stay close, poke him, or read the diary', 'still thinking it');
+          li.classList.add('quoteUnheard');
+          rows.push(li);
+        }
+        return rows;
+      },
       him: () => {
         const active = (world.projects ?? []).filter((p) => !p.doneAt);
         const built = [...(world.structures ?? [])].reverse();
@@ -464,7 +657,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
         ].filter(Boolean);
       },
     }[tab]();
-    const empty = { him: 'He is still working out who he is. Ask again after his first night.', journal: 'Nothing written yet. His first half hour is coming.', books: 'No books finished yet.', made: 'The workbench has not produced anything yet.', found: 'No treasures or plants yet.', album: 'His camera has not taken a photo yet. He will, when something is worth remembering.', guests: 'No visitors yet. Be the first — the gift button is in the menu, and he replies to everyone.', shops: 'The shops stand scattered across Winterpeg. He has not been yet.' }[tab];
+    const empty = { him: 'He is still working out who he is. Ask again after his first night.', journal: 'Nothing written yet. His first half hour is coming.', books: 'No books finished yet.', made: 'The workbench has not produced anything yet.', found: 'No treasures or plants yet.', album: 'His camera has not taken a photo yet. He will, when something is worth remembering.', quotes: 'No lines kept yet. Stay close — he thinks out loud.', guests: 'No visitors yet. Be the first — the gift button is in the menu, and he replies to everyone.', shops: 'The shops stand scattered across Winterpeg. He has not been yet.' }[tab];
     $('entries').replaceChildren(...(rows.length ? rows : [el('li', 'empty', empty)]));
   }
 
@@ -504,12 +697,21 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
       list();
     },
     say(text, seconds) {
-      if (!text) return;
-      $('bubble').textContent = shortBubble(text, SAY_MAX_WORDS);
-      bubbleBox = null;
-      // web bubbles linger (Dec 21 report); touch keeps the old feel
-      const coarse = matchMedia('(pointer: coarse)').matches;
-      bubbleUntil = performance.now() + bubbleSeconds(text, seconds, { coarse, kind: 'say' }) * 1000;
+      // web bubbles linger (Dec 21 report); touch keeps the old feel —
+      // sayLine owns the timing and keeps quotable lines for the set
+      sayLine(text, seconds ?? 6);
+    },
+    toast,
+    // Explore-mode feet: walking inside an enterable unlocks it on
+    // the map, with his voice announcing the find exactly once.
+    noteVisitorPlace(x, z) {
+      const { unlocked, added } = unlockAt(unlockedPlaces, x, z);
+      if (!added) return null;
+      unlockedPlaces = unlocked;
+      writeJson(storage, MAP_KEY, unlockedPlaces);
+      renderMap();
+      toast(`${added.toast} Places found: ${unlockedPlaces.length} of ${PLACES.length}.`, 7000);
+      return added;
     },
     speaking() {
       return performance.now() < bubbleUntil;
@@ -523,6 +725,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality }) {
       thoughtShownAt = performance.now();
       const coarse = matchMedia('(pointer: coarse)').matches;
       thoughtUntil = performance.now() + bubbleSeconds(text, seconds, { coarse, kind: 'think' }) * 1000;
+      keepQuote(box.textContent, 'thought');
     },
     placeThought(x, y, onScreen) {
       const b = $('thoughtBubble');

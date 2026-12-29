@@ -1,7 +1,7 @@
 // Winnipeg's sky: sun position by clock, clouds, snow, rain, lightning, smoke and snow cover.
-import { THREE, glow, between } from './kit.js?v=20261228f';
-import { seasonOf } from './season.js?v=20261228f';
-import { snowCover, capsVisible } from './snowCover.js?v=20261228f';
+import { THREE, glow, between } from './kit.js?v=20261229a';
+import { seasonOf } from './season.js?v=20261229a';
+import { snowCover, capsVisible } from './snowCover.js?v=20261229a';
 
 const C = (hex) => new THREE.Color(hex);
 const mix = (a, b, t) => C(a).lerp(C(b), t);
@@ -30,9 +30,11 @@ export function makeSky(scene, renderer, snowables, quality) {
     new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
+      depthTest: false,
       fog: false,
       uniforms: { top: { value: C(0x6f93bd) }, bottom: { value: C(0xdfe5df) }, stars: { value: 0 }, flash: { value: 0 } },
-      vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      // z=w pins dome to far plane: Low far=340 < dome r400 clipped it into a giant black disc (2026-12-29)
+      vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = projectionMatrix * modelViewMatrix * vec4(position,1.0); gl_Position = p.xyww; }',
       fragmentShader: `uniform vec3 top; uniform vec3 bottom; uniform float stars; uniform float flash; varying vec3 vDir;
         float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719))) * 43758.5453); }
         void main(){
@@ -45,6 +47,7 @@ export function makeSky(scene, renderer, snowables, quality) {
         }`,
     }),
   );
+  dome.renderOrder = -1;
   scene.add(dome);
   const moon = glow(scene, 9, [-30, 45, -80], 0xcfdcff, 0);
   moon.material.fog = false;

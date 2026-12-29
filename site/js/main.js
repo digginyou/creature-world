@@ -6,39 +6,41 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261228f';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261228f';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261228f';
-import { makeRenovation } from './renovation.js?v=20261228f';
-import { makeGrove } from './grove.js?v=20261228f';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261228f';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261228f';
-import { lookoutGround } from './townLayout.js?v=20261228f';
-import { shopFloorY } from './shopData.js?v=20261228f';
-import { buildShops } from './shops.js?v=20261228f';
-import { buildTown } from './town.js?v=20261228f';
-import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261228f';
-import { keeperBlockers } from './townLifeData.js?v=20261228f';
-import { giftBlockers } from './giftSpots.js?v=20261228f';
-import { venueFloorY } from './townLifeData.js?v=20261228f';
-import { buildChristmas } from './christmas.js?v=20261228f';
-import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261228f';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261228f';
-import { makeSky, winnipegNow } from './sky.js?v=20261228f';
-import { expressionFor, WONDER_LINES } from './expression.js?v=20261228f';
-import { makeCreature } from './creature.js?v=20261228f';
-import { makeBelongings } from './belongings.js?v=20261228f';
-import { makeWalker, SPOTS } from './nav.js?v=20261228f';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261228f';
-import { dangerOutside, INDOORS } from './rules.js?v=20261228f';
-import { makeUI } from './ui.js?v=20261228f';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261228f';
-import { makeControls } from './controls.js?v=20261228f';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261228f';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261228f';
-import { BUILDINGS } from './interiors.js?v=20261228f';
-import { groundHeight } from './terrain.js?v=20261228f';
-import { setLowDetail, mergeStatic } from './kit.js?v=20261228f';
+import { buildHouse } from './house.js?v=20261229a';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261229a';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261229a';
+import { makeRenovation } from './renovation.js?v=20261229a';
+import { makeGrove } from './grove.js?v=20261229a';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261229a';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261229a';
+import { lookoutGround } from './townLayout.js?v=20261229a';
+import { shopFloorY } from './shopData.js?v=20261229a';
+import { buildShops } from './shops.js?v=20261229a';
+import { buildTown } from './town.js?v=20261229a';
+import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261229a';
+import { keeperBlockers } from './townLifeData.js?v=20261229a';
+import { giftBlockers } from './giftSpots.js?v=20261229a';
+import { venueFloorY } from './townLifeData.js?v=20261229a';
+import { buildChristmas } from './christmas.js?v=20261229a';
+import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261229a';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261229a';
+import { makeSky, winnipegNow } from './sky.js?v=20261229a';
+import { expressionFor, WONDER_LINES } from './expression.js?v=20261229a';
+import { makeCreature } from './creature.js?v=20261229a';
+import { makeBelongings } from './belongings.js?v=20261229a';
+import { makeWalker, SPOTS } from './nav.js?v=20261229a';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261229a';
+import { dangerOutside, INDOORS } from './rules.js?v=20261229a';
+import { makeUI } from './ui.js?v=20261229a';
+import { placeFor } from './retention.js?v=20261229a';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261229a';
+import { makeControls } from './controls.js?v=20261229a';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261229a';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261229a';
+import { BUILDINGS } from './interiors.js?v=20261229a';
+import { groundHeight } from './terrain.js?v=20261229a';
+import { setLowDetail, mergeStatic } from './kit.js?v=20261229a';
+import { createCoralStyle, resolveCoralStyle, storedCoralStyle, persistCoralStyle } from './coralStyle.js?v=20261229a';
 
 let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
@@ -226,6 +228,15 @@ const grade = new ShaderPass({
 });
 if (composer) composer.addPass(grade);
 
+// Coral-porcelain prototype (2026-12-29): OFF by default. On only
+// via ?style=coral or the Menu toggle (localStorage); photo mode
+// honours it only when ?style=coral is explicit in the photo URL,
+// so default photos are unchanged. World materials only — Noodle
+// (creature.root) is excluded. Toggle off / remove the param and
+// the exact current look returns; no world state is touched.
+const coral = createCoralStyle({ scene, sky, grade, bloom, exclude: [creature.root] });
+coral.setEnabled(resolveCoralStyle(params, storedCoralStyle()));
+
 let world = null;
 let preview = null;
 let mode = 'follow'; // 'follow' | 'explore'
@@ -246,11 +257,18 @@ let thoughtLines = [];
 
 const ui = makeUI({
   onMode: (name) => setMode(name),
+  onGoPlace: (id) => goPlace(id),
   onPreview: (name) => {
     preview = name;
     refresh();
   },
   onPoke: () => poke(),
+  onStyle: (on) => {
+    persistCoralStyle(on);
+    coral.setEnabled(on);
+    refresh(); // re-apply sky/snow tint exactly, on or off
+  },
+  styleOn: coral.enabled,
   onQuality: (chosen) => {
     // above the hardware cap a pick lasts this visit only (URL param),
     // so it cannot re-poison storage and bypass auto-Low next load
@@ -297,6 +315,27 @@ function goView(name, instant = false) {
   teleport(visitor, name, blockers, visitorGround(TELEPORTS[name].x, TELEPORTS[name].z));
   if (mode !== 'explore') { mode = 'explore'; ui.setMode(mode); document.body.classList.add('exploring'); }
   if (instant) placeExploreCamera(0);
+}
+
+// Map teleport (Dec 29): an unlocked place drops the visitor on
+// foot OUTSIDE its door, facing it, in Explore — never inside, and
+// never a camera overview. Same collision resolve as ?view= links.
+function goPlace(id) {
+  const place = placeFor(id);
+  if (!place) return false;
+  const door = place.door();
+  visitorPinnedY = null;
+  visitorGroundY = visitorGround(door.x, door.z);
+  visitor.x = door.x;
+  visitor.z = door.z;
+  visitor.yaw = Math.atan2(-(door.face[0] - door.x), -(door.face[1] - door.z));
+  visitor.pitch = 0;
+  visitor.vx = 0;
+  visitor.vz = 0;
+  resolveCollisions(visitor, blockers, visitorGround(visitor.x, visitor.z));
+  if (mode !== 'explore') { mode = 'explore'; ui.setMode(mode); document.body.classList.add('exploring'); }
+  placeExploreCamera(0);
+  return true;
 }
 
 const PREVIEWS = {
@@ -368,6 +407,9 @@ function buildThoughts() {
 // if it keeps failing — a single transient is not visitor news.
 let refreshErrors = 0;
 function refresh() {
+  // coral suspends so sky/season tinting runs on classic colours,
+  // then re-derives from the fresh base (no-op while coral is off)
+  coral.suspend();
   try {
     refreshBody();
     refreshErrors = 0;
@@ -375,6 +417,8 @@ function refresh() {
     refreshErrors += 1;
     console.warn('refresh failed; keeping the last good view', error);
     if (refreshErrors >= 2) showRenderNotice('The world hit a snag updating itself; it will keep trying.');
+  } finally {
+    coral.resume();
   }
 }
 
@@ -768,6 +812,8 @@ function frameBody(now) {
     const walkInput = controls.input();
     if (visitorPinnedY !== null && (walkInput.forward || walkInput.strafe)) visitorPinnedY = null;
     stepVisitor(visitor, walkInput, dt, blockers, visitorGround(visitor.x, visitor.z));
+    // map unlocks: feet inside an enterable, checked twice a second
+    if (frameNo % 30 === 0) ui.noteVisitorPlace(visitor.x, visitor.z);
     updateWalkMarker(performance.now() / 1000);
     placeExploreCamera(dt);
     zone = zoneAt(visitor.x, visitor.z);
@@ -807,6 +853,7 @@ function frameBody(now) {
   grade.uniforms.time.value = clock % 10;
   grade.uniforms.warmth.value = zone === 'garden' || zone === 'world' ? 0.08 : zone === 'park' || zone === 'shops' ? 0.55 : 0.4;
   grade.uniforms.vignette.value = zone === 'garden' || zone === 'world' ? 0.3 : 0.62;
+  coral.update(clock, sky_state.night, renderer); // after mood/sky/grade writes; no-op while off
   if (frameNo % 60 === 0) renderer.shadowMap.needsUpdate = true;
   try {
     if (plainRender || !composer) renderer.render(scene, camera);
@@ -891,7 +938,7 @@ if (params.has('photo')) {
   window.__photoState = () => {
     creature.root.getWorldPosition(head); head.y += 1.1;
     const ndc = head.clone().project(camera);
-    return { view: params.get('view'), preview, mode, night: sky_state.night, x: visitor.x, z: visitor.z, camY: camera.position.y, frame: frameNo, activity: world?.now?.activity ?? null, location: world?.now?.location ?? null, spot: walker.target ?? null, pose: currentPose, headX: +ndc.x.toFixed(3), headY: +ndc.y.toFixed(3), buffer: [renderer.domElement.width, renderer.domElement.height] };
+    return { view: params.get('view'), preview, mode, coral: coral.enabled, night: sky_state.night, x: visitor.x, z: visitor.z, camY: camera.position.y, frame: frameNo, activity: world?.now?.activity ?? null, location: world?.now?.location ?? null, spot: walker.target ?? null, pose: currentPose, headX: +ndc.x.toFixed(3), headY: +ndc.y.toFixed(3), buffer: [renderer.domElement.width, renderer.domElement.height] };
   };
   const startFrame = frameNo;
   const settle = () => { if (frameNo > startFrame + 20) window.__photoReady = true; else setTimeout(settle, 250); }; // 20 frames: at SwiftShader frame rates 30 could eat the whole 90s wait
@@ -948,6 +995,7 @@ if (params.has('debugcam')) {
 }
 window.__world = {
   flyTo: (v) => goView(v, true), // legacy name: teleports on foot
+  goPlace,
   setMode,
   visitor,
   get mode() { return mode; },

@@ -9,6 +9,7 @@ import { processMail } from './mail.mjs';
 import { applyAgency } from './agency.mjs';
 import { syncOutbox } from './outbox.mjs';
 import { draftPost, syncSocial } from './social.mjs';
+import { applyDueCallbacks } from './callbacks.mjs';
 import { applyCamera, seedManualPhotos } from './camera.mjs';
 import { migrateShelfCoins } from './coinGifts.mjs';
 import { lookUp } from './library.mjs';
@@ -178,6 +179,16 @@ export async function tick({ file = STATE_FILE, env = process.env, fetchImpl = f
     }
   } catch (error) {
     log(`::warning::Mailbox unavailable (${error.message}); trying again next wake-up.`);
+  }
+
+  // tomorrow-proof callbacks: yesterday's letter/gift/gift-use gets
+  // its named diary entry today, even mid-stretch (waiting branch
+  // below saves on mailChanged)
+  const dueCallbacks = applyDueCallbacks(state, { now, clock: `${time.date} ${time.clock}` });
+  if (dueCallbacks.added.length) {
+    state = dueCallbacks.state;
+    mailChanged = true;
+    log(`Callback diary: ${dueCallbacks.added.map((c) => c.name).join(', ')} remembered by name.`);
   }
 
   const base = allowedLocations(weather, time, state.energy);

@@ -7,6 +7,7 @@ import { fence, FENCE_RULE, defang } from './untrusted.mjs';
 import { localTime } from './weather.mjs';
 import { personalityLine, cleanPersonality, evolvePersonality, dominantTrait, cleanState } from './state.mjs';
 import { parseMoneyGift, creditCoinGift, migrateShelfCoins, coinGiftLine } from './coinGifts.mjs';
+import { enqueueCallback } from './callbacks.mjs';
 import { inferGiftKind, giftKindLabel } from '../site/js/giftKinds.js';
 import {
   hasLink, isUnsafeText, isInjectionText, isBlockedText,
@@ -424,6 +425,15 @@ export async function processMail(state, { fetchImpl = fetch, now = new Date(), 
         at: stamp, clock: `${time.date} ${time.clock}`, location: next.now.location, activity: 'Reading his mail',
         thought: words.journal, text: words.journal, source: 'mail', weather: next.weather?.summary ?? 'unknown',
       });
+      // Tomorrow-proof: a named callback lands in tomorrow's diary
+      // (and the daily post). Coin gifts never queue — money is
+      // never posted about; declined mail never reaches here.
+      if (!money?.fromItem) {
+        enqueueCallback(next, {
+          kind: mail.item ? 'gift' : 'letter', name: mail.name,
+          item: mail.item || null, giftKind: kind, issue: mail.number, now,
+        });
+      }
       // H1: the learned like is the SAFE GIFT KIND ("teddy bear gifts"),
       // never the raw visitor-supplied gift name.
       const giftThing = mail.item && kind ? `${giftKindLabel({ name: mail.item, kind })} gifts` : null;

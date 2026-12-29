@@ -6,7 +6,7 @@
   <title>Creature World</title>
   <meta name="description" content="A small curious creature living on his own in Winnipeg weather.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='7' cy='9' r='5' fill='%23b7ab98'/%3E%3Ccircle cx='25' cy='9' r='5' fill='%23b7ab98'/%3E%3Ccircle cx='16' cy='18' r='13' fill='%23eee9df'/%3E%3Ccircle cx='11' cy='20' r='3' fill='%232e1a0c'/%3E%3Ccircle cx='21' cy='20' r='3' fill='%232e1a0c'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261228f">
+  <link rel="stylesheet" href="style.css?v=20261229a">
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
@@ -40,6 +40,7 @@
   <div id="tools">
     <button id="openDiary" aria-expanded="false">His diary</button>
     <button id="openGuests" aria-expanded="false">Leave him a gift</button>
+    <button id="openMap" aria-expanded="false">Map of Winterpeg</button>
     <a id="openShop" class="toolLink" href="shop.html">His shop</a>
     <button id="poke">Poke him</button>
     <label>Quality
@@ -48,6 +49,9 @@
         <option value="optimal">Optimal</option>
         <option value="low">Low</option>
       </select>
+    </label>
+    <label>Coral style (prototype)
+      <input id="coralStyle" type="checkbox">
     </label>
     <p id="diag" aria-label="Rendering diagnostic"></p>
     <label>Sky
@@ -95,12 +99,47 @@
       <button role="tab" data-tab="found" aria-selected="false">Found</button>
       <button role="tab" data-tab="shops" aria-selected="false">Shops</button>
       <button role="tab" data-tab="album" aria-selected="false">Album</button>
+      <button role="tab" data-tab="quotes" aria-selected="false">Quotes</button>
       <button role="tab" data-tab="guests" aria-selected="false">Guests</button>
       <button id="closeDiary" aria-label="Close diary">✕</button>
     </div>
     <ul id="entries"></ul>
     <footer>Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Library by <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>.</footer>
   </aside>
+
+  <!-- Retention (Dec 29): first visit, no signup, no wall — the world
+       stays visible and walkable behind this card; one tap does one
+       real thing, and tonight's diary is the reason to return. -->
+  <section id="firstVisit" aria-label="First visit: one small thing to do" hidden>
+    <button id="closeFirstVisit" aria-label="Dismiss">✕</button>
+    <h2 id="firstVisitTitle">Hello. I am Noodle.</h2>
+    <p id="firstVisitBody">This is my world, in real Winnipeg weather. No account, no fuss — pick one small thing:</p>
+    <div id="firstVisitActions">
+      <button id="firstPoke" type="button">Poke him</button>
+      <button id="firstNote" type="button">Leave him a note</button>
+      <button id="firstSmall" type="button" aria-expanded="false">Choose today's small thing</button>
+    </div>
+    <div id="smallThings" hidden></div>
+    <p id="firstVisitPromise" hidden></p>
+  </section>
+
+  <section id="returnBanner" aria-label="Welcome back" hidden>
+    <p id="returnText"></p>
+    <div id="returnActions">
+      <button id="returnDiary" type="button">Read his diary</button>
+      <button id="returnDismiss" type="button">Later</button>
+    </div>
+  </section>
+
+  <section id="mapPanel" aria-label="Map of Winterpeg: places you have found" hidden>
+    <button id="closeMap" aria-label="Close map">✕</button>
+    <h2>Map of Winterpeg</h2>
+    <p id="mapCount"></p>
+    <p class="mapHint">Walk inside a place in Explore mode and it joins your map. Going there lands you outside its door — the walking in is still yours.</p>
+    <ul id="mapPlaces"></ul>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite" hidden></div>
 
   <div id="card" hidden>
     <button id="closeCard" aria-label="Close">✕</button>
@@ -137,6 +176,6 @@
       setTimeout(() => show(''), 12000);
     })();
   </script>
-  <script type="module" src="js/main.js?v=20261228f"></script>
+  <script type="module" src="js/main.js?v=20261229a"></script>
 </body>
 </html>

@@ -90,6 +90,7 @@ export function newWorld(now = new Date()) {
     giftUse: null, favouriteGift: null, // gift-use cooldown + most-loved gift
     christmasSeenYear: null, mindProblem: null, noProjectTicks: 0,
     pendingMailReplies: [], // mail replies recorded in state, not yet confirmed on GitHub (H3)
+    callbacks: { queue: [], seen: [], nextId: 1 }, // tomorrow-proof named callbacks (brain/callbacks.mjs)
     sketchbook: false, sketches: 0, bookmark: false,
     quips: [
       'I poked it. For science.',
@@ -674,7 +675,7 @@ export function cleanState(raw, now = new Date()) {
     mood: strOr(nowIn.mood, 20, d.now.mood),
     source: oneOf(nowIn.source, ['gemini', 'instinct', 'mail', 'phase3'], 'instinct'),
   };
-  for (const key of ['shop', 'keeper', 'job', 'cafe', 'rhythm', 'friendship']) {
+  for (const key of ['shop', 'keeper', 'job', 'cafe', 'rhythm', 'friendship', 'giftUse']) {
     const rec = primRecord(nowIn[key]);
     if (rec && Object.keys(rec).length) out.now[key] = rec;
   }
@@ -967,6 +968,7 @@ export function cleanState(raw, now = new Date()) {
       status: oneOf(po.status, ['pending', 'approved', 'posted', 'binned'], 'pending'),
       ...(oneOf(po.kind, ['intro', 'daily', 'event'], null) ? { kind: po.kind } : {}),
       ...(typeof po.eventKey === 'string' ? { eventKey: safeStored(po.eventKey, 120) } : {}),
+      ...(typeof po.callbackKey === 'string' ? { callbackKey: safeStored(po.callbackKey, 120) } : {}),
       ...(Number.isInteger(po.photoId) && po.photoId > 0 ? { photoId: po.photoId } : {}),
       createdAt: stampOr(po.createdAt),
       ...(stampOr(po.postedAt) ? { postedAt: po.postedAt } : {}),
@@ -1008,5 +1010,25 @@ export function cleanState(raw, now = new Date()) {
       via: oneOf(n.via, ['search', 'encyclopedia'], 'search'),
     })).filter((n) => n.q && n.answer),
   } : { day: null, count: 0, notes: [] };
+  // tomorrow-proof callbacks: queue + dedupe ledger, coerced like the
+  // rest or every save would forget who to thank tomorrow
+  out.callbacks = isObj(src.callbacks) ? {
+    queue: asArr(src.callbacks.queue)
+      .filter((q) => isObj(q) && ['letter', 'gift', 'gift-use'].includes(q.kind) && typeof q.key === 'string' && dayOr(q.dueDay))
+      .slice(-12).map((q, i) => ({
+        id: intOr(q.id, 1, 100000, i + 1),
+        key: safeStored(q.key, 120),
+        kind: q.kind,
+        name: safeVisitorName(q.name),
+        item: q.item == null ? null : safeGiftName(q.item, inferGiftKind(q.item)),
+        giftKind: typeof q.giftKind === 'string' ? text(q.giftKind, 30) : null,
+        queuedDay: dayOr(q.queuedDay),
+        dueDay: dayOr(q.dueDay),
+        diarisedDay: dayOr(q.diarisedDay),
+        socialisedDay: dayOr(q.socialisedDay),
+      })).filter((q) => q.key),
+    seen: [...new Set(asArr(src.callbacks.seen).filter((k) => typeof k === 'string').map((k) => safeStored(k, 120)).filter(Boolean))].slice(-160),
+    nextId: intOr(src.callbacks.nextId, 1, 100000, 1),
+  } : { queue: [], seen: [], nextId: 1 };
   return out;
 }

@@ -6,7 +6,8 @@ import { STRUCTURES, buildable, activeProjects, RENO, RENO_STAGES, GROVE, WOOD_P
 import { objectForFindName } from '../site/js/findObject.js';
 import { GOODS, SHOPS, STRUCTURE_NEEDS, creationNeeds, outstandingNeeds, consumeNeeds, applyShop, deliverParcel, sellableFinds, sellableCrafts, suppliesText, needsText, catalogText } from '../site/js/shopData.js';
 import { instinct } from './instinct.mjs';
-import { recordGiftUse, giftMentioned, favouriteGift, giftReflection } from './giftUse.mjs';
+import { recordGiftUse, giftMentioned, favouriteGift, giftReflection, safeGiftForLine } from './giftUse.mjs';
+import { enqueueCallback } from './callbacks.mjs';
 import { humourLine, callbackMoment, evolveHumour } from './humour.mjs';
 import { isChristmas, christmasSeasonYear } from '../site/js/christmasData.js';
 import { KEEPERS, KEEPER_IDS, VENUES, JOBS, eligibleJobs, applyJob, applyOrder, recordKeeper, keeperForShop, greetingFor, cleanKeepers } from '../site/js/townLifeData.js';
@@ -639,7 +640,17 @@ export function applyDecision({ state, decision, weather, time, allowed, reason,
   const usedGift = !asleep && location === 'home'
     ? (d.giftUse?.id ? (next.gifts ?? []).find((g) => g.id === d.giftUse.id) : giftMentioned(next, { ...d, location }))
     : null;
-  if (usedGift) recordGiftUse(next, usedGift.id, stamp);
+  if (usedGift) {
+    recordGiftUse(next, usedGift.id, stamp);
+    // named, moderation-safe, for the site face + tomorrow's
+    // diary/post callback (deduped per gift per Winnipeg day)
+    const safeGift = safeGiftForLine(usedGift);
+    next.now.giftUse = { id: usedGift.id, name: safeGift.name, from: safeGift.from };
+    enqueueCallback(next, {
+      kind: 'gift-use', name: usedGift.from, item: usedGift.name,
+      giftKind: usedGift.kind, giftId: usedGift.id, now,
+    });
+  }
   next.needs = nextNeeds(cleanNeeds(state.needs), {
     location, activity: next.now.activity, asleep, weather,
     finished: finishedSomething,

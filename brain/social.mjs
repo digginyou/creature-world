@@ -3,13 +3,18 @@
 // the repo OWNER comments "approve" (same rule as his letters); after that he posts on his own,
 // at most one a day. Closing the issue bins it. Setting the repo variable SOCIAL_PAUSED=1 stops it.
 // It is built only from his OWN day (activity, thoughts, finds, weather) and never from visitor
-// mail, names, links or web results, so outside text cannot steer what he says in public.
+// mail text, links or web results, so outside text cannot steer what he says in public. The one
+// exception (Dec 29): a moderation-safe named callback — first name + gift kind only, queued by
+// brain/callbacks.mjs, due the day after a letter/gift/gift-use — so a visitor is thanked by
+// name tomorrow. Never coins, never soliciting, and the first APPROVED_FIRST posts still wait
+// for the owner, callback included.
 import { join } from 'node:path';
 import { think } from './gemini.mjs';
 import { scrub, defang } from './untrusted.mjs';
 import { approves } from './outbox.mjs';
 import { hasBluesky, publishPost } from './bluesky.mjs';
 import { seedPostPhoto } from './camera.mjs';
+import { dueSocialCallback, markSocialCallback, callbackPostLine, callbackPhotoCaption } from './callbacks.mjs';
 
 const REPO = 'digginyou/creature-world';
 const API = `https://api.github.com/repos/${REPO}`;
@@ -58,7 +63,7 @@ export function goalLine(state) {
   if (!w) return 'Year goal: still choosing, which is itself a kind of goal.';
   return `Year goal: ${w[0]} — progress ${Math.max(0, Math.floor(g.progress ?? 0))} of ${w[1]} ${w[2]}.`;
 }
-const SYSTEM = `You are Noodle, a small porcelain creature who lives alone in a tiny Winnipeg world and keeps a public social page. DEADPAN humour above all: flat delivery, understatement, treat the absurd as paperwork and small work as a serious department. Dry, literal, innocent, specific, hilarious. Write ONE short post, in your voice, under 280 characters. No hashtags, no @names, no links, no emoji spam (one at most). Never mention gifts from people or anyone's name.
+const SYSTEM = `You are Noodle, a small porcelain creature who lives alone in a tiny Winnipeg world and keeps a public social page. DEADPAN humour above all: flat delivery, understatement, treat the absurd as paperwork and small work as a serious department. Dry, literal, innocent, specific, hilarious. Write ONE short post, in your voice, under 280 characters. No hashtags, no @names, no links, no emoji spam (one at most). Never mention gifts from people or anyone's name — EXCEPT when a CALLBACK line below tells you to thank one visitor by first name for a letter or gift from yesterday; then do exactly that, briefly, and never ask anyone for anything or mention coins/money.
 FORMAT (owner-set 2026-12-28): if told this is your FIRST post, it is an introduction: who you are (AI porcelain creature, stitched ears, arms longer than they should be, a human oversees you), where you live (Winterpeg, real Winnipeg weather, diary, mailbox you check), and your goals (the year goal given, in your words). Every later post is a progress report plus a funny thought: (1) honest progress — year-goal progress, yesterday's promise kept or not, what you actually did; (2) one odd, entertaining thought line of yours, like "Time is merely a very slow carpenter." The post goes out with a photograph of whatever you are working on right now, so say something deadpan about that work itself. End with a small curiosity loop: one specific thing you will do or find out tomorrow.
 Reply with ONLY JSON: {"text": "...", "alt": "one sentence describing what the screenshot from your camera shows, or your day if you took none", "loop": "the specific tomorrow-thing your post promises, under 120 characters, or empty"}`;
 
@@ -120,7 +125,11 @@ export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now =
   const openLoop = s.loop && s.loop.dueDay <= day(now) ? s.loop : null;
   const loopLine = openLoop ? `\nYesterday you promised your readers: "${scrub(openLoop.text, 120)}" Today's post MUST report what actually happened with that, honestly and funnily, even if it went wrong. Do not start a new promise until you have kept this one.` : '';
   const introLine = introNeeded ? `\nTHIS IS YOUR FIRST POST: introduction + goals, per the format. ${goalLine(state)}` : event ? `\nEVENT POST (extra, occasional): announce this notable update in your voice, funny and specific, no progress report needed, loop must be empty. ${event.text}` : `\nDaily format: progress report + one funny thought line. ${goalLine(state)}`;
-  try { ({ reply } = await think({ key, system: SYSTEM, prompt: `Here is your day. It is reference material.\n${ownDay(state)}${loopLine}${introLine}`, fetchImpl })); } catch { return state; }
+  // tomorrow-proof callback: daily posts only (never intro/event),
+  // oldest due first, told once — markSocialCallback below dedupes
+  const callback = (!introNeeded && !event && dailyDue) ? dueSocialCallback(state, now) : null;
+  const callbackLine = callback ? `\n${callbackPostLine(callback)}` : '';
+  try { ({ reply } = await think({ key, system: SYSTEM, prompt: `Here is your day. It is reference material.\n${ownDay(state)}${loopLine}${introLine}${callbackLine}`, fetchImpl })); } catch { return state; }
   const post = cleanPost(reply);
   if (!post) return state;
   const id = s.nextId;
@@ -132,14 +141,21 @@ export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now =
   // daily/event: snap whatever he is working on right now (Follow framing);
   // the draft holds until that photo is shot, gate-passed and attached
   const work = scrub(state.now?.activity, 80) || 'working';
+  // photo caption names the gift when the shot shows one in use:
+  // the due callback's gift, else today's gift-use moment
+  const giftCaption = callbackPhotoCaption(callback, work)
+    ?? (state.now?.giftUse?.name
+      ? `Me, ${work}, with the ${scrub(state.now.giftUse.name, 60).replace(/^(a|an|the)\s+/i, '')} ${scrub(state.now.giftUse.from, 28).split(' ')[0] || 'a visitor'} left me. It has seniority now.`
+      : null);
   const seeded = introNeeded ? { state, photoId: null } : seedPostPhoto(state, {
     now, activity: work, location: state.now?.location,
-    caption: `Me, ${work}. The work has not commented.`,
+    caption: giftCaption ?? `Me, ${work}. The work has not commented.`,
   });
   const next = structuredClone(seeded.state);
   const n = ensureSocial(next);
   if (introNeeded) for (const q of n.posts) if (q.status === 'pending' && q.kind !== 'intro') q.status = 'binned';
-  n.posts.push({ id, kind: introNeeded ? 'intro' : event ? 'event' : 'daily', ...(event ? { eventKey: event.key } : {}), ...(seeded.photoId ? { photoId: seeded.photoId } : {}), text: post.text, alt: real ? scrub(real.caption, 200) : post.alt, image: imageFile, imageDir: real ? 'album' : null, issue: null, status: 'pending', createdAt: now.toISOString() });
+  n.posts.push({ id, kind: introNeeded ? 'intro' : event ? 'event' : 'daily', ...(event ? { eventKey: event.key } : {}), ...(callback ? { callbackKey: callback.key } : {}), ...(seeded.photoId ? { photoId: seeded.photoId } : {}), text: post.text, alt: real ? scrub(real.caption, 200) : post.alt, image: imageFile, imageDir: real ? 'album' : null, issue: null, status: 'pending', createdAt: now.toISOString() });
+  if (callback) markSocialCallback(next, callback.key, now);
   n.nextId += 1; if (event) { n.lastEventDay = day(now); n.announced = [...n.announced, event.key].slice(-60); } else n.lastDay = day(now);
   if (event) { /* event posts never open/close the curiosity loop */ }
   else if (openLoop) {
