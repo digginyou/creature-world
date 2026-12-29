@@ -79,22 +79,22 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -7.7,
-  "feels": -11.7,
-  "wind": 5.6,
-  "gust": 6.5,
+  "temp": -7.5,
+  "feels": -11.6,
+  "wind": 6,
+  "gust": 8.3,
   "visibility": 12900,
   "snowDepth": 0.0317,
   "snowfall": 0,
-  "code": 3,
+  "code": 2,
   "aqi": 34,
-  "cloud": 91,
+  "cloud": 77,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -8°C (feels -12°C), wind 6 km/h",
+  "summary": "cloudy, -7°C (feels -12°C), wind 6 km/h",
   "seedSnowpack": 0.0039,
-  "fetchedAt": "2026-12-29T15:15:22.849Z",
+  "fetchedAt": "2026-12-29T15:30:41.050Z",
   "stale": false
  },
  "now": {
@@ -5811,6 +5811,13 @@
      "exposure": 0.42,
      "fog": 0.35,
      "preview": "winter"
+    },
+    "failed": true,
+    "tries": 3,
+    "failure": {
+     "stage": "ready",
+     "message": "page.waitForFunction: Timeout 90000ms exceeded.",
+     "at": "2026-12-29T15:27:25.745Z"
     }
    },
    {
@@ -5827,6 +5834,13 @@
      "view": "libraryTree",
      "preview": "winter",
      "season": "christmas"
+    },
+    "failed": true,
+    "tries": 3,
+    "failure": {
+     "stage": "ready",
+     "message": "page.waitForFunction: Timeout 90000ms exceeded.",
+     "at": "2026-12-29T15:29:03.720Z"
     }
    }
   ],
