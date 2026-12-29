@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.5,
-  "feels": -8.7,
-  "wind": 9.2,
-  "gust": 13,
-  "visibility": 15200,
+  "temp": -4.7,
+  "feels": -8.9,
+  "wind": 9.1,
+  "gust": 13.7,
+  "visibility": 15000,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -9°C), wind 9 km/h",
+  "summary": "cloudy, -5°C (feels -9°C), wind 9 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T21:00:35.454Z",
+  "fetchedAt": "2026-12-29T21:20:41.544Z",
   "stale": false
  },
  "now": {
@@ -6167,7 +6167,24 @@
     "location": "park",
     "activity": "photographing home, park and Winterpeg",
     "file": null,
-    "diaryId": "photo-24"
+    "diaryId": "photo-24",
+    "quality": {
+     "mean": 0.001,
+     "white": 0,
+     "detail": 0.0018,
+     "pass": false,
+     "daylight": false,
+     "dark": 1,
+     "width": 1920,
+     "height": 1080,
+     "bytes": 65391
+    },
+    "tries": 2,
+    "failure": {
+     "stage": "gate",
+     "message": "quality gate rejected (mean 0.001, white 0, detail 0.0018)",
+     "at": "2026-12-29T21:13:37.878Z"
+    }
    },
    {
     "id": 25,
@@ -6177,7 +6194,24 @@
     "location": "library",
     "activity": "photographing the library Christmas tree",
     "file": null,
-    "diaryId": "photo-25"
+    "diaryId": "photo-25",
+    "quality": {
+     "mean": 0.001,
+     "white": 0,
+     "detail": 0.0018,
+     "pass": false,
+     "daylight": false,
+     "dark": 1,
+     "width": 1920,
+     "height": 1080,
+     "bytes": 65620
+    },
+    "tries": 2,
+    "failure": {
+     "stage": "gate",
+     "message": "quality gate rejected (mean 0.001, white 0, detail 0.0018)",
+     "at": "2026-12-29T21:16:46.909Z"
+    }
    }
   ],
   "nextId": 26,
