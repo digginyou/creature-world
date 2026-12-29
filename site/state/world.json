@@ -79,22 +79,22 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -5.4,
-  "feels": -9.2,
-  "wind": 6.2,
-  "gust": 7.6,
-  "visibility": 12300,
+  "temp": -5.3,
+  "feels": -9.1,
+  "wind": 6.9,
+  "gust": 8.6,
+  "visibility": 12400,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
-  "aqi": 33,
+  "aqi": 32,
   "cloud": 100,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -9°C), wind 6 km/h",
+  "summary": "cloudy, -5°C (feels -9°C), wind 7 km/h",
   "seedSnowpack": 0.0039,
-  "fetchedAt": "2026-12-29T16:55:47.399Z",
+  "fetchedAt": "2026-12-29T17:05:35.414Z",
   "stale": false
  },
  "now": {
@@ -5884,12 +5884,13 @@
      "height": 1080,
      "bytes": 65878
     },
-    "tries": 2,
+    "tries": 3,
     "failure": {
-     "stage": "gate",
-     "message": "quality gate rejected (mean 0.001, white 0, detail 0.0018)",
-     "at": "2026-12-29T16:28:55.172Z"
-    }
+     "stage": "ready",
+     "message": "page.waitForFunction: Timeout 90000ms exceeded.",
+     "at": "2026-12-29T17:07:15.742Z"
+    },
+    "failed": true
    },
    {
     "id": 13,
@@ -5900,11 +5901,11 @@
     "activity": "photographing the library Christmas tree",
     "file": null,
     "diaryId": "photo-13",
-    "tries": 1,
+    "tries": 2,
     "failure": {
-     "stage": "screenshot",
-     "message": "page.screenshot: Timeout 60000ms exceeded. Call log: - taking page screenshot - waiting for fonts to load... - fonts loaded",
-     "at": "2026-12-29T16:31:33.928Z"
+     "stage": "ready",
+     "message": "page.waitForFunction: Timeout 90000ms exceeded.",
+     "at": "2026-12-29T17:08:51.838Z"
     }
    },
    {
