@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-29T19:25:17.125Z",
- "lastDecisionAt": "2026-12-29T19:25:17.125Z",
- "ticks": 628,
+ "updatedAt": "2026-12-29T20:10:32.413Z",
+ "lastDecisionAt": "2026-12-29T20:10:32.413Z",
+ "ticks": 629,
  "name": "Noodle",
- "energy": 67,
+ "energy": 64,
  "needs": {
-  "hunger": 88,
-  "happiness": 64,
-  "curiosity": 17
+  "hunger": 94,
+  "happiness": 58,
+  "curiosity": 13
  },
  "personality": {
   "traits": {
    "bravery": 39.99,
-   "tidiness": 71.46,
-   "pride": 65.85,
+   "tidiness": 71.52,
+   "pride": 65.9,
    "sentimentality": 74.64,
    "mischief": 46,
-   "sociability": 62.61
+   "sociability": 62.58
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -73.9,
+    "strength": -74.3,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.9,
+    "strength": 43.8,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.4,
+    "strength": 38.3,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 30.1,
+    "strength": 30,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 25.7,
+    "strength": 25.6,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -20.8,
+    "strength": -20.7,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 8.9,
+    "strength": 8.8,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 3.5,
+    "strength": 3.4,
     "kind": "thing"
    }
   ],
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -5°C (feels -8°C), wind 5 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T20:00:20.778Z",
+  "fetchedAt": "2026-12-29T20:10:33.494Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "bolting roof shingles down",
-  "thought": "My stomach is composing symphonies of emptiness. I must attend to the roof extension before the frost eats my hammer, though soup looms larger in my destiny.",
-  "say": "My roof has more screws than sense, which is how I like…",
-  "mood": "hungry",
+  "activity": "building roof extension",
+  "thought": "I am building roof extension. I take it one small step at a time, and my long arms help more than they hinder.",
+  "say": "Do you suppose the roof thinks I am overreacting to the weather?",
+  "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "whether shingles have feelings about rain",
+ "nextCuriosity": "whether tools dream of striking softer things",
  "books": [
   {
    "id": "book-2",
@@ -2239,30 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-17T05:30:12.647Z",
-   "clock": "2026-12-17 00:30",
-   "location": "home",
-   "text": "zzz... five more winters...",
-   "source": "instinct",
-   "weather": "cloudy, -1°C (feels -6°C), wind 17 km/h"
-  },
-  {
-   "at": "2026-12-17T06:20:50.907Z",
-   "clock": "2026-12-17 01:20",
-   "location": "home",
-   "text": "zzz... five more winters...",
-   "source": "instinct",
-   "weather": "clear, -4°C (feels -9°C), wind 16 km/h"
-  },
-  {
-   "at": "2026-12-17T07:10:15.672Z",
-   "clock": "2026-12-17 02:10",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "source": "instinct",
-   "weather": "clear, -4°C (feels -9°C), wind 13 km/h"
-  },
   {
    "at": "2026-12-17T08:00:13.156Z",
    "clock": "2026-12-17 03:00",
@@ -5476,6 +5452,34 @@
    "photoId": 20,
    "source": "camera",
    "weather": "cloudy, -5°C (feels -8°C), wind 4 km/h"
+  },
+  {
+   "at": "2026-12-29T20:10:32.413Z",
+   "clock": "2026-12-29 15:10",
+   "location": "home",
+   "text": "I am building roof extension. I take it one small step at a time, and my long arms help more than they hinder.",
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -8°C), wind 5 km/h"
+  },
+  {
+   "id": "photo-22",
+   "photoId": 22,
+   "at": "2026-12-29T20:13:10.797Z",
+   "clock": "2026-12-29 15:10",
+   "location": "park",
+   "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
+   "weather": "cloudy, -5°C (feels -8°C), wind 5 km/h",
+   "source": "camera"
+  },
+  {
+   "id": "photo-23",
+   "photoId": 23,
+   "at": "2026-12-29T20:15:28.382Z",
+   "clock": "2026-12-29 15:10",
+   "location": "library",
+   "text": "I took a photograph. The Christmas tree in the grand library. It has read more than me and it shows.",
+   "weather": "cloudy, -5°C (feels -8°C), wind 5 km/h",
+   "source": "camera"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -5483,10 +5487,10 @@
  "reflectedAt": "2026-12-29T04:00:14.862Z",
  "reno": {
   "stage": 4,
-  "progress": 59,
+  "progress": 60,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Secured three more rows of cedar shingles over the front rafters using short galvanized screws."
+  "note": "Nailed down four more rows of cedar shingles over the front rafters using galvanized screws."
  },
  "wood": 0,
  "forest": {
@@ -5642,7 +5646,7 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 6,
+   "progress": 9,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
@@ -5653,7 +5657,7 @@
     "plank": 1,
     "screws": 1
    },
-   "note": "Measured the wall space beside the fireplace for the bookshelf while taking a break from roofing."
+   "note": "Measured the wall space for the home bookshelf while sorting through leftover screws."
   }
  ],
  "structures": [
@@ -6098,9 +6102,51 @@
      "message": "page.screenshot: Timeout 60000ms exceeded. Call log: - taking page screenshot - waiting for fonts to load... - fonts loaded",
      "at": "2026-12-29T19:43:41.066Z"
     }
+   },
+   {
+    "id": 22,
+    "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
+    "takenAt": "2026-12-29T20:13:10.797Z",
+    "clock": "2026-12-29 15:10",
+    "location": "park",
+    "activity": "photographing home, park and Winterpeg",
+    "file": "22.jpg",
+    "diaryId": "photo-22",
+    "quality": {
+     "mean": 0.154,
+     "white": 0,
+     "dark": 0.331,
+     "detail": 0.0277,
+     "daylight": false,
+     "pass": true,
+     "width": 1920,
+     "height": 1080,
+     "bytes": 416628
+    }
+   },
+   {
+    "id": 23,
+    "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
+    "takenAt": "2026-12-29T20:15:28.382Z",
+    "clock": "2026-12-29 15:10",
+    "location": "library",
+    "activity": "photographing the library Christmas tree",
+    "file": "23.jpg",
+    "diaryId": "photo-23",
+    "quality": {
+     "mean": 0.154,
+     "white": 0,
+     "dark": 0.331,
+     "detail": 0.0277,
+     "daylight": false,
+     "pass": true,
+     "width": 1920,
+     "height": 1080,
+     "bytes": 417284
+    }
    }
   ],
-  "nextId": 22,
+  "nextId": 24,
   "lastDay": null,
   "todayCount": 0
  },
@@ -6962,7 +7008,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-29T19:25:17.125Z"
+  "at": "2026-12-29T20:10:32.413Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7035,8 +7081,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "A nail is just a very thin flagpole.",
-  "My fingers are practically icicles.",
-  "Soup is the only real geometry."
+  "My fingers are practically legal documents.",
+  "This shingle has strong opinions about angles.",
+  "Arithmetic never writes back."
  ]
 }
