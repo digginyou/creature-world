@@ -79,22 +79,22 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.6,
-  "feels": -8.6,
-  "wind": 7.7,
-  "gust": 14.8,
-  "visibility": 14500,
+  "temp": -4.8,
+  "feels": -8.8,
+  "wind": 7.4,
+  "gust": 12.6,
+  "visibility": 14000,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
-  "aqi": 26,
+  "aqi": 27,
   "cloud": 100,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -9°C), wind 8 km/h",
+  "summary": "cloudy, -5°C (feels -9°C), wind 7 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T21:50:17.898Z",
+  "fetchedAt": "2026-12-29T22:15:37.750Z",
   "stale": false
  },
  "now": {
@@ -5824,6 +5824,12 @@
      "exposure": 0.42,
      "fog": 0.35,
      "preview": "winter"
+    },
+    "tries": 2,
+    "failure": {
+     "stage": "screenshot",
+     "message": "page.screenshot: Timeout 60000ms exceeded. Call log: - taking page screenshot - waiting for fonts to load... - fonts loaded",
+     "at": "2026-12-29T22:13:05.326Z"
     }
    },
    {
@@ -5840,6 +5846,12 @@
      "view": "libraryTree",
      "preview": "winter",
      "season": "christmas"
+    },
+    "tries": 2,
+    "failure": {
+     "stage": "ready",
+     "message": "page.waitForFunction: Timeout 90000ms exceeded.",
+     "at": "2026-12-29T22:14:48.009Z"
     }
    }
   ],
