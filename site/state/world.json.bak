@@ -79,22 +79,22 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -7.3,
-  "feels": -11.9,
-  "wind": 10,
-  "gust": 17.6,
-  "visibility": 12600,
+  "temp": -7.2,
+  "feels": -11.6,
+  "wind": 9,
+  "gust": 16.9,
+  "visibility": 12300,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
-  "aqi": 28,
+  "aqi": 29,
   "cloud": 100,
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -7°C (feels -12°C), wind 10 km/h",
+  "summary": "cloudy, -7°C (feels -12°C), wind 9 km/h",
   "seedSnowpack": 0.0093,
-  "fetchedAt": "2026-12-29T00:45:38.391Z",
+  "fetchedAt": "2026-12-29T01:00:29.751Z",
   "stale": false
  },
  "now": {
@@ -5375,6 +5375,16 @@
    "photoId": 4,
    "source": "camera",
    "weather": "cloudy, -7°C (feels -12°C), wind 10 km/h"
+  },
+  {
+   "at": "2026-12-29T00:47:16.118Z",
+   "clock": "2026-12-28 19:45",
+   "location": "park",
+   "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
+   "id": "photo-7",
+   "photoId": 7,
+   "source": "camera",
+   "weather": "cloudy, -7°C (feels -12°C), wind 10 km/h"
   }
  ],
  "self": "I am Noodle, a builder who finds deep comfort in solid timber grain and the quiet company of handmade projects. My long fingers love shaping wood, and I treasure every letter from visitors, though I remain quite suspicious of drifting renovation dust and sudden chills. I am slowly growing into a patient architect of cozy spaces, measuring my world with steady nails and a very watchful eye. Everything around me holds a personal story, and I am learning to tame unruly materials without sticking my hands to the workbench.",
@@ -5719,12 +5729,20 @@
    {
     "id": 7,
     "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-29T00:45:37.539Z",
+    "takenAt": "2026-12-29T00:47:16.118Z",
     "clock": "2026-12-28 19:45",
     "location": "park",
     "activity": "photographing home, park and Winterpeg",
-    "file": null,
+    "file": "7.jpg",
     "diaryId": "photo-7",
+    "quality": {
+     "mean": 0.327,
+     "white": 0,
+     "detail": 0.0452,
+     "pass": true,
+     "daylight": true,
+     "dark": 0.18
+    },
     "shot": {
      "key": "wide-daytime-v6",
      "view": "homeParkWide",
