@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.6,
-  "feels": -8,
-  "wind": 3.9,
-  "gust": 6.8,
-  "visibility": 14200,
+  "temp": -4.5,
+  "feels": -7.9,
+  "wind": 3.6,
+  "gust": 5.4,
+  "visibility": 14400,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -8°C), wind 4 km/h",
+  "summary": "cloudy, -4°C (feels -8°C), wind 4 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T19:25:18.014Z",
+  "fetchedAt": "2026-12-29T19:35:51.804Z",
   "stale": false
  },
  "now": {
@@ -5468,14 +5468,14 @@
    "weather": "cloudy, -5°C (feels -8°C), wind 4 km/h"
   },
   {
-   "id": "photo-20",
-   "photoId": 20,
    "at": "2026-12-29T19:28:25.163Z",
    "clock": "2026-12-29 14:25",
    "location": "park",
    "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-   "weather": "cloudy, -5°C (feels -8°C), wind 4 km/h",
-   "source": "camera"
+   "id": "photo-20",
+   "photoId": 20,
+   "source": "camera",
+   "weather": "cloudy, -5°C (feels -8°C), wind 4 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -6073,10 +6073,10 @@
     "quality": {
      "mean": 0.155,
      "white": 0,
-     "dark": 0.329,
      "detail": 0.0279,
-     "daylight": false,
      "pass": true,
+     "daylight": false,
+     "dark": 0.329,
      "width": 1920,
      "height": 1080,
      "bytes": 417558
@@ -6091,11 +6091,11 @@
     "activity": "photographing the library Christmas tree",
     "file": null,
     "diaryId": "photo-21",
-    "tries": 1,
+    "tries": 2,
     "failure": {
      "stage": "ready",
      "message": "page.waitForFunction: Timeout 90000ms exceeded.",
-     "at": "2026-12-29T19:30:09.616Z"
+     "at": "2026-12-29T19:37:30.381Z"
     }
    }
   ],

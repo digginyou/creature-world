@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.6,
-  "feels": -8,
-  "wind": 3.9,
-  "gust": 6.8,
-  "visibility": 14200,
+  "temp": -4.5,
+  "feels": -7.9,
+  "wind": 3.6,
+  "gust": 5.4,
+  "visibility": 14400,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -8°C), wind 4 km/h",
+  "summary": "cloudy, -4°C (feels -8°C), wind 4 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T19:25:18.014Z",
+  "fetchedAt": "2026-12-29T19:35:51.804Z",
   "stale": false
  },
  "now": {
@@ -2239,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-17T04:40:37.163Z",
-   "clock": "2026-12-16 23:40",
-   "location": "home",
-   "text": "zzz... five more winters...",
-   "source": "instinct",
-   "weather": "cloudy, 0°C (feels -4°C), wind 11 km/h"
-  },
   {
    "at": "2026-12-17T05:30:12.647Z",
    "clock": "2026-12-17 00:30",
@@ -5474,6 +5466,16 @@
    "text": "My stomach is composing symphonies of emptiness. I must attend to the roof extension before the frost eats my hammer, though soup looms larger in my destiny.",
    "source": "gemini",
    "weather": "cloudy, -5°C (feels -8°C), wind 4 km/h"
+  },
+  {
+   "at": "2026-12-29T19:28:25.163Z",
+   "clock": "2026-12-29 14:25",
+   "location": "park",
+   "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
+   "id": "photo-20",
+   "photoId": 20,
+   "source": "camera",
+   "weather": "cloudy, -5°C (feels -8°C), wind 4 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -6062,12 +6064,23 @@
    {
     "id": 20,
     "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-29T19:25:17.125Z",
+    "takenAt": "2026-12-29T19:28:25.163Z",
     "clock": "2026-12-29 14:25",
     "location": "park",
     "activity": "photographing home, park and Winterpeg",
-    "file": null,
-    "diaryId": "photo-20"
+    "file": "20.jpg",
+    "diaryId": "photo-20",
+    "quality": {
+     "mean": 0.155,
+     "white": 0,
+     "detail": 0.0279,
+     "pass": true,
+     "daylight": false,
+     "dark": 0.329,
+     "width": 1920,
+     "height": 1080,
+     "bytes": 417558
+    }
    },
    {
     "id": 21,
@@ -6077,7 +6090,13 @@
     "location": "library",
     "activity": "photographing the library Christmas tree",
     "file": null,
-    "diaryId": "photo-21"
+    "diaryId": "photo-21",
+    "tries": 1,
+    "failure": {
+     "stage": "ready",
+     "message": "page.waitForFunction: Timeout 90000ms exceeded.",
+     "at": "2026-12-29T19:30:09.616Z"
+    }
    }
   ],
   "nextId": 22,
