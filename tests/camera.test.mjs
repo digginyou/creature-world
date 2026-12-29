@@ -140,3 +140,67 @@ test('failed 2880px v7/tree-v3 are replaced by v8/tree-v4, v6/v2 kept, failure b
   assert.equal(kept.failure.stage, 'ready', 'failure stage survives cleaner');
   assert.match(kept.failure.message, /Timeout/);
 });
+
+import { manualShotFor, manualShotSpecOk } from '../brain/camera.mjs';
+test('cleanState preserves current manual shot specs whole (v9/tree-v5 regression)', () => {
+  // 2026-12-29: whitelist stopped at v8/tree-v4, stripping shot from
+  // v9/tree-v5 seeds; ids 14-17 filed as Follow frames under wide/tree
+  // captions. Pattern whitelist must keep key/view/preview/exposure/fog/season.
+  const w = seedManualPhotos(awake(), now);
+  const c = cleanState(w, now);
+  const wide = c.album.photos.find((p) => p.shot?.key === 'wide-daytime-v9');
+  const tree = c.album.photos.find((p) => p.shot?.key === 'library-tree-v5');
+  assert.deepEqual(wide.shot, { key: 'wide-daytime-v9', view: 'homeParkWide', exposure: 0.42, fog: 0.35, preview: 'winter' });
+  assert.deepEqual(tree.shot, { key: 'library-tree-v5', view: 'libraryTree', preview: 'winter', season: 'christmas' });
+  // a future version bump survives without a cleaner edit; junk keys do not
+  w.album.photos[0].shot = { key: 'wide-daytime-v12', view: 'homeParkWide', preview: 'winter' };
+  w.album.photos[1].shot = { key: 'evil<script>', view: 'libraryTree' };
+  const c2 = cleanState(w, now);
+  assert.equal(c2.album.photos[0].shot.key, 'wide-daytime-v12');
+  assert.equal(c2.album.photos[1].shot, undefined);
+});
+
+test('mislabeled ids 12-17 (manual caption, shot stripped) are cleaned, 4/7 kept, reseeded once', () => {
+  const w = awake();
+  const wideCap = MANUAL_SHOTS[0].caption; const treeCap = MANUAL_SHOTS[1].caption;
+  w.album = { nextId: 18, lastDay: null, todayCount: 0, photos: [
+    { id: 4, caption: treeCap, activity: MANUAL_SHOTS[1].activity, file: '4.jpg', diaryId: 'photo-4', shot: { key: 'library-tree-v2', view: 'libraryTree', preview: 'winter', season: 'christmas' } },
+    { id: 7, caption: wideCap, activity: MANUAL_SHOTS[0].activity, file: '7.jpg', diaryId: 'photo-7', shot: { key: 'wide-daytime-v6', view: 'homeParkWide', preview: 'winter' }, quality: { pass: true, daylight: true } },
+    { id: 12, caption: wideCap, activity: MANUAL_SHOTS[0].activity, file: null, diaryId: 'photo-12', failed: true, tries: 3 },
+    { id: 13, caption: treeCap, activity: MANUAL_SHOTS[1].activity, file: null, diaryId: 'photo-13', failed: true, tries: 3 },
+    { id: 14, caption: wideCap, activity: MANUAL_SHOTS[0].activity, file: '14.jpg', diaryId: 'photo-14', quality: { pass: true, daylight: false, mean: 0.128 } },
+    { id: 15, caption: treeCap, activity: MANUAL_SHOTS[1].activity, file: '15.jpg', diaryId: 'photo-15', quality: { pass: true, daylight: false, mean: 0.128 } },
+    { id: 16, caption: wideCap, activity: MANUAL_SHOTS[0].activity, file: '16.jpg', diaryId: 'photo-16', quality: { pass: true, daylight: false, mean: 0.128 } },
+    { id: 17, caption: treeCap, activity: MANUAL_SHOTS[1].activity, file: '17.jpg', diaryId: 'photo-17', quality: { pass: true, daylight: false, mean: 0.128 } },
+  ] };
+  w.journal = [4, 7, 14, 15, 16, 17].map((id) => ({ id: `photo-${id}`, photoId: id, at: now.toISOString(), clock: '2026-12-29', location: 'park', text: 'I took a photograph.', weather: 'clear', source: 'camera' }));
+  const s = seedManualPhotos(w, now);
+  assert.deepEqual(ensureAlbum(s).photos.map((p) => p.id), [4, 7, 18, 19], '12-17 gone, v6/v2 kept, fresh v9/tree-v5 seeded');
+  assert.deepEqual(ensureAlbum(s).photos.slice(2).map((p) => p.shot.key), ['wide-daytime-v9', 'library-tree-v5']);
+  assert.deepEqual(s.journal.map((j) => j.id), ['photo-4', 'photo-7'], 'mislabeled diary entries removed');
+  assert.equal(seedManualPhotos(s, now), s, 'idempotent: no duplicate reseeds');
+  const c = cleanState(s, now);
+  assert.deepEqual(c.album.photos.map((p) => p.shot?.key), ['library-tree-v2', 'wide-daytime-v6', 'wide-daytime-v9', 'library-tree-v5'], 'shot survives cleaner after cleanup');
+});
+
+test('photo fail-closed predicate: manual caption without shot spec is refused, ordinary photo is not', () => {
+  const mislabeled = { caption: MANUAL_SHOTS[0].caption, activity: MANUAL_SHOTS[0].activity, file: null };
+  assert.equal(manualShotFor(mislabeled).key, 'wide-daytime-v9');
+  assert.equal(manualShotSpecOk(mislabeled), false, 'missing shot: photo.mjs must not file a Follow frame');
+  assert.equal(manualShotSpecOk({ ...mislabeled, shot: { key: 'wide-daytime-v9', view: 'homeParkWide' } }), false, 'missing preview: refused');
+  assert.equal(manualShotSpecOk({ ...mislabeled, shot: { ...MANUAL_SHOTS[0].shot } }), true);
+  assert.equal(manualShotSpecOk({ caption: 'the stud, again', activity: 'planing', file: null }), true, 'his own Follow photo unaffected');
+  assert.equal(manualShotSpecOk({ caption: 'me working', activity: 'planing', shot: { key: 'post-work', view: 'followWork' } }), true);
+});
+
+test('duplicate current-key seeds collapse to the gate-passed one', () => {
+  const w = awake();
+  w.album = { nextId: 22, lastDay: null, todayCount: 0, photos: [
+    { id: 18, caption: MANUAL_SHOTS[0].caption, activity: MANUAL_SHOTS[0].activity, file: null, diaryId: 'photo-18', shot: { ...MANUAL_SHOTS[0].shot } },
+    { id: 20, caption: MANUAL_SHOTS[0].caption, activity: MANUAL_SHOTS[0].activity, file: '20.jpg', diaryId: 'photo-20', shot: { ...MANUAL_SHOTS[0].shot }, quality: { pass: true, daylight: true } },
+    { id: 19, caption: MANUAL_SHOTS[1].caption, activity: MANUAL_SHOTS[1].activity, file: null, diaryId: 'photo-19', shot: { ...MANUAL_SHOTS[1].shot } },
+  ] };
+  const s = seedManualPhotos(w, now);
+  assert.deepEqual(ensureAlbum(s).photos.map((p) => p.id), [20, 19], 'passed wide kept, waiting duplicate dropped');
+  assert.equal(seedManualPhotos(s, now), s, 'idempotent');
+});

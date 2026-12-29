@@ -20,7 +20,7 @@ import http from 'node:http';
 import { readFile, writeFile, rename, mkdir, rm, readdir } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PHOTO_HIRES } from '../brain/camera.mjs';
+import { PHOTO_HIRES, manualShotFor, manualShotSpecOk } from '../brain/camera.mjs';
 
 const root = fileURLToPath(new URL('../site/', import.meta.url));
 const stateFile = join(root, 'state/world.json');
@@ -123,6 +123,16 @@ try {
     // most of it, leave the second waiting (no tries increment) so the
     // state write at the end always lands and failures stay recorded
     if (Date.now() - stepStart > 240_000) { console.log(`Photo ${photo.id} deferred: step budget, retries next wake.`); break; }
+    // FAIL CLOSED (2026-12-29, ids 14-17): a manual wide/tree caption
+    // without its shot spec must never be shot as a plain Follow frame
+    // and filed under that caption. Mark failed; seedManualPhotos
+    // removes + reseeds it correctly next wake.
+    if (!manualShotSpecOk(photo)) {
+      photo.failed = true;
+      photo.failure = { stage: 'shot', message: `manual shot spec missing/mismatched for ${manualShotFor(photo)?.key}: shot=${JSON.stringify(photo.shot ?? null)}`.slice(0, 200), at: new Date().toISOString() };
+      console.log(`::warning::Photo ${photo.id} refused: manual caption without shot spec, not filing a Follow frame.`);
+      continue;
+    }
     const page = await browser.newPage({ viewport: { width: PHOTO_HIRES.viewportWidth, height: PHOTO_HIRES.viewportHeight }, deviceScaleFactor: PHOTO_HIRES.deviceScaleFactor });
     let stage = 'goto';
     const pageErrors = [];

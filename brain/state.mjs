@@ -945,7 +945,13 @@ export function cleanState(raw, now = new Date()) {
       file: fileOr(ph.file),
       ...(typeof ph.diaryId === 'string' && /^photo-\d+$/.test(ph.diaryId) ? { diaryId: ph.diaryId } : {}),
       ...(isObj(ph.quality) ? { quality: { mean: clampNum(ph.quality.mean, 0, 1, 0), white: clampNum(ph.quality.white, 0, 1, 0), detail: clampNum(ph.quality.detail, 0, 1, 0), pass: ph.quality.pass === true, daylight: ph.quality.daylight === true, dark: clampNum(ph.quality.dark, 0, 1, 0), ...(Number.isInteger(ph.quality.width) ? { width: intOr(ph.quality.width, 1, 10000, 0), height: intOr(ph.quality.height, 1, 10000, 0), bytes: intOr(ph.quality.bytes, 0, 5000000, 0) } : {}) } } : {}),
-      ...(isObj(ph.shot) && oneOf(ph.shot.key, ['wide-daytime-v6', 'wide-daytime-v7', 'wide-daytime-v8', 'library-tree-v2', 'library-tree-v3', 'library-tree-v4', 'post-work'], null) ? { shot: { key: ph.shot.key, view: oneOf(ph.shot.view, ['homeParkWide', 'townWide', 'libraryTree', 'followWork'], 'townWide'), ...(typeof ph.shot.exposure === 'number' ? { exposure: ph.shot.exposure } : {}), ...(typeof ph.shot.fog === 'number' ? { fog: ph.shot.fog } : {}), ...(oneOf(ph.shot.preview, ['winter', 'summer', 'spring', 'autumn'], null) ? { preview: ph.shot.preview } : {}), ...(ph.shot.season === 'christmas' ? { season: 'christmas' } : {}) } } : {}),
+      // shot.key by PATTERN, never a version list: the old whitelist
+      // (…-v6/v7/v8, tree-v2/v3/v4) silently stripped shot from the
+      // v9/tree-v5 seeds (2026-12-29), so photo.mjs shot them as plain
+      // Follow frames, filed indoor workbench jpgs under wide/tree
+      // captions (ids 14-17), and seedManualPhotos reseeded duplicates
+      // every wake. A version bump must never need a cleaner edit.
+      ...(isObj(ph.shot) && typeof ph.shot.key === 'string' && /^(wide-daytime|library-tree)(-v\d{1,3})?$|^post-work$/.test(ph.shot.key) ? { shot: { key: ph.shot.key, view: oneOf(ph.shot.view, ['homeParkWide', 'townWide', 'libraryTree', 'followWork'], 'townWide'), ...(typeof ph.shot.exposure === 'number' && Number.isFinite(ph.shot.exposure) ? { exposure: clampNum(ph.shot.exposure, 0.1, 2, 0.72) } : {}), ...(typeof ph.shot.fog === 'number' && Number.isFinite(ph.shot.fog) ? { fog: clampNum(ph.shot.fog, 0, 1, 0) } : {}), ...(oneOf(ph.shot.preview, ['winter', 'summer', 'spring', 'autumn'], null) ? { preview: ph.shot.preview } : {}), ...(ph.shot.season === 'christmas' ? { season: 'christmas' } : {}) } } : {}),
       ...(ph.failed === true ? { failed: true } : {}),
       // camera retry bookkeeping must survive the cleaner or tries reset
       // every wake and a failure reason is silently erased (2026-12-29:
