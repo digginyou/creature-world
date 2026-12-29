@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.6,
-  "feels": -8.2,
-  "wind": 5.3,
-  "gust": 6.1,
-  "visibility": 14500,
+  "temp": -4.5,
+  "feels": -8.5,
+  "wind": 7.4,
+  "gust": 9,
+  "visibility": 14600,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -8°C), wind 5 km/h",
+  "summary": "cloudy, -4°C (feels -8°C), wind 7 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T20:10:33.494Z",
+  "fetchedAt": "2026-12-29T20:20:37.018Z",
   "stale": false
  },
  "now": {
@@ -5462,24 +5462,24 @@
    "weather": "cloudy, -5°C (feels -8°C), wind 5 km/h"
   },
   {
-   "id": "photo-22",
-   "photoId": 22,
    "at": "2026-12-29T20:13:10.797Z",
    "clock": "2026-12-29 15:10",
    "location": "park",
    "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-   "weather": "cloudy, -5°C (feels -8°C), wind 5 km/h",
-   "source": "camera"
+   "id": "photo-22",
+   "photoId": 22,
+   "source": "camera",
+   "weather": "cloudy, -5°C (feels -8°C), wind 5 km/h"
   },
   {
-   "id": "photo-23",
-   "photoId": 23,
    "at": "2026-12-29T20:15:28.382Z",
    "clock": "2026-12-29 15:10",
    "location": "library",
    "text": "I took a photograph. The Christmas tree in the grand library. It has read more than me and it shows.",
-   "weather": "cloudy, -5°C (feels -8°C), wind 5 km/h",
-   "source": "camera"
+   "id": "photo-23",
+   "photoId": 23,
+   "source": "camera",
+   "weather": "cloudy, -5°C (feels -8°C), wind 5 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -6115,10 +6115,10 @@
     "quality": {
      "mean": 0.154,
      "white": 0,
-     "dark": 0.331,
      "detail": 0.0277,
-     "daylight": false,
      "pass": true,
+     "daylight": false,
+     "dark": 0.331,
      "width": 1920,
      "height": 1080,
      "bytes": 416628
@@ -6136,10 +6136,10 @@
     "quality": {
      "mean": 0.154,
      "white": 0,
-     "dark": 0.331,
      "detail": 0.0277,
-     "daylight": false,
      "pass": true,
+     "daylight": false,
+     "dark": 0.331,
      "width": 1920,
      "height": 1080,
      "bytes": 417284
