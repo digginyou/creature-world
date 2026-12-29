@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -5.3,
-  "feels": -9.3,
-  "wind": 8,
-  "gust": 9.7,
-  "visibility": 12500,
+  "temp": -5.2,
+  "feels": -9.1,
+  "wind": 6.9,
+  "gust": 9.4,
+  "visibility": 12400,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -9°C), wind 8 km/h",
-  "seedSnowpack": 0.0039,
-  "fetchedAt": "2026-12-29T17:21:14.580Z",
+  "summary": "cloudy, -5°C (feels -9°C), wind 7 km/h",
+  "seedSnowpack": 0.002,
+  "fetchedAt": "2026-12-29T17:30:47.316Z",
   "stale": false
  },
  "now": {
@@ -2239,22 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-16T23:00:15.771Z",
-   "clock": "2026-12-16 18:00",
-   "location": "shops",
-   "text": "Hm.",
-   "source": "gemini",
-   "weather": "cloudy, 0°C (feels -5°C), wind 15 km/h"
-  },
-  {
-   "at": "2026-12-16T23:50:33.721Z",
-   "clock": "2026-12-16 18:50",
-   "location": "home",
-   "text": "I opened the parcel and found the screws staring at me with a distinctly metallic smugness. They think they own the floorboards now.",
-   "source": "gemini",
-   "weather": "cloudy, -1°C (feels -5°C), wind 15 km/h"
-  },
   {
    "at": "2026-12-17T00:40:11.142Z",
    "clock": "2026-12-16 19:40",
@@ -5466,6 +5450,26 @@
    "text": "I have decided that a bookend is not just a support, but a personal bouncer for my novels. If I build it with enough 'judgmental' rocks, surely the books will feel too intimidated to fall over. Physics can wait; gravity needs a stern lecture.",
    "source": "gemini",
    "weather": "cloudy, -5°C (feels -9°C), wind 6 km/h"
+  },
+  {
+   "id": "photo-14",
+   "photoId": 14,
+   "at": "2026-12-29T17:33:16.420Z",
+   "clock": "2026-12-29 11:55",
+   "location": "park",
+   "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
+   "weather": "cloudy, -5°C (feels -9°C), wind 7 km/h",
+   "source": "camera"
+  },
+  {
+   "id": "photo-15",
+   "photoId": 15,
+   "at": "2026-12-29T17:35:38.073Z",
+   "clock": "2026-12-29 11:55",
+   "location": "library",
+   "text": "I took a photograph. The Christmas tree in the grand library. It has read more than me and it shows.",
+   "weather": "cloudy, -5°C (feels -9°C), wind 7 km/h",
+   "source": "camera"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -5912,28 +5916,45 @@
    {
     "id": 14,
     "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-29T16:55:46.374Z",
+    "takenAt": "2026-12-29T17:33:16.420Z",
     "clock": "2026-12-29 11:55",
     "location": "park",
     "activity": "photographing home, park and Winterpeg",
-    "file": null,
+    "file": "14.jpg",
     "diaryId": "photo-14",
     "tries": 1,
-    "failure": {
-     "stage": "ready",
-     "message": "page.waitForFunction: Timeout 90000ms exceeded.",
-     "at": "2026-12-29T17:15:01.938Z"
+    "quality": {
+     "mean": 0.128,
+     "white": 0,
+     "dark": 0.499,
+     "detail": 0.0235,
+     "daylight": false,
+     "pass": true,
+     "width": 1920,
+     "height": 1080,
+     "bytes": 344239
     }
    },
    {
     "id": 15,
     "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
-    "takenAt": "2026-12-29T16:55:46.374Z",
+    "takenAt": "2026-12-29T17:35:38.073Z",
     "clock": "2026-12-29 11:55",
     "location": "library",
     "activity": "photographing the library Christmas tree",
-    "file": null,
-    "diaryId": "photo-15"
+    "file": "15.jpg",
+    "diaryId": "photo-15",
+    "quality": {
+     "mean": 0.128,
+     "white": 0,
+     "dark": 0.5,
+     "detail": 0.0235,
+     "daylight": false,
+     "pass": true,
+     "width": 1920,
+     "height": 1080,
+     "bytes": 343959
+    }
    }
   ],
   "nextId": 16,
