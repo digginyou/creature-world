@@ -1,14 +1,14 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261228e';
-import { GOODS, SHOPS } from './shopData.js?v=20261228e';
-import { placeBubbleBox } from './bubblePlace.js?v=20261228e';
-import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261228e';
-import { bubbleSeconds } from './bubbleTime.js?v=20261228e';
-import { meterRows } from './needsMeter.js?v=20261228e';
-import { giftPlace } from './giftSpots.js?v=20261228e';
-import { giftKindLabel } from './giftKinds.js?v=20261228e';
-import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261228e';
-import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261228e';
-import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20261228e';
+import { RENO, RENO_STAGES } from './growth.js?v=20261228f';
+import { GOODS, SHOPS } from './shopData.js?v=20261228f';
+import { placeBubbleBox } from './bubblePlace.js?v=20261228f';
+import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261228f';
+import { bubbleSeconds } from './bubbleTime.js?v=20261228f';
+import { meterRows } from './needsMeter.js?v=20261228f';
+import { giftPlace } from './giftSpots.js?v=20261228f';
+import { giftKindLabel } from './giftKinds.js?v=20261228f';
+import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261228f';
+import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261228f';
+import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20261228f';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 

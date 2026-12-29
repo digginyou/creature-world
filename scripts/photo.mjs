@@ -2,6 +2,12 @@
 // a photo with no file yet. Needs Chrome (preinstalled on the runner) and playwright-core
 // (installed by the workflow into /tmp/pw). Never throws: a failed photo is retried twice, then dropped.
 //
+// Hi-res (2026-12-28, user: latest wide nice but low quality, make it much
+// more defined for social media): 1920x1080 at deviceScaleFactor 1.5 =
+// 2880x1620 supersampled capture, JPEG 92, mild unsharp mask, stepped
+// quality/size down only to fit Bluesky's 950KB cap. Post photos
+// (shot.view followWork) shoot his Follow framing: him + whatever he is
+// working on, proven by page state (mode/activity/head in frame).
 // Quality gate (2026-12-28, user: daytime shots too bright / completely wrong, unusable):
 // every capture is measured (mean luminance, blown-white fraction, detail) in the page
 // before it is kept. A blown or blank frame is reshot at lower exposure; a photo that
@@ -11,6 +17,7 @@ import http from 'node:http';
 import { readFile, writeFile, rename, mkdir, rm, readdir } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PHOTO_HIRES } from '../brain/camera.mjs';
 
 const root = fileURLToPath(new URL('../site/', import.meta.url));
 const stateFile = join(root, 'state/world.json');
@@ -57,6 +64,45 @@ async function measure(page, buffer) {
   }, buffer.toString('base64'));
 }
 
+// Final encode: unsharp mask (mild, definition without halos) at full
+// capture size, JPEG 92; only if over the Bluesky cap, step quality then
+// width down (never below 1920 wide). Returns buffer + dimensions.
+async function encodeHiRes(page, buffer) {
+  const out = await page.evaluate(async ({ b64, maxBytes, minWidth, quality }) => {
+    const img = new Image();
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = `data:image/jpeg;base64,${b64}`; });
+    const render = (w) => {
+      const h = Math.round(img.height * w / img.width);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+      g.drawImage(img, 0, 0, w, h);
+      // unsharp: out = in + 0.35 * (in - 3x3 blur), via a blurred copy
+      const b = document.createElement('canvas'); b.width = w; b.height = h;
+      const bg = b.getContext('2d'); bg.filter = 'blur(1.2px)'; bg.drawImage(c, 0, 0);
+      const src = g.getImageData(0, 0, w, h); const blur = bg.getImageData(0, 0, w, h);
+      const d = src.data; const bd = blur.data;
+      for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) d[i + k] = Math.max(0, Math.min(255, d[i + k] + 0.35 * (d[i + k] - bd[i + k])));
+      g.putImageData(src, 0, 0);
+      return c;
+    };
+    const blob = (c, q) => new Promise((res) => c.toBlob(res, 'image/jpeg', q));
+    for (const w of [img.width, 2560, 2240, minWidth].filter((v, i, a) => v <= img.width && a.indexOf(v) === i)) {
+      const c = render(w);
+      for (const q of [quality / 100, 0.88, 0.84, 0.8]) {
+        const bl = await blob(c, q);
+        if (bl && bl.size <= maxBytes) {
+          const buf = new Uint8Array(await bl.arrayBuffer());
+          let s = ''; for (let i = 0; i < buf.length; i += 32768) s += String.fromCharCode(...buf.subarray(i, i + 32768));
+          return { b64: btoa(s), width: c.width, height: c.height, bytes: bl.size, jpegQuality: Math.round(q * 100) };
+        }
+      }
+    }
+    return null;
+  }, { b64: buffer.toString('base64'), maxBytes: PHOTO_HIRES.maxBytes, minWidth: PHOTO_HIRES.minWidth, quality: PHOTO_HIRES.jpegQuality });
+  if (!out) throw new Error('hi-res encode could not fit the size cap');
+  return { buffer: Buffer.from(out.b64, 'base64'), width: out.width, height: out.height, bytes: out.bytes, jpegQuality: out.jpegQuality };
+}
+
 let browser; let server;
 try {
   const { chromium } = createRequire('/tmp/pw/')('playwright-core');
@@ -69,13 +115,13 @@ try {
   browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   await mkdir(albumDir, { recursive: true });
   for (const photo of todo.slice(0, 2)) {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    const page = await browser.newPage({ viewport: { width: PHOTO_HIRES.viewportWidth, height: PHOTO_HIRES.viewportHeight }, deviceScaleFactor: PHOTO_HIRES.deviceScaleFactor });
     try {
       const baseExposure = typeof photo.shot?.exposure === 'number' ? photo.shot.exposure : 0.72;
       const exposures = [baseExposure, baseExposure * 0.8, baseExposure * 0.62, baseExposure * 0.48];
       let best = null;
       for (const exposure of exposures) {
-        const q = new URLSearchParams({ photo: '1', quality: 'high', exposure: exposure.toFixed(3) });
+        const q = new URLSearchParams({ photo: '1', quality: 'max', exposure: exposure.toFixed(3) });
         if (VIEWS.includes(photo.shot?.view)) q.set('view', photo.shot.view);
         if (typeof photo.shot?.fog === 'number') q.set('fog', photo.shot.fog);
         if (['winter', 'summer', 'spring', 'autumn'].includes(photo.shot?.preview)) q.set('preview', photo.shot.preview);
@@ -85,18 +131,26 @@ try {
         // subject/caption gate: the page must prove it rendered the seeded
         // view in daytime preview, not a stale Follow frame
         const st = await page.evaluate(() => window.__photoState?.() ?? null);
-        if (photo.shot?.view && (!st || st.view !== photo.shot.view || st.mode !== 'explore')) throw new Error(`photo state mismatch: ${JSON.stringify(st)}`);
+        if (photo.shot?.view === 'followWork') {
+          // him + his work, in frame: Follow mode, same activity he was
+          // drafted doing, head projected inside the frame (not a wall)
+          if (!st || st.mode !== 'follow' || !st.spot || Math.abs(st.headX ?? 9) > 0.85 || Math.abs(st.headY ?? 9) > 0.85) throw new Error(`work-photo framing mismatch: ${JSON.stringify(st)}`);
+        } else if (photo.shot?.view && (!st || st.view !== photo.shot.view || st.mode !== 'explore')) throw new Error(`photo state mismatch: ${JSON.stringify(st)}`);
         if (photo.shot?.preview && (!st || st.preview !== photo.shot.preview || !(st.night < 0.2))) throw new Error(`daytime preview not in effect: ${JSON.stringify(st)}`);
-        const buffer = await page.screenshot({ type: 'jpeg', quality: 85, timeout: 60000 });
+        const buffer = await page.screenshot({ type: 'jpeg', quality: PHOTO_HIRES.jpegQuality, timeout: 90000 });
         const metrics = await measure(page, buffer);
         console.log(`Photo ${photo.id} exposure ${exposure.toFixed(2)}: mean ${metrics.mean} white ${metrics.white} detail ${metrics.detail}`);
         if (!best || metrics.white < best.metrics.white) best = { buffer, metrics };
         if (photo.shot?.preview ? daylightPass(metrics) : qualityPass(metrics)) { best = { buffer, metrics }; break; }
         if (metrics.mean < 0.04) break;
       }
-      photo.quality = { ...best.metrics, daylight: photo.shot?.preview ? daylightPass(best.metrics) : false, pass: photo.shot?.preview ? daylightPass(best.metrics) : qualityPass(best.metrics) };
-      if (!photo.quality.pass) throw new Error(`quality gate rejected (mean ${best.metrics.mean}, white ${best.metrics.white}, detail ${best.metrics.detail})`);
-      await writeFile(join(albumDir, `${photo.id}.jpg`), best.buffer);
+      // hi-res final encode, then gate the exact bytes that will be filed
+      const hi = await encodeHiRes(page, best.buffer);
+      const finalMetrics = await measure(page, hi.buffer);
+      photo.quality = { ...finalMetrics, daylight: photo.shot?.preview ? daylightPass(finalMetrics) : false, pass: photo.shot?.preview ? daylightPass(finalMetrics) : qualityPass(finalMetrics), width: hi.width, height: hi.height, bytes: hi.bytes };
+      if (!photo.quality.pass) throw new Error(`quality gate rejected (mean ${finalMetrics.mean}, white ${finalMetrics.white}, detail ${finalMetrics.detail})`);
+      await writeFile(join(albumDir, `${photo.id}.jpg`), hi.buffer);
+      console.log(`Photo ${photo.id} hi-res ${hi.width}x${hi.height} jpeg${hi.jpegQuality} ${Math.round(hi.bytes / 1024)}KB.`);
       photo.file = `${photo.id}.jpg`;
       photo.takenAt = new Date().toISOString();
       photo.diaryId = photo.diaryId ?? `photo-${photo.id}`;

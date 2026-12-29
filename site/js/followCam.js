@@ -5,7 +5,7 @@
 // him; the camera never zooms out to an overview and never leaves
 // him. Pure maths, no three.js.
 
-import { segmentBlockers } from './collision.js?v=20261228e';
+import { segmentBlockers } from './collision.js?v=20261228f';
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const damp = (cur, goal, lambda, dt) => goal + (cur - goal) * Math.exp(-lambda * dt);

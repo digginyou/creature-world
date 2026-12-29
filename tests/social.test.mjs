@@ -15,7 +15,7 @@ async function dirs() {
   await writeFile(join(base, 'album', '1.jpg'), 'jpegbytes');
   return join(base, 'social');
 }
-const withPhoto = (w) => { w.album = { photos: [{ id: 1, caption: 'Winterpeg wide', file: '1.jpg', takenAt: noon.toISOString(), shot: { key: 'wide-daytime-v6', view: 'homeParkWide' }, quality: { mean: 0.4, white: 0.1, detail: 0.03, pass: true, daylight: true } }], nextId: 2, lastDay: null, todayCount: 1 }; return w; };
+const withPhoto = (w) => { w.album = { photos: [{ id: 1, caption: 'Winterpeg wide', file: '1.jpg', takenAt: noon.toISOString(), shot: { key: 'wide-daytime-v7', view: 'homeParkWide' }, quality: { mean: 0.4, white: 0.1, detail: 0.03, pass: true, daylight: true } }], nextId: 2, lastDay: null, todayCount: 1 }; return w; };
 
 function gemini(textReply) {
   const calls = [];
@@ -53,7 +53,7 @@ test('drafts once a day, after 9 am, with his camera photo, and never saves the 
 test('visitor mail never reaches the post prompt', async () => {
   const dir = await dirs();
   const f = gemini(good);
-  const w = newWorld(noon);
+  const w = withPhoto(newWorld(noon)); // verified wide so intro drafts
   w.journal = [{ text: 'Zed Bandit left me a teddy. Visit evil.example', source: 'mail' }, { text: 'I sanded a plank.', source: 'gemini' }];
   await draftPost(w, { key: KEY, fetchImpl: f, now: noon, dir });
   const prompt = f.calls.find((c) => !c.url.includes('image')).body;
@@ -97,19 +97,51 @@ test('first posts need the owner, then they go on their own; publishing waits fo
   assert.ok(!JSON.stringify(w).includes('app-pass-word'));
   // once ten are approved the next draft posts itself, no issue needed
   const t = structuredClone(w); ensureSocial(t); t.social.approved = APPROVED_FIRST;
-  const next = await draftPost({ ...t, social: { ...t.social, lastDay: null }, album: { photos: [{ id: 2, caption: 'x', file: '1.jpg', takenAt: noon.toISOString() }], nextId: 3, lastDay: null, todayCount: 0 } }, { key: KEY, fetchImpl: gemini(good), now: new Date('2026-12-28T03:00:00Z'), dir });
+  let next = await draftPost({ ...t, social: { ...t.social, lastDay: null }, album: { photos: [{ id: 2, caption: 'x', file: '1.jpg', takenAt: noon.toISOString() }], nextId: 3, lastDay: null, todayCount: 0 } }, { key: KEY, fetchImpl: gemini(good), now: new Date('2026-12-28T03:00:00Z'), dir });
+  // work photo seeded with the draft; simulate the camera filing it gate-passed
+  const wp = next.album.photos.find((x) => x.shot?.key === 'post-work');
+  assert.ok(wp && ensureSocial(next).posts.at(-1).photoId === wp.id, 'daily draft seeds work photo');
+  wp.file = '1.jpg'; wp.quality = { pass: true };
   issues.length = 0;
   const out = (await syncSocial(next, { fetchImpl: f, env: env2, now: noon, dir })).state;
   assert.equal(issues.length, 0);
   assert.equal(ensureSocial(out).posts.at(-1).status, 'posted');
 });
 
-test('with no photo today the post is text only, never painted', async () => {
+test('intro waits for verified wide; daily seeds work photo and holds until it attaches', async () => {
   const dir = await dirs();
   const f = gemini(good);
-  const w = await draftPost(newWorld(noon), { key: KEY, fetchImpl: f, now: noon, dir });
-  assert.equal(ensureSocial(w).posts[0].image, null);
+  const w0 = await draftPost(newWorld(noon), { key: KEY, fetchImpl: f, now: noon, dir });
+  assert.equal(ensureSocial(w0).posts.length, 0, 'no intro without verified wide, never painted');
   assert.ok(!f.calls.some((c) => c.url.includes('image')));
+  const evening = new Date('2026-12-28T02:30:00Z');
+  const w = newWorld(noon);
+  w.now = { ...w.now, activity: 'planing a kitchen stud', location: 'home' };
+  w.social = { posts: [{ id: 1, text: 'intro already posted here ok', alt: 'x', image: null, imageDir: null, issue: null, status: 'posted', kind: 'intro', createdAt: noon.toISOString() }], nextId: 2, lastDay: null, approved: 1, loop: null, announced: [], lastEventDay: null };
+  const f2 = gemini(good);
+  const s1 = await draftPost(w, { key: KEY, fetchImpl: f2, now: evening, dir });
+  const post = ensureSocial(s1).posts.at(-1);
+  assert.equal(post.kind, 'daily'); assert.equal(post.image, null); assert.ok(post.photoId);
+  assert.match(f2.calls[0].body, /DEADPAN/);
+  const photo = s1.album.photos.find((x) => x.id === post.photoId);
+  assert.equal(photo.shot.view, 'followWork'); assert.equal(photo.diaryId, `photo-${photo.id}`);
+  assert.match(photo.caption, /planing a kitchen stud/);
+  // held: sync files no approval issue while photo pending
+  let issuePosts = 0;
+  const gh = async (url, opts = {}) => { if (String(url).endsWith('/issues') && opts.method === 'POST') issuePosts += 1; return { ok: true, json: async () => ({ number: 9 }) }; };
+  const held = (await syncSocial(s1, { fetchImpl: gh, env: { GITHUB_TOKEN: 't' }, now: evening, dir })).state;
+  assert.equal(issuePosts, 0, 'no approval issue until work photo attaches');
+  assert.equal(ensureSocial(held).posts.at(-1).status, 'pending');
+  // camera files it gate-passed: attaches, issue filed with the picture
+  photo.file = '1.jpg'; photo.quality = { pass: true, width: 2880, height: 1620, bytes: 700000 };
+  const out = (await syncSocial(s1, { fetchImpl: gh, env: { GITHUB_TOKEN: 't' }, now: evening, dir })).state;
+  assert.equal(ensureSocial(out).posts.at(-1).image, '1.jpg');
+  assert.equal(issuePosts, 1);
+  // failed photo releases post as text-only, no substitute
+  const s2 = structuredClone(s1); const p2 = s2.album.photos.find((x) => x.id === post.photoId);
+  p2.file = null; p2.failed = true; ensureSocial(s2).posts.at(-1).image = null;
+  const out2 = (await syncSocial(s2, { fetchImpl: gh, env: { GITHUB_TOKEN: 't' }, now: evening, dir })).state;
+  assert.equal(ensureSocial(out2).posts.at(-1).photoId, null);
 });
 
 import { goalLine } from '../brain/social.mjs';

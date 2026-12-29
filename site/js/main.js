@@ -6,39 +6,39 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261228e';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261228e';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261228e';
-import { makeRenovation } from './renovation.js?v=20261228e';
-import { makeGrove } from './grove.js?v=20261228e';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261228e';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261228e';
-import { lookoutGround } from './townLayout.js?v=20261228e';
-import { shopFloorY } from './shopData.js?v=20261228e';
-import { buildShops } from './shops.js?v=20261228e';
-import { buildTown } from './town.js?v=20261228e';
-import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261228e';
-import { keeperBlockers } from './townLifeData.js?v=20261228e';
-import { giftBlockers } from './giftSpots.js?v=20261228e';
-import { venueFloorY } from './townLifeData.js?v=20261228e';
-import { buildChristmas } from './christmas.js?v=20261228e';
-import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261228e';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261228e';
-import { makeSky, winnipegNow } from './sky.js?v=20261228e';
-import { expressionFor, WONDER_LINES } from './expression.js?v=20261228e';
-import { makeCreature } from './creature.js?v=20261228e';
-import { makeBelongings } from './belongings.js?v=20261228e';
-import { makeWalker, SPOTS } from './nav.js?v=20261228e';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261228e';
-import { dangerOutside, INDOORS } from './rules.js?v=20261228e';
-import { makeUI } from './ui.js?v=20261228e';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261228e';
-import { makeControls } from './controls.js?v=20261228e';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261228e';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261228e';
-import { BUILDINGS } from './interiors.js?v=20261228e';
-import { groundHeight } from './terrain.js?v=20261228e';
-import { setLowDetail, mergeStatic } from './kit.js?v=20261228e';
+import { buildHouse } from './house.js?v=20261228f';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261228f';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261228f';
+import { makeRenovation } from './renovation.js?v=20261228f';
+import { makeGrove } from './grove.js?v=20261228f';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261228f';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261228f';
+import { lookoutGround } from './townLayout.js?v=20261228f';
+import { shopFloorY } from './shopData.js?v=20261228f';
+import { buildShops } from './shops.js?v=20261228f';
+import { buildTown } from './town.js?v=20261228f';
+import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261228f';
+import { keeperBlockers } from './townLifeData.js?v=20261228f';
+import { giftBlockers } from './giftSpots.js?v=20261228f';
+import { venueFloorY } from './townLifeData.js?v=20261228f';
+import { buildChristmas } from './christmas.js?v=20261228f';
+import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261228f';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261228f';
+import { makeSky, winnipegNow } from './sky.js?v=20261228f';
+import { expressionFor, WONDER_LINES } from './expression.js?v=20261228f';
+import { makeCreature } from './creature.js?v=20261228f';
+import { makeBelongings } from './belongings.js?v=20261228f';
+import { makeWalker, SPOTS } from './nav.js?v=20261228f';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261228f';
+import { dangerOutside, INDOORS } from './rules.js?v=20261228f';
+import { makeUI } from './ui.js?v=20261228f';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261228f';
+import { makeControls } from './controls.js?v=20261228f';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261228f';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261228f';
+import { BUILDINGS } from './interiors.js?v=20261228f';
+import { groundHeight } from './terrain.js?v=20261228f';
+import { setLowDetail, mergeStatic } from './kit.js?v=20261228f';
 
 let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
@@ -198,7 +198,7 @@ let bloom = null;
 let plainRender = !useComposer(tier);
 try {
   if (!plainRender) {
-    composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * pixelRatio, innerHeight * pixelRatio, { type: THREE.HalfFloatType, samples: 0 }));
+    composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * pixelRatio, innerHeight * pixelRatio, { type: THREE.HalfFloatType, samples: params.has('photo') ? 4 : 0 })); // photo captures get MSAA on top of supersampling
     composer.setPixelRatio(pixelRatio);
     composer.addPass(new RenderPass(scene, camera));
     bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 0.95);
@@ -876,7 +876,25 @@ if (params.has('photo')) {
   const pe = Number(params.get('exposure')); if (pe > 0.25 && pe < 1.2) window.__photoExposure = pe;
   const pf = Number(params.get('fog')); if (pf > 0.1 && pf < 1) window.__photoFog = pf;
   document.body.classList.add('photo');
-  window.__photoState = () => ({ view: params.get('view'), preview, mode, night: sky_state.night, x: visitor.x, z: visitor.z, camY: camera.position.y, frame: frameNo });
+  // hi-res definition (2026-12-28): full texture anisotropy so ground/
+  // roofs/signs stay sharp at grazing angles, doubled shadow maps.
+  // Photo mode only; visitor rendering untouched.
+  const maxAniso = Math.min(16, renderer.capabilities.getMaxAnisotropy());
+  scene.traverse((o) => {
+    for (const m of (Array.isArray(o.material) ? o.material : o.material ? [o.material] : [])) {
+      for (const v of Object.values(m)) if (v?.isTexture && v.anisotropy < maxAniso) { v.anisotropy = maxAniso; v.needsUpdate = true; }
+    }
+    if (o.isLight && o.shadow?.mapSize) {
+      o.shadow.mapSize.set(Math.min(4096, o.shadow.mapSize.x * 2), Math.min(4096, o.shadow.mapSize.y * 2));
+      if (o.shadow.map) { o.shadow.map.dispose(); o.shadow.map = null; }
+    }
+  });
+  renderer.shadowMap.needsUpdate = true;
+  window.__photoState = () => {
+    creature.root.getWorldPosition(head); head.y += 1.1;
+    const ndc = head.clone().project(camera);
+    return { view: params.get('view'), preview, mode, night: sky_state.night, x: visitor.x, z: visitor.z, camY: camera.position.y, frame: frameNo, activity: world?.now?.activity ?? null, location: world?.now?.location ?? null, spot: walker.target ?? null, pose: currentPose, headX: +ndc.x.toFixed(3), headY: +ndc.y.toFixed(3), buffer: [renderer.domElement.width, renderer.domElement.height] };
+  };
   const startFrame = frameNo;
   const settle = () => { if (frameNo > startFrame + 30) window.__photoReady = true; else setTimeout(settle, 250); };
   setTimeout(settle, 3000);

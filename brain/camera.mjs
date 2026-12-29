@@ -7,6 +7,12 @@ import { localTime } from './weather.mjs';
 export const PHOTOS_PER_DAY = 3;
 export const ALBUM_KEPT = 60;
 export const MAX_WAITING = 3;
+// Hi-res capture spec (2026-12-28, user: wide shot nice but low quality,
+// make it defined/high-resolution for social media). 1920x1080 CSS at
+// deviceScaleFactor 1.5 = 2880x1620 drawing buffer (supersampled, so edges
+// anti-alias without MSAA cost); JPEG 92 with mild unsharp masking, then
+// stepped down only if over Bluesky's 950KB blob cap (brain/bluesky.mjs).
+export const PHOTO_HIRES = { viewportWidth: 1920, viewportHeight: 1080, deviceScaleFactor: 1.5, jpegQuality: 92, maxBytes: 950_000, minWidth: 1920 };
 const day = (now) => now.toLocaleDateString('en-CA', { timeZone: 'America/Winnipeg' });
 
 export function ensureAlbum(state) {
@@ -45,17 +51,23 @@ export function applyCamera({ state, decision, now = new Date(), log = () => {} 
 // scripts/photo.mjs in the runner's Chrome at a named view in daytime preview light.
 // Seeded once (idempotent by shot.key); never AI-painted, never counts against his daily photos.
 export const MANUAL_SHOTS = [
-  { key: 'wide-daytime-v6', caption: 'My home and the park, with Winterpeg behind them. Everything I know, in one look.', location: 'park', activity: 'photographing home, park and Winterpeg', shot: { key: 'wide-daytime-v6', view: 'homeParkWide', preview: 'winter', exposure: 0.42, fog: 0.35 } },
-  { key: 'library-tree-v2', caption: 'The Christmas tree in the grand library. It has read more than me and it shows.', location: 'library', activity: 'photographing the library Christmas tree', shot: { key: 'library-tree-v2', view: 'libraryTree', preview: 'winter', season: 'christmas' } },
+  // v7/tree-v3: same framing the user approved, reshot hi-res. The v6/v2
+  // files stay in the album until their hi-res replacement is filed and
+  // gate-passed, then seedManualPhotos retires them (never a gap).
+  { key: 'wide-daytime-v7', caption: 'My home and the park, with Winterpeg behind them. Everything I know, in one look.', location: 'park', activity: 'photographing home, park and Winterpeg', shot: { key: 'wide-daytime-v7', view: 'homeParkWide', preview: 'winter', exposure: 0.42, fog: 0.35 } },
+  { key: 'library-tree-v3', caption: 'The Christmas tree in the grand library. It has read more than me and it shows.', location: 'library', activity: 'photographing the library Christmas tree', shot: { key: 'library-tree-v3', view: 'libraryTree', preview: 'winter', season: 'christmas' } },
 ];
+const SUPERSEDED = { 'wide-daytime-v6': 'wide-daytime-v7', 'library-tree-v2': 'library-tree-v3' };
 export function seedManualPhotos(state, now = new Date()) {
   const a = ensureAlbum(state);
   const missing = MANUAL_SHOTS.filter((m) => !a.photos.some((ph) => ph.shot?.key === m.key));
   // User 2026-12-28: every album photo so far is unusable except the library
   // tree (barely ok). Delete all rejected wide attempts (v1-v4, ids 1,2,3,5,6),
   // keep ONLY library-tree-v2 until a v5 wide passes the quality gate + viewing.
+  const replaced = (ph) => SUPERSEDED[ph.shot?.key] && a.photos.some((x) => x.shot?.key === SUPERSEDED[ph.shot.key] && x.file && x.quality?.pass === true);
   const rejected = (ph) => ['wide-daytime', 'library-tree', 'wide-daytime-v2', 'wide-daytime-v3', 'wide-daytime-v4', 'wide-daytime-v5'].includes(ph.shot?.key)
-    || ([1, 2, 3, 5, 6].includes(ph.id) && !MANUAL_SHOTS.some((m) => m.key === ph.shot?.key));
+    || replaced(ph)
+    || ([1, 2, 3, 5, 6].includes(ph.id) && !MANUAL_SHOTS.some((m) => m.key === ph.shot?.key) && !SUPERSEDED[ph.shot?.key]);
   const stale = a.photos.some(rejected);
   const undiarised = a.photos.some((ph) => ph.file && !ph.diaryId); // tree 4.jpg predates diary links
   if (!missing.length && !stale && !undiarised) return state;
@@ -90,4 +102,27 @@ export function cameraLines(state, now) {
       : 'You have taken all the photos you can for now.',
     shots.length ? `Recent photos in your album: ${shots.join(', ')}.` : '',
   ].filter(Boolean).join('\n');
+}
+
+// Post photo (2026-12-28, user: when he posts, snap a picture of whatever
+// he is working on). Seeded at draft time; scripts/photo.mjs shoots his
+// Follow view the same wake (framing follows his activity/workpiece), the
+// quality gate applies, diary/date link is written on capture like every
+// album photo, and social.mjs holds the draft until the file attaches.
+// Exempt from his 3/day camera cap like owner shots; one per post.
+export function seedPostPhoto(state, { now = new Date(), caption, activity, location } = {}) {
+  const next = structuredClone(state);
+  const a = ensureAlbum(next);
+  const t = localTime(now);
+  const photo = {
+    id: a.nextId, caption: scrub(caption, 120) || 'Me, working. The work has not commented.',
+    takenAt: now.toISOString(), clock: `${t.date} ${t.clock}`,
+    location: scrub(location, 20), activity: scrub(activity, 80), file: null,
+    diaryId: `photo-${a.nextId}`, shot: { key: 'post-work', view: 'followWork' },
+  };
+  a.photos.push(photo);
+  a.nextId += 1;
+  a.photos = a.photos.slice(-ALBUM_KEPT);
+  next.album = a;
+  return { state: next, photoId: photo.id };
 }

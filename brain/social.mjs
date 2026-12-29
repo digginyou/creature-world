@@ -9,6 +9,7 @@ import { think } from './gemini.mjs';
 import { scrub, defang } from './untrusted.mjs';
 import { approves } from './outbox.mjs';
 import { hasBluesky, publishPost } from './bluesky.mjs';
+import { seedPostPhoto } from './camera.mjs';
 
 const REPO = 'digginyou/creature-world';
 const API = `https://api.github.com/repos/${REPO}`;
@@ -57,14 +58,53 @@ export function goalLine(state) {
   if (!w) return 'Year goal: still choosing, which is itself a kind of goal.';
   return `Year goal: ${w[0]} — progress ${Math.max(0, Math.floor(g.progress ?? 0))} of ${w[1]} ${w[2]}.`;
 }
-const SYSTEM = `You are Noodle, a small porcelain creature who lives alone in a tiny Winnipeg world and keeps a public social page. Dry, literal, innocent, specific, hilarious. Write ONE short post, in your voice, under 280 characters. No hashtags, no @names, no links, no emoji spam (one at most). Never mention gifts from people or anyone's name.
-FORMAT (owner-set 2026-12-28): if told this is your FIRST post, it is an introduction: who you are (AI porcelain creature, stitched ears, arms longer than they should be, a human oversees you), where you live (Winterpeg, real Winnipeg weather, diary, mailbox you check), and your goals (the year goal given, in your words). Every later post is a progress report plus a funny thought: (1) honest progress — year-goal progress, yesterday's promise kept or not, what you actually did; (2) one odd, entertaining thought line of yours, like "Time is merely a very slow carpenter." End with a small curiosity loop: one specific thing you will do or find out tomorrow.
+const SYSTEM = `You are Noodle, a small porcelain creature who lives alone in a tiny Winnipeg world and keeps a public social page. DEADPAN humour above all: flat delivery, understatement, treat the absurd as paperwork and small work as a serious department. Dry, literal, innocent, specific, hilarious. Write ONE short post, in your voice, under 280 characters. No hashtags, no @names, no links, no emoji spam (one at most). Never mention gifts from people or anyone's name.
+FORMAT (owner-set 2026-12-28): if told this is your FIRST post, it is an introduction: who you are (AI porcelain creature, stitched ears, arms longer than they should be, a human oversees you), where you live (Winterpeg, real Winnipeg weather, diary, mailbox you check), and your goals (the year goal given, in your words). Every later post is a progress report plus a funny thought: (1) honest progress — year-goal progress, yesterday's promise kept or not, what you actually did; (2) one odd, entertaining thought line of yours, like "Time is merely a very slow carpenter." The post goes out with a photograph of whatever you are working on right now, so say something deadpan about that work itself. End with a small curiosity loop: one specific thing you will do or find out tomorrow.
 Reply with ONLY JSON: {"text": "...", "alt": "one sentence describing what the screenshot from your camera shows, or your day if you took none", "loop": "the specific tomorrow-thing your post promises, under 120 characters, or empty"}`;
 
-export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now = new Date(), dir, log = () => {} } = {}) {
+// A daily/event draft waits for its work photo: seeded at draft time, shot
+// the same wake, quality-gated, diary-linked. The approval issue (and any
+// publishing) is held until the gate-passed file attaches, so the owner
+// always sees the actual picture. A failed photo releases the post as
+// text-only rather than stranding it.
+export function attachPostPhotos(state) {
   const s = ensureSocial(state);
+  const waiting = s.posts.filter((p) => p.status === 'pending' && p.photoId && !p.image);
+  if (!waiting.length) return state;
+  const next = structuredClone(state);
+  const n = ensureSocial(next);
+  for (const post of n.posts) {
+    if (post.status !== 'pending' || !post.photoId || post.image) continue;
+    const photo = (next.album?.photos ?? []).find((x) => x.id === post.photoId);
+    if (photo?.file && photo.quality?.pass === true) {
+      post.image = photo.file; post.imageDir = 'album'; post.alt = scrub(photo.caption, 200) || post.alt;
+    } else if (!photo || photo.failed) {
+      post.photoId = null; // gate could not pass it: text-only, never a substitute picture
+    }
+  }
+  next.social = n;
+  return next;
+}
+const awaitingPhoto = (state) => ensureSocial(state).posts.some((p) => p.status === 'pending' && p.photoId && !p.image);
+
+export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now = new Date(), dir, log = () => {} } = {}) {
   const paused = env.SOCIAL_PAUSED === '1';
   if (paused || !key || !dir || hour(now) < 9 || hour(now) >= 23) return state;
+  state = attachPostPhotos(state);
+  // stale drafts FIRST, before any due/pending gate: a pending intro whose
+  // image was deleted (live issue #24) must bin even though introNeeded is
+  // false while it sits pending, or it waits for approval forever.
+  const verifiedWide0 = (state.album?.photos ?? []).find((x) => x.file && x.shot?.key === 'wide-daytime-v7' && x.quality?.pass === true && x.quality?.daylight === true);
+  const albumFiles0 = new Set((state.album?.photos ?? []).filter((x) => x.file && x.quality?.pass === true).map((x) => x.file));
+  const stale0 = (p) => p.status === 'pending' && p.image && (p.kind === 'intro' ? p.image !== verifiedWide0?.file : !albumFiles0.has(p.image));
+  if (ensureSocial(state).posts.some(stale0)) {
+    const cleaned = structuredClone(state); const cs = ensureSocial(cleaned);
+    for (const q of cs.posts) if (stale0(q)) q.status = 'binned';
+    cleaned.social = cs;
+    return draftPost(cleaned, { key, fetchImpl, env, now, dir, log });
+  }
+  if (awaitingPhoto(state)) return state; // yesterday's draft still waits on its work photo
+  const s = ensureSocial(state);
   // first post ever = introduction + goals; it supersedes any pending non-intro draft
   const introNeeded = s.approved === 0 && !s.posts.some((p) => p.kind === 'intro' && p.status !== 'binned') && !s.posts.some((p) => p.status === 'posted');
   const dailyDue = !introNeeded && s.lastDay !== day(now) && minutes(now) >= eveningSlotMinutes(day(now));
@@ -73,17 +113,7 @@ export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now =
     ? notableEvents(state).find((e) => !s.announced.includes(e.key) && (now - Date.parse(e.at)) < 72 * 3600000 && (now - Date.parse(e.at)) >= 0 && (Math.abs([...e.key].reduce((a, c) => a + c.charCodeAt(0), 0)) % 3 !== 0)) : null;
   if (!introNeeded && !dailyDue && !event) return state;
   if (!introNeeded && dailyDue && s.posts.some((p) => p.status === 'pending')) return state;
-  // stale drafts: pending post whose image is deleted/rejected/not the verified wide is binned, never approved as-is
-  const verifiedWide = (state.album?.photos ?? []).find((x) => x.file && x.shot?.key === 'wide-daytime-v6' && x.quality?.pass === true && x.quality?.daylight === true);
-  const albumFiles = new Set((state.album?.photos ?? []).filter((x) => x.file && x.quality?.pass === true).map((x) => x.file));
-  const staleDraft = (p) => p.status === 'pending' && p.image && (p.kind === 'intro' ? p.image !== verifiedWide?.file : !albumFiles.has(p.image));
-  if (s.posts.some(staleDraft)) {
-    const cleaned = structuredClone(state); const cs = ensureSocial(cleaned);
-    for (const q of cs.posts) if (staleDraft(q)) q.status = 'binned';
-    cleaned.social = cs;
-    if (introNeeded && !verifiedWide) return cleaned; // intro waits for verified wide, no substitute
-    return draftPost(cleaned, { key, fetchImpl, env, now, dir, log });
-  }
+  const verifiedWide = verifiedWide0;
   if (introNeeded && !verifiedWide) return state;
   if (introNeeded && s.posts.some((p) => p.kind === 'intro' && p.status === 'pending')) return state;
   let reply;
@@ -96,13 +126,20 @@ export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now =
   const id = s.nextId;
   // pictures are only ever real screenshots from his camera (never AI-painted): today's newest unused photo, else text only
   const real = introNeeded
-    ? (state.album?.photos ?? []).filter((x) => x.file && x.shot?.key === 'wide-daytime-v6' && x.quality?.pass === true && x.quality?.daylight === true).at(-1) ?? null // intro waits for the real wide shot, never a substitute
-    : (state.album?.photos ?? []).filter((x) => x.file && x.quality?.pass === true && x.takenAt && day(new Date(x.takenAt)) === day(now) && !s.posts.some((q) => q.image === x.file && q.imageDir === 'album')).at(-1);
+    ? (state.album?.photos ?? []).filter((x) => x.file && x.shot?.key === 'wide-daytime-v7' && x.quality?.pass === true && x.quality?.daylight === true).at(-1) ?? null // intro waits for the real hi-res wide shot, never a substitute
+    : null;
   const imageFile = real ? real.file : null;
-  const next = structuredClone(state);
+  // daily/event: snap whatever he is working on right now (Follow framing);
+  // the draft holds until that photo is shot, gate-passed and attached
+  const work = scrub(state.now?.activity, 80) || 'working';
+  const seeded = introNeeded ? { state, photoId: null } : seedPostPhoto(state, {
+    now, activity: work, location: state.now?.location,
+    caption: `Me, ${work}. The work has not commented.`,
+  });
+  const next = structuredClone(seeded.state);
   const n = ensureSocial(next);
   if (introNeeded) for (const q of n.posts) if (q.status === 'pending' && q.kind !== 'intro') q.status = 'binned';
-  n.posts.push({ id, kind: introNeeded ? 'intro' : event ? 'event' : 'daily', ...(event ? { eventKey: event.key } : {}), text: post.text, alt: real ? scrub(real.caption, 200) : post.alt, image: imageFile, imageDir: real ? 'album' : null, issue: null, status: 'pending', createdAt: now.toISOString() });
+  n.posts.push({ id, kind: introNeeded ? 'intro' : event ? 'event' : 'daily', ...(event ? { eventKey: event.key } : {}), ...(seeded.photoId ? { photoId: seeded.photoId } : {}), text: post.text, alt: real ? scrub(real.caption, 200) : post.alt, image: imageFile, imageDir: real ? 'album' : null, issue: null, status: 'pending', createdAt: now.toISOString() });
   n.nextId += 1; if (event) { n.lastEventDay = day(now); n.announced = [...n.announced, event.key].slice(-60); } else n.lastDay = day(now);
   if (event) { /* event posts never open/close the curiosity loop */ }
   else if (openLoop) {
@@ -113,7 +150,7 @@ export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now =
   }
   n.posts = n.posts.slice(-POSTED_KEPT);
   next.social = n;
-  log(`Drafted post ${id}${imageFile ? ' with his photo' : ' (text only)'}.`);
+  log(`Drafted post ${id}${imageFile ? ' with his photo' : seeded.photoId ? ' (work photo seeded, draft held for it)' : ' (text only)'}.`);
   return next;
 }
 
@@ -121,12 +158,14 @@ const headers = (token) => ({ 'Content-Type': 'application/json', Accept: 'appli
 
 // each wake: file pending drafts for approval (or auto-approve once trusted), then publish what is approved
 export async function syncSocial(state, { fetchImpl = fetch, env = {}, now = new Date(), dir, log = () => {} } = {}) {
+  state = attachPostPhotos(state);
   const s0 = ensureSocial(state);
   if (env.SOCIAL_PAUSED === '1' || !s0.posts.some((p) => p.status === 'pending' || p.status === 'approved' || (p.status === 'binned' && p.issue && !p.issueClosed))) return { state };
   const next = structuredClone(state);
   const s = ensureSocial(next);
   const token = env.GITHUB_TOKEN;
   for (const p of s.posts) {
+    if (p.status === 'pending' && p.photoId && !p.image) continue; // held for its work photo: no issue, no publish, until gate-passed file attaches
     try {
       if (p.status === 'binned' && p.issue && !p.issueClosed && token) {
         await fetchImpl(`${API}/issues/${p.issue}`, { method: 'PATCH', headers: headers(token), body: JSON.stringify({ state: 'closed', state_reason: 'not_planned' }), signal: AbortSignal.timeout(15000) });
