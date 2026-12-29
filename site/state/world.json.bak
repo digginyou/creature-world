@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-29T11:20:37.922Z",
- "lastDecisionAt": "2026-12-29T11:20:37.922Z",
- "ticks": 618,
+ "updatedAt": "2026-12-29T12:05:41.669Z",
+ "lastDecisionAt": "2026-12-29T12:05:41.669Z",
+ "ticks": 619,
  "name": "Noodle",
- "energy": 97,
+ "energy": 94,
  "needs": {
-  "hunger": 76,
-  "happiness": 80,
-  "curiosity": 21
+  "hunger": 82,
+  "happiness": 78,
+  "curiosity": 34
  },
  "personality": {
   "traits": {
    "bravery": 39.9,
    "tidiness": 71.04,
-   "pride": 65.14,
+   "pride": 65.17,
    "sentimentality": 74.64,
    "mischief": 46,
-   "sociability": 62.64
+   "sociability": 62.61
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -71,
+    "strength": -70.9,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.6,
+    "strength": 42.5,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.4,
+    "strength": 39.3,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 30.1,
+    "strength": 31,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 24.4,
+    "strength": 24.3,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -21.8,
+    "strength": -21.7,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 9.9,
+    "strength": 9.8,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 4.5,
+    "strength": 4.4,
     "kind": "thing"
    }
   ],
@@ -94,28 +94,18 @@
   "alerts": [],
   "summary": "foggy, -5°C (feels -8°C), wind 3 km/h",
   "seedSnowpack": 0.0039,
-  "fetchedAt": "2026-12-29T12:00:25.878Z",
+  "fetchedAt": "2026-12-29T12:05:43.137Z",
   "stale": false
  },
  "now": {
-  "location": "town",
-  "activity": "visiting Mabel's café",
-  "thought": "My stomach is drafting a formal complaint in bold letters. I shall march straight to Mabel's café for soup before my ribs attempt to autograph my spine.",
-  "say": "If this soup does not arrive promptly, I shall fade into a concept.",
-  "mood": "hungry",
-  "source": "gemini",
-  "keeper": {
-   "id": "mabel",
-   "greeting": "Noodle! The usual corner is free. Cocoa weather, I’d say. How is spinning porcelain top treating you?"
-  },
-  "cafe": {
-   "venue": "cafe",
-   "item": "soup",
-   "name": "a bowl of soup",
-   "price": 3
-  }
+  "location": "library",
+  "activity": "attending library story hour",
+  "thought": "I wonder if books spend the night dreaming about being alphabetized incorrectly. Today is story hour, and the chairs are listening very hard.",
+  "say": "Shh, the carpet is listening to a story about a comma.",
+  "mood": "cheerful",
+  "source": "gemini"
  },
- "nextCuriosity": "Why soup cools faster in porcelain than in sorrow",
+ "nextCuriosity": "whether dictionaries get lonely",
  "books": [
   {
    "id": "book-2",
@@ -564,6 +554,14 @@
    "at": "2026-12-27T13:15:13.796Z",
    "learned": "Drag force acts opposite to the direction of motion, decreasing relative velocity between objects and fluids.",
    "joke": "Air resistance is just the sky trying to make you take a nap."
+  },
+  {
+   "id": "book-620",
+   "topic": "List of performances on Top of the Pops",
+   "url": "https://en.wikipedia.org/wiki/List_of_performances_on_Top_of_the_Pops",
+   "at": "2026-12-29T12:05:41.669Z",
+   "learned": "Top of the Pops was a weekly BBC One television programme featuring popular music singles.",
+   "joke": "Even the charts need a folding chair when they get tired of climbing."
   }
  ],
  "inventions": [
@@ -2176,14 +2174,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-16T17:35:53.626Z",
-   "clock": "2026-12-16 12:35",
-   "location": "library",
-   "text": "The text warns of forty thousand kinds of 'ground beetles,' but none of the diagrams show a pestle. If these insects have truly been ground, they have done a remarkably tidy job of reassembling their tiny legs.",
-   "source": "gemini",
-   "weather": "cloudy, -1°C (feels -6°C), wind 18 km/h"
-  },
   {
    "at": "2026-12-16T18:25:14.026Z",
    "clock": "2026-12-16 13:25",
@@ -5403,6 +5393,14 @@
    "text": "My stomach is drafting a formal complaint in bold letters. I shall march straight to Mabel's café for soup before my ribs attempt to autograph my spine.",
    "source": "gemini",
    "weather": "foggy, -6°C (feels -9°C), wind 2 km/h"
+  },
+  {
+   "at": "2026-12-29T12:05:41.669Z",
+   "clock": "2026-12-29 07:05",
+   "location": "library",
+   "text": "I wonder if books spend the night dreaming about being alphabetized incorrectly. Today is story hour, and the chairs are listening very hard.",
+   "source": "gemini",
+   "weather": "foggy, -5°C (feels -8°C), wind 3 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -6667,7 +6665,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-29T11:20:37.922Z"
+  "at": "2026-12-29T12:05:41.669Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6698,7 +6696,8 @@
  "jobs": null,
  "rhythm": {
   "done": {
-   "bakery-deliveries": "2026-12-28T22:20:40.170Z"
+   "bakery-deliveries": "2026-12-28T22:20:40.170Z",
+   "story-hour": "2026-12-29T12:05:41.669Z"
   }
  },
  "humour": {
@@ -6729,9 +6728,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Cooking is merely aggressive architecture.",
-  "Charcoal is simply enthusiastic browning.",
-  "My knuckles keep knocking on nothing.",
   "Porches are just houses that forgot their front walls.",
   "Gravity is entirely too informal today.",
   "My fingers are mostly leverage at this point.",
@@ -6742,6 +6738,9 @@
   "My long fingers are strictly unionized against drafts.",
   "I am ninety percent enthusiasm and ten percent loose change.",
   "The fog outside is just clouds that lost their footing.",
-  "My fingers are far too long for polite applause."
+  "My fingers are far too long for polite applause.",
+  "I brought my most skeptical eyebrows.",
+  "The fireplace is whispering again.",
+  "Do sentences have feelings?"
  ]
 }
