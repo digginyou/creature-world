@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-29T09:50:17.522Z",
- "lastDecisionAt": "2026-12-29T09:50:17.522Z",
- "ticks": 616,
+ "updatedAt": "2026-12-29T10:35:34.914Z",
+ "lastDecisionAt": "2026-12-29T10:35:34.914Z",
+ "ticks": 617,
  "name": "Noodle",
  "energy": 100,
  "needs": {
   "hunger": 100,
-  "happiness": 73,
-  "curiosity": 12
+  "happiness": 74,
+  "curiosity": 11
  },
  "personality": {
   "traits": {
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -71.2,
+    "strength": -71.1,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.8,
+    "strength": 42.7,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.6,
+    "strength": 39.5,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 30.3,
+    "strength": 30.2,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 24.6,
+    "strength": 24.5,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -22,
+    "strength": -21.9,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 4.7,
+    "strength": 4.6,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.4,
+    "strength": 4.3,
     "kind": "food"
    }
   ],
@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -5.7,
-  "feels": -9,
-  "wind": 2.6,
-  "gust": 2.9,
-  "visibility": 300,
+  "temp": -5.8,
+  "feels": -8.9,
+  "wind": 1.8,
+  "gust": 3.6,
+  "visibility": 400,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 45,
@@ -92,16 +92,16 @@
   "isDay": false,
   "sky": "fog",
   "alerts": [],
-  "summary": "foggy, -6°C (feels -9°C), wind 3 km/h",
+  "summary": "foggy, -6°C (feels -9°C), wind 2 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T10:30:19.487Z",
+  "fetchedAt": "2026-12-29T10:35:35.591Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... I counted the stars. They moved...",
-  "say": "mmf... five more winters...",
+  "thought": "zzz... five more winters...",
+  "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
  },
@@ -2166,14 +2166,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-16T16:00:15.159Z",
-   "clock": "2026-12-16 11:00",
-   "location": "workbench",
-   "text": "Why do wood shavings refuse to return to the plank when I stare at them with utmost disappointment?",
-   "source": "gemini",
-   "weather": "cloudy, -3°C (feels -8°C), wind 19 km/h"
-  },
   {
    "at": "2026-12-16T16:45:22.137Z",
    "clock": "2026-12-16 11:45",
@@ -5393,6 +5385,14 @@
    "text": "zzz... I counted the stars. They moved...",
    "source": "instinct",
    "weather": "foggy, -6°C (feels -9°C), wind 3 km/h"
+  },
+  {
+   "at": "2026-12-29T10:35:34.914Z",
+   "clock": "2026-12-29 05:35",
+   "location": "home",
+   "text": "zzz... five more winters...",
+   "source": "instinct",
+   "weather": "foggy, -6°C (feels -9°C), wind 2 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
