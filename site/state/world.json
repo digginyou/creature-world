@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-29T21:00:33.928Z",
- "lastDecisionAt": "2026-12-29T21:00:33.928Z",
- "ticks": 630,
+ "updatedAt": "2026-12-29T21:50:17.127Z",
+ "lastDecisionAt": "2026-12-29T21:50:17.127Z",
+ "ticks": 631,
  "name": "Noodle",
- "energy": 61,
+ "energy": 58,
  "needs": {
-  "hunger": 100,
+  "hunger": 58,
   "happiness": 58,
-  "curiosity": 17
+  "curiosity": 13
  },
  "personality": {
   "traits": {
    "bravery": 39.99,
-   "tidiness": 71.52,
-   "pride": 65.9,
+   "tidiness": 71.58,
+   "pride": 65.95,
    "sentimentality": 74.64,
    "mischief": 46,
-   "sociability": 62.64
+   "sociability": 62.61
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -74.2,
+    "strength": -74.6,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.7,
+    "strength": 43.6,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.2,
+    "strength": 38.1,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 29.9,
+    "strength": 29.8,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 25.5,
+    "strength": 27.6,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -20.6,
+    "strength": -20.5,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 8.7,
+    "strength": 8.6,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 3.3,
+    "strength": 3.2,
     "kind": "thing"
    }
   ],
@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.8,
-  "feels": -8.9,
-  "wind": 8.1,
+  "temp": -4.6,
+  "feels": -8.6,
+  "wind": 7.7,
   "gust": 14.8,
-  "visibility": 14600,
+  "visibility": 14500,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -94,32 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -5°C (feels -9°C), wind 8 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T21:30:18.436Z",
+  "fetchedAt": "2026-12-29T21:50:17.898Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying building materials",
-  "thought": "I visited Walter today. It occurs to me that my small, stitched ears have become increasingly sensitive to the sound of sliding metal coins, which is surely a sign I am turning into a living, breathing mechanical ledger. Well now.",
-  "say": "I require more fasteners to keep my roof from becoming airborne.",
-  "mood": "focused",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  },
-  "keeper": {
-   "id": "walter",
-   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
-  },
-  "friendship": {
-   "kind": "joke",
-   "keeper": "walter",
-   "text": "Walter measured me for a shelf. I fit. We both pretended that was normal.",
-   "at": "2026-12-29T21:00:33.928Z"
-  }
+  "location": "home",
+  "activity": "cooking soup and warming up",
+  "thought": "My stomach is shouting arithmetic problems in reverse. I must boil liquid immediately before my ribs decide to organize a sit-in behind my dark vest.",
+  "say": "Liquid sustenance is the only logical answer to my internal hollow clanking.",
+  "mood": "hungry",
+  "source": "gemini"
  },
- "nextCuriosity": "how gears decide when to stop turning",
+ "nextCuriosity": "how soup molecules decide to line up in a spoon",
  "books": [
   {
    "id": "book-2",
@@ -2253,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-17T08:45:32.585Z",
-   "clock": "2026-12-17 03:45",
-   "location": "home",
-   "text": "zzz... five more winters...",
-   "source": "instinct",
-   "weather": "clear, -5°C (feels -9°C), wind 13 km/h"
-  },
   {
    "at": "2026-12-17T09:35:30.009Z",
    "clock": "2026-12-17 04:35",
@@ -5386,51 +5364,11 @@
    "weather": "cloudy, -5°C (feels -9°C), wind 6 km/h"
   },
   {
-   "at": "2026-12-29T17:33:16.420Z",
-   "clock": "2026-12-29 11:55",
-   "location": "park",
-   "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-   "id": "photo-14",
-   "photoId": 14,
-   "source": "camera",
-   "weather": "cloudy, -5°C (feels -9°C), wind 7 km/h"
-  },
-  {
-   "at": "2026-12-29T17:35:38.073Z",
-   "clock": "2026-12-29 11:55",
-   "location": "library",
-   "text": "I took a photograph. The Christmas tree in the grand library. It has read more than me and it shows.",
-   "id": "photo-15",
-   "photoId": 15,
-   "source": "camera",
-   "weather": "cloudy, -5°C (feels -9°C), wind 7 km/h"
-  },
-  {
    "at": "2026-12-29T17:45:18.546Z",
    "clock": "2026-12-29 12:45",
    "location": "workbench",
    "text": "My long, thin fingers have spent too many hours chasing splinters, yet today I am simply smoothing a pebble's angry frown. Even a porcelain-headed creature deserves orderly bookshelves.",
    "source": "gemini",
-   "weather": "cloudy, -5°C (feels -9°C), wind 7 km/h"
-  },
-  {
-   "at": "2026-12-29T17:47:31.667Z",
-   "clock": "2026-12-29 12:45",
-   "location": "park",
-   "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-   "id": "photo-16",
-   "photoId": 16,
-   "source": "camera",
-   "weather": "cloudy, -5°C (feels -9°C), wind 7 km/h"
-  },
-  {
-   "at": "2026-12-29T17:49:46.055Z",
-   "clock": "2026-12-29 12:45",
-   "location": "library",
-   "text": "I took a photograph. The Christmas tree in the grand library. It has read more than me and it shows.",
-   "id": "photo-17",
-   "photoId": 17,
-   "source": "camera",
    "weather": "cloudy, -5°C (feels -9°C), wind 7 km/h"
   },
   {
@@ -5450,41 +5388,11 @@
    "weather": "cloudy, -5°C (feels -8°C), wind 4 km/h"
   },
   {
-   "at": "2026-12-29T19:28:25.163Z",
-   "clock": "2026-12-29 14:25",
-   "location": "park",
-   "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-   "id": "photo-20",
-   "photoId": 20,
-   "source": "camera",
-   "weather": "cloudy, -5°C (feels -8°C), wind 4 km/h"
-  },
-  {
    "at": "2026-12-29T20:10:32.413Z",
    "clock": "2026-12-29 15:10",
    "location": "home",
    "text": "I am building roof extension. I take it one small step at a time, and my long arms help more than they hinder.",
    "source": "gemini",
-   "weather": "cloudy, -5°C (feels -8°C), wind 5 km/h"
-  },
-  {
-   "at": "2026-12-29T20:13:10.797Z",
-   "clock": "2026-12-29 15:10",
-   "location": "park",
-   "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-   "id": "photo-22",
-   "photoId": 22,
-   "source": "camera",
-   "weather": "cloudy, -5°C (feels -8°C), wind 5 km/h"
-  },
-  {
-   "at": "2026-12-29T20:15:28.382Z",
-   "clock": "2026-12-29 15:10",
-   "location": "library",
-   "text": "I took a photograph. The Christmas tree in the grand library. It has read more than me and it shows.",
-   "id": "photo-23",
-   "photoId": 23,
-   "source": "camera",
    "weather": "cloudy, -5°C (feels -8°C), wind 5 km/h"
   },
   {
@@ -5494,6 +5402,14 @@
    "text": "I visited Walter today. It occurs to me that my small, stitched ears have become increasingly sensitive to the sound of sliding metal coins, which is surely a sign I am turning into a living, breathing mechanical ledger. Well now.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -9°C), wind 9 km/h"
+  },
+  {
+   "at": "2026-12-29T21:50:17.127Z",
+   "clock": "2026-12-29 16:50",
+   "location": "home",
+   "text": "My stomach is shouting arithmetic problems in reverse. I must boil liquid immediately before my ribs decide to organize a sit-in behind my dark vest.",
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -9°C), wind 8 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -5501,7 +5417,7 @@
  "reflectedAt": "2026-12-29T04:00:14.862Z",
  "reno": {
   "stage": 4,
-  "progress": 60,
+  "progress": 61,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
   "note": "Nailed down four more rows of cedar shingles over the front rafters using galvanized screws."
@@ -5660,7 +5576,7 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 9,
+   "progress": 10,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
@@ -5668,7 +5584,7 @@
     "sandpaper": 1
    },
    "got": {
-    "plank": 1,
+    "plank": 2,
     "screws": 1
    },
    "note": "Measured the wall space for the home bookshelf while sorting through leftover screws."
@@ -5894,329 +5810,52 @@
     }
    },
    {
-    "id": 12,
+    "id": 26,
     "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-29T16:05:40.154Z",
-    "clock": "2026-12-29 11:05",
+    "takenAt": "2026-12-29T21:50:17.127Z",
+    "clock": "2026-12-29 16:50",
     "location": "park",
     "activity": "photographing home, park and Winterpeg",
     "file": null,
-    "diaryId": "photo-12",
-    "quality": {
-     "mean": 0.001,
-     "white": 0,
-     "detail": 0.0018,
-     "pass": false,
-     "daylight": false,
-     "dark": 1,
-     "width": 1920,
-     "height": 1080,
-     "bytes": 65878
+    "diaryId": "photo-26",
+    "shot": {
+     "key": "wide-daytime-v9",
+     "view": "homeParkWide",
+     "exposure": 0.42,
+     "fog": 0.35,
+     "preview": "winter"
     },
-    "failed": true,
-    "tries": 3,
-    "failure": {
-     "stage": "ready",
-     "message": "page.waitForFunction: Timeout 90000ms exceeded.",
-     "at": "2026-12-29T17:07:15.742Z"
-    }
-   },
-   {
-    "id": 13,
-    "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
-    "takenAt": "2026-12-29T16:05:40.154Z",
-    "clock": "2026-12-29 11:05",
-    "location": "library",
-    "activity": "photographing the library Christmas tree",
-    "file": null,
-    "diaryId": "photo-13",
-    "failed": true,
-    "tries": 3,
+    "tries": 1,
     "failure": {
      "stage": "screenshot",
-     "message": "page.screenshot: Timeout 60000ms exceeded. Call log: - taking page screenshot - waiting for fonts to load... - fonts loaded",
-     "at": "2026-12-29T17:13:16.570Z"
+     "message": "page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+     "at": "2026-12-29T21:52:52.483Z"
     }
    },
    {
-    "id": 14,
-    "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-29T17:33:16.420Z",
-    "clock": "2026-12-29 11:55",
-    "location": "park",
-    "activity": "photographing home, park and Winterpeg",
-    "file": "14.jpg",
-    "diaryId": "photo-14",
-    "quality": {
-     "mean": 0.128,
-     "white": 0,
-     "detail": 0.0235,
-     "pass": true,
-     "daylight": false,
-     "dark": 0.499,
-     "width": 1920,
-     "height": 1080,
-     "bytes": 344239
-    },
-    "tries": 1
-   },
-   {
-    "id": 15,
+    "id": 27,
     "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
-    "takenAt": "2026-12-29T17:35:38.073Z",
-    "clock": "2026-12-29 11:55",
-    "location": "library",
-    "activity": "photographing the library Christmas tree",
-    "file": "15.jpg",
-    "diaryId": "photo-15",
-    "quality": {
-     "mean": 0.128,
-     "white": 0,
-     "detail": 0.0235,
-     "pass": true,
-     "daylight": false,
-     "dark": 0.5,
-     "width": 1920,
-     "height": 1080,
-     "bytes": 343959
-    }
-   },
-   {
-    "id": 16,
-    "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-29T17:47:31.667Z",
-    "clock": "2026-12-29 12:45",
-    "location": "park",
-    "activity": "photographing home, park and Winterpeg",
-    "file": "16.jpg",
-    "diaryId": "photo-16",
-    "quality": {
-     "mean": 0.128,
-     "white": 0,
-     "detail": 0.0233,
-     "pass": true,
-     "daylight": false,
-     "dark": 0.503,
-     "width": 1920,
-     "height": 1080,
-     "bytes": 343334
-    }
-   },
-   {
-    "id": 17,
-    "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
-    "takenAt": "2026-12-29T17:49:46.055Z",
-    "clock": "2026-12-29 12:45",
-    "location": "library",
-    "activity": "photographing the library Christmas tree",
-    "file": "17.jpg",
-    "diaryId": "photo-17",
-    "quality": {
-     "mean": 0.128,
-     "white": 0,
-     "detail": 0.0235,
-     "pass": true,
-     "daylight": false,
-     "dark": 0.5,
-     "width": 1920,
-     "height": 1080,
-     "bytes": 343981
-    }
-   },
-   {
-    "id": 18,
-    "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-29T18:35:47.547Z",
-    "clock": "2026-12-29 13:35",
-    "location": "park",
-    "activity": "photographing home, park and Winterpeg",
-    "file": null,
-    "diaryId": "photo-18",
-    "quality": {
-     "mean": 0.001,
-     "white": 0,
-     "detail": 0.0018,
-     "pass": false,
-     "daylight": false,
-     "dark": 1,
-     "width": 1920,
-     "height": 1080,
-     "bytes": 65049
-    },
-    "failed": true,
-    "tries": 3,
-    "failure": {
-     "stage": "gate",
-     "message": "quality gate rejected (mean 0.001, white 0, detail 0.0018)",
-     "at": "2026-12-29T19:07:39.933Z"
-    }
-   },
-   {
-    "id": 19,
-    "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
-    "takenAt": "2026-12-29T18:35:47.547Z",
-    "clock": "2026-12-29 13:35",
+    "takenAt": "2026-12-29T21:50:17.127Z",
+    "clock": "2026-12-29 16:50",
     "location": "library",
     "activity": "photographing the library Christmas tree",
     "file": null,
-    "diaryId": "photo-19",
-    "quality": {
-     "mean": 0.001,
-     "white": 0,
-     "detail": 0.0018,
-     "pass": false,
-     "daylight": false,
-     "dark": 1,
-     "width": 1920,
-     "height": 1080,
-     "bytes": 65766
+    "diaryId": "photo-27",
+    "shot": {
+     "key": "library-tree-v5",
+     "view": "libraryTree",
+     "preview": "winter",
+     "season": "christmas"
     },
-    "failed": true,
-    "tries": 3,
-    "failure": {
-     "stage": "gate",
-     "message": "quality gate rejected (mean 0.001, white 0, detail 0.0018)",
-     "at": "2026-12-29T19:09:28.092Z"
-    }
-   },
-   {
-    "id": 20,
-    "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-29T19:28:25.163Z",
-    "clock": "2026-12-29 14:25",
-    "location": "park",
-    "activity": "photographing home, park and Winterpeg",
-    "file": "20.jpg",
-    "diaryId": "photo-20",
-    "quality": {
-     "mean": 0.155,
-     "white": 0,
-     "detail": 0.0279,
-     "pass": true,
-     "daylight": false,
-     "dark": 0.329,
-     "width": 1920,
-     "height": 1080,
-     "bytes": 417558
-    }
-   },
-   {
-    "id": 21,
-    "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
-    "takenAt": "2026-12-29T19:25:17.125Z",
-    "clock": "2026-12-29 14:25",
-    "location": "library",
-    "activity": "photographing the library Christmas tree",
-    "file": null,
-    "diaryId": "photo-21",
-    "failed": true,
-    "tries": 3,
+    "tries": 1,
     "failure": {
      "stage": "screenshot",
-     "message": "page.screenshot: Timeout 60000ms exceeded. Call log: - taking page screenshot - waiting for fonts to load... - fonts loaded",
-     "at": "2026-12-29T19:43:41.066Z"
-    }
-   },
-   {
-    "id": 22,
-    "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-29T20:13:10.797Z",
-    "clock": "2026-12-29 15:10",
-    "location": "park",
-    "activity": "photographing home, park and Winterpeg",
-    "file": "22.jpg",
-    "diaryId": "photo-22",
-    "quality": {
-     "mean": 0.154,
-     "white": 0,
-     "detail": 0.0277,
-     "pass": true,
-     "daylight": false,
-     "dark": 0.331,
-     "width": 1920,
-     "height": 1080,
-     "bytes": 416628
-    }
-   },
-   {
-    "id": 23,
-    "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
-    "takenAt": "2026-12-29T20:15:28.382Z",
-    "clock": "2026-12-29 15:10",
-    "location": "library",
-    "activity": "photographing the library Christmas tree",
-    "file": "23.jpg",
-    "diaryId": "photo-23",
-    "quality": {
-     "mean": 0.154,
-     "white": 0,
-     "detail": 0.0277,
-     "pass": true,
-     "daylight": false,
-     "dark": 0.331,
-     "width": 1920,
-     "height": 1080,
-     "bytes": 417284
-    }
-   },
-   {
-    "id": 24,
-    "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-29T21:00:33.928Z",
-    "clock": "2026-12-29 16:00",
-    "location": "park",
-    "activity": "photographing home, park and Winterpeg",
-    "file": null,
-    "diaryId": "photo-24",
-    "quality": {
-     "mean": 0.001,
-     "white": 0,
-     "detail": 0.0018,
-     "pass": false,
-     "daylight": false,
-     "dark": 1,
-     "width": 1920,
-     "height": 1080,
-     "bytes": 65391
-    },
-    "failed": true,
-    "tries": 2,
-    "failure": {
-     "stage": "shot",
-     "message": "manual shot spec missing/mismatched for wide-daytime-v9: shot=null",
-     "at": "2026-12-29T21:20:52.025Z"
-    }
-   },
-   {
-    "id": 25,
-    "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
-    "takenAt": "2026-12-29T21:00:33.928Z",
-    "clock": "2026-12-29 16:00",
-    "location": "library",
-    "activity": "photographing the library Christmas tree",
-    "file": null,
-    "diaryId": "photo-25",
-    "quality": {
-     "mean": 0.001,
-     "white": 0,
-     "detail": 0.0018,
-     "pass": false,
-     "daylight": false,
-     "dark": 1,
-     "width": 1920,
-     "height": 1080,
-     "bytes": 65620
-    },
-    "failed": true,
-    "tries": 2,
-    "failure": {
-     "stage": "shot",
-     "message": "manual shot spec missing/mismatched for library-tree-v5: shot=null",
-     "at": "2026-12-29T21:20:52.025Z"
+     "message": "page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+     "at": "2026-12-29T21:55:33.516Z"
     }
    }
   ],
-  "nextId": 26,
+  "nextId": 28,
   "lastDay": null,
   "todayCount": 0
  },
@@ -6989,12 +6628,7 @@
    "clock": "2026-12-29 16:00"
   }
  ],
- "parcel": {
-  "items": [
-   "plank"
-  ],
-  "at": "2026-12-29T21:00:33.928Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -7083,7 +6717,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-29T21:00:33.928Z"
+  "at": "2026-12-29T21:50:17.127Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7156,8 +6790,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Does this coin feel heavier than the last one?",
-  "I hope these screws don't develop an ego.",
-  "Hardware is just jewelry for people who own hammers."
+  "My fingers are longer than my appetite.",
+  "The kettle speaks fluent impatience.",
+  "Soup is just water with a noble ambition."
  ]
 }
