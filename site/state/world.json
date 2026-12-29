@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-29T07:20:33.493Z",
- "lastDecisionAt": "2026-12-29T07:20:33.493Z",
- "ticks": 613,
+ "updatedAt": "2026-12-29T08:10:38.291Z",
+ "lastDecisionAt": "2026-12-29T08:10:38.291Z",
+ "ticks": 614,
  "name": "Noodle",
- "energy": 79,
+ "energy": 88,
  "needs": {
   "hunger": 100,
-  "happiness": 70,
-  "curiosity": 15
+  "happiness": 71,
+  "curiosity": 14
  },
  "personality": {
   "traits": {
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -71.5,
+    "strength": -71.4,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.1,
+    "strength": 43,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.9,
+    "strength": 39.8,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 30.6,
+    "strength": 30.5,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 24.9,
+    "strength": 24.8,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -22.3,
+    "strength": -22.2,
     "kind": "weather"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 5,
+    "strength": 4.9,
     "kind": "thing"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.7,
+    "strength": 4.6,
     "kind": "food"
    }
   ],
@@ -80,28 +80,28 @@
  },
  "weather": {
   "temp": -6.3,
-  "feels": -10,
-  "wind": 4.9,
-  "gust": 7.9,
+  "feels": -9.9,
+  "wind": 4.7,
+  "gust": 7.6,
   "visibility": 12200,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
-  "aqi": 33,
+  "aqi": 34,
   "cloud": 100,
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -6°C (feels -10°C), wind 5 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T07:45:19.776Z",
+  "fetchedAt": "2026-12-29T08:10:39.533Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... winter is outside. I am not...",
-  "say": "zzz... tell the snow later...",
+  "thought": "zzz... the stairs go up in my sleep too...",
+  "say": "mmnh... soup first, questions after...",
   "mood": "sleepy",
   "source": "instinct"
  },
@@ -2166,14 +2166,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-16T13:35:27.863Z",
-   "clock": "2026-12-16 08:35",
-   "location": "workbench",
-   "text": "I held a tiny wooden shingle and my entire universe condensed into a state of absolute, trembling panic because the grain was tilted sideways by three microscopic nanometers!",
-   "source": "gemini",
-   "weather": "clear, -6°C (feels -10°C), wind 7 km/h"
-  },
   {
    "at": "2026-12-16T14:20:49.795Z",
    "clock": "2026-12-16 09:20",
@@ -5391,6 +5383,14 @@
    "clock": "2026-12-29 02:20",
    "location": "home",
    "text": "zzz... winter is outside. I am not...",
+   "source": "instinct",
+   "weather": "cloudy, -6°C (feels -10°C), wind 5 km/h"
+  },
+  {
+   "at": "2026-12-29T08:10:38.291Z",
+   "clock": "2026-12-29 03:10",
+   "location": "home",
+   "text": "zzz... the stairs go up in my sleep too...",
    "source": "instinct",
    "weather": "cloudy, -6°C (feels -10°C), wind 5 km/h"
   }
