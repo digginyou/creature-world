@@ -45,7 +45,7 @@ export function applyCamera({ state, decision, now = new Date(), log = () => {} 
 // scripts/photo.mjs in the runner's Chrome at a named view in daytime preview light.
 // Seeded once (idempotent by shot.key); never AI-painted, never counts against his daily photos.
 export const MANUAL_SHOTS = [
-  { key: 'wide-daytime-v5', caption: 'My home and the park, with Winterpeg behind them. Everything I know, in one look.', location: 'park', activity: 'photographing home, park and Winterpeg', shot: { key: 'wide-daytime-v5', view: 'homeParkWide', preview: 'winter', exposure: 0.42, fog: 0.35 } },
+  { key: 'wide-daytime-v6', caption: 'My home and the park, with Winterpeg behind them. Everything I know, in one look.', location: 'park', activity: 'photographing home, park and Winterpeg', shot: { key: 'wide-daytime-v6', view: 'homeParkWide', preview: 'winter', exposure: 0.42, fog: 0.35 } },
   { key: 'library-tree-v2', caption: 'The Christmas tree in the grand library. It has read more than me and it shows.', location: 'library', activity: 'photographing the library Christmas tree', shot: { key: 'library-tree-v2', view: 'libraryTree', preview: 'winter', season: 'christmas' } },
 ];
 export function seedManualPhotos(state, now = new Date()) {
@@ -54,10 +54,11 @@ export function seedManualPhotos(state, now = new Date()) {
   // User 2026-12-28: every album photo so far is unusable except the library
   // tree (barely ok). Delete all rejected wide attempts (v1-v4, ids 1,2,3,5,6),
   // keep ONLY library-tree-v2 until a v5 wide passes the quality gate + viewing.
-  const rejected = (ph) => ['wide-daytime', 'library-tree', 'wide-daytime-v2', 'wide-daytime-v3', 'wide-daytime-v4'].includes(ph.shot?.key)
+  const rejected = (ph) => ['wide-daytime', 'library-tree', 'wide-daytime-v2', 'wide-daytime-v3', 'wide-daytime-v4', 'wide-daytime-v5'].includes(ph.shot?.key)
     || ([1, 2, 3, 5, 6].includes(ph.id) && !MANUAL_SHOTS.some((m) => m.key === ph.shot?.key));
   const stale = a.photos.some(rejected);
-  if (!missing.length && !stale) return state;
+  const undiarised = a.photos.some((ph) => ph.file && !ph.diaryId); // tree 4.jpg predates diary links
+  if (!missing.length && !stale && !undiarised) return state;
   const next = structuredClone(state);
   const na = ensureAlbum(next);
   na.photos = na.photos.filter((ph) => !rejected(ph)); // rejected framing removed; photo.mjs prunes the files
@@ -65,6 +66,14 @@ export function seedManualPhotos(state, now = new Date()) {
   for (const m of missing) {
     na.photos.push({ id: na.nextId, caption: m.caption, takenAt: now.toISOString(), clock: `${t.date} ${t.clock}`, location: m.location, activity: m.activity, file: null, diaryId: `photo-${na.nextId}`, shot: { ...m.shot } });
     na.nextId += 1;
+  }
+  // backfill diary link + entry for kept photos taken before diary linking (library tree)
+  for (const ph of na.photos) {
+    if (!ph.file || ph.diaryId) continue;
+    ph.diaryId = `photo-${ph.id}`;
+    if (!(next.journal ?? []).some((j) => j.id === ph.diaryId)) {
+      next.journal = [...(next.journal ?? []), { id: ph.diaryId, photoId: ph.id, at: ph.takenAt ?? now.toISOString(), clock: ph.clock ?? t.date, location: ph.location || 'home', text: `I took a photograph. ${ph.caption}`, weather: next.weather?.summary ?? 'unknown', source: 'camera' }].slice(-400);
+    }
   }
   na.photos = na.photos.slice(-ALBUM_KEPT);
   next.album = na;

@@ -1,7 +1,7 @@
 // Him. Porcelain head, big brown eyes, stitched round ears, dark vest, very long dark hands.
-import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js?v=20261228d';
-import { expressionFor } from './expression.js?v=20261228d';
-import { workGrip, contactToHips, hipsToWorld, raiseAboveBench, workToolOrientation, TOOL_TIP_LOCAL } from './buildStages.js?v=20261228d';
+import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js?v=20261228e';
+import { expressionFor } from './expression.js?v=20261228e';
+import { workGrip, contactToHips, hipsToWorld, raiseAboveBench, workToolOrientation, TOOL_TIP_LOCAL } from './buildStages.js?v=20261228e';
 
 const porcelain = new THREE.MeshPhysicalMaterial({ color: 0xf0e9df, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.28, sheen: 0.35, sheenColor: new THREE.Color(0xe8c8b8) });
 const felt = std(0xa99c88, { map: TEX.weave, rough: 1, bump: 2.5 });

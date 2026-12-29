@@ -21,6 +21,9 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 // v4 wide shot silently fell back to Follow view (a "completely wrong" photo)
 const VIEWS = ['townWide', 'libraryTree', 'homeParkWide'];
 const qualityPass = (q) => !!q && q.white <= 0.42 && q.mean <= 0.8 && q.mean >= 0.04 && q.detail >= 0.012;
+// daytime shots (preview set) must actually look like day: 6.jpg night street
+// passed at mean 0.177. Daylight snow wide at exposure 0.42 sits ~0.3-0.6.
+const daylightPass = (q) => !!q && q.mean >= 0.28 && q.mean <= 0.72 && q.white <= 0.35 && q.dark <= 0.3 && q.detail >= 0.015;
 
 const world = JSON.parse(await readFile(stateFile, 'utf8'));
 const photos = world.album?.photos ?? [];
@@ -40,16 +43,17 @@ async function measure(page, buffer) {
     const c = document.createElement('canvas'); c.width = 160; c.height = 90;
     const g = c.getContext('2d'); g.drawImage(img, 0, 0, 160, 90);
     const d = g.getImageData(0, 0, 160, 90).data;
-    let sum = 0; let white = 0; let detail = 0; let prev = null;
+    let sum = 0; let white = 0; let dark = 0; let detail = 0; let prev = null;
     for (let i = 0; i < d.length; i += 4) {
       const lum = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
       sum += lum;
       if (d[i] > 242 && d[i + 1] > 242 && d[i + 2] > 242) white += 1;
+      if (lum < 0.08) dark += 1;
       if (prev !== null) detail += Math.abs(lum - prev);
       prev = lum;
     }
     const n = d.length / 4;
-    return { mean: +(sum / n).toFixed(3), white: +(white / n).toFixed(3), detail: +(detail / n).toFixed(4) };
+    return { mean: +(sum / n).toFixed(3), white: +(white / n).toFixed(3), dark: +(dark / n).toFixed(3), detail: +(detail / n).toFixed(4) };
   }, buffer.toString('base64'));
 }
 
@@ -78,14 +82,19 @@ try {
         if (photo.shot?.season === 'christmas') q.set('season', 'christmas');
         await page.goto(`http://localhost:8124/?${q}`, { timeout: 60000 });
         await page.waitForFunction(() => window.__photoReady === true, null, { timeout: 90000 });
+        // subject/caption gate: the page must prove it rendered the seeded
+        // view in daytime preview, not a stale Follow frame
+        const st = await page.evaluate(() => window.__photoState?.() ?? null);
+        if (photo.shot?.view && (!st || st.view !== photo.shot.view || st.mode !== 'explore')) throw new Error(`photo state mismatch: ${JSON.stringify(st)}`);
+        if (photo.shot?.preview && (!st || st.preview !== photo.shot.preview || !(st.night < 0.2))) throw new Error(`daytime preview not in effect: ${JSON.stringify(st)}`);
         const buffer = await page.screenshot({ type: 'jpeg', quality: 85, timeout: 60000 });
         const metrics = await measure(page, buffer);
         console.log(`Photo ${photo.id} exposure ${exposure.toFixed(2)}: mean ${metrics.mean} white ${metrics.white} detail ${metrics.detail}`);
         if (!best || metrics.white < best.metrics.white) best = { buffer, metrics };
-        if (qualityPass(metrics)) { best = { buffer, metrics }; break; }
+        if (photo.shot?.preview ? daylightPass(metrics) : qualityPass(metrics)) { best = { buffer, metrics }; break; }
         if (metrics.mean < 0.04) break;
       }
-      photo.quality = { ...best.metrics, pass: qualityPass(best.metrics) };
+      photo.quality = { ...best.metrics, daylight: photo.shot?.preview ? daylightPass(best.metrics) : false, pass: photo.shot?.preview ? daylightPass(best.metrics) : qualityPass(best.metrics) };
       if (!photo.quality.pass) throw new Error(`quality gate rejected (mean ${best.metrics.mean}, white ${best.metrics.white}, detail ${best.metrics.detail})`);
       await writeFile(join(albumDir, `${photo.id}.jpg`), best.buffer);
       photo.file = `${photo.id}.jpg`;

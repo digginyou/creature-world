@@ -73,6 +73,18 @@ export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now =
     ? notableEvents(state).find((e) => !s.announced.includes(e.key) && (now - Date.parse(e.at)) < 72 * 3600000 && (now - Date.parse(e.at)) >= 0 && (Math.abs([...e.key].reduce((a, c) => a + c.charCodeAt(0), 0)) % 3 !== 0)) : null;
   if (!introNeeded && !dailyDue && !event) return state;
   if (!introNeeded && dailyDue && s.posts.some((p) => p.status === 'pending')) return state;
+  // stale drafts: pending post whose image is deleted/rejected/not the verified wide is binned, never approved as-is
+  const verifiedWide = (state.album?.photos ?? []).find((x) => x.file && x.shot?.key === 'wide-daytime-v6' && x.quality?.pass === true && x.quality?.daylight === true);
+  const albumFiles = new Set((state.album?.photos ?? []).filter((x) => x.file && x.quality?.pass === true).map((x) => x.file));
+  const staleDraft = (p) => p.status === 'pending' && p.image && (p.kind === 'intro' ? p.image !== verifiedWide?.file : !albumFiles.has(p.image));
+  if (s.posts.some(staleDraft)) {
+    const cleaned = structuredClone(state); const cs = ensureSocial(cleaned);
+    for (const q of cs.posts) if (staleDraft(q)) q.status = 'binned';
+    cleaned.social = cs;
+    if (introNeeded && !verifiedWide) return cleaned; // intro waits for verified wide, no substitute
+    return draftPost(cleaned, { key, fetchImpl, env, now, dir, log });
+  }
+  if (introNeeded && !verifiedWide) return state;
   if (introNeeded && s.posts.some((p) => p.kind === 'intro' && p.status === 'pending')) return state;
   let reply;
   const openLoop = s.loop && s.loop.dueDay <= day(now) ? s.loop : null;
@@ -84,13 +96,13 @@ export async function draftPost(state, { key, fetchImpl = fetch, env = {}, now =
   const id = s.nextId;
   // pictures are only ever real screenshots from his camera (never AI-painted): today's newest unused photo, else text only
   const real = introNeeded
-    ? (state.album?.photos ?? []).filter((x) => x.file && x.shot?.key === 'wide-daytime-v5' && x.quality?.pass === true).at(-1) ?? null // intro waits for the real wide shot, never a substitute
+    ? (state.album?.photos ?? []).filter((x) => x.file && x.shot?.key === 'wide-daytime-v6' && x.quality?.pass === true && x.quality?.daylight === true).at(-1) ?? null // intro waits for the real wide shot, never a substitute
     : (state.album?.photos ?? []).filter((x) => x.file && x.quality?.pass === true && x.takenAt && day(new Date(x.takenAt)) === day(now) && !s.posts.some((q) => q.image === x.file && q.imageDir === 'album')).at(-1);
   const imageFile = real ? real.file : null;
   const next = structuredClone(state);
   const n = ensureSocial(next);
   if (introNeeded) for (const q of n.posts) if (q.status === 'pending' && q.kind !== 'intro') q.status = 'binned';
-  n.posts.push({ id, kind: introNeeded ? 'intro' : event ? 'event' : 'daily', ...(event ? { eventKey: event.key } : {}), text: post.text, alt: post.alt, image: imageFile, imageDir: real ? 'album' : null, issue: null, status: 'pending', createdAt: now.toISOString() });
+  n.posts.push({ id, kind: introNeeded ? 'intro' : event ? 'event' : 'daily', ...(event ? { eventKey: event.key } : {}), text: post.text, alt: real ? scrub(real.caption, 200) : post.alt, image: imageFile, imageDir: real ? 'album' : null, issue: null, status: 'pending', createdAt: now.toISOString() });
   n.nextId += 1; if (event) { n.lastEventDay = day(now); n.announced = [...n.announced, event.key].slice(-60); } else n.lastDay = day(now);
   if (event) { /* event posts never open/close the curiosity loop */ }
   else if (openLoop) {
@@ -110,12 +122,17 @@ const headers = (token) => ({ 'Content-Type': 'application/json', Accept: 'appli
 // each wake: file pending drafts for approval (or auto-approve once trusted), then publish what is approved
 export async function syncSocial(state, { fetchImpl = fetch, env = {}, now = new Date(), dir, log = () => {} } = {}) {
   const s0 = ensureSocial(state);
-  if (env.SOCIAL_PAUSED === '1' || !s0.posts.some((p) => p.status === 'pending' || p.status === 'approved')) return { state };
+  if (env.SOCIAL_PAUSED === '1' || !s0.posts.some((p) => p.status === 'pending' || p.status === 'approved' || (p.status === 'binned' && p.issue && !p.issueClosed))) return { state };
   const next = structuredClone(state);
   const s = ensureSocial(next);
   const token = env.GITHUB_TOKEN;
   for (const p of s.posts) {
     try {
+      if (p.status === 'binned' && p.issue && !p.issueClosed && token) {
+        await fetchImpl(`${API}/issues/${p.issue}`, { method: 'PATCH', headers: headers(token), body: JSON.stringify({ state: 'closed', state_reason: 'not_planned' }), signal: AbortSignal.timeout(15000) });
+        p.issueClosed = true; log(`Stale draft issue #${p.issue} closed.`);
+        continue;
+      }
       if (p.status === 'pending' && s.approved >= APPROVED_FIRST) { p.status = 'approved'; p.auto = true; log(`Post ${p.id} goes out on its own.`); }
       else if (p.status === 'pending' && token) {
         if (!p.issue) {

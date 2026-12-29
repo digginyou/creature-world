@@ -15,7 +15,7 @@ async function dirs() {
   await writeFile(join(base, 'album', '1.jpg'), 'jpegbytes');
   return join(base, 'social');
 }
-const withPhoto = (w) => { w.album = { photos: [{ id: 1, caption: 'Winterpeg wide', file: '1.jpg', takenAt: noon.toISOString(), shot: { key: 'wide-daytime-v5', view: 'homeParkWide' }, quality: { mean: 0.4, white: 0.1, detail: 0.03, pass: true } }], nextId: 2, lastDay: null, todayCount: 1 }; return w; };
+const withPhoto = (w) => { w.album = { photos: [{ id: 1, caption: 'Winterpeg wide', file: '1.jpg', takenAt: noon.toISOString(), shot: { key: 'wide-daytime-v6', view: 'homeParkWide' }, quality: { mean: 0.4, white: 0.1, detail: 0.03, pass: true, daylight: true } }], nextId: 2, lastDay: null, todayCount: 1 }; return w; };
 
 function gemini(textReply) {
   const calls = [];
@@ -155,4 +155,17 @@ test('daily slot is random evening Winnipeg; event posts deduped/capped', async 
   const w3 = structuredClone(s2); w3.social.posts.at(-1).status='posted'; w3.social.lastEventDay=null;
   const s3 = await draftPost(w3, { key: KEY, fetchImpl: gemini(good), now: new Date(evening.getTime()+3600000), dir });
   assert.equal(ensureSocial(s3).posts.length, ensureSocial(s2).posts.length, 'announced event never repeats');
+});
+
+test('stale intro draft with deleted image is binned; intro waits for verified wide', async () => {
+  const dir = await dirs();
+  const w = newWorld(noon);
+  w.album = { photos: [{ id: 4, caption: 'tree', file: '4.jpg', shot: { key: 'library-tree-v2' }, quality: { pass: true } }], nextId: 7, lastDay: null, todayCount: 0 };
+  w.social = { posts: [
+    { id: 1, text: 'old chiseling draft text here ok', alt: 'x', image: null, status: 'binned', issue: 23, createdAt: noon.toISOString() },
+    { id: 2, text: 'intro with deleted wide image ok', alt: 'candle holder', image: '3.jpg', imageDir: 'album', status: 'pending', kind: 'intro', issue: 24, createdAt: noon.toISOString() },
+  ], nextId: 3, lastDay: '2026-12-28', approved: 0, loop: null, announced: [], lastEventDay: null };
+  const s = await draftPost(w, { key: KEY, fetchImpl: gemini(good), now: noon, dir });
+  assert.equal(ensureSocial(s).posts.find((p) => p.id === 2).status, 'binned');
+  assert.equal(ensureSocial(s).posts.length, 2, 'no new intro until verified wide exists');
 });

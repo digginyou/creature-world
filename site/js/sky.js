@@ -1,7 +1,7 @@
 // Winnipeg's sky: sun position by clock, clouds, snow, rain, lightning, smoke and snow cover.
-import { THREE, glow, between } from './kit.js?v=20261228d';
-import { seasonOf } from './season.js?v=20261228d';
-import { snowCover, capsVisible } from './snowCover.js?v=20261228d';
+import { THREE, glow, between } from './kit.js?v=20261228e';
+import { seasonOf } from './season.js?v=20261228e';
+import { snowCover, capsVisible } from './snowCover.js?v=20261228e';
 
 const C = (hex) => new THREE.Color(hex);
 const mix = (a, b, t) => C(a).lerp(C(b), t);
@@ -176,7 +176,7 @@ export function makeSky(scene, renderer, snowables, quality) {
 
     const fogColor = bottom.clone();
     scene.fog.color.copy(fogColor);
-    scene.fog.userData.base = scene.fog.density = w.sky === 'blizzard' ? 0.021 : w.sky === 'fog' ? 0.04 : smoke ? 0.028 : w.sky === 'snow' ? 0.016 : w.sky === 'rain' || w.sky === 'storm' ? 0.014 : 0.0065;
+    scene.userData.fogBase = scene.fog.density // FogExp2 has no userData: assigning it threw, breaking harness + refresh = w.sky === 'blizzard' ? 0.021 : w.sky === 'fog' ? 0.04 : smoke ? 0.028 : w.sky === 'snow' ? 0.016 : w.sky === 'rain' || w.sky === 'storm' ? 0.014 : 0.0065;
 
     snow.visible = w.sky === 'snow' || w.sky === 'blizzard';
     snow.geometry.setDrawRange(0, w.sky === 'blizzard' ? Infinity : snow.geometry.attributes.position.count * 0.35);
