@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-29T16:05:40.154Z",
- "lastDecisionAt": "2026-12-29T16:05:40.154Z",
- "ticks": 624,
+ "updatedAt": "2026-12-29T16:55:46.374Z",
+ "lastDecisionAt": "2026-12-29T16:55:46.374Z",
+ "ticks": 625,
  "name": "Noodle",
- "energy": 79,
+ "energy": 76,
  "needs": {
-  "hunger": 64,
-  "happiness": 72,
-  "curiosity": 25
+  "hunger": 70,
+  "happiness": 70,
+  "curiosity": 21
  },
  "personality": {
   "traits": {
    "bravery": 39.99,
-   "tidiness": 71.28,
-   "pride": 65.62,
+   "tidiness": 71.34,
+   "pride": 65.71,
    "sentimentality": 74.64,
    "mischief": 46,
    "sociability": 62.58
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -72.8,
+    "strength": -73.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44.3,
+    "strength": 44.2,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.8,
+    "strength": 38.7,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 30.5,
+    "strength": 30.4,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.1,
+    "strength": 26,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -21.2,
+    "strength": -21.1,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 9.3,
+    "strength": 9.2,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 3.9,
+    "strength": 3.8,
     "kind": "thing"
    }
   ],
@@ -94,26 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -5°C (feels -9°C), wind 6 km/h",
   "seedSnowpack": 0.0039,
-  "fetchedAt": "2026-12-29T16:45:42.214Z",
+  "fetchedAt": "2026-12-29T16:55:47.399Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying building supplies",
-  "thought": "Walter at Timber & Tack greeted me with a nod that suggested the lumber prices had personally insulted his ancestors. I bought planks, screws, and sandpaper, counting every coin twice.",
-  "say": "Good morning, Walter. I trust the sandpaper is still intellectually stimulating.",
-  "mood": "determined",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  },
-  "keeper": {
-   "id": "walter",
-   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
-  }
+  "location": "workbench",
+  "activity": "building a bookend",
+  "thought": "I have decided that a bookend is not just a support, but a personal bouncer for my novels. If I build it with enough 'judgmental' rocks, surely the books will feel too intimidated to fall over. Physics can wait; gravity needs a stern lecture.",
+  "say": "Stay put, page-turners, the bouncer has arrived.",
+  "mood": "content",
+  "source": "gemini"
  },
- "nextCuriosity": "whether brass screws dream of electric screwdrivers",
+ "nextCuriosity": "Why some rocks look more suspicious than others",
  "books": [
   {
    "id": "book-2",
@@ -1671,6 +1663,68 @@
    "got": {
     "fabric": 1
    }
+  },
+  {
+   "id": "invention-626",
+   "at": "2026-12-29T16:55:46.374Z",
+   "progress": 25,
+   "parts": [
+    {
+     "shape": "box",
+     "size": [
+      0.3,
+      0.05,
+      0.3
+     ],
+     "pos": [
+      0,
+      0.02,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#8b4513",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.05,
+      0.3,
+      0.3
+     ],
+     "pos": [
+      0.12,
+      0.2,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#8b4513",
+     "spin": false,
+     "glow": false
+    }
+   ],
+   "kind": "bookend",
+   "name": "A pair of stone-backed bookends",
+   "description": "Two L-shaped wooden bases anchored by a suspicious, judgmental pebble and a crystalline shard.",
+   "inspiredBy": [
+    "a pebble with a very suspicious attitude",
+    "a crystalline pebble",
+    "a pebble with a very suspicious attitude"
+   ],
+   "zone": "workshop",
+   "needs": {},
+   "got": {}
   }
  ],
  "finds": [
@@ -1973,7 +2027,8 @@
    "name": "a pebble with a very suspicious attitude",
    "kind": "stone",
    "color": "#696969",
-   "note": "It clearly judged my lack of progress on the lamp."
+   "note": "It clearly judged my lack of progress on the lamp.",
+   "used": true
   },
   {
    "id": "find-265",
@@ -2030,7 +2085,8 @@
    "name": "a crystalline pebble",
    "kind": "stone",
    "color": "#cceeff",
-   "note": "A pebble carrying absolute proof that the ground is slightly too cold."
+   "note": "A pebble carrying absolute proof that the ground is slightly too cold.",
+   "used": true
   },
   {
    "id": "find-319",
@@ -2054,7 +2110,8 @@
    "name": "a pebble with a very suspicious attitude",
    "kind": "stone",
    "color": "#808080",
-   "note": "It is resting at a jaunty, defiant angle near the trail marker."
+   "note": "It is resting at a jaunty, defiant angle near the trail marker.",
+   "used": true
   },
   {
    "id": "find-353",
@@ -2182,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-16T22:15:15.623Z",
-   "clock": "2026-12-16 17:15",
-   "location": "library",
-   "text": "I am reading about prizes for making people laugh and think. Why does my reflection in the window look like a boiled egg taking itself far too seriously?",
-   "source": "gemini",
-   "weather": "cloudy, 0°C (feels -5°C), wind 17 km/h"
-  },
   {
    "at": "2026-12-16T23:00:15.771Z",
    "clock": "2026-12-16 18:00",
@@ -5409,6 +5458,14 @@
    "text": "Walter at Timber & Tack greeted me with a nod that suggested the lumber prices had personally insulted his ancestors. I bought planks, screws, and sandpaper, counting every coin twice.",
    "source": "gemini",
    "weather": "cloudy, -6°C (feels -10°C), wind 5 km/h"
+  },
+  {
+   "at": "2026-12-29T16:55:46.374Z",
+   "clock": "2026-12-29 11:55",
+   "location": "workbench",
+   "text": "I have decided that a bookend is not just a support, but a personal bouncer for my novels. If I build it with enough 'judgmental' rocks, surely the books will feel too intimidated to fall over. Physics can wait; gravity needs a stern lecture.",
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -9°C), wind 6 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -5416,12 +5473,12 @@
  "reflectedAt": "2026-12-29T04:00:14.862Z",
  "reno": {
   "stage": 4,
-  "progress": 50,
+  "progress": 53,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Applying a final, very precise coat of paint to the last section of the porch boards."
+  "note": "Sandpapering the interior frame of the extension to match the smoothness of a polished thought."
  },
- "wood": 4.5,
+ "wood": 3,
  "forest": {
   "slots": {
    "0": {
@@ -5575,14 +5632,17 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 0,
+   "progress": 2,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
     "screws": 1,
     "sandpaper": 1
    },
-   "got": {}
+   "got": {
+    "plank": 1
+   },
+   "note": "Drafting the support frame for the shelf units."
   }
  ],
  "structures": [
@@ -5846,9 +5906,29 @@
      "message": "page.screenshot: Timeout 60000ms exceeded. Call log: - taking page screenshot - waiting for fonts to load... - fonts loaded",
      "at": "2026-12-29T16:31:33.928Z"
     }
+   },
+   {
+    "id": 14,
+    "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
+    "takenAt": "2026-12-29T16:55:46.374Z",
+    "clock": "2026-12-29 11:55",
+    "location": "park",
+    "activity": "photographing home, park and Winterpeg",
+    "file": null,
+    "diaryId": "photo-14"
+   },
+   {
+    "id": 15,
+    "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
+    "takenAt": "2026-12-29T16:55:46.374Z",
+    "clock": "2026-12-29 11:55",
+    "location": "library",
+    "activity": "photographing the library Christmas tree",
+    "file": null,
+    "diaryId": "photo-15"
    }
   ],
-  "nextId": 14,
+  "nextId": 16,
   "lastDay": null,
   "todayCount": 0
  },
@@ -6621,12 +6701,7 @@
    "clock": "2026-12-29 11:05"
   }
  ],
- "parcel": {
-  "items": [
-   "plank"
-  ],
-  "at": "2026-12-29T16:05:40.154Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6715,7 +6790,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-29T16:05:40.154Z"
+  "at": "2026-12-29T16:55:46.374Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6788,9 +6863,6 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Did you just lean on the wood? My brush has a long memory.",
-  "I'm currently busy being the world's most deliberate carpenter.",
-  "I am not a tree, stop looking at me like I need water.",
   "My fingers are not paintbrushes, though they are currently dressed like ones.",
   "If you poke me, you might get a bit of 'Eggshell' on your jacket.",
   "Did you need that board, or was I just painting air?",
@@ -6801,6 +6873,9 @@
   "Food is just fuel with better public relations.",
   "My coins are judging my math.",
   "Sawdust is just tree confetti.",
-  "Hardware stores smell like ambition."
+  "Hardware stores smell like ambition.",
+  "I'm busy balancing the structural integrity of literature.",
+  "The rocks have agreed to hold the books, for a fee.",
+  "Do you mind? The glue is having a private moment."
  ]
 }
