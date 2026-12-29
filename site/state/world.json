@@ -5901,12 +5901,13 @@
     "activity": "photographing the library Christmas tree",
     "file": null,
     "diaryId": "photo-13",
-    "tries": 2,
+    "tries": 3,
     "failure": {
-     "stage": "ready",
-     "message": "page.waitForFunction: Timeout 90000ms exceeded.",
-     "at": "2026-12-29T17:08:51.838Z"
-    }
+     "stage": "screenshot",
+     "message": "page.screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+     "at": "2026-12-29T17:13:16.570Z"
+    },
+    "failed": true
    },
    {
     "id": 14,
@@ -5916,7 +5917,13 @@
     "location": "park",
     "activity": "photographing home, park and Winterpeg",
     "file": null,
-    "diaryId": "photo-14"
+    "diaryId": "photo-14",
+    "tries": 1,
+    "failure": {
+     "stage": "ready",
+     "message": "page.waitForFunction: Timeout 90000ms exceeded.",
+     "at": "2026-12-29T17:15:01.938Z"
+    }
    },
    {
     "id": 15,
