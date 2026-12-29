@@ -944,8 +944,13 @@ export function cleanState(raw, now = new Date()) {
       file: fileOr(ph.file),
       ...(typeof ph.diaryId === 'string' && /^photo-\d+$/.test(ph.diaryId) ? { diaryId: ph.diaryId } : {}),
       ...(isObj(ph.quality) ? { quality: { mean: clampNum(ph.quality.mean, 0, 1, 0), white: clampNum(ph.quality.white, 0, 1, 0), detail: clampNum(ph.quality.detail, 0, 1, 0), pass: ph.quality.pass === true, daylight: ph.quality.daylight === true, dark: clampNum(ph.quality.dark, 0, 1, 0), ...(Number.isInteger(ph.quality.width) ? { width: intOr(ph.quality.width, 1, 10000, 0), height: intOr(ph.quality.height, 1, 10000, 0), bytes: intOr(ph.quality.bytes, 0, 5000000, 0) } : {}) } } : {}),
-      ...(isObj(ph.shot) && oneOf(ph.shot.key, ['wide-daytime-v6', 'wide-daytime-v7', 'library-tree-v2', 'library-tree-v3', 'post-work'], null) ? { shot: { key: ph.shot.key, view: oneOf(ph.shot.view, ['homeParkWide', 'townWide', 'libraryTree', 'followWork'], 'townWide'), ...(typeof ph.shot.exposure === 'number' ? { exposure: ph.shot.exposure } : {}), ...(typeof ph.shot.fog === 'number' ? { fog: ph.shot.fog } : {}), ...(oneOf(ph.shot.preview, ['winter', 'summer', 'spring', 'autumn'], null) ? { preview: ph.shot.preview } : {}), ...(ph.shot.season === 'christmas' ? { season: 'christmas' } : {}) } } : {}),
+      ...(isObj(ph.shot) && oneOf(ph.shot.key, ['wide-daytime-v6', 'wide-daytime-v7', 'wide-daytime-v8', 'library-tree-v2', 'library-tree-v3', 'library-tree-v4', 'post-work'], null) ? { shot: { key: ph.shot.key, view: oneOf(ph.shot.view, ['homeParkWide', 'townWide', 'libraryTree', 'followWork'], 'townWide'), ...(typeof ph.shot.exposure === 'number' ? { exposure: ph.shot.exposure } : {}), ...(typeof ph.shot.fog === 'number' ? { fog: ph.shot.fog } : {}), ...(oneOf(ph.shot.preview, ['winter', 'summer', 'spring', 'autumn'], null) ? { preview: ph.shot.preview } : {}), ...(ph.shot.season === 'christmas' ? { season: 'christmas' } : {}) } } : {}),
       ...(ph.failed === true ? { failed: true } : {}),
+      // camera retry bookkeeping must survive the cleaner or tries reset
+      // every wake and a failure reason is silently erased (2026-12-29:
+      // ids 8/9 failed with no recorded reason anywhere in the repo)
+      ...(Number.isInteger(ph.tries) && ph.tries > 0 ? { tries: intOr(ph.tries, 0, 9, 0) } : {}),
+      ...(isObj(ph.failure) && typeof ph.failure.stage === 'string' ? { failure: { stage: text(ph.failure.stage, 24), message: text(ph.failure.message, 200), at: stampOr(ph.failure.at) } } : {}),
     })),
     nextId: intOr(src.album.nextId, 1, 100000, 1),
     lastDay: dayOr(src.album.lastDay),

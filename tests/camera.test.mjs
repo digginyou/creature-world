@@ -39,12 +39,12 @@ import { cleanState } from '../brain/state.mjs';
 test('manual album shots seed once with view specs and survive cleanState', () => {
   let w = seedManualPhotos(awake(), now);
   assert.equal(ensureAlbum(w).photos.length, 2);
-  assert.deepEqual(ensureAlbum(w).photos.map((p) => p.shot.key), ['wide-daytime-v7', 'library-tree-v3']);
+  assert.deepEqual(ensureAlbum(w).photos.map((p) => p.shot.key), ['wide-daytime-v8', 'library-tree-v4']);
   assert.equal(ensureAlbum(w).photos[1].shot.view, 'libraryTree');
   w = seedManualPhotos(w, now);
   assert.equal(ensureAlbum(w).photos.length, 2, 'idempotent');
   const c = cleanState(w, now);
-  assert.deepEqual(c.album.photos.map((p) => p.shot?.key), ['wide-daytime-v7', 'library-tree-v3'], 'cleaner keeps shot');
+  assert.deepEqual(c.album.photos.map((p) => p.shot?.key), ['wide-daytime-v8', 'library-tree-v4'], 'cleaner keeps shot');
   assert.equal(MANUAL_SHOTS[0].shot.preview, 'winter', 'daytime preview');
 });
 
@@ -59,26 +59,26 @@ test('v5 wide reshoot removes every rejected photo, keeps only library tree', ()
     { id: 4, caption: 'tree v2', file: '4.jpg', shot: { key: 'library-tree-v2', view: 'libraryTree' } },
   ] };
   const s = seedManualPhotos(w, now);
-  assert.deepEqual(ensureAlbum(s).photos.map((p) => p.id), [4, 7, 8], 'tree v2 kept until hi-res v3 filed, v7+v3 seeded');
+  assert.deepEqual(ensureAlbum(s).photos.map((p) => p.id), [4, 7, 8], 'tree v2 kept until hi-res v4 filed, v8+v4 seeded');
   assert.equal(ensureAlbum(s).photos[0].file, '4.jpg', 'tree kept');
   assert.equal(ensureAlbum(s).photos[0].diaryId, 'photo-4', 'tree diary backfilled');
   assert.ok(s.journal.some((j) => j.id === 'photo-4' && j.photoId === 4), 'tree diary entry');
-  assert.equal(ensureAlbum(s).photos[1].shot.key, 'wide-daytime-v7');
+  assert.equal(ensureAlbum(s).photos[1].shot.key, 'wide-daytime-v8');
   assert.equal(ensureAlbum(s).photos[1].file, null, 'reshoot pending wake');
   assert.equal(seedManualPhotos(s, now), s, 'idempotent after cleanup');
   const c = cleanState(s, now);
-  assert.deepEqual(c.album.photos.map((p) => p.shot?.key), ['library-tree-v2', 'wide-daytime-v7', 'library-tree-v3']);
+  assert.deepEqual(c.album.photos.map((p) => p.shot?.key), ['library-tree-v2', 'wide-daytime-v8', 'library-tree-v4']);
 });
 
 test('photos carry a diary link and quality metrics through cleanState', () => {
   const w = seedManualPhotos(awake(), now);
-  const wide = ensureAlbum(w).photos.find((p) => p.shot.key === 'wide-daytime-v7');
+  const wide = ensureAlbum(w).photos.find((p) => p.shot.key === 'wide-daytime-v8');
   assert.equal(wide.diaryId, `photo-${wide.id}`);
   wide.file = `${wide.id}.jpg`;
   wide.quality = { mean: 0.42, white: 0.1, detail: 0.03, pass: true };
   w.journal = [{ id: wide.diaryId, photoId: wide.id, at: now.toISOString(), clock: '2026-12-28', location: 'park', text: 'I took a photograph.', weather: 'clear', source: 'camera' }];
   const c = cleanState(w, now);
-  const kept = c.album.photos.find((p) => p.shot?.key === 'wide-daytime-v7');
+  const kept = c.album.photos.find((p) => p.shot?.key === 'wide-daytime-v8');
   assert.equal(kept.diaryId, wide.diaryId);
   assert.equal(kept.quality.pass, true);
   assert.equal(c.journal[0].id, wide.diaryId);
@@ -87,11 +87,13 @@ test('photos carry a diary link and quality metrics through cleanState', () => {
 
 import { seedPostPhoto, PHOTO_HIRES } from '../brain/camera.mjs';
 test('hi-res spec is social-grade and fits the Bluesky cap', () => {
-  assert.equal(PHOTO_HIRES.viewportWidth * PHOTO_HIRES.deviceScaleFactor, 2880);
-  assert.equal(PHOTO_HIRES.viewportHeight * PHOTO_HIRES.deviceScaleFactor, 1620);
+  // 1920x1080: defined for social, and a size SwiftShader can actually
+  // render headless (2880x1620 + MSAA4 failed both seeded shots)
+  assert.equal(PHOTO_HIRES.viewportWidth * PHOTO_HIRES.deviceScaleFactor, 1920);
+  assert.equal(PHOTO_HIRES.viewportHeight * PHOTO_HIRES.deviceScaleFactor, 1080);
   assert.ok(PHOTO_HIRES.jpegQuality >= 90);
   assert.equal(PHOTO_HIRES.maxBytes, 950000);
-  assert.ok(PHOTO_HIRES.minWidth >= 1920);
+  assert.ok(PHOTO_HIRES.minWidth >= 1600);
 });
 test('post photo seeds a followWork shot with diary link, exempt from daily cap, survives cleanState', () => {
   const w = awake(); w.album = { photos: [], nextId: 9, lastDay: '2026-12-27', todayCount: 3 };
@@ -104,16 +106,37 @@ test('post photo seeds a followWork shot with diary link, exempt from daily cap,
 });
 test('superseded v6/v2 retire only after hi-res replacement is gate-passed', () => {
   const w = awake();
-  w.album = { nextId: 10, lastDay: null, todayCount: 0, photos: [
+  w.album = { nextId: 12, lastDay: null, todayCount: 0, photos: [
     { id: 7, caption: 'wide v6', file: '7.jpg', diaryId: 'photo-7', shot: { key: 'wide-daytime-v6', view: 'homeParkWide' }, quality: { pass: true, daylight: true } },
-    { id: 8, caption: 'wide v7', file: '8.jpg', diaryId: 'photo-8', shot: { key: 'wide-daytime-v7', view: 'homeParkWide' }, quality: { pass: true, daylight: true, width: 2880, height: 1620, bytes: 700000 } },
+    { id: 10, caption: 'wide v8', file: '10.jpg', diaryId: 'photo-10', shot: { key: 'wide-daytime-v8', view: 'homeParkWide' }, quality: { pass: true, daylight: true, width: 1920, height: 1080, bytes: 700000 } },
     { id: 4, caption: 'tree v2', file: '4.jpg', diaryId: 'photo-4', shot: { key: 'library-tree-v2', view: 'libraryTree' } },
   ] };
   const s = seedManualPhotos(w, now);
   const keys = ensureAlbum(s).photos.map((p) => p.shot.key);
-  assert.ok(!keys.includes('wide-daytime-v6'), 'v6 retired after v7 passed');
-  assert.ok(keys.includes('library-tree-v2'), 'tree v2 kept until v3 filed');
-  assert.ok(keys.includes('library-tree-v3'), 'tree v3 seeded');
+  assert.ok(!keys.includes('wide-daytime-v6'), 'v6 retired after v8 passed');
+  assert.ok(keys.includes('library-tree-v2'), 'tree v2 kept until v4 filed');
+  assert.ok(keys.includes('library-tree-v4'), 'tree v4 seeded');
   const c = cleanState(s, now);
-  assert.equal(c.album.photos.find((p) => p.shot.key === 'wide-daytime-v7').quality.width, 2880);
+  assert.equal(c.album.photos.find((p) => p.shot.key === 'wide-daytime-v8').quality.width, 1920);
+});
+test('failed 2880px v7/tree-v3 are replaced by v8/tree-v4, v6/v2 kept, failure bookkeeping survives cleanState', () => {
+  const w = awake();
+  w.album = { nextId: 10, lastDay: null, todayCount: 0, photos: [
+    { id: 4, caption: 'tree v2', file: '4.jpg', diaryId: 'photo-4', shot: { key: 'library-tree-v2', view: 'libraryTree' } },
+    { id: 7, caption: 'wide v6', file: '7.jpg', diaryId: 'photo-7', shot: { key: 'wide-daytime-v6', view: 'homeParkWide' }, quality: { pass: true, daylight: true } },
+    { id: 8, caption: 'wide v7', file: null, diaryId: 'photo-8', failed: true, shot: { key: 'wide-daytime-v7', view: 'homeParkWide' } },
+    { id: 9, caption: 'tree v3', file: null, diaryId: 'photo-9', failed: true, shot: { key: 'library-tree-v3', view: 'libraryTree' } },
+  ] };
+  const s = seedManualPhotos(w, now);
+  assert.deepEqual(ensureAlbum(s).photos.map((p) => p.shot.key), ['library-tree-v2', 'wide-daytime-v6', 'wide-daytime-v8', 'library-tree-v4']);
+  assert.deepEqual(ensureAlbum(s).photos.slice(2).map((p) => p.id), [10, 11], 'fresh ids, failed entries gone');
+  assert.equal(seedManualPhotos(s, now), s, 'idempotent');
+  const retrying = ensureAlbum(s).photos[2];
+  retrying.tries = 2;
+  retrying.failure = { stage: 'ready', message: 'page.waitForFunction: Timeout 90000ms exceeded', at: now.toISOString() };
+  const c = cleanState(s, now);
+  const kept = c.album.photos.find((p) => p.shot.key === 'wide-daytime-v8');
+  assert.equal(kept.tries, 2, 'tries survive cleaner');
+  assert.equal(kept.failure.stage, 'ready', 'failure stage survives cleaner');
+  assert.match(kept.failure.message, /Timeout/);
 });

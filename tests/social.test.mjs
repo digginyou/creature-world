@@ -15,7 +15,7 @@ async function dirs() {
   await writeFile(join(base, 'album', '1.jpg'), 'jpegbytes');
   return join(base, 'social');
 }
-const withPhoto = (w) => { w.album = { photos: [{ id: 1, caption: 'Winterpeg wide', file: '1.jpg', takenAt: noon.toISOString(), shot: { key: 'wide-daytime-v7', view: 'homeParkWide' }, quality: { mean: 0.4, white: 0.1, detail: 0.03, pass: true, daylight: true } }], nextId: 2, lastDay: null, todayCount: 1 }; return w; };
+const withPhoto = (w) => { w.album = { photos: [{ id: 1, caption: 'Winterpeg wide', file: '1.jpg', takenAt: noon.toISOString(), shot: { key: 'wide-daytime-v8', view: 'homeParkWide' }, quality: { mean: 0.4, white: 0.1, detail: 0.03, pass: true, daylight: true } }], nextId: 2, lastDay: null, todayCount: 1 }; return w; };
 
 function gemini(textReply) {
   const calls = [];
@@ -133,7 +133,7 @@ test('intro waits for verified wide; daily seeds work photo and holds until it a
   assert.equal(issuePosts, 0, 'no approval issue until work photo attaches');
   assert.equal(ensureSocial(held).posts.at(-1).status, 'pending');
   // camera files it gate-passed: attaches, issue filed with the picture
-  photo.file = '1.jpg'; photo.quality = { pass: true, width: 2880, height: 1620, bytes: 700000 };
+  photo.file = '1.jpg'; photo.quality = { pass: true, width: 1920, height: 1080, bytes: 700000 };
   const out = (await syncSocial(s1, { fetchImpl: gh, env: { GITHUB_TOKEN: 't' }, now: evening, dir })).state;
   assert.equal(ensureSocial(out).posts.at(-1).image, '1.jpg');
   assert.equal(issuePosts, 1);

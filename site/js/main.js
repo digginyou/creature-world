@@ -198,7 +198,7 @@ let bloom = null;
 let plainRender = !useComposer(tier);
 try {
   if (!plainRender) {
-    composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * pixelRatio, innerHeight * pixelRatio, { type: THREE.HalfFloatType, samples: params.has('photo') ? 4 : 0 })); // photo captures get MSAA on top of supersampling
+    composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * pixelRatio, innerHeight * pixelRatio, { type: THREE.HalfFloatType, samples: 0 })); // no MSAA: MSAA4 at photo size in SwiftShader helped sink the 2880px shots (2026-12-29)
     composer.setPixelRatio(pixelRatio);
     composer.addPass(new RenderPass(scene, camera));
     bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 0.95);
@@ -876,17 +876,15 @@ if (params.has('photo')) {
   const pe = Number(params.get('exposure')); if (pe > 0.25 && pe < 1.2) window.__photoExposure = pe;
   const pf = Number(params.get('fog')); if (pf > 0.1 && pf < 1) window.__photoFog = pf;
   document.body.classList.add('photo');
-  // hi-res definition (2026-12-28): full texture anisotropy so ground/
-  // roofs/signs stay sharp at grazing angles, doubled shadow maps.
-  // Photo mode only; visitor rendering untouched.
-  const maxAniso = Math.min(16, renderer.capabilities.getMaxAnisotropy());
+  // hi-res definition (2026-12-28, trimmed 2026-12-29): texture
+  // anisotropy capped at 8 so ground/roofs/signs stay sharp at grazing
+  // angles; shadow maps stay at their normal size (doubling to 4096
+  // in software rendering helped sink the 2880px shots). Photo mode
+  // only; visitor rendering untouched.
+  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   scene.traverse((o) => {
     for (const m of (Array.isArray(o.material) ? o.material : o.material ? [o.material] : [])) {
       for (const v of Object.values(m)) if (v?.isTexture && v.anisotropy < maxAniso) { v.anisotropy = maxAniso; v.needsUpdate = true; }
-    }
-    if (o.isLight && o.shadow?.mapSize) {
-      o.shadow.mapSize.set(Math.min(4096, o.shadow.mapSize.x * 2), Math.min(4096, o.shadow.mapSize.y * 2));
-      if (o.shadow.map) { o.shadow.map.dispose(); o.shadow.map = null; }
     }
   });
   renderer.shadowMap.needsUpdate = true;
@@ -896,7 +894,7 @@ if (params.has('photo')) {
     return { view: params.get('view'), preview, mode, night: sky_state.night, x: visitor.x, z: visitor.z, camY: camera.position.y, frame: frameNo, activity: world?.now?.activity ?? null, location: world?.now?.location ?? null, spot: walker.target ?? null, pose: currentPose, headX: +ndc.x.toFixed(3), headY: +ndc.y.toFixed(3), buffer: [renderer.domElement.width, renderer.domElement.height] };
   };
   const startFrame = frameNo;
-  const settle = () => { if (frameNo > startFrame + 30) window.__photoReady = true; else setTimeout(settle, 250); };
+  const settle = () => { if (frameNo > startFrame + 20) window.__photoReady = true; else setTimeout(settle, 250); }; // 20 frames: at SwiftShader frame rates 30 could eat the whole 90s wait
   setTimeout(settle, 3000);
 }
 setInterval(() => { if (!document.hidden) load(); }, 20_000); // M11: no 200KB poll for a hidden tab

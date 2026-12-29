@@ -3,9 +3,12 @@
 // (installed by the workflow into /tmp/pw). Never throws: a failed photo is retried twice, then dropped.
 //
 // Hi-res (2026-12-28, user: latest wide nice but low quality, make it much
-// more defined for social media): 1920x1080 at deviceScaleFactor 1.5 =
-// 2880x1620 supersampled capture, JPEG 92, mild unsharp mask, stepped
-// quality/size down only to fit Bluesky's 950KB cap. Post photos
+// more defined for social media; revised 2026-12-29): 1920x1080 at
+// deviceScaleFactor 1, JPEG 92, mild unsharp mask, stepped quality/size
+// down only to fit Bluesky's 950KB cap. The first hi-res spec
+// (2880x1620 + MSAA4 + 4096 shadows, quality=max) failed both seeded
+// shots headless with no reason recorded; every failure now records
+// photo.failure {stage, message, at} in world.json. Post photos
 // (shot.view followWork) shoot his Follow framing: him + whatever he is
 // working on, proven by page state (mode/activity/head in frame).
 // Quality gate (2026-12-28, user: daytime shots too bright / completely wrong, unusable):
@@ -66,7 +69,7 @@ async function measure(page, buffer) {
 
 // Final encode: unsharp mask (mild, definition without halos) at full
 // capture size, JPEG 92; only if over the Bluesky cap, step quality then
-// width down (never below 1920 wide). Returns buffer + dimensions.
+// width down (never below PHOTO_HIRES.minWidth). Returns buffer + dimensions.
 async function encodeHiRes(page, buffer) {
   const out = await page.evaluate(async ({ b64, maxBytes, minWidth, quality }) => {
     const img = new Image();
@@ -86,7 +89,7 @@ async function encodeHiRes(page, buffer) {
       return c;
     };
     const blob = (c, q) => new Promise((res) => c.toBlob(res, 'image/jpeg', q));
-    for (const w of [img.width, 2560, 2240, minWidth].filter((v, i, a) => v <= img.width && a.indexOf(v) === i)) {
+    for (const w of [img.width, minWidth].filter((v, i, a) => v <= img.width && a.indexOf(v) === i)) {
       const c = render(w);
       for (const q of [quality / 100, 0.88, 0.84, 0.8]) {
         const bl = await blob(c, q);
@@ -114,8 +117,14 @@ try {
   }).listen(8124);
   browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   await mkdir(albumDir, { recursive: true });
+  const stepStart = Date.now();
   for (const photo of todo.slice(0, 2)) {
+    // the workflow kills this step at 6 minutes; if the first photo ate
+    // most of it, leave the second waiting (no tries increment) so the
+    // state write at the end always lands and failures stay recorded
+    if (Date.now() - stepStart > 240_000) { console.log(`Photo ${photo.id} deferred: step budget, retries next wake.`); break; }
     const page = await browser.newPage({ viewport: { width: PHOTO_HIRES.viewportWidth, height: PHOTO_HIRES.viewportHeight }, deviceScaleFactor: PHOTO_HIRES.deviceScaleFactor });
+    let stage = 'goto';
     try {
       const baseExposure = typeof photo.shot?.exposure === 'number' ? photo.shot.exposure : 0.72;
       const exposures = [baseExposure, baseExposure * 0.8, baseExposure * 0.62, baseExposure * 0.48];
@@ -126,18 +135,24 @@ try {
         if (typeof photo.shot?.fog === 'number') q.set('fog', photo.shot.fog);
         if (['winter', 'summer', 'spring', 'autumn'].includes(photo.shot?.preview)) q.set('preview', photo.shot.preview);
         if (photo.shot?.season === 'christmas') q.set('season', 'christmas');
+        stage = 'goto';
         await page.goto(`http://localhost:8124/?${q}`, { timeout: 60000 });
+        stage = 'ready';
         await page.waitForFunction(() => window.__photoReady === true, null, { timeout: 90000 });
         // subject/caption gate: the page must prove it rendered the seeded
         // view in daytime preview, not a stale Follow frame
+        stage = 'state';
         const st = await page.evaluate(() => window.__photoState?.() ?? null);
+        console.log(`Photo ${photo.id} ready: frame ${st?.frame} buffer ${st?.buffer?.join('x')} after ${Math.round((Date.now() - stepStart) / 1000)}s.`);
         if (photo.shot?.view === 'followWork') {
           // him + his work, in frame: Follow mode, same activity he was
           // drafted doing, head projected inside the frame (not a wall)
           if (!st || st.mode !== 'follow' || !st.spot || Math.abs(st.headX ?? 9) > 0.85 || Math.abs(st.headY ?? 9) > 0.85) throw new Error(`work-photo framing mismatch: ${JSON.stringify(st)}`);
         } else if (photo.shot?.view && (!st || st.view !== photo.shot.view || st.mode !== 'explore')) throw new Error(`photo state mismatch: ${JSON.stringify(st)}`);
         if (photo.shot?.preview && (!st || st.preview !== photo.shot.preview || !(st.night < 0.2))) throw new Error(`daytime preview not in effect: ${JSON.stringify(st)}`);
-        const buffer = await page.screenshot({ type: 'jpeg', quality: PHOTO_HIRES.jpegQuality, timeout: 90000 });
+        stage = 'screenshot';
+        const buffer = await page.screenshot({ type: 'jpeg', quality: PHOTO_HIRES.jpegQuality, timeout: 60000 });
+        stage = 'measure';
         const metrics = await measure(page, buffer);
         console.log(`Photo ${photo.id} exposure ${exposure.toFixed(2)}: mean ${metrics.mean} white ${metrics.white} detail ${metrics.detail}`);
         if (!best || metrics.white < best.metrics.white) best = { buffer, metrics };
@@ -145,12 +160,15 @@ try {
         if (metrics.mean < 0.04) break;
       }
       // hi-res final encode, then gate the exact bytes that will be filed
+      stage = 'encode';
       const hi = await encodeHiRes(page, best.buffer);
+      stage = 'gate';
       const finalMetrics = await measure(page, hi.buffer);
       photo.quality = { ...finalMetrics, daylight: photo.shot?.preview ? daylightPass(finalMetrics) : false, pass: photo.shot?.preview ? daylightPass(finalMetrics) : qualityPass(finalMetrics), width: hi.width, height: hi.height, bytes: hi.bytes };
       if (!photo.quality.pass) throw new Error(`quality gate rejected (mean ${finalMetrics.mean}, white ${finalMetrics.white}, detail ${finalMetrics.detail})`);
       await writeFile(join(albumDir, `${photo.id}.jpg`), hi.buffer);
       console.log(`Photo ${photo.id} hi-res ${hi.width}x${hi.height} jpeg${hi.jpegQuality} ${Math.round(hi.bytes / 1024)}KB.`);
+      delete photo.failure;
       photo.file = `${photo.id}.jpg`;
       photo.takenAt = new Date().toISOString();
       photo.diaryId = photo.diaryId ?? `photo-${photo.id}`;
@@ -164,7 +182,10 @@ try {
     } catch (error) {
       photo.tries = (photo.tries ?? 0) + 1;
       if (photo.tries >= 3) photo.failed = true;
-      console.log(`::warning::Photo ${photo.id} failed: ${String(error.message).slice(0, 160)}`);
+      // record WHY in world.json (cleaner preserves it): the 2880px
+      // failures left only a truncated Actions warning nobody saw
+      photo.failure = { stage, message: String(error.message).slice(0, 200), at: new Date().toISOString() };
+      console.log(`::warning::Photo ${photo.id} failed at ${stage} (try ${photo.tries}): ${String(error.message).slice(0, 160)}`);
     } finally { await page.close().catch(() => {}); }
   }
 } catch (error) {
