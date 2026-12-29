@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.9,
+  "temp": -4.7,
   "feels": -8.3,
-  "wind": 3.4,
+  "wind": 4.8,
   "gust": 9,
-  "visibility": 13400,
+  "visibility": 13600,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -8°C), wind 3 km/h",
+  "summary": "cloudy, -5°C (feels -8°C), wind 5 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T18:35:48.241Z",
+  "fetchedAt": "2026-12-29T18:45:35.396Z",
   "stale": false
  },
  "now": {
@@ -6022,10 +6022,10 @@
     "quality": {
      "mean": 0.001,
      "white": 0,
-     "dark": 1,
      "detail": 0.0018,
-     "daylight": false,
      "pass": false,
+     "daylight": false,
+     "dark": 1,
      "width": 1920,
      "height": 1080,
      "bytes": 65550
@@ -6049,10 +6049,10 @@
     "quality": {
      "mean": 0.001,
      "white": 0,
-     "dark": 1,
      "detail": 0.0018,
-     "daylight": false,
      "pass": false,
+     "daylight": false,
+     "dark": 1,
      "width": 1920,
      "height": 1080,
      "bytes": 65628
