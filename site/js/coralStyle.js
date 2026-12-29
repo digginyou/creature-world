@@ -1,323 +1,249 @@
-// Coral-porcelain prototype style (2026-12-29): a bioluminescent
-// porcelain-coral grade over the WORLD's materials only. Noodle
-// himself is never touched (his subtree and his material objects
-// are excluded), nothing is written to world state, and the whole
-// look is one switch from gone:
-//
-//   ?style=coral   ephemeral override; remove the param, exact
-//                  current look returns (unless the visitor also
-//                  turned the Menu toggle on, see below)
-//   Menu toggle    persists in localStorage ('cw-style'); toggling
-//                  clears any ?style= param so the toggle is the
-//                  single source of truth from then on, and
-//                  toggling off restores the exact current look
-//   default        OFF. No param + no stored choice = untouched.
-//   ?photo=1       coral ONLY if ?style=coral is explicitly in the
-//                  photo URL; a stored toggle never leaks into
-//                  photos, so default photos are unchanged.
-//
-// How it works: on enable, every world material's colour/emissive
-// is snapshotted, then remapped into the coral palette. On
-// disable the snapshot is restored verbatim (main.js also calls
-// refresh() so sky/fog/snow-tint state re-applies exactly).
-// refresh() suspends/resumes around sky.apply so seasonal snow
-// tinting always works on classic colours and coral re-derives
-// from the fresh base instead of fighting it.
+// Coral scenery (2026-12-29, extra-effort rework). The first
+// prototype remapped the palette and "looks inverse, terrible";
+// the props-only fix was too small to read as a place. This is
+// actual scenery: coral trees and arches, glowing mushroom lamps,
+// porcelain-coral accents at home / park / library / café, and
+// stepping-stone paths — built as merged geometry in normal
+// daylight. NO material, sky, fog, grade, bloom or exposure of
+// the classic world is ever touched, and Noodle is untouched.
+// Default OFF everywhere: stored choice ignored+cleared, only
+// explicit ?style=coral or the Menu toggle this visit enables it.
+// Toggle off / reload = exact classic world, blockers included
+// (main.js rebuilds collision from coralBlockers() on toggle).
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const CORAL_STORAGE_KEY = 'cw-style';
 
-// Pure precedence rule, exported for tests.
-// params: URLSearchParams; stored: localStorage value or null.
 export function resolveCoralStyle(params, stored) {
-  if (params.has('photo')) return params.get('style') === 'coral';
-  const style = params.get('style');
-  if (style === 'coral') return true;
-  if (style === 'off' || style === 'classic') return false;
-  return stored === 'coral';
+  void stored;
+  return params.get('style') === 'coral';
 }
-
 export function storedCoralStyle() {
-  try { return localStorage.getItem(CORAL_STORAGE_KEY); } catch { return null; }
+  try { localStorage.removeItem(CORAL_STORAGE_KEY); } catch { /* private mode */ }
+  return null;
 }
-
-// The Menu toggle: persist the choice and drop any ?style= param
-// (without reloading) so toggle-off alone always reverts fully.
 export function persistCoralStyle(on) {
-  try { localStorage.setItem(CORAL_STORAGE_KEY, on ? 'coral' : 'off'); } catch { /* private mode: this visit only */ }
+  void on; // session-only; never persisted, reload = classic
   try {
     const url = new URL(location.href);
     if (url.searchParams.has('style')) {
       url.searchParams.delete('style');
       history.replaceState(null, '', url.toString());
     }
-  } catch { /* non-browser (tests): persistence is the storage write above */ }
+  } catch { /* non-browser (tests) */ }
 }
 
-const C = (hex) => new THREE.Color(hex);
+// ---- layout tables: builders draw from these, coralBlockers()
+// collides from these, so scenery and blockers cannot drift ----
+export const CORAL_TREES = [
+  // home clearing
+  [7.5, -9, 1.15], [-9, -13, 1.3], [13, 3, 1.0], [-14, 4, 0.9],
+  // park corners (clear of pond 223,81 rx8.5 and snowman 215,76)
+  [211.5, 73, 1.25], [232.5, 73, 1.1], [211.5, 89, 1.05], [232.5, 89, 1.3],
+  // library courtyard flanks (door walkway x=134 stays clear)
+  [123, 61, 1.2], [145, 61, 1.2], [123, 71, 0.95], [145, 71, 0.95],
+  // café street (Main St sidewalk, door x=42-46 stays clear)
+  [35, 27.6, 1.0], [53, 27.6, 1.0],
+  // plaza corners
+  [62, 38, 1.1], [86, 38, 1.1], [62, 54, 1.0], [86, 54, 1.0],
+];
+export const CORAL_ARCHES = [
+  // [x, z, ry] legs at local ±2.3 x, walkway through the middle
+  [4.5, 1.5, 0.5],        // home trail
+  [209, 81, Math.PI / 2], // park west entrance
+  [134, 69, 0],           // library courtyard walkway
+  [44, 28.2, 0],          // café front (legs clear of door swing)
+  [74, 36, 0],            // plaza north entrance
+];
+export const CORAL_LAMPS = [
+  [1, -6], [6, -1], [-4, 2], [10, -4],           // home
+  [214, 75.5], [230, 75.5], [214, 86.5], [230, 86.5], // park pond ring
+  [129, 64], [139, 64], [129, 72], [139, 72],     // library
+  [38, 26.8], [50, 26.8],                          // café
+  [66, 42], [82, 42], [66, 50], [82, 50],          // plaza
+];
+const CLUSTERS = [
+  [4.8, -6.8], [9.5, -12.5], [-21, 5], [18.5, -4.5], [64, 37.5],
+  [128.5, 62], [140, 62.5], [212, 79], [44, 25.8], [222, 73.5],
+  [222, 88.5], [-6, -8], [74, 55],
+];
+// stepping-stone paths: [x0,z0,x1,z1,count]
+const PATHS = [
+  [2.7, -0.5, 8, 6, 7],        // cottage porch to trail
+  [134, 74, 134, 64.5, 8],      // library walkway (stones flank centre)
+  [209, 81, 216, 81, 6],        // park entrance to pond
+  [36, 27, 52, 27, 9],          // café front
+];
 
-// Porcelain-coral palette anchors.
-const PORCELAIN = C(0xf2e3d5); // warm cream for neutrals
-const BLUSH = C(0xf6c9b8); // pale coral for light neutrals
-const CORAL = C(0xff7a66); // warm hues land here
-const PEACH = C(0xffb38a);
-const SEAFOAM = C(0x5fd4c0); // greens land here
-const TEAL = C(0x1f7a8c); // blues land here
-const VIOLET = C(0x6a5acd); // purples / deep accents
-const GLOW_CYAN = C(0x54f0e0);
-const GLOW_CORAL = C(0xff8a70);
-
-function coralTarget(base) {
-  const hsl = {};
-  base.getHSL(hsl);
-  if (hsl.s < 0.12) return hsl.l > 0.55 ? BLUSH : PORCELAIN;
-  if (hsl.h >= 0.16 && hsl.h < 0.45) return SEAFOAM; // greens -> seafoam
-  if (hsl.h >= 0.45 && hsl.h < 0.72) return TEAL; // blues -> deep teal
-  if (hsl.h >= 0.72 && hsl.h < 0.9) return VIOLET; // purples stay violet
-  return hsl.l > 0.55 ? PEACH : CORAL; // reds/oranges/yellows -> coral
-}
-
-function coralColor(base, material) {
-  const out = base.clone().lerp(coralTarget(base), material.vertexColors ? 0.28 : material.map ? 0.38 : 0.52);
-  // porcelain lift: pull extremes toward a glazed mid-lightness
-  const hsl = {};
-  out.getHSL(hsl);
-  out.setHSL(hsl.h, Math.min(0.85, hsl.s * 1.12 + 0.04), hsl.l + (Math.max(0.26, Math.min(0.84, hsl.l)) - hsl.l) * 0.55);
-  return out;
-}
-
-const hashOf = (material) => {
-  let h = 0;
-  for (const ch of material.uuid) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return h;
-};
-
-// Cheap coral/mushroom accent props: 4 instanced meshes, visible
-// only while coral is on, no collision (small, at cluster edges),
-// no shadow casting. Positions sit beside known walkable spots
-// (garden, grove, woods, park, plaza, library courtyard, park
-// square) — verify visually before making coral a default.
-function buildCoralProps() {
-  const group = new THREE.Group();
-  group.name = 'coral-props';
-  group.visible = false;
-  const clusters = [[4.8, -6.8], [9.5, -12.5], [-21, 5], [18.5, -4.5], [64, 37.5], [128.5, 62], [140, 62.5], [212, 79]];
-  const spots = [];
-  let seed = 1870;
-  const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
-  for (const [cx, cz] of clusters) {
-    for (let i = 0; i < 7; i += 1) {
-      const a = rnd() * Math.PI * 2;
-      const r = 0.25 + rnd() * 0.85;
-      spots.push({ x: cx + Math.cos(a) * r, z: cz + Math.sin(a) * r, s: 0.55 + rnd() * 0.9, rot: rnd() * Math.PI * 2, kind: i % 3 });
+const propBox = (name, x, z, hx, hz, y0, y1) => ({
+  name, x0: x - hx, x1: x + hx, y0, y1, z0: z - hz, z1: z + hz,
+});
+export function coralBlockers() {
+  const boxes = [];
+  for (const [x, z, s] of CORAL_TREES) boxes.push(propBox('coral tree', x, z, 0.42 * s, 0.42 * s, 0, 3.4 * s));
+  for (const [x, z, ry] of CORAL_ARCHES) {
+    for (const side of [-2.3, 2.3]) {
+      boxes.push(propBox('coral arch leg',
+        x + Math.cos(ry) * side, z - Math.sin(ry) * side, 0.3, 0.3, 0, 2.6));
     }
   }
-  const dummy = new THREE.Object3D();
-  const branchGeo = new THREE.CylinderGeometry(0.016, 0.05, 1, 6);
-  branchGeo.translate(0, 0.5, 0);
-  const stemGeo = new THREE.CylinderGeometry(0.035, 0.055, 0.34, 7);
-  stemGeo.translate(0, 0.17, 0);
-  const capGeo = new THREE.SphereGeometry(0.17, 12, 7, 0, Math.PI * 2, 0, Math.PI / 2);
-  capGeo.translate(0, 0.32, 0);
+  for (const [x, z] of CORAL_LAMPS) boxes.push(propBox('mushroom lamp', x, z, 0.22, 0.22, 0, 1.5));
+  return boxes;
+}
+
+// ---- merged-geometry builder (few draw calls, perf-safe) ----
+const _m = new THREE.Matrix4(); const _q = new THREE.Quaternion(); const _e = new THREE.Euler();
+function put(list, geo, x, y, z, ry = 0, rx = 0, rz = 0, s = 1) {
+  _e.set(rx, ry, rz); _q.setFromEuler(_e);
+  _m.compose(new THREE.Vector3(x, y, z), _q, new THREE.Vector3(s, s, s));
+  geo.applyMatrix4(_m);
+  list.push(geo.index ? geo.toNonIndexed() : geo);
+}
+const cyl = (list, rt, rb, h, x, y, z, ry = 0, rx = 0, rz = 0, seg = 7) =>
+  put(list, new THREE.CylinderGeometry(rt, rb, h, seg), x, y, z, ry, rx, rz);
+const ball = (list, rad, x, y, z, seg = 9) =>
+  put(list, new THREE.SphereGeometry(rad, seg, Math.max(6, seg - 2)), x, y, z);
+const cone = (list, rad, h, x, y, z, seg = 9) =>
+  put(list, new THREE.ConeGeometry(rad, h, seg), x, y, z);
+
+let seed = 1870;
+const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+
+function coralTree(pink, teal, porcelain, x, z, s, flip) {
+  const body = flip ? teal : pink;
+  const tips = flip ? pink : teal;
+  // porcelain root mound + tapered trunk
+  ball(porcelain, 0.55 * s, x, 0.12 * s, z, 10);
+  cyl(body, 0.16 * s, 0.34 * s, 2.2 * s, x, 1.1 * s, z, 0, 0, 0.06, 8);
+  // branching crown: 6 limbs with glowing tip orbs
+  for (let i = 0; i < 6; i += 1) {
+    const a = (i / 6) * Math.PI * 2 + rnd() * 0.5;
+    const lean = 0.55 + rnd() * 0.35;
+    const bx = x + Math.cos(a) * 0.85 * s;
+    const bz = z + Math.sin(a) * 0.85 * s;
+    cyl(body, 0.05 * s, 0.13 * s, 1.7 * s, bx, 2.6 * s, bz, 0,
+      Math.sin(a) * lean, -Math.cos(a) * lean, 6);
+    ball(tips, 0.17 * s, x + Math.cos(a) * 1.55 * s, 3.35 * s, z + Math.sin(a) * 1.55 * s, 8);
+    ball(tips, 0.11 * s, x + Math.cos(a + 0.4) * 1.15 * s, 3.0 * s, z + Math.sin(a + 0.4) * 1.15 * s, 7);
+  }
+  ball(tips, 0.24 * s, x, 3.7 * s, z, 9); // crown orb
+}
+
+function coralArch(pink, teal, porcelain, x, z, ry) {
+  // half-torus crown in local space, rotated into place
+  const crown = new THREE.TorusGeometry(2.3, 0.17, 8, 20, Math.PI);
+  put(pink, crown, x, 2.55, z, ry);
+  const inner = new THREE.TorusGeometry(1.95, 0.09, 7, 18, Math.PI);
+  put(teal, inner, x, 2.55, z, ry);
+  for (const side of [-2.3, 2.3]) {
+    const lx = x + Math.cos(ry) * side;
+    const lz = z - Math.sin(ry) * side;
+    cyl(pink, 0.14, 0.26, 2.6, lx, 1.3, lz, 0, 0, side < 0 ? 0.05 : -0.05, 8);
+    ball(porcelain, 0.42, lx, 0.1, lz, 9);
+    ball(teal, 0.16, lx, 2.75, lz, 8);
+  }
+  // hanging orbs along the crown
+  for (let i = 1; i <= 5; i += 1) {
+    const a = (i / 6) * Math.PI;
+    const lx = Math.cos(a) * 2.3;
+    ball(i % 2 ? teal : pink, 0.13,
+      x + Math.cos(ry) * lx, 2.55 + Math.sin(a) * 2.3 - 0.28, z - Math.sin(ry) * lx, 8);
+  }
+}
+
+function mushroomLamp(porcelain, violet, x, z) {
+  cyl(porcelain, 0.07, 0.12, 1.25, x, 0.62, z, 0, 0, 0, 7);
+  cone(violet, 0.42, 0.4, x, 1.42, z, 10);
+  ball(violet, 0.15, x, 1.22, z, 8); // glowing bulb under cap
+  ball(porcelain, 0.26, x, 0.07, z, 8);
+}
+
+function buildCoralScenery() {
+  seed = 1870;
+  const pink = []; const teal = []; const violet = []; const porcelain = []; const stone = [];
+  CORAL_TREES.forEach(([x, z, s], i) => coralTree(pink, teal, porcelain, x, z, s, i % 2 === 1));
+  for (const [x, z, ry] of CORAL_ARCHES) coralArch(pink, teal, porcelain, x, z, ry);
+  for (const [x, z] of CORAL_LAMPS) mushroomLamp(porcelain, violet, x, z);
+  // ground clusters: small coral fans + mushroom caps
+  for (const [cx, cz] of CLUSTERS) {
+    for (let i = 0; i < 9; i += 1) {
+      const a = rnd() * Math.PI * 2;
+      const r = 0.25 + rnd() * 1.1;
+      const x = cx + Math.cos(a) * r; const z = cz + Math.sin(a) * r;
+      const s = 0.5 + rnd() * 0.9;
+      if (i % 3 === 2) {
+        cyl(porcelain, 0.035 * s, 0.055 * s, 0.36 * s, x, 0.18 * s, z, 0, 0, 0, 6);
+        cone(violet, 0.2 * s, 0.2 * s, x, 0.44 * s, z, 8);
+      } else {
+        cyl(i % 3 ? teal : pink, 0.016 * s, 0.05 * s, 0.85 * s, x, 0.42 * s, z,
+          rnd() * Math.PI, (rnd() - 0.5) * 0.6, (rnd() - 0.5) * 0.6, 5);
+        ball(i % 3 ? pink : teal, 0.07 * s, x, 0.88 * s, z, 6);
+      }
+    }
+  }
+  // stepping-stone paths with porcelain rims (flat: walked over)
+  for (const [x0, z0, x1, z1, n] of PATHS) {
+    for (let i = 0; i < n; i += 1) {
+      const t = n === 1 ? 0 : i / (n - 1);
+      const x = x0 + (x1 - x0) * t + (i % 2 ? 0.32 : -0.32);
+      const z = z0 + (z1 - z0) * t;
+      cyl(stone, 0.42, 0.48, 0.09, x, 0.045, z, rnd() * Math.PI, 0, 0, 9);
+      cyl(porcelain, 0.3, 0.34, 0.11, x, 0.055, z, 0, 0, 0, 9);
+    }
+  }
+  // porcelain eggs / orbs as park + library accents
+  for (const [x, z, s] of [[218, 74.5, 0.5], [228, 87.5, 0.65], [127, 66, 0.55],
+    [141, 66, 0.55], [40, 25.6, 0.4], [48, 25.6, 0.4], [-3, -7, 0.6]]) {
+    ball(porcelain, s, x, s * 0.82, z, 11);
+    const ring = new THREE.TorusGeometry(s * 0.92, 0.035, 6, 18);
+    put(pink, ring, x, s * 0.82, z, 0, Math.PI / 2.4);
+  }
+
+  const group = new THREE.Group();
+  group.name = 'coral-scenery';
+  group.visible = false;
   const mats = {
-    coral: new THREE.MeshStandardMaterial({ color: 0xff8a70, emissive: 0xff6a50, emissiveIntensity: 0.4, roughness: 0.55 }),
-    teal: new THREE.MeshStandardMaterial({ color: 0x54d8c8, emissive: 0x2ec8b8, emissiveIntensity: 0.4, roughness: 0.55 }),
-    stem: new THREE.MeshStandardMaterial({ color: 0xf2e3d5, emissive: 0x8a6a58, emissiveIntensity: 0.12, roughness: 0.7 }),
-    cap: new THREE.MeshStandardMaterial({ color: 0xc86aff, emissive: 0x9a4aff, emissiveIntensity: 0.45, roughness: 0.5 }),
+    pink: new THREE.MeshStandardMaterial({ color: 0xf2785c, emissive: 0xd84a30, emissiveIntensity: 0.22, roughness: 0.55 }),
+    teal: new THREE.MeshStandardMaterial({ color: 0x3fc9b8, emissive: 0x1a9a8c, emissiveIntensity: 0.22, roughness: 0.55 }),
+    violet: new THREE.MeshStandardMaterial({ color: 0xa86ae0, emissive: 0x7a3ac8, emissiveIntensity: 0.3, roughness: 0.5 }),
+    porcelain: new THREE.MeshStandardMaterial({ color: 0xf4ead9, emissive: 0x6a5a48, emissiveIntensity: 0.06, roughness: 0.35 }),
+    stone: new THREE.MeshStandardMaterial({ color: 0x8a7a6e, roughness: 0.9 }),
   };
-  const byKind = [[], [], []];
-  for (const spot of spots) byKind[spot.kind].push(spot);
-  const addInstances = (geo, mat, list, lean) => {
-    const mesh = new THREE.InstancedMesh(geo, mat, Math.max(1, list.length));
-    list.forEach((spot, i) => {
-      dummy.position.set(spot.x, 0, spot.z);
-      dummy.rotation.set(lean ? (rnd() - 0.5) * 0.5 : 0, spot.rot, lean ? (rnd() - 0.5) * 0.5 : 0);
-      dummy.scale.setScalar(spot.s);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(i, dummy.matrix);
-    });
-    mesh.count = list.length;
-    mesh.castShadow = false;
+  const lists = { pink, teal, violet, porcelain, stone };
+  let tris = 0;
+  for (const [key, list] of Object.entries(lists)) {
+    if (!list.length) continue;
+    for (const g of list) g.deleteAttribute('uv');
+    const merged = mergeGeometries(list, false);
+    tris += merged.attributes.position.count / 3;
+    const mesh = new THREE.Mesh(merged, mats[key]);
+    mesh.castShadow = key !== 'stone';
     mesh.receiveShadow = true;
     group.add(mesh);
-    return mesh;
-  };
-  addInstances(branchGeo, mats.coral, byKind[0], true);
-  addInstances(branchGeo, mats.teal, byKind[1], true);
-  addInstances(stemGeo, mats.stem, byKind[2], false);
-  addInstances(capGeo, mats.cap, byKind[2], false);
-  group.userData.mats = mats;
+  }
+  group.userData = { mats, tris, meshes: group.children.length };
   return group;
 }
 
-// sky: makeSky() return ({ sun, hemi, ... }); grade/bloom may be
-// null on Low (plain renderer) — coral still works without them,
-// it just loses the post grade. exclude: roots never restyled
-// (Noodle). Returns the controller main.js drives.
-export function createCoralStyle({ scene, sky, grade = null, bloom = null, exclude = [] }) {
-  const props = buildCoralProps();
-  scene.add(props);
-
+export function createCoralStyle({ scene }) {
+  const scenery = buildCoralScenery();
+  scene.add(scenery);
   let enabled = false;
-  let suspended = false;
-  let records = []; // { material, color, emissive, emissiveIntensity, roughness, glow }
-  let skyBase = null; // { top, bottom, fog, sun, hemi } clones
-  let bloomBase = null;
-
-  const excludedMaterials = () => {
-    const set = new Set();
-    for (const root of exclude) {
-      root?.traverse((o) => {
-        for (const m of (Array.isArray(o.material) ? o.material : o.material ? [o.material] : [])) set.add(m);
-      });
-    }
-    return set;
-  };
-
-  const dome = () => {
-    let found = null;
-    scene.traverse((o) => {
-      if (!found && o.material?.isShaderMaterial && o.material.uniforms?.top && o.material.uniforms?.bottom) found = o;
-    });
-    return found;
-  };
-
-  function captureSkyBase() {
-    const d = dome();
-    skyBase = {
-      dome: d,
-      top: d?.material.uniforms.top.value.clone() ?? null,
-      bottom: d?.material.uniforms.bottom.value.clone() ?? null,
-      fog: scene.fog?.color.clone() ?? null,
-      sun: sky?.sun?.color.clone() ?? null,
-      hemi: sky?.hemi?.color.clone() ?? null,
-      hemiGround: sky?.hemi?.groundColor.clone() ?? null,
-    };
-  }
-
-  function restoreSkyBase() {
-    if (!skyBase) return;
-    if (skyBase.dome && skyBase.top) skyBase.dome.material.uniforms.top.value.copy(skyBase.top);
-    if (skyBase.dome && skyBase.bottom) skyBase.dome.material.uniforms.bottom.value.copy(skyBase.bottom);
-    if (scene.fog && skyBase.fog) scene.fog.color.copy(skyBase.fog);
-    if (sky?.sun && skyBase.sun) sky.sun.color.copy(skyBase.sun);
-    if (sky?.hemi && skyBase.hemi) sky.hemi.color.copy(skyBase.hemi);
-    if (sky?.hemi && skyBase.hemiGround) sky.hemi.groundColor.copy(skyBase.hemiGround);
-    skyBase = null;
-  }
-
-  function captureAndApply() {
-    captureSkyBase();
-    const skip = excludedMaterials();
-    const seen = new Set();
-    records = [];
-    scene.traverse((o) => {
-      if (o === props || props.children.includes(o)) return;
-      if (o.isSprite || o.isPoints || o.isLine) return; // moon/flames/snow/rain untouched
-      for (const material of (Array.isArray(o.material) ? o.material : o.material ? [o.material] : [])) {
-        if (seen.has(material) || skip.has(material)) continue;
-        seen.add(material);
-        if (!material.color?.isColor || material.isShaderMaterial) continue;
-        const record = {
-          material,
-          color: material.color.clone(),
-          emissive: material.emissive?.isColor ? material.emissive.clone() : null,
-          emissiveIntensity: material.emissiveIntensity ?? null,
-          roughness: material.roughness ?? null,
-          glow: 0.045,
-        };
-        material.color.copy(coralColor(record.color, material));
-        if (record.emissive) {
-          const wasAccent = record.emissiveIntensity > 0.05
-            && (record.emissive.r + record.emissive.g + record.emissive.b) > 0.03;
-          record.glow = wasAccent ? 0.32 : 0.045;
-          const glowColor = hashOf(material) % 2 ? GLOW_CYAN : GLOW_CORAL;
-          material.emissive.copy(wasAccent ? record.emissive.clone().lerp(glowColor, 0.45) : material.color.clone().lerp(glowColor, 0.35));
-        }
-        // glazed porcelain: smoother than the classic matte world
-        if (record.roughness !== null) material.roughness = Math.max(0.32, record.roughness * 0.72);
-        records.push(record);
-      }
-    });
-    if (bloom && !bloomBase) bloomBase = { strength: bloom.strength, threshold: bloom.threshold, radius: bloom.radius };
-    if (bloom) { bloom.strength = 0.55; bloom.threshold = 0.72; bloom.radius = 0.65; }
-    props.visible = true;
-  }
-
-  function restore() {
-    for (const record of records) {
-      record.material.color.copy(record.color);
-      if (record.emissive) record.material.emissive.copy(record.emissive);
-      if (record.emissiveIntensity !== null) record.material.emissiveIntensity = record.emissiveIntensity;
-      if (record.roughness !== null) record.material.roughness = record.roughness;
-    }
-    records = [];
-    restoreSkyBase();
-    if (bloom && bloomBase) Object.assign(bloom, bloomBase);
-    props.visible = false;
-  }
-
   return {
     get enabled() { return enabled; },
-    setEnabled(on) {
-      if (Boolean(on) === enabled) return;
-      enabled = Boolean(on);
-      suspended = false;
-      if (enabled) captureAndApply();
-      else restore();
-    },
-    // refresh() brackets sky.apply with these so snow/season
-    // tinting runs on classic colours, then coral re-derives.
-    suspend() {
-      if (!enabled || suspended) return;
-      suspended = true;
-      restore();
-    },
-    resume() {
-      if (!enabled || !suspended) return;
-      suspended = false;
-      captureAndApply();
-    },
-    // Per-frame grade, called from main.js AFTER its mood/sky
-    // writes so coral wins while on and nothing here runs while
-    // off. night: 0..1 from sky_state.
-    update(t, night, renderer) {
-      if (!enabled || suspended) return;
+    setEnabled(on) { enabled = Boolean(on); scenery.visible = enabled; },
+    suspend() {},
+    resume() {},
+    update(t, night) {
+      if (!enabled) return;
       const breathe = 0.85 + 0.15 * Math.sin(t * 1.6);
-      for (const record of records) {
-        if (record.emissiveIntensity === null) continue;
-        record.material.emissiveIntensity = record.emissiveIntensity * (1 + night * 0.8)
-          + record.glow * (0.35 + night * 1.15) * breathe;
-      }
-      const mats = props.userData.mats;
-      mats.coral.emissiveIntensity = mats.teal.emissiveIntensity = 0.3 + night * 0.85 * breathe;
-      mats.cap.emissiveIntensity = 0.35 + night * 0.95 * breathe;
-      if (skyBase) {
-        // fog + dome: teal depths, coral horizon, deeper at night
-        const fogTarget = C(0x2a5a66).lerp(C(0x14283e), night);
-        if (scene.fog && skyBase.fog) {
-          scene.fog.color.copy(skyBase.fog).lerp(fogTarget, 0.5 + night * 0.25);
-          const base = scene.userData.fogBase;
-          if (base) scene.fog.density = base * (window.__photoFog ?? 1) * 1.12;
-        }
-        if (skyBase.dome && skyBase.top) {
-          skyBase.dome.material.uniforms.top.value.copy(skyBase.top)
-            .lerp(C(0x1c4a63).lerp(C(0x0a1e38), night), 0.55 + night * 0.3);
-          skyBase.dome.material.uniforms.bottom.value.copy(skyBase.bottom)
-            .lerp(C(0xffb38a).lerp(C(0x3a2a52), night), 0.45 + night * 0.25);
-        }
-        if (sky?.sun && skyBase.sun) {
-          sky.sun.color.copy(skyBase.sun).lerp(C(0xffc4a3), 0.35);
-          sky.sun.intensity *= 0.92;
-        }
-        if (sky?.hemi && skyBase.hemi) {
-          sky.hemi.color.copy(skyBase.hemi).lerp(C(0x9fe8dc), 0.4);
-          if (skyBase.hemiGround) sky.hemi.groundColor.copy(skyBase.hemiGround).lerp(C(0x7a4a52), 0.4);
-          sky.hemi.intensity *= 1.18;
-        }
-      }
-      if (grade) { grade.uniforms.warmth.value = 0.1; grade.uniforms.vignette.value = 0.45; }
-      if (renderer) renderer.toneMappingExposure *= 1.03;
+      const { mats } = scenery.userData;
+      const glow = 0.16 + night * 0.75 * breathe; // gentle by day, alive at night
+      mats.pink.emissiveIntensity = glow;
+      mats.teal.emissiveIntensity = glow;
+      mats.violet.emissiveIntensity = glow + 0.1;
     },
+    stats: scenery.userData,
   };
 }

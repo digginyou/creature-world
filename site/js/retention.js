@@ -4,9 +4,9 @@
 // changes Noodle: it only remembers what THIS visitor has done
 // (localStorage), so a first visit has one small thing to do and a
 // reason to come back tomorrow.
-import { SHOPS, inShopInterior, shopDoor } from './shopData.js?v=20261229b';
-import { VENUES, inVenue, venueDoor } from './townLifeData.js?v=20261229b';
-import { WONDER_LINES } from './expression.js?v=20261229b';
+import { SHOPS, inShopInterior, shopDoor } from './shopData.js?v=20261229c';
+import { VENUES, inVenue, venueDoor } from './townLifeData.js?v=20261229c';
+import { WONDER_LINES } from './expression.js?v=20261229c';
 
 export const FIRST_VISIT_KEY = 'cw-first-visit-v2';
 export const SMALL_THING_KEY = 'cw-small-thing-v1';

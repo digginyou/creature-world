@@ -5,12 +5,12 @@
 // window (christmasData.js); outside it this file never runs.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng, glowTexture, lowDetail } from './kit.js?v=20261229b';
+import { rng, glowTexture, lowDetail } from './kit.js?v=20261229c';
 import {
   CHRISTMAS_TREE, BULB_R, LIGHT_SPANS, TOWN_LIGHT_SPANS, YARD_TREES, BOW_LAMPS, WREATHS, CANDLE_WINDOWS,
   POND_LANTERNS, PARK_TREES, COTTAGE,
-} from './christmasData.js?v=20261229b';
-import { capsVisible } from './snowCover.js?v=20261229b';
+} from './christmasData.js?v=20261229c';
+import { capsVisible } from './snowCover.js?v=20261229c';
 
 const r = rng(1225);
 const pick = (list) => list[Math.floor(r() * list.length)];

@@ -6,41 +6,41 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261229b';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261229b';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261229b';
-import { makeRenovation } from './renovation.js?v=20261229b';
-import { makeGrove } from './grove.js?v=20261229b';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261229b';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261229b';
-import { lookoutGround } from './townLayout.js?v=20261229b';
-import { shopFloorY } from './shopData.js?v=20261229b';
-import { buildShops } from './shops.js?v=20261229b';
-import { buildTown } from './town.js?v=20261229b';
-import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261229b';
-import { keeperBlockers } from './townLifeData.js?v=20261229b';
-import { giftBlockers } from './giftSpots.js?v=20261229b';
-import { venueFloorY } from './townLifeData.js?v=20261229b';
-import { buildChristmas } from './christmas.js?v=20261229b';
-import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261229b';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261229b';
-import { makeSky, winnipegNow } from './sky.js?v=20261229b';
-import { expressionFor, WONDER_LINES } from './expression.js?v=20261229b';
-import { makeCreature } from './creature.js?v=20261229b';
-import { makeBelongings } from './belongings.js?v=20261229b';
-import { makeWalker, SPOTS } from './nav.js?v=20261229b';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261229b';
-import { dangerOutside, INDOORS } from './rules.js?v=20261229b';
-import { makeUI } from './ui.js?v=20261229b';
-import { placeFor } from './retention.js?v=20261229b';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261229b';
-import { makeControls } from './controls.js?v=20261229b';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261229b';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261229b';
-import { BUILDINGS } from './interiors.js?v=20261229b';
-import { groundHeight } from './terrain.js?v=20261229b';
-import { setLowDetail, mergeStatic } from './kit.js?v=20261229b';
-import { createCoralStyle, resolveCoralStyle, storedCoralStyle, persistCoralStyle } from './coralStyle.js?v=20261229b';
+import { buildHouse } from './house.js?v=20261229c';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261229c';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261229c';
+import { makeRenovation } from './renovation.js?v=20261229c';
+import { makeGrove } from './grove.js?v=20261229c';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261229c';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261229c';
+import { lookoutGround } from './townLayout.js?v=20261229c';
+import { shopFloorY } from './shopData.js?v=20261229c';
+import { buildShops } from './shops.js?v=20261229c';
+import { buildTown } from './town.js?v=20261229c';
+import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261229c';
+import { keeperBlockers } from './townLifeData.js?v=20261229c';
+import { giftBlockers } from './giftSpots.js?v=20261229c';
+import { venueFloorY } from './townLifeData.js?v=20261229c';
+import { buildChristmas } from './christmas.js?v=20261229c';
+import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261229c';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261229c';
+import { makeSky, winnipegNow } from './sky.js?v=20261229c';
+import { expressionFor, WONDER_LINES } from './expression.js?v=20261229c';
+import { makeCreature } from './creature.js?v=20261229c';
+import { makeBelongings } from './belongings.js?v=20261229c';
+import { makeWalker, SPOTS } from './nav.js?v=20261229c';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261229c';
+import { dangerOutside, INDOORS } from './rules.js?v=20261229c';
+import { makeUI } from './ui.js?v=20261229c';
+import { placeFor } from './retention.js?v=20261229c';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261229c';
+import { makeControls } from './controls.js?v=20261229c';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261229c';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261229c';
+import { BUILDINGS } from './interiors.js?v=20261229c';
+import { groundHeight } from './terrain.js?v=20261229c';
+import { setLowDetail, mergeStatic } from './kit.js?v=20261229c';
+import { createCoralStyle, resolveCoralStyle, storedCoralStyle, persistCoralStyle, coralBlockers } from './coralStyle.js?v=20261229c';
 
 let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
@@ -158,12 +158,19 @@ const seasonal = buildSeasonal(scene, anim, { clock: winnipegNow() });
 // shown; when that changes, rebuild blockers as a NEW array (the
 // collision grid is identity-cached) = base + seasonal prop boxes.
 let seasonalKey = null;
+let seasonalState = null;
+let coralOn = false; // coral scenery collides only while shown
+const rebuildBlockers = () => {
+  blockers = [...baseBlockers, ...seasonalBlockers(seasonalState ?? {}),
+    ...(coralOn ? coralBlockers() : [])];
+};
 const applySeasonal = (args) => {
   const state = seasonal.set(args);
+  seasonalState = state;
   const key = `${state.shown}|${state.arcProp}`;
   if (key !== seasonalKey) {
     seasonalKey = key;
-    blockers = [...baseBlockers, ...seasonalBlockers(state)];
+    rebuildBlockers();
   }
 };
 applySeasonal({ clock: winnipegNow() });
@@ -236,6 +243,8 @@ if (composer) composer.addPass(grade);
 // the exact current look returns; no world state is touched.
 const coral = createCoralStyle({ scene, sky, grade, bloom, exclude: [creature.root] });
 coral.setEnabled(resolveCoralStyle(params, storedCoralStyle()));
+coralOn = coral.enabled;
+rebuildBlockers();
 
 let world = null;
 let preview = null;
@@ -266,6 +275,8 @@ const ui = makeUI({
   onStyle: (on) => {
     persistCoralStyle(on);
     coral.setEnabled(on);
+    coralOn = coral.enabled;
+    rebuildBlockers(); // scenery blockers follow visibility exactly
     refresh(); // re-apply sky/snow tint exactly, on or off
   },
   styleOn: coral.enabled,
