@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.7,
+  "temp": -4.8,
   "feels": -8.9,
-  "wind": 9.1,
-  "gust": 13.7,
-  "visibility": 15000,
+  "wind": 8.1,
+  "gust": 14.8,
+  "visibility": 14600,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -9°C), wind 9 km/h",
+  "summary": "cloudy, -5°C (feels -9°C), wind 8 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-29T21:20:41.544Z",
+  "fetchedAt": "2026-12-29T21:30:18.436Z",
   "stale": false
  },
  "now": {
@@ -6179,13 +6179,13 @@
      "height": 1080,
      "bytes": 65391
     },
+    "failed": true,
     "tries": 2,
     "failure": {
      "stage": "shot",
      "message": "manual shot spec missing/mismatched for wide-daytime-v9: shot=null",
      "at": "2026-12-29T21:20:52.025Z"
-    },
-    "failed": true
+    }
    },
    {
     "id": 25,
@@ -6207,13 +6207,13 @@
      "height": 1080,
      "bytes": 65620
     },
+    "failed": true,
     "tries": 2,
     "failure": {
      "stage": "shot",
      "message": "manual shot spec missing/mismatched for library-tree-v5: shot=null",
      "at": "2026-12-29T21:20:52.025Z"
-    },
-    "failed": true
+    }
    }
   ],
   "nextId": 26,
