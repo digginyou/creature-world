@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T20:35:35.408Z",
- "lastDecisionAt": "2026-12-30T20:35:35.408Z",
- "ticks": 660,
+ "updatedAt": "2026-12-30T21:25:17.392Z",
+ "lastDecisionAt": "2026-12-30T21:25:17.392Z",
+ "ticks": 661,
  "name": "Noodle",
- "energy": 61,
+ "energy": 58,
  "needs": {
   "hunger": 100,
-  "happiness": 60,
+  "happiness": 54,
   "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.23,
-   "tidiness": 72.54,
-   "pride": 67.16,
+   "tidiness": 72.59,
+   "pride": 67.24,
    "sentimentality": 74.73,
    "mischief": 46,
    "sociability": 62.8
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -79.2,
+    "strength": -79.5,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43,
+    "strength": 42.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.4,
+    "strength": 38.3,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 26.9,
+    "strength": 26.8,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.9,
+    "strength": 26.8,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -17.6,
+    "strength": -17.5,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 11.3,
+    "strength": 11.2,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 2.9,
+    "strength": 2.8,
     "kind": "thing"
    }
   ],
@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -3.5,
-  "feels": -8.4,
-  "wind": 14.8,
-  "gust": 32.4,
-  "visibility": 13900,
+  "temp": -3.2,
+  "feels": -8.1,
+  "wind": 15,
+  "gust": 31.7,
+  "visibility": 13600,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -8°C), wind 15 km/h",
   "seedSnowpack": 0.0074,
-  "fetchedAt": "2026-12-30T20:45:34.827Z",
+  "fetchedAt": "2026-12-30T21:25:18.083Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
-  "activity": "sanding bookshelf side panels",
-  "thought": "I am applying more sandpaper to the pine panels with extreme diligence. Each gift from visitors has quietly warped my standards; the spinning porcelain top from Ryf now demands that all wood surfaces be equally reflective.",
-  "say": "If this pine board gets any smoother, it will slide clean out…",
+  "activity": "sanding shelf side panels",
+  "thought": "I am sanding shelf side panels. I take it one small step at a time, and my long arms help more than they hinder.",
+  "say": "Shine is good, but disappearing is a bit much for furniture.",
   "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "whether sandpaper has feelings about friction",
+ "nextCuriosity": "Why do mirrors show things that are not actually there?",
  "books": [
   {
    "id": "book-2",
@@ -2239,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-18T04:00:39.447Z",
-   "clock": "2026-12-17 23:00",
-   "location": "home",
-   "text": "zzz... no, YOU are a small potato...",
-   "source": "instinct",
-   "weather": "foggy, -12°C (feels -16°C), wind 4 km/h"
-  },
   {
    "at": "2026-12-18T04:50:36.814Z",
    "clock": "2026-12-17 23:50",
@@ -5468,6 +5460,14 @@
    "text": "I am applying more sandpaper to the pine panels with extreme diligence. Each gift from visitors has quietly warped my standards; the spinning porcelain top from Ryf now demands that all wood surfaces be equally reflective.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -9°C), wind 15 km/h"
+  },
+  {
+   "at": "2026-12-30T21:25:17.392Z",
+   "clock": "2026-12-30 16:25",
+   "location": "workbench",
+   "text": "I am sanding shelf side panels. I take it one small step at a time, and my long arms help more than they hinder.",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -8°C), wind 15 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -5475,10 +5475,10 @@
  "reflectedAt": "2026-12-30T04:00:15.341Z",
  "reno": {
   "stage": 4,
-  "progress": 77,
+  "progress": 78,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Sanded the remaining pine bookshelf panels until they gleam with stubborn pride."
+  "note": "Sanded the remaining pine bookshelf side panels until they were smooth as ice."
  },
  "wood": 0,
  "forest": {
@@ -5634,7 +5634,7 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 84,
+   "progress": 92,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
@@ -5646,7 +5646,7 @@
     "screws": 1,
     "sandpaper": 1
    },
-   "note": "Finished smoothing the final shelf boards for the home library corner."
+   "note": "Sanded the side panels to perfection, reaching 92 percent completion."
   }
  ],
  "structures": [
@@ -6801,7 +6801,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T20:35:35.408Z"
+  "at": "2026-12-30T21:25:17.392Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6890,8 +6890,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Friction is just disagreement with motion.",
-  "My long fingers were built for this exact grade of grit.",
-  "Another minute and I could skate on these planks."
+  "Careful, I might polish you next.",
+  "Do you have a finer grit, or are we finished?",
+  "Smoothness is the only language I speak right now."
  ]
 }
