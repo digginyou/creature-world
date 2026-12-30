@@ -3,7 +3,7 @@
 // (installed by the workflow into /tmp/pw). Never throws: a failed photo is retried twice, then dropped.
 //
 // Hi-res (2026-12-28, user: latest wide nice but low quality, make it much
-// more defined for social media; revised 2026-12-29): 1920x1080 at
+// more defined for social media; revised 2026-12-29 evening): 1600x900 at
 // deviceScaleFactor 1, JPEG 92, mild unsharp mask, stepped quality/size
 // down only to fit Bluesky's 950KB cap. The first hi-res spec
 // (2880x1620 + MSAA4 + 4096 shadows, quality=max) failed both seeded
@@ -134,6 +134,17 @@ try {
       continue;
     }
     const page = await browser.newPage({ viewport: { width: PHOTO_HIRES.viewportWidth, height: PHOTO_HIRES.viewportHeight }, deviceScaleFactor: PHOTO_HIRES.deviceScaleFactor });
+    // Freeze hook (2026-12-29 evening): wide v9 timed out inside
+    // page.screenshot while the rAF loop kept SwiftShader busy rendering
+    // full-town frames. Wrap rAF before load so capture can stop the loop
+    // after __photoReady proves the seeded view rendered; the compositor
+    // then screenshots the last presented frame uncontended.
+    await page.addInitScript(() => {
+      const raf = window.requestAnimationFrame.bind(window);
+      let frozen = false;
+      window.requestAnimationFrame = (cb) => (frozen ? 0 : raf(cb));
+      window.__freezeFrames = () => { frozen = true; };
+    });
     let stage = 'goto';
     const pageErrors = [];
     page.on('pageerror', (e) => pageErrors.push(String(e.message).slice(0, 120)));
@@ -163,6 +174,8 @@ try {
         } else if (photo.shot?.view && (!st || st.view !== photo.shot.view || st.mode !== 'explore')) throw new Error(`photo state mismatch: ${JSON.stringify(st)}`);
         if (photo.shot?.preview && (!st || st.preview !== photo.shot.preview || !(st.night < 0.2))) throw new Error(`daytime preview not in effect: ${JSON.stringify(st)}`);
         stage = 'screenshot';
+        await page.evaluate(() => window.__freezeFrames?.());
+        await page.waitForTimeout(600); // let the last frame present
         const buffer = await page.screenshot({ type: 'jpeg', quality: PHOTO_HIRES.jpegQuality, timeout: 60000 });
         stage = 'measure';
         const metrics = await measure(page, buffer);
