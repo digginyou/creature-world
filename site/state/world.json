@@ -5897,7 +5897,7 @@
      "pass": false,
      "width": 1600,
      "height": 900,
-     "bytes": 253739
+     "bytes": 253904
     },
     "shot": {
      "key": "library-tree-v6",
@@ -5905,12 +5905,13 @@
      "preview": "winter",
      "season": "christmas"
     },
-    "tries": 2,
+    "tries": 3,
     "failure": {
      "stage": "gate",
      "message": "quality gate rejected (mean 0.217, white 0, detail 0.0255)",
-     "at": "2026-12-30T01:26:45.783Z"
-    }
+     "at": "2026-12-30T01:35:24.956Z"
+    },
+    "failed": true
    }
   ],
   "nextId": 30,
