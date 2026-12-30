@@ -7,12 +7,13 @@
 // Christmas tree on the east side of the hall, clear of the doors and stair. Noodle's little personal
 // library inside his cottage is untouched. The old standalone site
 // west of the cottage becomes a reading garden (below).
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose, lowDetail } from './kit.js?v=20261229f';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, instances, canvasTexture, glow, rng, between, choose, lowDetail } from './kit.js?v=20261229g';
 import {
   GRAND_LOCAL as GRAND, LIBRARY_OFFSET, READING_NOOKS, BOOK_RUNS, stairY,
   COURTYARD, WALKWAY, COURTYARD_TREES, COURTYARD_LAMPS, COURTYARD_BENCHES,
   COURTYARD_FOUNTAINS, COURTYARD_HEDGES, LIBRARY_SIGN, fitSignFontSize,
-} from './grandLibraryData.js?v=20261229f';
+} from './grandLibraryData.js?v=20261229g';
+import { registerSwingDoor } from './doors.js?v=20261229g';
 
 const R = rng(20261224);
 const r = (a, b) => between(a, b, R);
@@ -167,9 +168,16 @@ export function buildGrandLibrary(scene, anim, snowables, { christmas = false } 
     (anim.bulbs ??= []).push(lampBall.material);
     glow(g, 1.15, [cx + sx, 6.62, z1 + 2.7], 0xffc070, 0.5);
   }
-  // double doors, one leaf ajar, brass handles, warm light inside
+  // double doors, brass handles, warm light inside; both leaves
+  // swing (Dec 29): each hinged at its jamb, opening away from
+  // whoever approaches, portico side or hall side
   for (const s of [-1, 1]) {
-    const leaf = group(g, [cx + s * 1.3, 0, z1], s < 0 ? 0.5 : 0);
+    const leaf = group(g, [cx + s * 1.3, 0, z1], 0);
+    registerSwingDoor(anim, {
+      id: s < 0 ? 'library-west' : 'library-east', hinge: leaf,
+      center: [cx + LIBRARY_OFFSET.x, z1 + LIBRARY_OFFSET.z],
+      normal: [0, 1], outsideSign: -s, open: 1.62, radius: 3.1,
+    });
     rbox(leaf, 1.28, 3.38, 0.12, panel, [-s * 0.64, 1.69, 0], [0, 0, 0], 0.02);
     rbox(leaf, 0.86, 1.5, 0.05, MAT.darkWood, [-s * 0.64, 2.35, 0.07], [0, 0, 0], 0.01);
     ball(leaf, 0.07, MAT.brass, [-s * 0.14, 1.55, 0.14]);

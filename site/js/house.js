@@ -1,6 +1,7 @@
 // The cottage, cut open like a dollhouse: library, bedroom and workshop, with a front garden face.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glow, glowTexture, rand, between, choose } from './kit.js?v=20261229f';
-import { puffState } from './smokePath.js?v=20261229f';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glow, glowTexture, rand, between, choose } from './kit.js?v=20261229g';
+import { puffState } from './smokePath.js?v=20261229g';
+import { registerSwingDoor } from './doors.js?v=20261229g';
 
 export const BOOK_COLORS = [0x6d3326, 0x4a3524, 0x7a5a30, 0x38432f, 0x5b2430, 0x2f3440, 0x8a6b3f, 0x553a2a];
 const bookMat = std(0xffffff, { map: TEX.spine, rough: 0.72 });
@@ -424,7 +425,10 @@ function shell(house, anim, snowables) {
   for (const z of [-3.1, -1.4]) rbox(wall, 0.46, 2.55, 0.16, MAT.darkWood, [0.08, 1.27, z]);
   rbox(wall, 0.46, 0.18, 1.86, MAT.darkWood, [0.08, 2.52, -2.25]);
   const door = group(wall, [0.22, 0, -3.02]);
-  door.rotation.y = 1.9;
+  // swinging cottage door: panel runs +z from the hinge, doorway
+  // faces +x to the porch, so an outside approach swings it inward
+  // with a negative rotation (Dec 29; was propped open at 1.9)
+  registerSwingDoor(anim, { id: 'cottage', hinge: door, center: [0.15, -2.25], normal: [1, 0], outsideSign: -1 });
   rbox(door, 0.1, 2.35, 1.5, MAT.clapboard, [0, 1.2, 0.76]);
   for (const y of [0.5, 1.8]) box(door, 0.13, 0.08, 1.3, MAT.iron, [0, y, 0.7]);
   ball(door, 0.06, MAT.brass, [0.09, 1.15, 1.3]);

@@ -7,9 +7,10 @@
 // centre table full of the goods the economy sells, price board
 // by the till. The old clearing is a meadow garden on the trail
 // into town.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture, instances, rng } from './kit.js?v=20261229f';
-import { SHOPS, SHOP_IDS, SHOP_DIM, SIGN_AT, SIGN_STYLE, SIGN_BACKING, GLASSHOUSE, APRON, apronAlpha, TRAIL, shopSpotPos, shopRotation, GOODS, GOODS_IDS } from './shopData.js?v=20261229f';
-import { pot, wateringCan } from './outdoors.js?v=20261229f';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture, instances, rng } from './kit.js?v=20261229g';
+import { SHOPS, SHOP_IDS, SHOP_DIM, SIGN_AT, SIGN_STYLE, SIGN_BACKING, GLASSHOUSE, APRON, apronAlpha, TRAIL, shopSpotPos, shopRotation, shopDoor, GOODS, GOODS_IDS } from './shopData.js?v=20261229g';
+import { pot, wateringCan } from './outdoors.js?v=20261229g';
+import { registerSwingDoor } from './doors.js?v=20261229g';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 const R = rng(7331);
@@ -233,12 +234,21 @@ function counterUnit(g, x, z) {
 
 // the door in its opening (local x 1.2..2.2, 1.9 tall — the same
 // door height as the town and the cottage), with its OPEN sign
-function doorUnit(g, shop, paneMat, style) {
+function doorUnit(g, anim, id, shop, paneMat, style) {
   const { x: dx0, w } = SHOP_DIM.door;
   // the slab stands ajar on its hinge, swung into the shop, so the
   // doorway is a real opening visitors walk through
   const hinge = group(g, [dx0 - w / 2, 0, SHOP_DIM.front]);
-  hinge.rotation.y = 0.95;
+  // swinging door (Dec 29): world centre/normal from the same
+  // shopDoor() nav uses, so swing-away matches the real street side
+  const sd = shopDoor(id);
+  const nx = sd.outside[0] - sd.inside[0]; const nz = sd.outside[1] - sd.inside[1];
+  const nl = Math.hypot(nx, nz) || 1;
+  registerSwingDoor(anim, {
+    id, hinge,
+    center: [(sd.outside[0] + sd.inside[0]) / 2, (sd.outside[1] + sd.inside[1]) / 2],
+    normal: [nx / nl, nz / nl], outsideSign: 1,
+  });
   const door = group(hinge, [w / 2, 0, 0]);
   if (style === 'ledged') {
     for (const dx of [-0.33, 0, 0.33]) rbox(door, 0.31, 1.9, 0.06, MAT.darkWood, [dx, 1.13, 0], [0, 0, 0], 0.01);
@@ -659,7 +669,7 @@ function buildTimber(scene, snowables, anim) {
   windowUnit(g, beam, paneMat);
   upperWindows(g, beam, paneMat, snowables);
   counterUnit(g, -1.3, 2.0);
-  doorUnit(g, shop, paneMat, 'ledged');
+  doorUnit(g, anim, 'hardware', shop, paneMat, 'ledged');
   interiorUnit(g, 'hardware');
   stockedInterior(g, anim, 'hardware');
 
@@ -758,7 +768,7 @@ function buildSeed(scene, snowables, anim) {
   for (const s of [-1, 1]) rbox(g, 0.14, eaveY - 0.18, 0.14, frame, [s * (SHOP_DIM.w / 2), (eaveY + 0.18) / 2, F], [0, 0, 0], 0.02);
 
   counterUnit(g, -0.4, F + 0.22);
-  doorUnit(g, shop, glass, 'glass');
+  doorUnit(g, anim, 'garden', shop, glass, 'glass');
   signUnit(g, anim, 'garden', shop);
   const post = group(g, [4.1, 0, 3.9]);
   cyl(post, 0.05, 0.06, 2.6, frame, [0, 1.3, 0], undefined, 8);
@@ -858,7 +868,7 @@ function buildInk(scene, snowables, anim) {
 
   // the counter stands inside, under the bay window
   counterUnit(g, SHOP_DIM.window.x, 2.0);
-  doorUnit(g, shop, paneMat, 'panel');
+  doorUnit(g, anim, 'books', shop, paneMat, 'panel');
   // a striped awning over the door only
   const awnTex = awningTexture(shop);
   const awn = own(add(g, new THREE.BoxGeometry(1.7, 0.035, 0.75), new THREE.MeshStandardMaterial({ map: awnTex, roughness: 0.95, side: THREE.DoubleSide }), [SHOP_DIM.door.x, 2.32, F + 0.32], [0.32, 0, 0]));

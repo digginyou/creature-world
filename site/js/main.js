@@ -6,42 +6,43 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261229f';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261229f';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261229f';
-import { makeRenovation } from './renovation.js?v=20261229f';
-import { makeGrove } from './grove.js?v=20261229f';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261229f';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261229f';
-import { lookoutGround } from './townLayout.js?v=20261229f';
-import { shopFloorY } from './shopData.js?v=20261229f';
-import { buildShops } from './shops.js?v=20261229f';
-import { buildTown } from './town.js?v=20261229f';
-import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261229f';
-import { keeperBlockers } from './townLifeData.js?v=20261229f';
-import { giftBlockers } from './giftSpots.js?v=20261229f';
-import { venueFloorY } from './townLifeData.js?v=20261229f';
-import { buildChristmas } from './christmas.js?v=20261229f';
-import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261229f';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261229f';
-import { makeSky, winnipegNow } from './sky.js?v=20261229f';
-import { expressionFor, WONDER_LINES } from './expression.js?v=20261229f';
-import { makeCreature } from './creature.js?v=20261229f';
-import { makeBelongings } from './belongings.js?v=20261229f';
-import { makeWalker, SPOTS } from './nav.js?v=20261229f';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261229f';
-import { dangerOutside, INDOORS } from './rules.js?v=20261229f';
-import { makeUI } from './ui.js?v=20261229f';
-import { placeFor } from './retention.js?v=20261229f';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261229f';
-import { makeControls } from './controls.js?v=20261229f';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261229f';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261229f';
-import { BUILDINGS } from './interiors.js?v=20261229f';
-import { groundHeight } from './terrain.js?v=20261229f';
-import { setLowDetail, mergeStatic } from './kit.js?v=20261229f';
-import { createCoralStyle, resolveCoralStyle, storedCoralStyle, persistCoralStyle, coralBlockers } from './coralStyle.js?v=20261229f';
-import { createMiniatureStyle, resolveMiniatureStyle, persistMiniatureStyle, miniatureBlockers } from './miniatureStyle.js?v=20261229f';
+import { buildHouse } from './house.js?v=20261229g';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261229g';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261229g';
+import { makeRenovation } from './renovation.js?v=20261229g';
+import { makeGrove } from './grove.js?v=20261229g';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261229g';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261229g';
+import { lookoutGround } from './townLayout.js?v=20261229g';
+import { shopFloorY } from './shopData.js?v=20261229g';
+import { buildShops } from './shops.js?v=20261229g';
+import { buildTown } from './town.js?v=20261229g';
+import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261229g';
+import { keeperBlockers } from './townLifeData.js?v=20261229g';
+import { giftBlockers } from './giftSpots.js?v=20261229g';
+import { venueFloorY } from './townLifeData.js?v=20261229g';
+import { buildChristmas } from './christmas.js?v=20261229g';
+import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261229g';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261229g';
+import { makeSky, winnipegNow } from './sky.js?v=20261229g';
+import { expressionFor, WONDER_LINES } from './expression.js?v=20261229g';
+import { makeCreature } from './creature.js?v=20261229g';
+import { makeBelongings } from './belongings.js?v=20261229g';
+import { makeWalker, SPOTS } from './nav.js?v=20261229g';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261229g';
+import { dangerOutside, INDOORS } from './rules.js?v=20261229g';
+import { makeUI } from './ui.js?v=20261229g';
+import { placeFor } from './retention.js?v=20261229g';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261229g';
+import { makeControls } from './controls.js?v=20261229g';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261229g';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261229g';
+import { BUILDINGS } from './interiors.js?v=20261229g';
+import { groundHeight } from './terrain.js?v=20261229g';
+import { setLowDetail, mergeStatic } from './kit.js?v=20261229g';
+import { createCoralStyle, resolveCoralStyle, storedCoralStyle, persistCoralStyle, coralBlockers } from './coralStyle.js?v=20261229g';
+import { createMiniatureStyle, resolveMiniatureStyle, persistMiniatureStyle, miniatureBlockers } from './miniatureStyle.js?v=20261229g';
+import { updateSwingDoors } from './doors.js?v=20261229g';
 
 let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
@@ -110,7 +111,7 @@ const MOOD = {
   town: { exposure: 0.86, sun: 0.95, env: 0.13, fill: 0.75 },
 };
 
-const anim = { flames: [], lamps: [], night: [], panes: [], bulbs: [], bulbHalos: [], updates: [] };
+const anim = { flames: [], lamps: [], night: [], panes: [], bulbs: [], bulbHalos: [], updates: [], doors: [] };
 const snowables = { seasonal: [], ground: [], paths: [], canopy: [], foliage: [], pines: [], hide: [], mounds: [], roofs: [], caps: [] };
 const uniforms = { uTime: { value: 0 }, uWind: { value: 0.1 } };
 
@@ -144,6 +145,8 @@ if (tier === 'low') {
   for (const f of anim.flames) { if (f.flame) exclude.add(f.flame); if (f.halo) exclude.add(f.halo); }
   for (const l of anim.lamps) if (l.mesh) exclude.add(l.mesh);
   for (const c of snowables.caps ?? []) exclude.add(c);
+  // swinging door panels stay unmerged or Low would freeze them shut
+  for (const d of anim.doors) d.hinge?.traverse((o) => exclude.add(o));
   for (const h of snowables.hide ?? []) if (h.mesh) exclude.add(h.mesh);
   mergeStatic(scene, exclude);
 }
@@ -875,6 +878,12 @@ function frameBody(now) {
   for (const halo of anim.bulbHalos) halo.opacity = haloOpacity(sky_state.night);
   for (const lamp of anim.lamps) lamp.light.intensity += (lamp.base * (walker.target === 'sleep' ? 0.35 : 1) - lamp.light.intensity) * k;
   for (const update of anim.updates) update(clock, dt, sky_state.weather);
+  // swinging doors (Dec 29): Noodle always, the visitor in Explore;
+  // panels are visual only, never blockers, so no door can trap anyone
+  updateSwingDoors(anim.doors, [
+    { x: creature.root.position.x, z: creature.root.position.z },
+    ...(mode === 'explore' ? [{ x: visitor.x, z: visitor.z }] : []),
+  ], dt);
   belongings.update(clock, dt, work, camera.position);
 
   grade.uniforms.time.value = clock % 10;

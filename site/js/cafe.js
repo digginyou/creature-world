@@ -9,9 +9,10 @@
 // opening hours, with a gentle idle sway. They are built after
 // the Low-tier static merge (main.js) so they stay animated and
 // can step away when closed.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture } from './kit.js?v=20261229f';
-import { VENUES, VENUE_IDS, KEEPERS, KEEPER_IDS, keeperOpen, venueFrontZ, venueBackZ, VENUE_FLOOR_Y, SHOP_KEEPER_LOCAL } from './townLifeData.js?v=20261229f';
-import { shopLocal, shopFacing } from './shopData.js?v=20261229f';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture } from './kit.js?v=20261229g';
+import { VENUES, VENUE_IDS, KEEPERS, KEEPER_IDS, keeperOpen, venueFrontZ, venueBackZ, VENUE_FLOOR_Y, SHOP_KEEPER_LOCAL } from './townLifeData.js?v=20261229g';
+import { shopLocal, shopFacing } from './shopData.js?v=20261229g';
+import { registerSwingDoor } from './doors.js?v=20261229g';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 
@@ -85,7 +86,9 @@ function buildVenue(scene, anim, id) {
   box(g, v.w, 0.08, v.d, own(std(0xd8c9a8, { map: TEX.planks, rough: 0.95 })), [v.cx, 2.62, v.cz]); // ceiling
   // door standing ajar on its hinge, OPEN sign in the glass
   const hinge = group(g, [v.doorX - 0.5, 0, z1]);
-  hinge.rotation.y = -0.85;
+  // swinging door (Dec 29): front faces +z, panel runs +x from the
+  // hinge, so an outside approach swings it inward positively
+  registerSwingDoor(anim, { id, hinge, center: [v.doorX, z1], normal: [0, 1], outsideSign: 1 });
   const door = group(hinge, [0.5, 0, 0]);
   const doorMat = own(std(id === 'cafe' ? 0x6e3b3b : 0x39505e, { map: TEX.wood, rough: 0.7 }));
   rbox(door, 1.0, 0.85, 0.06, doorMat, [0, 0.55, 0]);
