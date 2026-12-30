@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T15:05:23.815Z",
- "lastDecisionAt": "2026-12-30T15:05:23.815Z",
- "ticks": 653,
+ "updatedAt": "2026-12-30T15:50:38.026Z",
+ "lastDecisionAt": "2026-12-30T15:50:38.026Z",
+ "ticks": 654,
  "name": "Noodle",
- "energy": 82,
+ "energy": 79,
  "needs": {
-  "hunger": 58,
-  "happiness": 82,
+  "hunger": 64,
+  "happiness": 80,
   "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.23,
-   "tidiness": 72.18,
-   "pride": 66.74,
+   "tidiness": 72.24,
+   "pride": 66.82,
    "sentimentality": 74.73,
    "mischief": 46,
    "sociability": 62.8
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -77.4,
+    "strength": -77.8,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.7,
+    "strength": 43.6,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.1,
+    "strength": 39,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 27.6,
+    "strength": 27.5,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27.6,
+    "strength": 27.5,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -18.3,
+    "strength": -18.2,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 12,
+    "strength": 11.9,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3.6,
+    "strength": 3.5,
     "kind": "thing"
    }
   ],
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -5°C (feels -10°C), wind 15 km/h",
   "seedSnowpack": 0.0299,
-  "fetchedAt": "2026-12-30T15:45:15.950Z",
+  "fetchedAt": "2026-12-30T15:50:39.018Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
-  "activity": "joining bookshelf frame",
-  "thought": "I am persuading the oak frame that 90 degrees is not a matter of opinion. The clamps seem entirely cooperative today, which makes me deeply suspicious of their motives.",
-  "say": "Stay precisely square, or I will introduce you to my sanding block.",
+  "activity": "pottering",
+  "thought": "I am hammering a tiny wooden wedge into the bookshelf frame with the emotional gravity of sealing a structural vault against an impending ice age. The clamps watch me in silence.",
+  "say": "If this joint slips, civilization as we know it is over.",
   "mood": "focused",
   "source": "gemini"
  },
- "nextCuriosity": "whether wood can remember which side of the tree it liked",
+ "nextCuriosity": "whether glue develops feelings of betrayal",
  "books": [
   {
    "id": "book-2",
@@ -2239,22 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-17T22:25:14.306Z",
-   "clock": "2026-12-17 17:25",
-   "location": "workbench",
-   "text": "I have devised an infallible master-plan: I shall construct an architectural beacon of avian hospitality from scrap pine and rusty nails, completely ignoring the laws of load-bearing physics.",
-   "source": "gemini",
-   "weather": "clear, -8°C (feels -12°C), wind 6 km/h"
-  },
-  {
-   "at": "2026-12-17T23:10:18.966Z",
-   "clock": "2026-12-17 18:10",
-   "location": "shops",
-   "text": "My arms are like two restless pipe cleaners attempting to steer a ship, and my head is far too smooth for the gravity of tax law. I require hardware to secure my sanity and my bird feeder.",
-   "source": "gemini",
-   "weather": "clear, -9°C (feels -13°C), wind 6 km/h"
-  },
   {
    "at": "2026-12-17T23:55:19.363Z",
    "clock": "2026-12-17 18:55",
@@ -5468,6 +5452,22 @@
    "text": "I am persuading the oak frame that 90 degrees is not a matter of opinion. The clamps seem entirely cooperative today, which makes me deeply suspicious of their motives.",
    "source": "gemini",
    "weather": "cloudy, -5°C (feels -10°C), wind 14 km/h"
+  },
+  {
+   "at": "2026-12-30T15:50:38.026Z",
+   "clock": "2026-12-30 10:50",
+   "location": "workbench",
+   "text": "I still think about that day in the park. Past me had no idea. Present me barely does.",
+   "source": "callback",
+   "weather": "cloudy, -5°C (feels -10°C), wind 15 km/h"
+  },
+  {
+   "at": "2026-12-30T15:50:38.026Z",
+   "clock": "2026-12-30 10:50",
+   "location": "workbench",
+   "text": "I am hammering a tiny wooden wedge into the bookshelf frame with the emotional gravity of sealing a structural vault against an impending ice age. The clamps watch me in silence.",
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -10°C), wind 15 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -5475,10 +5475,10 @@
  "reflectedAt": "2026-12-30T04:00:15.341Z",
  "reno": {
   "stage": 4,
-  "progress": 71,
+  "progress": 72,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Nailed down the remaining roof shingles near the eaves with excessive precision."
+  "note": "Fitted the lower corner joints of the bookshelf frame and tapped the dowels home."
  },
  "wood": 0,
  "forest": {
@@ -5634,7 +5634,7 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 45,
+   "progress": 53,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
@@ -5646,7 +5646,7 @@
     "screws": 1,
     "sandpaper": 1
    },
-   "note": "Glued and clamped the vertical uprights to the bottom shelf board."
+   "note": "Joined the side uprights to the lower shelf support with glue and wooden pegs."
   }
  ],
  "structures": [
@@ -6801,7 +6801,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T15:05:23.815Z"
+  "at": "2026-12-30T15:50:38.026Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6843,8 +6843,8 @@
    "deadpan documentary narration",
    "callbacks to past events"
   ],
-  "lastCallbackTick": null,
-  "callbacks": 0,
+  "lastCallbackTick": 654,
+  "callbacks": 1,
   "runningJokes": []
  },
  "giftUse": {
@@ -6890,8 +6890,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "I measure twice and fret four times.",
-  "Glues have feelings too, mostly sticky ones.",
-  "My hands are long, my patience is finite."
+  "My hands are steady; my patience is weeping.",
+  "A 90-degree angle is a very strict personal boundary.",
+  "I didn't choose the woodworking life; the wood kept falling apart."
  ]
 }
