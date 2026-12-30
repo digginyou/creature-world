@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.1,
-  "feels": -8.2,
-  "wind": 9.4,
-  "gust": 23.8,
-  "visibility": 13100,
+  "temp": -3.8,
+  "feels": -7.7,
+  "wind": 7.8,
+  "gust": 22,
+  "visibility": 12400,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -92,9 +92,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -8°C), wind 9 km/h",
+  "summary": "cloudy, -4°C (feels -8°C), wind 8 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-30T01:00:18.915Z",
+  "fetchedAt": "2026-12-30T01:20:48.381Z",
   "stale": false
  },
  "now": {
@@ -5442,6 +5442,16 @@
    "text": "I am working on home bookshelf. I take it one small step at a time, and my long arms help more than they hinder.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -8°C), wind 9 km/h"
+  },
+  {
+   "at": "2026-12-30T01:11:40.570Z",
+   "clock": "2026-12-29 20:00",
+   "location": "park",
+   "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
+   "id": "photo-28",
+   "photoId": 28,
+   "source": "camera",
+   "weather": "cloudy, -4°C (feels -8°C), wind 9 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -5844,12 +5854,23 @@
    {
     "id": 28,
     "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-30T01:00:18.251Z",
+    "takenAt": "2026-12-30T01:11:40.570Z",
     "clock": "2026-12-29 20:00",
     "location": "park",
     "activity": "photographing home, park and Winterpeg",
-    "file": null,
+    "file": "28.jpg",
     "diaryId": "photo-28",
+    "quality": {
+     "mean": 0.321,
+     "white": 0,
+     "detail": 0.0387,
+     "pass": true,
+     "daylight": true,
+     "dark": 0.158,
+     "width": 1600,
+     "height": 900,
+     "bytes": 382500
+    },
     "shot": {
      "key": "wide-daytime-v10",
      "view": "homeParkWide",
@@ -5867,11 +5888,28 @@
     "activity": "photographing the library Christmas tree",
     "file": null,
     "diaryId": "photo-29",
+    "quality": {
+     "mean": 0.217,
+     "white": 0,
+     "detail": 0.0255,
+     "pass": false,
+     "daylight": false,
+     "dark": 0.251,
+     "width": 1600,
+     "height": 900,
+     "bytes": 253742
+    },
     "shot": {
      "key": "library-tree-v6",
      "view": "libraryTree",
      "preview": "winter",
      "season": "christmas"
+    },
+    "tries": 1,
+    "failure": {
+     "stage": "gate",
+     "message": "quality gate rejected (mean 0.217, white 0, detail 0.0255)",
+     "at": "2026-12-30T01:15:06.177Z"
     }
    }
   ],
