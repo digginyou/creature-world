@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T23:05:35.220Z",
- "lastDecisionAt": "2026-12-30T23:05:35.220Z",
- "ticks": 663,
+ "updatedAt": "2026-12-30T23:50:37.308Z",
+ "lastDecisionAt": "2026-12-30T23:50:37.308Z",
+ "ticks": 664,
  "name": "Noodle",
- "energy": 52,
+ "energy": 49,
  "needs": {
-  "hunger": 100,
-  "happiness": 61,
-  "curiosity": 4
+  "hunger": 58,
+  "happiness": 59,
+  "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.38,
-   "tidiness": 72.64,
-   "pride": 67.49,
+   "tidiness": 72.69,
+   "pride": 67.54,
    "sentimentality": 74.76,
    "mischief": 46,
-   "sociability": 62.8
+   "sociability": 62.77
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -79.7,
+    "strength": -80,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 45,
+    "strength": 44.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.1,
+    "strength": 38,
     "kind": "people"
    },
    {
-    "thing": "the library",
-    "strength": 26.6,
-    "kind": "place"
-   },
-   {
     "thing": "hot soup on a cold day",
-    "strength": 26.6,
+    "strength": 28.7,
     "kind": "food"
    },
    {
+    "thing": "the library",
+    "strength": 26.5,
+    "kind": "place"
+   },
+   {
     "thing": "blizzards",
-    "strength": -17.3,
+    "strength": -17.2,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 11,
+    "strength": 10.9,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 2.6,
+    "strength": 2.5,
     "kind": "thing"
    }
   ],
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -7°C), wind 14 km/h",
   "seedSnowpack": 0.0123,
-  "fetchedAt": "2026-12-30T23:45:20.074Z",
+  "fetchedAt": "2026-12-30T23:50:38.077Z",
   "stale": false
  },
  "now": {
-  "location": "park",
-  "activity": "building a stone cairn",
-  "thought": "I venture into the park to start a new project. The snow crunching beneath my long feet sounds like someone eating very loud crackers. I begin stacking pebbles into a proper cairn, because a pile of stones needs a strong sense of architectural ambition.",
-  "say": "These rocks are far heavier than their résumé suggested.",
+  "location": "home",
+  "activity": "eating vegetable soup",
+  "thought": "The soup is warm, but it remains stubbornly liquid, unlike my recent architectural attempts in the park. It is almost insulting how quickly a hot bowl loses its steam when I look away to contemplate the physics of my spoon.",
+  "say": "My bowl has decided to cool down entirely out of spite.",
   "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "how gravity chooses which rocks to knock over",
+ "nextCuriosity": "how do spoons affect the cooling rate of liquids",
  "books": [
   {
    "id": "book-2",
@@ -2239,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-18T06:30:13.260Z",
-   "clock": "2026-12-18 01:30",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "source": "instinct",
-   "weather": "clear, -12°C (feels -17°C), wind 7 km/h"
-  },
   {
    "at": "2026-12-18T07:15:16.154Z",
    "clock": "2026-12-18 02:15",
@@ -5468,6 +5460,14 @@
    "text": "I venture into the park to start a new project. The snow crunching beneath my long feet sounds like someone eating very loud crackers. I begin stacking pebbles into a proper cairn, because a pile of stones needs a strong sense of architectural ambition.",
    "source": "gemini",
    "weather": "cloudy, -3°C (feels -8°C), wind 13 km/h"
+  },
+  {
+   "at": "2026-12-30T23:50:37.308Z",
+   "clock": "2026-12-30 18:50",
+   "location": "home",
+   "text": "The soup is warm, but it remains stubbornly liquid, unlike my recent architectural attempts in the park. It is almost insulting how quickly a hot bowl loses its steam when I look away to contemplate the physics of my spoon.",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -7°C), wind 14 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -5475,12 +5475,12 @@
  "reflectedAt": "2026-12-30T04:00:15.341Z",
  "reno": {
   "stage": 4,
-  "progress": 79,
+  "progress": 82,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted the last roof boards over the extension rafters and secured them with heavy nails."
+  "note": "Took a break from the roof to eat; the shingles are waiting, but my stomach insisted on a lunch break."
  },
- "wood": 30,
+ "wood": 28.5,
  "forest": {
   "slots": {
    "0": {
@@ -6835,7 +6835,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T23:05:35.220Z"
+  "at": "2026-12-30T23:50:37.308Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6924,10 +6924,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My elbows have reached a diplomatic agreement with the rafters.",
-  "Sandpaper is just a very small, very abrasive geologist.",
-  "I trust arithmetic as far as I can throw a ledger.",
-  "Gravity is entirely untrustworthy.",
-  "A stack of stones is just a tower with commitment issues."
+  "I am currently busy being lukewarm.",
+  "Did you hear that? The spoon just sighed.",
+  "I have too many thoughts and not enough soup."
  ]
 }
