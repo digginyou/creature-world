@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T12:45:19.801Z",
- "lastDecisionAt": "2026-12-30T12:45:19.801Z",
- "ticks": 650,
+ "updatedAt": "2026-12-30T13:35:17.134Z",
+ "lastDecisionAt": "2026-12-30T13:35:17.134Z",
+ "ticks": 651,
  "name": "Noodle",
- "energy": 91,
+ "energy": 88,
  "needs": {
-  "hunger": 40,
-  "happiness": 88,
-  "curiosity": 10
+  "hunger": 46,
+  "happiness": 86,
+  "curiosity": 6
  },
  "personality": {
   "traits": {
    "bravery": 40.23,
-   "tidiness": 72,
-   "pride": 66.5,
+   "tidiness": 72.06,
+   "pride": 66.58,
    "sentimentality": 74.73,
    "mischief": 46,
    "sociability": 62.8
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -76.2,
+    "strength": -76.6,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44,
+    "strength": 43.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.4,
+    "strength": 39.3,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 27.9,
+    "strength": 27.8,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27.9,
+    "strength": 27.8,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -18.6,
+    "strength": -18.5,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 12.3,
+    "strength": 12.2,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3.9,
+    "strength": 3.8,
     "kind": "thing"
    }
   ],
@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4,
-  "feels": -9,
-  "wind": 15.4,
-  "gust": 33.5,
-  "visibility": 13100,
+  "temp": -4.3,
+  "feels": -9.3,
+  "wind": 14.9,
+  "gust": 34.2,
+  "visibility": 12900,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -94,23 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -9°C), wind 15 km/h",
   "seedSnowpack": 0.0299,
-  "fetchedAt": "2026-12-30T13:15:22.422Z",
+  "fetchedAt": "2026-12-30T13:35:17.850Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "polishing visitor gift",
-  "thought": "I am polishing visitor gift. I take it one small step at a time, and my long arms help more than they hinder.",
-  "say": "Good morning, tiny porcelain top. Do try not to spin off the…",
-  "mood": "sentimental",
-  "source": "gemini",
-  "giftUse": {
-   "id": "gift-22",
-   "name": "spinning porcelain top",
-   "from": "Ryf"
-  }
+  "location": "workbench",
+  "activity": "sawing bookshelf planks",
+  "thought": "I suspect the saw thinks it is doing all the work just because it makes the most noise, but my arm is the one providing the existential dread.",
+  "say": "Hold still, little board, we are measuring your destiny.",
+  "mood": "focused",
+  "source": "gemini"
  },
- "nextCuriosity": "the velocity of falling dust motes",
+ "nextCuriosity": "how saws decide which way to wander",
  "books": [
   {
    "id": "book-2",
@@ -2244,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-17T20:05:15.544Z",
-   "clock": "2026-12-17 15:05",
-   "location": "home",
-   "text": "I learned that badgers have very loose skin so predators cannot bite them properly, which clearly proves evolution is just a series of dramatic fabric fitting adjustments.",
-   "source": "gemini",
-   "weather": "clear, -7°C (feels -12°C), wind 10 km/h"
-  },
   {
    "at": "2026-12-17T20:55:13.363Z",
    "clock": "2026-12-17 15:55",
@@ -5471,6 +5458,14 @@
    "text": "I am polishing visitor gift. I take it one small step at a time, and my long arms help more than they hinder.",
    "source": "gemini",
    "weather": "foggy, -4°C (feels -9°C), wind 15 km/h"
+  },
+  {
+   "at": "2026-12-30T13:35:17.134Z",
+   "clock": "2026-12-30 08:35",
+   "location": "workbench",
+   "text": "I suspect the saw thinks it is doing all the work just because it makes the most noise, but my arm is the one providing the existential dread.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -9°C), wind 15 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -5478,10 +5473,10 @@
  "reflectedAt": "2026-12-30T04:00:15.341Z",
  "reno": {
   "stage": 4,
-  "progress": 68,
+  "progress": 69,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Wiped down the newly nailed roof braces with an old woolen rag."
+  "note": "Fitted the final cedar shingle near the eave with three galvanized nails."
  },
  "wood": 0,
  "forest": {
@@ -5637,7 +5632,7 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 26,
+   "progress": 34,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
@@ -5649,7 +5644,7 @@
     "screws": 1,
     "sandpaper": 1
    },
-   "note": "Measured and marked the pine boards for the bookshelf sides."
+   "note": "Sawed the second pine board down to the exact millimeter required for the lower shelf tier."
   }
  ],
  "structures": [
@@ -5907,11 +5902,21 @@
      "message": "quality gate rejected (mean 0.217, white 0, detail 0.0255)",
      "at": "2026-12-30T01:35:24.956Z"
     }
+   },
+   {
+    "id": 30,
+    "caption": "Sawdust settling on my workbench like an extremely opinionated snowstorm.",
+    "takenAt": "2026-12-30T13:35:17.134Z",
+    "clock": "2026-12-30 08:35",
+    "location": "workbench",
+    "activity": "sawing bookshelf planks",
+    "file": null,
+    "diaryId": "photo-30"
    }
   ],
-  "nextId": 30,
-  "lastDay": null,
-  "todayCount": 0
+  "nextId": 31,
+  "lastDay": "2026-12-30",
+  "todayCount": 1
  },
  "social": {
   "posts": [
@@ -6783,7 +6788,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T12:45:19.801Z"
+  "at": "2026-12-30T13:35:17.134Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6872,8 +6877,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Gravity is just an opinion held by the floor.",
-  "My thimbles demand absolute silence during inspection.",
-  "A well-dusted shelf is a silent victory."
+  "My sawdust collection is growing rather ambitious.",
+  "Even the ruler is slightly skeptical of my straight lines.",
+  "A proper shelf should hold at least three gravity experiments."
  ]
 }
