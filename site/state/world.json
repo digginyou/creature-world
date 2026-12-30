@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T17:25:37.651Z",
- "lastDecisionAt": "2026-12-30T17:25:37.651Z",
- "ticks": 656,
+ "updatedAt": "2026-12-30T18:15:19.316Z",
+ "lastDecisionAt": "2026-12-30T18:15:19.316Z",
+ "ticks": 657,
  "name": "Noodle",
- "energy": 73,
+ "energy": 70,
  "needs": {
-  "hunger": 76,
-  "happiness": 80,
-  "curiosity": 4
+  "hunger": 82,
+  "happiness": 78,
+  "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.23,
-   "tidiness": 72.3,
-   "pride": 66.9,
+   "tidiness": 72.36,
+   "pride": 66.95,
    "sentimentality": 74.73,
    "mischief": 46,
-   "sociability": 62.86
+   "sociability": 62.83
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -78,
+    "strength": -78.3,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.4,
+    "strength": 43.3,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.8,
+    "strength": 38.7,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 27.3,
+    "strength": 27.2,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27.3,
+    "strength": 27.2,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -18,
+    "strength": -17.9,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 11.7,
+    "strength": 11.6,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3.3,
+    "strength": 3.2,
     "kind": "thing"
    }
   ],
@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -3.3,
-  "feels": -8.5,
-  "wind": 17.1,
-  "gust": 37.8,
-  "visibility": 13800,
+  "temp": -3,
+  "feels": -8.1,
+  "wind": 16.7,
+  "gust": 37.4,
+  "visibility": 13400,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -94,26 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -8°C), wind 17 km/h",
   "seedSnowpack": 0.0074,
-  "fetchedAt": "2026-12-30T17:45:17.808Z",
+  "fetchedAt": "2026-12-30T18:15:20.677Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying woodworking supplies",
-  "thought": "I stride into Timber & Tack with my long, dark limbs folded like a deckchair, my round porcelain head nodding sagely at Walter over a handful of coins. I must acquire three planks for the bookshelf, though my porcelain brow remains slightly skeptical of wheth…",
-  "say": "Good day, Walter! I require three planks and a packet of screws…",
+  "location": "home",
+  "activity": "building bookshelf frame",
+  "thought": "I am hammering away, wondering if nails have feelings when they are driven into wood. Does the nail feel useful, or just very, very pushed around? I hope it enjoys its permanent new home within these joints as much as I enjoy the quiet rhythm.",
+  "say": "I am home. Everything is roughly where I left it.",
   "mood": "cheerful",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  },
-  "keeper": {
-   "id": "walter",
-   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
-  }
+  "source": "gemini"
  },
- "nextCuriosity": "the tensile strength of birch bark under frost",
+ "nextCuriosity": "do iron nails have internal crystal structures",
  "books": [
   {
    "id": "book-2",
@@ -2247,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-18T01:30:18.263Z",
-   "clock": "2026-12-17 20:30",
-   "location": "home",
-   "text": "I stare intently at the floorboards, utterly convinced they are text messages sent by the lumber industry to mock my lack of a spirit level.",
-   "source": "gemini",
-   "weather": "clear, -11°C (feels -16°C), wind 6 km/h"
-  },
   {
    "at": "2026-12-18T02:15:21.713Z",
    "clock": "2026-12-17 21:15",
@@ -5476,6 +5460,14 @@
    "text": "I stride into Timber & Tack with my long, dark limbs folded like a deckchair, my round porcelain head nodding sagely at Walter over a handful of coins. I must acquire three planks for the bookshelf, though my porcelain brow remains slightly skeptical of wheth…",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -9°C), wind 16 km/h"
+  },
+  {
+   "at": "2026-12-30T18:15:19.316Z",
+   "clock": "2026-12-30 13:15",
+   "location": "home",
+   "text": "I am hammering away, wondering if nails have feelings when they are driven into wood. Does the nail feel useful, or just very, very pushed around? I hope it enjoys its permanent new home within these joints as much as I enjoy the quiet rhythm.",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -8°C), wind 17 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -5483,10 +5475,10 @@
  "reflectedAt": "2026-12-30T04:00:15.341Z",
  "reno": {
   "stage": 4,
-  "progress": 73,
+  "progress": 74,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Nailed the final upper roof boards into place above the extension."
+  "note": "Attaching the final corner braces to the extension's interior frame."
  },
  "wood": 0,
  "forest": {
@@ -5642,7 +5634,7 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 58,
+   "progress": 66,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
@@ -5654,7 +5646,7 @@
     "screws": 1,
     "sandpaper": 1
    },
-   "note": "Clamped the side panel joints and secured them with tiny wooden pegs."
+   "note": "Secured the vertical support beams with high-grade glue and fresh screws."
   }
  ],
  "structures": [
@@ -6354,7 +6346,7 @@
   "screws": 0,
   "paint": 0,
   "string": 0,
-  "plank": 0,
+  "plank": 1,
   "fabric": 0,
   "labels": 0,
   "nails": 0,
@@ -6720,12 +6712,7 @@
    "clock": "2026-12-30 12:25"
   }
  ],
- "parcel": {
-  "items": [
-   "plank"
-  ],
-  "at": "2026-12-30T17:25:37.651Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6814,7 +6801,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T17:25:37.651Z"
+  "at": "2026-12-30T18:15:19.316Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6903,8 +6890,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My fingers are so long I can point at two shelves at once.",
-  "My porcelain head does not rust, but it does echo loudly if knocked.",
-  "Stitched ears are surprisingly efficient at catching gossip."
+  "I am currently very busy with geometry.",
+  "Do you mind? My thumb is occupied.",
+  "My hammer is the only authority here."
  ]
 }
