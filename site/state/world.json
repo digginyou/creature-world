@@ -1,13 +1,13 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T04:45:17.752Z",
- "lastDecisionAt": "2026-12-30T04:45:17.752Z",
- "ticks": 640,
+ "updatedAt": "2026-12-30T05:35:34.769Z",
+ "lastDecisionAt": "2026-12-30T05:35:34.769Z",
+ "ticks": 641,
  "name": "Noodle",
- "energy": 55,
+ "energy": 64,
  "needs": {
-  "hunger": 56,
-  "happiness": 72,
+  "hunger": 58,
+  "happiness": 73,
   "curiosity": 0
  },
  "personality": {
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -76.7,
+    "strength": -76.6,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 45,
+    "strength": 44.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.2,
+    "strength": 37.1,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 28.9,
+    "strength": 28.8,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.9,
+    "strength": 28.8,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -19.6,
+    "strength": -19.5,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 7.7,
+    "strength": 7.6,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 2.3,
+    "strength": 2.2,
     "kind": "thing"
    }
   ],
@@ -94,14 +94,14 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -7°C), wind 7 km/h",
   "seedSnowpack": 0.0029,
-  "fetchedAt": "2026-12-30T05:30:27.268Z",
+  "fetchedAt": "2026-12-30T05:35:35.907Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... the kettle knows everything...",
-  "say": "mmnh... library is closed...",
+  "thought": "zzz... my fingers are filing a report...",
+  "say": "zzz... tell the snow later...",
   "mood": "sleepy",
   "source": "instinct"
  },
@@ -2239,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-17T12:00:23.177Z",
-   "clock": "2026-12-17 07:00",
-   "location": "home",
-   "text": "Morning docudrama: Subject stands upright, staring blankly at frozen air while attempting to correlate pine joists with human dignity. The saw screeches. The floor ignores it completely.",
-   "source": "gemini",
-   "weather": "clear, -9°C (feels -13°C), wind 7 km/h"
-  },
   {
    "at": "2026-12-17T12:50:13.414Z",
    "clock": "2026-12-17 07:50",
@@ -5466,6 +5458,14 @@
    "text": "zzz... the kettle knows everything...",
    "source": "instinct",
    "weather": "cloudy, -4°C (feels -7°C), wind 6 km/h"
+  },
+  {
+   "at": "2026-12-30T05:35:34.769Z",
+   "clock": "2026-12-30 00:35",
+   "location": "home",
+   "text": "zzz... my fingers are filing a report...",
+   "source": "instinct",
+   "weather": "cloudy, -3°C (feels -7°C), wind 7 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
