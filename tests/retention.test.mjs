@@ -62,8 +62,8 @@ test('first minute: three small things, each with a reaction and a diary promise
   assert.match(ui, /data-tab="quotes"|tab === 'quotes'/);
   assert.match(html, /data-tab="quotes"/);
   assert.match(html, /id="openMap"/);
-  assert.match(html, /style\.css\?v=20261229d/);
-  assert.match(html, /main\.js\?v=20261229d/);
+  assert.match(html, /style\.css\?v=20261229e/);
+  assert.match(html, /main\.js\?v=20261229e/);
   // the two camera buttons are still the only mode buttons
   assert.equal((html.match(/data-mode=/g) ?? []).length, 2);
 });

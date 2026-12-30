@@ -22,8 +22,8 @@
 // rect grows from 118x54 to 254x108: 4.3x the footprint, ~3.7x the
 // buildings.
 
-import { SHOPS, SHOP_DIM } from './shopData.js?v=20261229d';
-import { LIBRARY_LOT, onLibraryLot } from './grandLibraryData.js?v=20261229d';
+import { SHOPS, SHOP_DIM } from './shopData.js?v=20261229e';
+import { LIBRARY_LOT, onLibraryLot } from './grandLibraryData.js?v=20261229e';
 
 function rng(seed = 1) {
   let s = seed >>> 0;
@@ -542,8 +542,8 @@ export const SIGNPOSTS = [
     blades: [
       { text: 'Home & Meadow', dir: [-1, -0.25] },
       { text: 'Main Street', dir: [1, 0] },
-      { text: 'Public Library', dir: [1, 0.3] }, // centre of town, off Elm Avenue
-      { text: 'Hotel Winterpeg', dir: [1, 0.3] },
+      { text: 'Public Library', dir: [1, 0.55] }, // centre of town, off Elm Avenue
+      { text: 'Hotel Winterpeg', dir: [1, 0.05] },
     ],
   },
   {
@@ -559,9 +559,9 @@ export const SIGNPOSTS = [
     x: 67.2, z: 36.8, // plaza north-west corner, clear of the cross street
     blades: [
       { text: 'Fountain', dir: [0.85, 0.65] },
-      { text: 'Clock Tower', dir: [1, 0.12] },
+      { text: 'Clock Tower', dir: [1, -0.05] },
       { text: 'Main Street', dir: [0.1, -1] },
-      { text: 'Public Library', dir: [1, 0.3] },
+      { text: 'Public Library', dir: [1, 0.45] },
     ],
   },
   {
@@ -620,6 +620,32 @@ export const SIGNPOSTS = [
   },
 ];
 
+
+// Street-name signs at EVERY intersection (2026-12-29, user: signs
+// were "wacky", each corner needs a clear sign pointed correctly).
+// Cross streets were unnamed; they get winter-tree lane names west
+// to east. One post on the south-east sidewalk corner of each
+// crossing, two perpendicular blades: the avenue blade runs along
+// its avenue (readable from the cross street), the lane blade runs
+// along its lane (readable from the avenue). Blades are centred on
+// the post and lettered on both faces, so no face is mirrored and
+// neither blade falsely points one way along a two-way street.
+export const CROSS_STREET_NAMES = {
+  38: 'BIRCH LANE', 62: 'PINE LANE', 86: 'CEDAR LANE', 110: 'MAPLE LANE',
+  134: 'LIBRARY LANE', 158: 'SPRUCE LANE', 182: 'JUNIPER LANE',
+  206: 'WILLOW LANE', 230: 'PARK LANE',
+};
+export const AVENUES = [
+  { name: 'MAIN STREET', z: MAIN_Z, half: MAIN_HALF },
+  { name: 'ELM AVENUE', z: ELM_Z, half: ELM_HALF },
+  { name: 'MARKET STREET', z: MARKET_Z, half: MARKET_HALF },
+];
+export const STREET_SIGNS = AVENUES.flatMap((av) => CROSS.map((cx) => ({
+  x: cx + CROSS_HALF + 1.1, // south-east corner, on the sidewalk
+  z: av.z + av.half + 1.1, // clear of both carriageways and fronts
+  avenue: av.name, lane: CROSS_STREET_NAMES[cx], cx, avenueZ: av.z,
+})));
+
 // axis-aligned solid boxes for the camera, in interiors.js terms
 export function townBlockers() {
   // café/bakery are enterable (Phase 1): their wall/furniture
@@ -638,7 +664,10 @@ export function townBlockers() {
     boxes.push({ x0: t.x - 0.22, x1: t.x + 0.22, y0: 0, y1: 2.2 * t.s, z0: t.z - 0.22, z1: t.z + 0.22 }); // trunk
   }
   for (const p of SIGNPOSTS) {
-    boxes.push({ x0: p.x - 0.18, x1: p.x + 0.18, y0: 0, y1: 3.4, z0: p.z - 0.18, z1: p.z + 0.18 }); // signpost
+    boxes.push({ x0: p.x - 0.18, x1: p.x + 0.18, y0: 0, y1: 3.9, z0: p.z - 0.18, z1: p.z + 0.18 }); // signpost
+  }
+  for (const p of STREET_SIGNS) {
+    boxes.push({ name: 'street sign', x0: p.x - 0.16, x1: p.x + 0.16, y0: 0, y1: 3.6, z0: p.z - 0.16, z1: p.z + 0.16 });
   }
   // the skating pond, the lookout platform, the market stalls and
   // the park entrance sign are solid too

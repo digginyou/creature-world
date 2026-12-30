@@ -11,7 +11,7 @@
 // the Menu toggle this visit only; reload/toggle-off = classic.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { townLayout, townTrees } from './townLayout.js?v=20261229d';
+import { townLayout, townTrees } from './townLayout.js?v=20261229e';
 
 export function resolveMiniatureStyle(params) {
   return params.get('style') === 'miniature';

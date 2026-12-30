@@ -5,13 +5,13 @@
 // A whole town for about twenty draw calls.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng, canvasTexture } from './kit.js?v=20261229d';
+import { rng, canvasTexture } from './kit.js?v=20261229e';
 import {
-  townLayout, townTrees, SIGNPOSTS, MAIN_Z, ELM_Z, MARKET_Z, CROSS,
+  townLayout, townTrees, SIGNPOSTS, STREET_SIGNS, MAIN_Z, ELM_Z, MARKET_Z, CROSS,
   TOWN_X0, TOWN_X1, MAIN_HALF, CROSS_HALF, ELM_HALF, MARKET_HALF,
   PARK, POND, LOOKOUT, MARKET_STALLS, yardFence, POWER_POLE_ROWS,
-} from './townLayout.js?v=20261229d';
-import { snowCover, capsVisible } from './snowCover.js?v=20261229d';
+} from './townLayout.js?v=20261229e';
+import { snowCover, capsVisible } from './snowCover.js?v=20261229e';
 
 // layout comes from townLayout.js (shared with the camera's blockers);
 // this stream only picks colours, windows and other dressing
@@ -293,10 +293,10 @@ function paintBlade(g, text, arrowLeft = false, y0 = 0) {
     g.lineWidth = 6;
     g.strokeRect(5, y0 + 5, 630, 86);
     g.fillStyle = '#f7ecd2';
-    g.font = '700 50px Georgia, serif';
+    g.font = '800 56px Arial, sans-serif';
     g.textAlign = 'left';
     g.textBaseline = 'middle';
-    g.fillText(text, textX, y0 + 52, 440);
+    g.fillText(text.toUpperCase(), textX, y0 + 52, 440);
     // arrow shaft and head at the tip end, amber so it reads in fog
     g.fillStyle = '#ffbe66';
     if (arrowLeft) {
@@ -311,6 +311,21 @@ function paintBlade(g, text, arrowLeft = false, y0 = 0) {
       g.fill();
     }
   }
+}
+
+// a street-name blade: deep green board, big cream capitals, amber
+// border — readable at a glance from across the intersection
+function paintStreetSign(g, text, y0 = 0) {
+  g.fillStyle = '#173d2a';
+  g.fillRect(0, y0, 768, 128);
+  g.strokeStyle = '#ffbe66';
+  g.lineWidth = 8;
+  g.strokeRect(7, y0 + 7, 754, 114);
+  g.fillStyle = '#fff6dd';
+  g.font = '800 68px Arial, sans-serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText(text, 384, y0 + 68, 720);
 }
 
 export function buildTown(scene, anim) {
@@ -746,25 +761,25 @@ export function buildTown(scene, anim) {
   // the plaza and the east end)
   const bladeFaces = [];
   for (const post of SIGNPOSTS) {
-    cyl(solid, 0.08, 0.11, 3.9, 0x4a3826, post.x, 1.95, post.z, 7);
-    ball(solid, 0.14, 0xffbe66, post.x, 4.02, post.z, 8);
+    cyl(solid, 0.09, 0.12, 4.4, 0x4a3826, post.x, 2.2, post.z, 7);
+    ball(solid, 0.15, 0xffbe66, post.x, 4.52, post.z, 8);
     const finialCap = new THREE.SphereGeometry(0.12, 7, 5); finialCap.scale(1, 0.45, 1);
-    put(caps, finialCap, SNOW, post.x, 4.13, post.z);
+    put(caps, finialCap, SNOW, post.x, 4.63, post.z);
     post.blades.forEach((blade, i) => {
       const len = Math.hypot(blade.dir[0], blade.dir[1]) || 1;
       const dx = blade.dir[0] / len; const dz = blade.dir[1] / len;
       const ry = -Math.atan2(dz, dx);
-      const y = 3.5 - i * 0.64;
+      const y = 3.9 - i * 0.68;
       // the pointed board itself
       const shape = new THREE.Shape();
-      shape.moveTo(0, -0.27); shape.lineTo(2.8, -0.27); shape.lineTo(3.55, 0);
-      shape.lineTo(2.8, 0.27); shape.lineTo(0, 0.27); shape.closePath();
+      shape.moveTo(0, -0.32); shape.lineTo(2.8, -0.32); shape.lineTo(3.6, 0);
+      shape.lineTo(2.8, 0.32); shape.lineTo(0, 0.32); shape.closePath();
       const board = new THREE.ExtrudeGeometry(shape, { depth: 0.07, bevelEnabled: false });
       board.translate(0, 0, -0.035);
       put(solid, board, 0x2e2419, post.x, y, post.z, ry);
       // snow along the blade's top edge
       const cxp = post.x + dx * 1.55; const czp = post.z + dz * 1.55;
-      box(caps, 2.9, 0.1, 0.14, SNOW, cxp, y + 0.3, czp, ry);
+      box(caps, 2.9, 0.1, 0.14, SNOW, cxp, y + 0.35, czp, ry);
       // lettered faces, both sides, collected for one atlas mesh
       for (const sideSign of [1, -1]) {
         const px = -dz * sideSign; const pz = dx * sideSign; // blade normal
@@ -782,7 +797,7 @@ export function buildTown(scene, anim) {
       bladeFaces.forEach((f, i) => paintBlade(g, f.text, f.arrowLeft, i * 96));
     });
     const planes = bladeFaces.map((f, i) => {
-      const geo = new THREE.PlaneGeometry(3.3, 0.5);
+      const geo = new THREE.PlaneGeometry(3.3, 0.6);
       const uv = geo.attributes.uv;
       for (let k = 0; k < uv.count; k += 1) {
         uv.setY(k, (bladeFaces.length - 1 - i + uv.getY(k)) / bladeFaces.length);
@@ -794,7 +809,46 @@ export function buildTown(scene, anim) {
     // readable in fog and at dusk, like a lit sign
     scene.add(new THREE.Mesh(
       mergeAll(planes, true),
-      new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.38, roughness: 0.8 }),
+      new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.5, roughness: 0.8 }),
+    ));
+  }
+
+  // --- street-name signs: one post per intersection corner ---
+  // Avenue blade along x (faces +/-z, read from the lane), lane
+  // blade along z (faces +/-x, read from the avenue). Each face is
+  // its own plane rotated to face outward, so lettering is never
+  // mirrored; boards are centred on the post (two-way streets).
+  {
+    const faces = [];
+    for (const s of STREET_SIGNS) {
+      cyl(solid, 0.07, 0.1, 3.7, 0x2e4a38, s.x, 1.85, s.z, 8);
+      ball(solid, 0.13, 0xffbe66, s.x, 3.82, s.z, 8);
+      box(solid, 4.6, 0.68, 0.09, 0x173d2a, s.x, 3.28, s.z); // avenue blade
+      box(solid, 0.09, 0.68, 4.6, 0x173d2a, s.x, 2.52, s.z); // lane blade
+      box(caps, 4.6, 0.09, 0.16, SNOW, s.x, 3.66, s.z);
+      box(caps, 0.16, 0.09, 4.6, SNOW, s.x, 2.9, s.z);
+      faces.push(
+        { text: s.avenue, x: s.x, y: 3.28, z: s.z + 0.055, ry: 0 },
+        { text: s.avenue, x: s.x, y: 3.28, z: s.z - 0.055, ry: Math.PI },
+        { text: s.lane, x: s.x + 0.055, y: 2.52, z: s.z, ry: Math.PI / 2 },
+        { text: s.lane, x: s.x - 0.055, y: 2.52, z: s.z, ry: -Math.PI / 2 },
+      );
+    }
+    const tex = canvasTexture(768, 128 * faces.length, (g) => {
+      faces.forEach((f, i) => paintStreetSign(g, f.text, i * 128));
+    });
+    const planes = faces.map((f, i) => {
+      const geo = new THREE.PlaneGeometry(4.5, 0.62);
+      const uv = geo.attributes.uv;
+      for (let k = 0; k < uv.count; k += 1) {
+        uv.setY(k, (faces.length - 1 - i + uv.getY(k)) / faces.length);
+      }
+      geo.applyMatrix4(new THREE.Matrix4().makeRotationY(f.ry).setPosition(f.x, f.y, f.z));
+      return geo;
+    });
+    scene.add(new THREE.Mesh(
+      mergeAll(planes, true),
+      new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.55, roughness: 0.7 }),
     ));
   }
 
