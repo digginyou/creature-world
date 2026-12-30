@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T10:21:02.561Z",
- "lastDecisionAt": "2026-12-30T10:21:02.561Z",
- "ticks": 647,
+ "updatedAt": "2026-12-30T11:10:15.522Z",
+ "lastDecisionAt": "2026-12-30T11:10:15.522Z",
+ "ticks": 648,
  "name": "Noodle",
- "energy": 100,
+ "energy": 97,
  "needs": {
-  "hunger": 70,
-  "happiness": 79,
-  "curiosity": 0
+  "hunger": 76,
+  "happiness": 81,
+  "curiosity": 4
  },
  "personality": {
   "traits": {
@@ -17,42 +17,42 @@
    "pride": 66.45,
    "sentimentality": 74.64,
    "mischief": 46,
-   "sociability": 62.52
+   "sociability": 62.58
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -76,
+    "strength": -75.9,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44.3,
+    "strength": 44.2,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 36.5,
+    "strength": 36.4,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 28.2,
+    "strength": 28.1,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.2,
+    "strength": 28.1,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -18.9,
+    "strength": -18.8,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 7,
+    "strength": 6.9,
     "kind": "food"
    }
   ],
@@ -74,11 +74,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -3.8,
-  "feels": -8.7,
-  "wind": 14.4,
-  "gust": 32,
-  "visibility": 13300,
+  "temp": -4,
+  "feels": -8.9,
+  "wind": 13.9,
+  "gust": 30.6,
+  "visibility": 13900,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -89,18 +89,26 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -9°C), wind 14 km/h",
   "seedSnowpack": 0.0029,
-  "fetchedAt": "2026-12-30T10:30:17.541Z",
+  "fetchedAt": "2026-12-30T11:10:16.201Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "sleeping",
-  "thought": "zzz... five more winters...",
-  "say": "zzz... the ears are off duty...",
-  "mood": "sleepy",
-  "source": "instinct"
+  "location": "shops",
+  "activity": "buying supplies at Timber & Tack",
+  "thought": "I entered Timber & Tack to find Walter. My pockets feel light, and my house feels incomplete without that bookshelf. The shop is filled with the smell of sawdust, which is definitely more agreeable than the smell of my own frozen toes.",
+  "say": "Hello Walter, I am here for a very serious sheet of sandpaper.",
+  "mood": "content",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  },
+  "keeper": {
+   "id": "walter",
+   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
+  }
  },
- "nextCuriosity": "Mineral adhesives in cold climates",
+ "nextCuriosity": "how trees decide which branch to grow next",
  "books": [
   {
    "id": "book-2",
@@ -2234,14 +2242,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-17T17:40:36.776Z",
-   "clock": "2026-12-17 12:40",
-   "location": "shops",
-   "text": "Why does a single rectangular pane of glass cost three entire coins while a packet of screws gets off so cheap? Are silicon atoms inherently more aristocratic than iron ones?",
-   "source": "gemini",
-   "weather": "cloudy, -8°C (feels -13°C), wind 11 km/h"
-  },
   {
    "at": "2026-12-17T18:30:20.348Z",
    "clock": "2026-12-17 13:30",
@@ -5461,6 +5461,14 @@
    "text": "zzz... five more winters...",
    "source": "instinct",
    "weather": "cloudy, -4°C (feels -8°C), wind 13 km/h"
+  },
+  {
+   "at": "2026-12-30T11:10:15.522Z",
+   "clock": "2026-12-30 06:10",
+   "location": "shops",
+   "text": "I entered Timber & Tack to find Walter. My pockets feel light, and my house feels incomplete without that bookshelf. The shop is filled with the smell of sawdust, which is definitely more agreeable than the smell of my own frozen toes.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -9°C), wind 14 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -6311,7 +6319,7 @@
   25
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 19,
+ "coins": 18,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -6323,15 +6331,6 @@
   "nails": 0
  },
  "ledger": [
-  {
-   "kind": "buy",
-   "item": "screws",
-   "name": "a packet of screws",
-   "coins": 1,
-   "shop": "hardware",
-   "at": "2026-12-17T23:10:18.966Z",
-   "clock": "2026-12-17 18:10"
-  },
   {
    "kind": "sell",
    "item": "find",
@@ -6680,9 +6679,23 @@
    "shop": "hardware",
    "at": "2026-12-30T01:45:19.220Z",
    "clock": "2026-12-29 20:45"
+  },
+  {
+   "kind": "buy",
+   "item": "sandpaper",
+   "name": "a sheet of sandpaper",
+   "coins": 1,
+   "shop": "hardware",
+   "at": "2026-12-30T11:10:15.522Z",
+   "clock": "2026-12-30 06:10"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "sandpaper"
+  ],
+  "at": "2026-12-30T11:10:15.522Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6722,17 +6735,17 @@
    "lastGiftAt": null
   },
   "walter": {
-   "visits": 13,
-   "purchases": 13,
+   "visits": 14,
+   "purchases": 14,
    "jobs": 0,
-   "familiarity": 87,
-   "lastAt": "2026-12-30T01:45:19.220Z",
-   "lastItem": "a plank",
+   "familiarity": 93,
+   "lastAt": "2026-12-30T11:10:15.522Z",
+   "lastItem": "a sheet of sandpaper",
    "favours": 1,
    "giftsGiven": 0,
    "giftsReceived": 1,
    "sharedJokes": 4,
-   "preference": "a plank",
+   "preference": "a sheet of sandpaper",
    "lastFavourAt": "2026-12-27T21:10:16.561Z",
    "lastGiftAt": "2026-12-28T11:00:36.782Z"
   },
@@ -6771,7 +6784,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T03:21:03.572Z"
+  "at": "2026-12-30T11:10:15.522Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6807,10 +6820,11 @@
   }
  },
  "humour": {
-  "level": 2.5,
+  "level": 2.6,
   "styles": [
    "literal misunderstandings",
-   "deadpan documentary narration"
+   "deadpan documentary narration",
+   "callbacks to past events"
   ],
   "lastCallbackTick": null,
   "callbacks": 0,
@@ -6844,8 +6858,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Do not startle the carpenter.",
-  "The pebble remains unpersuaded.",
-  "Documentary crews should bring tea."
+  "I hope the sandpaper isn't too abrasive about its life choices.",
+  "Do you think the coins have settled into a new shape yet?",
+  "I am only here for the wood, but I would stay for the gossip."
  ]
 }
