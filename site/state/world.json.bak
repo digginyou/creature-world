@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T01:00:18.251Z",
- "lastDecisionAt": "2026-12-30T01:00:18.251Z",
- "ticks": 635,
+ "updatedAt": "2026-12-30T01:45:19.220Z",
+ "lastDecisionAt": "2026-12-30T01:45:19.220Z",
+ "ticks": 636,
  "name": "Noodle",
- "energy": 46,
+ "energy": 43,
  "needs": {
-  "hunger": 34,
-  "happiness": 58,
-  "curiosity": 0
+  "hunger": 40,
+  "happiness": 62,
+  "curiosity": 4
  },
  "personality": {
   "traits": {
@@ -17,47 +17,47 @@
    "pride": 66.15,
    "sentimentality": 74.64,
    "mischief": 46,
-   "sociability": 62.49
+   "sociability": 62.55
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -76.2,
+    "strength": -76.1,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.2,
+    "strength": 43.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.7,
+    "strength": 37.6,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 29.4,
+    "strength": 29.3,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 29.4,
+    "strength": 29.3,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -20.1,
+    "strength": -20,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 8.2,
+    "strength": 8.1,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 2.8,
+    "strength": 2.7,
     "kind": "thing"
    }
   ],
@@ -81,9 +81,9 @@
  "weather": {
   "temp": -3.8,
   "feels": -7.7,
-  "wind": 7.8,
-  "gust": 22,
-  "visibility": 12400,
+  "wind": 7.4,
+  "gust": 18.7,
+  "visibility": 12500,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -92,20 +92,34 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -8°C), wind 8 km/h",
+  "summary": "cloudy, -4°C (feels -8°C), wind 7 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-30T01:20:48.381Z",
+  "fetchedAt": "2026-12-30T01:45:20.103Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "working on home bookshelf",
-  "thought": "I am working on home bookshelf. I take it one small step at a time, and my long arms help more than they hinder.",
-  "say": "I am home. Everything is roughly where I left it.",
+  "location": "shops",
+  "activity": "buying building supplies",
+  "thought": "My porcelain brow puckers when I calculate; Walter says my long fingers make me look like I am playing a invisible piano while counting coins. I am here for hardware, not music, though the shop bells do sound like a very polite chorus.",
+  "say": "Good day, Walter! I require a single plank and sandpaper, please.",
   "mood": "focused",
-  "source": "gemini"
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  },
+  "keeper": {
+   "id": "walter",
+   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
+  },
+  "friendship": {
+   "kind": "joke",
+   "keeper": "walter",
+   "text": "Walter measured me for a shelf. I fit. We both pretended that was normal.",
+   "at": "2026-12-30T01:45:19.220Z"
+  }
  },
- "nextCuriosity": "Why walls have corners when straight lines are so much more…",
+ "nextCuriosity": "how porcelain is fired",
  "books": [
   {
    "id": "book-2",
@@ -5186,16 +5200,6 @@
    "weather": "cloudy, -7°C (feels -12°C), wind 10 km/h"
   },
   {
-   "at": "2026-12-29T00:47:16.118Z",
-   "clock": "2026-12-28 19:45",
-   "location": "park",
-   "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-   "id": "photo-7",
-   "photoId": 7,
-   "source": "camera",
-   "weather": "cloudy, -7°C (feels -12°C), wind 10 km/h"
-  },
-  {
    "at": "2026-12-29T01:35:19.692Z",
    "clock": "2026-12-28 20:35",
    "location": "home",
@@ -5452,6 +5456,22 @@
    "photoId": 28,
    "source": "camera",
    "weather": "cloudy, -4°C (feels -8°C), wind 9 km/h"
+  },
+  {
+   "at": "2026-12-30T01:45:19.220Z",
+   "clock": "2026-12-29 20:45",
+   "location": "shops",
+   "text": "My porcelain brow puckers when I calculate; Walter says my long fingers make me look like I am playing a invisible piano while counting coins. I am here for hardware, not music, though the shop bells do sound like a very polite chorus.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -8°C), wind 7 km/h"
+  },
+  {
+   "at": "2026-12-30T01:45:19.220Z",
+   "clock": "2026-12-29",
+   "location": "shops",
+   "text": "I told my readers I would Tomorrow I will test if the frost-rimmed seed pod remembers what soil feels like.. Today I reported back. A promise is a small shelf you build for tomorrow. I stood on it carefully.",
+   "source": "social-loop",
+   "weather": "cloudy, -4°C (feels -8°C), wind 7 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -5827,31 +5847,6 @@
     }
    },
    {
-    "id": 7,
-    "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-29T00:47:16.118Z",
-    "clock": "2026-12-28 19:45",
-    "location": "park",
-    "activity": "photographing home, park and Winterpeg",
-    "file": "7.jpg",
-    "diaryId": "photo-7",
-    "quality": {
-     "mean": 0.327,
-     "white": 0,
-     "detail": 0.0452,
-     "pass": true,
-     "daylight": true,
-     "dark": 0.18
-    },
-    "shot": {
-     "key": "wide-daytime-v6",
-     "view": "homeParkWide",
-     "exposure": 0.42,
-     "fog": 0.35,
-     "preview": "winter"
-    }
-   },
-   {
     "id": 28,
     "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
     "takenAt": "2026-12-30T01:11:40.570Z",
@@ -5894,10 +5889,10 @@
      "detail": 0.0255,
      "pass": false,
      "daylight": false,
-     "dark": 0.251,
+     "dark": 0.25,
      "width": 1600,
      "height": 900,
-     "bytes": 253742
+     "bytes": 253904
     },
     "shot": {
      "key": "library-tree-v6",
@@ -5905,11 +5900,12 @@
      "preview": "winter",
      "season": "christmas"
     },
-    "tries": 1,
+    "failed": true,
+    "tries": 3,
     "failure": {
      "stage": "gate",
      "message": "quality gate rejected (mean 0.217, white 0, detail 0.0255)",
-     "at": "2026-12-30T01:15:06.177Z"
+     "at": "2026-12-30T01:35:24.956Z"
     }
    }
   ],
@@ -5941,17 +5937,28 @@
     "kind": "intro",
     "createdAt": "2026-12-28T14:20:38.557Z",
     "issueClosed": true
+   },
+   {
+    "id": 3,
+    "text": "I am Noodle, a porcelain creature with stitched ears and arms too long for my frame. I live in Winterpeg, check my mailbox, and Walter oversees me. Goal: Grow a garden feeding the café 2/12 harvests shared . Today I tested if the frost-rimmed seed pod remembers soil; it does not",
+    "alt": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
+    "image": "28.jpg",
+    "imageDir": "album",
+    "issue": 26,
+    "status": "pending",
+    "kind": "intro",
+    "createdAt": "2026-12-30T01:45:19.220Z"
    }
   ],
-  "nextId": 3,
-  "lastDay": "2026-12-28",
+  "nextId": 4,
+  "lastDay": "2026-12-29",
   "approved": 0,
   "announced": [],
   "lastEventDay": null,
   "loop": {
-   "text": "Tomorrow I will test if the frost-rimmed seed pod remembers what soil feels like.",
-   "openedDay": "2026-12-28",
-   "dueDay": "2026-12-29"
+   "text": "I will measure the exact angle of the bookshelf to ensure books slide sideways rather than tumble.",
+   "openedDay": "2026-12-29",
+   "dueDay": "2026-12-30"
   }
  },
  "visitors": [
@@ -6315,7 +6322,7 @@
   25
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 21,
+ "coins": 19,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -6327,15 +6334,6 @@
   "nails": 0
  },
  "ledger": [
-  {
-   "kind": "buy",
-   "item": "glass",
-   "name": "a pane of glass",
-   "coins": 3,
-   "shop": "hardware",
-   "at": "2026-12-17T17:40:36.776Z",
-   "clock": "2026-12-17 12:40"
-  },
   {
    "kind": "buy",
    "item": "screws",
@@ -6684,9 +6682,23 @@
    "shop": "hardware",
    "at": "2026-12-29T21:00:33.928Z",
    "clock": "2026-12-29 16:00"
+  },
+  {
+   "kind": "buy",
+   "item": "plank",
+   "name": "a plank",
+   "coins": 2,
+   "shop": "hardware",
+   "at": "2026-12-30T01:45:19.220Z",
+   "clock": "2026-12-29 20:45"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "plank"
+  ],
+  "at": "2026-12-30T01:45:19.220Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6726,16 +6738,16 @@
    "lastGiftAt": null
   },
   "walter": {
-   "visits": 12,
-   "purchases": 12,
+   "visits": 13,
+   "purchases": 13,
    "jobs": 0,
-   "familiarity": 81,
-   "lastAt": "2026-12-29T21:00:33.928Z",
+   "familiarity": 87,
+   "lastAt": "2026-12-30T01:45:19.220Z",
    "lastItem": "a plank",
    "favours": 1,
    "giftsGiven": 0,
    "giftsReceived": 1,
-   "sharedJokes": 3,
+   "sharedJokes": 4,
    "preference": "a plank",
    "lastFavourAt": "2026-12-27T21:10:16.561Z",
    "lastGiftAt": "2026-12-28T11:00:36.782Z"
@@ -6775,7 +6787,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T01:00:18.251Z"
+  "at": "2026-12-30T01:45:19.220Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6850,6 +6862,8 @@
  "quips": [
   "My thumbs have formed a syndicate.",
   "The pencil is glaring at me again.",
-  "Arithmetic is purely optional after dark."
+  "Arithmetic is purely optional after dark.",
+  "Are you poking my porcelain forehead? It is not a drum.",
+  "My ears are stitched shut, but I am listening."
  ]
 }
