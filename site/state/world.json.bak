@@ -1,59 +1,64 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T11:55:32.627Z",
- "lastDecisionAt": "2026-12-30T11:55:32.627Z",
- "ticks": 649,
+ "updatedAt": "2026-12-30T12:45:19.801Z",
+ "lastDecisionAt": "2026-12-30T12:45:19.801Z",
+ "ticks": 650,
  "name": "Noodle",
- "energy": 94,
+ "energy": 91,
  "needs": {
-  "hunger": 34,
-  "happiness": 87,
-  "curiosity": 14
+  "hunger": 40,
+  "happiness": 88,
+  "curiosity": 10
  },
  "personality": {
   "traits": {
    "bravery": 40.23,
-   "tidiness": 71.94,
-   "pride": 66.45,
-   "sentimentality": 74.64,
+   "tidiness": 72,
+   "pride": 66.5,
+   "sentimentality": 74.73,
    "mischief": 46,
-   "sociability": 62.67
+   "sociability": 62.8
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -75.8,
+    "strength": -76.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44.1,
+    "strength": 44,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 36.3,
+    "strength": 39.4,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 28,
+    "strength": 27.9,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28,
+    "strength": 27.9,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -18.7,
+    "strength": -18.6,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 12.4,
+    "strength": 12.3,
     "kind": "food"
+   },
+   {
+    "thing": "wrapped parcel gifts",
+    "strength": 3.9,
+    "kind": "thing"
    }
   ],
   "quirks": [
@@ -74,43 +79,38 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.1,
-  "feels": -8.9,
-  "wind": 13.8,
-  "gust": 31.7,
-  "visibility": 12200,
+  "temp": -4.5,
+  "feels": -9.5,
+  "wind": 14.5,
+  "gust": 32,
+  "visibility": 500,
   "snowDepth": 0.0317,
   "snowfall": 0,
-  "code": 3,
+  "code": 45,
   "aqi": 54,
   "cloud": 100,
   "isDay": false,
-  "sky": "cloudy",
+  "sky": "fog",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -9°C), wind 14 km/h",
+  "summary": "foggy, -4°C (feels -9°C), wind 15 km/h",
   "seedSnowpack": 0.0299,
-  "fetchedAt": "2026-12-30T12:30:20.371Z",
+  "fetchedAt": "2026-12-30T12:45:20.883Z",
   "stale": false
  },
  "now": {
-  "location": "town",
-  "activity": "ordering a bun from Petra",
-  "thought": "My stomach was conducting a rather loud seminar on empty spaces, so I stopped at The Daily Crumb. Petra’s warm bun solved the emptiness, but now I must ask this wooden table if it feels burdened by my philosophical crumbs.",
-  "say": "Stool, do you ever wonder who is actually sitting down?",
-  "mood": "contemplative",
+  "location": "home",
+  "activity": "polishing visitor gift",
+  "thought": "I am polishing visitor gift. I take it one small step at a time, and my long arms help more than they hinder.",
+  "say": "Good morning, tiny porcelain top. Do try not to spin off the…",
+  "mood": "sentimental",
   "source": "gemini",
-  "keeper": {
-   "id": "petra",
-   "greeting": "Noodle! Smell that? That’s the second batch behaving itself. How is spinning porcelain top treating you?"
-  },
-  "cafe": {
-   "venue": "bakery",
-   "item": "bun",
-   "name": "a cinnamon bun",
-   "price": 2
+  "giftUse": {
+   "id": "gift-22",
+   "name": "spinning porcelain top",
+   "from": "Ryf"
   }
  },
- "nextCuriosity": "yeast fermentation mechanics",
+ "nextCuriosity": "the velocity of falling dust motes",
  "books": [
   {
    "id": "book-2",
@@ -2244,14 +2244,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-17T19:15:38.986Z",
-   "clock": "2026-12-17 14:15",
-   "location": "park",
-   "text": "I am standing by the trail examining a frozen puddle that insists on having a rectangular grid pattern. I firmly believe frozen municipal water is attempting to pave itself in tiles.",
-   "source": "gemini",
-   "weather": "clear, -8°C (feels -12°C), wind 9 km/h"
-  },
   {
    "at": "2026-12-17T20:05:15.544Z",
    "clock": "2026-12-17 15:05",
@@ -5471,6 +5463,14 @@
    "text": "My stomach was conducting a rather loud seminar on empty spaces, so I stopped at The Daily Crumb. Petra’s warm bun solved the emptiness, but now I must ask this wooden table if it feels burdened by my philosophical crumbs.",
    "source": "gemini",
    "weather": "cloudy, -3°C (feels -8°C), wind 13 km/h"
+  },
+  {
+   "at": "2026-12-30T12:45:19.801Z",
+   "clock": "2026-12-30 07:45",
+   "location": "home",
+   "text": "I am polishing visitor gift. I take it one small step at a time, and my long arms help more than they hinder.",
+   "source": "gemini",
+   "weather": "foggy, -4°C (feels -9°C), wind 15 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -5478,10 +5478,10 @@
  "reflectedAt": "2026-12-30T04:00:15.341Z",
  "reno": {
   "stage": 4,
-  "progress": 67,
+  "progress": 68,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Nailed two cedar braces under the shelf extension with great theatrical precision."
+  "note": "Wiped down the newly nailed roof braces with an old woolen rag."
  },
  "wood": 0,
  "forest": {
@@ -5637,7 +5637,7 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 21,
+   "progress": 26,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
@@ -5646,9 +5646,10 @@
    },
    "got": {
     "plank": 3,
-    "screws": 1
+    "screws": 1,
+    "sandpaper": 1
    },
-   "note": "Measured and notched the vertical upright boards for the bookshelf."
+   "note": "Measured and marked the pine boards for the bookshelf sides."
   }
  ],
  "structures": [
@@ -6289,10 +6290,10 @@
    "from": "Ryf",
    "at": "2026-12-24T05:10:18.951Z",
    "note": "Spins with dangerous enthusiasm; keep away from the biscuits.",
-   "uses": 4,
-   "lastUsedAt": "2026-12-27T22:40:34.605Z",
-   "lastUsedTick": 574,
-   "sentiment": 40
+   "uses": 5,
+   "lastUsedAt": "2026-12-30T12:45:19.801Z",
+   "lastUsedTick": 650,
+   "sentiment": 47
   }
  ],
  "processedMail": [
@@ -6330,7 +6331,8 @@
   "plank": 0,
   "fabric": 0,
   "labels": 0,
-  "nails": 0
+  "nails": 0,
+  "sandpaper": 0
  },
  "ledger": [
   {
@@ -6692,12 +6694,7 @@
    "clock": "2026-12-30 06:55"
   }
  ],
- "parcel": {
-  "items": [
-   "sandpaper"
-  ],
-  "at": "2026-12-30T11:10:15.522Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6786,7 +6783,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T11:55:32.627Z"
+  "at": "2026-12-30T12:45:19.801Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6822,7 +6819,7 @@
   }
  },
  "humour": {
-  "level": 2.6,
+  "level": 2.7,
   "styles": [
    "literal misunderstandings",
    "deadpan documentary narration",
@@ -6833,23 +6830,38 @@
   "runningJokes": []
  },
  "giftUse": {
-  "lastTick": 574,
+  "lastTick": 650,
   "lastGiftId": "gift-22"
  },
  "favouriteGift": {
   "id": "gift-22",
   "name": "spinning porcelain top",
   "from": "Ryf",
-  "sentiment": 40
+  "sentiment": 47
  },
  "christmasSeenYear": 2026,
  "mindProblem": null,
  "noProjectTicks": 0,
  "pendingMailReplies": [],
  "callbacks": {
-  "queue": [],
-  "seen": [],
-  "nextId": 1,
+  "queue": [
+   {
+    "id": 1,
+    "key": "gift-use:gift-22:2026-12-30",
+    "kind": "gift-use",
+    "name": "Ryf",
+    "item": "spinning porcelain top",
+    "giftKind": "parcel",
+    "queuedDay": "2026-12-30",
+    "dueDay": "2026-12-31",
+    "diarisedDay": null,
+    "socialisedDay": null
+   }
+  ],
+  "seen": [
+   "gift-use:gift-22:2026-12-30"
+  ],
+  "nextId": 2,
   "overflow": null,
   "diaryDay": null,
   "diaryNamedToday": 0,
@@ -6860,8 +6872,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Mind the crumbs, they are thinking.",
-  "A warm bun possesses undeniable moral integrity.",
-  "Long arms are ideal for interrogating chair legs."
+  "Gravity is just an opinion held by the floor.",
+  "My thimbles demand absolute silence during inspection.",
+  "A well-dusted shelf is a silent victory."
  ]
 }
