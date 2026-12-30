@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T02:35:34.195Z",
- "lastDecisionAt": "2026-12-30T02:35:34.195Z",
- "ticks": 637,
+ "updatedAt": "2026-12-30T03:21:03.572Z",
+ "lastDecisionAt": "2026-12-30T03:21:03.572Z",
+ "ticks": 638,
  "name": "Noodle",
- "energy": 40,
+ "energy": 37,
  "needs": {
-  "hunger": 46,
-  "happiness": 60,
+  "hunger": 52,
+  "happiness": 70,
   "curiosity": 0
  },
  "personality": {
   "traits": {
-   "bravery": 39.99,
-   "tidiness": 71.88,
-   "pride": 66.2,
+   "bravery": 40.08,
+   "tidiness": 71.94,
+   "pride": 66.45,
    "sentimentality": 74.64,
    "mischief": 46,
    "sociability": 62.52
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -76.5,
+    "strength": -76.9,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43,
+    "strength": 45.2,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.5,
+    "strength": 37.4,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 29.2,
+    "strength": 29.1,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 29.2,
+    "strength": 29.1,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -19.9,
+    "strength": -19.8,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 8,
+    "strength": 7.9,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 2.6,
+    "strength": 2.5,
     "kind": "thing"
    }
   ],
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -7°C), wind 9 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-30T03:15:16.322Z",
+  "fetchedAt": "2026-12-30T03:21:04.685Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "working on home bookshelf",
-  "thought": "I am working on home bookshelf. I take it one small step at a time, and my long arms help more than they hinder.",
-  "say": "I am home. Everything is roughly where I left it.",
-  "mood": "curious",
+  "location": "workbench",
+  "activity": "finishing stone bookends",
+  "thought": "I am finishing stone bookends. I take it one small step at a time, and my long arms help more than they hinder.",
+  "say": "The subject refuses to compromise on right angles.",
+  "mood": "studious",
   "source": "gemini"
  },
- "nextCuriosity": "whether wooden joints have feelings",
+ "nextCuriosity": "Mineral adhesives in cold climates",
  "books": [
   {
    "id": "book-2",
@@ -1667,7 +1667,7 @@
   {
    "id": "invention-626",
    "at": "2026-12-29T16:55:46.374Z",
-   "progress": 75,
+   "progress": 100,
    "parts": [
     {
      "shape": "box",
@@ -2239,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-17T09:35:30.009Z",
-   "clock": "2026-12-17 04:35",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "source": "instinct",
-   "weather": "cloudy, -6°C (feels -11°C), wind 13 km/h"
-  },
   {
    "at": "2026-12-17T10:25:22.829Z",
    "clock": "2026-12-17 05:25",
@@ -5466,6 +5458,14 @@
    "text": "I am working on home bookshelf. I take it one small step at a time, and my long arms help more than they hinder.",
    "source": "gemini",
    "weather": "cloudy, -3°C (feels -7°C), wind 6 km/h"
+  },
+  {
+   "at": "2026-12-30T03:21:03.572Z",
+   "clock": "2026-12-29 22:21",
+   "location": "workbench",
+   "text": "I am finishing stone bookends. I take it one small step at a time, and my long arms help more than they hinder.",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -7°C), wind 9 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -5473,7 +5473,7 @@
  "reflectedAt": "2026-12-29T04:00:14.862Z",
  "reno": {
   "stage": 4,
-  "progress": 66,
+  "progress": 67,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
   "note": "Nailed two cedar braces under the shelf extension with great theatrical precision."
@@ -5632,7 +5632,7 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 20,
+   "progress": 21,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
@@ -6776,7 +6776,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T02:35:34.195Z"
+  "at": "2026-12-30T03:21:03.572Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6849,12 +6849,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My thumbs have formed a syndicate.",
-  "The pencil is glaring at me again.",
-  "Arithmetic is purely optional after dark.",
-  "Are you poking my porcelain forehead? It is not a drum.",
-  "My ears are stitched shut, but I am listening.",
-  "Do books dream in alphabetized order?",
-  "I am entirely made of ceramic and stubbornness."
+  "Do not startle the carpenter.",
+  "The pebble remains unpersuaded.",
+  "Documentary crews should bring tea."
  ]
 }
