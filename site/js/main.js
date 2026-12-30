@@ -6,41 +6,42 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20261229c';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261229c';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261229c';
-import { makeRenovation } from './renovation.js?v=20261229c';
-import { makeGrove } from './grove.js?v=20261229c';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261229c';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20261229c';
-import { lookoutGround } from './townLayout.js?v=20261229c';
-import { shopFloorY } from './shopData.js?v=20261229c';
-import { buildShops } from './shops.js?v=20261229c';
-import { buildTown } from './town.js?v=20261229c';
-import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261229c';
-import { keeperBlockers } from './townLifeData.js?v=20261229c';
-import { giftBlockers } from './giftSpots.js?v=20261229c';
-import { venueFloorY } from './townLifeData.js?v=20261229c';
-import { buildChristmas } from './christmas.js?v=20261229c';
-import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261229c';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261229c';
-import { makeSky, winnipegNow } from './sky.js?v=20261229c';
-import { expressionFor, WONDER_LINES } from './expression.js?v=20261229c';
-import { makeCreature } from './creature.js?v=20261229c';
-import { makeBelongings } from './belongings.js?v=20261229c';
-import { makeWalker, SPOTS } from './nav.js?v=20261229c';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261229c';
-import { dangerOutside, INDOORS } from './rules.js?v=20261229c';
-import { makeUI } from './ui.js?v=20261229c';
-import { placeFor } from './retention.js?v=20261229c';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261229c';
-import { makeControls } from './controls.js?v=20261229c';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261229c';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261229c';
-import { BUILDINGS } from './interiors.js?v=20261229c';
-import { groundHeight } from './terrain.js?v=20261229c';
-import { setLowDetail, mergeStatic } from './kit.js?v=20261229c';
-import { createCoralStyle, resolveCoralStyle, storedCoralStyle, persistCoralStyle, coralBlockers } from './coralStyle.js?v=20261229c';
+import { buildHouse } from './house.js?v=20261229d';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20261229d';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20261229d';
+import { makeRenovation } from './renovation.js?v=20261229d';
+import { makeGrove } from './grove.js?v=20261229d';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20261229d';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20261229d';
+import { lookoutGround } from './townLayout.js?v=20261229d';
+import { shopFloorY } from './shopData.js?v=20261229d';
+import { buildShops } from './shops.js?v=20261229d';
+import { buildTown } from './town.js?v=20261229d';
+import { buildCafeBakery, buildKeepers } from './cafe.js?v=20261229d';
+import { keeperBlockers } from './townLifeData.js?v=20261229d';
+import { giftBlockers } from './giftSpots.js?v=20261229d';
+import { venueFloorY } from './townLifeData.js?v=20261229d';
+import { buildChristmas } from './christmas.js?v=20261229d';
+import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20261229d';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20261229d';
+import { makeSky, winnipegNow } from './sky.js?v=20261229d';
+import { expressionFor, WONDER_LINES } from './expression.js?v=20261229d';
+import { makeCreature } from './creature.js?v=20261229d';
+import { makeBelongings } from './belongings.js?v=20261229d';
+import { makeWalker, SPOTS } from './nav.js?v=20261229d';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20261229d';
+import { dangerOutside, INDOORS } from './rules.js?v=20261229d';
+import { makeUI } from './ui.js?v=20261229d';
+import { placeFor } from './retention.js?v=20261229d';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20261229d';
+import { makeControls } from './controls.js?v=20261229d';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20261229d';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20261229d';
+import { BUILDINGS } from './interiors.js?v=20261229d';
+import { groundHeight } from './terrain.js?v=20261229d';
+import { setLowDetail, mergeStatic } from './kit.js?v=20261229d';
+import { createCoralStyle, resolveCoralStyle, storedCoralStyle, persistCoralStyle, coralBlockers } from './coralStyle.js?v=20261229d';
+import { createMiniatureStyle, resolveMiniatureStyle, persistMiniatureStyle } from './miniatureStyle.js?v=20261229d';
 
 let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
@@ -243,6 +244,10 @@ if (composer) composer.addPass(grade);
 // the exact current look returns; no world state is touched.
 const coral = createCoralStyle({ scene, sky, grade, bloom, exclude: [creature.root] });
 coral.setEnabled(resolveCoralStyle(params, storedCoralStyle()));
+// Miniature-island prototype: OFF by default, ?style=miniature or
+// Menu toggle this visit only; buildings reshape, layout/nav stay.
+const miniature = createMiniatureStyle({ scene });
+miniature.setEnabled(resolveMiniatureStyle(params));
 coralOn = coral.enabled;
 rebuildBlockers();
 
@@ -280,6 +285,8 @@ const ui = makeUI({
     refresh(); // re-apply sky/snow tint exactly, on or off
   },
   styleOn: coral.enabled,
+  onMiniature: (on) => { persistMiniatureStyle(on); miniature.setEnabled(on); refresh(); },
+  miniatureOn: miniature.enabled,
   onQuality: (chosen) => {
     // above the hardware cap a pick lasts this visit only (URL param),
     // so it cannot re-poison storage and bypass auto-Low next load
@@ -949,7 +956,7 @@ if (params.has('photo')) {
   window.__photoState = () => {
     creature.root.getWorldPosition(head); head.y += 1.1;
     const ndc = head.clone().project(camera);
-    return { view: params.get('view'), preview, mode, coral: coral.enabled, night: sky_state.night, x: visitor.x, z: visitor.z, camY: camera.position.y, frame: frameNo, activity: world?.now?.activity ?? null, location: world?.now?.location ?? null, spot: walker.target ?? null, pose: currentPose, headX: +ndc.x.toFixed(3), headY: +ndc.y.toFixed(3), buffer: [renderer.domElement.width, renderer.domElement.height] };
+    return { view: params.get('view'), preview, mode, coral: coral.enabled, miniature: miniature.enabled, night: sky_state.night, x: visitor.x, z: visitor.z, camY: camera.position.y, frame: frameNo, activity: world?.now?.activity ?? null, location: world?.now?.location ?? null, spot: walker.target ?? null, pose: currentPose, headX: +ndc.x.toFixed(3), headY: +ndc.y.toFixed(3), buffer: [renderer.domElement.width, renderer.domElement.height] };
   };
   const startFrame = frameNo;
   const settle = () => { if (frameNo > startFrame + 5) window.__photoReady = true; else setTimeout(settle, 250); }; // 5 rendered frames prove preview+view; 20 at quality=max SwiftShader ate the 90s wait (v8/tree-v4 timeouts)

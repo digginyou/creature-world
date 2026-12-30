@@ -1,19 +1,19 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261229c';
-import { GOODS, SHOPS } from './shopData.js?v=20261229c';
-import { placeBubbleBox } from './bubblePlace.js?v=20261229c';
-import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261229c';
-import { bubbleSeconds } from './bubbleTime.js?v=20261229c';
-import { meterRows } from './needsMeter.js?v=20261229c';
-import { giftPlace } from './giftSpots.js?v=20261229c';
-import { giftKindLabel } from './giftKinds.js?v=20261229c';
-import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261229c';
-import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261229c';
-import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20261229c';
+import { RENO, RENO_STAGES } from './growth.js?v=20261229d';
+import { GOODS, SHOPS } from './shopData.js?v=20261229d';
+import { placeBubbleBox } from './bubblePlace.js?v=20261229d';
+import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261229d';
+import { bubbleSeconds } from './bubbleTime.js?v=20261229d';
+import { meterRows } from './needsMeter.js?v=20261229d';
+import { giftPlace } from './giftSpots.js?v=20261229d';
+import { giftKindLabel } from './giftKinds.js?v=20261229d';
+import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261229d';
+import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261229d';
+import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20261229d';
 import {
   FIRST_VISIT_KEY, SMALL_THING_KEY, RETURN_KEY, MAP_KEY, QUOTES_KEY,
   SMALL_THINGS, PLACES, QUOTE_CATALOG, winnipegDay, cleanUnlocked, unlockAt,
   cleanQuotes, collectQuote, quotesInText, catalogCount, readJson, writeJson,
-} from './retention.js?v=20261229c';
+} from './retention.js?v=20261229d';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -97,7 +97,7 @@ export function aboutNoodle(state) {
 const safeLink = (url) => typeof url === 'string' && url.startsWith('https://en.wikipedia.org/');
 const when = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Winnipeg', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
 
-export function makeUI({ onMode, onPreview, onPoke, onQuality, onGoPlace = () => {}, onStyle, styleOn }) {
+export function makeUI({ onMode, onPreview, onPoke, onQuality, onGoPlace = () => {}, onStyle, styleOn, onMiniature, miniatureOn }) {
   let bubbleUntil = 0;
   let bubbleBox = null; // measured once per line of speech, not once per frame
   let thoughtUntil = 0;
@@ -207,6 +207,11 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality, onGoPlace = () =>
   if (coralToggle) {
     coralToggle.checked = Boolean(styleOn);
     coralToggle.addEventListener('change', (e) => { onStyle?.(e.target.checked); e.target.blur(); });
+  }
+  const miniatureToggle = $('miniatureStyle');
+  if (miniatureToggle) {
+    miniatureToggle.checked = Boolean(miniatureOn);
+    miniatureToggle.addEventListener('change', (e) => { onMiniature?.(e.target.checked); e.target.blur(); });
   }
   $('poke').addEventListener('click', onPoke);
   $('openDiary').addEventListener('click', () => {
