@@ -1,13 +1,13 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T08:05:16.290Z",
- "lastDecisionAt": "2026-12-30T08:05:16.290Z",
- "ticks": 644,
+ "updatedAt": "2026-12-30T08:50:16.680Z",
+ "lastDecisionAt": "2026-12-30T08:50:16.680Z",
+ "ticks": 645,
  "name": "Noodle",
- "energy": 91,
+ "energy": 100,
  "needs": {
-  "hunger": 64,
-  "happiness": 76,
+  "hunger": 66,
+  "happiness": 77,
   "curiosity": 0
  },
  "personality": {
@@ -22,37 +22,37 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -76.3,
+    "strength": -76.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44.6,
+    "strength": 44.5,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 36.8,
+    "strength": 36.7,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 28.5,
+    "strength": 28.4,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.5,
+    "strength": 28.4,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -19.2,
+    "strength": -19.1,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 7.3,
+    "strength": 7.2,
     "kind": "food"
    }
   ],
@@ -74,11 +74,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -2.8,
+  "temp": -2.9,
   "feels": -7.1,
-  "wind": 11.1,
-  "gust": 30.2,
-  "visibility": 13700,
+  "wind": 10.7,
+  "gust": 28.8,
+  "visibility": 13900,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -89,13 +89,13 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -7°C), wind 11 km/h",
   "seedSnowpack": 0.0029,
-  "fetchedAt": "2026-12-30T08:30:18.774Z",
+  "fetchedAt": "2026-12-30T08:50:17.613Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... no, YOU are a small potato...",
+  "thought": "zzz... soup... soup with a hat...",
   "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
@@ -2234,14 +2234,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-17T15:15:42.474Z",
-   "clock": "2026-12-17 10:15",
-   "location": "park",
-   "text": "I walked through the park and a particularly aggressive icicle dripped onto my forehead. It felt like a personal critique of my posture. I am sure it was aiming for me; water has always had a grudge against porcelain-white glaze.",
-   "source": "gemini",
-   "weather": "clear, -9°C (feels -13°C), wind 7 km/h"
-  },
   {
    "at": "2026-12-17T16:06:32.112Z",
    "clock": "2026-12-17 11:06",
@@ -5461,6 +5453,14 @@
    "text": "zzz... no, YOU are a small potato...",
    "source": "instinct",
    "weather": "cloudy, -3°C (feels -7°C), wind 7 km/h"
+  },
+  {
+   "at": "2026-12-30T08:50:16.680Z",
+   "clock": "2026-12-30 03:50",
+   "location": "home",
+   "text": "zzz... soup... soup with a hat...",
+   "source": "instinct",
+   "weather": "cloudy, -3°C (feels -7°C), wind 11 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
