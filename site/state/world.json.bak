@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T01:45:19.220Z",
- "lastDecisionAt": "2026-12-30T01:45:19.220Z",
- "ticks": 636,
+ "updatedAt": "2026-12-30T02:35:34.195Z",
+ "lastDecisionAt": "2026-12-30T02:35:34.195Z",
+ "ticks": 637,
  "name": "Noodle",
- "energy": 43,
+ "energy": 40,
  "needs": {
-  "hunger": 40,
-  "happiness": 62,
-  "curiosity": 4
+  "hunger": 46,
+  "happiness": 60,
+  "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 39.99,
-   "tidiness": 71.82,
-   "pride": 66.15,
+   "tidiness": 71.88,
+   "pride": 66.2,
    "sentimentality": 74.64,
    "mischief": 46,
-   "sociability": 62.55
+   "sociability": 62.52
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -76.1,
+    "strength": -76.5,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.1,
+    "strength": 43,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.6,
+    "strength": 37.5,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 29.3,
+    "strength": 29.2,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 29.3,
+    "strength": 29.2,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -20,
+    "strength": -19.9,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 8.1,
+    "strength": 8,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 2.7,
+    "strength": 2.6,
     "kind": "thing"
    }
   ],
@@ -80,7 +80,7 @@
  },
  "weather": {
   "temp": -3.2,
-  "feels": -6.7,
+  "feels": -6.6,
   "wind": 5.8,
   "gust": 11.5,
   "visibility": 12200,
@@ -94,32 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -7°C), wind 6 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-30T02:30:18.600Z",
+  "fetchedAt": "2026-12-30T02:35:35.264Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying building supplies",
-  "thought": "My porcelain brow puckers when I calculate; Walter says my long fingers make me look like I am playing a invisible piano while counting coins. I am here for hardware, not music, though the shop bells do sound like a very polite chorus.",
-  "say": "Good day, Walter! I require a single plank and sandpaper, please.",
-  "mood": "focused",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  },
-  "keeper": {
-   "id": "walter",
-   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
-  },
-  "friendship": {
-   "kind": "joke",
-   "keeper": "walter",
-   "text": "Walter measured me for a shelf. I fit. We both pretended that was normal.",
-   "at": "2026-12-30T01:45:19.220Z"
-  }
+  "location": "home",
+  "activity": "working on home bookshelf",
+  "thought": "I am working on home bookshelf. I take it one small step at a time, and my long arms help more than they hinder.",
+  "say": "I am home. Everything is roughly where I left it.",
+  "mood": "curious",
+  "source": "gemini"
  },
- "nextCuriosity": "how porcelain is fired",
+ "nextCuriosity": "whether wooden joints have feelings",
  "books": [
   {
    "id": "book-2",
@@ -5472,6 +5458,14 @@
    "text": "I told my readers I would Tomorrow I will test if the frost-rimmed seed pod remembers what soil feels like.. Today I reported back. A promise is a small shelf you build for tomorrow. I stood on it carefully.",
    "source": "social-loop",
    "weather": "cloudy, -4°C (feels -8°C), wind 7 km/h"
+  },
+  {
+   "at": "2026-12-30T02:35:34.195Z",
+   "clock": "2026-12-29 21:35",
+   "location": "home",
+   "text": "I am working on home bookshelf. I take it one small step at a time, and my long arms help more than they hinder.",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -7°C), wind 6 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -5479,10 +5473,10 @@
  "reflectedAt": "2026-12-29T04:00:14.862Z",
  "reno": {
   "stage": 4,
-  "progress": 65,
+  "progress": 66,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Nailed two pine rafters across the extension ceiling with extreme skepticism"
+  "note": "Nailed two cedar braces under the shelf extension with great theatrical precision."
  },
  "wood": 0,
  "forest": {
@@ -5638,7 +5632,7 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 19,
+   "progress": 20,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
@@ -5646,7 +5640,7 @@
     "sandpaper": 1
    },
    "got": {
-    "plank": 2,
+    "plank": 3,
     "screws": 1
    },
    "note": "Measured and notched the vertical upright boards for the bookshelf."
@@ -6693,12 +6687,7 @@
    "clock": "2026-12-29 20:45"
   }
  ],
- "parcel": {
-  "items": [
-   "plank"
-  ],
-  "at": "2026-12-30T01:45:19.220Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6787,7 +6776,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T01:45:19.220Z"
+  "at": "2026-12-30T02:35:34.195Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6864,6 +6853,8 @@
   "The pencil is glaring at me again.",
   "Arithmetic is purely optional after dark.",
   "Are you poking my porcelain forehead? It is not a drum.",
-  "My ears are stitched shut, but I am listening."
+  "My ears are stitched shut, but I am listening.",
+  "Do books dream in alphabetized order?",
+  "I am entirely made of ceramic and stubbornness."
  ]
 }
