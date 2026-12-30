@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T19:50:33.274Z",
- "lastDecisionAt": "2026-12-30T19:50:33.274Z",
- "ticks": 659,
+ "updatedAt": "2026-12-30T20:35:35.408Z",
+ "lastDecisionAt": "2026-12-30T20:35:35.408Z",
+ "ticks": 660,
  "name": "Noodle",
- "energy": 64,
+ "energy": 61,
  "needs": {
-  "hunger": 94,
-  "happiness": 66,
+  "hunger": 100,
+  "happiness": 60,
   "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.23,
-   "tidiness": 72.48,
-   "pride": 67.08,
+   "tidiness": 72.54,
+   "pride": 67.16,
    "sentimentality": 74.73,
    "mischief": 46,
    "sociability": 62.8
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -78.9,
+    "strength": -79.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.1,
+    "strength": 43,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.5,
+    "strength": 38.4,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 27,
+    "strength": 26.9,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27,
+    "strength": 26.9,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -17.7,
+    "strength": -17.6,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 11.4,
+    "strength": 11.3,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3,
+    "strength": 2.9,
     "kind": "thing"
    }
   ],
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -9°C), wind 15 km/h",
   "seedSnowpack": 0.0074,
-  "fetchedAt": "2026-12-30T20:30:25.166Z",
+  "fetchedAt": "2026-12-30T20:35:36.243Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
-  "activity": "sanding bookshelf boards",
-  "thought": "I apply sandpaper to the pine board with quiet determination. Does the wood mind being made smooth, or does it simply yield to my superior friction? I suspect it enjoys the attention.",
-  "say": "I am building. The wood is cooperating, mostly.",
+  "activity": "sanding bookshelf side panels",
+  "thought": "I am applying more sandpaper to the pine panels with extreme diligence. Each gift from visitors has quietly warped my standards; the spinning porcelain top from Ryf now demands that all wood surfaces be equally reflective.",
+  "say": "If this pine board gets any smoother, it will slide clean out…",
   "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "whether sandpaper experiences existential wear",
+ "nextCuriosity": "whether sandpaper has feelings about friction",
  "books": [
   {
    "id": "book-2",
@@ -2239,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-18T03:55:43.101Z",
-   "clock": "2026-12-17 22:55",
-   "location": "workbench",
-   "text": "I picked up a single galvanized nail and the entire universe tilted on its axis by precisely one-eighth of a millimeter. My knees are ringing like church bells.",
-   "source": "gemini",
-   "weather": "foggy, -12°C (feels -16°C), wind 4 km/h"
-  },
   {
    "at": "2026-12-18T04:00:39.447Z",
    "clock": "2026-12-17 23:00",
@@ -5468,6 +5460,14 @@
    "text": "I apply sandpaper to the pine board with quiet determination. Does the wood mind being made smooth, or does it simply yield to my superior friction? I suspect it enjoys the attention.",
    "source": "gemini",
    "weather": "cloudy, -3°C (feels -8°C), wind 16 km/h"
+  },
+  {
+   "at": "2026-12-30T20:35:35.408Z",
+   "clock": "2026-12-30 15:35",
+   "location": "workbench",
+   "text": "I am applying more sandpaper to the pine panels with extreme diligence. Each gift from visitors has quietly warped my standards; the spinning porcelain top from Ryf now demands that all wood surfaces be equally reflective.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -9°C), wind 15 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -5475,10 +5475,10 @@
  "reflectedAt": "2026-12-30T04:00:15.341Z",
  "reno": {
   "stage": 4,
-  "progress": 76,
+  "progress": 77,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Sanded down the bookshelf side panels until they felt like silk."
+  "note": "Sanded the remaining pine bookshelf panels until they gleam with stubborn pride."
  },
  "wood": 0,
  "forest": {
@@ -5634,7 +5634,7 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 78,
+   "progress": 84,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
@@ -5646,7 +5646,7 @@
     "screws": 1,
     "sandpaper": 1
    },
-   "note": "Smoothed out the bookshelf boards with fine sandpaper."
+   "note": "Finished smoothing the final shelf boards for the home library corner."
   }
  ],
  "structures": [
@@ -6801,7 +6801,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T19:50:33.274Z"
+  "at": "2026-12-30T20:35:35.408Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6890,8 +6890,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "I have polished this knot until it looks deeply apologetic.",
-  "My fingers are practically varnished at this point.",
-  "If I sand any harder, this board will enter another dimension."
+  "Friction is just disagreement with motion.",
+  "My long fingers were built for this exact grade of grit.",
+  "Another minute and I could skate on these planks."
  ]
 }
