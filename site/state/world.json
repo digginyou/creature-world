@@ -5442,6 +5442,16 @@
    "text": "I am working on home bookshelf. I take it one small step at a time, and my long arms help more than they hinder.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -8°C), wind 9 km/h"
+  },
+  {
+   "id": "photo-28",
+   "photoId": 28,
+   "at": "2026-12-30T01:11:40.570Z",
+   "clock": "2026-12-29 20:00",
+   "location": "park",
+   "text": "I took a photograph. My home and the park, with Winterpeg behind them. Everything I know, in one look.",
+   "weather": "cloudy, -4°C (feels -8°C), wind 9 km/h",
+   "source": "camera"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -5844,11 +5854,11 @@
    {
     "id": 28,
     "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-30T01:00:18.251Z",
+    "takenAt": "2026-12-30T01:11:40.570Z",
     "clock": "2026-12-29 20:00",
     "location": "park",
     "activity": "photographing home, park and Winterpeg",
-    "file": null,
+    "file": "28.jpg",
     "diaryId": "photo-28",
     "shot": {
      "key": "wide-daytime-v10",
@@ -5856,6 +5866,17 @@
      "exposure": 0.42,
      "fog": 0.35,
      "preview": "winter"
+    },
+    "quality": {
+     "mean": 0.321,
+     "white": 0,
+     "dark": 0.158,
+     "detail": 0.0387,
+     "daylight": true,
+     "pass": true,
+     "width": 1600,
+     "height": 900,
+     "bytes": 382500
     }
    },
    {
@@ -5872,6 +5893,23 @@
      "view": "libraryTree",
      "preview": "winter",
      "season": "christmas"
+    },
+    "quality": {
+     "mean": 0.217,
+     "white": 0,
+     "dark": 0.251,
+     "detail": 0.0255,
+     "daylight": false,
+     "pass": false,
+     "width": 1600,
+     "height": 900,
+     "bytes": 253742
+    },
+    "tries": 1,
+    "failure": {
+     "stage": "gate",
+     "message": "quality gate rejected (mean 0.217, white 0, detail 0.0255)",
+     "at": "2026-12-30T01:15:06.177Z"
     }
    }
   ],
