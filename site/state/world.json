@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T14:20:21.768Z",
- "lastDecisionAt": "2026-12-30T14:20:21.768Z",
- "ticks": 652,
+ "updatedAt": "2026-12-30T15:05:23.815Z",
+ "lastDecisionAt": "2026-12-30T15:05:23.815Z",
+ "ticks": 653,
  "name": "Noodle",
- "energy": 85,
+ "energy": 82,
  "needs": {
-  "hunger": 52,
-  "happiness": 84,
-  "curiosity": 2
+  "hunger": 58,
+  "happiness": 82,
+  "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.23,
-   "tidiness": 72.12,
-   "pride": 66.66,
+   "tidiness": 72.18,
+   "pride": 66.74,
    "sentimentality": 74.73,
    "mischief": 46,
    "sociability": 62.8
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -77,
+    "strength": -77.4,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.8,
+    "strength": 43.7,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.2,
+    "strength": 39.1,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 27.7,
+    "strength": 27.6,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27.7,
+    "strength": 27.6,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -18.4,
+    "strength": -18.3,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 12.1,
+    "strength": 12,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3.7,
+    "strength": 3.6,
     "kind": "thing"
    }
   ],
@@ -81,8 +81,8 @@
  "weather": {
   "temp": -4.9,
   "feels": -9.8,
-  "wind": 14.3,
-  "gust": 34.6,
+  "wind": 14.2,
+  "gust": 33.1,
   "visibility": 12200,
   "snowDepth": 0.0317,
   "snowfall": 0,
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -5°C (feels -10°C), wind 14 km/h",
   "seedSnowpack": 0.0299,
-  "fetchedAt": "2026-12-30T14:35:35.750Z",
+  "fetchedAt": "2026-12-30T15:05:25.145Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
-  "activity": "sanding new bookshelf planks",
-  "thought": "I just learned that sawdust is actually just tree confetti that never stops celebrating. My shelves are almost ready to hold knowledge; I just need to make sure the planks don't get stage fright once they finally see a book.",
-  "say": "Shhh, the wood is busy becoming a literary masterpiece.",
+  "activity": "joining bookshelf frame",
+  "thought": "I am persuading the oak frame that 90 degrees is not a matter of opinion. The clamps seem entirely cooperative today, which makes me deeply suspicious of their motives.",
+  "say": "Stay precisely square, or I will introduce you to my sanding block.",
   "mood": "focused",
   "source": "gemini"
  },
- "nextCuriosity": "do trees ever get bored of standing still?",
+ "nextCuriosity": "whether wood can remember which side of the tree it liked",
  "books": [
   {
    "id": "book-2",
@@ -2239,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-17T21:40:13.791Z",
-   "clock": "2026-12-17 16:40",
-   "location": "workbench",
-   "text": "This wood shaving curled into such an aggressively smug spiral that I had to interrogate it with a square edge before it ruined my entire architectural outlook.",
-   "source": "gemini",
-   "weather": "clear, -7°C (feels -12°C), wind 7 km/h"
-  },
   {
    "at": "2026-12-17T22:25:14.306Z",
    "clock": "2026-12-17 17:25",
@@ -5468,6 +5460,14 @@
    "text": "I just learned that sawdust is actually just tree confetti that never stops celebrating. My shelves are almost ready to hold knowledge; I just need to make sure the planks don't get stage fright once they finally see a book.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -9°C), wind 15 km/h"
+  },
+  {
+   "at": "2026-12-30T15:05:23.815Z",
+   "clock": "2026-12-30 10:05",
+   "location": "workbench",
+   "text": "I am persuading the oak frame that 90 degrees is not a matter of opinion. The clamps seem entirely cooperative today, which makes me deeply suspicious of their motives.",
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -10°C), wind 14 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -5475,10 +5475,10 @@
  "reflectedAt": "2026-12-30T04:00:15.341Z",
  "reno": {
   "stage": 4,
-  "progress": 70,
+  "progress": 71,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Checked the alignment of the new rafters; gravity seems to have finally accepted my decision."
+  "note": "Nailed down the remaining roof shingles near the eaves with excessive precision."
  },
  "wood": 0,
  "forest": {
@@ -5634,7 +5634,7 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 40,
+   "progress": 45,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
@@ -5646,7 +5646,7 @@
     "screws": 1,
     "sandpaper": 1
    },
-   "note": "Sandpapered the edges of the planks until they felt as smooth as a polished pebble."
+   "note": "Glued and clamped the vertical uprights to the bottom shelf board."
   }
  ],
  "structures": [
@@ -6801,7 +6801,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T14:20:21.768Z"
+  "at": "2026-12-30T15:05:23.815Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6890,8 +6890,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "I am currently vibrating at a frequency of 'mildly annoyed'.",
-  "If you poke me, I shall fall over like a house of cards.",
-  "My arms are far too long for this much enthusiasm."
+  "I measure twice and fret four times.",
+  "Glues have feelings too, mostly sticky ones.",
+  "My hands are long, my patience is finite."
  ]
 }
