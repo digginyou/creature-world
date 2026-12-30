@@ -1,7 +1,7 @@
 // The things he builds into his world. One small, hand-made-looking model per kind.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture } from './kit.js?v=20261229e';
-import { STRUCTURES } from './growth.js?v=20261229e';
-import { stageReveal, signpostStage, birdhouseStage, benchProjectSpec } from './buildStages.js?v=20261229e';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture } from './kit.js?v=20261229f';
+import { STRUCTURES } from './growth.js?v=20261229f';
+import { stageReveal, signpostStage, birdhouseStage, benchProjectSpec } from './buildStages.js?v=20261229f';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 const wood = () => MAT.wood;

@@ -3,7 +3,7 @@
 // Rhythm is soft: needs/personality always override; an event is an
 // invitation once a week, never a timetable he must obey.
 
-import { KEEPERS, KEEPER_IDS, cleanKeepers } from './townLifeData.js?v=20261229e';
+import { KEEPERS, KEEPER_IDS, cleanKeepers } from './townLifeData.js?v=20261229f';
 
 // day: 0 Sunday .. 6 Saturday (JS getDay)
 export const WEEK = [

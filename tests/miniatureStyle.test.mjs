@@ -18,3 +18,18 @@ test('toggle wired in menu and main, Noodle untouched', () => {
   assert.match(main, /createMiniatureStyle\(\{ scene \}\)/);
   assert.doesNotMatch(mini, /creature/);
 });
+test('detail layer: facade dressing, town props, water, blockers follow toggle', () => {
+  for (const name of ['detailBuilding', 'detailTown', 'miniatureBlockers',
+    'flowerRow', 'lamppost', 'stoneWall', 'boat', 'yardFence',
+    'MARKET_STALLS', 'STREET_SIGNS', 'shutterGreen', 'awningRed',
+    'weathervane', 'hanging sign', 'bay window', 'porch', 'ivy',
+    'bunting', 'lily', 'dock'])
+    assert.ok(mini.includes(name), name);
+  // solid props collide only while shown, like coral
+  assert.match(main, /miniatureOn \? miniatureBlockers\(\) : \[\]/);
+  assert.match(main, /miniatureOn = miniature\.enabled/);
+  // detail selection is index-based so blockers recompute exactly;
+  // the shared rnd stream must not decide solid props
+  const detail = mini.slice(mini.indexOf('function detailBuilding'), mini.indexOf('function lumpyTree'));
+  assert.doesNotMatch(detail, /rnd\(\)/);
+});
