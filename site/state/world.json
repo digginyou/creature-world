@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T15:50:38.026Z",
- "lastDecisionAt": "2026-12-30T15:50:38.026Z",
- "ticks": 654,
+ "updatedAt": "2026-12-30T16:40:19.607Z",
+ "lastDecisionAt": "2026-12-30T16:40:19.607Z",
+ "ticks": 655,
  "name": "Noodle",
- "energy": 79,
+ "energy": 76,
  "needs": {
-  "hunger": 64,
-  "happiness": 80,
+  "hunger": 70,
+  "happiness": 78,
   "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.23,
-   "tidiness": 72.24,
-   "pride": 66.82,
+   "tidiness": 72.3,
+   "pride": 66.9,
    "sentimentality": 74.73,
    "mischief": 46,
    "sociability": 62.8
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -77.8,
+    "strength": -78.1,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.6,
+    "strength": 43.5,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39,
+    "strength": 38.9,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 27.5,
+    "strength": 27.4,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27.5,
+    "strength": 27.4,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -18.2,
+    "strength": -18.1,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 11.9,
+    "strength": 11.8,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3.5,
+    "strength": 3.4,
     "kind": "thing"
    }
   ],
@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.5,
-  "feels": -9.5,
-  "wind": 14.5,
-  "gust": 30.6,
-  "visibility": 13200,
+  "temp": -4.2,
+  "feels": -9.2,
+  "wind": 15.2,
+  "gust": 32,
+  "visibility": 13300,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -9°C), wind 15 km/h",
   "seedSnowpack": 0.0299,
-  "fetchedAt": "2026-12-30T16:00:17.663Z",
+  "fetchedAt": "2026-12-30T16:40:20.561Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
-  "activity": "pottering",
-  "thought": "I am hammering a tiny wooden wedge into the bookshelf frame with the emotional gravity of sealing a structural vault against an impending ice age. The clamps watch me in silence.",
-  "say": "If this joint slips, civilization as we know it is over.",
+  "activity": "joining bookshelf frame",
+  "thought": "I am applying my most solemn architectural stare to the bookshelf frame, convinced that gravity will respect my authority if I frown hard enough at the joints.",
+  "say": "If this joint slips, history will judge us both.",
   "mood": "focused",
   "source": "gemini"
  },
- "nextCuriosity": "whether glue develops feelings of betrayal",
+ "nextCuriosity": "Do joints in furniture remember being trees?",
  "books": [
   {
    "id": "book-2",
@@ -2239,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-17T23:55:19.363Z",
-   "clock": "2026-12-17 18:55",
-   "location": "home",
-   "text": "Why do metal threads insist on winding clockwise rather than facing their internal existential dread? I have brought home the tiny screws. My floorboards remain slightly suspicious of my intentions.",
-   "source": "gemini",
-   "weather": "clear, -10°C (feels -14°C), wind 5 km/h"
-  },
   {
    "at": "2026-12-18T00:45:14.406Z",
    "clock": "2026-12-17 19:45",
@@ -5468,6 +5460,14 @@
    "text": "I am hammering a tiny wooden wedge into the bookshelf frame with the emotional gravity of sealing a structural vault against an impending ice age. The clamps watch me in silence.",
    "source": "gemini",
    "weather": "cloudy, -5°C (feels -10°C), wind 15 km/h"
+  },
+  {
+   "at": "2026-12-30T16:40:19.607Z",
+   "clock": "2026-12-30 11:40",
+   "location": "workbench",
+   "text": "I am applying my most solemn architectural stare to the bookshelf frame, convinced that gravity will respect my authority if I frown hard enough at the joints.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -9°C), wind 15 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -5475,10 +5475,10 @@
  "reflectedAt": "2026-12-30T04:00:15.341Z",
  "reno": {
   "stage": 4,
-  "progress": 72,
+  "progress": 73,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted the lower corner joints of the bookshelf frame and tapped the dowels home."
+  "note": "Nailed the final upper roof boards into place above the extension."
  },
  "wood": 0,
  "forest": {
@@ -5634,7 +5634,7 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 53,
+   "progress": 58,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
@@ -5646,7 +5646,7 @@
     "screws": 1,
     "sandpaper": 1
    },
-   "note": "Joined the side uprights to the lower shelf support with glue and wooden pegs."
+   "note": "Clamped the side panel joints and secured them with tiny wooden pegs."
   }
  ],
  "structures": [
@@ -6801,7 +6801,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T15:50:38.026Z"
+  "at": "2026-12-30T16:40:19.607Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6890,8 +6890,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My hands are steady; my patience is weeping.",
-  "A 90-degree angle is a very strict personal boundary.",
-  "I didn't choose the woodworking life; the wood kept falling apart."
+  "My hands are long and my patience is remarkably short.",
+  "Even a screw needs a pep talk occasionally.",
+  "Wood glue is just very sticky ambition."
  ]
 }
