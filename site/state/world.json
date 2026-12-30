@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T22:15:26.203Z",
- "lastDecisionAt": "2026-12-30T22:15:26.203Z",
- "ticks": 662,
+ "updatedAt": "2026-12-30T23:05:35.220Z",
+ "lastDecisionAt": "2026-12-30T23:05:35.220Z",
+ "ticks": 663,
  "name": "Noodle",
- "energy": 55,
+ "energy": 52,
  "needs": {
   "hunger": 100,
-  "happiness": 64,
-  "curiosity": 0
+  "happiness": 61,
+  "curiosity": 4
  },
  "personality": {
   "traits": {
-   "bravery": 40.32,
+   "bravery": 40.38,
    "tidiness": 72.64,
    "pride": 67.49,
-   "sentimentality": 74.73,
+   "sentimentality": 74.76,
    "mischief": 46,
    "sociability": 62.8
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -79.8,
+    "strength": -79.7,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 45.1,
+    "strength": 45,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.2,
+    "strength": 38.1,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 26.7,
+    "strength": 26.6,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.7,
+    "strength": 26.6,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -17.4,
+    "strength": -17.3,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 11.1,
+    "strength": 11,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 2.7,
+    "strength": 2.6,
     "kind": "thing"
    }
   ],
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -8°C), wind 13 km/h",
   "seedSnowpack": 0.0074,
-  "fetchedAt": "2026-12-30T23:00:19.285Z",
+  "fetchedAt": "2026-12-30T23:05:35.906Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "finishing home bookshelf",
-  "thought": "I learned today that science believes worms hear with their entire abdomens, which explains why the garden looks so deeply unsympathetic to my trombone practice. I apply final pressure to the shelving unit.",
-  "say": "Worms have opinions on brass instruments, and frankly, they are critics.",
-  "mood": "proud",
+  "location": "park",
+  "activity": "building a stone cairn",
+  "thought": "I venture into the park to start a new project. The snow crunching beneath my long feet sounds like someone eating very loud crackers. I begin stacking pebbles into a proper cairn, because a pile of stones needs a strong sense of architectural ambition.",
+  "say": "These rocks are far heavier than their résumé suggested.",
+  "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "whether worms appreciate scales in B-flat",
+ "nextCuriosity": "how gravity chooses which rocks to knock over",
  "books": [
   {
    "id": "book-2",
@@ -2239,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-18T05:40:41.787Z",
-   "clock": "2026-12-18 00:40",
-   "location": "home",
-   "text": "zzz... no, YOU are a small potato...",
-   "source": "instinct",
-   "weather": "clear, -12°C (feels -17°C), wind 5 km/h"
-  },
   {
    "at": "2026-12-18T06:30:13.260Z",
    "clock": "2026-12-18 01:30",
@@ -5468,6 +5460,14 @@
    "text": "I learned today that science believes worms hear with their entire abdomens, which explains why the garden looks so deeply unsympathetic to my trombone practice. I apply final pressure to the shelving unit.",
    "source": "gemini",
    "weather": "cloudy, -3°C (feels -8°C), wind 15 km/h"
+  },
+  {
+   "at": "2026-12-30T23:05:35.220Z",
+   "clock": "2026-12-30 18:05",
+   "location": "park",
+   "text": "I venture into the park to start a new project. The snow crunching beneath my long feet sounds like someone eating very loud crackers. I begin stacking pebbles into a proper cairn, because a pile of stones needs a strong sense of architectural ambition.",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -8°C), wind 13 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -5480,12 +5480,16 @@
   "planDate": "2026-12-13",
   "note": "Fitted the last roof boards over the extension rafters and secured them with heavy nails."
  },
- "wood": 0,
+ "wood": 30,
  "forest": {
   "slots": {
    "0": {
     "felledAt": "2026-12-22T19:45:18.065Z",
     "plantedAt": "2026-12-22T19:45:18.065Z"
+   },
+   "3": {
+    "felledAt": "2026-12-30T23:05:35.220Z",
+    "plantedAt": "2026-12-30T23:05:35.220Z"
    },
    "4": {
     "felledAt": "2026-12-14T11:05:14.155Z",
@@ -5508,7 +5512,7 @@
     "plantedAt": "2026-12-18T11:15:16.014Z"
    }
   },
-  "felled": 6
+  "felled": 7
  },
  "projects": [
   {
@@ -5648,6 +5652,16 @@
    },
    "note": "Glued the final upright divider and polished the joinery until it glowed with quiet intent.",
    "doneAt": "2026-12-30T22:15:26.203Z"
+  },
+  {
+   "id": "project-664",
+   "name": "A balancing cairn",
+   "why": "Because every park needs a stack of stones that looks entirely convinced of its own importance.",
+   "builds": "cairn",
+   "progress": 0,
+   "startedAt": "2026-12-30T23:05:35.220Z",
+   "needs": {},
+   "got": {}
   }
  ],
  "structures": [
@@ -5824,6 +5838,11 @@
    "at": "2026-12-30T22:15:26.203Z",
    "clock": "2026-12-30 17:15",
    "text": "Finished building: Home Bookshelf"
+  },
+  {
+   "at": "2026-12-30T23:05:35.220Z",
+   "clock": "2026-12-30 18:05",
+   "text": "Felled a spruce for lumber and planted a seedling in its place 7 so far"
   }
  ],
  "snowpack": 0.0316,
@@ -6816,7 +6835,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T22:15:26.203Z"
+  "at": "2026-12-30T23:05:35.220Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6907,6 +6926,8 @@
  "quips": [
   "My elbows have reached a diplomatic agreement with the rafters.",
   "Sandpaper is just a very small, very abrasive geologist.",
-  "I trust arithmetic as far as I can throw a ledger."
+  "I trust arithmetic as far as I can throw a ledger.",
+  "Gravity is entirely untrustworthy.",
+  "A stack of stones is just a tower with commitment issues."
  ]
 }
