@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T21:25:17.392Z",
- "lastDecisionAt": "2026-12-30T21:25:17.392Z",
- "ticks": 661,
+ "updatedAt": "2026-12-30T22:15:26.203Z",
+ "lastDecisionAt": "2026-12-30T22:15:26.203Z",
+ "ticks": 662,
  "name": "Noodle",
- "energy": 58,
+ "energy": 55,
  "needs": {
   "hunger": 100,
-  "happiness": 54,
+  "happiness": 64,
   "curiosity": 0
  },
  "personality": {
   "traits": {
-   "bravery": 40.23,
-   "tidiness": 72.59,
-   "pride": 67.24,
+   "bravery": 40.32,
+   "tidiness": 72.64,
+   "pride": 67.49,
    "sentimentality": 74.73,
    "mischief": 46,
    "sociability": 62.8
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -79.5,
+    "strength": -79.8,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 42.9,
+    "strength": 45.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.3,
+    "strength": 38.2,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 26.8,
+    "strength": 26.7,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.8,
+    "strength": 26.7,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -17.5,
+    "strength": -17.4,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 11.2,
+    "strength": 11.1,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 2.8,
+    "strength": 2.7,
     "kind": "thing"
    }
   ],
@@ -79,33 +79,33 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -3.2,
-  "feels": -8.1,
-  "wind": 15,
-  "gust": 31.7,
-  "visibility": 13600,
-  "snowDepth": 0.0317,
+  "temp": -3.3,
+  "feels": -8.2,
+  "wind": 14.8,
+  "gust": 35.3,
+  "visibility": 14500,
+  "snowDepth": 0.0316,
   "snowfall": 0,
   "code": 3,
-  "aqi": 58,
+  "aqi": 60,
   "cloud": 100,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -3°C (feels -8°C), wind 15 km/h",
   "seedSnowpack": 0.0074,
-  "fetchedAt": "2026-12-30T21:25:18.083Z",
+  "fetchedAt": "2026-12-30T22:15:27.054Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
-  "activity": "sanding shelf side panels",
-  "thought": "I am sanding shelf side panels. I take it one small step at a time, and my long arms help more than they hinder.",
-  "say": "Shine is good, but disappearing is a bit much for furniture.",
-  "mood": "content",
+  "activity": "finishing home bookshelf",
+  "thought": "I learned today that science believes worms hear with their entire abdomens, which explains why the garden looks so deeply unsympathetic to my trombone practice. I apply final pressure to the shelving unit.",
+  "say": "Worms have opinions on brass instruments, and frankly, they are critics.",
+  "mood": "proud",
   "source": "gemini"
  },
- "nextCuriosity": "Why do mirrors show things that are not actually there?",
+ "nextCuriosity": "whether worms appreciate scales in B-flat",
  "books": [
   {
    "id": "book-2",
@@ -2239,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-18T04:50:36.814Z",
-   "clock": "2026-12-17 23:50",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "source": "instinct",
-   "weather": "cloudy, -11°C (feels -15°C), wind 4 km/h"
-  },
   {
    "at": "2026-12-18T05:40:41.787Z",
    "clock": "2026-12-18 00:40",
@@ -5468,6 +5460,14 @@
    "text": "I am sanding shelf side panels. I take it one small step at a time, and my long arms help more than they hinder.",
    "source": "gemini",
    "weather": "cloudy, -3°C (feels -8°C), wind 15 km/h"
+  },
+  {
+   "at": "2026-12-30T22:15:26.203Z",
+   "clock": "2026-12-30 17:15",
+   "location": "workbench",
+   "text": "I learned today that science believes worms hear with their entire abdomens, which explains why the garden looks so deeply unsympathetic to my trombone practice. I apply final pressure to the shelving unit.",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -8°C), wind 15 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -5475,10 +5475,10 @@
  "reflectedAt": "2026-12-30T04:00:15.341Z",
  "reno": {
   "stage": 4,
-  "progress": 78,
+  "progress": 79,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Sanded the remaining pine bookshelf side panels until they were smooth as ice."
+  "note": "Fitted the last roof boards over the extension rafters and secured them with heavy nails."
  },
  "wood": 0,
  "forest": {
@@ -5634,7 +5634,7 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 92,
+   "progress": 100,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
@@ -5646,7 +5646,8 @@
     "screws": 1,
     "sandpaper": 1
    },
-   "note": "Sanded the side panels to perfection, reaching 92 percent completion."
+   "note": "Glued the final upright divider and polished the joinery until it glowed with quiet intent.",
+   "doneAt": "2026-12-30T22:15:26.203Z"
   }
  ],
  "structures": [
@@ -5712,6 +5713,15 @@
    "zone": "home",
    "at": "2026-12-29T14:30:16.938Z",
    "projectId": "project-569"
+  },
+  {
+   "id": "structure-663",
+   "kind": "bookshelf",
+   "name": "Home Bookshelf",
+   "why": "A proper library requires a subsidiary branch near the kettle.",
+   "zone": "home",
+   "at": "2026-12-30T22:15:26.203Z",
+   "projectId": "project-624"
   }
  ],
  "milestones": [
@@ -5809,9 +5819,14 @@
    "at": "2026-12-29T14:30:16.938Z",
    "clock": "2026-12-29 09:30",
    "text": "Finished building: Porch Repair"
+  },
+  {
+   "at": "2026-12-30T22:15:26.203Z",
+   "clock": "2026-12-30 17:15",
+   "text": "Finished building: Home Bookshelf"
   }
  ],
- "snowpack": 0.0317,
+ "snowpack": 0.0316,
  "web": {
   "day": null,
   "count": 0,
@@ -6801,7 +6816,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T21:25:17.392Z"
+  "at": "2026-12-30T22:15:26.203Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6890,8 +6905,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Careful, I might polish you next.",
-  "Do you have a finer grit, or are we finished?",
-  "Smoothness is the only language I speak right now."
+  "My elbows have reached a diplomatic agreement with the rafters.",
+  "Sandpaper is just a very small, very abrasive geologist.",
+  "I trust arithmetic as far as I can throw a ledger."
  ]
 }
