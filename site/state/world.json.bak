@@ -1,58 +1,58 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T11:10:15.522Z",
- "lastDecisionAt": "2026-12-30T11:10:15.522Z",
- "ticks": 648,
+ "updatedAt": "2026-12-30T11:55:32.627Z",
+ "lastDecisionAt": "2026-12-30T11:55:32.627Z",
+ "ticks": 649,
  "name": "Noodle",
- "energy": 97,
+ "energy": 94,
  "needs": {
-  "hunger": 76,
-  "happiness": 81,
-  "curiosity": 4
+  "hunger": 34,
+  "happiness": 87,
+  "curiosity": 14
  },
  "personality": {
   "traits": {
-   "bravery": 40.08,
+   "bravery": 40.23,
    "tidiness": 71.94,
    "pride": 66.45,
    "sentimentality": 74.64,
    "mischief": 46,
-   "sociability": 62.58
+   "sociability": 62.67
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -75.9,
+    "strength": -75.8,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44.2,
+    "strength": 44.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 36.4,
+    "strength": 36.3,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 28.1,
+    "strength": 28,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.1,
+    "strength": 28,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -18.8,
+    "strength": -18.7,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 6.9,
+    "strength": 12.4,
     "kind": "food"
    }
   ],
@@ -74,11 +74,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -3.3,
-  "feels": -8,
-  "wind": 13.4,
+  "temp": -3.4,
+  "feels": -8.1,
+  "wind": 12.8,
   "gust": 32.8,
-  "visibility": 15500,
+  "visibility": 15800,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -89,26 +89,28 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -8°C), wind 13 km/h",
   "seedSnowpack": 0.0299,
-  "fetchedAt": "2026-12-30T11:30:19.217Z",
+  "fetchedAt": "2026-12-30T11:55:33.946Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying supplies at Timber & Tack",
-  "thought": "I entered Timber & Tack to find Walter. My pockets feel light, and my house feels incomplete without that bookshelf. The shop is filled with the smell of sawdust, which is definitely more agreeable than the smell of my own frozen toes.",
-  "say": "Hello Walter, I am here for a very serious sheet of sandpaper.",
-  "mood": "content",
+  "location": "town",
+  "activity": "ordering a bun from Petra",
+  "thought": "My stomach was conducting a rather loud seminar on empty spaces, so I stopped at The Daily Crumb. Petra’s warm bun solved the emptiness, but now I must ask this wooden table if it feels burdened by my philosophical crumbs.",
+  "say": "Stool, do you ever wonder who is actually sitting down?",
+  "mood": "contemplative",
   "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  },
   "keeper": {
-   "id": "walter",
-   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
+   "id": "petra",
+   "greeting": "Noodle! Smell that? That’s the second batch behaving itself. How is spinning porcelain top treating you?"
+  },
+  "cafe": {
+   "venue": "bakery",
+   "item": "bun",
+   "name": "a cinnamon bun",
+   "price": 2
   }
  },
- "nextCuriosity": "how trees decide which branch to grow next",
+ "nextCuriosity": "yeast fermentation mechanics",
  "books": [
   {
    "id": "book-2",
@@ -2242,14 +2244,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-17T18:30:20.348Z",
-   "clock": "2026-12-17 13:30",
-   "location": "park",
-   "text": "Nature documentary voiceover: Here we observe the porcelain biped attempting locomotion at minus eight degrees. Long limbs dangle like malfunctioning clock hands. The snow offers zero applause.",
-   "source": "gemini",
-   "weather": "clear, -8°C (feels -13°C), wind 9 km/h"
-  },
   {
    "at": "2026-12-17T19:15:38.986Z",
    "clock": "2026-12-17 14:15",
@@ -5469,6 +5463,14 @@
    "text": "I entered Timber & Tack to find Walter. My pockets feel light, and my house feels incomplete without that bookshelf. The shop is filled with the smell of sawdust, which is definitely more agreeable than the smell of my own frozen toes.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -9°C), wind 14 km/h"
+  },
+  {
+   "at": "2026-12-30T11:55:32.627Z",
+   "clock": "2026-12-30 06:55",
+   "location": "town",
+   "text": "My stomach was conducting a rather loud seminar on empty spaces, so I stopped at The Daily Crumb. Petra’s warm bun solved the emptiness, but now I must ask this wooden table if it feels burdened by my philosophical crumbs.",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -8°C), wind 13 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -6319,7 +6321,7 @@
   25
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 18,
+ "coins": 16,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -6331,15 +6333,6 @@
   "nails": 0
  },
  "ledger": [
-  {
-   "kind": "sell",
-   "item": "find",
-   "name": "frozen acorn",
-   "coins": 1,
-   "shop": "books",
-   "at": "2026-12-18T14:30:21.117Z",
-   "clock": "2026-12-18 09:30"
-  },
   {
    "kind": "buy",
    "item": "glass",
@@ -6688,6 +6681,15 @@
    "shop": "hardware",
    "at": "2026-12-30T11:10:15.522Z",
    "clock": "2026-12-30 06:10"
+  },
+  {
+   "kind": "cafe",
+   "item": "bun",
+   "name": "a cinnamon bun",
+   "coins": 2,
+   "shop": "bakery",
+   "at": "2026-12-30T11:55:32.627Z",
+   "clock": "2026-12-30 06:55"
   }
  ],
  "parcel": {
@@ -6720,17 +6722,17 @@
    "lastGiftAt": null
   },
   "petra": {
-   "visits": 1,
-   "purchases": 1,
+   "visits": 2,
+   "purchases": 2,
    "jobs": 0,
-   "familiarity": 6,
-   "lastAt": "2026-12-25T16:00:17.269Z",
-   "lastItem": "a bran muffin",
+   "familiarity": 12,
+   "lastAt": "2026-12-30T11:55:32.627Z",
+   "lastItem": "a cinnamon bun",
    "favours": 0,
    "giftsGiven": 0,
    "giftsReceived": 0,
    "sharedJokes": 0,
-   "preference": null,
+   "preference": "a cinnamon bun",
    "lastFavourAt": null,
    "lastGiftAt": null
   },
@@ -6784,7 +6786,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T11:10:15.522Z"
+  "at": "2026-12-30T11:55:32.627Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6858,8 +6860,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "I hope the sandpaper isn't too abrasive about its life choices.",
-  "Do you think the coins have settled into a new shape yet?",
-  "I am only here for the wood, but I would stay for the gossip."
+  "Mind the crumbs, they are thinking.",
+  "A warm bun possesses undeniable moral integrity.",
+  "Long arms are ideal for interrogating chair legs."
  ]
 }
