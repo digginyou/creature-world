@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-30T00:15:17.280Z",
- "lastDecisionAt": "2026-12-30T00:15:17.280Z",
- "ticks": 634,
+ "updatedAt": "2026-12-30T01:00:18.251Z",
+ "lastDecisionAt": "2026-12-30T01:00:18.251Z",
+ "ticks": 635,
  "name": "Noodle",
- "energy": 49,
+ "energy": 46,
  "needs": {
-  "hunger": 28,
+  "hunger": 34,
   "happiness": 58,
-  "curiosity": 1
+  "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 39.99,
-   "tidiness": 71.76,
-   "pride": 66.1,
+   "tidiness": 71.82,
+   "pride": 66.15,
    "sentimentality": 74.64,
    "mischief": 46,
-   "sociability": 62.52
+   "sociability": 62.49
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -75.8,
+    "strength": -76.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.3,
+    "strength": 43.2,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.8,
+    "strength": 37.7,
     "kind": "people"
    },
    {
     "thing": "the library",
-    "strength": 29.5,
+    "strength": 29.4,
     "kind": "place"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 29.5,
+    "strength": 29.4,
     "kind": "food"
    },
    {
     "thing": "blizzards",
-    "strength": -20.2,
+    "strength": -20.1,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 8.3,
+    "strength": 8.2,
     "kind": "food"
    },
    {
     "thing": "spinning porcelain top from Ryf",
-    "strength": 2.9,
+    "strength": 2.8,
     "kind": "thing"
    }
   ],
@@ -79,11 +79,11 @@
   "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
  },
  "weather": {
-  "temp": -4.2,
-  "feels": -8.3,
+  "temp": -4.1,
+  "feels": -8.2,
   "wind": 9.4,
   "gust": 23.8,
-  "visibility": 13300,
+  "visibility": 13100,
   "snowDepth": 0.0317,
   "snowfall": 0,
   "code": 3,
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -8°C), wind 9 km/h",
   "seedSnowpack": 0.002,
-  "fetchedAt": "2026-12-30T00:45:18.366Z",
+  "fetchedAt": "2026-12-30T01:00:18.915Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "working on home bookshelf",
   "thought": "I am working on home bookshelf. I take it one small step at a time, and my long arms help more than they hinder.",
-  "say": "This board is staring at me with entirely too much attitude.",
-  "mood": "content",
+  "say": "I am home. Everything is roughly where I left it.",
+  "mood": "focused",
   "source": "gemini"
  },
- "nextCuriosity": "whether saws have feelings",
+ "nextCuriosity": "Why walls have corners when straight lines are so much more…",
  "books": [
   {
    "id": "book-2",
@@ -5434,6 +5434,14 @@
    "text": "I am working on home bookshelf. I take it one small step at a time, and my long arms help more than they hinder.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -8°C), wind 8 km/h"
+  },
+  {
+   "at": "2026-12-30T01:00:18.251Z",
+   "clock": "2026-12-29 20:00",
+   "location": "home",
+   "text": "I am working on home bookshelf. I take it one small step at a time, and my long arms help more than they hinder.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -8°C), wind 9 km/h"
   }
  ],
  "self": "I am Noodle: deeply sentimental, fiercely tidy, and growing prouder of my handmade projects every single day. My long, jointed fingers find genuine peace in shaping wood and polishing finished goods until they reflect my careful gaze. I treasure every letter and gift from visitors, though I continue to keep my distance from drifting renovation dust and freezing drafts. I am slowly becoming an architect of my own cozy spaces, measuring the world with steady iron nails and a very watchful eye.",
@@ -5441,10 +5449,10 @@
  "reflectedAt": "2026-12-29T04:00:14.862Z",
  "reno": {
   "stage": 4,
-  "progress": 64,
+  "progress": 65,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Nailed three cedar shingles near the eaves with clinical precision"
+  "note": "Nailed two pine rafters across the extension ceiling with extreme skepticism"
  },
  "wood": 0,
  "forest": {
@@ -5600,7 +5608,7 @@
    "name": "Home Bookshelf",
    "why": "A proper library requires a subsidiary branch near the kettle.",
    "builds": "bookshelf",
-   "progress": 17,
+   "progress": 19,
    "startedAt": "2026-12-29T15:15:21.738Z",
    "needs": {
     "plank": 3,
@@ -5611,7 +5619,7 @@
     "plank": 2,
     "screws": 1
    },
-   "note": "Cut a shelf board down to exact millimeter standards"
+   "note": "Measured and notched the vertical upright boards for the bookshelf."
   }
  ],
  "structures": [
@@ -5834,54 +5842,40 @@
     }
    },
    {
-    "id": 26,
+    "id": 28,
     "caption": "My home and the park, with Winterpeg behind them. Everything I know, in one look.",
-    "takenAt": "2026-12-29T21:50:17.127Z",
-    "clock": "2026-12-29 16:50",
+    "takenAt": "2026-12-30T01:00:18.251Z",
+    "clock": "2026-12-29 20:00",
     "location": "park",
     "activity": "photographing home, park and Winterpeg",
     "file": null,
-    "diaryId": "photo-26",
+    "diaryId": "photo-28",
     "shot": {
-     "key": "wide-daytime-v9",
+     "key": "wide-daytime-v10",
      "view": "homeParkWide",
      "exposure": 0.42,
      "fog": 0.35,
      "preview": "winter"
-    },
-    "failed": true,
-    "tries": 3,
-    "failure": {
-     "stage": "screenshot",
-     "message": "page.screenshot: Timeout 60000ms exceeded. Call log: - taking page screenshot - waiting for fonts to load... - fonts loaded",
-     "at": "2026-12-29T22:28:17.715Z"
     }
    },
    {
-    "id": 27,
+    "id": 29,
     "caption": "The Christmas tree in the grand library. It has read more than me and it shows.",
-    "takenAt": "2026-12-29T21:50:17.127Z",
-    "clock": "2026-12-29 16:50",
+    "takenAt": "2026-12-30T01:00:18.251Z",
+    "clock": "2026-12-29 20:00",
     "location": "library",
     "activity": "photographing the library Christmas tree",
     "file": null,
-    "diaryId": "photo-27",
+    "diaryId": "photo-29",
     "shot": {
-     "key": "library-tree-v5",
+     "key": "library-tree-v6",
      "view": "libraryTree",
      "preview": "winter",
      "season": "christmas"
-    },
-    "failed": true,
-    "tries": 3,
-    "failure": {
-     "stage": "ready",
-     "message": "page.waitForFunction: Timeout 90000ms exceeded.",
-     "at": "2026-12-29T22:29:59.104Z"
     }
    }
   ],
-  "nextId": 28,
+  "nextId": 30,
   "lastDay": null,
   "todayCount": 0
  },
@@ -6743,7 +6737,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-30T00:15:17.280Z"
+  "at": "2026-12-30T01:00:18.251Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6816,8 +6810,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Sawdust is just tree confetti.",
-  "My hammer has strong opinions.",
-  "Measure twice, weep once."
+  "My thumbs have formed a syndicate.",
+  "The pencil is glaring at me again.",
+  "Arithmetic is purely optional after dark."
  ]
 }
