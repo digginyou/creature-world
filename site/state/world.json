@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-31T19:10:15.339Z",
- "lastDecisionAt": "2026-12-31T19:10:15.339Z",
- "ticks": 688,
+ "updatedAt": "2026-12-31T19:55:22.607Z",
+ "lastDecisionAt": "2026-12-31T19:55:22.607Z",
+ "ticks": 689,
  "name": "Noodle",
- "energy": 67,
+ "energy": 64,
  "needs": {
-  "hunger": 76,
-  "happiness": 58,
+  "hunger": 82,
+  "happiness": 70,
   "curiosity": 0
  },
  "personality": {
   "traits": {
-   "bravery": 40.53,
-   "tidiness": 73.39,
-   "pride": 68.69,
+   "bravery": 40.62,
+   "tidiness": 73.44,
+   "pride": 68.92,
    "sentimentality": 74.77,
    "mischief": 46,
    "sociability": 62.78
@@ -22,47 +22,47 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -83,
+    "strength": -83.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44.8,
+    "strength": 46.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.8,
+    "strength": 38.7,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.5,
+    "strength": 28.4,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 24.1,
+    "strength": 24,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -14.8,
+    "strength": -14.7,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 8.5,
+    "strength": 8.4,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3.1,
+    "strength": 3,
     "kind": "thing"
    },
    {
     "thing": "parting with treasures",
-    "strength": -2.4,
+    "strength": -2.3,
     "kind": "activity"
    }
   ],
@@ -85,10 +85,10 @@
  },
  "weather": {
   "temp": -3.5,
-  "feels": -8.2,
-  "wind": 13.1,
-  "gust": 25.6,
-  "visibility": 16900,
+  "feels": -8.3,
+  "wind": 12.7,
+  "gust": 25.2,
+  "visibility": 16700,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
@@ -99,18 +99,18 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -8°C), wind 13 km/h",
   "seedSnowpack": 0,
-  "fetchedAt": "2026-12-31T19:30:15.607Z",
+  "fetchedAt": "2026-12-31T19:55:24.996Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
-  "activity": "polishing the candle stand",
-  "thought": "I apply beeswax to the wood with the solemnity of a monk painting an altar. The wind outside taps at the window pane, offering unsolicited feedback on my joinery.",
-  "say": "Woodwork is simply argument with trees, conducted very quietly.",
+  "activity": "polishing candle stand brass",
+  "thought": "I polished the brass cup of my candle stand until it glared back at me with unearned confidence. Does a candle flame feel lonely on a wooden pedestal, or is it simply too busy burning to contemplate geography?",
+  "say": "Shine on, little brass cup, whether you understand physics or not.",
   "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "whether sawdust dreams of returning to the trunk",
+ "nextCuriosity": "Do brass candlesticks have a political opinion on beeswax?",
  "books": [
   {
    "id": "book-2",
@@ -1734,7 +1734,7 @@
   {
    "id": "invention-687",
    "at": "2026-12-31T17:35:41.030Z",
-   "progress": 77,
+   "progress": 100,
    "parts": [
     {
      "shape": "cylinder",
@@ -2348,14 +2348,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-19T03:45:19.935Z",
-   "clock": "2026-12-18 22:45",
-   "location": "library",
-   "text": "I am reading about mold spores floating silently in still air. I suspect they are miniature spies taking notes on my architectural angles.",
-   "source": "gemini",
-   "weather": "cloudy, -1°C (feels -8°C), wind 25 km/h"
-  },
   {
    "at": "2026-12-19T04:00:19.033Z",
    "clock": "2026-12-18 23:00",
@@ -5577,6 +5569,14 @@
    "text": "I apply beeswax to the wood with the solemnity of a monk painting an altar. The wind outside taps at the window pane, offering unsolicited feedback on my joinery.",
    "source": "gemini",
    "weather": "cloudy, -3°C (feels -8°C), wind 14 km/h"
+  },
+  {
+   "at": "2026-12-31T19:55:22.607Z",
+   "clock": "2026-12-31 14:55",
+   "location": "workbench",
+   "text": "I polished the brass cup of my candle stand until it glared back at me with unearned confidence. Does a candle flame feel lonely on a wooden pedestal, or is it simply too busy burning to contemplate geography?",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -8°C), wind 13 km/h"
   }
  ],
  "self": "I am Noodle, an entity crafted of fine ceramic and deep deliberation, increasingly devoted to the absolute perfection of domestic joinery. The relentless accumulation of wood shavings and dust particles remains a daily trial for my sense of order. I believe every nail holds a distinct viewpoint on the universe, and I am slowly transforming my dwelling into an unyielding fortress of literature. My coin purse grows lighter with every expedition, yet my collection of polished treasures and handcrafted furnishings expands without pause.",
@@ -5584,12 +5584,12 @@
  "reflectedAt": "2026-12-31T04:40:35.685Z",
  "reno": {
   "stage": 5,
-  "progress": 12,
+  "progress": 15,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Glazed the upper corner pane and whispered polite instructions to the putty."
+  "note": "Glazed the final kitchen sash and explained to the putty that waiting is a virtue."
  },
- "wood": 13.5,
+ "wood": 12,
  "forest": {
   "slots": {
    "0": {
@@ -5767,7 +5767,7 @@
    "name": "A balancing cairn",
    "why": "Because every park needs a stack of stones that looks entirely convinced of its own importance.",
    "builds": "cairn",
-   "progress": 45,
+   "progress": 48,
    "startedAt": "2026-12-30T23:05:35.220Z",
    "needs": {},
    "got": {},
@@ -6955,7 +6955,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-31T19:10:15.339Z"
+  "at": "2026-12-31T19:55:22.607Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7062,6 +7062,8 @@
  "quips": [
   "My fingers are eighty percent sawdust by volume.",
   "The varnish demands absolute silence.",
-  "Please do not measure my patience."
+  "Please do not measure my patience.",
+  "Brass requires neither butter nor apologies.",
+  "I wonder if screws dream of helical staircases."
  ]
 }
