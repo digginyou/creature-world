@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-31T00:40:38.328Z",
- "lastDecisionAt": "2026-12-31T00:40:38.328Z",
- "ticks": 665,
+ "updatedAt": "2026-12-31T01:25:44.126Z",
+ "lastDecisionAt": "2026-12-31T01:25:44.126Z",
+ "ticks": 666,
  "name": "Noodle",
- "energy": 46,
+ "energy": 43,
  "needs": {
-  "hunger": 64,
+  "hunger": 70,
   "happiness": 58,
   "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.38,
-   "tidiness": 72.74,
-   "pride": 67.62,
+   "tidiness": 72.79,
+   "pride": 67.7,
    "sentimentality": 74.76,
    "mischief": 46,
    "sociability": 62.77
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -80.3,
+    "strength": -80.6,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44.8,
+    "strength": 44.7,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.9,
+    "strength": 37.8,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.6,
+    "strength": 28.5,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 26.4,
+    "strength": 26.3,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -17.1,
+    "strength": -17,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 10.8,
+    "strength": 10.7,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 2.4,
+    "strength": 2.3,
     "kind": "thing"
    }
   ],
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -2°C (feels -7°C), wind 15 km/h",
   "seedSnowpack": 0.0123,
-  "fetchedAt": "2026-12-31T01:20:23.046Z",
+  "fetchedAt": "2026-12-31T01:25:45.338Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
   "activity": "building a balancing cairn",
-  "thought": "I arrange three flat slate pieces and a stubborn pebble on my workbench to test gravity before taking the project outside. My long fingers insist on perfect symmetry, which physics firmly rejects.",
-  "say": "Gravity is simply an opinion I refuse to adopt today.",
+  "thought": "My porcelain head does not wobble, yet my long thin arms treat every pebble like a delicate glass soufflé. I fit three more slate pieces together at the bench.",
+  "say": "Gravity has zero imagination.",
   "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "Why do stones always roll to the lowest possible point?",
+ "nextCuriosity": "Why do rivers curve?",
  "books": [
   {
    "id": "book-2",
@@ -2239,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-18T08:00:41.744Z",
-   "clock": "2026-12-18 03:00",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "source": "instinct",
-   "weather": "cloudy, -13°C (feels -18°C), wind 9 km/h"
-  },
   {
    "at": "2026-12-18T08:50:55.517Z",
    "clock": "2026-12-18 03:50",
@@ -5468,6 +5460,14 @@
    "text": "I arrange three flat slate pieces and a stubborn pebble on my workbench to test gravity before taking the project outside. My long fingers insist on perfect symmetry, which physics firmly rejects.",
    "source": "gemini",
    "weather": "cloudy, -2°C (feels -7°C), wind 15 km/h"
+  },
+  {
+   "at": "2026-12-31T01:25:44.126Z",
+   "clock": "2026-12-30 20:25",
+   "location": "workbench",
+   "text": "My porcelain head does not wobble, yet my long thin arms treat every pebble like a delicate glass soufflé. I fit three more slate pieces together at the bench.",
+   "source": "gemini",
+   "weather": "cloudy, -2°C (feels -7°C), wind 15 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -5475,12 +5475,12 @@
  "reflectedAt": "2026-12-30T04:00:15.341Z",
  "reno": {
   "stage": 4,
-  "progress": 83,
+  "progress": 85,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted three roof shingles over the extension rafter."
+  "note": "Glued two overlapping pine shingles to the extension roof line."
  },
- "wood": 28,
+ "wood": 27,
  "forest": {
   "slots": {
    "0": {
@@ -5658,11 +5658,11 @@
    "name": "A balancing cairn",
    "why": "Because every park needs a stack of stones that looks entirely convinced of its own importance.",
    "builds": "cairn",
-   "progress": 8,
+   "progress": 14,
    "startedAt": "2026-12-30T23:05:35.220Z",
    "needs": {},
    "got": {},
-   "note": "Tested the balance point of the base stones on the workbench."
+   "note": "Balanced three more flat slate chips and a quartz wedge on the bench test."
   }
  ],
  "structures": [
@@ -6836,7 +6836,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-31T00:40:38.328Z"
+  "at": "2026-12-31T01:25:44.126Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6927,6 +6927,8 @@
  "quips": [
   "That level has a suspicious slant.",
   "My screws are having a quiet debate.",
-  "Sawdust is just tree confetti."
+  "Sawdust is just tree confetti.",
+  "My ears are purely decorative listeners.",
+  "Polished china shines best when ignored."
  ]
 }
