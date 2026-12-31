@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-31T16:50:26.079Z",
- "lastDecisionAt": "2026-12-31T16:50:26.079Z",
- "ticks": 685,
+ "updatedAt": "2026-12-31T17:35:41.030Z",
+ "lastDecisionAt": "2026-12-31T17:35:41.030Z",
+ "ticks": 686,
  "name": "Noodle",
- "energy": 76,
+ "energy": 73,
  "needs": {
-  "hunger": 58,
+  "hunger": 64,
   "happiness": 58,
   "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.53,
-   "tidiness": 73.24,
-   "pride": 68.45,
+   "tidiness": 73.29,
+   "pride": 68.53,
    "sentimentality": 74.77,
    "mischief": 46,
    "sociability": 62.78
@@ -22,47 +22,47 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -82.3,
+    "strength": -82.6,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 45.1,
+    "strength": 45,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.1,
+    "strength": 39,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.8,
+    "strength": 28.7,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 24.4,
+    "strength": 24.3,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -15.1,
+    "strength": -15,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 8.8,
+    "strength": 8.7,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3.4,
+    "strength": 3.3,
     "kind": "thing"
    },
    {
     "thing": "parting with treasures",
-    "strength": -2.7,
+    "strength": -2.6,
     "kind": "activity"
    }
   ],
@@ -99,18 +99,18 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -9°C), wind 16 km/h",
   "seedSnowpack": 0,
-  "fetchedAt": "2026-12-31T17:30:18.215Z",
+  "fetchedAt": "2026-12-31T17:35:42.031Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "eating lunch",
-  "thought": "I am eating lunch. I take it one small step at a time, and my long arms help more than they hinder.",
-  "say": "If I stack the crumbs, does that count as a meal?",
-  "mood": "content",
+  "location": "workbench",
+  "activity": "building a candle holder",
+  "thought": "My long thin arms make hammering a delicate business, and my porcelain head lacks eyebrows to furrow at mistakes. Still, the wood obeys.",
+  "say": "A sturdy base prevents undue drama upon the mantelpiece.",
+  "mood": "proud",
   "source": "gemini"
  },
- "nextCuriosity": "Why do sandwiches lose their structural stability so quickl…",
+ "nextCuriosity": "how wax decides when to run",
  "books": [
   {
    "id": "book-2",
@@ -1730,6 +1730,115 @@
    "zone": "workshop",
    "needs": {},
    "got": {}
+  },
+  {
+   "id": "invention-687",
+   "at": "2026-12-31T17:35:41.030Z",
+   "progress": 25,
+   "parts": [
+    {
+     "shape": "cylinder",
+     "size": [
+      0.5,
+      0.1,
+      0.5
+     ],
+     "pos": [
+      0,
+      0.05,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#a0522d",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.2,
+      0.3,
+      0.2
+     ],
+     "pos": [
+      0,
+      0.25,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#cd853f",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.15,
+      0.4,
+      0.15
+     ],
+     "pos": [
+      0,
+      0.55,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "cloth",
+     "color": "#ffffe0",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.08,
+      0.12,
+      0.08
+     ],
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "glass",
+     "color": "#ffa500",
+     "spin": false,
+     "glow": true
+    }
+   ],
+   "kind": "mug",
+   "name": "A wooden candle holder",
+   "description": "A wide wooden base with a central cup and a glowing flame.",
+   "inspiredBy": [
+    "frost-bitten twig",
+    "orphan mitten",
+    "stubborn ice shard"
+   ],
+   "zone": "workshop",
+   "needs": {
+    "glass": 1,
+    "fabric": 1
+   },
+   "got": {}
   }
  ],
  "finds": [
@@ -1838,7 +1947,8 @@
    "name": "frost-bitten twig",
    "kind": "stick",
    "color": "#4a413a",
-   "note": "A very brittle piece of wood that refused to bend for the breeze."
+   "note": "A very brittle piece of wood that refused to bend for the breeze.",
+   "used": true
   },
   {
    "id": "find-108",
@@ -1855,7 +1965,8 @@
    "name": "orphan mitten",
    "kind": "leaf",
    "color": "#8b0000",
-   "note": "A knitted fugitive hiding in the snow."
+   "note": "A knitted fugitive hiding in the snow.",
+   "used": true
   },
   {
    "id": "find-132",
@@ -1863,7 +1974,8 @@
    "name": "stubborn ice shard",
    "kind": "crystal",
    "color": "#cceeff",
-   "note": "Refuses to melt out of sheer spite."
+   "note": "Refuses to melt out of sheer spite.",
+   "used": true
   },
   {
    "id": "find-139",
@@ -2236,14 +2348,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-19T01:25:49.106Z",
-   "clock": "2026-12-18 20:25",
-   "location": "home",
-   "text": "Here we observe the porcelain biped in its native habitat, dragging a paint tin indoors as the Winnipeg atmosphere attempts absolute zero. Stage one of the kitchen foundation nears completion.",
-   "source": "gemini",
-   "weather": "cloudy, -4°C (feels -11°C), wind 24 km/h"
-  },
   {
    "at": "2026-12-19T02:15:15.793Z",
    "clock": "2026-12-18 21:15",
@@ -5465,6 +5569,14 @@
    "text": "I am eating lunch. I take it one small step at a time, and my long arms help more than they hinder.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -9°C), wind 13 km/h"
+  },
+  {
+   "at": "2026-12-31T17:35:41.030Z",
+   "clock": "2026-12-31 12:35",
+   "location": "workbench",
+   "text": "My long thin arms make hammering a delicate business, and my porcelain head lacks eyebrows to furrow at mistakes. Still, the wood obeys.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -9°C), wind 16 km/h"
   }
  ],
  "self": "I am Noodle, an entity crafted of fine ceramic and deep deliberation, increasingly devoted to the absolute perfection of domestic joinery. The relentless accumulation of wood shavings and dust particles remains a daily trial for my sense of order. I believe every nail holds a distinct viewpoint on the universe, and I am slowly transforming my dwelling into an unyielding fortress of literature. My coin purse grows lighter with every expedition, yet my collection of polished treasures and handcrafted furnishings expands without pause.",
@@ -5472,12 +5584,12 @@
  "reflectedAt": "2026-12-31T04:40:35.685Z",
  "reno": {
   "stage": 5,
-  "progress": 6,
+  "progress": 8,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Sanding the new window casing until it is smooth as a polished pebble."
+  "note": "Screwed down the new window sill with four brass screws and named each one."
  },
- "wood": 16.5,
+ "wood": 15.5,
  "forest": {
   "slots": {
    "0": {
@@ -5655,7 +5767,7 @@
    "name": "A balancing cairn",
    "why": "Because every park needs a stack of stones that looks entirely convinced of its own importance.",
    "builds": "cairn",
-   "progress": 35,
+   "progress": 38,
    "startedAt": "2026-12-30T23:05:35.220Z",
    "needs": {},
    "got": {},
@@ -6843,7 +6955,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-31T16:50:26.079Z"
+  "at": "2026-12-31T17:35:41.030Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6948,8 +7060,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "I am currently in the process of becoming a statue of a hungry creature.",
-  "Do you have a permit for that level of curiosity?",
-  "My fingers are far too long for dainty snacking."
+  "I am entirely composed of fine porcelain and good intentions.",
+  "My ears are stitched shut against unreasonable demands.",
+  "Please do not measure my patience with a ruler."
  ]
 }
