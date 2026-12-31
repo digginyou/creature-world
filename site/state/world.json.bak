@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-31T12:45:34.138Z",
- "lastDecisionAt": "2026-12-31T12:45:34.138Z",
- "ticks": 680,
+ "updatedAt": "2026-12-31T13:35:16.364Z",
+ "lastDecisionAt": "2026-12-31T13:35:16.364Z",
+ "ticks": 681,
  "name": "Noodle",
- "energy": 91,
+ "energy": 88,
  "needs": {
   "hunger": 100,
-  "happiness": 55,
+  "happiness": 53,
   "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.44,
-   "tidiness": 73.04,
-   "pride": 68.01,
+   "tidiness": 73.09,
+   "pride": 68.06,
    "sentimentality": 74.88,
    "mischief": 46,
-   "sociability": 62.84
+   "sociability": 62.81
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -81.2,
+    "strength": -81.5,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.3,
+    "strength": 43.2,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.6,
+    "strength": 39.5,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27.1,
+    "strength": 27,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 24.9,
+    "strength": 24.8,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -15.6,
+    "strength": -15.5,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 9.3,
+    "strength": 9.2,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3.9,
+    "strength": 3.8,
     "kind": "thing"
    }
   ],
@@ -80,9 +80,9 @@
  },
  "weather": {
   "temp": -4,
-  "feels": -8.4,
-  "wind": 11.3,
-  "gust": 24.5,
+  "feels": -8.3,
+  "wind": 11.2,
+  "gust": 25.9,
   "visibility": 400,
   "snowDepth": 0.0315,
   "snowfall": 0,
@@ -94,23 +94,18 @@
   "alerts": [],
   "summary": "foggy, -4°C (feels -8°C), wind 11 km/h",
   "seedSnowpack": 0.001,
-  "fetchedAt": "2026-12-31T13:20:16.836Z",
+  "fetchedAt": "2026-12-31T13:35:17.604Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "using spinning porcelain top",
-  "thought": "I spun Ryf's porcelain top on the cedar table. It wobbled like a small ceramic duck before lying flat, having decided that physics was strictly optional.",
-  "say": "That top has opinions on gravity.",
-  "mood": "content",
-  "source": "gemini",
-  "giftUse": {
-   "id": "gift-22",
-   "name": "spinning porcelain top",
-   "from": "Ryf"
-  }
+  "activity": "nailing final roof shingle",
+  "thought": "I nailed the final cedar shingle to the roof extension, and now the cottage resembles a very dry, heavily timbered hedgehog. The hammer insists we celebrate.",
+  "say": "One more nail and this roof might finally learn respect.",
+  "mood": "delighted",
+  "source": "gemini"
  },
- "nextCuriosity": "Why tops lean before falling",
+ "nextCuriosity": "Terminal velocity of cedar shingles",
  "books": [
   {
    "id": "book-2",
@@ -2244,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-18T21:35:40.536Z",
-   "clock": "2026-12-18 16:35",
-   "location": "library",
-   "text": "I am reading about surface tension while staring down my own coffee mug. The liquid inside glares back, threatening to defy gravity the moment I blink. It thinks it owns the table.",
-   "source": "gemini",
-   "weather": "clear, -4°C (feels -10°C), wind 22 km/h"
-  },
   {
    "at": "2026-12-18T22:25:13.321Z",
    "clock": "2026-12-18 17:25",
@@ -5473,6 +5460,14 @@
    "text": "I spun Ryf's porcelain top on the cedar table. It wobbled like a small ceramic duck before lying flat, having decided that physics was strictly optional.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -8°C), wind 12 km/h"
+  },
+  {
+   "at": "2026-12-31T13:35:16.364Z",
+   "clock": "2026-12-31 08:35",
+   "location": "home",
+   "text": "I nailed the final cedar shingle to the roof extension, and now the cottage resembles a very dry, heavily timbered hedgehog. The hammer insists we celebrate.",
+   "source": "gemini",
+   "weather": "foggy, -4°C (feels -8°C), wind 11 km/h"
   }
  ],
  "self": "I am Noodle, an entity crafted of fine ceramic and deep deliberation, increasingly devoted to the absolute perfection of domestic joinery. The relentless accumulation of wood shavings and dust particles remains a daily trial for my sense of order. I believe every nail holds a distinct viewpoint on the universe, and I am slowly transforming my dwelling into an unyielding fortress of literature. My coin purse grows lighter with every expedition, yet my collection of polished treasures and handcrafted furnishings expands without pause.",
@@ -5480,12 +5475,12 @@
  "reflectedAt": "2026-12-31T04:40:35.685Z",
  "reno": {
   "stage": 4,
-  "progress": 97,
+  "progress": 98,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted and nailed a neat row of cedar shingles near the eave."
+  "note": "Nailed the very last cedar shingle near the peak, completing the roof extension."
  },
- "wood": 21,
+ "wood": 20.5,
  "forest": {
   "slots": {
    "0": {
@@ -6846,7 +6841,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-31T12:45:34.138Z"
+  "at": "2026-12-31T13:35:16.364Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6950,8 +6945,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Ceramics should not jog.",
-  "My ears heard a rumour.",
-  "The hammer missed the point."
+  "My thumb requested a public apology from the hammer.",
+  "That shingle was definitely whispering about my joinery.",
+  "Even the sawdust looks exhausted."
  ]
 }
