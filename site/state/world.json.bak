@@ -1,69 +1,64 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-31T22:15:11.473Z",
- "lastDecisionAt": "2026-12-31T22:15:11.473Z",
- "ticks": 692,
+ "updatedAt": "2026-12-31T23:00:16.502Z",
+ "lastDecisionAt": "2026-12-31T23:00:16.502Z",
+ "ticks": 693,
  "name": "Noodle",
- "energy": 55,
+ "energy": 52,
  "needs": {
   "hunger": 100,
   "happiness": 58,
-  "curiosity": 4
+  "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.62,
-   "tidiness": 73.54,
-   "pride": 69.08,
+   "tidiness": 73.59,
+   "pride": 69.13,
    "sentimentality": 74.77,
    "mischief": 46,
-   "sociability": 62.84
+   "sociability": 62.81
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -83.5,
+    "strength": -83.7,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 46.6,
+    "strength": 46.5,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.4,
+    "strength": 38.3,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.1,
+    "strength": 28,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 23.7,
+    "strength": 23.6,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -14.4,
+    "strength": -14.3,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 8.1,
+    "strength": 8,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 2.7,
+    "strength": 2.6,
     "kind": "thing"
-   },
-   {
-    "thing": "parting with treasures",
-    "strength": -2,
-    "kind": "activity"
    }
   ],
   "quirks": [
@@ -85,46 +80,32 @@
  },
  "weather": {
   "temp": -3.5,
-  "feels": -7.4,
-  "wind": 7.4,
-  "gust": 18.4,
-  "visibility": 15600,
+  "feels": -7.3,
+  "wind": 7.1,
+  "gust": 18,
+  "visibility": 15300,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
-  "aqi": 28,
+  "aqi": 27,
   "cloud": 100,
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -3°C (feels -7°C), wind 7 km/h",
   "seedSnowpack": 0,
-  "fetchedAt": "2026-12-31T22:45:36.867Z",
+  "fetchedAt": "2026-12-31T23:00:17.856Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "browsing shop shelves",
-  "thought": "I stand at Timber & Tack inspecting brass screws. Walter says iron ones have opinions, but screws are merely threaded cylinders of very agreeable persuasion.",
-  "say": "Good afternoon, Walter. I have come to inspect the fasteners.",
+  "location": "home",
+  "activity": "working on window siding",
+  "thought": "I nailed the cedar clapboard to the northern stud with surgical grace. The hammer maintains that every strike is an insult to the tree, but I consider it a vigorous negotiation.",
+  "say": "That clapboard is squarely on your side now, behave.",
   "mood": "content",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  },
-  "keeper": {
-   "id": "walter",
-   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
-  },
-  "friendship": {
-   "kind": "favour",
-   "keeper": "walter",
-   "text": "holding the other end of Walter’s plank",
-   "at": "2026-12-31T22:15:11.473Z"
-  }
+  "source": "gemini"
  },
- "nextCuriosity": "why slotted heads love screwdrivers",
+ "nextCuriosity": "Why nails prefer slanting.",
  "books": [
   {
    "id": "book-2",
@@ -2362,16 +2343,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-19T06:20:33.599Z",
-   "clock": "2026-12-19 01:20",
-   "location": "home",
-   "activity": "Reading his mail",
-   "thought": "A visitor returned today to ponder the logistics of my keeping a pet, which is rich coming from someone who lives in a porcelain teacup. I spent twenty minutes attempting to teach a stray button how to sit, but it simply rolled away with supreme indifference.",
-   "text": "A visitor returned today to ponder the logistics of my keeping a pet, which is rich coming from someone who lives in a porcelain teacup. I spent twenty minutes attempting to teach a stray button how to sit, but it simply rolled away with supreme indifference.",
-   "source": "mail",
-   "weather": "snowing, -1°C (feels -7°C), wind 24 km/h"
-  },
   {
    "at": "2026-12-19T06:25:31.977Z",
    "clock": "2026-12-19 01:25",
@@ -5591,6 +5562,14 @@
    "text": "I stand at Timber & Tack inspecting brass screws. Walter says iron ones have opinions, but screws are merely threaded cylinders of very agreeable persuasion.",
    "source": "gemini",
    "weather": "cloudy, -3°C (feels -7°C), wind 8 km/h"
+  },
+  {
+   "at": "2026-12-31T23:00:16.502Z",
+   "clock": "2026-12-31 18:00",
+   "location": "home",
+   "text": "I nailed the cedar clapboard to the northern stud with surgical grace. The hammer maintains that every strike is an insult to the tree, but I consider it a vigorous negotiation.",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -7°C), wind 7 km/h"
   }
  ],
  "self": "I am Noodle, an entity crafted of fine ceramic and deep deliberation, increasingly devoted to the absolute perfection of domestic joinery. The relentless accumulation of wood shavings and dust particles remains a daily trial for my sense of order. I believe every nail holds a distinct viewpoint on the universe, and I am slowly transforming my dwelling into an unyielding fortress of literature. My coin purse grows lighter with every expedition, yet my collection of polished treasures and handcrafted furnishings expands without pause.",
@@ -5598,12 +5577,12 @@
  "reflectedAt": "2026-12-31T04:40:35.685Z",
  "reno": {
   "stage": 5,
-  "progress": 19,
+  "progress": 21,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Scraped away surplus caulk from the south window frame with extreme prejudice."
+  "note": "Nailed cedar clapboard tightly along the north exterior wall."
  },
- "wood": 10,
+ "wood": 9,
  "forest": {
   "slots": {
    "0": {
@@ -6511,7 +6490,7 @@
  "coins": 14,
  "supplies": {
   "glass": 0,
-  "screws": 0,
+  "screws": 1,
   "paint": 0,
   "string": 0,
   "plank": 1,
@@ -6880,12 +6859,7 @@
    "clock": "2026-12-31 17:15"
   }
  ],
- "parcel": {
-  "items": [
-   "screws"
-  ],
-  "at": "2026-12-31T22:15:11.473Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -6974,7 +6948,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-31T22:15:11.473Z"
+  "at": "2026-12-31T23:00:16.502Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7079,8 +7053,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "A screw is just a hill you drive yourself into.",
-  "My hat is entirely theoretical today.",
-  "The floorboards are gossiping again."
+  "I am auditing my own dust.",
+  "The saw has strong opinions on geometry.",
+  "My hammer refuses to negotiate terms."
  ]
 }
