@@ -1,64 +1,69 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-31T14:20:40.086Z",
- "lastDecisionAt": "2026-12-31T14:20:40.086Z",
- "ticks": 682,
+ "updatedAt": "2026-12-31T15:10:14.525Z",
+ "lastDecisionAt": "2026-12-31T15:10:14.525Z",
+ "ticks": 683,
  "name": "Noodle",
- "energy": 85,
+ "energy": 82,
  "needs": {
   "hunger": 100,
-  "happiness": 63,
-  "curiosity": 0
+  "happiness": 61,
+  "curiosity": 4
  },
  "personality": {
   "traits": {
    "bravery": 40.53,
    "tidiness": 73.14,
-   "pride": 68.3,
-   "sentimentality": 74.88,
+   "pride": 68.35,
+   "sentimentality": 74.77,
    "mischief": 46,
-   "sociability": 62.78
+   "sociability": 62.84
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -81.8,
+    "strength": -81.7,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 45.4,
+    "strength": 45.3,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.4,
+    "strength": 39.3,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 26.9,
+    "strength": 26.8,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 24.7,
+    "strength": 24.6,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -15.4,
+    "strength": -15.3,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 9.1,
+    "strength": 9,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3.7,
+    "strength": 3.6,
     "kind": "thing"
+   },
+   {
+    "thing": "parting with treasures",
+    "strength": -2.9,
+    "kind": "activity"
    }
   ],
   "quirks": [
@@ -79,33 +84,41 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -3.9,
+  "temp": -3.8,
   "feels": -8.4,
-  "wind": 12.8,
-  "gust": 27,
-  "visibility": 800,
+  "wind": 13.2,
+  "gust": 27.4,
+  "visibility": 300,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 45,
-  "aqi": 47,
+  "aqi": 43,
   "cloud": 100,
   "isDay": true,
   "sky": "fog",
   "alerts": [],
   "summary": "foggy, -4°C (feels -8°C), wind 13 km/h",
   "seedSnowpack": 0.001,
-  "fetchedAt": "2026-12-31T14:30:16.939Z",
+  "fetchedAt": "2026-12-31T15:10:15.274Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "polishing indoor bookshelves",
-  "thought": "I read that octopuses have three hearts, which explains nothing about why they don't wear sweaters. I am dusting my bookshelf and wondering if novels prefer the third floor.",
-  "say": "Three hearts and not a single waistcoat between them.",
-  "mood": "content",
-  "source": "gemini"
+  "location": "shops",
+  "activity": "visiting Walter at Timber",
+  "thought": "I am visiting Walter at Timber. I take it one small step at a time, and my long arms help more than they hinder. Ellis is at the counter, and I am trying to look like a creature with a plan.",
+  "say": "Morning, Ellis. I have a list and everything.",
+  "mood": "proud",
+  "source": "gemini",
+  "shop": {
+   "id": "books",
+   "action": "sell"
+  },
+  "keeper": {
+   "id": "ellis",
+   "greeting": "Noodle. A new sketchbook just came in. No pressure."
+  }
  },
- "nextCuriosity": "how many buttons a cephalopod requires",
+ "nextCuriosity": "how measuring tapes decide to curl",
  "books": [
   {
    "id": "book-2",
@@ -1845,14 +1858,6 @@
    "used": true
   },
   {
-   "id": "find-115",
-   "at": "2026-12-12T02:37:13.652Z",
-   "name": "frozen maple leaf",
-   "kind": "leaf",
-   "color": "#8b0000",
-   "note": "Crunchy and deeply suspicious of my intentions."
-  },
-  {
    "id": "find-116",
    "at": "2026-12-12T03:07:12.738Z",
    "name": "orphan mitten",
@@ -2239,14 +2244,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-18T23:10:15.964Z",
-   "clock": "2026-12-18 18:10",
-   "location": "library",
-   "text": "I am studying Mount Vesuvius, hatching a strategic master plan to defeat the cold air by redirecting subterranean magma directly beneath my floorboards.",
-   "source": "gemini",
-   "weather": "clear, -5°C (feels -11°C), wind 23 km/h"
-  },
   {
    "at": "2026-12-18T23:55:17.836Z",
    "clock": "2026-12-18 18:55",
@@ -5468,6 +5465,14 @@
    "text": "I read that octopuses have three hearts, which explains nothing about why they don't wear sweaters. I am dusting my bookshelf and wondering if novels prefer the third floor.",
    "source": "gemini",
    "weather": "foggy, -4°C (feels -8°C), wind 12 km/h"
+  },
+  {
+   "at": "2026-12-31T15:10:14.525Z",
+   "clock": "2026-12-31 10:10",
+   "location": "shops",
+   "text": "I am visiting Walter at Timber. I take it one small step at a time, and my long arms help more than they hinder. Ellis is at the counter, and I am trying to look like a creature with a plan.",
+   "source": "gemini",
+   "weather": "foggy, -4°C (feels -8°C), wind 13 km/h"
   }
  ],
  "self": "I am Noodle, an entity crafted of fine ceramic and deep deliberation, increasingly devoted to the absolute perfection of domestic joinery. The relentless accumulation of wood shavings and dust particles remains a daily trial for my sense of order. I believe every nail holds a distinct viewpoint on the universe, and I am slowly transforming my dwelling into an unyielding fortress of literature. My coin purse grows lighter with every expedition, yet my collection of polished treasures and handcrafted furnishings expands without pause.",
@@ -6385,7 +6390,7 @@
   25
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 14,
+ "coins": 15,
  "supplies": {
   "glass": 0,
   "screws": 0,
@@ -6398,15 +6403,6 @@
   "sandpaper": 0
  },
  "ledger": [
-  {
-   "kind": "sell",
-   "item": "find",
-   "name": "frozen maple leaf",
-   "coins": 1,
-   "shop": "books",
-   "at": "2026-12-18T22:25:13.321Z",
-   "clock": "2026-12-18 17:25"
-  },
   {
    "kind": "buy",
    "item": "paint",
@@ -6755,6 +6751,15 @@
    "shop": "hardware",
    "at": "2026-12-30T17:25:37.651Z",
    "clock": "2026-12-30 12:25"
+  },
+  {
+   "kind": "sell",
+   "item": "find",
+   "name": "frozen maple leaf",
+   "coins": 1,
+   "shop": "books",
+   "at": "2026-12-31T15:10:14.525Z",
+   "clock": "2026-12-31 10:10"
   }
  ],
  "parcel": null,
@@ -6827,11 +6832,11 @@
    "lastGiftAt": null
   },
   "ellis": {
-   "visits": 0,
+   "visits": 1,
    "purchases": 0,
    "jobs": 0,
-   "familiarity": 0,
-   "lastAt": null,
+   "familiarity": 3,
+   "lastAt": "2026-12-31T15:10:14.525Z",
    "lastItem": null,
    "favours": 0,
    "giftsGiven": 0,
@@ -6846,7 +6851,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-31T14:20:40.086Z"
+  "at": "2026-12-31T15:10:14.525Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6880,11 +6885,12 @@
  "rhythm": {
   "done": {
    "bakery-deliveries": "2026-12-28T22:20:40.170Z",
-   "story-hour": "2026-12-29T12:05:41.669Z"
+   "story-hour": "2026-12-29T12:05:41.669Z",
+   "shop-deliveries": "2026-12-31T15:10:14.525Z"
   }
  },
  "humour": {
-  "level": 2.8,
+  "level": 2.9,
   "styles": [
    "literal misunderstandings",
    "deadpan documentary narration",
@@ -6950,8 +6956,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Dust is just very small furniture.",
-  "My hammer is taking a well-earned nap.",
-  "Books are heavy because they are full of people."
+  "My coins are judging my math.",
+  "The saw has strong opinions on oak.",
+  "I label my labels twice."
  ]
 }
