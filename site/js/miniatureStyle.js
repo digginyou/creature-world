@@ -11,7 +11,7 @@
 // the Menu toggle this visit only; reload/toggle-off = classic.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { townLayout, townTrees, yardFence, MARKET_STALLS, PARK, POND, MAIN_Z, ELM_Z, MARKET_Z, STREET_SIGNS, SIGNPOSTS } from './townLayout.js?v=20261231a';
+import { townLayout, townTrees, yardFence, MARKET_STALLS, PARK, POND, MAIN_Z, ELM_Z, MARKET_Z, STREET_SIGNS, SIGNPOSTS } from './townLayout.js?v=20261231b';
 
 export function resolveMiniatureStyle(params) {
   // default ON (2026-12-31); ?style=classic is a hidden escape hatch
@@ -712,15 +712,7 @@ function island(L) {
   put(L.rock, skirt, cx, -1.85, cz, 0, 0, 0, rx, 1, rz);
   const belly = new THREE.CylinderGeometry(0.8, 0.25, 3.2, 40, 1, true);
   put(L.rockDark, belly, cx, -5.1, cz, 0, 0, 0, rx, 1, rz);
-  for (let i = 0; i < 110; i += 1) {
-    const a = (i / 110) * Math.PI * 2;
-    const wob = 1 + Math.sin(a * 7) * 0.012 + Math.sin(a * 13) * 0.008;
-    const x = cx + Math.cos(a) * rx * wob;
-    const z = cz + Math.sin(a) * rz * wob;
-    const s = 2.6 + rnd() * 2.2;
-    ball(i % 3 ? L.grass : L.rock, s, x, -0.55 - rnd() * 0.5, z, 8, 0.42);
-    if (i % 5 === 0) ball(L.leaf, s * 0.55, x * 0.995 + cx * 0.005, 0.25, z * 0.995 + cz * 0.005, 8, 0.75);
-  }
+  // (rim blobs removed 2026-12-31: they read as odd green bumps on the ground)
   const water = new THREE.CircleGeometry(1, 56);
   put(L.water, water, cx, -3.1, cz, 0, -Math.PI / 2, 0, rx * 1.45, rz * 1.9, 1);
 }
@@ -839,7 +831,7 @@ function buildMiniature() {
   };
   const specs = townLayout();
   specs.forEach((s, i) => miniatureBuilding(L, s, i));
-  townTrees().forEach((t, i) => lumpyTree(L, t.x, t.z, t.s, i));
+  // street trees keep their original look: townTrees() no longer reshaped (lumpy trees removed 2026-12-31)
   island(L);
   detailTown(L);
   cottageCharm(L);

@@ -1,13 +1,13 @@
 // The things he makes of the place: books he has read, inventions, treasures, plants.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, canvasTexture, glowTexture } from './kit.js?v=20261231a';
-import { BOOK_COLORS } from './house.js?v=20261231a';
-import { pot } from './outdoors.js?v=20261231a';
-import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js?v=20261231a';
-import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, surfaceContactFromBoxes, pickSurfaceContact, pickFittingContact, creationPartBoxes, RENO_STAND, toolForReno } from './buildStages.js?v=20261231a';
-import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js?v=20261231a';
-import { buildGift } from './gifts.js?v=20261231a';
-import { GIFT_SPOTS, giftLabelSize } from './giftSpots.js?v=20261231a';
-import { giftRenderKind, giftKindLabel } from './giftKinds.js?v=20261231a';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, canvasTexture, glowTexture } from './kit.js?v=20261231b';
+import { BOOK_COLORS } from './house.js?v=20261231b';
+import { pot } from './outdoors.js?v=20261231b';
+import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js?v=20261231b';
+import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, surfaceContactFromBoxes, pickSurfaceContact, pickFittingContact, creationPartBoxes, RENO_STAND, toolForReno } from './buildStages.js?v=20261231b';
+import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js?v=20261231b';
+import { buildGift } from './gifts.js?v=20261231b';
+import { GIFT_SPOTS, giftLabelSize } from './giftSpots.js?v=20261231b';
+import { giftRenderKind, giftKindLabel } from './giftKinds.js?v=20261231b';
 
 
 // a small cream name card floating over each gift, readable at eye level
