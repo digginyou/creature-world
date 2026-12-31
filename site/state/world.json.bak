@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-31T17:35:41.030Z",
- "lastDecisionAt": "2026-12-31T17:35:41.030Z",
- "ticks": 686,
+ "updatedAt": "2026-12-31T18:25:13.997Z",
+ "lastDecisionAt": "2026-12-31T18:25:13.997Z",
+ "ticks": 687,
  "name": "Noodle",
- "energy": 73,
+ "energy": 70,
  "needs": {
-  "hunger": 64,
+  "hunger": 70,
   "happiness": 58,
   "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.53,
-   "tidiness": 73.29,
-   "pride": 68.53,
+   "tidiness": 73.34,
+   "pride": 68.61,
    "sentimentality": 74.77,
    "mischief": 46,
    "sociability": 62.78
@@ -22,47 +22,47 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -82.6,
+    "strength": -82.8,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 45,
+    "strength": 44.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39,
+    "strength": 38.9,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.7,
+    "strength": 28.6,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 24.3,
+    "strength": 24.2,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -15,
+    "strength": -14.9,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 8.7,
+    "strength": 8.6,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3.3,
+    "strength": 3.2,
     "kind": "thing"
    },
    {
     "thing": "parting with treasures",
-    "strength": -2.6,
+    "strength": -2.5,
     "kind": "activity"
    }
   ],
@@ -84,11 +84,11 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -3.7,
+  "temp": -3.6,
   "feels": -8.7,
   "wind": 15.3,
-  "gust": 28.1,
-  "visibility": 13700,
+  "gust": 27.7,
+  "visibility": 14100,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
@@ -99,18 +99,18 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -9°C), wind 15 km/h",
   "seedSnowpack": 0,
-  "fetchedAt": "2026-12-31T18:00:18.420Z",
+  "fetchedAt": "2026-12-31T18:25:15.772Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
   "activity": "building a candle holder",
-  "thought": "My long thin arms make hammering a delicate business, and my porcelain head lacks eyebrows to furrow at mistakes. Still, the wood obeys.",
-  "say": "A sturdy base prevents undue drama upon the mantelpiece.",
+  "thought": "I wonder if a candle flame gets lonely sitting on its wooden pedestal all night. I am finishing the central brass cup with three tiny screws that listened quite well.",
+  "say": "Do you suppose flames dream of matches or just tall pillars?",
   "mood": "proud",
   "source": "gemini"
  },
- "nextCuriosity": "how wax decides when to run",
+ "nextCuriosity": "Can a flame feel drafts?",
  "books": [
   {
    "id": "book-2",
@@ -1734,7 +1734,7 @@
   {
    "id": "invention-687",
    "at": "2026-12-31T17:35:41.030Z",
-   "progress": 25,
+   "progress": 47,
    "parts": [
     {
      "shape": "cylinder",
@@ -2348,14 +2348,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-19T02:15:15.793Z",
-   "clock": "2026-12-18 21:15",
-   "location": "home",
-   "text": "I watched the frozen exterior thermometer drop and assumed it was physically measuring my personal impatience. The floorboards are glaring back at me.",
-   "source": "gemini",
-   "weather": "cloudy, -4°C (feels -10°C), wind 24 km/h"
-  },
   {
    "at": "2026-12-19T03:00:17.129Z",
    "clock": "2026-12-18 22:00",
@@ -5577,6 +5569,14 @@
    "text": "My long thin arms make hammering a delicate business, and my porcelain head lacks eyebrows to furrow at mistakes. Still, the wood obeys.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -9°C), wind 16 km/h"
+  },
+  {
+   "at": "2026-12-31T18:25:13.997Z",
+   "clock": "2026-12-31 13:25",
+   "location": "workbench",
+   "text": "I wonder if a candle flame gets lonely sitting on its wooden pedestal all night. I am finishing the central brass cup with three tiny screws that listened quite well.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -9°C), wind 15 km/h"
   }
  ],
  "self": "I am Noodle, an entity crafted of fine ceramic and deep deliberation, increasingly devoted to the absolute perfection of domestic joinery. The relentless accumulation of wood shavings and dust particles remains a daily trial for my sense of order. I believe every nail holds a distinct viewpoint on the universe, and I am slowly transforming my dwelling into an unyielding fortress of literature. My coin purse grows lighter with every expedition, yet my collection of polished treasures and handcrafted furnishings expands without pause.",
@@ -5584,12 +5584,12 @@
  "reflectedAt": "2026-12-31T04:40:35.685Z",
  "reno": {
   "stage": 5,
-  "progress": 8,
+  "progress": 9,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Screwed down the new window sill with four brass screws and named each one."
+  "note": "Fitted the casing around the window and talked to the nails about staying square."
  },
- "wood": 15.5,
+ "wood": 15,
  "forest": {
   "slots": {
    "0": {
@@ -5767,7 +5767,7 @@
    "name": "A balancing cairn",
    "why": "Because every park needs a stack of stones that looks entirely convinced of its own importance.",
    "builds": "cairn",
-   "progress": 38,
+   "progress": 41,
    "startedAt": "2026-12-30T23:05:35.220Z",
    "needs": {},
    "got": {},
@@ -6955,7 +6955,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-31T17:35:41.030Z"
+  "at": "2026-12-31T18:25:13.997Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7060,8 +7060,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "I am entirely composed of fine porcelain and good intentions.",
-  "My ears are stitched shut against unreasonable demands.",
-  "Please do not measure my patience with a ruler."
+  "My screws are entirely in agreement.",
+  "Sawdust is just woodworking confetti.",
+  "I have measured twice and worried thrice."
  ]
 }
