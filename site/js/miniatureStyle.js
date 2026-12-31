@@ -11,7 +11,7 @@
 // the Menu toggle this visit only; reload/toggle-off = classic.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { townLayout, townTrees, yardFence, MARKET_STALLS, PARK, POND, MAIN_Z, ELM_Z, MARKET_Z, STREET_SIGNS, SIGNPOSTS } from './townLayout.js?v=20261229g';
+import { townLayout, townTrees, yardFence, MARKET_STALLS, PARK, POND, MAIN_Z, ELM_Z, MARKET_Z, STREET_SIGNS, SIGNPOSTS } from './townLayout.js?v=20261230a';
 
 export function resolveMiniatureStyle(params) {
   return params.get('style') === 'miniature';
@@ -148,6 +148,8 @@ function miniatureBuilding(L, s, i) {
   box(L.stone, 0.82, 0.16, 0.82, chX, y0 + rise * 0.82 + 0.9, chZ);
   cyl(L.brick, 0.13, 0.16, 0.42, chX - 0.15, y0 + rise * 0.82 + 1.15, chZ, 8);
   cyl(L.brick, 0.13, 0.16, 0.42, chX + 0.15, y0 + rise * 0.82 + 1.15, chZ, 8);
+  // a curl of cartoon smoke, frozen mid-puff
+  [[0.05, 1.75, 0.2], [0.25, 2.2, 0.26], [0.55, 2.7, 0.32]].forEach(([dx, dy, r]) => ball(L.foam, r, chX + dx, y0 + rise * 0.82 + dy, chZ, 8));
   // timber-framed facade: corner posts, floor beams, studs, braces.
   // Strips sit proud of the wall; floor beams land between window
   // rows, studs at panel divisions, so glass and doors stay clear.
@@ -273,6 +275,7 @@ function detailBuilding(L, s, i, ctx) {
       const along = gc - gw / 2 + ((k + 0.5) / segs) * gw;
       fbox(k % 2 ? L.cream : L.awningRed, s, along, 0.62, 2.34, gw / segs + 0.02, 0.07, 1.25, 0.42);
       fbox(k % 2 ? L.awningRed : L.cream, s, along, 1.18, 2.06, gw / segs - 0.08, 0.22, 0.06);
+      { const [sx, sz] = frontPt(s, along, 1.22); ball(k % 2 ? L.awningRed : L.cream, (gw / segs) * 0.44, sx, 1.95, sz, 8, 0.7); }
     }
     // hanging sign on an iron bracket at the front corner, board
     // perpendicular to the facade so it reads along the street
@@ -721,6 +724,106 @@ function island(L) {
   put(L.water, water, cx, -3.1, cz, 0, -Math.PI / 2, 0, rx * 1.45, rz * 1.9, 1);
 }
 
+
+// ---- Noodle's cottage charm (2026-12-30, user: "Noodles home should also be that style") ----
+// Geometry mirrors house.js shell(): x -14..0, z -8.2..0, walls 5.2 high,
+// back roof slope eave (z -8.375, y 5.525) to ridge (z -4.725, y 7.575),
+// open dollhouse front, garden face on +x with window, door and awning.
+// Everything is thin trim or low dressing, nothing blocks the doorway,
+// the cutaway front stays open, the chimney/smoke/doors stay untouched.
+function cottageCharm(L) {
+  const sl = Math.atan2(2.05, 3.65); const cs = Math.cos(sl); const sn = Math.sin(sl);
+  const slopeLen = Math.hypot(3.65, 2.05);
+  const onRoof = (u, lift) => [-8.375 + u * cs - lift * sn, 5.525 + u * sn + lift * cs];
+  // striped tile courses over the back slope, scalloped eave
+  for (let k = 0; k < 8; k += 1) {
+    const u = 0.32 + k * 0.5;
+    const [z, y] = onRoof(u, 0.11);
+    box(k % 2 ? L.roofBrown : L.roofRed, 15.5, 0.07, 0.46, -7, y, z, 0, -sl, 0);
+  }
+  for (let i = 0; i < 31; i += 1) {
+    const [z, y] = onRoof(0.1, 0.1);
+    ball(L.roofRed, 0.27, -14.4 + i * 0.5, y, z, 8, 0.55);
+  }
+  // ridge cap + painted finials
+  cyl(L.cream, 0.14, 0.14, 15.7, -7, 7.7, -4.6, 8, 0, 0, Math.PI / 2);
+  for (const x of [-14.5, 0.55]) { ball(L.flowerRed, 0.2, x, 7.72, -4.6, 8); cone(L.flowerRed, 0.12, 0.6, x, 8.05, -4.6, 8); }
+  // painted barge boards + round attic windows on both gables
+  const ang = Math.atan2(1.9, 3.65); const blen = Math.hypot(3.65, 1.9);
+  for (const x of [0.24, -14.3]) {
+    box(L.cream, 0.1, 0.2, blen, x, 6.5, -6.375, 0, -ang, 0);
+    box(L.cream, 0.1, 0.2, blen, x, 6.5, -2.725, 0, ang, 0);
+    cyl(L.cream, 0.55, 0.55, 0.08, x, 6.15, -4.55, 16, 0, 0, Math.PI / 2);
+    cyl(L.glow, 0.4, 0.4, 0.1, x + (x > 0 ? 0.03 : -0.03), 6.15, -4.55, 16, 0, 0, Math.PI / 2);
+    box(L.cream, 0.12, 0.07, 0.85, x + (x > 0 ? 0.04 : -0.04), 6.15, -4.55);
+    box(L.cream, 0.12, 0.85, 0.07, x + (x > 0 ? 0.04 : -0.04), 6.15, -4.55);
+    for (let k = 0; k < 6; k += 1) ball(L.flowerPink, 0.09, x + (x > 0 ? 0.12 : -0.12), 5.62, -4.9 + k * 0.12, 6);
+  }
+  // paint the dark clapboard beside the door, and a cream ceiling under the roof slope
+  box(L.awningTeal, 0.05, 2.5, 2.2, 0.25, 3.85, -2.0);
+  for (let z = -2.8; z <= -1.2; z += 0.55) box(L.cream, 0.07, 2.5, 0.08, 0.27, 3.85, z);
+  box(L.awningTeal, 0.05, 2.4, 0.5, 0.25, 1.2, -1.15);
+  { const [z, y] = onRoof(2.1, -0.14); box(L.plaster, 15.3, 0.05, 4.0, -7, y, z, 0, -sl, 0); }
+  // painted stripes on the roof's under-rafters
+  for (const x of [-14, -10.5, -7, -3.5, 0]) { const [z, y] = onRoof(2.1, -0.2); box(L.flowerRed, 0.2, 0.1, 4.0, x, y, z, 0, -sl, 0); }
+  // painted corner trim + eave band on the garden face
+  for (const z of [-8.28, -0.9]) box(L.cream, 0.14, 5.2, 0.2, 0.24, 2.6, z);
+  box(L.cream, 0.14, 0.22, 7.5, 0.24, 5.12, -4.55);
+  box(L.awningTeal, 0.1, 0.55, 7.2, 0.2, 0.9, -4.55);
+  // window: shutters with hearts, sill, planter blooms
+  for (const z of [-6.82, -4.48]) {
+    box(L.shutterBlue, 0.09, 1.62, 0.5, 0.3, 2.52, z);
+    ball(L.flowerRed, 0.1, 0.36, 2.9, z, 6);
+    for (const dy of [-0.35, 0.35]) box(L.cream, 0.1, 0.06, 0.38, 0.35, 2.52 + dy, z);
+  }
+  box(L.cream, 0.2, 0.09, 2.1, 0.34, 1.7, -5.65);
+  for (let k = 0; k < 7; k += 1) ball(FLOWERS_C[k % 3] === 0 ? L.flowerRed : FLOWERS_C[k % 3] === 1 ? L.flowerPink : L.flowerYellow, 0.13, 0.42, 1.78, -6.5 + k * 0.28, 6);
+  // scalloped porch awning edge + hearts
+  for (let z = -3.45; z <= -1.04; z += 0.3) ball(Math.round(z * 10) % 2 ? L.awningRed : L.cream, 0.15, 1.45, 2.68, z, 7, 0.8);
+  // hanging sign on an iron arm
+  box(L.iron, 0.9, 0.05, 0.05, 0.7, 4.05, -7.45);
+  box(L.woodLight, 0.08, 0.55, 1.05, 1.0, 3.55, -7.45);
+  box(L.cream, 0.1, 0.3, 0.8, 1.03, 3.55, -7.45);
+  ball(L.flowerRed, 0.1, 1.08, 3.58, -7.45, 6);
+  for (const dz of [-0.4, 0.4]) box(L.iron, 0.02, 0.5, 0.02, 1.0, 3.82, -7.45 + dz);
+  // fairy lights along the eave, bunting across the open front
+  for (let k = 0; k <= 22; k += 1) {
+    const z = -8.1 + (k / 22) * 7.2; const sag = Math.sin((k / 22) * Math.PI) * 0.22;
+    ball(L.glow, 0.07, 0.34, 4.95 - sag, z, 6);
+  }
+  const flags = [L.flowerRed, L.awningGold, L.awningTeal, L.flowerPink];
+  for (let k = 0; k < 28; k += 1) {
+    const x = -13.7 + k * 0.49; const sag = Math.sin((k / 27) * Math.PI) * 0.45;
+    put(flags[k % 4], gable(0.34, 0.4), x, 4.95 - sag - 0.35, 0.18, 0, 0, Math.PI);
+  }
+  box(L.iron, 14.2, 0.03, 0.03, -7, 5.02, 0.17);
+  // garden: flower beds, stepping stones, picket fence, mailbox, pumpkins, mushrooms
+  for (const [z0, z1] of [[-8.0, -3.7], [-0.9, 0.5]]) {
+    box(L.soil, 0.9, 0.18, z1 - z0, 0.78, 0.09, (z0 + z1) / 2);
+    for (let z = z0 + 0.15; z < z1; z += 0.32) {
+      ball(L.leafLight, 0.2, 0.62, 0.36, z, 6);
+      ball([L.flowerRed, L.flowerPink, L.flowerYellow][Math.round(z * 7) % 3 < 0 ? 0 : Math.abs(Math.round(z * 7)) % 3], 0.13, 0.94, 0.4, z + 0.08, 6);
+    }
+  }
+  for (let k = 0; k < 4; k += 1) cyl(L.stone, 0.36, 0.38, 0.06, 1.95 + k * 0.85, 0.03, -2.25 + (k % 2 ? 0.16 : -0.16), 9);
+  const rail = (z0, z1) => { for (const y of [0.25, 0.55]) box(L.cream, 0.06, 0.07, z1 - z0, 4.2, y, (z0 + z1) / 2); };
+  for (const [z0, z1] of [[-8.0, -4.6], [-0.2, 1.0]]) {
+    rail(z0, z1);
+    for (let z = z0; z <= z1; z += 0.28) { box(L.cream, 0.07, 0.74, 0.12, 4.2, 0.37, z); cone(L.cream, 0.09, 0.14, 4.2, 0.8, z, 4); }
+  }
+  box(L.woodLight, 0.12, 1.0, 0.12, 3.3, 0.5, -4.2);
+  box(L.flowerRed, 0.5, 0.3, 0.32, 3.3, 1.08, -4.2); cyl(L.flowerRed, 0.16, 0.16, 0.5, 3.3, 1.23, -4.2, 8, 0, 0, Math.PI / 2);
+  for (const [x, z, r] of [[1.9, -6.6, 0.32], [2.3, -6.2, 0.2], [1.6, -0.3, 0.26]]) {
+    ball(L.awningGold, r, x, r * 0.7, z, 8, 0.75); cyl(L.leafDark, 0.04, 0.05, 0.12, x, r * 1.4, z, 5);
+  }
+  for (const [x, z, r] of [[1.4, -7.5, 0.22], [1.75, -7.8, 0.14], [1.0, -4.0, 0.16]]) {
+    cyl(L.cream, r * 0.4, r * 0.5, r * 1.6, x, r * 0.8, z, 6);
+    ball(L.flowerRed, r, x, r * 1.7, z, 8, 0.6);
+    for (const [dx, dz] of [[0.35, 0], [-0.3, 0.2], [0, -0.35]]) ball(L.cream, r * 0.16, x + dx * r * 1.6, r * 2, z + dz * r * 1.6, 4);
+  }
+}
+const FLOWERS_C = [0, 1, 2];
+
 function buildMiniature() {
   seed = 4242;
   const L = {
@@ -738,6 +841,7 @@ function buildMiniature() {
   townTrees().forEach((t, i) => lumpyTree(L, t.x, t.z, t.s, i));
   island(L);
   detailTown(L);
+  cottageCharm(L);
   const glaze = (color, rough = 0.34, extra = {}) => new THREE.MeshPhysicalMaterial({
     color, roughness: rough, clearcoat: 0.65, clearcoatRoughness: 0.32, ...extra,
   });
