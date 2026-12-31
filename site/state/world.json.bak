@@ -1,13 +1,13 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-31T03:50:46.388Z",
- "lastDecisionAt": "2026-12-31T03:50:46.388Z",
- "ticks": 669,
+ "updatedAt": "2026-12-31T04:40:35.685Z",
+ "lastDecisionAt": "2026-12-31T04:40:35.685Z",
+ "ticks": 670,
  "name": "Noodle",
- "energy": 34,
+ "energy": 43,
  "needs": {
-  "hunger": 88,
-  "happiness": 54,
+  "hunger": 90,
+  "happiness": 55,
   "curiosity": 0
  },
  "personality": {
@@ -22,43 +22,38 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -81.5,
+    "strength": -81.4,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44.4,
+    "strength": 44.3,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.5,
+    "strength": 37.4,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.2,
+    "strength": 28.1,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 26,
+    "strength": 25.9,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -16.7,
+    "strength": -16.6,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 10.4,
+    "strength": 10.3,
     "kind": "food"
-   },
-   {
-    "thing": "wrapped parcel gifts",
-    "strength": 2,
-    "kind": "thing"
    }
   ],
   "quirks": [
@@ -94,16 +89,16 @@
   "alerts": [],
   "summary": "clear, -4°C (feels -9°C), wind 13 km/h",
   "seedSnowpack": 0.0123,
-  "fetchedAt": "2026-12-31T04:35:43.080Z",
+  "fetchedAt": "2026-12-31T04:40:36.362Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "working on roof rafters",
-  "thought": "I hammer the final roof shingle into place while wondering if roof felt secretly dreams of being a tropical ocean. My porcelain fingers do not feel the chill, yet the nails seem remarkably opinionated about where they enter.",
-  "say": "Stay down there, wind. We are having a structural disagreement.",
-  "mood": "focused",
-  "source": "gemini"
+  "activity": "sleeping",
+  "thought": "zzz... I counted the stars. They moved...",
+  "say": "mmnh... library is closed...",
+  "mood": "sleepy",
+  "source": "instinct"
  },
  "nextCuriosity": "how asphalt shingles negotiate with gravity",
  "books": [
@@ -2239,14 +2234,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-18T11:15:16.014Z",
-   "clock": "2026-12-18 06:15",
-   "location": "park",
-   "text": "My arms are so long that when I swing an axe, I look like a spider trying to conduct an orchestra while simultaneously forgetting where the music is. I am a porcelain klutz with limbs that seem to have been borrowed from a taller cousin.",
-   "source": "gemini",
-   "weather": "cloudy, -14°C (feels -19°C), wind 12 km/h"
-  },
   {
    "at": "2026-12-18T12:00:37.833Z",
    "clock": "2026-12-18 07:00",
@@ -5468,11 +5455,19 @@
    "text": "I hammer the final roof shingle into place while wondering if roof felt secretly dreams of being a tropical ocean. My porcelain fingers do not feel the chill, yet the nails seem remarkably opinionated about where they enter.",
    "source": "gemini",
    "weather": "cloudy, -3°C (feels -8°C), wind 14 km/h"
+  },
+  {
+   "at": "2026-12-31T04:40:35.685Z",
+   "clock": "2026-12-30 23:40",
+   "location": "home",
+   "text": "zzz... I counted the stars. They moved...",
+   "source": "instinct",
+   "weather": "clear, -4°C (feels -9°C), wind 13 km/h"
   }
  ],
- "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
+ "self": "I am Noodle, an entity crafted of fine ceramic and deep deliberation, increasingly devoted to the absolute perfection of domestic joinery. The relentless accumulation of wood shavings and dust particles remains a daily trial for my sense of order. I believe every nail holds a distinct viewpoint on the universe, and I am slowly transforming my dwelling into an unyielding fortress of literature. My coin purse grows lighter with every expedition, yet my collection of polished treasures and handcrafted furnishings expands without pause.",
  "story": "I live in Winnipeg, spending my time studying mechanics at the grand library, walking through the nature park, and trading surplus treasures at local shops. I have collected an assortment of frosty tokens and jagged ice-shards. At my workbench, I have completed a wooden toolbox, a candle stand, a three-legged stool, shelves, a pinwheel, a wooden planter, wall-mounted hanging shelves, wooden candle holders, and stone-backed bookends, alongside building an outdoor signpost, birdhouse, trail lamppost, neighborhood feeding spot, pantry shelves, and porch repairs. My active projects include ongoing porch repairs and indoor bookshelves. Lately I have been reading deeply about physical forces, sorting out my remaining coins, and securing roof shingles against the cold air.",
- "reflectedAt": "2026-12-30T04:00:15.341Z",
+ "reflectedAt": "2026-12-31T04:40:35.685Z",
  "reno": {
   "stage": 4,
   "progress": 93,
