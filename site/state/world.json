@@ -1,59 +1,64 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-31T11:55:18.823Z",
- "lastDecisionAt": "2026-12-31T11:55:18.823Z",
- "ticks": 679,
+ "updatedAt": "2026-12-31T12:45:34.138Z",
+ "lastDecisionAt": "2026-12-31T12:45:34.138Z",
+ "ticks": 680,
  "name": "Noodle",
- "energy": 94,
+ "energy": 91,
  "needs": {
   "hunger": 100,
-  "happiness": 54,
+  "happiness": 55,
   "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.44,
-   "tidiness": 72.99,
-   "pride": 67.96,
-   "sentimentality": 74.79,
+   "tidiness": 73.04,
+   "pride": 68.01,
+   "sentimentality": 74.88,
    "mischief": 46,
-   "sociability": 62.71
+   "sociability": 62.84
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -80.9,
+    "strength": -81.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 43.4,
+    "strength": 43.3,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 36.5,
+    "strength": 39.6,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 27.2,
+    "strength": 27.1,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 25,
+    "strength": 24.9,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -15.7,
+    "strength": -15.6,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 9.4,
+    "strength": 9.3,
     "kind": "food"
+   },
+   {
+    "thing": "wrapped parcel gifts",
+    "strength": 3.9,
+    "kind": "thing"
    }
   ],
   "quirks": [
@@ -75,9 +80,9 @@
  },
  "weather": {
   "temp": -3.8,
-  "feels": -8.3,
-  "wind": 12,
-  "gust": 28.1,
+  "feels": -8.2,
+  "wind": 11.5,
+  "gust": 27.7,
   "visibility": 12200,
   "snowDepth": 0.0315,
   "snowfall": 0,
@@ -89,18 +94,23 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -8°C), wind 12 km/h",
   "seedSnowpack": 0.001,
-  "fetchedAt": "2026-12-31T12:15:20.979Z",
+  "fetchedAt": "2026-12-31T12:45:35.501Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "working on roof shingles",
-  "thought": "I wonder if a roof ever feels unappreciated for keeping the sky out. Nailed down three more cedar shingles. The hammer has opinions on my rhythm.",
-  "say": "Hold still, little shingle, you are about to meet history.",
-  "mood": "proud",
-  "source": "gemini"
+  "activity": "using spinning porcelain top",
+  "thought": "I spun Ryf's porcelain top on the cedar table. It wobbled like a small ceramic duck before lying flat, having decided that physics was strictly optional.",
+  "say": "That top has opinions on gravity.",
+  "mood": "content",
+  "source": "gemini",
+  "giftUse": {
+   "id": "gift-22",
+   "name": "spinning porcelain top",
+   "from": "Ryf"
+  }
  },
- "nextCuriosity": "how nails decide which way to bend",
+ "nextCuriosity": "Why tops lean before falling",
  "books": [
   {
    "id": "book-2",
@@ -2234,14 +2244,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-18T20:50:16.637Z",
-   "clock": "2026-12-18 15:50",
-   "location": "library",
-   "text": "I just learned that liquids are nearly incompressible, which means if you squish the ocean it simply refuses to get smaller. How exceptionally stubborn of it.",
-   "source": "gemini",
-   "weather": "clear, -4°C (feels -10°C), wind 23 km/h"
-  },
   {
    "at": "2026-12-18T21:35:40.536Z",
    "clock": "2026-12-18 16:35",
@@ -5463,6 +5465,14 @@
    "text": "I wonder if a roof ever feels unappreciated for keeping the sky out. Nailed down three more cedar shingles. The hammer has opinions on my rhythm.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -8°C), wind 13 km/h"
+  },
+  {
+   "at": "2026-12-31T12:45:34.138Z",
+   "clock": "2026-12-31 07:45",
+   "location": "home",
+   "text": "I spun Ryf's porcelain top on the cedar table. It wobbled like a small ceramic duck before lying flat, having decided that physics was strictly optional.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -8°C), wind 12 km/h"
   }
  ],
  "self": "I am Noodle, an entity crafted of fine ceramic and deep deliberation, increasingly devoted to the absolute perfection of domestic joinery. The relentless accumulation of wood shavings and dust particles remains a daily trial for my sense of order. I believe every nail holds a distinct viewpoint on the universe, and I am slowly transforming my dwelling into an unyielding fortress of literature. My coin purse grows lighter with every expedition, yet my collection of polished treasures and handcrafted furnishings expands without pause.",
@@ -5470,12 +5480,12 @@
  "reflectedAt": "2026-12-31T04:40:35.685Z",
  "reno": {
   "stage": 4,
-  "progress": 95,
+  "progress": 97,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
   "note": "Fitted and nailed a neat row of cedar shingles near the eave."
  },
- "wood": 22,
+ "wood": 21,
  "forest": {
   "slots": {
    "0": {
@@ -6343,10 +6353,10 @@
    "from": "Ryf",
    "at": "2026-12-24T05:10:18.951Z",
    "note": "Spins with dangerous enthusiasm; keep away from the biscuits.",
-   "uses": 5,
-   "lastUsedAt": "2026-12-30T12:45:19.801Z",
-   "lastUsedTick": 650,
-   "sentiment": 47
+   "uses": 6,
+   "lastUsedAt": "2026-12-31T12:45:34.138Z",
+   "lastUsedTick": 680,
+   "sentiment": 54
   }
  ],
  "processedMail": [
@@ -6836,7 +6846,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-31T11:55:18.823Z"
+  "at": "2026-12-31T12:45:34.138Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6885,14 +6895,14 @@
   "runningJokes": []
  },
  "giftUse": {
-  "lastTick": 650,
+  "lastTick": 680,
   "lastGiftId": "gift-22"
  },
  "favouriteGift": {
   "id": "gift-22",
   "name": "spinning porcelain top",
   "from": "Ryf",
-  "sentiment": 47
+  "sentiment": 54
  },
  "christmasSeenYear": 2026,
  "mindProblem": null,
@@ -6911,12 +6921,25 @@
     "dueDay": "2026-12-31",
     "diarisedDay": "2026-12-31",
     "socialisedDay": null
+   },
+   {
+    "id": 2,
+    "key": "gift-use:gift-22:2026-12-31",
+    "kind": "gift-use",
+    "name": "Ryf",
+    "item": "spinning porcelain top",
+    "giftKind": "parcel",
+    "queuedDay": "2026-12-31",
+    "dueDay": "2027-01-01",
+    "diarisedDay": null,
+    "socialisedDay": null
    }
   ],
   "seen": [
-   "gift-use:gift-22:2026-12-30"
+   "gift-use:gift-22:2026-12-30",
+   "gift-use:gift-22:2026-12-31"
   ],
-  "nextId": 2,
+  "nextId": 3,
   "overflow": null,
   "diaryDay": "2026-12-31",
   "diaryNamedToday": 1,
@@ -6927,8 +6950,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My hammer is an optimist.",
-  "The nails are refusing my terms.",
-  "Roofing is just puzzle pieces with attitude."
+  "Ceramics should not jog.",
+  "My ears heard a rumour.",
+  "The hammer missed the point."
  ]
 }
