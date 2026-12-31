@@ -82,7 +82,7 @@ test('quotes: catalog lines collect once; junk, links and coin counts never do',
   assert.equal(isCollectibleQuote('Hm!'), false);
   const extra = collectQuote(quotes, 'Soup has solved this before.', 'bubble');
   assert.ok(extra.added && !extra.added.catalog);
-  assert.deepEqual(quotesInText(`A long diary entry about soup. ${wonder} Then bed.`), [wonder]);
+  assert.deepEqual(quotesInText(`A long diary entry about soup. ${wonder} Then bed.`), [wonder, 'A long diary entry about soup.'], 'catalog line first, then other worthy sentences; "Then bed." is too short');
   assert.equal(cleanQuotes([{ text: wonder }, { text: wonder }, { text: 'x' }]).length, 1);
   assert.equal(winnipegDay(new Date('2026-12-29T04:30:00Z')), '2026-12-28', 'Winnipeg day, not UTC');
 });

@@ -197,6 +197,7 @@ if (low) {
   for (const f of anim.flames) { if (f.flame) exclude.add(f.flame); if (f.halo) exclude.add(f.halo); }
   for (const l of anim.lamps) if (l.mesh) exclude.add(l.mesh);
   for (const c of snow.caps ?? []) exclude.add(c);
+  for (const d of anim.doors) d.hinge?.traverse((o) => exclude.add(o));
   for (const h of snow.hide ?? []) if (h.mesh) exclude.add(h.mesh);
   const r = kit.mergeStatic(scene, exclude);
   prev = stats(scene);
