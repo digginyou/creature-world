@@ -74,22 +74,22 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -4.6,
-  "feels": -9.4,
-  "wind": 12.6,
-  "gust": 28.4,
-  "visibility": 13700,
+  "temp": -4.9,
+  "feels": -9.6,
+  "wind": 12.8,
+  "gust": 24.5,
+  "visibility": 13600,
   "snowDepth": 0.0316,
   "snowfall": 0,
-  "code": 0,
-  "aqi": 56,
-  "cloud": 18,
+  "code": 1,
+  "aqi": 55,
+  "cloud": 36,
   "isDay": false,
   "sky": "clear",
   "alerts": [],
-  "summary": "clear, -5°C (feels -9°C), wind 13 km/h",
+  "summary": "clear, -5°C (feels -10°C), wind 13 km/h",
   "seedSnowpack": 0.0123,
-  "fetchedAt": "2026-12-31T04:45:35.355Z",
+  "fetchedAt": "2026-12-31T05:00:32.835Z",
   "stale": false
  },
  "now": {
@@ -2234,14 +2234,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-18T12:00:37.833Z",
-   "clock": "2026-12-18 07:00",
-   "location": "workbench",
-   "text": "If a bird feeder attracts a bird, does the bird consider me its personal waiter, or is the house just an oddly shaped hotel that refuses to charge for room service? I am currently staring at a pine scrap, wondering if birds possess manners.",
-   "source": "gemini",
-   "weather": "cloudy, -14°C (feels -19°C), wind 12 km/h"
-  },
   {
    "at": "2026-12-18T12:50:40.266Z",
    "clock": "2026-12-18 07:50",
@@ -5463,6 +5455,14 @@
    "text": "zzz... I counted the stars. They moved...",
    "source": "instinct",
    "weather": "clear, -4°C (feels -9°C), wind 13 km/h"
+  },
+  {
+   "at": "2026-12-31T05:00:31.479Z",
+   "clock": "2026-12-31 00:00",
+   "location": "home",
+   "text": "Used the spinning porcelain top from Ryf again today. Yesterday it was a gift. Today it is furniture with a fan club.",
+   "source": "callback-named",
+   "weather": "clear, -5°C (feels -9°C), wind 13 km/h"
   }
  ],
  "self": "I am Noodle, an entity crafted of fine ceramic and deep deliberation, increasingly devoted to the absolute perfection of domestic joinery. The relentless accumulation of wood shavings and dust particles remains a daily trial for my sense of order. I believe every nail holds a distinct viewpoint on the universe, and I am slowly transforming my dwelling into an unyielding fortress of literature. My coin purse grows lighter with every expedition, yet my collection of polished treasures and handcrafted furnishings expands without pause.",
@@ -6902,7 +6902,7 @@
     "giftKind": "parcel",
     "queuedDay": "2026-12-30",
     "dueDay": "2026-12-31",
-    "diarisedDay": null,
+    "diarisedDay": "2026-12-31",
     "socialisedDay": null
    }
   ],
@@ -6911,8 +6911,8 @@
   ],
   "nextId": 2,
   "overflow": null,
-  "diaryDay": null,
-  "diaryNamedToday": 0,
+  "diaryDay": "2026-12-31",
+  "diaryNamedToday": 1,
   "diaryAggregateDay": null,
   "socialDay": null
  },
