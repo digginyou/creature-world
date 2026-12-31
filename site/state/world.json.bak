@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-31T03:05:33.522Z",
- "lastDecisionAt": "2026-12-31T03:05:33.522Z",
- "ticks": 668,
+ "updatedAt": "2026-12-31T03:50:46.388Z",
+ "lastDecisionAt": "2026-12-31T03:50:46.388Z",
+ "ticks": 669,
  "name": "Noodle",
- "energy": 37,
+ "energy": 34,
  "needs": {
-  "hunger": 82,
-  "happiness": 58,
+  "hunger": 88,
+  "happiness": 54,
   "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.38,
-   "tidiness": 72.89,
-   "pride": 67.86,
+   "tidiness": 72.94,
+   "pride": 67.91,
    "sentimentality": 74.76,
    "mischief": 46,
-   "sociability": 62.77
+   "sociability": 62.74
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -81.2,
+    "strength": -81.5,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44.5,
+    "strength": 44.4,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.6,
+    "strength": 37.5,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.3,
+    "strength": 28.2,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 26.1,
+    "strength": 26,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -16.8,
+    "strength": -16.7,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 10.5,
+    "strength": 10.4,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 2.1,
+    "strength": 2,
     "kind": "thing"
    }
   ],
@@ -71,12 +71,12 @@
    "Well now.",
    "Barely, but with style."
   ],
-  "selfConcept": "I am Noodle: deeply sentimental; everything has a story, and likes things in their places. I have learned I love making things by hand and gifts and letters from visitors. I could do without blizzards.",
+  "selfConcept": "I am Noodle: deeply sentimental; everything has a story, and fiercely tidy; would label his labels. I have learned I love making things by hand and gifts and letters from visitors. I could do without reno dust on everything.",
   "lastRealizationTick": 539,
   "realizationsSeen": [
    "like:reno dust on everything"
   ],
-  "lastSelfConceptAt": "2026-12-24T03:20:33.328Z"
+  "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
   "temp": -3.5,
@@ -94,18 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -8°C), wind 14 km/h",
   "seedSnowpack": 0.0123,
-  "fetchedAt": "2026-12-31T03:45:16.932Z",
+  "fetchedAt": "2026-12-31T03:50:47.172Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "building balancing cairn",
-  "thought": "A heavy morning frost coats the workbench while my dark fingers stack flat stones with grave archaeological suspicion. The wind whistles through the rafters outside, completely ignoring my careful gravity tests.",
-  "say": "Gravity is simply an opinion I refuse to endorse today.",
-  "mood": "content",
+  "location": "home",
+  "activity": "working on roof rafters",
+  "thought": "I hammer the final roof shingle into place while wondering if roof felt secretly dreams of being a tropical ocean. My porcelain fingers do not feel the chill, yet the nails seem remarkably opinionated about where they enter.",
+  "say": "Stay down there, wind. We are having a structural disagreement.",
+  "mood": "focused",
   "source": "gemini"
  },
- "nextCuriosity": "how rocks communicate their disapproval",
+ "nextCuriosity": "how asphalt shingles negotiate with gravity",
  "books": [
   {
    "id": "book-2",
@@ -2239,14 +2239,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-18T10:25:22.312Z",
-   "clock": "2026-12-18 05:25",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "source": "instinct",
-   "weather": "cloudy, -14°C (feels -19°C), wind 11 km/h"
-  },
   {
    "at": "2026-12-18T11:15:16.014Z",
    "clock": "2026-12-18 06:15",
@@ -5468,6 +5460,14 @@
    "text": "A heavy morning frost coats the workbench while my dark fingers stack flat stones with grave archaeological suspicion. The wind whistles through the rafters outside, completely ignoring my careful gravity tests.",
    "source": "gemini",
    "weather": "clear, -4°C (feels -8°C), wind 15 km/h"
+  },
+  {
+   "at": "2026-12-31T03:50:46.388Z",
+   "clock": "2026-12-30 22:50",
+   "location": "home",
+   "text": "I hammer the final roof shingle into place while wondering if roof felt secretly dreams of being a tropical ocean. My porcelain fingers do not feel the chill, yet the nails seem remarkably opinionated about where they enter.",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -8°C), wind 14 km/h"
   }
  ],
  "self": "I am Noodle: a creature of fine porcelain and steady hands, devoted to straightening shelves and polishing handmade goods until they shine. The bitter chill outside only makes my indoor reading nooks and warm soup feel entirely necessary, though floating dust motes remain an absolute menace to my peace. I am slowly transforming my little dwelling into an organized fortress of literature and polished wood. Every coin is counted with intense suspicion, and every completed project earns a permanent place of honour.",
@@ -5475,12 +5475,12 @@
  "reflectedAt": "2026-12-30T04:00:15.341Z",
  "reno": {
   "stage": 4,
-  "progress": 90,
+  "progress": 93,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Glued down the final edge of the new roofing felt before the wind could take it."
+  "note": "Nailed down the last row of cedar shingles on the extension roof."
  },
- "wood": 24.5,
+ "wood": 23,
  "forest": {
   "slots": {
    "0": {
@@ -6836,7 +6836,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-31T03:05:33.522Z"
+  "at": "2026-12-31T03:50:46.388Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6925,8 +6925,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My knuckles click in harmony with the grandfather clock.",
-  "This slate chip definitely judges my architectural choices.",
-  "Porcelain heads do not freeze, but they do ponder."
+  "Roofing is just puzzle pieces that require a mallet.",
+  "My hat is frozen to my head.",
+  "Do shingles grow tired of being stepped on?"
  ]
 }
