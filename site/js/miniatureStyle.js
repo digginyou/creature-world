@@ -11,10 +11,11 @@
 // the Menu toggle this visit only; reload/toggle-off = classic.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { townLayout, townTrees, yardFence, MARKET_STALLS, PARK, POND, MAIN_Z, ELM_Z, MARKET_Z, STREET_SIGNS, SIGNPOSTS } from './townLayout.js?v=20261230a';
+import { townLayout, townTrees, yardFence, MARKET_STALLS, PARK, POND, MAIN_Z, ELM_Z, MARKET_Z, STREET_SIGNS, SIGNPOSTS } from './townLayout.js?v=20261231a';
 
 export function resolveMiniatureStyle(params) {
-  return params.get('style') === 'miniature';
+  // default ON (2026-12-31); ?style=classic is a hidden escape hatch
+  return params.get('style') !== 'classic';
 }
 export function persistMiniatureStyle() {
   try {

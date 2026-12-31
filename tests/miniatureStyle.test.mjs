@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 const mini = readFileSync(new URL('../site/js/miniatureStyle.js', import.meta.url), 'utf8');
 const main = readFileSync(new URL('../site/js/main.js', import.meta.url), 'utf8');
 const idx = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
-test('miniature default off, explicit opt-in only, reversible', () => {
-  assert.match(mini, /params\.get\('style'\) === 'miniature'/);
+test('miniature default on, ?style=classic escape hatch', () => {
+  assert.match(mini, /params\.get\('style'\) !== 'classic'/);
   assert.match(mini, /group\.visible = false/);
   assert.doesNotMatch(mini, /scene\.fog|toneMapping|localStorage\.setItem/);
 });
@@ -13,8 +13,9 @@ test('buildings reshape from shared layout, merged geometry', () => {
     'miniatureBuilding', 'lumpyTree', 'island', 'clearcoat'])
     assert.ok(mini.includes(name), name);
 });
-test('toggle wired in menu and main, Noodle untouched', () => {
-  assert.match(idx, /id="miniatureStyle"/);
+test('on by default, no menu toggle, Noodle untouched', () => {
+  assert.doesNotMatch(idx, /id="miniatureStyle"/);
+  assert.match(mini, /!== 'classic'/);
   assert.match(main, /createMiniatureStyle\(\{ scene \}\)/);
   assert.doesNotMatch(mini, /creature/);
 });
