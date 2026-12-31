@@ -1,13 +1,13 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-31T05:30:14.993Z",
- "lastDecisionAt": "2026-12-31T05:30:14.993Z",
- "ticks": 671,
+ "updatedAt": "2026-12-31T06:15:18.007Z",
+ "lastDecisionAt": "2026-12-31T06:15:18.007Z",
+ "ticks": 672,
  "name": "Noodle",
- "energy": 52,
+ "energy": 61,
  "needs": {
-  "hunger": 92,
-  "happiness": 56,
+  "hunger": 94,
+  "happiness": 57,
   "curiosity": 0
  },
  "personality": {
@@ -22,37 +22,37 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -81.3,
+    "strength": -81.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 44.2,
+    "strength": 44.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 37.3,
+    "strength": 37.2,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28,
+    "strength": 27.9,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 25.8,
+    "strength": 25.7,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -16.5,
+    "strength": -16.4,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 10.2,
+    "strength": 10.1,
     "kind": "food"
    }
   ],
@@ -74,11 +74,11 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -4.6,
-  "feels": -9.6,
-  "wind": 14.2,
+  "temp": -4.4,
+  "feels": -9.3,
+  "wind": 14.1,
   "gust": 28.8,
-  "visibility": 13500,
+  "visibility": 13700,
   "snowDepth": 0.0316,
   "snowfall": 0,
   "code": 3,
@@ -87,16 +87,16 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -10°C), wind 14 km/h",
+  "summary": "cloudy, -4°C (feels -9°C), wind 14 km/h",
   "seedSnowpack": 0.0206,
-  "fetchedAt": "2026-12-31T06:00:17.908Z",
+  "fetchedAt": "2026-12-31T06:15:18.906Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... my fingers are filing a report...",
-  "say": "mmf... five more winters...",
+  "thought": "zzz... the library is closed, even to me...",
+  "say": "zzz... tell the snow later...",
   "mood": "sleepy",
   "source": "instinct"
  },
@@ -2234,14 +2234,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-18T13:40:32.520Z",
-   "clock": "2026-12-18 08:40",
-   "location": "park",
-   "text": "I just saw a squirrel standing on its hind legs for ages. I assumed it was trying to communicate with a satellite, but it turns out it was just looking at a nut. The lack of ambition in the animal kingdom is truly staggering.",
-   "source": "gemini",
-   "weather": "cloudy, -12°C (feels -17°C), wind 12 km/h"
-  },
   {
    "at": "2026-12-18T14:30:21.117Z",
    "clock": "2026-12-18 09:30",
@@ -5463,6 +5455,14 @@
    "text": "zzz... my fingers are filing a report...",
    "source": "instinct",
    "weather": "clear, -5°C (feels -10°C), wind 12 km/h"
+  },
+  {
+   "at": "2026-12-31T06:15:18.007Z",
+   "clock": "2026-12-31 01:15",
+   "location": "home",
+   "text": "zzz... the library is closed, even to me...",
+   "source": "instinct",
+   "weather": "cloudy, -4°C (feels -9°C), wind 14 km/h"
   }
  ],
  "self": "I am Noodle, an entity crafted of fine ceramic and deep deliberation, increasingly devoted to the absolute perfection of domestic joinery. The relentless accumulation of wood shavings and dust particles remains a daily trial for my sense of order. I believe every nail holds a distinct viewpoint on the universe, and I am slowly transforming my dwelling into an unyielding fortress of literature. My coin purse grows lighter with every expedition, yet my collection of polished treasures and handcrafted furnishings expands without pause.",
