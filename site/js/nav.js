@@ -1,7 +1,7 @@
 // Where he goes and how he walks there, indoors and out.
-import { shopSpotPos, shopSpotFace, shopDoor } from './shopData.js?v=20261231b';
-import { VENUE_SPOTS, venueDoor } from './townLifeData.js?v=20261231b';
-import { stepNoodle, resolveNoodle, steerWaypoint, nearestClear, legClear } from './collision.js?v=20261231b';
+import { shopSpotPos, shopSpotFace, shopDoor } from './shopData.js?v=20261231c';
+import { VENUE_SPOTS, venueDoor } from './townLifeData.js?v=20261231c';
+import { stepNoodle, resolveNoodle, steerWaypoint, nearestClear, legClear } from './collision.js?v=20261231c';
 
 // inside a shop: browse mid-room facing the back shelves, counter
 // facing the till. The node is the door, so routes walk him in

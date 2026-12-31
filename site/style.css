@@ -23,8 +23,8 @@ a { color: var(--flame); }
 /* the chrome stays out of the world's way: a one-line status chip, one menu
    button, one slim view bar — everything else opens on demand, and the
    whole chrome fades back while nobody is touching it */
-#status, #menuBtn, nav { transition: opacity .5s; }
-body.idle #status, body.idle #menuBtn, body.idle nav { opacity: .4; }
+#status, #rail, nav { transition: opacity .5s; }
+body.idle #status, body.idle #rail, body.idle nav { opacity: .4; }
 #status { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; width: min(340px, calc(100% - 120px)); padding: 8px 12px; background: rgba(24, 17, 11, 0.88); border: 1px solid var(--edge); border-radius: 14px; }
 .status-head { display: flex; align-items: center; gap: 8px; }
 #status h1 { margin: 0; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -41,10 +41,16 @@ body.idle #status, body.idle #menuBtn, body.idle nav { opacity: .4; }
 .energy { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 meter { width: 110px; height: 9px; }
 
-#menuBtn { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 10px; z-index: 5; padding: 7px 14px; }
-#tools { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 44px); right: 10px; z-index: 5; display: none; flex-direction: column; align-items: stretch; gap: 6px; padding: 10px; background: rgba(24, 17, 11, 0.95); border: 1px solid var(--edge); border-radius: 14px; }
-#tools.open { display: flex; }
-#tools label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--dim); }
+#rail { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 10px; z-index: 5; display: flex; flex-direction: column; gap: 8px; }
+.railGroup { position: relative; }
+.railBtn { width: 56px; padding: 7px 2px 5px; display: flex; flex-direction: column; align-items: center; gap: 1px; border-radius: 14px; }
+.railIcon { font-size: 20px; line-height: 1.1; }
+.railLabel { font-size: 10.5px; letter-spacing: .02em; color: var(--dim); }
+.railGroup.open > .railBtn, .railBtn[aria-expanded="true"] { border-color: var(--flame); }
+.railFly { position: absolute; top: 0; right: 64px; display: none; flex-direction: column; align-items: stretch; gap: 6px; padding: 10px; min-width: 170px; white-space: nowrap; background: rgba(24, 17, 11, 0.95); border: 1px solid var(--edge); border-radius: 14px; }
+.railGroup.open > .railFly { display: flex; }
+@media (max-width: 520px) { .railBtn { width: 48px; } .railFly { right: 56px; } }
+.railFly label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--dim); }
 
 nav { position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 4px; max-width: calc(100% - 16px); overflow-x: auto; padding: 5px; scrollbar-width: none; background: rgba(24, 17, 11, 0.72); border: 1px solid var(--edge); border-radius: 999px; }
 nav button { white-space: nowrap; padding: 4px 10px; font-size: 13px; }
@@ -144,8 +150,8 @@ nav button { padding: 7px 18px; font-size: 14.5px; }
 
 #diag { margin: 2px 0; font-size: 11px; line-height: 1.35; color: var(--dim); max-width: 240px; }
 
-#tools a.toolLink { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 6px 10px; text-decoration: none; display: inline-block; }
-#tools a.toolLink:hover { border-color: var(--flame); }
+.railFly a.toolLink { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 6px 10px; text-decoration: none; display: inline-block; }
+.railFly a.toolLink:hover { border-color: var(--flame); }
 
 /* the camera sees the world, not the buttons */
 body.photo > *:not(#scene):not(script) { display: none !important; }
@@ -175,4 +181,24 @@ body.photo > *:not(#scene):not(script) { display: none !important; }
 @media (max-width: 700px) {
   #firstVisit, #returnBanner, #mapPanel { bottom: calc(108px + env(safe-area-inset-bottom)); }
   #toast { bottom: calc(158px + env(safe-area-inset-bottom)); }
+}
+
+/* Compact panels (Dec 31): text boxes took too much of the screen, esp. on phones */
+#firstVisit, #returnBanner, #mapPanel, #guestForm { width: min(300px, calc(100% - 24px)); padding: 11px 13px; }
+#card { width: min(290px, calc(100% - 24px)); padding: 11px 13px; }
+@media (max-width: 700px) {
+  #status { width: min(300px, calc(100% - 84px)); }
+  #firstVisit, #returnBanner, #mapPanel { max-height: 34vh; width: min(270px, calc(100% - 84px)); padding: 9px 11px; }
+  #firstVisit h2, #mapPanel h2, #guestForm h2 { font-size: 15px; margin-bottom: 4px; }
+  #firstVisit p, #returnBanner p, #mapPanel p, #guestForm p { font-size: 12px; margin-bottom: 6px; }
+  #firstVisit button, #returnBanner button { font-size: 12.5px; padding: 4px 9px; }
+  #guestForm { max-height: 52vh; overflow-y: auto; width: min(290px, calc(100% - 24px)); padding: 9px 11px; }
+  #guestForm label { font-size: 12px; margin-bottom: 6px; }
+  #guestForm input, #guestForm textarea { padding: 5px 8px; font-size: 14px; }
+  #guestHint { display: none; }
+  #card { max-height: 30vh; width: min(270px, calc(100% - 84px)); padding: 9px 11px; font-size: 13px; }
+  #card h2 { font-size: 16px; }
+  #diary { width: min(300px, 86%); }
+  #bubble { max-width: min(210px, calc(100vw - 32px)); padding: 8px 11px; font-size: 13px; }
+  #controlsHint { max-width: min(260px, calc(100% - 24px)); font-size: 12px; }
 }

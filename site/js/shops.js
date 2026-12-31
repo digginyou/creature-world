@@ -7,10 +7,10 @@
 // centre table full of the goods the economy sells, price board
 // by the till. The old clearing is a meadow garden on the trail
 // into town.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture, instances, rng } from './kit.js?v=20261231b';
-import { SHOPS, SHOP_IDS, SHOP_DIM, SIGN_AT, SIGN_STYLE, SIGN_BACKING, GLASSHOUSE, APRON, apronAlpha, TRAIL, shopSpotPos, shopRotation, shopDoor, GOODS, GOODS_IDS } from './shopData.js?v=20261231b';
-import { pot, wateringCan } from './outdoors.js?v=20261231b';
-import { registerSwingDoor } from './doors.js?v=20261231b';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, glow, canvasTexture, instances, rng } from './kit.js?v=20261231c';
+import { SHOPS, SHOP_IDS, SHOP_DIM, SIGN_AT, SIGN_STYLE, SIGN_BACKING, GLASSHOUSE, APRON, apronAlpha, TRAIL, shopSpotPos, shopRotation, shopDoor, GOODS, GOODS_IDS } from './shopData.js?v=20261231c';
+import { pot, wateringCan } from './outdoors.js?v=20261231c';
+import { registerSwingDoor } from './doors.js?v=20261231c';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 const R = rng(7331);

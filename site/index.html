@@ -6,7 +6,7 @@
   <title>Creature World</title>
   <meta name="description" content="A small curious creature living on his own in Winnipeg weather.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='7' cy='9' r='5' fill='%23b7ab98'/%3E%3Ccircle cx='25' cy='9' r='5' fill='%23b7ab98'/%3E%3Ccircle cx='16' cy='18' r='13' fill='%23eee9df'/%3E%3Ccircle cx='11' cy='20' r='3' fill='%232e1a0c'/%3E%3Ccircle cx='21' cy='20' r='3' fill='%232e1a0c'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261231b">
+  <link rel="stylesheet" href="style.css?v=20261231c">
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
@@ -36,37 +36,49 @@
     </div>
   </header>
 
-  <button id="menuBtn" aria-expanded="false" aria-haspopup="true">☰ Menu · Map · Styles</button>
-  <div id="tools">
-    <button id="openDiary" aria-expanded="false">His diary</button>
-    <button id="openGuests" aria-expanded="false">Leave him a gift</button>
-    <button id="openMap" aria-expanded="false">Map of Winterpeg</button>
-    <a id="openShop" class="toolLink" href="shop.html">His shop</a>
-    <button id="poke">Poke him</button>
-    <label>Quality
-      <select id="quality">
-        <option value="max">Max</option>
-        <option value="optimal">Optimal</option>
-        <option value="low">Low</option>
-      </select>
-    </label>
-    <label>Coral style (prototype)
-      <input id="coralStyle" type="checkbox">
-    </label>
-    <p id="diag" aria-label="Rendering diagnostic"></p>
-    <label>Sky
-      <select id="preview">
-        <option value="">Live</option>
-        <option value="blizzard">Blizzard</option>
-        <option value="winter">Winter day</option>
-        <option value="buds">Early spring buds</option>
-        <option value="spring">Late spring</option>
-        <option value="summer">Summer day</option>
-        <option value="autumn">Autumn</option>
-        <option value="storm">Thunderstorm</option>
-        <option value="night">Night</option>
-      </select>
-    </label>
+  <!-- Side rail (Dec 31): three icon buttons, each opens its own small flyout -->
+  <div id="rail" role="toolbar" aria-label="Menu" aria-orientation="vertical">
+    <div class="railGroup">
+      <button class="railBtn" type="button" aria-expanded="false" aria-label="Diary and places"><span class="railIcon" aria-hidden="true">📖</span><span class="railLabel">Explore</span></button>
+      <div class="railFly" role="group" aria-label="Diary and places">
+        <button id="openDiary" aria-expanded="false">His diary</button>
+        <button id="openMap" aria-expanded="false">Map of Winterpeg</button>
+        <a id="openShop" class="toolLink" href="shop.html">His shop</a>
+      </div>
+    </div>
+    <div class="railGroup">
+      <button class="railBtn" type="button" aria-expanded="false" aria-label="Say hello"><span class="railIcon" aria-hidden="true">🎁</span><span class="railLabel">Visit</span></button>
+      <div class="railFly" role="group" aria-label="Say hello">
+        <button id="openGuests" aria-expanded="false">Leave him a gift</button>
+        <button id="poke">Poke him</button>
+      </div>
+    </div>
+    <div class="railGroup">
+      <button id="menuBtn" class="railBtn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Settings"><span class="railIcon" aria-hidden="true">⚙️</span><span class="railLabel">Settings</span></button>
+      <div id="tools" class="railFly" role="group" aria-label="Settings">
+        <label>Quality
+          <select id="quality">
+            <option value="max">Max</option>
+            <option value="optimal">Optimal</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+        <label>Sky
+          <select id="preview">
+            <option value="">Live</option>
+            <option value="blizzard">Blizzard</option>
+            <option value="winter">Winter day</option>
+            <option value="buds">Early spring buds</option>
+            <option value="spring">Late spring</option>
+            <option value="summer">Summer day</option>
+            <option value="autumn">Autumn</option>
+            <option value="storm">Thunderstorm</option>
+            <option value="night">Night</option>
+          </select>
+        </label>
+        <p id="diag" aria-label="Rendering diagnostic"></p>
+      </div>
+    </div>
   </div>
 
   <div id="controlsHint" hidden><span id="controlsHintText"></span><button id="controlsHintClose" aria-label="Dismiss controls hint">✕</button></div>
@@ -176,6 +188,6 @@
       setTimeout(() => show(''), 12000);
     })();
   </script>
-  <script type="module" src="js/main.js?v=20261231b"></script>
+  <script type="module" src="js/main.js?v=20261231c"></script>
 </body>
 </html>

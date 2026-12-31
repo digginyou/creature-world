@@ -1,11 +1,11 @@
 // Ground, the vegetable garden, the nature park and the forest around it all.
-import { growTree } from './trees.js?v=20261231b';
-import { GROVE } from './growth.js?v=20261231b';
-import { inShops, inShopView, nearTrail } from './shopData.js?v=20261231b';
-import { PATH, STREAM, POND, BRIDGES, deckLift } from './crossings.js?v=20261231b';
-import { clearOfTown } from './townLayout.js?v=20261231b';
-import { groundHeight, meadowDensity, SNOW_BLEND_GLSL } from './terrain.js?v=20261231b';
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose, lowDetail } from './kit.js?v=20261231b';
+import { growTree } from './trees.js?v=20261231c';
+import { GROVE } from './growth.js?v=20261231c';
+import { inShops, inShopView, nearTrail } from './shopData.js?v=20261231c';
+import { PATH, STREAM, POND, BRIDGES, deckLift } from './crossings.js?v=20261231c';
+import { clearOfTown } from './townLayout.js?v=20261231c';
+import { groundHeight, meadowDensity, SNOW_BLEND_GLSL } from './terrain.js?v=20261231c';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, tube, lathe, instances, glowTexture, canvasTexture, rng, between, choose, lowDetail } from './kit.js?v=20261231c';
 
 let R = rng(49);
 // a separate stream for the western additions, so adding them never reshuffles the rest

@@ -1,19 +1,19 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20261231b';
-import { GOODS, SHOPS } from './shopData.js?v=20261231b';
-import { placeBubbleBox } from './bubblePlace.js?v=20261231b';
-import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261231b';
-import { bubbleSeconds } from './bubbleTime.js?v=20261231b';
-import { meterRows } from './needsMeter.js?v=20261231b';
-import { giftPlace } from './giftSpots.js?v=20261231b';
-import { giftKindLabel } from './giftKinds.js?v=20261231b';
-import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261231b';
-import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261231b';
-import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20261231b';
+import { RENO, RENO_STAGES } from './growth.js?v=20261231c';
+import { GOODS, SHOPS } from './shopData.js?v=20261231c';
+import { placeBubbleBox } from './bubblePlace.js?v=20261231c';
+import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20261231c';
+import { bubbleSeconds } from './bubbleTime.js?v=20261231c';
+import { meterRows } from './needsMeter.js?v=20261231c';
+import { giftPlace } from './giftSpots.js?v=20261231c';
+import { giftKindLabel } from './giftKinds.js?v=20261231c';
+import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20261231c';
+import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20261231c';
+import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20261231c';
 import {
   FIRST_VISIT_KEY, SMALL_THING_KEY, RETURN_KEY, MAP_KEY, QUOTES_KEY,
   SMALL_THINGS, PLACES, QUOTE_CATALOG, winnipegDay, cleanUnlocked, unlockAt,
   cleanQuotes, collectQuote, quotesInText, catalogCount, readJson, writeJson,
-} from './retention.js?v=20261231b';
+} from './retention.js?v=20261231c';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 
@@ -158,20 +158,28 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality, onGoPlace = () =>
       try { localStorage.setItem('cw-status-open', open ? 'on' : 'off'); } catch { /* private mode */ }
       applyStatus();
     });
-    const tools = $('tools');
-    const setMenu = (show) => {
-      tools.classList.toggle('open', show);
-      $('menuBtn').setAttribute('aria-expanded', String(show));
-    };
-    $('menuBtn').addEventListener('click', (e) => { e.stopPropagation(); setMenu(!tools.classList.contains('open')); });
-    document.addEventListener('click', (e) => { if (tools.classList.contains('open') && !tools.contains(e.target)) setMenu(false); });
-    tools.addEventListener('click', (e) => { if (e.target.closest('#openDiary, #openGuests, #openMap, #poke')) setMenu(false); });
+    const groups = [...document.querySelectorAll('.railGroup')];
+    const closeRail = (except = null) => groups.forEach((g) => {
+      if (g === except) return;
+      g.classList.remove('open');
+      g.querySelector('.railBtn')?.setAttribute('aria-expanded', 'false');
+    });
+    const setMenu = (show) => { if (!show) closeRail(); };
+    groups.forEach((g) => g.querySelector('.railBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !g.classList.contains('open');
+      closeRail(g);
+      g.classList.toggle('open', open);
+      e.currentTarget.setAttribute('aria-expanded', String(open));
+    }));
+    document.addEventListener('click', (e) => { if (!e.target.closest('#rail')) closeRail(); });
+    $('rail').addEventListener('click', (e) => { if (e.target.closest('#openDiary, #openGuests, #openMap, #poke, #openShop')) setMenu(false); });
     let idleTimer = 0;
     const wake = () => {
       document.body.classList.remove('idle');
       clearTimeout(idleTimer);
       idleTimer = setTimeout(() => {
-        if ($('diary').classList.contains('open') || !$('guestForm').hidden || !$('card').hidden || !$('firstVisit').hidden || !$('mapPanel').hidden || tools.classList.contains('open')) { wake(); return; }
+        if ($('diary').classList.contains('open') || !$('guestForm').hidden || !$('card').hidden || !$('firstVisit').hidden || !$('mapPanel').hidden || document.querySelector('.railGroup.open')) { wake(); return; }
         document.body.classList.add('idle');
       }, 6000);
     };
@@ -276,8 +284,7 @@ export function makeUI({ onMode, onPreview, onPoke, onQuality, onGoPlace = () =>
     if (event.key !== 'Escape') return;
     $('diary').classList.remove('open');
     $('openDiary').setAttribute('aria-expanded', 'false');
-    $('tools').classList.remove('open');
-    $('menuBtn').setAttribute('aria-expanded', 'false');
+    document.querySelectorAll('.railGroup').forEach((g) => { g.classList.remove('open'); g.querySelector('.railBtn')?.setAttribute('aria-expanded', 'false'); });
     $('mapPanel').hidden = true;
     $('openMap').setAttribute('aria-expanded', 'false');
     closeGuestForm();
