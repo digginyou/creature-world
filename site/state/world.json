@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-01T16:40:14.162Z",
- "lastDecisionAt": "2027-01-01T16:40:14.162Z",
- "ticks": 716,
+ "updatedAt": "2027-01-01T17:30:13.165Z",
+ "lastDecisionAt": "2027-01-01T17:30:13.165Z",
+ "ticks": 717,
  "name": "Noodle",
- "energy": 76,
+ "energy": 73,
  "needs": {
-  "hunger": 40,
-  "happiness": 69,
-  "curiosity": 10
+  "hunger": 46,
+  "happiness": 67,
+  "curiosity": 6
  },
  "personality": {
   "traits": {
    "bravery": 40.86,
-   "tidiness": 74.14,
-   "pride": 70.01,
+   "tidiness": 74.19,
+   "pride": 70.08,
    "sentimentality": 74.99,
    "mischief": 46,
    "sociability": 63.17
@@ -22,47 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -84.6,
+    "strength": -84.8,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 46.3,
+    "strength": 46.2,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 42,
+    "strength": 41.9,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 32,
+    "strength": 31.9,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 21.2,
+    "strength": 21.1,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -11.9,
+    "strength": -11.8,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 5.6,
+    "strength": 5.5,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 4.1,
-    "kind": "thing"
-   },
-   {
-    "thing": "bell gifts",
-    "strength": 2,
+    "strength": 4,
     "kind": "thing"
    }
   ],
@@ -85,11 +80,11 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -3.9,
-  "feels": -8.7,
+  "temp": -3.6,
+  "feels": -8.4,
   "wind": 14,
-  "gust": 26.6,
-  "visibility": 12800,
+  "gust": 26.3,
+  "visibility": 13300,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
@@ -98,20 +93,20 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -9°C), wind 14 km/h",
-  "seedSnowpack": 0.0412,
-  "fetchedAt": "2027-01-01T17:15:15.771Z",
+  "summary": "cloudy, -4°C (feels -8°C), wind 14 km/h",
+  "seedSnowpack": 0.0436,
+  "fetchedAt": "2027-01-01T17:30:14.055Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
-  "activity": "working on cairn",
-  "thought": "My long arms excel at balancing small stones without my porcelain head getting dizzy. I added a flat frost-crystal to the stack; it looks very wise and judgmental.",
-  "say": "Gravity is simply an opinion I refuse to share.",
-  "mood": "content",
+  "activity": "working on balancing cairn",
+  "thought": "I wonder if a pebble has ever looked at me and thought, 'There goes a very porcelain individual.' My long fingers steady a frozen leaf atop the stack.",
+  "say": "Do stones possess opinions, or merely excellent posture?",
+  "mood": "inquisitive",
   "source": "gemini"
  },
- "nextCuriosity": "Why do pebbles prefer leaning to the left?",
+ "nextCuriosity": "Do rocks dream of falling?",
  "books": [
   {
    "id": "book-2",
@@ -2462,14 +2457,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-20T04:50:52.913Z",
-   "clock": "2026-12-19 23:50",
-   "location": "home",
-   "text": "zzz... five more winters...",
-   "source": "instinct",
-   "weather": "clear, -2°C (feels -8°C), wind 16 km/h"
-  },
   {
    "at": "2026-12-20T05:40:22.897Z",
    "clock": "2026-12-20 00:40",
@@ -5691,6 +5678,14 @@
    "text": "He realizes he is proud of what his long arms have made, and that showing it off is half the fun.",
    "source": "realization",
    "weather": "cloudy, -4°C (feels -9°C), wind 13 km/h"
+  },
+  {
+   "at": "2027-01-01T17:30:13.165Z",
+   "clock": "2027-01-01 12:30",
+   "location": "workbench",
+   "text": "I wonder if a pebble has ever looked at me and thought, 'There goes a very porcelain individual.' My long fingers steady a frozen leaf atop the stack.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -8°C), wind 14 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
@@ -5698,10 +5693,10 @@
  "reflectedAt": "2027-01-01T04:00:13.387Z",
  "reno": {
   "stage": 5,
-  "progress": 42,
+  "progress": 43,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Nailed two cedar shingles near the roof peak while humming a solemn tune."
+  "note": "Caulked around the new window frame using an amount of sealant that borders on excessive."
  },
  "wood": 0,
  "forest": {
@@ -5881,11 +5876,11 @@
    "name": "A balancing cairn",
    "why": "Because every park needs a stack of stones that looks entirely convinced of its own importance.",
    "builds": "cairn",
-   "progress": 72,
+   "progress": 78,
    "startedAt": "2026-12-30T23:05:35.220Z",
    "needs": {},
    "got": {},
-   "note": "Balanced another flat frost-crystal atop the granite stack with extreme care."
+   "note": "Balanced a defiant frost crystal on top of a very brisk pebble with absolute solemnity."
   }
  ],
  "structures": [
@@ -7093,7 +7088,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-01T16:40:14.162Z"
+  "at": "2027-01-01T17:30:13.165Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7220,8 +7215,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My elbows have too many joints and too much free time.",
-  "Ceramic does not tan, it merely collects dust.",
-  "My stitched ears heard a rumour about a passing sparrow."
+  "Gravity is exceptionally conservative today.",
+  "My knuckles refuse to vote on this angle.",
+  "Please do not sneeze near the architecture."
  ]
 }
