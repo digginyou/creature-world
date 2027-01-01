@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2026-12-31T23:50:14.365Z",
- "lastDecisionAt": "2026-12-31T23:50:14.365Z",
- "ticks": 694,
+ "updatedAt": "2027-01-01T00:35:17.871Z",
+ "lastDecisionAt": "2027-01-01T00:35:17.871Z",
+ "ticks": 695,
  "name": "Noodle",
- "energy": 49,
+ "energy": 46,
  "needs": {
-  "hunger": 58,
-  "happiness": 58,
+  "hunger": 64,
+  "happiness": 61,
   "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.62,
-   "tidiness": 73.64,
-   "pride": 69.18,
-   "sentimentality": 74.77,
+   "tidiness": 73.69,
+   "pride": 69.23,
+   "sentimentality": 74.86,
    "mischief": 46,
-   "sociability": 62.78
+   "sociability": 62.91
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -83.9,
+    "strength": -84.1,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 46.4,
+    "strength": 46.3,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 38.2,
+    "strength": 41.2,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 30.1,
+    "strength": 30,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 23.5,
+    "strength": 23.4,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -14.2,
+    "strength": -14.1,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 7.9,
+    "strength": 7.8,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 2.5,
+    "strength": 6.3,
     "kind": "thing"
    }
   ],
@@ -80,10 +80,10 @@
  },
  "weather": {
   "temp": -3.8,
-  "feels": -7.7,
-  "wind": 8.1,
-  "gust": 17.6,
-  "visibility": 14400,
+  "feels": -7.8,
+  "wind": 7.7,
+  "gust": 17.3,
+  "visibility": 14600,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
@@ -94,18 +94,23 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -8°C), wind 8 km/h",
   "seedSnowpack": 0.0137,
-  "fetchedAt": "2027-01-01T00:15:16.209Z",
+  "fetchedAt": "2027-01-01T00:35:18.889Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "eating winter ginger bun",
-  "thought": "I am eating winter ginger bun. I take it one small step at a time, and my long arms help more than they hinder.",
-  "say": "My internal boiler demands immediate caloric reinforcement before it goes on strike.",
-  "mood": "hungry",
-  "source": "gemini"
+  "activity": "inspecting tiny porcelain top",
+  "thought": "I examine the spinning porcelain top from Ryf once more. The mathematics of its spin suggest a reckless disregard for gravity, which I find deeply suspicious yet charming.",
+  "say": "This spinning top refuses to acknowledge standard gravitational bylaws.",
+  "mood": "sentimental",
+  "source": "gemini",
+  "giftUse": {
+   "id": "gift-22",
+   "name": "spinning porcelain top",
+   "from": "Ryf"
+  }
  },
- "nextCuriosity": "Thermodynamics of pastry consumption",
+ "nextCuriosity": "whether centrifugal force has an opinion on teacups",
  "books": [
   {
    "id": "book-2",
@@ -2343,14 +2348,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-19T07:15:26.588Z",
-   "clock": "2026-12-19 02:15",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "source": "instinct",
-   "weather": "raining, 0°C (feels -4°C), wind 18 km/h"
-  },
   {
    "at": "2026-12-19T08:00:33.727Z",
    "clock": "2026-12-19 03:00",
@@ -5570,6 +5567,14 @@
    "text": "I am eating winter ginger bun. I take it one small step at a time, and my long arms help more than they hinder.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -7°C), wind 4 km/h"
+  },
+  {
+   "at": "2027-01-01T00:35:17.871Z",
+   "clock": "2026-12-31 19:35",
+   "location": "home",
+   "text": "I examine the spinning porcelain top from Ryf once more. The mathematics of its spin suggest a reckless disregard for gravity, which I find deeply suspicious yet charming.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -8°C), wind 8 km/h"
   }
  ],
  "self": "I am Noodle, an entity crafted of fine ceramic and deep deliberation, increasingly devoted to the absolute perfection of domestic joinery. The relentless accumulation of wood shavings and dust particles remains a daily trial for my sense of order. I believe every nail holds a distinct viewpoint on the universe, and I am slowly transforming my dwelling into an unyielding fortress of literature. My coin purse grows lighter with every expedition, yet my collection of polished treasures and handcrafted furnishings expands without pause.",
@@ -5577,12 +5582,12 @@
  "reflectedAt": "2026-12-31T04:40:35.685Z",
  "reno": {
   "stage": 5,
-  "progress": 23,
+  "progress": 25,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
   "note": "Nailed cedar clapboard tightly along the north exterior wall."
  },
- "wood": 8,
+ "wood": 7,
  "forest": {
   "slots": {
    "0": {
@@ -6455,10 +6460,10 @@
    "from": "Ryf",
    "at": "2026-12-24T05:10:18.951Z",
    "note": "Spins with dangerous enthusiasm; keep away from the biscuits.",
-   "uses": 6,
-   "lastUsedAt": "2026-12-31T12:45:34.138Z",
-   "lastUsedTick": 680,
-   "sentiment": 54
+   "uses": 7,
+   "lastUsedAt": "2027-01-01T00:35:17.871Z",
+   "lastUsedTick": 695,
+   "sentiment": 61
   }
  ],
  "processedMail": [
@@ -6948,7 +6953,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2026-12-31T23:50:14.365Z"
+  "at": "2027-01-01T00:35:17.871Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -6987,7 +6992,7 @@
   }
  },
  "humour": {
-  "level": 2.9,
+  "level": 3,
   "styles": [
    "literal misunderstandings",
    "deadpan documentary narration",
@@ -6998,14 +7003,14 @@
   "runningJokes": []
  },
  "giftUse": {
-  "lastTick": 680,
+  "lastTick": 695,
   "lastGiftId": "gift-22"
  },
  "favouriteGift": {
   "id": "gift-22",
   "name": "spinning porcelain top",
   "from": "Ryf",
-  "sentiment": 54
+  "sentiment": 61
  },
  "christmasSeenYear": 2026,
  "mindProblem": null,
@@ -7053,8 +7058,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "I have measured my hunger in standard brick units.",
-  "Even my left ear is plotting against my appetite.",
-  "Nothing solves existential dread quite like butter."
+  "I have measured the silence.",
+  "The thimbles are mutinying again.",
+  "Gravity is merely a suggestion."
  ]
 }
