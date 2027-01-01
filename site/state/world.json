@@ -85,10 +85,10 @@
  },
  "weather": {
   "temp": -4,
-  "feels": -8.2,
-  "wind": 9.7,
-  "gust": 17.6,
-  "visibility": 900,
+  "feels": -8.3,
+  "wind": 10.9,
+  "gust": 20.5,
+  "visibility": 700,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 45,
@@ -97,9 +97,9 @@
   "isDay": false,
   "sky": "fog",
   "alerts": [],
-  "summary": "foggy, -4°C (feels -8°C), wind 10 km/h",
+  "summary": "foggy, -4°C (feels -8°C), wind 11 km/h",
   "seedSnowpack": 0.0029,
-  "fetchedAt": "2027-01-01T10:30:51.433Z",
+  "fetchedAt": "2027-01-01T10:45:37.981Z",
   "stale": false
  },
  "now": {
