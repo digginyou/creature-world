@@ -10,6 +10,10 @@
     body { margin:0; min-height:100vh; background: radial-gradient(ellipse at 50% 0%, #2a1c10, #0d0906 70%); color:var(--ink); font:16px/1.5 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; display:flex; flex-direction:column; align-items:center; padding:24px 16px 48px; }
     h1 { margin:8px 0 0; font-size:28px; letter-spacing:.5px; text-align:center; }
     .sign { color:var(--dim); font-style:italic; margin:4px 0 20px; text-align:center; }
+    .auth { width:min(420px,92vw); margin:8px 0 18px; text-align:center; }
+    .auth button { font:inherit; color:var(--ink); background:rgba(24,17,11,.78); border:1px solid var(--edge); border-radius:10px; padding:10px 16px; cursor:pointer; margin:4px; }
+    .auth button:hover { border-color:var(--flame); }
+    .auth .user { color:var(--dim); font-size:14px; }
     .gallery { width:min(860px,96vw); display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:16px; margin:12px 0 28px; }
     .card { background:rgba(24,17,11,.55); border:1px solid var(--edge); border-radius:14px; padding:12px; text-align:center; }
     .card img { width:100%; aspect-ratio:2.5/3.5; object-fit:cover; border-radius:8px; background:#1a120c; }
@@ -17,6 +21,9 @@
     .card h3 { margin:8px 0 2px; font-size:15px; }
     .card .reaction { color:var(--dim); font-size:13px; font-style:italic; margin:2px 0 6px; }
     .card .status { font-size:12.5px; color:var(--flame); min-height:2.6em; }
+    .buy { margin-top:6px; font-size:13px; }
+    .buy button { font:inherit; font-size:12.5px; color:var(--ink); background:rgba(24,17,11,.9); border:1px solid var(--edge); border-radius:8px; padding:6px 10px; cursor:pointer; margin:2px; }
+    .buy button:hover { border-color:var(--flame); }
     .back { margin-top:22px; display:inline-block; font:inherit; color:var(--ink); background:rgba(24,17,11,.78); border:1px solid var(--edge); border-radius:10px; padding:10px 14px; text-decoration:none; }
     .back:hover { border-color:var(--flame); }
     .note { width:min(560px,92vw); color:var(--dim); font-style:italic; text-align:center; margin-top:8px; }
@@ -26,6 +33,12 @@
   <h1>Noodle's Shop</h1>
   <p class="sign">Cards he has made. Anyone may look. Only the visitor who left the gift may take one home.</p>
 
+  <div class="auth" id="auth">
+    <button id="google">Sign in with Google</button>
+    <button id="email">Sign in with email</button>
+    <div class="user" id="user"></div>
+  </div>
+
   <div class="gallery" id="gallery">
     <div class="card"><div class="placeholder">Loading his cards…</div></div>
   </div>
@@ -34,19 +47,66 @@
 
   <a class="back" href="./">← Back to Noodle's world</a>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    // Replace these with your Supabase project values (Settings → API)
+    const SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY';
+
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const authBox = document.getElementById('auth');
+    const userEl = document.getElementById('user');
     const gallery = document.getElementById('gallery');
+    let currentUser = null;
+
+    async function refreshUser() {
+      const { data } = await supabase.auth.getUser();
+      currentUser = data.user;
+      if (currentUser) {
+        userEl.textContent = 'Signed in as ' + (currentUser.email || currentUser.user_metadata?.full_name || 'visitor');
+        authBox.querySelectorAll('button').forEach(b => b.style.display = 'none');
+        const out = document.createElement('button');
+        out.textContent = 'Sign out';
+        out.onclick = () => supabase.auth.signOut().then(refreshUser);
+        authBox.appendChild(out);
+      } else {
+        userEl.textContent = '';
+        authBox.querySelectorAll('button').forEach(b => b.style.display = '');
+      }
+      renderCards();
+    }
+
+    document.getElementById('google').onclick = () => {
+      supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } });
+    };
+    document.getElementById('email').onclick = async () => {
+      const email = prompt('Email for magic link');
+      if (!email) return;
+      const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.href } });
+      alert(error ? error.message : 'Check your email for the sign-in link.');
+    };
+
     function statusLine(card) {
       if (card.purchased && card.thankYou) return card.thankYou;
       if (card.purchased) return 'Taken home by the visitor who left it.';
       return 'Still waiting on the shelf.';
     }
-    function render(cards) {
-      if (!cards.length) {
+
+    function canBuy(card) {
+      // Only the original visitor can buy. Match by email for now;
+      // later we can store a stable visitor id at gift time.
+      if (!currentUser || !card.visitorName) return false;
+      const email = (currentUser.email || '').toLowerCase();
+      return email && card.visitorName.toLowerCase().includes(email.split('@')[0]);
+    }
+
+    let allCards = [];
+    function renderCards() {
+      if (!allCards.length) {
         gallery.innerHTML = '<div class="card"><div class="placeholder">No cards yet. Leave him a gift and one will appear here.</div></div>';
         return;
       }
-      gallery.innerHTML = cards.map(c => `
+      gallery.innerHTML = allCards.map(c => `
         <div class="card">
           ${c.image
             ? `<img src="${c.image}" alt="Noodle with ${c.giftName}">`
@@ -54,15 +114,23 @@
           <h3>${c.giftName}</h3>
           <div class="reaction">${c.reaction || ''}</div>
           <div class="status">${statusLine(c)}</div>
+          ${canBuy(c) && !c.purchased ? `<div class="buy"><button>Download</button><button>Print & ship</button></div>` : ''}
         </div>
       `).join('');
     }
+
     fetch('./state/world.json')
       .then(r => r.ok ? r.json() : Promise.reject())
-      .then(state => render((state.giftCards || []).filter(c => c.public !== false).slice(-24).reverse()))
+      .then(state => {
+        allCards = (state.giftCards || []).filter(c => c.public !== false).slice(-24).reverse();
+        renderCards();
+      })
       .catch(() => {
         gallery.innerHTML = '<div class="card"><div class="placeholder">Could not load the gallery right now.</div></div>';
       });
+
+    supabase.auth.onAuthStateChange(() => refreshUser());
+    refreshUser();
   </script>
 </body>
 </html>
