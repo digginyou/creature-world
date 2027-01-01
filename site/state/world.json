@@ -1,13 +1,13 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-01T08:05:29.147Z",
- "lastDecisionAt": "2027-01-01T08:05:29.147Z",
- "ticks": 705,
+ "updatedAt": "2027-01-01T08:55:12.229Z",
+ "lastDecisionAt": "2027-01-01T08:55:12.229Z",
+ "ticks": 706,
  "name": "Noodle",
- "energy": 88,
+ "energy": 97,
  "needs": {
   "hunger": 100,
-  "happiness": 74,
+  "happiness": 75,
   "curiosity": 0
  },
  "personality": {
@@ -22,47 +22,47 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -84.2,
+    "strength": -84.1,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 47.4,
+    "strength": 47.3,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 43.1,
+    "strength": 43,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.9,
+    "strength": 28.8,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 22.3,
+    "strength": 22.2,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -13,
+    "strength": -12.9,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 6.7,
+    "strength": 6.6,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 5.2,
+    "strength": 5.1,
     "kind": "thing"
    },
    {
     "thing": "bell gifts",
-    "strength": 3.1,
+    "strength": 3,
     "kind": "thing"
    }
   ],
@@ -99,14 +99,14 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -7°C), wind 9 km/h",
   "seedSnowpack": 0.0029,
-  "fetchedAt": "2027-01-01T08:45:15.020Z",
+  "fetchedAt": "2027-01-01T08:55:13.106Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... dreams are just night soup...",
-  "say": "zzz... the ears are off duty...",
+  "thought": "zzz... winter is outside. I am not...",
+  "say": "mmnh... soup first, questions after...",
   "mood": "sleepy",
   "source": "instinct"
  },
@@ -2461,14 +2461,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-19T18:15:16.553Z",
-   "clock": "2026-12-19 13:15",
-   "location": "home",
-   "text": "My porcelain brow is perilously close to the north stud, and my extremely lengthy limbs have managed to entangle themselves in a spare box of masonry nails.",
-   "source": "gemini",
-   "weather": "cloudy, -1°C (feels -6°C), wind 19 km/h"
-  },
   {
    "at": "2026-12-19T19:05:15.515Z",
    "clock": "2026-12-19 14:05",
@@ -5690,6 +5682,14 @@
    "text": "zzz... dreams are just night soup...",
    "source": "instinct",
    "weather": "cloudy, -3°C (feels -8°C), wind 10 km/h"
+  },
+  {
+   "at": "2027-01-01T08:55:12.229Z",
+   "clock": "2027-01-01 03:55",
+   "location": "home",
+   "text": "zzz... winter is outside. I am not...",
+   "source": "instinct",
+   "weather": "cloudy, -3°C (feels -7°C), wind 9 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
