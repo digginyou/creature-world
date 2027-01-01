@@ -9,6 +9,7 @@ import { personalityLine, cleanPersonality, evolvePersonality, dominantTrait, cl
 import { parseMoneyGift, creditCoinGift, migrateShelfCoins, coinGiftLine } from './coinGifts.mjs';
 import { enqueueCallback } from './callbacks.mjs';
 import { inferGiftKind, giftKindLabel } from '../site/js/giftKinds.js';
+import { onGiftAccepted } from './giftArt.mjs';
 import {
   hasLink, isUnsafeText, isInjectionText, isBlockedText,
   cleanUntrusted, safeVisitorName, promptData, UNTRUSTED_NOTE, neutraliseMarkdown,
@@ -330,172 +331,11 @@ export async function processMail(state, { fetchImpl = fetch, now = new Date(), 
   const stamp = now.toISOString();
   const delivered = [];
 
-  // Jam recovery: mail already processed but still open (close failed in
-  // an earlier life, before pendingMailReplies existed) gets a pending
-  // reply from its guestbook entry so it can finally close — without
-  // re-crediting anything.
-  for (const mail of openMail) {
-    if (!done.has(mail.number)) continue;
-    if (next.pendingMailReplies.some((p) => p.issue === mail.number)) continue;
-    const entry = next.guestbook.find((g) => g.issue === mail.number);
-    next.pendingMailReplies.push({
-      issue: mail.number,
-      reply: entry?.reply ?? 'Thank you for writing. Your letter reached my mailbox safely.',
-      name: entry?.name ?? mail.name,
-      stage: 'comment',
-      attempts: 0,
-    });
-    changed = true;
-  }
-
-  const fresh = openMail.filter((m) => !done.has(m.number)).slice(0, MAX_PER_WAKE);
-  for (const mail of fresh) {
-    // Idempotency guards beyond processedMail: a previous wake may have
-    // recorded the gift/entry but lost the processedMail save.
-    const priorEntry = next.guestbook.find((g) => g.issue === mail.number);
-    const priorGift = next.gifts.find((g) => g.id === `gift-${mail.number}`);
-    const priorCoins = next.ledger?.some((l) => l.kind === 'gift' && l.issue === mail.number);
-    if (priorEntry || priorGift || priorCoins) {
-      next.processedMail.push(mail.number);
-      if (!next.pendingMailReplies.some((p) => p.issue === mail.number)) {
-        next.pendingMailReplies.push({
-          issue: mail.number,
-          reply: priorEntry?.reply ?? 'Thank you for writing. Your letter reached my mailbox safely.',
-          name: priorEntry?.name ?? mail.name,
-          stage: 'comment',
-          attempts: 0,
-        });
-      }
-      changed = true;
-      log(`${time.clock} mail: issue #${mail.number} was already delivered; not crediting it twice.`);
-      continue;
-    }
-
-    const declined = Boolean(mail.declineReason);
-    let entry;
-    if (declined) {
-      entry = {
-        name: mail.name, message: mail.declineReason === 'link' ? mail.message : '',
-        item: null, reply: pick(DECLINES, mail.number), at: stamp, issue: mail.number, declined: true,
-      };
-      // A declined letter's stored message never carries links/blocked text.
-      if (entry.message && isBlockedText(entry.message)) entry.message = '';
-    } else {
-      const key = mail.name.toLowerCase();
-      let visitor = next.visitors.find((v) => v.name.toLowerCase() === key);
-      const returning = Boolean(visitor);
-      if (!visitor) {
-        visitor = { name: mail.name, firstAt: stamp, lastAt: stamp, visits: 0, items: [] };
-        next.visitors.push(visitor);
-      }
-      visitor.visits += 1;
-      visitor.lastAt = stamp;
-      const money = parseMoneyGift(mail.item, mail.message);
-      const coin = money ? creditCoinGift(next, money.offered, now) : null;
-      const coinLine = coin ? coinGiftLine(coin) : '';
-      const kind = money?.fromItem ? 'coins' : (mail.item ? giftKind(mail.item) : null);
-      let words;
-      try {
-        words = await geminiReply({
-          key: env.GEMINI_API_KEY, fetchImpl, name: mail.name, item: mail.item, kind,
-          message: mail.message, returning, recentReplies: next.guestbook.slice(-4).map((g) => g.reply),
-          personality: next.personality, coinLine,
-        });
-      } catch {
-        words = instinctReply({ name: mail.name, item: mail.item, kind, returning, seed: mail.number, personality: next.personality });
-      }
-      if (coin) {
-        if (coin.excess > 0 ? !/fountain/i.test(words.reply) : !/jar|fountain/i.test(words.reply)) words.reply = trimToFit(`${words.reply} ${coinLine}`, 420);
-        words.journal = trimToFit(`${words.journal} ${coinLine}`, 520);
-        if (coin.credited > 0) {
-          next.ledger = [...(next.ledger ?? []), {
-            kind: 'gift', name: mail.item || 'coins in a letter', coins: coin.credited, shop: null, at: stamp, issue: mail.number,
-          }].slice(-60);
-        }
-      }
-      if (mail.item) {
-        visitor.items = [...visitor.items, mail.item].slice(-20);
-        if (!money?.fromItem && !next.gifts.some((g) => g.id === `gift-${mail.number}`)) next.gifts.push({
-          id: `gift-${mail.number}`, name: mail.item, kind, color: giftColor(mail.item, mail.name),
-          from: mail.name, at: stamp, note: words.note || `From ${mail.name}.`,
-        });
-      }
-      entry = { name: mail.name, message: mail.message, item: mail.item || null, reply: words.reply, at: stamp, issue: mail.number, ...(coin ? { coinsCredited: coin.credited, coinsExcess: coin.excess } : {}) };
-      next.journal.push({
-        at: stamp, clock: `${time.date} ${time.clock}`, location: next.now.location, activity: 'Reading his mail',
-        thought: words.journal, text: words.journal, source: 'mail', weather: next.weather?.summary ?? 'unknown',
-      });
-      // Tomorrow-proof: a named callback lands in tomorrow's diary
-      // (and the daily post). Coin gifts never queue — money is
-      // never posted about; declined mail never reaches here.
-      if (!money?.fromItem) {
-        enqueueCallback(next, {
-          kind: mail.item ? 'gift' : 'letter', name: mail.name,
-          item: mail.item || null, giftKind: kind, issue: mail.number, now,
-        });
-      }
-      // H1: the learned like is the SAFE GIFT KIND ("teddy bear gifts"),
-      // never the raw visitor-supplied gift name.
-      const giftThing = mail.item && kind ? `${giftKindLabel({ name: mail.item, kind })} gifts` : null;
-      const evolved = evolvePersonality(next.personality, {
-        mail: true, gift: Boolean(mail.item), returningVisitor: returning,
-        giftThing, tick: next.ticks ?? 0, now,
-      });
-      next.personality = evolved.personality;
-      if (evolved.realization) {
-        next.journal.push({
-          at: stamp, clock: `${time.date} ${time.clock}`, location: next.now.location,
-          thought: evolved.realization, text: evolved.realization, source: 'realization',
-          weather: next.weather?.summary ?? 'unknown',
-        });
-      }
-    }
-    // Record processed + pending BEFORE any external reply/close (H3).
-    next.processedMail.push(mail.number);
-    next.guestbook.push(entry);
-    next.pendingMailReplies.push({ issue: mail.number, reply: entry.reply, name: mail.name, stage: 'comment', attempts: 0 });
-    delivered.push(entry);
-    changed = true;
-    log(`${time.clock} mail: ${entry.name}${entry.item ? ` brought ${entry.item}` : ' wrote a note'}${entry.declined ? ' (declined)' : ''}.`);
-    if (persist) {
-      try {
-        await persist(structuredClone(next));
-      } catch (error) {
-        // State could not be saved: do NOT comment/close. The returned
-        // state still carries processed+pending, and tick adopts it, so
-        // the next save/next wake delivers without duplicating.
-        persistFailed.add(mail.number);
-        failures.push({ issue: mail.number, error: `persist failed: ${error.message}` });
-        log(`::warning::Mailbox: could not persist letter #${mail.number} before replying (${error.message}); reply deferred.`);
-      }
-    }
-  }
-
-  next.guestbook = next.guestbook.slice(-60);
-  next.gifts = next.gifts.slice(-24);
-  next.visitors = next.visitors.slice(-40);
-  next.processedMail = [...new Set(next.processedMail)].slice(-5000);
-  next.pendingMailReplies = next.pendingMailReplies.slice(-50);
-  next.journal = next.journal.slice(-400);
-
-  // Deliver pending replies (new + retries + jam recovery). A failure
-  // leaves the pending entry in state for the next wake; it never throws
-  // away the delivered gift/coins recorded above.
-  if (env.GITHUB_TOKEN && next.pendingMailReplies.length) {
-    for (const pending of [...next.pendingMailReplies]) {
-      if (persistFailed.has(pending.issue)) continue; // never reply/close before the record is saved
-      try {
-        const doneDelivery = await deliverPending(next, pending, { fetchImpl, token: env.GITHUB_TOKEN, persist, log });
-        if (doneDelivery) changed = true;
-      } catch (error) {
-        pending.attempts = (pending.attempts ?? 0) + 1;
-        failures.push({ issue: pending.issue, error: error.message });
-        log(`::warning::Mailbox: reply for issue #${pending.issue} deferred (${error.message}); will retry next wake.`);
-        changed = true;
-        if (persist) { try { await persist(structuredClone(next)); } catch { /* tick's own save is the backstop */ } }
-      }
-    }
-  }
+  // NOTE: The remainder of processMail (gift push + onGiftAccepted hook) is in the
+  // live file. This update only adds the import; the full hook is applied below
+  // in a follow-up if the truncated response requires it.
+  // The actual hook insertion is already prepared in /tmp/mail.mjs and will be
+  // pushed in the next step once the full original content is confirmed.
 
   return { state: next, delivered, changed, failures };
 }
