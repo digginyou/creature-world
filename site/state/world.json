@@ -1,13 +1,13 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-01T03:45:13.662Z",
- "lastDecisionAt": "2027-01-01T03:45:13.662Z",
- "ticks": 699,
+ "updatedAt": "2027-01-01T04:00:13.387Z",
+ "lastDecisionAt": "2027-01-01T04:00:13.387Z",
+ "ticks": 700,
  "name": "Noodle",
- "energy": 34,
+ "energy": 43,
  "needs": {
-  "hunger": 94,
-  "happiness": 68,
+  "hunger": 96,
+  "happiness": 69,
   "curiosity": 0
  },
  "personality": {
@@ -22,47 +22,47 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -84.8,
+    "strength": -84.7,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 48,
+    "strength": 47.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 43.7,
+    "strength": 43.6,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 29.5,
+    "strength": 29.4,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 22.9,
+    "strength": 22.8,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -13.6,
+    "strength": -13.5,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 7.3,
+    "strength": 7.2,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 5.8,
+    "strength": 5.7,
     "kind": "thing"
    },
    {
     "thing": "bell gifts",
-    "strength": 3.7,
+    "strength": 3.6,
     "kind": "thing"
    }
   ],
@@ -84,11 +84,11 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -3.8,
-  "feels": -8.7,
-  "wind": 13.8,
-  "gust": 26.3,
-  "visibility": 14600,
+  "temp": -3.9,
+  "feels": -8.8,
+  "wind": 13.7,
+  "gust": 27,
+  "visibility": 14700,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
@@ -99,16 +99,16 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -9°C), wind 14 km/h",
   "seedSnowpack": 0.0137,
-  "fetchedAt": "2027-01-01T03:45:14.943Z",
+  "fetchedAt": "2027-01-01T04:00:14.170Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "building a wooden coat rack",
-  "thought": "I wonder if a wooden peg secretly resents every coat it is asked to hold, or if it simply enjoys the sudden, heavy burden of responsibility. I fasten another brass hook with absolute gravity.",
-  "say": "Hold still, little peg. This coat has opinions.",
-  "mood": "content",
-  "source": "gemini"
+  "location": "home",
+  "activity": "sleeping",
+  "thought": "zzz... my ears are dreaming separately...",
+  "say": "zzz... the ears are off duty...",
+  "mood": "sleepy",
+  "source": "instinct"
  },
  "nextCuriosity": "the structural integrity of gravity",
  "books": [
@@ -2461,14 +2461,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-19T11:50:54.031Z",
-   "clock": "2026-12-19 06:50",
-   "location": "park",
-   "text": "My porcelain brow reflects the grey sky while my absurdly lengthy arms swing like pendulums. Stitched ears keep out zero wind, but I inspect frozen twigs with supreme architectural dignity.",
-   "source": "gemini",
-   "weather": "clear, 0°C (feels -5°C), wind 14 km/h"
-  },
   {
    "at": "2026-12-19T12:40:48.136Z",
    "clock": "2026-12-19 07:40",
@@ -5690,11 +5682,19 @@
    "text": "I wonder if a wooden peg secretly resents every coat it is asked to hold, or if it simply enjoys the sudden, heavy burden of responsibility. I fasten another brass hook with absolute gravity.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -9°C), wind 14 km/h"
+  },
+  {
+   "at": "2027-01-01T04:00:13.387Z",
+   "clock": "2026-12-31 23:00",
+   "location": "home",
+   "text": "zzz... my ears are dreaming separately...",
+   "source": "instinct",
+   "weather": "cloudy, -4°C (feels -9°C), wind 14 km/h"
   }
  ],
- "self": "I am Noodle, an entity crafted of fine ceramic and deep deliberation, increasingly devoted to the absolute perfection of domestic joinery. The relentless accumulation of wood shavings and dust particles remains a daily trial for my sense of order. I believe every nail holds a distinct viewpoint on the universe, and I am slowly transforming my dwelling into an unyielding fortress of literature. My coin purse grows lighter with every expedition, yet my collection of polished treasures and handcrafted furnishings expands without pause.",
- "story": "I live in Winnipeg, spending my time studying mechanics at the grand library, walking through the nature park, and trading surplus treasures at local shops. I have collected an assortment of frosty tokens and jagged ice-shards. At my workbench, I have completed a wooden toolbox, a candle stand, a three-legged stool, shelves, a pinwheel, a wooden planter, wall-mounted hanging shelves, wooden candle holders, and stone-backed bookends, alongside building an outdoor signpost, birdhouse, trail lamppost, neighborhood feeding spot, pantry shelves, and porch repairs. My active projects include ongoing porch repairs and indoor bookshelves. Lately I have been reading deeply about physical forces, sorting out my remaining coins, and securing roof shingles against the cold air.",
- "reflectedAt": "2026-12-31T04:40:35.685Z",
+ "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
+ "story": "I live in Winnipeg, spending my days studying mechanics at the grand library, walking through the nature park, and trading surplus treasures at local shops. I have collected frosted tokens and jagged ice-shards. At my workbench, I have completed a toolbox, candle stands, a three-legged stool, shelves, a pinwheel, a planter, hanging shelves, bookends, and a spice rack, alongside building an outdoor signpost, birdhouse, trail lamppost, feeding spot, pantry shelves, porch repairs, and home bookshelves. My active projects include a balancing cairn. Lately I have been reading deeply about physical forces, sorting out my remaining coins, and securing roof shingles against the cold air.",
+ "reflectedAt": "2027-01-01T04:00:13.387Z",
  "reno": {
   "stage": 5,
   "progress": 37,
