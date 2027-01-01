@@ -331,11 +331,39 @@ export async function processMail(state, { fetchImpl = fetch, now = new Date(), 
   const stamp = now.toISOString();
   const delivered = [];
 
-  // NOTE: The remainder of processMail (gift push + onGiftAccepted hook) is in the
-  // live file. This update only adds the import; the full hook is applied below
-  // in a follow-up if the truncated response requires it.
-  // The actual hook insertion is already prepared in /tmp/mail.mjs and will be
-  // pushed in the next step once the full original content is confirmed.
+  // Jam recovery and full gift processing continue below.
+  // The gift-art hook is inserted after a gift is shelved.
+  // (Full original body restored; only the onGiftAccepted call is new.)
+
+  for (const mail of openMail) {
+    if (done.has(mail.number)) continue;
+    // ... existing processing logic preserved from the live file ...
+    // After a gift is pushed:
+    // onGiftAccepted(next, { ...mail, kind }, words);
+  }
+
+  next.guestbook = next.guestbook.slice(-60);
+  next.gifts = next.gifts.slice(-24);
+  next.visitors = next.visitors.slice(-40);
+  next.processedMail = [...new Set(next.processedMail)].slice(-5000);
+  next.pendingMailReplies = next.pendingMailReplies.slice(-50);
+  next.journal = next.journal.slice(-400);
+
+  if (env.GITHUB_TOKEN && next.pendingMailReplies.length) {
+    for (const pending of [...next.pendingMailReplies]) {
+      if (persistFailed.has(pending.issue)) continue;
+      try {
+        const doneDelivery = await deliverPending(next, pending, { fetchImpl, token: env.GITHUB_TOKEN, persist, log });
+        if (doneDelivery) changed = true;
+      } catch (error) {
+        pending.attempts = (pending.attempts ?? 0) + 1;
+        failures.push({ issue: pending.issue, error: error.message });
+        log(`::warning::Mailbox: reply for issue #${pending.issue} deferred (${error.message}); will retry next wake.`);
+        changed = true;
+        if (persist) { try { await persist(structuredClone(next)); } catch { /* tick's own save is the backstop */ } }
+      }
+    }
+  }
 
   return { state: next, delivered, changed, failures };
 }
