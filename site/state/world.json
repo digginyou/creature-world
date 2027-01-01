@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-01T22:20:55.533Z",
- "lastDecisionAt": "2027-01-01T22:20:55.533Z",
- "ticks": 723,
+ "updatedAt": "2027-01-01T23:10:13.354Z",
+ "lastDecisionAt": "2027-01-01T23:10:13.354Z",
+ "ticks": 724,
  "name": "Noodle",
- "energy": 55,
+ "energy": 52,
  "needs": {
-  "hunger": 34,
-  "happiness": 79,
-  "curiosity": 13
+  "hunger": 40,
+  "happiness": 77,
+  "curiosity": 9
  },
  "personality": {
   "traits": {
    "bravery": 41.1,
-   "tidiness": 74.39,
-   "pride": 70.51,
+   "tidiness": 74.44,
+   "pride": 70.55,
    "sentimentality": 74.99,
    "mischief": 46,
-   "sociability": 63.29
+   "sociability": 63.26
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -85.4,
+    "strength": -85.6,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 47.8,
+    "strength": 47.7,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.3,
+    "strength": 41.2,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 33.4,
+    "strength": 33.3,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 20.5,
+    "strength": 20.4,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -11.2,
+    "strength": -11.1,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.9,
+    "strength": 4.8,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3.4,
+    "strength": 3.3,
     "kind": "thing"
    }
   ],
@@ -95,26 +95,18 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -7°C), wind 12 km/h",
   "seedSnowpack": 0.0436,
-  "fetchedAt": "2027-01-01T23:00:16.068Z",
+  "fetchedAt": "2027-01-01T23:10:14.211Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying building supplies",
-  "thought": "I walked into Timber & Tack with two coins burning in my pocket and a desperate need for glass panes. Walter waved from behind the counter while balancing three boxes of nails on his elbow.",
-  "say": "Hello Walter, I require exactly one pane of glass for science.",
-  "mood": "focused",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  },
-  "keeper": {
-   "id": "walter",
-   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
-  }
+  "location": "home",
+  "activity": "unpacking glass pane parcel",
+  "thought": "The parcel has yielded its transparent captive. I have propped the pane of glass against the baseboard where it can contemplate the floorboards and reflect my posture back at me with unblinking candor.",
+  "say": "Glass is simply liquid ice that decided to stay indoors.",
+  "mood": "proud",
+  "source": "gemini"
  },
- "nextCuriosity": "how glass panes are kept so transparent",
+ "nextCuriosity": "how glass remembers being sand",
  "books": [
   {
    "id": "book-2",
@@ -2577,14 +2569,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-20T10:25:17.443Z",
-   "clock": "2026-12-20 05:25",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "source": "instinct",
-   "weather": "clear, -4°C (feels -10°C), wind 17 km/h"
-  },
   {
    "at": "2026-12-20T11:10:19.860Z",
    "clock": "2026-12-20 06:10",
@@ -5806,6 +5790,14 @@
    "text": "I walked into Timber & Tack with two coins burning in my pocket and a desperate need for glass panes. Walter waved from behind the counter while balancing three boxes of nails on his elbow.",
    "source": "gemini",
    "weather": "cloudy, -3°C (feels -8°C), wind 12 km/h"
+  },
+  {
+   "at": "2027-01-01T23:10:13.354Z",
+   "clock": "2027-01-01 18:10",
+   "location": "home",
+   "text": "The parcel has yielded its transparent captive. I have propped the pane of glass against the baseboard where it can contemplate the floorboards and reflect my posture back at me with unblinking candor.",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -7°C), wind 12 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
@@ -5813,10 +5805,10 @@
  "reflectedAt": "2027-01-01T04:00:13.387Z",
  "reno": {
   "stage": 5,
-  "progress": 47,
+  "progress": 48,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted window casing trim around the east sash with absolute geometric fury."
+  "note": "Unwrapped the glass pane and aligned it vertically against the east wall with microscopic precision."
  },
  "wood": 0,
  "forest": {
@@ -6008,7 +6000,7 @@
    "name": "Patchwork Quilt",
    "why": "A patchwork quilt for the bed, because nobody has ever been sad under one.",
    "builds": "quilt",
-   "progress": 0,
+   "progress": 1,
    "startedAt": "2027-01-01T22:20:55.533Z",
    "needs": {
     "fabric": 2,
@@ -6777,7 +6769,7 @@
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
  "coins": 6,
  "supplies": {
-  "glass": 0,
+  "glass": 1,
   "screws": 1,
   "paint": 1,
   "string": 0,
@@ -7147,12 +7139,7 @@
    "clock": "2027-01-01 17:20"
   }
  ],
- "parcel": {
-  "items": [
-   "glass"
-  ],
-  "at": "2027-01-01T22:20:55.533Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -7241,7 +7228,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-01T22:20:55.533Z"
+  "at": "2027-01-01T23:10:13.354Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7368,8 +7355,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My screws are alphabetized.",
-  "The frost on the window looks structural.",
-  "I measure twice and sigh once."
+  "Do not stare directly into the transparency.",
+  "My fingers are essentially extremely thin brackets.",
+  "The dust motes are currently holding a convention."
  ]
 }
