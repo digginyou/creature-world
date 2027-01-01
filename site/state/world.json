@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-01T15:50:27.401Z",
- "lastDecisionAt": "2027-01-01T15:50:27.401Z",
- "ticks": 715,
+ "updatedAt": "2027-01-01T16:40:14.162Z",
+ "lastDecisionAt": "2027-01-01T16:40:14.162Z",
+ "ticks": 716,
  "name": "Noodle",
- "energy": 79,
+ "energy": 76,
  "needs": {
-  "hunger": 34,
-  "happiness": 71,
-  "curiosity": 14
+  "hunger": 40,
+  "happiness": 69,
+  "curiosity": 10
  },
  "personality": {
   "traits": {
    "bravery": 40.86,
-   "tidiness": 74.09,
-   "pride": 69.93,
+   "tidiness": 74.14,
+   "pride": 70.01,
    "sentimentality": 74.99,
    "mischief": 46,
    "sociability": 63.17
@@ -22,47 +22,47 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -84.4,
+    "strength": -84.6,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 46.4,
+    "strength": 46.3,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 42.1,
+    "strength": 42,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 32.1,
+    "strength": 32,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 21.3,
+    "strength": 21.2,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -12,
+    "strength": -11.9,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 5.7,
+    "strength": 5.6,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 4.2,
+    "strength": 4.1,
     "kind": "thing"
    },
    {
     "thing": "bell gifts",
-    "strength": 2.1,
+    "strength": 2,
     "kind": "thing"
    }
   ],
@@ -77,18 +77,19 @@
    "Barely, but with style."
   ],
   "selfConcept": "I am Noodle: deeply sentimental; everything has a story, and fiercely tidy; would label his labels. I have learned I love making things by hand and gifts and letters from visitors. I could do without reno dust on everything.",
-  "lastRealizationTick": 539,
+  "lastRealizationTick": 716,
   "realizationsSeen": [
-   "like:reno dust on everything"
+   "like:reno dust on everything",
+   "pride:3"
   ],
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -3.6,
-  "feels": -8.2,
-  "wind": 12.6,
-  "gust": 27.4,
-  "visibility": 12400,
+  "temp": -4.1,
+  "feels": -8.7,
+  "wind": 13,
+  "gust": 26.6,
+  "visibility": 12800,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
@@ -97,28 +98,20 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -8°C), wind 13 km/h",
+  "summary": "cloudy, -4°C (feels -9°C), wind 13 km/h",
   "seedSnowpack": 0.0412,
-  "fetchedAt": "2027-01-01T16:30:14.719Z",
+  "fetchedAt": "2027-01-01T16:40:15.115Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "browsing Seed & Soil shelves",
-  "thought": "I have devised an utterly foolproof plan to train my surplus pebbles to guard my vegetable seeds by glaring at them through the glass jars.",
-  "say": "Good morning June, I am here to negotiate with your soil.",
-  "mood": "inquisitive",
-  "source": "gemini",
-  "shop": {
-   "id": "garden",
-   "action": "browse"
-  },
-  "keeper": {
-   "id": "june",
-   "greeting": "Noodle! The seedlings have been asking after you."
-  }
+  "location": "workbench",
+  "activity": "working on cairn",
+  "thought": "My long arms excel at balancing small stones without my porcelain head getting dizzy. I added a flat frost-crystal to the stack; it looks very wise and judgmental.",
+  "say": "Gravity is simply an opinion I refuse to share.",
+  "mood": "content",
+  "source": "gemini"
  },
- "nextCuriosity": "how seeds decide when spring is legitimate",
+ "nextCuriosity": "Why do pebbles prefer leaning to the left?",
  "books": [
   {
    "id": "book-2",
@@ -2469,22 +2462,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-20T03:15:17.216Z",
-   "clock": "2026-12-19 22:15",
-   "location": "shops",
-   "text": "I inspected the shop window thermometer and concluded it was actively trying to freeze my eyelashes off. I traded a single coin for a bolt of fabric, proving commerce still functions in sub-zero frost.",
-   "source": "gemini",
-   "weather": "clear, -2°C (feels -7°C), wind 15 km/h"
-  },
-  {
-   "at": "2026-12-20T04:00:19.546Z",
-   "clock": "2026-12-19 23:00",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "source": "instinct",
-   "weather": "clear, -2°C (feels -7°C), wind 16 km/h"
-  },
   {
    "at": "2026-12-20T04:50:52.913Z",
    "clock": "2026-12-19 23:50",
@@ -5698,6 +5675,22 @@
    "text": "I have devised an utterly foolproof plan to train my surplus pebbles to guard my vegetable seeds by glaring at them through the glass jars.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -8°C), wind 11 km/h"
+  },
+  {
+   "at": "2027-01-01T16:40:14.162Z",
+   "clock": "2027-01-01 11:40",
+   "location": "workbench",
+   "text": "My long arms excel at balancing small stones without my porcelain head getting dizzy. I added a flat frost-crystal to the stack; it looks very wise and judgmental.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -9°C), wind 13 km/h"
+  },
+  {
+   "at": "2027-01-01T16:40:14.162Z",
+   "clock": "2027-01-01 11:40",
+   "location": "workbench",
+   "text": "He realizes he is proud of what his long arms have made, and that showing it off is half the fun.",
+   "source": "realization",
+   "weather": "cloudy, -4°C (feels -9°C), wind 13 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
@@ -5705,10 +5698,10 @@
  "reflectedAt": "2027-01-01T04:00:13.387Z",
  "reno": {
   "stage": 5,
-  "progress": 41,
+  "progress": 42,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Fitted a scrap of cedar under the south window casing and whispered an apology for the saw-dust."
+  "note": "Nailed two cedar shingles near the roof peak while humming a solemn tune."
  },
  "wood": 0,
  "forest": {
@@ -5888,11 +5881,11 @@
    "name": "A balancing cairn",
    "why": "Because every park needs a stack of stones that looks entirely convinced of its own importance.",
    "builds": "cairn",
-   "progress": 66,
+   "progress": 72,
    "startedAt": "2026-12-30T23:05:35.220Z",
    "needs": {},
    "got": {},
-   "note": "Considered the aerodynamic properties of stacked pebbles."
+   "note": "Balanced another flat frost-crystal atop the granite stack with extreme care."
   }
  ],
  "structures": [
@@ -7100,7 +7093,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-01T15:50:27.401Z"
+  "at": "2027-01-01T16:40:14.162Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7227,8 +7220,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My long arms are currently acting as an unauthorized coat rack.",
-  "Arithmetic is simply guessing until someone proves you wrong twice.",
-  "Even the frost is wearing a tiny muffler today."
+  "My elbows have too many joints and too much free time.",
+  "Ceramic does not tan, it merely collects dust.",
+  "My stitched ears heard a rumour about a passing sparrow."
  ]
 }
