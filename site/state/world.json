@@ -1,68 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-01T14:15:24.019Z",
- "lastDecisionAt": "2027-01-01T14:15:24.019Z",
- "ticks": 713,
+ "updatedAt": "2027-01-01T15:00:30.173Z",
+ "lastDecisionAt": "2027-01-01T15:00:30.173Z",
+ "ticks": 714,
  "name": "Noodle",
- "energy": 85,
+ "energy": 82,
  "needs": {
-  "hunger": 22,
-  "happiness": 63,
-  "curiosity": 0
+  "hunger": 28,
+  "happiness": 69,
+  "curiosity": 10
  },
  "personality": {
   "traits": {
-   "bravery": 40.71,
+   "bravery": 40.86,
    "tidiness": 74.09,
    "pride": 69.93,
    "sentimentality": 74.99,
    "mischief": 46,
-   "sociability": 63.05
+   "sociability": 63.11
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -84.6,
+    "strength": -84.5,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 46.6,
+    "strength": 46.5,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 42.3,
+    "strength": 42.2,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 32.3,
+    "strength": 32.2,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 21.5,
+    "strength": 21.4,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -12.2,
+    "strength": -12.1,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 5.9,
+    "strength": 5.8,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 4.4,
+    "strength": 4.3,
     "kind": "thing"
    },
    {
     "thing": "bell gifts",
-    "strength": 2.3,
+    "strength": 2.2,
     "kind": "thing"
    }
   ],
@@ -84,36 +84,33 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -4.6,
-  "feels": -8.5,
-  "wind": 7.8,
-  "gust": 18.7,
-  "visibility": 12600,
+  "temp": -4.5,
+  "feels": -8.6,
+  "wind": 8.3,
+  "gust": 19.4,
+  "visibility": 12700,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
-  "aqi": 28,
+  "aqi": 27,
   "cloud": 100,
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -5°C (feels -8°C), wind 8 km/h",
+  "summary": "cloudy, -4°C (feels -9°C), wind 8 km/h",
   "seedSnowpack": 0.0412,
-  "fetchedAt": "2027-01-01T14:45:30.791Z",
+  "fetchedAt": "2027-01-01T15:00:31.130Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "polishing the windowsill joints",
-  "thought": "I am entirely convinced that my house siding has developed opinions on the weather, judging by the way the clapboard groans every time the thermometer considers dropping another degree.",
-  "say": "Good morning, woodgrain. Try to hold your shape today.",
+  "location": "town",
+  "activity": "browsing the Friday market stalls",
+  "thought": "I am browsing the Friday market stalls. I take it one small step at a time, and my long arms help more than they hinder.",
+  "say": "Market day! Smell that!",
   "mood": "content",
-  "source": "gemini",
-  "phase3": [
-   "arc-chapter"
-  ]
+  "source": "instinct"
  },
- "nextCuriosity": "whether floorboards remember the footsteps that taught them…",
+ "nextCuriosity": "Mycorrhiza",
  "books": [
   {
    "id": "book-2",
@@ -2464,14 +2461,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-20T01:35:34.846Z",
-   "clock": "2026-12-19 20:35",
-   "location": "home",
-   "text": "I find myself lying awake at three in the morning wondering if nails experience existential dread when driven permanently into perpendicular lumber.",
-   "source": "gemini",
-   "weather": "clear, -1°C (feels -6°C), wind 16 km/h"
-  },
   {
    "at": "2026-12-20T02:25:28.017Z",
    "clock": "2026-12-19 21:25",
@@ -5693,6 +5682,14 @@
    "text": "I am entirely convinced that my house siding has developed opinions on the weather, judging by the way the clapboard groans every time the thermometer considers dropping another degree.",
    "source": "gemini",
    "weather": "cloudy, -5°C (feels -9°C), wind 8 km/h"
+  },
+  {
+   "at": "2027-01-01T15:00:30.173Z",
+   "clock": "2027-01-01 10:00",
+   "location": "town",
+   "text": "I am browsing the Friday market stalls. I take it one small step at a time, and my long arms help more than they hinder.",
+   "source": "instinct",
+   "weather": "cloudy, -4°C (feels -9°C), wind 8 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
@@ -7095,7 +7092,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-01T14:15:24.019Z"
+  "at": "2027-01-01T15:00:30.173Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7138,7 +7135,8 @@
   "done": {
    "bakery-deliveries": "2026-12-28T22:20:40.170Z",
    "story-hour": "2026-12-29T12:05:41.669Z",
-   "shop-deliveries": "2026-12-31T15:10:14.525Z"
+   "shop-deliveries": "2026-12-31T15:10:14.525Z",
+   "market-day": "2027-01-01T15:00:30.173Z"
   }
  },
  "humour": {
@@ -7163,7 +7161,7 @@
   "sentiment": 61
  },
  "christmasSeenYear": 2026,
- "mindProblem": null,
+ "mindProblem": "gemini-3.1-flash-lite: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
  "noProjectTicks": 0,
  "pendingMailReplies": [],
  "callbacks": {
