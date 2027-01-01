@@ -80,11 +80,11 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -3.4,
-  "feels": -7.6,
-  "wind": 10.3,
-  "gust": 26.3,
-  "visibility": 12300,
+  "temp": -3.1,
+  "feels": -7.2,
+  "wind": 10,
+  "gust": 25.6,
+  "visibility": 12600,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
@@ -93,9 +93,9 @@
   "isDay": true,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -3°C (feels -8°C), wind 10 km/h",
+  "summary": "cloudy, -3°C (feels -7°C), wind 10 km/h",
   "seedSnowpack": 0.0436,
-  "fetchedAt": "2027-01-01T21:00:11.640Z",
+  "fetchedAt": "2027-01-01T21:15:18.087Z",
   "stale": false
  },
  "now": {
