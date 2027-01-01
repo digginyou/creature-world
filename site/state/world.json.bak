@@ -1,68 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-01T11:55:15.809Z",
- "lastDecisionAt": "2027-01-01T11:55:15.809Z",
- "ticks": 710,
+ "updatedAt": "2027-01-01T12:40:24.442Z",
+ "lastDecisionAt": "2027-01-01T12:40:24.442Z",
+ "ticks": 711,
  "name": "Noodle",
- "energy": 94,
+ "energy": 91,
  "needs": {
-  "hunger": 100,
-  "happiness": 69,
+  "hunger": 58,
+  "happiness": 67,
   "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.71,
-   "tidiness": 73.94,
-   "pride": 69.78,
+   "tidiness": 73.99,
+   "pride": 69.83,
    "sentimentality": 74.99,
    "mischief": 46,
-   "sociability": 63.14
+   "sociability": 63.11
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -84,
+    "strength": -84.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 46.9,
+    "strength": 46.8,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 42.6,
+    "strength": 42.5,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.4,
+    "strength": 30.4,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 21.8,
+    "strength": 21.7,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -12.5,
+    "strength": -12.4,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 6.2,
+    "strength": 6.1,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 4.7,
+    "strength": 4.6,
     "kind": "thing"
    },
    {
     "thing": "bell gifts",
-    "strength": 2.6,
+    "strength": 2.5,
     "kind": "thing"
    }
   ],
@@ -84,11 +84,11 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -4.1,
-  "feels": -8.5,
-  "wind": 10.6,
-  "gust": 26.3,
-  "visibility": 12800,
+  "temp": -4.6,
+  "feels": -9,
+  "wind": 10.9,
+  "gust": 25.2,
+  "visibility": 12200,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
@@ -97,20 +97,20 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -8°C), wind 11 km/h",
+  "summary": "cloudy, -5°C (feels -9°C), wind 11 km/h",
   "seedSnowpack": 0.0412,
-  "fetchedAt": "2027-01-01T12:15:12.137Z",
+  "fetchedAt": "2027-01-01T12:40:26.203Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "polishing the tiny ottoman",
-  "thought": "I always suspected my furniture was lonely until a visitor brought a tiny ottoman for Button's left heel. Now my daily dusting routine involves whispering soft compliments to upholstered upholstery while my long arms tremble with pure devotion.",
-  "say": "Even a heel deserves a comfortable seating arrangement.",
-  "mood": "sentimental",
+  "activity": "eating morning toast",
+  "thought": "My hunger has reached an absolute mathematical certainty: if I do not ingest a warm carbohydrate immediately, my ribs will draft a strongly worded petition against my backbone.",
+  "say": "Toast is simply bread that has undergone an aggressive thermal persuasion.",
+  "mood": "hungry",
   "source": "gemini"
  },
- "nextCuriosity": "the structural integrity of velvet",
+ "nextCuriosity": "the thermodynamic properties of butter",
  "books": [
   {
    "id": "book-2",
@@ -2461,14 +2461,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-19T22:20:47.515Z",
-   "clock": "2026-12-19 17:20",
-   "location": "home",
-   "text": "My vertical pine beam has developed a personal grievance against my spirit level, insisting the bubble is merely meditating off-center.",
-   "source": "gemini",
-   "weather": "clear, 1°C (feels -5°C), wind 18 km/h"
-  },
   {
    "at": "2026-12-19T23:10:17.639Z",
    "clock": "2026-12-19 18:10",
@@ -5690,6 +5682,14 @@
    "text": "I always suspected my furniture was lonely until a visitor brought a tiny ottoman for Button's left heel. Now my daily dusting routine involves whispering soft compliments to upholstered upholstery while my long arms tremble with pure devotion.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -9°C), wind 12 km/h"
+  },
+  {
+   "at": "2027-01-01T12:40:24.442Z",
+   "clock": "2027-01-01 07:40",
+   "location": "home",
+   "text": "My hunger has reached an absolute mathematical certainty: if I do not ingest a warm carbohydrate immediately, my ribs will draft a strongly worded petition against my backbone.",
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -9°C), wind 11 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
@@ -5697,12 +5697,12 @@
  "reflectedAt": "2027-01-01T04:00:13.387Z",
  "reno": {
   "stage": 5,
-  "progress": 38,
+  "progress": 39,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Glued and clamped a small patch of decorative trim around the new window frame."
+  "note": "Ate a slice of toast while contemplating the exact plumb of the new windowsill."
  },
- "wood": 0.5,
+ "wood": 0,
  "forest": {
   "slots": {
    "0": {
@@ -7087,7 +7087,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-01T11:55:15.809Z"
+  "at": "2027-01-01T12:40:24.442Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7212,8 +7212,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Dust is just history failing to hold its shape.",
-  "My screws are currently on strike for better lighting.",
-  "Who authorized this geometry?"
+  "Butter is just cold cream with ambition.",
+  "My long fingers lack the diplomacy required for crumbs.",
+  "A toaster is merely a tiny, angry oven."
  ]
 }
