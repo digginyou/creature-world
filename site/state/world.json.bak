@@ -1,68 +1,68 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-01T11:10:15.775Z",
- "lastDecisionAt": "2027-01-01T11:10:15.775Z",
- "ticks": 709,
+ "updatedAt": "2027-01-01T11:55:15.809Z",
+ "lastDecisionAt": "2027-01-01T11:55:15.809Z",
+ "ticks": 710,
  "name": "Noodle",
- "energy": 97,
+ "energy": 94,
  "needs": {
   "hunger": 100,
-  "happiness": 75,
-  "curiosity": 4
+  "happiness": 69,
+  "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.71,
-   "tidiness": 73.89,
-   "pride": 69.73,
+   "tidiness": 73.94,
+   "pride": 69.78,
    "sentimentality": 74.99,
    "mischief": 46,
-   "sociability": 63.17
+   "sociability": 63.14
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -83.8,
+    "strength": -84,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 47,
+    "strength": 46.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 42.7,
+    "strength": 42.6,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 28.5,
+    "strength": 28.4,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 21.9,
+    "strength": 21.8,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -12.6,
+    "strength": -12.5,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 6.3,
+    "strength": 6.2,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 4.8,
+    "strength": 4.7,
     "kind": "thing"
    },
    {
     "thing": "bell gifts",
-    "strength": 2.7,
+    "strength": 2.6,
     "kind": "thing"
    }
   ],
@@ -99,32 +99,18 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -9°C), wind 12 km/h",
   "seedSnowpack": 0.0412,
-  "fetchedAt": "2027-01-01T11:45:30.434Z",
+  "fetchedAt": "2027-01-01T11:55:16.731Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying new paint",
-  "thought": "I wonder if a tin of oil paint has any private opinions on the brush it is forced to endure, or if it simply waits for the turpentine to speak first.",
-  "say": "Good morning, Walter! I have come to interrogate your blue paint.",
-  "mood": "cheerful",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  },
-  "keeper": {
-   "id": "walter",
-   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
-  },
-  "friendship": {
-   "kind": "joke",
-   "keeper": "walter",
-   "text": "Walter measured me for a shelf. I fit. We both pretended that was normal.",
-   "at": "2027-01-01T11:10:15.775Z"
-  }
+  "location": "home",
+  "activity": "polishing the tiny ottoman",
+  "thought": "I always suspected my furniture was lonely until a visitor brought a tiny ottoman for Button's left heel. Now my daily dusting routine involves whispering soft compliments to upholstered upholstery while my long arms tremble with pure devotion.",
+  "say": "Even a heel deserves a comfortable seating arrangement.",
+  "mood": "sentimental",
+  "source": "gemini"
  },
- "nextCuriosity": "how many molecules of dust settle on a windowsill per centu…",
+ "nextCuriosity": "the structural integrity of velvet",
  "books": [
   {
    "id": "book-2",
@@ -2475,14 +2461,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-19T21:30:37.563Z",
-   "clock": "2026-12-19 16:30",
-   "location": "home",
-   "text": "I have just learned that bricks are completely durable goods because they theoretically never wear out, which means my frame is merely an extremely fragile brick.",
-   "source": "gemini",
-   "weather": "clear, 2°C (feels -3°C), wind 17 km/h"
-  },
   {
    "at": "2026-12-19T22:20:47.515Z",
    "clock": "2026-12-19 17:20",
@@ -5704,6 +5682,14 @@
    "text": "I wonder if a tin of oil paint has any private opinions on the brush it is forced to endure, or if it simply waits for the turpentine to speak first.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -8°C), wind 11 km/h"
+  },
+  {
+   "at": "2027-01-01T11:55:15.809Z",
+   "clock": "2027-01-01 06:55",
+   "location": "home",
+   "text": "I always suspected my furniture was lonely until a visitor brought a tiny ottoman for Button's left heel. Now my daily dusting routine involves whispering soft compliments to upholstered upholstery while my long arms tremble with pure devotion.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -9°C), wind 12 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
@@ -5711,12 +5697,12 @@
  "reflectedAt": "2027-01-01T04:00:13.387Z",
  "reno": {
   "stage": 5,
-  "progress": 37,
+  "progress": 38,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Glued the oak windowsill casing and planed the edge until it behaved."
+  "note": "Glued and clamped a small patch of decorative trim around the new window frame."
  },
- "wood": 1,
+ "wood": 0.5,
  "forest": {
   "slots": {
    "0": {
@@ -6644,7 +6630,7 @@
  "supplies": {
   "glass": 0,
   "screws": 1,
-  "paint": 0,
+  "paint": 1,
   "string": 0,
   "plank": 0,
   "fabric": 0,
@@ -7012,12 +6998,7 @@
    "clock": "2027-01-01 06:10"
   }
  ],
- "parcel": {
-  "items": [
-   "paint"
-  ],
-  "at": "2027-01-01T11:10:15.775Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -7106,7 +7087,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-01T11:10:15.775Z"
+  "at": "2027-01-01T11:55:15.809Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7231,8 +7212,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My long fingers are strictly non-negotiable.",
-  "The screws in my jar have formed a quorum.",
-  "Everything is horizontal if you lean hard enough."
+  "Dust is just history failing to hold its shape.",
+  "My screws are currently on strike for better lighting.",
+  "Who authorized this geometry?"
  ]
 }
