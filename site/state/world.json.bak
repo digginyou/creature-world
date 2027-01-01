@@ -86,9 +86,9 @@
  "weather": {
   "temp": -3.7,
   "feels": -8.5,
-  "wind": 13.7,
-  "gust": 27,
-  "visibility": 14800,
+  "wind": 13,
+  "gust": 27.7,
+  "visibility": 14400,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
@@ -97,9 +97,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -4°C (feels -8°C), wind 14 km/h",
-  "seedSnowpack": 0.0137,
-  "fetchedAt": "2027-01-01T04:50:54.711Z",
+  "summary": "cloudy, -4°C (feels -8°C), wind 13 km/h",
+  "seedSnowpack": 0.024,
+  "fetchedAt": "2027-01-01T05:00:14.340Z",
   "stale": false
  },
  "now": {
@@ -2461,22 +2461,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-19T13:25:49.089Z",
-   "clock": "2026-12-19 08:25",
-   "location": "shops",
-   "text": "I enter the mercantile domain with the solemn bearing of a surveyor assessing a load of uncooperative brick. A blue pebble must sacrifice its dignity for a bolt of fabric so my kitchen floor ceases to mock my carpentry.",
-   "source": "gemini",
-   "weather": "cloudy, 1°C (feels -3°C), wind 14 km/h"
-  },
-  {
-   "at": "2026-12-19T14:15:16.532Z",
-   "clock": "2026-12-19 09:15",
-   "location": "home",
-   "text": "I nailed down the last oak strip while convinced it was judging my left kneecap. The kitchen floor is nearly real now, refusing to care about my long fingers.",
-   "source": "gemini",
-   "weather": "cloudy, 0°C (feels -5°C), wind 21 km/h"
-  },
   {
    "at": "2026-12-19T15:00:18.656Z",
    "clock": "2026-12-19 10:00",
@@ -5690,6 +5674,22 @@
    "text": "zzz... tell the snow I said maybe...",
    "source": "instinct",
    "weather": "cloudy, -4°C (feels -8°C), wind 14 km/h"
+  },
+  {
+   "at": "2027-01-01T05:00:13.474Z",
+   "clock": "2027-01-01 00:00",
+   "location": "home",
+   "text": "Used the spinning porcelain top from Ryf again today. Yesterday it was a gift. Today it is furniture with a fan club.",
+   "source": "callback-named",
+   "weather": "cloudy, -4°C (feels -8°C), wind 14 km/h"
+  },
+  {
+   "at": "2027-01-01T05:00:13.474Z",
+   "clock": "2027-01-01 00:00",
+   "location": "home",
+   "text": "The wind chime made of 3 hollow bamboo tubes of varying length from Ryf has survived its first night here. It has a place, a purpose, and seniority over the spoons.",
+   "source": "callback-named",
+   "weather": "cloudy, -4°C (feels -8°C), wind 14 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
@@ -7102,21 +7102,28 @@
  "arcHistory": [],
  "arcCooldownUntil": null,
  "yearGoal": {
-  "id": "garden-feeds-cafe",
-  "year": 2026,
-  "startedAt": "2026-12-26T01:25:31.717Z",
+  "id": "make-twelve",
+  "year": 2027,
+  "startedAt": "2027-01-01T05:00:13.474Z",
   "baseline": {
-   "books": 51,
+   "books": 57,
    "earned": 0,
    "sketches": 0,
-   "finished": 11
+   "finished": 20
   },
-  "progress": 2,
+  "progress": 0,
   "milestonesSeen": [],
-  "lastProgressDate": "2026-12-29",
+  "lastProgressDate": null,
   "completedAt": null
  },
- "goalHistory": [],
+ "goalHistory": [
+  {
+   "id": "garden-feeds-cafe",
+   "year": 2026,
+   "completedAt": null,
+   "finished": false
+  }
+ ],
  "jobs": null,
  "rhythm": {
   "done": {
@@ -7173,7 +7180,7 @@
     "giftKind": "parcel",
     "queuedDay": "2026-12-31",
     "dueDay": "2027-01-01",
-    "diarisedDay": null,
+    "diarisedDay": "2027-01-01",
     "socialisedDay": null
    },
    {
@@ -7185,7 +7192,7 @@
     "giftKind": "bell",
     "queuedDay": "2026-12-31",
     "dueDay": "2027-01-01",
-    "diarisedDay": null,
+    "diarisedDay": "2027-01-01",
     "socialisedDay": null
    }
   ],
@@ -7196,8 +7203,8 @@
   ],
   "nextId": 4,
   "overflow": null,
-  "diaryDay": "2026-12-31",
-  "diaryNamedToday": 1,
+  "diaryDay": "2027-01-01",
+  "diaryNamedToday": 2,
   "diaryAggregateDay": null,
   "socialDay": null
  },
