@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-01T15:00:30.173Z",
- "lastDecisionAt": "2027-01-01T15:00:30.173Z",
- "ticks": 714,
+ "updatedAt": "2027-01-01T15:50:27.401Z",
+ "lastDecisionAt": "2027-01-01T15:50:27.401Z",
+ "ticks": 715,
  "name": "Noodle",
- "energy": 82,
+ "energy": 79,
  "needs": {
-  "hunger": 28,
-  "happiness": 69,
-  "curiosity": 10
+  "hunger": 34,
+  "happiness": 71,
+  "curiosity": 14
  },
  "personality": {
   "traits": {
@@ -17,52 +17,52 @@
    "pride": 69.93,
    "sentimentality": 74.99,
    "mischief": 46,
-   "sociability": 63.11
+   "sociability": 63.17
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -84.5,
+    "strength": -84.4,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 46.5,
+    "strength": 46.4,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 42.2,
+    "strength": 42.1,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 32.2,
+    "strength": 32.1,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 21.4,
+    "strength": 21.3,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -12.1,
+    "strength": -12,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 5.8,
+    "strength": 5.7,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 4.3,
+    "strength": 4.2,
     "kind": "thing"
    },
    {
     "thing": "bell gifts",
-    "strength": 2.2,
+    "strength": 2.1,
     "kind": "thing"
    }
   ],
@@ -99,18 +99,26 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -8°C), wind 11 km/h",
   "seedSnowpack": 0.0412,
-  "fetchedAt": "2027-01-01T15:45:13.104Z",
+  "fetchedAt": "2027-01-01T15:50:28.592Z",
   "stale": false
  },
  "now": {
-  "location": "town",
-  "activity": "browsing the Friday market stalls",
-  "thought": "I am browsing the Friday market stalls. I take it one small step at a time, and my long arms help more than they hinder.",
-  "say": "Market day! Smell that!",
-  "mood": "content",
-  "source": "instinct"
+  "location": "shops",
+  "activity": "browsing Seed & Soil shelves",
+  "thought": "I have devised an utterly foolproof plan to train my surplus pebbles to guard my vegetable seeds by glaring at them through the glass jars.",
+  "say": "Good morning June, I am here to negotiate with your soil.",
+  "mood": "inquisitive",
+  "source": "gemini",
+  "shop": {
+   "id": "garden",
+   "action": "browse"
+  },
+  "keeper": {
+   "id": "june",
+   "greeting": "Noodle! The seedlings have been asking after you."
+  }
  },
- "nextCuriosity": "Mycorrhiza",
+ "nextCuriosity": "how seeds decide when spring is legitimate",
  "books": [
   {
    "id": "book-2",
@@ -2461,14 +2469,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-20T02:25:28.017Z",
-   "clock": "2026-12-19 21:25",
-   "location": "park",
-   "text": "The local biosphere is currently operating at a chilly efficiency setting. A breeze pushes against my frame, suggesting that thermodynamics has a personal grudge against my exposed joints today.",
-   "source": "gemini",
-   "weather": "clear, -1°C (feels -7°C), wind 17 km/h"
-  },
   {
    "at": "2026-12-20T03:15:17.216Z",
    "clock": "2026-12-19 22:15",
@@ -5690,6 +5690,14 @@
    "text": "I am browsing the Friday market stalls. I take it one small step at a time, and my long arms help more than they hinder.",
    "source": "instinct",
    "weather": "cloudy, -4°C (feels -9°C), wind 8 km/h"
+  },
+  {
+   "at": "2027-01-01T15:50:27.401Z",
+   "clock": "2027-01-01 10:50",
+   "location": "shops",
+   "text": "I have devised an utterly foolproof plan to train my surplus pebbles to guard my vegetable seeds by glaring at them through the glass jars.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -8°C), wind 11 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
@@ -7058,11 +7066,11 @@
    "lastGiftAt": "2026-12-28T11:00:36.782Z"
   },
   "june": {
-   "visits": 1,
+   "visits": 2,
    "purchases": 1,
    "jobs": 0,
-   "familiarity": 6,
-   "lastAt": "2026-12-26T15:55:14.707Z",
+   "familiarity": 9,
+   "lastAt": "2027-01-01T15:50:27.401Z",
    "lastItem": "plant labels",
    "favours": 0,
    "giftsGiven": 0,
@@ -7092,7 +7100,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-01T15:00:30.173Z"
+  "at": "2027-01-01T15:50:27.401Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7161,7 +7169,7 @@
   "sentiment": 61
  },
  "christmasSeenYear": 2026,
- "mindProblem": "gemini-3.1-flash-lite: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+ "mindProblem": null,
  "noProjectTicks": 0,
  "pendingMailReplies": [],
  "callbacks": {
@@ -7219,8 +7227,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My fingers are not long; they are simply well-delegated.",
-  "A proper screw holds grudges only until tightened.",
-  "Even the frost is drafting architectural proposals."
+  "My long arms are currently acting as an unauthorized coat rack.",
+  "Arithmetic is simply guessing until someone proves you wrong twice.",
+  "Even the frost is wearing a tiny muffler today."
  ]
 }
