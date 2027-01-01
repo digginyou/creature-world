@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-01T17:30:13.165Z",
- "lastDecisionAt": "2027-01-01T17:30:13.165Z",
- "ticks": 717,
+ "updatedAt": "2027-01-01T18:20:29.039Z",
+ "lastDecisionAt": "2027-01-01T18:20:29.039Z",
+ "ticks": 718,
  "name": "Noodle",
- "energy": 73,
+ "energy": 70,
  "needs": {
-  "hunger": 46,
-  "happiness": 67,
-  "curiosity": 6
+  "hunger": 52,
+  "happiness": 65,
+  "curiosity": 2
  },
  "personality": {
   "traits": {
    "bravery": 40.86,
-   "tidiness": 74.19,
-   "pride": 70.08,
+   "tidiness": 74.24,
+   "pride": 70.15,
    "sentimentality": 74.99,
    "mischief": 46,
    "sociability": 63.17
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -84.8,
+    "strength": -85,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 46.2,
+    "strength": 46.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.9,
+    "strength": 41.8,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 31.9,
+    "strength": 31.8,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 21.1,
+    "strength": 21,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -11.8,
+    "strength": -11.7,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 5.5,
+    "strength": 5.4,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 4,
+    "strength": 3.9,
     "kind": "thing"
    }
   ],
@@ -95,18 +95,18 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -8°C), wind 13 km/h",
   "seedSnowpack": 0.0436,
-  "fetchedAt": "2027-01-01T18:15:12.853Z",
+  "fetchedAt": "2027-01-01T18:20:30.365Z",
   "stale": false
  },
  "now": {
   "location": "workbench",
-  "activity": "working on balancing cairn",
-  "thought": "I wonder if a pebble has ever looked at me and thought, 'There goes a very porcelain individual.' My long fingers steady a frozen leaf atop the stack.",
-  "say": "Do stones possess opinions, or merely excellent posture?",
-  "mood": "inquisitive",
+  "activity": "balancing cairn stones",
+  "thought": "The morning sun struggles through the overcast sky like a lukewarm thought. I nudge a reluctant pebble onto the frost crystal. The structure refuses to fall, which feels suspiciously like a challenge.",
+  "say": "Do not blink, pebble. The laws of physics are watching.",
+  "mood": "focused",
   "source": "gemini"
  },
- "nextCuriosity": "Do rocks dream of falling?",
+ "nextCuriosity": "Why stones refuse to cooperate",
  "books": [
   {
    "id": "book-2",
@@ -2457,14 +2457,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-20T05:40:22.897Z",
-   "clock": "2026-12-20 00:40",
-   "location": "home",
-   "text": "zzz... five more winters...",
-   "source": "instinct",
-   "weather": "clear, -2°C (feels -8°C), wind 16 km/h"
-  },
   {
    "at": "2026-12-20T06:30:13.990Z",
    "clock": "2026-12-20 01:30",
@@ -5686,6 +5678,14 @@
    "text": "I wonder if a pebble has ever looked at me and thought, 'There goes a very porcelain individual.' My long fingers steady a frozen leaf atop the stack.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -8°C), wind 14 km/h"
+  },
+  {
+   "at": "2027-01-01T18:20:29.039Z",
+   "clock": "2027-01-01 13:20",
+   "location": "workbench",
+   "text": "The morning sun struggles through the overcast sky like a lukewarm thought. I nudge a reluctant pebble onto the frost crystal. The structure refuses to fall, which feels suspiciously like a challenge.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -8°C), wind 13 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
@@ -5693,10 +5693,10 @@
  "reflectedAt": "2027-01-01T04:00:13.387Z",
  "reno": {
   "stage": 5,
-  "progress": 43,
+  "progress": 44,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Caulked around the new window frame using an amount of sealant that borders on excessive."
+  "note": "Smoothed excess caulk around the window casing with a very small spatula."
  },
  "wood": 0,
  "forest": {
@@ -5876,11 +5876,11 @@
    "name": "A balancing cairn",
    "why": "Because every park needs a stack of stones that looks entirely convinced of its own importance.",
    "builds": "cairn",
-   "progress": 78,
+   "progress": 83,
    "startedAt": "2026-12-30T23:05:35.220Z",
    "needs": {},
    "got": {},
-   "note": "Balanced a defiant frost crystal on top of a very brisk pebble with absolute solemnity."
+   "note": "Added a slightly skeptical frozen leaf to the top of the cairn."
   }
  ],
  "structures": [
@@ -7088,7 +7088,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-01T17:30:13.165Z"
+  "at": "2027-01-01T18:20:29.039Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7215,8 +7215,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Gravity is exceptionally conservative today.",
-  "My knuckles refuse to vote on this angle.",
-  "Please do not sneeze near the architecture."
+  "My fingers are practically toothpicks with ambition.",
+  "Gravity has no imagination whatsoever.",
+  "A ceramic head knows better than to argue with a rock."
  ]
 }
