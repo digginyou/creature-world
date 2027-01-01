@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-01T00:35:17.871Z",
- "lastDecisionAt": "2027-01-01T00:35:17.871Z",
- "ticks": 695,
+ "updatedAt": "2027-01-01T01:20:27.595Z",
+ "lastDecisionAt": "2027-01-01T01:20:27.595Z",
+ "ticks": 696,
  "name": "Noodle",
- "energy": 46,
+ "energy": 43,
  "needs": {
-  "hunger": 64,
-  "happiness": 61,
+  "hunger": 70,
+  "happiness": 59,
   "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 40.62,
-   "tidiness": 73.69,
-   "pride": 69.23,
+   "tidiness": 73.74,
+   "pride": 69.31,
    "sentimentality": 74.86,
    "mischief": 46,
    "sociability": 62.91
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -84.1,
+    "strength": -84.3,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 46.3,
+    "strength": 46.2,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.2,
+    "strength": 41.1,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 30,
+    "strength": 29.9,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 23.4,
+    "strength": 23.3,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -14.1,
+    "strength": -14,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 7.8,
+    "strength": 7.7,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 6.3,
+    "strength": 6.2,
     "kind": "thing"
    }
   ],
@@ -94,23 +94,18 @@
   "alerts": [],
   "summary": "cloudy, -5°C (feels -9°C), wind 11 km/h",
   "seedSnowpack": 0.0137,
-  "fetchedAt": "2027-01-01T01:15:15.208Z",
+  "fetchedAt": "2027-01-01T01:20:28.458Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "inspecting tiny porcelain top",
-  "thought": "I examine the spinning porcelain top from Ryf once more. The mathematics of its spin suggest a reckless disregard for gravity, which I find deeply suspicious yet charming.",
-  "say": "This spinning top refuses to acknowledge standard gravitational bylaws.",
-  "mood": "sentimental",
-  "source": "gemini",
-  "giftUse": {
-   "id": "gift-22",
-   "name": "spinning porcelain top",
-   "from": "Ryf"
-  }
+  "location": "workbench",
+  "activity": "building a wooden spice rack",
+  "thought": "I am building a wooden spice rack. I take it one small step at a time, and my long arms help more than they hinder.",
+  "say": "Precision requires patience and a very steady ceramic chin.",
+  "mood": "focused",
+  "source": "gemini"
  },
- "nextCuriosity": "whether centrifugal force has an opinion on teacups",
+ "nextCuriosity": "whether miniature spice jars possess inner ambitions",
  "books": [
   {
    "id": "book-2",
@@ -1839,6 +1834,116 @@
     "fabric": 1
    },
    "got": {}
+  },
+  {
+   "id": "invention-697",
+   "at": "2027-01-01T01:20:27.595Z",
+   "progress": 25,
+   "parts": [
+    {
+     "shape": "box",
+     "size": [
+      0.6,
+      0.8,
+      0.1
+     ],
+     "pos": [
+      0,
+      0.4,
+      -0.05
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#8b5a2b",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.55,
+      0.05,
+      0.15
+     ],
+     "pos": [
+      0,
+      0.25,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#a0522d",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.55,
+      0.05,
+      0.15
+     ],
+     "pos": [
+      0,
+      0.6,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#a0522d",
+     "spin": false,
+     "glow": false
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.08,
+      0.08,
+      0.08
+     ],
+     "pos": [
+      0,
+      0.42,
+      0.05
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "material": "wood",
+     "color": "#4682b4",
+     "spin": false,
+     "glow": false
+    }
+   ],
+   "kind": "shelf",
+   "name": "A wooden spice rack",
+   "description": "A small wall-mounted rack with two tiny horizontal shelves and a decorative pebble inset.",
+   "inspiredBy": [
+    "ice-crusted seed pod",
+    "frozen pinecone",
+    "fractured quartz shard"
+   ],
+   "zone": "workshop",
+   "needs": {
+    "plank": 1
+   },
+   "got": {
+    "plank": 1
+   }
   }
  ],
  "finds": [
@@ -1983,7 +2088,8 @@
    "name": "ice-crusted seed pod",
    "kind": "acorn",
    "color": "#4a3525",
-   "note": "Frozen solid and taking itself far too seriously."
+   "note": "Frozen solid and taking itself far too seriously.",
+   "used": true
   },
   {
    "id": "find-140",
@@ -2009,7 +2115,8 @@
    "name": "frozen pinecone",
    "kind": "acorn",
    "color": "#4a3525",
-   "note": "sealed shut against atmospheric pressure"
+   "note": "sealed shut against atmospheric pressure",
+   "used": true
   },
   {
    "id": "find-146",
@@ -2053,7 +2160,8 @@
    "name": "fractured quartz shard",
    "kind": "crystal",
    "color": "#e0ffff",
-   "note": "Found embedded in the frost like a tiny, frozen lie."
+   "note": "Found embedded in the frost like a tiny, frozen lie.",
+   "used": true
   },
   {
    "id": "find-178",
@@ -2348,14 +2456,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-19T08:00:33.727Z",
-   "clock": "2026-12-19 03:00",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "source": "instinct",
-   "weather": "cloudy, 0°C (feels -5°C), wind 21 km/h"
-  },
   {
    "at": "2026-12-19T08:50:35.905Z",
    "clock": "2026-12-19 03:50",
@@ -5575,6 +5675,14 @@
    "text": "I examine the spinning porcelain top from Ryf once more. The mathematics of its spin suggest a reckless disregard for gravity, which I find deeply suspicious yet charming.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -8°C), wind 8 km/h"
+  },
+  {
+   "at": "2027-01-01T01:20:27.595Z",
+   "clock": "2026-12-31 20:20",
+   "location": "workbench",
+   "text": "I am building a wooden spice rack. I take it one small step at a time, and my long arms help more than they hinder.",
+   "source": "gemini",
+   "weather": "cloudy, -5°C (feels -9°C), wind 11 km/h"
   }
  ],
  "self": "I am Noodle, an entity crafted of fine ceramic and deep deliberation, increasingly devoted to the absolute perfection of domestic joinery. The relentless accumulation of wood shavings and dust particles remains a daily trial for my sense of order. I believe every nail holds a distinct viewpoint on the universe, and I am slowly transforming my dwelling into an unyielding fortress of literature. My coin purse grows lighter with every expedition, yet my collection of polished treasures and handcrafted furnishings expands without pause.",
@@ -5582,12 +5690,12 @@
  "reflectedAt": "2026-12-31T04:40:35.685Z",
  "reno": {
   "stage": 5,
-  "progress": 25,
+  "progress": 28,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Nailed cedar clapboard tightly along the north exterior wall."
+  "note": "Fitted narrow wooden trim around the newly glazed window panes."
  },
- "wood": 7,
+ "wood": 5.5,
  "forest": {
   "slots": {
    "0": {
@@ -5765,7 +5873,7 @@
    "name": "A balancing cairn",
    "why": "Because every park needs a stack of stones that looks entirely convinced of its own importance.",
    "builds": "cairn",
-   "progress": 54,
+   "progress": 57,
    "startedAt": "2026-12-30T23:05:35.220Z",
    "needs": {},
    "got": {},
@@ -6498,7 +6606,7 @@
   "screws": 1,
   "paint": 0,
   "string": 0,
-  "plank": 1,
+  "plank": 0,
   "fabric": 0,
   "labels": 0,
   "nails": 0,
@@ -6953,7 +7061,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-01T00:35:17.871Z"
+  "at": "2027-01-01T01:20:27.595Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7058,8 +7166,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "I have measured the silence.",
-  "The thimbles are mutinying again.",
-  "Gravity is merely a suggestion."
+  "Do not tap my forehead, it rings like a teacup.",
+  "My elbows bend with the enthusiasm of dry twigs.",
+  "I am mostly posture and excellent taste."
  ]
 }
