@@ -1,13 +1,13 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-01T06:30:11.476Z",
- "lastDecisionAt": "2027-01-01T06:30:11.476Z",
- "ticks": 703,
+ "updatedAt": "2027-01-01T07:15:13.006Z",
+ "lastDecisionAt": "2027-01-01T07:15:13.006Z",
+ "ticks": 704,
  "name": "Noodle",
- "energy": 70,
+ "energy": 79,
  "needs": {
   "hunger": 100,
-  "happiness": 72,
+  "happiness": 73,
   "curiosity": 0
  },
  "personality": {
@@ -22,47 +22,47 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -84.4,
+    "strength": -84.3,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 47.6,
+    "strength": 47.5,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 43.3,
+    "strength": 43.2,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 29.1,
+    "strength": 29,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 22.5,
+    "strength": 22.4,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -13.2,
+    "strength": -13.1,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 6.9,
+    "strength": 6.8,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 5.4,
+    "strength": 5.3,
     "kind": "thing"
    },
    {
     "thing": "bell gifts",
-    "strength": 3.3,
+    "strength": 3.2,
     "kind": "thing"
    }
   ],
@@ -84,11 +84,11 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -3.3,
+  "temp": -3.4,
   "feels": -7.7,
-  "wind": 11.1,
-  "gust": 26.6,
-  "visibility": 12600,
+  "wind": 10.6,
+  "gust": 25.2,
+  "visibility": 13200,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
@@ -99,14 +99,14 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -8°C), wind 11 km/h",
   "seedSnowpack": 0.0029,
-  "fetchedAt": "2027-01-01T07:00:27.477Z",
+  "fetchedAt": "2027-01-01T07:15:13.655Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... shh, the furniture is sleeping...",
-  "say": "mmf... I am a closed book...",
+  "thought": "zzz... soup... soup with a hat...",
+  "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
  },
@@ -2461,14 +2461,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-19T16:35:34.210Z",
-   "clock": "2026-12-19 11:35",
-   "location": "library",
-   "text": "I opened a book on squares and am deeply offended that ninety degrees thinks it has a monopoly on rectitude. My left knee begs to differ.",
-   "source": "gemini",
-   "weather": "cloudy, -1°C (feels -7°C), wind 23 km/h"
-  },
   {
    "at": "2026-12-19T17:25:17.938Z",
    "clock": "2026-12-19 12:25",
@@ -5690,6 +5682,14 @@
    "text": "zzz... shh, the furniture is sleeping...",
    "source": "instinct",
    "weather": "cloudy, -3°C (feels -8°C), wind 10 km/h"
+  },
+  {
+   "at": "2027-01-01T07:15:13.006Z",
+   "clock": "2027-01-01 02:15",
+   "location": "home",
+   "text": "zzz... soup... soup with a hat...",
+   "source": "instinct",
+   "weather": "cloudy, -3°C (feels -8°C), wind 11 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
