@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-01T19:55:28.970Z",
- "lastDecisionAt": "2027-01-01T19:55:28.970Z",
- "ticks": 720,
+ "updatedAt": "2027-01-01T20:45:13.041Z",
+ "lastDecisionAt": "2027-01-01T20:45:13.041Z",
+ "ticks": 721,
  "name": "Noodle",
- "energy": 64,
+ "energy": 61,
  "needs": {
-  "hunger": 64,
-  "happiness": 61,
-  "curiosity": 0
+  "hunger": 22,
+  "happiness": 67,
+  "curiosity": 10
  },
  "personality": {
   "traits": {
-   "bravery": 40.86,
+   "bravery": 41.01,
    "tidiness": 74.34,
    "pride": 70.29,
    "sentimentality": 74.99,
    "mischief": 46,
-   "sociability": 63.17
+   "sociability": 63.23
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -85.4,
+    "strength": -85.3,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 45.9,
+    "strength": 45.8,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.6,
+    "strength": 41.5,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 31.6,
+    "strength": 33.6,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 20.8,
+    "strength": 20.7,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -11.5,
+    "strength": -11.4,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 5.2,
+    "strength": 5.1,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3.7,
+    "strength": 3.6,
     "kind": "thing"
    }
   ],
@@ -80,10 +80,10 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -3.9,
-  "feels": -8.2,
-  "wind": 10.6,
-  "gust": 24.8,
+  "temp": -3.7,
+  "feels": -8,
+  "wind": 11.1,
+  "gust": 25.9,
   "visibility": 12200,
   "snowDepth": 0.0315,
   "snowfall": 0,
@@ -95,18 +95,28 @@
   "alerts": [],
   "summary": "cloudy, -4°C (feels -8°C), wind 11 km/h",
   "seedSnowpack": 0.0436,
-  "fetchedAt": "2027-01-01T20:35:40.684Z",
+  "fetchedAt": "2027-01-01T20:45:13.780Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "balancing cairn stones",
-  "thought": "The spinning porcelain top from Ryf has taught my workbench how to hum in three-quarter time. I balanced another pebble, and the gravity felt genuinely flattered.",
-  "say": "Gravity is behaving itself, mostly.",
-  "mood": "content",
-  "source": "gemini"
+  "location": "town",
+  "activity": "eating soup at Mabel's",
+  "thought": "The chalkboard warns everyone to watch their step. I am keeping both eyes fixed directly on my boots while eating vegetable broth, just in case my feet attempt an unauthorized detour.",
+  "say": "Mabel, my boot hasn't done anything suspicious yet, but I'm watching.",
+  "mood": "vigilant",
+  "source": "gemini",
+  "keeper": {
+   "id": "mabel",
+   "greeting": "Noodle! The usual corner is free. Cocoa weather, I’d say. How is spinning porcelain top treating you?"
+  },
+  "cafe": {
+   "venue": "cafe",
+   "item": "soup",
+   "name": "a bowl of soup",
+   "price": 3
+  }
  },
- "nextCuriosity": "how stones decide their balance point",
+ "nextCuriosity": "origin of the phrase watch your step",
  "books": [
   {
    "id": "book-2",
@@ -2457,14 +2467,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-20T08:00:32.791Z",
-   "clock": "2026-12-20 03:00",
-   "location": "home",
-   "text": "zzz... the gears are made of cheese...",
-   "source": "instinct",
-   "weather": "clear, -3°C (feels -8°C), wind 15 km/h"
-  },
   {
    "at": "2026-12-20T08:50:35.334Z",
    "clock": "2026-12-20 03:50",
@@ -5686,6 +5688,14 @@
    "text": "The spinning porcelain top from Ryf has taught my workbench how to hum in three-quarter time. I balanced another pebble, and the gravity felt genuinely flattered.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -9°C), wind 13 km/h"
+  },
+  {
+   "at": "2027-01-01T20:45:13.041Z",
+   "clock": "2027-01-01 15:45",
+   "location": "town",
+   "text": "The chalkboard warns everyone to watch their step. I am keeping both eyes fixed directly on my boots while eating vegetable broth, just in case my feet attempt an unauthorized detour.",
+   "source": "gemini",
+   "weather": "cloudy, -4°C (feels -8°C), wind 11 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
@@ -6627,7 +6637,7 @@
   27
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 12,
+ "coins": 9,
  "supplies": {
   "glass": 0,
   "screws": 1,
@@ -6640,15 +6650,6 @@
   "sandpaper": 0
  },
  "ledger": [
-  {
-   "kind": "buy",
-   "item": "string",
-   "name": "a ball of string",
-   "coins": 1,
-   "shop": "hardware",
-   "at": "2026-12-20T20:10:13.660Z",
-   "clock": "2026-12-20 15:10"
-  },
   {
    "kind": "sell",
    "item": "find",
@@ -6997,6 +6998,15 @@
    "shop": "hardware",
    "at": "2027-01-01T11:10:15.775Z",
    "clock": "2027-01-01 06:10"
+  },
+  {
+   "kind": "cafe",
+   "item": "soup",
+   "name": "a bowl of soup",
+   "coins": 3,
+   "shop": "cafe",
+   "at": "2027-01-01T20:45:13.041Z",
+   "clock": "2027-01-01 15:45"
   }
  ],
  "parcel": null,
@@ -7009,11 +7019,11 @@
  },
  "keepers": {
   "mabel": {
-   "visits": 2,
-   "purchases": 2,
+   "visits": 3,
+   "purchases": 3,
    "jobs": 0,
-   "familiarity": 12,
-   "lastAt": "2026-12-29T11:20:37.922Z",
+   "familiarity": 18,
+   "lastAt": "2027-01-01T20:45:13.041Z",
    "lastItem": "a bowl of soup",
    "favours": 0,
    "giftsGiven": 0,
@@ -7088,7 +7098,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-01T19:55:28.970Z"
+  "at": "2027-01-01T20:45:13.041Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7215,8 +7225,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My fingers never lose their temper.",
-  "The sawdust is organizing a coup.",
-  "That pebble blinked first."
+  "My boots are under strict surveillance.",
+  "Hot broth solves several minor existential dilemmas.",
+  "The spoon is surprisingly obedient today."
  ]
 }
