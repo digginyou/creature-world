@@ -18,11 +18,13 @@ test('stored optimal/max cannot bypass modest-GPU auto-Low', () => {
   assert.equal(resolveTier('optimal', { ...intel, saved: 'optimal' }), 'optimal');
 });
 
-test('phones cap at Low regardless of stored tier (black-canvas report)', () => {
-  assert.equal(hardwareCap(phone), 'low');
-  assert.equal(resolveTier('', { ...phone, saved: 'optimal' }), 'low');
-  assert.equal(resolveTier('optimal', { ...phone, saved: '' }), 'optimal'); // session manual
-  assert.equal(useComposer(resolveTier('', { ...phone, saved: 'max' })), false);
+test('phones load at optimal by default, saved pick respected (Jan 2)', () => {
+  assert.equal(hardwareCap(phone), null);
+  assert.equal(resolveTier('', { ...phone, saved: '' }), 'optimal');
+  assert.equal(resolveTier('', { ...phone, saved: 'optimal' }), 'optimal');
+  assert.equal(resolveTier('', { ...phone, saved: 'low' }), 'low');
+  assert.equal(resolveTier('', { ...phone, saved: 'max' }), 'max');
+  assert.equal(useComposer(resolveTier('', { ...phone, saved: '' })), true);
 });
 
 test('strong desktop keeps stored/manual tiers', () => {

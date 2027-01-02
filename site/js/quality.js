@@ -57,8 +57,10 @@ export function hardwareTier(env = {}) {
   // composer + 38-light scene and drew a dark gradient. They start Low:
   // plain renderer, no bloom/shadows, fewer pixels. Stored choice no longer wins (see hardwareCap).
   if (software || modest) return 'low';
-  // a phone or tablet: keep every pixel it draws, but expect to shed some
-  if (coarse || small) return 'low';
+  // Jan 2: a phone/tablet (or narrow window) defaults to Optimal, not
+  // Low — the auto-tuner sheds detail if frames slip, and context loss
+  // still retries once in Low. Only software/modest GPUs start Low.
+  if (coarse || small) return 'optimal';
   if (strong && cores >= 8 && memory >= 8) return 'max';
   if (cores <= 4 || memory <= 4) return 'optimal';
   return 'optimal';
@@ -79,18 +81,12 @@ export function hardwareCap(env = {}) {
   const hasEnv = env && (env.gpu !== undefined || env.coarse !== undefined || env.small !== undefined);
   if (!hasEnv && cachedHardwareCap !== undefined) return cachedHardwareCap;
   const kind = classifyGpu(env.gpu ?? gpuName());
+  // Jan 2 (user): phones/tablets no longer cap at Low — they load at
+  // their optimal tier (Optimal by default, saved pick respected) and
+  // the frame tuner + context-loss Low retry are the safety net. Only
+  // software/modest GPUs, which drew the dark canvas, still cap at Low.
   let cap = null;
   if (kind === 'software' || kind === 'modest') cap = 'low';
-  else {
-    // Dec 24 phone report: HUD up, canvas pure black in Follow. A real
-    // phone GPU/memory budget chokes on ~6.2M tris + 37 point lights +
-    // HalfFloat composer where the checker renders fine. Coarse-pointer
-    // devices cap at Low too (plain renderer, 8 lights, ratio <=0.75,
-    // far 340); Optimal/Max remain a session-only manual pick.
-    const coarse = env.coarse ?? mq('(pointer: coarse)');
-    const small = env.small ?? mq('(max-width: 820px)');
-    if (coarse || small) cap = 'low';
-  }
   if (!hasEnv) cachedHardwareCap = cap;
   return cap;
 }
