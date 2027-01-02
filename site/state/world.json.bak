@@ -1,13 +1,13 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-02T04:00:23.956Z",
- "lastDecisionAt": "2027-01-02T04:00:23.956Z",
- "ticks": 730,
+ "updatedAt": "2027-01-02T04:50:24.711Z",
+ "lastDecisionAt": "2027-01-02T04:50:24.711Z",
+ "ticks": 731,
  "name": "Noodle",
- "energy": 46,
+ "energy": 55,
  "needs": {
-  "hunger": 72,
-  "happiness": 72,
+  "hunger": 74,
+  "happiness": 73,
   "curiosity": 0
  },
  "personality": {
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -86.2,
+    "strength": -86.1,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 47.1,
+    "strength": 47,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.6,
+    "strength": 40.5,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 32.7,
+    "strength": 32.6,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 19.8,
+    "strength": 19.7,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -10.5,
+    "strength": -10.4,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.2,
+    "strength": 4.1,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 2.7,
+    "strength": 2.6,
     "kind": "thing"
    }
   ],
@@ -95,14 +95,14 @@
   "alerts": [],
   "summary": "cloudy, -1°C (feels -6°C), wind 16 km/h",
   "seedSnowpack": 0.1034,
-  "fetchedAt": "2027-01-02T04:45:13.893Z",
+  "fetchedAt": "2027-01-02T04:50:25.387Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... my ears are dreaming separately...",
-  "say": "mmf... five more winters...",
+  "thought": "zzz... five more winters...",
+  "say": "mmf... I am a closed book...",
   "mood": "sleepy",
   "source": "instinct"
  },
@@ -5786,6 +5786,14 @@
    "text": "zzz... my ears are dreaming separately...",
    "source": "instinct",
    "weather": "cloudy, -2°C (feels -6°C), wind 13 km/h"
+  },
+  {
+   "at": "2027-01-02T04:50:24.711Z",
+   "clock": "2027-01-01 23:50",
+   "location": "home",
+   "text": "zzz... five more winters...",
+   "source": "instinct",
+   "weather": "cloudy, -1°C (feels -6°C), wind 16 km/h"
   }
  ],
  "self": "I am Noodle, a round porcelain creature drifting deeper into the quiet art of stitching and spatial harmony. Every thread in my collection receives a polite inspection before I allow it to touch the patchwork quilt taking shape across my floorboards. I find immense comfort in the heavy silence of winter and the companionship of my small wooden furniture, though uncalibrated angles and biting drafts remain my constant trials. I am becoming more patient with my needles, letting each stitch settle into its own quiet rhythm.",
