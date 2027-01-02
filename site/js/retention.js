@@ -69,6 +69,10 @@ export const PLACES = [
   shopPlace('hardware', 'east Main Street, where the planks lean'),
   shopPlace('garden', 'Market Street, among the stalls'),
   shopPlace('books', 'Elm Avenue, quiet and papery'),
+  { id: 'cardshop', name: "Noodle's Cards", hint: 'the little shop by his cottage', starter: false,
+    inside: (x, z) => Math.abs(x - 3.8) < 2.2 && Math.abs(z - 1.6) < 1.8,
+    door: () => ({ x: 5.2, z: 2.4, face: [3.8, 1.6] }),
+    toast: 'You found Noodle\'s card shop. On your map it goes. The cards are waiting.' },
 ];
 export const PLACE_IDS = PLACES.map((p) => p.id);
 export const placeFor = (id) => PLACES.find((p) => p.id === id) ?? null;
