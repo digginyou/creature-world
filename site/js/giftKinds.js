@@ -10,11 +10,10 @@
 // fireflies before jar, snow globe before globe, cocoa before mug
 // is fine either way — both render a mug).
 export const GIFT_KIND_RULES = [
-  [/\b(condom|comdom)\b/, 'packet'],
   [/\b(firefl(y|ies)|glow ?worms?|lightning bugs?)\b/, 'fireflies'],
   [/\b(snow ?globe|snowglobe)\b/, 'snowglobe'],
   [/\b(weathervane|weather vane|wind vane)\b/, 'weathervane'],
-  [/\b(spinning top|wooden top|toy top)\b/, 'top'],
+  [/\b(spinning( porcelain)? top|wooden top|toy top|porcelain top)\b/, 'top'],
   [/\b(coins?|loonie|toonie|quarters?|dimes?|nickels?|pennies|money|dollars?|cash)\b/, 'coins'],
   [/\b(radio|record player|gramophone|turntable|speaker|boombox)\b/, 'radio'],
   [/\b(crane|origami)\b/, 'crane'],
@@ -88,7 +87,7 @@ export const GIFT_KINDS = [
   'plant', 'lamp', 'candle', 'clock', 'vase', 'basket', 'photo', 'letter', 'key', 'bell',
   'radio', 'instrument', 'blanket', 'pillow', 'crane', 'ottoman', 'scroll', 'coins', 'top',
   'fireflies', 'weathervane', 'snowglobe', 'necklace', 'camera', 'backpack', 'tool', 'chair',
-  'jar', 'soap', 'ribbon', 'packet', 'parcel',
+  'jar', 'soap', 'ribbon', 'parcel',
 ];
 
 export function inferGiftKind(name, filedKind = null) {
@@ -114,6 +113,6 @@ const LABELS = {
   ottoman: 'ottoman', scroll: 'scroll', coins: 'coins', top: 'spinning top',
   fireflies: 'jar of fireflies', weathervane: 'weathervane', snowglobe: 'snow globe',
   necklace: 'necklace', camera: 'camera', backpack: 'backpack', tool: 'tool', chair: 'chair',
-  jar: 'jar', soap: 'soap', ribbon: 'ribbon', packet: 'sealed packet', parcel: 'wrapped parcel',
+  jar: 'jar', soap: 'soap', ribbon: 'ribbon', parcel: 'wrapped parcel',
 };
 export const giftKindLabel = (gift) => LABELS[giftRenderKind(gift)] ?? 'gift';
