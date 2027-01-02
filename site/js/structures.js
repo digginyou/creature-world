@@ -1,9 +1,9 @@
 // Building builders for structures Noodle adds to his world.
 // Shared with belongings.js (which places finished and partial builds)
 // and the page. The card shop is a full enterable building near the cottage.
-import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, group, canvasTexture } from './kit.js?v=20270102c';
-import { registerSwingDoor } from './doors.js?v=20270102c';
-import { STRUCTURES } from './growth.js?v=20270102c';
+import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, group, canvasTexture } from './kit.js?v=20270102d';
+import { registerSwingDoor } from './doors.js?v=20270102d';
+import { STRUCTURES } from './growth.js?v=20270102d';
 
 const own = (m) => { m.userData.ownMaterial = true; return m; };
 

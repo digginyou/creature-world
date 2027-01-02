@@ -8,9 +8,9 @@
 // click still pokes, a drag still just looks. There is no zoom:
 // wheel and pinch do nothing, on purpose — the world is walked,
 // not orbited.
-import { look, yawToward } from './firstPerson.js?v=20270102c';
-import { overviewZoom, overviewPan, overviewOrbit, overviewPinch } from './overview.js?v=20270102c';
-import { followLook, followZoom } from './followCam.js?v=20270102c';
+import { look, yawToward } from './firstPerson.js?v=20270102d';
+import { overviewZoom, overviewPan, overviewOrbit, overviewPinch } from './overview.js?v=20270102d';
+import { followLook, followZoom } from './followCam.js?v=20270102d';
 
 // Physical key codes first (KeyW is the W position on any layout,
 // dead-key/IME-proof), e.key as fallback. Dec 23: arrows walked on

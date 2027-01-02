@@ -15,9 +15,9 @@
 // the wiring note on seasonalBlockers().
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng, lowDetail } from './kit.js?v=20270102c';
-import { MARKET_STALLS, MARKET_Z, POND, PARK } from './townLayout.js?v=20270102c';
-import { seasonForDate, arcView } from './phase3Data.js?v=20270102c';
+import { rng, lowDetail } from './kit.js?v=20270102d';
+import { MARKET_STALLS, MARKET_Z, POND, PARK } from './townLayout.js?v=20270102d';
+import { seasonForDate, arcView } from './phase3Data.js?v=20270102d';
 
 const r = rng(325);
 const pick = (list) => list[Math.floor(r() * list.length)];

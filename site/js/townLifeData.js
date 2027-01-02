@@ -14,7 +14,7 @@
 // the blockers below are the same boxes the visitor slides along
 // and the nav audit sweeps.
 
-import { shopLocal } from './shopData.js?v=20270102c';
+import { shopLocal } from './shopData.js?v=20270102d';
 
 export const VENUES = {
   cafe: {

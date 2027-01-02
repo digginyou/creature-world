@@ -1,7 +1,7 @@
 // Him. Porcelain head, big brown eyes, stitched round ears, dark vest, very long dark hands.
-import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js?v=20270102c';
-import { expressionFor } from './expression.js?v=20270102c';
-import { workGrip, contactToHips, hipsToWorld, raiseAboveBench, workToolOrientation, TOOL_TIP_LOCAL } from './buildStages.js?v=20270102c';
+import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js?v=20270102d';
+import { expressionFor } from './expression.js?v=20270102d';
+import { workGrip, contactToHips, hipsToWorld, raiseAboveBench, workToolOrientation, TOOL_TIP_LOCAL } from './buildStages.js?v=20270102d';
 
 const porcelain = new THREE.MeshPhysicalMaterial({ color: 0xebe8e3, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.28, sheen: 0.35, sheenColor: new THREE.Color(0xd9cfcf) });
 const felt = std(0x9a958a, { map: TEX.weave, rough: 1, bump: 2.5 });
@@ -77,19 +77,19 @@ function makeHand(parent, side) {
   const hand = group(parent);
   ball(hand, 0.052, handMat, [0, 0, 0], [0.95, 0.8, 1], 12);
   const fingers = [];
-  const layout = [[-0.052, 0.38], [-0.016, 0.44], [0.023, 0.42], [0.057, 0.34]];
+  const layout = [[-0.058, 0.52], [-0.018, 0.58], [0.024, 0.55], [0.060, 0.48]];
   for (const [x, len] of layout) {
     const root = group(hand, [x, -0.02, 0.025]);
-    root.rotation.z = x * 3.2;
-    cyl(root, 0.015, 0.011, len * 0.55, handMat, [0, -len * 0.275, 0], [0, 0, 0], 8);
+    root.rotation.z = x * 2.8;
+    cyl(root, 0.011, 0.007, len * 0.55, handMat, [0, -len * 0.275, 0], [0, 0, 0], 8);
     const tip = group(root, [0, -len * 0.55, 0]);
-    ball(tip, 0.018, handMat, [0, 0, 0], null, 8);
-    add(tip, new THREE.ConeGeometry(0.011, len * 0.55, 8), handMat, [0, -len * 0.27, 0], [Math.PI, 0, 0]);
+    ball(tip, 0.013, handMat, [0, 0, 0], null, 8);
+    add(tip, new THREE.ConeGeometry(0.008, len * 0.55, 8), handMat, [0, -len * 0.27, 0], [Math.PI, 0, 0]);
     fingers.push({ root, tip });
   }
-  const thumb = group(hand, [-side * 0.06, 0, 0]);
-  thumb.rotation.z = -side * 0.9;
-  add(thumb, new THREE.ConeGeometry(0.019, 0.19, 8), handMat, [0, -0.09, 0], [Math.PI, 0, 0]);
+  const thumb = group(hand, [-side * 0.065, 0, 0]);
+  thumb.rotation.z = -side * 0.85;
+  add(thumb, new THREE.ConeGeometry(0.014, 0.24, 8), handMat, [0, -0.11, 0], [Math.PI, 0, 0]);
   return { hand, fingers };
 }
 
@@ -201,8 +201,8 @@ export function makeCreature() {
   const arms = [-1, 1].map((side) => {
     const shoulder = new THREE.Vector3(side * 0.24, 0.35, 0);
     ball(hips, 0.066, porcelain, shoulder.toArray(), null, 14);
-    const upper = segment(hips, 0.047, 0.031, std(0xffffff, { map: armTexture, rough: 0.5 }), 0, 0.5);
-    const lower = segment(hips, 0.031, 0.024, upper.material, 0.5, 1);
+    const upper = segment(hips, 0.038, 0.024, std(0xffffff, { map: armTexture, rough: 0.5 }), 0, 0.5);
+    const lower = segment(hips, 0.024, 0.018, upper.material, 0.5, 1);
     const elbowBall = ball(hips, 0.032, std(0x4a4541, { rough: 0.5 }), [0, 0, 0], null, 12);
     const { hand, fingers } = makeHand(hips, side);
     return {
@@ -296,8 +296,8 @@ export function makeCreature() {
     let bob = Math.sin(t * 2) * 0.006;
     let glanceY = 0; // where the eyes drift while the head stays put
     let legSwing = [0, 0];
-    arm(0, [-0.48, -0.3, 0.14], [-0.54, 0.08, -0.02]);
-    arm(1, [0.48, -0.3, 0.14], [0.54, 0.08, -0.02]);
+    arm(0, [-0.58, -0.38, 0.12], [-0.62, 0.04, -0.04]);
+    arm(1, [0.58, -0.38, 0.12], [0.62, 0.04, -0.04]);
     if (seated) legSwing = [-1.35 + Math.sin(t * 1.7) * 0.12, -1.35 + Math.sin(t * 1.7 + 2) * 0.12];
 
     if (pose === 'walk') {
