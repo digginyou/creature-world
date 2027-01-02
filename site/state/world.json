@@ -1,20 +1,20 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-01T23:10:13.354Z",
- "lastDecisionAt": "2027-01-01T23:10:13.354Z",
- "ticks": 724,
+ "updatedAt": "2027-01-02T00:00:37.678Z",
+ "lastDecisionAt": "2027-01-02T00:00:37.678Z",
+ "ticks": 725,
  "name": "Noodle",
- "energy": 52,
+ "energy": 49,
  "needs": {
-  "hunger": 40,
-  "happiness": 77,
-  "curiosity": 9
+  "hunger": 46,
+  "happiness": 75,
+  "curiosity": 5
  },
  "personality": {
   "traits": {
    "bravery": 41.1,
-   "tidiness": 74.44,
-   "pride": 70.55,
+   "tidiness": 74.49,
+   "pride": 70.62,
    "sentimentality": 74.99,
    "mischief": 46,
    "sociability": 63.26
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -85.6,
+    "strength": -85.8,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 47.7,
+    "strength": 47.6,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.2,
+    "strength": 41.1,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 33.3,
+    "strength": 33.2,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 20.4,
+    "strength": 20.3,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -11.1,
+    "strength": -11,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.8,
+    "strength": 4.7,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3.3,
+    "strength": 3.2,
     "kind": "thing"
    }
   ],
@@ -80,10 +80,10 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -3.5,
+  "temp": -3.4,
   "feels": -7.9,
-  "wind": 11.2,
-  "gust": 25.9,
+  "wind": 12.7,
+  "gust": 28.8,
   "visibility": 12200,
   "snowDepth": 0.0315,
   "snowfall": 0,
@@ -93,20 +93,20 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -3°C (feels -8°C), wind 11 km/h",
+  "summary": "cloudy, -3°C (feels -8°C), wind 13 km/h",
   "seedSnowpack": 0.1034,
-  "fetchedAt": "2027-01-01T23:35:13.546Z",
+  "fetchedAt": "2027-01-02T00:00:39.260Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "unpacking glass pane parcel",
-  "thought": "The parcel has yielded its transparent captive. I have propped the pane of glass against the baseboard where it can contemplate the floorboards and reflect my posture back at me with unblinking candor.",
-  "say": "Glass is simply liquid ice that decided to stay indoors.",
+  "location": "workbench",
+  "activity": "working on candle holder",
+  "thought": "I have devised an ingenious, foolproof method for centering my candle holder using purely gravitational stubbornness. It cannot possibly fail, provided gravity agrees to terms.",
+  "say": "Hello? ...I live here now, apparently.",
   "mood": "proud",
   "source": "gemini"
  },
- "nextCuriosity": "how glass remembers being sand",
+ "nextCuriosity": "whether beeswax possesses a secret sense of humor",
  "books": [
   {
    "id": "book-2",
@@ -1949,7 +1949,7 @@
   {
    "id": "invention-723",
    "at": "2027-01-01T21:30:30.121Z",
-   "progress": 25,
+   "progress": 50,
    "parts": [
     {
      "shape": "cylinder",
@@ -2053,7 +2053,9 @@
     "glass": 1,
     "fabric": 1
    },
-   "got": {}
+   "got": {
+    "glass": 1
+   }
   }
  ],
  "finds": [
@@ -2569,14 +2571,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-20T11:10:19.860Z",
-   "clock": "2026-12-20 06:10",
-   "location": "shops",
-   "text": "The local hardware merchant thinks he can stare me down over a bolt of fabric. I held eye contact with him for three full minutes until he blinked. My glazed exterior gives nothing away.",
-   "source": "gemini",
-   "weather": "clear, -4°C (feels -10°C), wind 18 km/h"
-  },
   {
    "at": "2026-12-20T11:55:35.117Z",
    "clock": "2026-12-20 06:55",
@@ -5798,6 +5792,14 @@
    "text": "The parcel has yielded its transparent captive. I have propped the pane of glass against the baseboard where it can contemplate the floorboards and reflect my posture back at me with unblinking candor.",
    "source": "gemini",
    "weather": "cloudy, -3°C (feels -7°C), wind 12 km/h"
+  },
+  {
+   "at": "2027-01-02T00:00:37.678Z",
+   "clock": "2027-01-01 19:00",
+   "location": "workbench",
+   "text": "I have devised an ingenious, foolproof method for centering my candle holder using purely gravitational stubbornness. It cannot possibly fail, provided gravity agrees to terms.",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -8°C), wind 13 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
@@ -5805,10 +5807,10 @@
  "reflectedAt": "2027-01-01T04:00:13.387Z",
  "reno": {
   "stage": 5,
-  "progress": 48,
+  "progress": 49,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Unwrapped the glass pane and aligned it vertically against the east wall with microscopic precision."
+  "note": "Applied three layers of clear caulk to a window casing that was already entirely watertight out of sheer protective principle."
  },
  "wood": 0,
  "forest": {
@@ -6000,7 +6002,7 @@
    "name": "Patchwork Quilt",
    "why": "A patchwork quilt for the bed, because nobody has ever been sad under one.",
    "builds": "quilt",
-   "progress": 1,
+   "progress": 2,
    "startedAt": "2027-01-01T22:20:55.533Z",
    "needs": {
     "fabric": 2,
@@ -6769,7 +6771,7 @@
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
  "coins": 6,
  "supplies": {
-  "glass": 1,
+  "glass": 0,
   "screws": 1,
   "paint": 1,
   "string": 0,
@@ -7228,7 +7230,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-01T23:10:13.354Z"
+  "at": "2027-01-02T00:00:37.678Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7357,6 +7359,8 @@
  "quips": [
   "Do not stare directly into the transparency.",
   "My fingers are essentially extremely thin brackets.",
-  "The dust motes are currently holding a convention."
+  "The dust motes are currently holding a convention.",
+  "That screw gave me a look I refuse to tolerate.",
+  "A very respectable shade of sawdust."
  ]
 }
