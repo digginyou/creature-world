@@ -8,8 +8,9 @@
 // click still pokes, a drag still just looks. There is no zoom:
 // wheel and pinch do nothing, on purpose — the world is walked,
 // not orbited.
-import { look, yawToward } from './firstPerson.js?v=20270101a';
-import { followLook, followZoom } from './followCam.js?v=20270101a';
+import { look, yawToward } from './firstPerson.js?v=20270101b';
+import { overviewZoom, overviewPan, overviewOrbit, overviewPinch } from './overview.js?v=20270101b';
+import { followLook, followZoom } from './followCam.js?v=20270101b';
 
 // Physical key codes first (KeyW is the W position on any layout,
 // dead-key/IME-proof), e.key as fallback. Dec 23: arrows walked on
@@ -64,7 +65,7 @@ export function autoWalkStep(visitor, target, dt) {
   return { forward: facing < 0.5 ? 1 : facing < 1.3 ? 0.4 : 0, arrived: false };
 }
 
-export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput, joystick = null, now = () => performance.now() }) {
+export function makeControls({ canvas, visitor, follow, overview = null, getMode, onTap, onInput, joystick = null, now = () => performance.now() }) {
   const pointers = new Map();
   const keys = new Set();
   let joyPointer = null;
@@ -77,6 +78,7 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
   let autoTarget = null;
   let autoStuck = { d: Infinity, t: 0 };
   let wheelPush = 0;
+  let pinchDist = 0;
   let lastInputT = now();
   const cancelAuto = () => { autoTarget = null; };
 
@@ -88,6 +90,7 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     if (getMode() === 'follow') { followZoom(follow, e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1)); onInput?.('look'); return; }
+    if (getMode() === 'overview' && overview) { overviewZoom(overview, e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1)); onInput?.('look'); return; }
     if (getMode() !== 'explore') return;
     const lines = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
     wheelPush = Math.max(-1, Math.min(1, wheelPush - (e.deltaY * lines) / 220));
@@ -153,6 +156,17 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
     if (!dx && !dy) return;
     if (downInfo) downInfo.moved += Math.hypot(dx, dy);
     if (downInfo && downInfo.moved > 8) cancelAuto(); // steering by hand wins
+    if (getMode() === 'overview' && overview) {
+      onInput?.('look');
+      if (pointers.size > 1) {
+        const [a, b] = [...pointers.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (pinchDist > 0) overviewPinch(overview, d / pinchDist);
+        pinchDist = d;
+      } else if (downInfo?.button === 2 || e.shiftKey) overviewOrbit(overview, dx, dy);
+      else overviewPan(overview, dx, dy);
+      return;
+    }
     // a second finger is a pinch attempt: no zoom, so it just rests
     if (pointers.size > 1) return;
     onInput?.('look');
@@ -168,6 +182,7 @@ export function makeControls({ canvas, visitor, follow, getMode, onTap, onInput,
       return;
     }
     if (!pointers.delete(e.pointerId)) return;
+    pinchDist = 0;
     const wasHoldWalk = holdWalk?.engaged && holdWalk.id === e.pointerId;
     if (holdWalk?.id === e.pointerId) holdWalk = null; // release stops the walk
     if (pointers.size > 0) return;

@@ -6,43 +6,44 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildHouse } from './house.js?v=20270101a';
-import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20270101a';
-import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20270101a';
-import { makeRenovation } from './renovation.js?v=20270101a';
-import { makeGrove } from './grove.js?v=20270101a';
-import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20270101a';
-import { deckHeight, bridgeBlockers } from './crossings.js?v=20270101a';
-import { lookoutGround } from './townLayout.js?v=20270101a';
-import { shopFloorY } from './shopData.js?v=20270101a';
-import { buildShops } from './shops.js?v=20270101a';
-import { buildTown } from './town.js?v=20270101a';
-import { buildCafeBakery, buildKeepers } from './cafe.js?v=20270101a';
-import { keeperBlockers } from './townLifeData.js?v=20270101a';
-import { giftBlockers } from './giftSpots.js?v=20270101a';
-import { venueFloorY } from './townLifeData.js?v=20270101a';
-import { buildChristmas } from './christmas.js?v=20270101a';
-import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20270101a';
-import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20270101a';
-import { makeSky, winnipegNow } from './sky.js?v=20270101a';
-import { expressionFor, WONDER_LINES } from './expression.js?v=20270101a';
-import { makeCreature } from './creature.js?v=20270101a';
-import { makeBelongings } from './belongings.js?v=20270101a';
-import { makeWalker, SPOTS } from './nav.js?v=20270101a';
-import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20270101a';
-import { dangerOutside, INDOORS } from './rules.js?v=20270101a';
-import { makeUI } from './ui.js?v=20270101a';
-import { placeFor } from './retention.js?v=20270101a';
-import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20270101a';
-import { makeControls } from './controls.js?v=20270101a';
-import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20270101a';
-import { createFollow, stepFollow, framingFor } from './followCam.js?v=20270101a';
-import { BUILDINGS } from './interiors.js?v=20270101a';
-import { groundHeight } from './terrain.js?v=20270101a';
-import { setLowDetail, mergeStatic } from './kit.js?v=20270101a';
-import { createCoralStyle, resolveCoralStyle, storedCoralStyle, persistCoralStyle, coralBlockers } from './coralStyle.js?v=20270101a';
-import { createMiniatureStyle, resolveMiniatureStyle, persistMiniatureStyle, miniatureBlockers } from './miniatureStyle.js?v=20270101a';
-import { updateSwingDoors } from './doors.js?v=20270101a';
+import { buildHouse } from './house.js?v=20270101b';
+import { buildGrandLibrary, buildLibraryCourtyard, buildReadingGarden } from './grandLibrary.js?v=20270101b';
+import { libraryGround, grandLibraryBlockers } from './grandLibraryData.js?v=20270101b';
+import { makeRenovation } from './renovation.js?v=20270101b';
+import { makeGrove } from './grove.js?v=20270101b';
+import { buildOutdoors, TREE_BLOCKERS } from './outdoors.js?v=20270101b';
+import { deckHeight, bridgeBlockers } from './crossings.js?v=20270101b';
+import { lookoutGround } from './townLayout.js?v=20270101b';
+import { shopFloorY } from './shopData.js?v=20270101b';
+import { buildShops } from './shops.js?v=20270101b';
+import { buildTown } from './town.js?v=20270101b';
+import { buildCafeBakery, buildKeepers } from './cafe.js?v=20270101b';
+import { keeperBlockers } from './townLifeData.js?v=20270101b';
+import { giftBlockers } from './giftSpots.js?v=20270101b';
+import { venueFloorY } from './townLifeData.js?v=20270101b';
+import { buildChristmas } from './christmas.js?v=20270101b';
+import { buildSeasonal, seasonalBlockers } from './seasonal.js?v=20270101b';
+import { isChristmas, christmasBlockers, bulbEmissive, haloOpacity } from './christmasData.js?v=20270101b';
+import { makeSky, winnipegNow } from './sky.js?v=20270101b';
+import { expressionFor, WONDER_LINES } from './expression.js?v=20270101b';
+import { makeCreature } from './creature.js?v=20270101b';
+import { makeBelongings } from './belongings.js?v=20270101b';
+import { makeWalker, SPOTS } from './nav.js?v=20270101b';
+import { activityPose, baseForHome, mainSpotFor, framePose, potterDecision, workGate } from './poseLogic.js?v=20270101b';
+import { dangerOutside, INDOORS } from './rules.js?v=20270101b';
+import { makeUI } from './ui.js?v=20270101b';
+import { placeFor } from './retention.js?v=20270101b';
+import { resolveTier, rememberTier, useComposer, detailVerdict, severeFrameCounts, hardwareCap, savedTier, gpuName, classifyGpu, lightBudget, selectLights, diagDue, validateWorld, isStateRegression, fetchJsonWithTimeout } from './quality.js?v=20270101b';
+import { makeOverview, overviewPose } from './overview.js?v=20270101b';
+import { makeControls } from './controls.js?v=20270101b';
+import { createVisitor, stepVisitor, teleport, zoneAt, resolveCollisions, EYE, bobOffset, TELEPORTS, CAMERA_FOV } from './firstPerson.js?v=20270101b';
+import { createFollow, stepFollow, framingFor } from './followCam.js?v=20270101b';
+import { BUILDINGS } from './interiors.js?v=20270101b';
+import { groundHeight } from './terrain.js?v=20270101b';
+import { setLowDetail, mergeStatic } from './kit.js?v=20270101b';
+import { createCoralStyle, resolveCoralStyle, storedCoralStyle, persistCoralStyle, coralBlockers } from './coralStyle.js?v=20270101b';
+import { createMiniatureStyle, resolveMiniatureStyle, persistMiniatureStyle, miniatureBlockers } from './miniatureStyle.js?v=20270101b';
+import { updateSwingDoors } from './doors.js?v=20270101b';
 
 let debugcamOverlay = null;
 const canvas = document.getElementById('scene');
@@ -315,8 +316,18 @@ document.getElementById('quality').value = tier;
 // camera was hovering; Follow glides back to him from wherever the
 // visitor stands (the follow damping does the travelling).
 function setMode(name) {
-  if (name !== 'follow' && name !== 'explore') return;
-  if (name === 'explore' && mode !== 'explore') {
+  if (name !== 'follow' && name !== 'explore' && name !== 'overview') return;
+  if (name === 'overview' && mode !== 'overview') {
+    // start above where he is looking now, zoomed out over the whole island
+    Object.assign(overview, makeOverview());
+    overviewFog();
+  }
+  if (name === 'explore' && mode === 'overview') {
+    // land on foot under the overview's centre, not up in the sky
+    visitor.x = overview.x; visitor.z = overview.z; visitor.yaw = overview.yaw + Math.PI; visitor.pitch = 0;
+    visitor.vx = 0; visitor.vz = 0;
+    resolveCollisions(visitor, blockers, visitorGround(visitor.x, visitor.z));
+  } else if (name === 'explore' && mode !== 'explore') {
     visitor.x = camera.position.x;
     visitor.z = camera.position.z;
     const dir = new THREE.Vector3();
@@ -327,9 +338,25 @@ function setMode(name) {
     visitor.vz = 0;
     resolveCollisions(visitor, blockers, visitorGround(visitor.x, visitor.z));
   }
+  const wasOverview = mode === 'overview';
   mode = name;
+  if (wasOverview && name !== 'overview') overviewFog(false);
   ui.setMode(mode);
   document.body.classList.toggle('exploring', mode === 'explore');
+  document.body.classList.toggle('overviewing', mode === 'overview');
+}
+// the whole island is far away: thin the fog and lengthen the view while overhead
+let fogWas = null; let farWas = null;
+function overviewFog(on = true) {
+  if (on) {
+    farWas = camera.far; camera.far = Math.max(camera.far, 1400);
+    if (scene.fog && scene.fog.density !== undefined) { fogWas = scene.fog.density; scene.fog.density = fogWas * 0.12; }
+  } else {
+    if (farWas !== null) camera.far = farWas;
+    if (scene.fog && fogWas !== null) scene.fog.density = fogWas;
+    fogWas = null; farWas = null;
+  }
+  camera.updateProjectionMatrix();
 }
 
 // ?view= links still land somewhere sensible (testing, old links):
@@ -540,12 +567,14 @@ function poke() {
   if (!asleep && !walker.walking) { hopUntil = clock + 1.3; waveUntil = clock + 2.4; }
 }
 
+const overview = makeOverview();
 const ray = new THREE.Raycaster();
 const rayNdc = new THREE.Vector2();
 const controls = makeControls({
   canvas,
   visitor,
   follow,
+  overview,
   getMode: () => mode,
   joystick: {
     base: document.getElementById('joystick'),
@@ -838,6 +867,11 @@ function frameBody(now) {
     camera.position.set(follow.pos.x, follow.pos.y, follow.pos.z);
     camera.lookAt(follow.look.x, follow.look.y, follow.look.z);
     zone = spot.group === 'workbench' ? 'home' : (MOOD[spot.group] ? spot.group : 'world');
+  } else if (mode === 'overview') {
+    const o = overviewPose(overview);
+    camera.position.set(o.pos.x, o.pos.y, o.pos.z);
+    camera.lookAt(o.look.x, o.look.y, o.look.z);
+    zone = 'world';
   } else {
     const walkInput = controls.input();
     if (visitorPinnedY !== null && (walkInput.forward || walkInput.strafe)) visitorPinnedY = null;

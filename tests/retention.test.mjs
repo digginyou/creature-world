@@ -62,10 +62,10 @@ test('first minute: three small things, each with a reaction and a diary promise
   assert.match(ui, /data-tab="quotes"|tab === 'quotes'/);
   assert.match(html, /data-tab="quotes"/);
   assert.match(html, /id="openMap"/);
-  assert.match(html, /style\.css\?v=20270101a/);
-  assert.match(html, /main\.js\?v=20270101a/);
-  // the two camera buttons are still the only mode buttons
-  assert.equal((html.match(/data-mode=/g) ?? []).length, 2);
+  assert.match(html, /style\.css\?v=20270101b/);
+  assert.match(html, /main\.js\?v=20270101b/);
+  // Follow, Explore and Overview are the only mode buttons
+  assert.equal((html.match(/data-mode=/g) ?? []).length, 3);
 });
 
 test('quotes: catalog lines collect once; junk, links and coin counts never do', () => {
