@@ -1,13 +1,13 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-02T05:36:19.894Z",
- "lastDecisionAt": "2027-01-02T05:36:19.894Z",
- "ticks": 732,
+ "updatedAt": "2027-01-02T06:25:23.933Z",
+ "lastDecisionAt": "2027-01-02T06:25:23.933Z",
+ "ticks": 733,
  "name": "Noodle",
- "energy": 64,
+ "energy": 73,
  "needs": {
-  "hunger": 76,
-  "happiness": 74,
+  "hunger": 78,
+  "happiness": 75,
   "curiosity": 0
  },
  "personality": {
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -86,
+    "strength": -85.9,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 46.9,
+    "strength": 46.8,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.4,
+    "strength": 40.3,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 32.5,
+    "strength": 32.4,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 19.6,
+    "strength": 19.5,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -10.3,
+    "strength": -10.2,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 4,
+    "strength": 3.9,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 2.5,
+    "strength": 2.4,
     "kind": "thing"
    }
   ],
@@ -81,10 +81,10 @@
  },
  "weather": {
   "temp": -0.9,
-  "feels": -5.9,
-  "wind": 17.7,
-  "gust": 43.2,
-  "visibility": 12500,
+  "feels": -6,
+  "wind": 18.4,
+  "gust": 45,
+  "visibility": 12700,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
@@ -95,14 +95,14 @@
   "alerts": [],
   "summary": "cloudy, -1°C (feels -6°C), wind 18 km/h",
   "seedSnowpack": 0.0524,
-  "fetchedAt": "2027-01-02T06:00:13.108Z",
+  "fetchedAt": "2027-01-02T06:25:25.234Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... the gears are made of cheese...",
-  "say": "mmf... I am a closed book...",
+  "thought": "zzz... tell the snow I said maybe...",
+  "say": "mmnh... library is closed...",
   "mood": "sleepy",
   "source": "instinct"
  },
@@ -2571,14 +2571,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-20T14:20:34.627Z",
-   "clock": "2026-12-20 09:20",
-   "location": "library",
-   "text": "I cannot stop wondering if a painted wall has internal feelings about being subjected to distinct layers of colored liquid. My glazed forehead aches with the sheer mystery.",
-   "source": "gemini",
-   "weather": "clear, -6°C (feels -12°C), wind 17 km/h"
-  },
   {
    "at": "2026-12-20T15:06:04.173Z",
    "clock": "2026-12-20 10:06",
@@ -5802,6 +5794,14 @@
    "text": "zzz... the gears are made of cheese...",
    "source": "instinct",
    "weather": "cloudy, -1°C (feels -6°C), wind 16 km/h"
+  },
+  {
+   "at": "2027-01-02T06:25:23.933Z",
+   "clock": "2027-01-02 01:25",
+   "location": "home",
+   "text": "zzz... tell the snow I said maybe...",
+   "source": "instinct",
+   "weather": "cloudy, -1°C (feels -6°C), wind 18 km/h"
   }
  ],
  "self": "I am Noodle, a round porcelain creature drifting deeper into the quiet art of stitching and spatial harmony. Every thread in my collection receives a polite inspection before I allow it to touch the patchwork quilt taking shape across my floorboards. I find immense comfort in the heavy silence of winter and the companionship of my small wooden furniture, though uncalibrated angles and biting drafts remain my constant trials. I am becoming more patient with my needles, letting each stitch settle into its own quiet rhythm.",
