@@ -1,19 +1,19 @@
-import { RENO, RENO_STAGES } from './growth.js?v=20270102g';
-import { GOODS, SHOPS } from './shopData.js?v=20270102g';
-import { placeBubbleBox } from './bubblePlace.js?v=20270102g';
-import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20270102g';
-import { bubbleSeconds } from './bubbleTime.js?v=20270102g';
-import { meterRows } from './needsMeter.js?v=20270102g';
-import { giftPlace } from './giftSpots.js?v=20270102g';
-import { giftKindLabel } from './giftKinds.js?v=20270102g';
-import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20270102g';
-import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20270102g';
-import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20270102g';
+import { RENO, RENO_STAGES } from './growth.js?v=20270102h';
+import { GOODS, SHOPS } from './shopData.js?v=20270102h';
+import { placeBubbleBox } from './bubblePlace.js?v=20270102h';
+import { shortBubble, THOUGHT_MAX_WORDS, SAY_MAX_WORDS } from './bubbleText.js?v=20270102h';
+import { bubbleSeconds } from './bubbleTime.js?v=20270102h';
+import { meterRows } from './needsMeter.js?v=20270102h';
+import { giftPlace } from './giftSpots.js?v=20270102h';
+import { giftKindLabel } from './giftKinds.js?v=20270102h';
+import { KEEPERS, KEEPER_IDS, VENUES, greetingFor } from './townLifeData.js?v=20270102h';
+import { weekView, friendsView, activeHomeProject, projectStage, HOME_PROJECTS } from './phase2Data.js?v=20270102h';
+import { aboutPhase3, diaryPhase3 } from './phase3Data.js?v=20270102h';
 import {
   FIRST_VISIT_KEY, SMALL_THING_KEY, RETURN_KEY, MAP_KEY, QUOTES_KEY,
   SMALL_THINGS, PLACES, QUOTE_CATALOG, winnipegDay, cleanUnlocked, unlockAt,
   cleanQuotes, collectQuote, quotesInText, catalogCount, readJson, writeJson,
-} from './retention.js?v=20270102g';
+} from './retention.js?v=20270102h';
 // The overlay. All text from the AI or Wikipedia is set with textContent, never as HTML.
 const $ = (id) => document.getElementById(id);
 

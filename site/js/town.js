@@ -5,13 +5,13 @@
 // A whole town for about twenty draw calls.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng, canvasTexture } from './kit.js?v=20270102g';
+import { rng, canvasTexture } from './kit.js?v=20270102h';
 import {
   townLayout, townTrees, SIGNPOSTS, STREET_SIGNS, MAIN_Z, ELM_Z, MARKET_Z, CROSS,
   TOWN_X0, TOWN_X1, MAIN_HALF, CROSS_HALF, ELM_HALF, MARKET_HALF,
   PARK, POND, LOOKOUT, MARKET_STALLS, yardFence, POWER_POLE_ROWS,
-} from './townLayout.js?v=20270102g';
-import { snowCover, capsVisible } from './snowCover.js?v=20270102g';
+} from './townLayout.js?v=20270102h';
+import { snowCover, capsVisible } from './snowCover.js?v=20270102h';
 
 // layout comes from townLayout.js (shared with the camera's blockers);
 // this stream only picks colours, windows and other dressing
