@@ -10,10 +10,10 @@
 // open, so no wall box closes it — a visitor can walk in that way,
 // the way the old camera looked in.
 
-import { townBlockers } from './townLayout.js?v=20270102f';
-import { GRAND, grandLibraryBlockers } from './grandLibraryData.js?v=20270102f';
-import { SHOPS, SHOP_IDS, SHOP_DIM, shopBlockers } from './shopData.js?v=20270102f';
-import { VENUES, VENUE_IDS, venueBlockers } from './townLifeData.js?v=20270102f';
+import { townBlockers } from './townLayout.js?v=20270102g';
+import { GRAND, grandLibraryBlockers } from './grandLibraryData.js?v=20270102g';
+import { SHOPS, SHOP_IDS, SHOP_DIM, shopBlockers } from './shopData.js?v=20270102g';
+import { VENUES, VENUE_IDS, venueBlockers } from './townLifeData.js?v=20270102g';
 
 const B = (x0, x1, y0, y1, z0, z1) => ({ x0, x1, y0, y1, z0, z1 });
 
@@ -105,6 +105,21 @@ export const BUILDINGS = [
       B(-36.2, -32.8, 0, 0.85, -7.3, -5.7), B(-28.7, -25.3, 0, 0.85, -7.3, -5.7),
       B(-36.2, -32.8, 0, 0.85, -2.3, -0.7), B(-28.7, -25.3, 0, 0.85, -2.3, -0.7),
       B(-31.9, -29.5, 0, 1.1, -7.6, -6.8), B(-31.9, -29.5, 0, 1.1, -1.2, -0.4),
+    ],
+  },
+  {
+    // Noodle's Gift Shop (Jan 2): empty lot west of the cross street,
+    // front facing east; wall boxes around the real door gap
+    id: 'gift-shop',
+    indoor: true,
+    footprint: { minX: 5.8, maxX: 10.2, minZ: 46.4, maxZ: 51.6, topY: 5.8 },
+    blockers: [
+      B(5.68, 5.92, 0, 4.2, 46.4, 51.6), // back (west)
+      B(5.8, 10.2, 0, 4.2, 46.28, 46.52), // north side
+      B(5.8, 10.2, 0, 4.2, 51.48, 51.72), // south side
+      B(10.08, 10.32, 0, 4.2, 46.4, 47.15), // front, north of door
+      B(10.08, 10.32, 0, 4.2, 48.05, 51.6), // front, south of door
+      B(10.08, 10.32, 1.9, 4.2, 47.15, 48.05), // door header
     ],
   },
   // Noodle's three shops on their Winterpeg lots: enterable, with

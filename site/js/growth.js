@@ -18,7 +18,7 @@ export const STRUCTURES = {
   'pantry-shelves': { zone: 'home', label: 'Pantry shelves', pos: [-11.6, 0, -4.6], ry: Math.PI / 2, idea: 'pantry shelves with labelled jars' },
   'porch-repair': { zone: 'home', label: 'Porch repair', pos: [-5.2, 0, 1.8], ry: 0, idea: 'repairing the loose porch boards' },
   // Shop stall near the front of the house — click opens the shop page
-  'shop-stall': { zone: 'home', label: 'Card shop', pos: [3.8, 0, 1.6], ry: 0.15, idea: 'a little stall for the cards he makes' },
+  'shop-stall': { zone: 'town', label: "Noodle's Gift Shop", pos: [8, 0, 49], ry: Math.PI / 2, idea: 'a little gift shop on the empty lot west of the cross street' },
 };
 
 export const STRUCTURE_KINDS = Object.keys(STRUCTURES);

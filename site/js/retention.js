@@ -4,9 +4,9 @@
 // changes Noodle: it only remembers what THIS visitor has done
 // (localStorage), so a first visit has one small thing to do and a
 // reason to come back tomorrow.
-import { SHOPS, inShopInterior, shopDoor } from './shopData.js?v=20270102f';
-import { VENUES, inVenue, venueDoor } from './townLifeData.js?v=20270102f';
-import { WONDER_LINES } from './expression.js?v=20270102f';
+import { SHOPS, inShopInterior, shopDoor } from './shopData.js?v=20270102g';
+import { VENUES, inVenue, venueDoor } from './townLifeData.js?v=20270102g';
+import { WONDER_LINES } from './expression.js?v=20270102g';
 
 export const FIRST_VISIT_KEY = 'cw-first-visit-v2';
 export const SMALL_THING_KEY = 'cw-small-thing-v1';
@@ -60,10 +60,10 @@ export const PLACES = [
     inside: (x, z) => x > -14.4 && x < 0.4 && z > -8.4 && z < 0.4,
     door: () => ({ x: 2.7, z: -2.2, face: [-2, -3.5] }), // the porch, as TELEPORTS.home
     toast: 'My cottage. It is on your map now, which makes it official.' },
-  { id: 'card-shop', name: "Noodle's Cards", hint: 'the little shop by the cottage', starter: false,
-    inside: (x, z) => Math.hypot(x - 3.8, z - 1.6) < 2.4,
-    door: () => ({ x: 3.8, z: 4.2, face: [3.8, 1.6] }),
-    toast: 'The card shop. The door is open. The cards are waiting.' },
+  { id: 'card-shop', name: "Noodle's Gift Shop", hint: 'west edge of town, between Main and Elm', starter: false,
+    inside: (x, z) => Math.abs(x - 8) < 2.2 && Math.abs(z - 49) < 2.6,
+    door: () => ({ x: 12.4, z: 47.6, face: [10.2, 47.6] }),
+    toast: 'My gift shop. The door is open. The gifts are waiting.' },
   { id: 'library', name: 'Winterpeg Public Library', hint: 'the grand doors, centre of town', starter: true,
     inside: (x, z) => x > 119.5 && x < 148.5 && z > 36 && z < 53,
     door: () => ({ x: 134, z: 63.6, face: [134, 53] }), // courtyard walkway, as TELEPORTS.library
