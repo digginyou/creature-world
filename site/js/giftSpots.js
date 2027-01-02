@@ -1,8 +1,8 @@
-// where visitors' gifts live (Dec 24: easier to find — prominent
-// eye-level spots in the cottage first, each with a name label, so a
-// visitor walking in can spot whose gift is whose). Names ride along
-// for the diary Guests tab.
+// where visitors' gifts live. Expanded grid so future gifts (hundreds
+// eventually) each get a clear spot without stacking on the same 8 places.
+// Eye-level first, then additional shelves and outdoor spots.
 export const GIFT_SPOTS = [
+  // original prominent cottage spots
   { pos: [-5.9, 0, -2.5], place: 'on the bedroom rug' },
   { pos: [-11.0, 0.98, -4.35], place: 'on his library table' },
   { pos: [-4.85, 0.92, -6.35], place: 'on the nightstand' },
@@ -11,6 +11,21 @@ export const GIFT_SPOTS = [
   { pos: [-8.15, 0, -1.35], place: 'by the bedroom door' },
   { pos: [6.15, 0, -1.15], place: 'in the garden' },
   { pos: [17.55, 0.6, -2.45], place: 'on the park bench' },
+  // additional indoor shelves and surfaces
+  { pos: [-10.2, 1.4, -3.8], place: 'on the upper library shelf' },
+  { pos: [-9.4, 0.7, -5.1], place: 'on the low library shelf' },
+  { pos: [-7.2, 1.2, -6.8], place: 'on the bedroom shelf' },
+  { pos: [-5.1, 1.5, -5.2], place: 'on the wall shelf' },
+  { pos: [-3.8, 0.9, -3.6], place: 'on the side table' },
+  { pos: [-2.5, 0, -1.8], place: 'near the doorway' },
+  // outdoor expansion
+  { pos: [8.4, 0, -0.6], place: 'by the garden path' },
+  { pos: [12.1, 0.4, -1.9], place: 'on the garden ledge' },
+  { pos: [19.2, 0.5, -3.1], place: 'on the park table' },
+  { pos: [15.8, 0, -0.4], place: 'under the park tree' },
+  // more for growth
+  { pos: [-12.5, 1.1, -2.9], place: 'on the far shelf' },
+  { pos: [-6.8, 0.4, -2.2], place: 'on the floor cushion' },
 ];
 export const giftPlace = (index) => GIFT_SPOTS[index % GIFT_SPOTS.length].place;
 
