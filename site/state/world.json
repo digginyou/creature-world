@@ -1,58 +1,58 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-02T15:05:25.982Z",
- "lastDecisionAt": "2027-01-02T15:05:25.982Z",
- "ticks": 744,
+ "updatedAt": "2027-01-02T15:50:26.362Z",
+ "lastDecisionAt": "2027-01-02T15:50:26.362Z",
+ "ticks": 745,
  "name": "Noodle",
- "energy": 82,
+ "energy": 79,
  "needs": {
   "hunger": 100,
-  "happiness": 52,
+  "happiness": 50,
   "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 41.1,
-   "tidiness": 74.89,
-   "pride": 71.03,
+   "tidiness": 74.94,
+   "pride": 71.07,
    "sentimentality": 74.99,
    "mischief": 46,
-   "sociability": 63.23
+   "sociability": 63.2
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -86.3,
+    "strength": -86.5,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 45.7,
+    "strength": 45.6,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.2,
+    "strength": 39.1,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 31.3,
+    "strength": 31.2,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 18.4,
+    "strength": 18.3,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -9.1,
+    "strength": -9,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 2.8,
+    "strength": 2.7,
     "kind": "food"
    }
   ],
@@ -90,18 +90,18 @@
   "alerts": [],
   "summary": "cloudy, 0°C (feels -4°C), wind 13 km/h",
   "seedSnowpack": 0.0162,
-  "fetchedAt": "2027-01-02T15:45:27.926Z",
+  "fetchedAt": "2027-01-02T15:50:27.197Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "working on the quilt",
-  "thought": "I fiercely trimmed one millimetre off a rogue thread because it dared to reflect light with unauthorized cheer.",
-  "say": "That thread had ambitions above its station.",
+  "activity": "polishing grandfather clock glass",
+  "thought": "I polished the clock glass until it glared at me with absolute moral superiority. Time has never looked so aggressively clean.",
+  "say": "Do not smudge the seconds, little gear.",
   "mood": "content",
   "source": "gemini"
  },
- "nextCuriosity": "whether thread counts as a domestic pet",
+ "nextCuriosity": "whether pendulums have opinions on gravity",
  "books": [
   {
    "id": "book-2",
@@ -2566,14 +2566,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-21T00:05:16.962Z",
-   "clock": "2026-12-20 19:05",
-   "location": "park",
-   "text": "The wooden bridge planks creaked an insult directly at my left knee joint. I suspect this frozen crossing is in league with the wind.",
-   "source": "gemini",
-   "weather": "clear, -4°C (feels -9°C), wind 11 km/h"
-  },
   {
    "at": "2026-12-21T01:11:06.845Z",
    "clock": "2026-12-20 20:11",
@@ -5797,6 +5789,14 @@
    "text": "I fiercely trimmed one millimetre off a rogue thread because it dared to reflect light with unauthorized cheer.",
    "source": "gemini",
    "weather": "cloudy, 0°C (feels -5°C), wind 15 km/h"
+  },
+  {
+   "at": "2027-01-02T15:50:26.362Z",
+   "clock": "2027-01-02 10:50",
+   "location": "home",
+   "text": "I polished the clock glass until it glared at me with absolute moral superiority. Time has never looked so aggressively clean.",
+   "source": "gemini",
+   "weather": "cloudy, 0°C (feels -4°C), wind 13 km/h"
   }
  ],
  "self": "I am Noodle, a round porcelain creature drifting deeper into the quiet art of stitching and spatial harmony. Every thread in my collection receives a polite inspection before I allow it to touch the patchwork quilt taking shape across my floorboards. I find immense comfort in the heavy silence of winter and the companionship of my small wooden furniture, though uncalibrated angles and biting drafts remain my constant trials. I am becoming more patient with my needles, letting each stitch settle into its own quiet rhythm.",
@@ -5804,10 +5804,10 @@
  "reflectedAt": "2027-01-02T04:00:23.956Z",
  "reno": {
   "stage": 5,
-  "progress": 57,
+  "progress": 58,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Applied a defiant smudge of caulk to a happy little gap in the window frame."
+  "note": "Wiped down the window glass until it shined with unnecessary intensity."
  },
  "wood": 0,
  "forest": {
@@ -5999,7 +5999,7 @@
    "name": "Patchwork Quilt",
    "why": "A patchwork quilt for the bed, because nobody has ever been sad under one.",
    "builds": "quilt",
-   "progress": 26,
+   "progress": 28,
    "startedAt": "2027-01-01T22:20:55.533Z",
    "needs": {
     "fabric": 2,
@@ -6009,7 +6009,7 @@
     "string": 1,
     "fabric": 1
    },
-   "note": "Trimmed and pressed a stubborn patch of cotton."
+   "note": "Pressed the flannel squares under a heavy book to enforce geometrical obedience."
   }
  ],
  "structures": [
@@ -7252,7 +7252,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-02T15:05:25.982Z"
+  "at": "2027-01-02T15:50:26.362Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7379,8 +7379,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My scissors require a formal apology.",
-  "The floorboards are gossiping again.",
-  "A needle knows more secrets than a diary."
+  "My reflections are entirely uninvited.",
+  "The dust cowered.",
+  "Time is merely very stubborn air."
  ]
 }
