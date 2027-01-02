@@ -249,7 +249,7 @@ test('H12 belongings set() diffs sections and keeps per-section entries', () => 
 
 // ---------- invariants the task told us to preserve ----------
 
-test('preserved: debugcamOverlay early, cache version uniform at 20270102e', () => {
+test('preserved: debugcamOverlay early, cache version uniform at 20270102f', () => {
   const decl = main.indexOf('let debugcamOverlay');
   const use = main.indexOf('if (debugcamOverlay)');
   assert.ok(decl >= 0 && use > decl);
@@ -257,6 +257,6 @@ test('preserved: debugcamOverlay early, cache version uniform at 20270102e', () 
   for (const src of [main, belongings]) {
     const versions = [...src.matchAll(/\?v=([0-9a-z]+)/g)].map((m) => m[1]);
     assert.ok(versions.length > 0);
-    assert.deepEqual([...new Set(versions)], ['20270102e'], 'uniform cache version 20270102e');
+    assert.deepEqual([...new Set(versions)], ['20270102f'], 'uniform cache version 20270102f');
   }
 });
