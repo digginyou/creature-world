@@ -12,8 +12,8 @@ const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 test('map: cottage + library start unlocked, the rest are silhouettes until walked into', () => {
   assert.deepEqual(cleanUnlocked([]), ['cottage', 'library']);
   assert.deepEqual(cleanUnlocked(['cafe', 'nope', 'cafe']), ['cottage', 'library', 'cafe']);
-  assert.equal(PLACES.length, 7);
-  assert.equal(new Set(PLACE_IDS).size, 7);
+  assert.equal(PLACES.length, 8); // Jan 1: + Noodle's card shop
+  assert.equal(new Set(PLACE_IDS).size, 8);
 });
 
 test('map: inside tests match the real interiors; teleport lands outside the door', () => {
@@ -62,8 +62,8 @@ test('first minute: three small things, each with a reaction and a diary promise
   assert.match(ui, /data-tab="quotes"|tab === 'quotes'/);
   assert.match(html, /data-tab="quotes"/);
   assert.match(html, /id="openMap"/);
-  assert.match(html, /style\.css\?v=20270101b/);
-  assert.match(html, /main\.js\?v=20270101b/);
+  assert.match(html, /style\.css\?v=20270102c/);
+  assert.match(html, /main\.js\?v=20270102c/);
   // Follow, Explore and Overview are the only mode buttons
   assert.equal((html.match(/data-mode=/g) ?? []).length, 3);
 });

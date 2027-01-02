@@ -11,7 +11,7 @@ test('keyword inference: free-text names resolve to real objects', () => {
   const cases = {
     'a small teddy bear': 'teddy', 'Radio': 'radio', 'a tiny paper crane': 'crane',
     'a simple question': 'scroll', 'Tiny ottoman for Button’s left heel': 'ottoman',
-    '50 coins': 'coins', 'Condom': 'packet', 'Comdom': 'packet',
+    '50 coins': 'coins', 'Condom': 'parcel', 'Comdom': 'parcel',
     'a wooden spinning top': 'top', 'a jar of fireflies': 'fireflies',
     'a brass weathervane': 'weathervane', 'hot cocoa': 'mug', 'a teapot': 'teapot',
     'a wool scarf': 'scarf', 'a winter hat': 'hat', 'mittens': 'mittens',
@@ -80,7 +80,7 @@ test('existing gifts in state all resolve to real objects', () => {
   assert.equal(byName['Radio'], 'radio');
   assert.equal(byName['50 coins'], 'coins');
   assert.equal(byName['a tiny paper crane'], 'crane');
-  assert.equal(byName['Condom'], 'packet');
+  assert.equal(byName['Condom'], 'parcel');
 });
 
 test('every renderable kind has a use moment; filed-generic gifts are usable', () => {

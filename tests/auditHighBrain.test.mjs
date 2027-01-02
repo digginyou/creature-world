@@ -62,8 +62,9 @@ test('H1 visitor names/gifts/messages are moderated with safe replacements', () 
   assert.equal(evilGift.item, '');
 
   const condom = parseIssue(issue(3, 'Name: Maya\nItem: a condom\nMessage: hello', 'For Noodle: a condom'));
-  assert.equal(condom.item, 'a sealed packet');
-  assert.equal(condom.declineReason, null);
+  // Jan 1: the packet kind was removed, so a blocked gift with no safe kind is declined, never shelved
+  assert.equal(condom.item, '');
+  assert.equal(condom.declineReason, 'moderation');
 
   const profaneGift = parseIssue(issue(4, 'Name: Maya\nItem: a fucking teddy bear\nMessage: hello'));
   assert.equal(profaneGift.item, 'a teddy bear');
@@ -351,8 +352,8 @@ test('H4 cleanState coerces poisoned fields instead of crashing', () => {
   assert.deepEqual(clean.journal, []);
   assert.equal(clean.visitors[0].name, 'a visitor');
   assert.deepEqual(clean.visitors[0].items, []);
-  assert.equal(clean.gifts[0].name, 'a sealed packet');
-  assert.equal(clean.gifts[0].kind, 'packet');
+  assert.equal(clean.gifts[0].name, 'a wrapped parcel');
+  assert.equal(clean.gifts[0].kind, 'parcel');
   assert.equal(clean.projects.length, 1);
   assert.equal(clean.projects[0].progress, 100);
   assert.deepEqual(clean.supplies, { plank: 3, paint: 0 });

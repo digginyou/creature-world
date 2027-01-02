@@ -16,8 +16,8 @@ export const GIFT_SPOTS = [
   { pos: [-9.4, 0.7, -5.1], place: 'on the low library shelf' },
   { pos: [-7.2, 1.2, -6.8], place: 'on the bedroom shelf' },
   { pos: [-5.1, 1.5, -5.2], place: 'on the wall shelf' },
-  { pos: [-3.8, 0.9, -3.6], place: 'on the side table' },
-  { pos: [-2.5, 0, -1.8], place: 'near the doorway' },
+  { pos: [-3.2, 0.9, -4.7], place: 'on the side table' },
+  { pos: [-1.3, 0, -0.7], place: 'near the doorway' },
   // outdoor expansion
   { pos: [8.4, 0, -0.6], place: 'by the garden path' },
   { pos: [12.1, 0.4, -1.9], place: 'on the garden ledge' },
@@ -25,7 +25,7 @@ export const GIFT_SPOTS = [
   { pos: [15.8, 0, -0.4], place: 'under the park tree' },
   // more for growth
   { pos: [-12.5, 1.1, -2.9], place: 'on the far shelf' },
-  { pos: [-6.8, 0.4, -2.2], place: 'on the floor cushion' },
+  { pos: [-13.2, 0.4, -7.2], place: 'on the floor cushion' },
 ];
 export const giftPlace = (index) => GIFT_SPOTS[index % GIFT_SPOTS.length].place;
 
