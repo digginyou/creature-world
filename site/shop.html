@@ -10,10 +10,11 @@
     body { margin:0; min-height:100vh; background: radial-gradient(ellipse at 50% 0%, #2a1c10, #0d0906 70%); color:var(--ink); font:16px/1.5 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; display:flex; flex-direction:column; align-items:center; padding:24px 16px 48px; }
     h1 { margin:8px 0 0; font-size:28px; letter-spacing:.5px; text-align:center; }
     .sign { color:var(--dim); font-style:italic; margin:4px 0 20px; text-align:center; }
-    .auth { width:min(420px,92vw); margin:8px 0 18px; text-align:center; }
+    .auth { width:min(480px,92vw); margin:8px 0 18px; text-align:center; }
     .auth button { font:inherit; color:var(--ink); background:rgba(24,17,11,.78); border:1px solid var(--edge); border-radius:10px; padding:10px 16px; cursor:pointer; margin:4px; }
     .auth button:hover { border-color:var(--flame); }
     .auth .user { color:var(--dim); font-size:14px; }
+    .auth .hint { color:var(--dim); font-size:13.5px; font-style:italic; margin:6px 0 10px; }
     .gallery { width:min(860px,96vw); display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:16px; margin:12px 0 28px; }
     .card { background:rgba(24,17,11,.55); border:1px solid var(--edge); border-radius:14px; padding:12px; text-align:center; }
     .card img { width:100%; aspect-ratio:2.5/3.5; object-fit:cover; border-radius:8px; background:#1a120c; }
@@ -34,6 +35,7 @@
   <p class="sign">Cards he has made. Anyone may look. Only the visitor who left the gift may take one home.</p>
 
   <div class="auth" id="auth">
+    <p class="hint">Sign in so gifts you leave are linked to your account and you can download or order the card later.</p>
     <button id="google">Sign in with Google</button>
     <button id="email">Sign in with email</button>
     <div class="user" id="user"></div>
@@ -43,7 +45,7 @@
     <div class="card"><div class="placeholder">Loading his cards…</div></div>
   </div>
 
-  <p class="note">Every card stays on the shelf whether or not it has been purchased. The art is the same one the original visitor can download or have printed.</p>
+  <p class="note">Every card stays on the shelf whether or not it has been purchased. Sign in first, then leave a gift in his world — only you will be able to buy the card that comes from it.</p>
 
   <a class="back" href="./">← Back to Noodle's world</a>
 
@@ -61,8 +63,10 @@
     async function refreshUser() {
       const { data } = await supabase.auth.getUser();
       currentUser = data.user;
+      const hint = authBox.querySelector('.hint');
       if (currentUser) {
         userEl.textContent = 'Signed in as ' + (currentUser.email || currentUser.user_metadata?.full_name || 'visitor');
+        if (hint) hint.style.display = 'none';
         authBox.querySelectorAll('button').forEach(b => b.style.display = 'none');
         const out = document.createElement('button');
         out.textContent = 'Sign out';
@@ -70,6 +74,7 @@
         authBox.appendChild(out);
       } else {
         userEl.textContent = '';
+        if (hint) hint.style.display = '';
         authBox.querySelectorAll('button').forEach(b => b.style.display = '');
       }
       renderCards();
@@ -92,9 +97,10 @@
     }
 
     function canBuy(card) {
-      // Only the original visitor can buy. Match by email for now;
-      // later we can store a stable visitor id at gift time.
-      if (!currentUser || !card.visitorName) return false;
+      if (!currentUser) return false;
+      // Prefer exact user id match when present; fall back to loose name match for older cards
+      if (card.visitorId) return card.visitorId === currentUser.id;
+      if (!card.visitorName) return false;
       const email = (currentUser.email || '').toLowerCase();
       return email && card.visitorName.toLowerCase().includes(email.split('@')[0]);
     }
@@ -114,6 +120,7 @@
           <div class="reaction">${c.reaction || ''}</div>
           <div class="status">${statusLine(c)}</div>
           ${canBuy(c) && !c.purchased ? `<div class="buy"><button>Download</button><button>Print & ship</button></div>` : ''}
+          ${!currentUser && !c.purchased ? '<div class="status" style="color:var(--dim)">Sign in to see if this card is yours</div>' : ''}
         </div>
       `).join('');
     }
