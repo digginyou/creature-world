@@ -80,10 +80,10 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -1.6,
-  "feels": -6,
-  "wind": 13.6,
-  "gust": 32,
+  "temp": -1.2,
+  "feels": -5.8,
+  "wind": 15,
+  "gust": 34.6,
   "visibility": 12200,
   "snowDepth": 0.0315,
   "snowfall": 0,
@@ -93,9 +93,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -2°C (feels -6°C), wind 14 km/h",
+  "summary": "cloudy, -1°C (feels -6°C), wind 15 km/h",
   "seedSnowpack": 0.1034,
-  "fetchedAt": "2027-01-02T04:30:16.817Z",
+  "fetchedAt": "2027-01-02T04:35:27.988Z",
   "stale": false
  },
  "now": {
@@ -6696,7 +6696,7 @@
   {
    "id": "gift-13",
    "name": "a sealed packet",
-   "kind": "packet",
+   "kind": "parcel",
    "color": "#d97b2f",
    "from": "Free",
    "at": "2026-12-22T04:05:32.457Z",
@@ -6705,7 +6705,7 @@
   {
    "id": "gift-14",
    "name": "a sealed packet",
-   "kind": "packet",
+   "kind": "parcel",
    "color": "#d98aa6",
    "from": "Free",
    "at": "2026-12-22T04:05:32.457Z",
@@ -6714,7 +6714,7 @@
   {
    "id": "gift-15",
    "name": "a sealed packet",
-   "kind": "packet",
+   "kind": "parcel",
    "color": "#3f6a9a",
    "from": "a visitor",
    "at": "2026-12-22T04:15:26.777Z",
@@ -6732,7 +6732,7 @@
   {
    "id": "gift-22",
    "name": "spinning porcelain top",
-   "kind": "parcel",
+   "kind": "top",
    "color": "#7a4f2c",
    "from": "Ryf",
    "at": "2026-12-24T05:10:18.951Z",
