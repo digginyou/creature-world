@@ -210,10 +210,10 @@ export function townLayout() {
             floors: roll0 < 0.2 ? 1 : roll0 < 0.65 ? 2 : 3,
             shop: r() < 0.72, sign: null, cinema: false, house: false, setback: setback0,
           }));
-          x = namedLot.x + namedLot.w / 2 + between(1.1, 1.8);
+          x = namedLot.x + namedLot.w / 2 + between(1.5, 2.5);
           continue;
         }
-        if (namedLot) { x = namedLot.x + namedLot.w / 2 + between(1.1, 1.8); continue; }
+        if (namedLot) { x = namedLot.x + namedLot.w / 2 + between(1.5, 2.5); continue; }
         const cx = x + w / 2;
         const d = between(5.4, 7.6);
         const setback = between(0, 1.8);
@@ -224,7 +224,7 @@ export function townLayout() {
           floors: roll < 0.14 ? 1 : roll < 0.55 ? 2 : roll < 0.84 ? 3 : 4,
           shop: r() < 0.72, sign: null, cinema: false, house: false, setback,
         }));
-        x += w + between(1.1, 2.4);
+        x += w + between(1.6, 3.0);
       }
     }
   }

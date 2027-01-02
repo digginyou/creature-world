@@ -16,6 +16,7 @@ import { deckHeight, bridgeBlockers } from './crossings.js?v=20270101b';
 import { lookoutGround } from './townLayout.js?v=20270101b';
 import { shopFloorY } from './shopData.js?v=20270101b';
 import { buildShops } from './shops.js?v=20270101b';
+import { buildCardShop } from './structures.js?v=20270101b';
 import { buildTown } from './town.js?v=20270101b';
 import { buildCafeBakery, buildKeepers } from './cafe.js?v=20270101b';
 import { keeperBlockers } from './townLifeData.js?v=20270101b';
@@ -120,6 +121,7 @@ buildHouse(scene, anim, snowables);
 buildReadingGarden(scene, anim, snowables);
 buildOutdoors(scene, { quality, uniforms, snowables, anim });
 buildShops(scene, snowables, anim);
+buildCardShop(scene, anim);
 buildTown(scene, anim);
 buildCafeBakery(scene, anim); // Phase 1: café/bakery interiors
 // Christmas in Winterpeg (Dec 24): decorations stand Dec 1-Jan 2
@@ -878,6 +880,25 @@ function frameBody(now) {
     stepVisitor(visitor, walkInput, dt, blockers, visitorGround(visitor.x, visitor.z));
     // map unlocks: feet inside an enterable, checked twice a second
     if (frameNo % 30 === 0) ui.noteVisitorPlace(visitor.x, visitor.z);
+    // fade into the card shop page when the visitor steps inside the building
+    if (mode === 'explore' && !window.__fadingToShop) {
+      const dx = visitor.x - 3.8, dz = visitor.z - 1.6;
+      if (dx * dx + dz * dz < 2.4 * 2.4) {
+        window.__fadingToShop = true;
+        document.body.style.transition = 'opacity 0.6s ease';
+        document.body.style.opacity = '0';
+        setTimeout(() => { window.location.href = './shop.html'; }, 600);
+      }
+    }
+    // card shop enter: if visitor is inside the building, fade to shop page
+    if (mode === 'explore' && Math.abs(visitor.x - 3.8) < 2.2 && Math.abs(visitor.z - 1.6) < 1.8) {
+      if (!window.__shopFading) {
+        window.__shopFading = true;
+        document.body.style.transition = 'opacity 0.8s';
+        document.body.style.opacity = '0';
+        setTimeout(() => { window.location.href = './shop.html'; }, 800);
+      }
+    }
     updateWalkMarker(performance.now() / 1000);
     placeExploreCamera(dt);
     zone = zoneAt(visitor.x, visitor.z);
