@@ -1,58 +1,58 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-02T11:10:15.995Z",
- "lastDecisionAt": "2027-01-02T11:10:15.995Z",
- "ticks": 739,
+ "updatedAt": "2027-01-02T11:55:16.884Z",
+ "lastDecisionAt": "2027-01-02T11:55:16.884Z",
+ "ticks": 740,
  "name": "Noodle",
- "energy": 97,
+ "energy": 94,
  "needs": {
-  "hunger": 94,
-  "happiness": 78,
-  "curiosity": 4
+  "hunger": 100,
+  "happiness": 72,
+  "curiosity": 0
  },
  "personality": {
   "traits": {
    "bravery": 41.1,
-   "tidiness": 74.64,
-   "pride": 70.74,
+   "tidiness": 74.69,
+   "pride": 70.78,
    "sentimentality": 74.99,
    "mischief": 46,
-   "sociability": 63.29
+   "sociability": 63.26
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -85.3,
+    "strength": -85.5,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 46.2,
+    "strength": 46.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.7,
+    "strength": 39.6,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 31.8,
+    "strength": 31.7,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 18.9,
+    "strength": 18.8,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -9.6,
+    "strength": -9.5,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 3.3,
+    "strength": 3.2,
     "kind": "food"
    }
   ],
@@ -78,7 +78,7 @@
   "temp": -0.6,
   "feels": -5.3,
   "wind": 17,
-  "gust": 41.4,
+  "gust": 41.8,
   "visibility": 12200,
   "snowDepth": 0.0315,
   "snowfall": 0,
@@ -89,27 +89,19 @@
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -1°C (feels -5°C), wind 17 km/h",
-  "seedSnowpack": 0.0466,
-  "fetchedAt": "2027-01-02T11:30:13.124Z",
+  "seedSnowpack": 0.0162,
+  "fetchedAt": "2027-01-02T11:55:18.561Z",
   "stale": false
  },
  "now": {
-  "location": "shops",
-  "activity": "buying building fabric at Timber & Tack",
-  "thought": "I am buying building fabric at Timber & Tack. I take it one small step at a time, and my long arms help more than they hinder. Walter is at the counter, and I am trying to look like a creature with a plan.",
-  "say": "Walter, two bolts of fabric please, and do not let them chatter.",
-  "mood": "proud",
-  "source": "gemini",
-  "shop": {
-   "id": "hardware",
-   "action": "buy"
-  },
-  "keeper": {
-   "id": "walter",
-   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
-  }
+  "location": "home",
+  "activity": "working on patchwork quilt",
+  "thought": "The spinning top from Ryf has made my floorboards feel like a dance floor for tiny philosophers. I am carefully aligning fabric patches while my long arms keep score.",
+  "say": "My patchwork quilt requires absolute geometric bravery today.",
+  "mood": "cheerful",
+  "source": "gemini"
  },
- "nextCuriosity": "how wool decides to curl",
+ "nextCuriosity": "how quilt squares reach consensus",
  "books": [
   {
    "id": "book-2",
@@ -2574,14 +2566,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-20T20:10:13.660Z",
-   "clock": "2026-12-20 15:10",
-   "location": "shops",
-   "text": "My impossibly lengthy arms make carrying awkward parcels resemble a structural failure, but my glazed head refuses to drop a single coin.",
-   "source": "gemini",
-   "weather": "clear, 0°C (feels -6°C), wind 19 km/h"
-  },
   {
    "at": "2026-12-20T20:55:13.976Z",
    "clock": "2026-12-20 15:55",
@@ -5805,6 +5789,14 @@
    "text": "I am buying building fabric at Timber & Tack. I take it one small step at a time, and my long arms help more than they hinder. Walter is at the counter, and I am trying to look like a creature with a plan.",
    "source": "gemini",
    "weather": "cloudy, -1°C (feels -5°C), wind 17 km/h"
+  },
+  {
+   "at": "2027-01-02T11:55:16.884Z",
+   "clock": "2027-01-02 06:55",
+   "location": "home",
+   "text": "The spinning top from Ryf has made my floorboards feel like a dance floor for tiny philosophers. I am carefully aligning fabric patches while my long arms keep score.",
+   "source": "gemini",
+   "weather": "cloudy, -1°C (feels -5°C), wind 17 km/h"
   }
  ],
  "self": "I am Noodle, a round porcelain creature drifting deeper into the quiet art of stitching and spatial harmony. Every thread in my collection receives a polite inspection before I allow it to touch the patchwork quilt taking shape across my floorboards. I find immense comfort in the heavy silence of winter and the companionship of my small wooden furniture, though uncalibrated angles and biting drafts remain my constant trials. I am becoming more patient with my needles, letting each stitch settle into its own quiet rhythm.",
@@ -5812,10 +5804,10 @@
  "reflectedAt": "2027-01-02T04:00:23.956Z",
  "reno": {
   "stage": 5,
-  "progress": 52,
+  "progress": 53,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
-  "note": "Polished the new window casing until it gleamed with unwarranted authority."
+  "note": "Nailed two extra decorative shingles above the window just because they looked lonely."
  },
  "wood": 0,
  "forest": {
@@ -6007,16 +5999,17 @@
    "name": "Patchwork Quilt",
    "why": "A patchwork quilt for the bed, because nobody has ever been sad under one.",
    "builds": "quilt",
-   "progress": 9,
+   "progress": 11,
    "startedAt": "2027-01-01T22:20:55.533Z",
    "needs": {
     "fabric": 2,
     "string": 1
    },
    "got": {
-    "string": 1
+    "string": 1,
+    "fabric": 1
    },
-   "note": "Stitched twenty patches together into a formidable square of warmth."
+   "note": "Sewing the first batch of patterned patches onto the quilt base with extreme formality."
   }
  ],
  "structures": [
@@ -7170,12 +7163,7 @@
    "clock": "2027-01-02 06:10"
   }
  ],
- "parcel": {
-  "items": [
-   "fabric"
-  ],
-  "at": "2027-01-02T11:10:15.995Z"
- },
+ "parcel": null,
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -7264,7 +7252,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-02T11:10:15.995Z"
+  "at": "2027-01-02T11:55:16.884Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7391,8 +7379,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My long fingers were built for holding receipts.",
-  "A shop counter is just a very small stage.",
-  "Coins are heavy because they are full of opinions."
+  "Who left this square here on purpose?",
+  "Needles have their own opinions.",
+  "I am sixty percent thread."
  ]
 }
