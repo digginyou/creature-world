@@ -29,12 +29,15 @@
     .claim { margin-top:6px; }
     .claim button { font:inherit; font-size:12px; color:var(--dim); background:transparent; border:1px solid transparent; border-radius:8px; padding:4px 8px; cursor:pointer; }
     .claim button:hover { color:var(--flame); border-color:var(--edge); }
+    .exit { position:fixed; top:16px; right:16px; font:inherit; color:var(--ink); background:rgba(24,17,11,.9); border:1px solid var(--edge); border-radius:10px; padding:10px 14px; cursor:pointer; z-index:10; }
+    .exit:hover { border-color:var(--flame); }
     .back { margin-top:22px; display:inline-block; font:inherit; color:var(--ink); background:rgba(24,17,11,.78); border:1px solid var(--edge); border-radius:10px; padding:10px 14px; text-decoration:none; }
     .back:hover { border-color:var(--flame); }
     .note { width:min(560px,92vw); color:var(--dim); font-style:italic; text-align:center; margin-top:8px; }
   </style>
 </head>
 <body>
+  <button class="exit" id="exitShop">Exit shop</button>
   <h1>Noodle's Shop</h1>
   <p class="sign">Cards he has made. Anyone may look. Only the visitor who left the gift may take one home.</p>
 
@@ -110,6 +113,10 @@
       if (!email) return;
       const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.href } });
       alert(error ? error.message : 'Check your email for the sign-in link.');
+    };
+
+    document.getElementById('exitShop').onclick = () => {
+      window.location.href = './?view=home';
     };
 
     function statusLine(card) {
