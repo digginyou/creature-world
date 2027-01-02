@@ -1,13 +1,13 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-02T04:50:24.711Z",
- "lastDecisionAt": "2027-01-02T04:50:24.711Z",
- "ticks": 731,
+ "updatedAt": "2027-01-02T05:36:19.894Z",
+ "lastDecisionAt": "2027-01-02T05:36:19.894Z",
+ "ticks": 732,
  "name": "Noodle",
- "energy": 55,
+ "energy": 64,
  "needs": {
-  "hunger": 74,
-  "happiness": 73,
+  "hunger": 76,
+  "happiness": 74,
   "curiosity": 0
  },
  "personality": {
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -86.1,
+    "strength": -86,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 47,
+    "strength": 46.9,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.5,
+    "strength": 40.4,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 32.6,
+    "strength": 32.5,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 19.7,
+    "strength": 19.6,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -10.4,
+    "strength": -10.3,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.1,
+    "strength": 4,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 2.6,
+    "strength": 2.5,
     "kind": "thing"
    }
   ],
@@ -94,14 +94,14 @@
   "sky": "cloudy",
   "alerts": [],
   "summary": "cloudy, -1°C (feels -6°C), wind 16 km/h",
-  "seedSnowpack": 0.1034,
-  "fetchedAt": "2027-01-02T05:30:14.432Z",
+  "seedSnowpack": 0.0524,
+  "fetchedAt": "2027-01-02T05:36:20.791Z",
   "stale": false
  },
  "now": {
   "location": "home",
   "activity": "sleeping",
-  "thought": "zzz... five more winters...",
+  "thought": "zzz... the gears are made of cheese...",
   "say": "mmf... I am a closed book...",
   "mood": "sleepy",
   "source": "instinct"
@@ -5792,6 +5792,14 @@
    "clock": "2027-01-01 23:50",
    "location": "home",
    "text": "zzz... five more winters...",
+   "source": "instinct",
+   "weather": "cloudy, -1°C (feels -6°C), wind 16 km/h"
+  },
+  {
+   "at": "2027-01-02T05:36:19.894Z",
+   "clock": "2027-01-02 00:36",
+   "location": "home",
+   "text": "zzz... the gears are made of cheese...",
    "source": "instinct",
    "weather": "cloudy, -1°C (feels -6°C), wind 16 km/h"
   }
