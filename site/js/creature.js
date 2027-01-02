@@ -13,14 +13,14 @@ const mouthMat = std(0x3a2220, { rough: 0.6 });
 const armTexture = canvasTexture(16, 256, (g, w, h) => {
   // pale at the shoulder, inky by the wrist
   const grad = g.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0, '#dedad3');
-  grad.addColorStop(0.3, '#8f8a84');
-  grad.addColorStop(0.62, '#2b2826');
+  grad.addColorStop(0, '#c9c3b9');
+  grad.addColorStop(0.3, '#4c4742');
+  grad.addColorStop(0.6, '#211e1c');
   grad.addColorStop(1, '#1d1b19');
   g.fillStyle = grad;
   g.fillRect(0, 0, w, h);
 });
-const handMat = std(0x262321, { rough: 0.42, metal: 0.05 });
+const handMat = std(0x1b1917, { rough: 0.5 });
 
 const eyeTexture = canvasTexture(512, 256, (g, w, h) => {
   g.fillStyle = '#e8e2d8';
