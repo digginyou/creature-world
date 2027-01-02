@@ -1,24 +1,38 @@
 // Him. Porcelain head, big brown eyes, stitched round ears, dark vest, very long dark hands.
-import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js?v=20270102d';
-import { expressionFor } from './expression.js?v=20270102d';
-import { workGrip, contactToHips, hipsToWorld, raiseAboveBench, workToolOrientation, TOOL_TIP_LOCAL } from './buildStages.js?v=20270102d';
+import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js?v=20270102e';
+import { expressionFor } from './expression.js?v=20270102e';
+import { workGrip, contactToHips, hipsToWorld, raiseAboveBench, workToolOrientation, TOOL_TIP_LOCAL } from './buildStages.js?v=20270102e';
 
-const porcelain = new THREE.MeshPhysicalMaterial({ color: 0xebe8e3, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.28, sheen: 0.35, sheenColor: new THREE.Color(0xd9cfcf) });
+const porcelain = new THREE.MeshPhysicalMaterial({ color: 0xf0ece6, roughness: 0.22, clearcoat: 0.85, clearcoatRoughness: 0.18, sheen: 0.4, sheenColor: new THREE.Color(0xe4d8d0), reflectivity: 0.25 });
 const felt = std(0x9a958a, { map: TEX.weave, rough: 1, bump: 2.5 });
 const vest = std(0x23241e, { map: TEX.weave, rough: 0.95, bump: 2.5, side: THREE.DoubleSide });
 const thread = std(0x4a3d30, { rough: 1 });
 const button = std(0x4a3826, { rough: 0.45, metal: 0.25 });
 const mouthMat = std(0x3a2220, { rough: 0.6 });
 
-const armTexture = canvasTexture(16, 256, (g, w, h) => {
-  // pale at the shoulder, inky by the wrist
+const armTexture = canvasTexture(64, 512, (g, w, h) => {
+  // pale porcelain at the shoulder, deepening to ink by the wrist
   const grad = g.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0, '#c9c3b9');
-  grad.addColorStop(0.3, '#4c4742');
-  grad.addColorStop(0.6, '#211e1c');
-  grad.addColorStop(1, '#1d1b19');
+  grad.addColorStop(0, '#d4cfc6');
+  grad.addColorStop(0.22, '#7a736c');
+  grad.addColorStop(0.45, '#3a3532');
+  grad.addColorStop(0.7, '#221f1d');
+  grad.addColorStop(1, '#1a1816');
   g.fillStyle = grad;
   g.fillRect(0, 0, w, h);
+  // fine dark hairs along the lower half
+  g.strokeStyle = 'rgba(30,26,24,0.55)';
+  g.lineWidth = 0.6;
+  for (let i = 0; i < 90; i += 1) {
+    const y = h * (0.38 + Math.random() * 0.55);
+    const x = Math.random() * w;
+    const len = 4 + Math.random() * 14;
+    const ang = -0.4 + Math.random() * 0.8;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+    g.stroke();
+  }
 });
 const handMat = std(0x1b1917, { rough: 0.5 });
 
@@ -75,21 +89,29 @@ function place(mesh, a, b) {
 
 function makeHand(parent, side) {
   const hand = group(parent);
-  ball(hand, 0.052, handMat, [0, 0, 0], [0.95, 0.8, 1], 12);
+  ball(hand, 0.048, handMat, [0, 0, 0], [0.92, 0.75, 1], 14);
   const fingers = [];
-  const layout = [[-0.058, 0.52], [-0.018, 0.58], [0.024, 0.55], [0.060, 0.48]];
-  for (const [x, len] of layout) {
-    const root = group(hand, [x, -0.02, 0.025]);
-    root.rotation.z = x * 2.8;
-    cyl(root, 0.011, 0.007, len * 0.55, handMat, [0, -len * 0.275, 0], [0, 0, 0], 8);
-    const tip = group(root, [0, -len * 0.55, 0]);
-    ball(tip, 0.013, handMat, [0, 0, 0], null, 8);
-    add(tip, new THREE.ConeGeometry(0.008, len * 0.55, 8), handMat, [0, -len * 0.27, 0], [Math.PI, 0, 0]);
+  const layout = [[-0.055, 0.62], [-0.016, 0.68], [0.022, 0.65], [0.056, 0.56]];
+  for (const [x, total] of layout) {
+    const root = group(hand, [x, -0.015, 0.02]);
+    root.rotation.z = x * 2.4;
+    // three tapered segments with small joint balls
+    let y = 0;
+    let r = 0.010;
+    for (let s = 0; s < 3; s += 1) {
+      const segLen = total * (0.38 - s * 0.04);
+      cyl(root, r, r * 0.72, segLen, handMat, [0, y - segLen / 2, 0], [0, 0, 0], 8);
+      if (s < 2) ball(root, r * 0.9, handMat, [0, y - segLen, 0], null, 8);
+      y -= segLen;
+      r *= 0.78;
+    }
+    const tip = group(root, [0, y, 0]);
+    add(tip, new THREE.ConeGeometry(r * 1.1, total * 0.22, 8), handMat, [0, -total * 0.11, 0], [Math.PI, 0, 0]);
     fingers.push({ root, tip });
   }
-  const thumb = group(hand, [-side * 0.065, 0, 0]);
-  thumb.rotation.z = -side * 0.85;
-  add(thumb, new THREE.ConeGeometry(0.014, 0.24, 8), handMat, [0, -0.11, 0], [Math.PI, 0, 0]);
+  const thumb = group(hand, [-side * 0.062, 0.01, 0]);
+  thumb.rotation.z = -side * 0.75;
+  add(thumb, new THREE.ConeGeometry(0.012, 0.28, 8), handMat, [0, -0.14, 0], [Math.PI, 0, 0]);
   return { hand, fingers };
 }
 
@@ -201,12 +223,20 @@ export function makeCreature() {
   const arms = [-1, 1].map((side) => {
     const shoulder = new THREE.Vector3(side * 0.24, 0.35, 0);
     ball(hips, 0.066, porcelain, shoulder.toArray(), null, 14);
-    const upper = segment(hips, 0.038, 0.024, std(0xffffff, { map: armTexture, rough: 0.5 }), 0, 0.5);
-    const lower = segment(hips, 0.024, 0.018, upper.material, 0.5, 1);
-    const elbowBall = ball(hips, 0.032, std(0x4a4541, { rough: 0.5 }), [0, 0, 0], null, 12);
+    const upper = segment(hips, 0.036, 0.022, std(0xffffff, { map: armTexture, rough: 0.45 }), 0, 0.5);
+    const lower = segment(hips, 0.022, 0.015, upper.material, 0.5, 1);
+    const elbowBall = ball(hips, 0.028, std(0x4a4541, { rough: 0.5 }), [0, 0, 0], null, 12);
+    // a few fine dark hairs along the lower arm
+    for (let i = 0; i < 7; i += 1) {
+      const hair = add(hips, new THREE.CylinderGeometry(0.0012, 0.0006, 0.045 + Math.random() * 0.03, 4), handMat, [0, 0, 0]);
+      hair.userData.hair = true;
+      hair.userData.side = side;
+      hair.userData.t = i / 7;
+    }
     const { hand, fingers } = makeHand(hips, side);
     return {
       side, shoulder, upper, lower, elbowBall, hand, fingers,
+      hairs: hips.children.filter(c => c.userData.hair && c.userData.side === side),
       elbow: new THREE.Vector3(side * 0.5, 0.05, 0), wrist: new THREE.Vector3(side * 0.52, -0.2, 0.1),
     };
   });
@@ -530,6 +560,16 @@ export function makeCreature() {
       place(a.upper, a.shoulder, a.elbow);
       place(a.lower, a.elbow, a.wrist);
       a.elbowBall.position.copy(a.elbow);
+      // lay the fine hairs along the lower arm
+      for (const hair of a.hairs ?? []) {
+        const t = hair.userData.t ?? 0.5;
+        const p = a.elbow.clone().lerp(a.wrist, 0.25 + t * 0.6);
+        hair.position.copy(p);
+        const dir = a.wrist.clone().sub(a.elbow).normalize();
+        const side = new THREE.Vector3(dir.z, 0, -dir.x).normalize();
+        hair.position.addScaledVector(side, (t - 0.5) * 0.018);
+        hair.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), side);
+      }
       a.hand.position.copy(a.wrist);
       a.hand.rotation.x = (pose === 'think' || pose === 'write') && i === 1 ? -2.25 : pose === 'tinker' && work ? (i === 1 ? -1.05 : -0.95) : pose === 'read' || pose === 'tinker' || pose === 'garden' ? -0.9 : pose === 'wave' ? Math.PI : -0.1;
       a.fingers.forEach((f, n) => {
