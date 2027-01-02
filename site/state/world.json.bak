@@ -80,11 +80,11 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -2.1,
+  "temp": -2.3,
   "feels": -6.6,
-  "wind": 13.8,
-  "gust": 32,
-  "visibility": 12900,
+  "wind": 11.6,
+  "gust": 34.2,
+  "visibility": 12400,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
@@ -93,9 +93,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -2°C (feels -7°C), wind 14 km/h",
+  "summary": "cloudy, -2°C (feels -7°C), wind 12 km/h",
   "seedSnowpack": 0.1034,
-  "fetchedAt": "2027-01-02T02:25:14.191Z",
+  "fetchedAt": "2027-01-02T02:30:53.236Z",
   "stale": false
  },
  "now": {
@@ -5139,14 +5139,6 @@
    "at": "2026-12-30T15:50:38.026Z",
    "clock": "2026-12-30 10:50",
    "location": "workbench",
-   "text": "I still think about that day in the park. Past me had no idea. Present me barely does.",
-   "source": "callback",
-   "weather": "cloudy, -5°C (feels -10°C), wind 15 km/h"
-  },
-  {
-   "at": "2026-12-30T15:50:38.026Z",
-   "clock": "2026-12-30 10:50",
-   "location": "workbench",
    "text": "I am hammering a tiny wooden wedge into the bookshelf frame with the emotional gravity of sealing a structural vault against an impending ice age. The clamps watch me in silence.",
    "source": "gemini",
    "weather": "cloudy, -5°C (feels -10°C), wind 15 km/h"
@@ -5342,14 +5334,6 @@
    "text": "zzz... winter is outside. I am not...",
    "source": "instinct",
    "weather": "cloudy, -3°C (feels -8°C), wind 15 km/h"
-  },
-  {
-   "at": "2026-12-31T11:05:52.641Z",
-   "clock": "2026-12-31 06:05",
-   "location": "park",
-   "text": "A Garden for Spring, chapter done: Dreaming over the seed catalogue. June lent me the seed catalogue and I have circled everything. The garden is currently a snowbank with ambitions. We begin with paper. Next, when it comes: Trays on the windowsill.",
-   "source": "phase3",
-   "weather": "cloudy, -4°C (feels -8°C), wind 13 km/h"
   },
   {
    "at": "2026-12-31T11:05:52.641Z",
@@ -5557,14 +5541,6 @@
    "at": "2027-01-01T05:00:13.474Z",
    "clock": "2027-01-01 00:00",
    "location": "home",
-   "text": "Used the spinning porcelain top from Ryf again today. Yesterday it was a gift. Today it is furniture with a fan club.",
-   "source": "callback-named",
-   "weather": "cloudy, -4°C (feels -8°C), wind 14 km/h"
-  },
-  {
-   "at": "2027-01-01T05:00:13.474Z",
-   "clock": "2027-01-01 00:00",
-   "location": "home",
    "text": "The wind chime made of 3 hollow bamboo tubes of varying length from Ryf has survived its first night here. It has a place, a purpose, and seniority over the spoons.",
    "source": "callback-named",
    "weather": "cloudy, -4°C (feels -8°C), wind 14 km/h"
@@ -5661,14 +5637,6 @@
    "at": "2027-01-01T14:15:24.019Z",
    "clock": "2027-01-01 09:15",
    "location": "home",
-   "text": "A Garden for Spring, chapter done: Trays on the windowsill. Seed trays on the windowsill, labelled in my best handwriting. Nothing has sprouted. I check hourly. The seeds are playing it cool. Next, when it comes: First bed, first row.",
-   "source": "phase3",
-   "weather": "cloudy, -5°C (feels -9°C), wind 8 km/h"
-  },
-  {
-   "at": "2027-01-01T14:15:24.019Z",
-   "clock": "2027-01-01 09:15",
-   "location": "home",
    "text": "I am entirely convinced that my house siding has developed opinions on the weather, judging by the way the clapboard groans every time the thermometer considers dropping another degree.",
    "source": "gemini",
    "weather": "cloudy, -5°C (feels -9°C), wind 8 km/h"
@@ -5688,14 +5656,6 @@
    "text": "I have devised an utterly foolproof plan to train my surplus pebbles to guard my vegetable seeds by glaring at them through the glass jars.",
    "source": "gemini",
    "weather": "cloudy, -4°C (feels -8°C), wind 11 km/h"
-  },
-  {
-   "at": "2027-01-01T16:40:14.162Z",
-   "clock": "2027-01-01 11:40",
-   "location": "workbench",
-   "text": "My long arms excel at balancing small stones without my porcelain head getting dizzy. I added a flat frost-crystal to the stack; it looks very wise and judgmental.",
-   "source": "gemini",
-   "weather": "cloudy, -4°C (feels -9°C), wind 13 km/h"
   },
   {
    "at": "2027-01-01T16:40:14.162Z",
@@ -5799,6 +5759,16 @@
    "location": "home",
    "text": "The parcel has surrendered its string, and I feel like an architect of coziness. I am laying out fabric patches. I suspect if I stitch fast enough, the thread might gain consciousness and start telling its own stories of the loom.",
    "source": "gemini",
+   "weather": "cloudy, -2°C (feels -7°C), wind 14 km/h"
+  },
+  {
+   "at": "2027-01-02T02:26:40.814Z",
+   "clock": "2027-01-01 21:25",
+   "location": "home",
+   "text": "I took a photograph. My new string and fabric, finally home and ready to become something warmer than winter.",
+   "id": "photo-31",
+   "photoId": 31,
+   "source": "camera",
    "weather": "cloudy, -2°C (feels -7°C), wind 14 km/h"
   }
  ],
@@ -6342,12 +6312,23 @@
    {
     "id": 31,
     "caption": "My new string and fabric, finally home and ready to become something warmer than winter.",
-    "takenAt": "2027-01-02T02:25:13.337Z",
+    "takenAt": "2027-01-02T02:26:40.814Z",
     "clock": "2027-01-01 21:25",
     "location": "home",
     "activity": "unwrapping string and starting quilt",
-    "file": null,
-    "diaryId": "photo-31"
+    "file": "31.jpg",
+    "diaryId": "photo-31",
+    "quality": {
+     "mean": 0.072,
+     "white": 0,
+     "detail": 0.0162,
+     "pass": true,
+     "daylight": false,
+     "dark": 0.795,
+     "width": 1600,
+     "height": 900,
+     "bytes": 212791
+    }
    }
   ],
   "nextId": 32,

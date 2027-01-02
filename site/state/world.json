@@ -80,11 +80,11 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -2.1,
+  "temp": -2.3,
   "feels": -6.6,
-  "wind": 13.8,
-  "gust": 32,
-  "visibility": 12900,
+  "wind": 11.6,
+  "gust": 34.2,
+  "visibility": 12400,
   "snowDepth": 0.0315,
   "snowfall": 0,
   "code": 3,
@@ -93,9 +93,9 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -2°C (feels -7°C), wind 14 km/h",
+  "summary": "cloudy, -2°C (feels -7°C), wind 12 km/h",
   "seedSnowpack": 0.1034,
-  "fetchedAt": "2027-01-02T02:25:14.191Z",
+  "fetchedAt": "2027-01-02T02:30:53.236Z",
   "stale": false
  },
  "now": {
@@ -5762,14 +5762,14 @@
    "weather": "cloudy, -2°C (feels -7°C), wind 14 km/h"
   },
   {
-   "id": "photo-31",
-   "photoId": 31,
    "at": "2027-01-02T02:26:40.814Z",
    "clock": "2027-01-01 21:25",
    "location": "home",
    "text": "I took a photograph. My new string and fabric, finally home and ready to become something warmer than winter.",
-   "weather": "cloudy, -2°C (feels -7°C), wind 14 km/h",
-   "source": "camera"
+   "id": "photo-31",
+   "photoId": 31,
+   "source": "camera",
+   "weather": "cloudy, -2°C (feels -7°C), wind 14 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
@@ -6321,10 +6321,10 @@
     "quality": {
      "mean": 0.072,
      "white": 0,
-     "dark": 0.795,
      "detail": 0.0162,
-     "daylight": false,
      "pass": true,
+     "daylight": false,
+     "dark": 0.795,
      "width": 1600,
      "height": 900,
      "bytes": 212791
