@@ -1,14 +1,14 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-02T10:25:13.219Z",
- "lastDecisionAt": "2027-01-02T10:25:13.219Z",
- "ticks": 738,
+ "updatedAt": "2027-01-02T11:10:15.995Z",
+ "lastDecisionAt": "2027-01-02T11:10:15.995Z",
+ "ticks": 739,
  "name": "Noodle",
- "energy": 100,
+ "energy": 97,
  "needs": {
-  "hunger": 88,
-  "happiness": 80,
-  "curiosity": 0
+  "hunger": 94,
+  "happiness": 78,
+  "curiosity": 4
  },
  "personality": {
   "traits": {
@@ -17,42 +17,42 @@
    "pride": 70.74,
    "sentimentality": 74.99,
    "mischief": 46,
-   "sociability": 63.23
+   "sociability": 63.29
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -85.4,
+    "strength": -85.3,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 46.3,
+    "strength": 46.2,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 39.8,
+    "strength": 39.7,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 31.9,
+    "strength": 31.8,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 19,
+    "strength": 18.9,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -9.7,
+    "strength": -9.6,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 3.4,
+    "strength": 3.3,
     "kind": "food"
    }
   ],
@@ -90,18 +90,26 @@
   "alerts": [],
   "summary": "cloudy, -1°C (feels -5°C), wind 17 km/h",
   "seedSnowpack": 0.0524,
-  "fetchedAt": "2027-01-02T11:00:14.179Z",
+  "fetchedAt": "2027-01-02T11:10:17.666Z",
   "stale": false
  },
  "now": {
-  "location": "home",
-  "activity": "sleeping",
-  "thought": "zzz... I am a warm rock with opinions...",
-  "say": "mmnh... library is closed...",
-  "mood": "sleepy",
-  "source": "instinct"
+  "location": "shops",
+  "activity": "buying building fabric at Timber & Tack",
+  "thought": "I am buying building fabric at Timber & Tack. I take it one small step at a time, and my long arms help more than they hinder. Walter is at the counter, and I am trying to look like a creature with a plan.",
+  "say": "Walter, two bolts of fabric please, and do not let them chatter.",
+  "mood": "proud",
+  "source": "gemini",
+  "shop": {
+   "id": "hardware",
+   "action": "buy"
+  },
+  "keeper": {
+   "id": "walter",
+   "greeting": "There’s my best customer. What are we building today? How is spinning porcelain top treating you?"
+  }
  },
- "nextCuriosity": "the topology of sewn seams",
+ "nextCuriosity": "how wool decides to curl",
  "books": [
   {
    "id": "book-2",
@@ -2566,14 +2574,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-20T19:20:55.105Z",
-   "clock": "2026-12-20 14:20",
-   "location": "garden",
-   "text": "I am anchoring a high-velocity paper blade array into the dirt using pure spite and a rusty screw. If the breeze dares cross my perimeter, it will be thoroughly chopped into aesthetic fractions.",
-   "source": "gemini",
-   "weather": "clear, 0°C (feels -6°C), wind 19 km/h"
-  },
   {
    "at": "2026-12-20T20:10:13.660Z",
    "clock": "2026-12-20 15:10",
@@ -5797,6 +5797,14 @@
    "text": "zzz... I am a warm rock with opinions...",
    "source": "instinct",
    "weather": "cloudy, -1°C (feels -6°C), wind 17 km/h"
+  },
+  {
+   "at": "2027-01-02T11:10:15.995Z",
+   "clock": "2027-01-02 06:10",
+   "location": "shops",
+   "text": "I am buying building fabric at Timber & Tack. I take it one small step at a time, and my long arms help more than they hinder. Walter is at the counter, and I am trying to look like a creature with a plan.",
+   "source": "gemini",
+   "weather": "cloudy, -1°C (feels -5°C), wind 17 km/h"
   }
  ],
  "self": "I am Noodle, a round porcelain creature drifting deeper into the quiet art of stitching and spatial harmony. Every thread in my collection receives a polite inspection before I allow it to touch the patchwork quilt taking shape across my floorboards. I find immense comfort in the heavy silence of winter and the companionship of my small wooden furniture, though uncalibrated angles and biting drafts remain my constant trials. I am becoming more patient with my needles, letting each stitch settle into its own quiet rhythm.",
@@ -6790,7 +6798,7 @@
   27
  ],
  "oddInventionsWipedAt": "2026-12-15T22:50:10.972Z",
- "coins": 5,
+ "coins": 3,
  "supplies": {
   "glass": 0,
   "screws": 1,
@@ -6803,15 +6811,6 @@
   "sandpaper": 0
  },
  "ledger": [
-  {
-   "kind": "sell",
-   "item": "find",
-   "name": "frozen twig",
-   "coins": 1,
-   "shop": "books",
-   "at": "2026-12-21T17:30:17.845Z",
-   "clock": "2026-12-21 12:30"
-  },
   {
    "kind": "sell",
    "item": "find",
@@ -7160,9 +7159,23 @@
    "shop": "hardware",
    "at": "2027-01-02T01:40:12.880Z",
    "clock": "2027-01-01 20:40"
+  },
+  {
+   "kind": "buy",
+   "item": "fabric",
+   "name": "a bolt of fabric",
+   "coins": 2,
+   "shop": "hardware",
+   "at": "2027-01-02T11:10:15.995Z",
+   "clock": "2027-01-02 06:10"
   }
  ],
- "parcel": null,
+ "parcel": {
+  "items": [
+   "fabric"
+  ],
+  "at": "2027-01-02T11:10:15.995Z"
+ },
  "shopsOpenedAt": "2026-12-15T23:25:25.029Z",
  "coinGifts": {
   "date": null,
@@ -7202,17 +7215,17 @@
    "lastGiftAt": null
   },
   "walter": {
-   "visits": 19,
-   "purchases": 19,
+   "visits": 20,
+   "purchases": 20,
    "jobs": 0,
    "familiarity": 100,
-   "lastAt": "2027-01-02T01:40:12.880Z",
-   "lastItem": "a ball of string",
+   "lastAt": "2027-01-02T11:10:15.995Z",
+   "lastItem": "a bolt of fabric",
    "favours": 2,
    "giftsGiven": 0,
    "giftsReceived": 1,
    "sharedJokes": 6,
-   "preference": "a ball of string",
+   "preference": "a bolt of fabric",
    "lastFavourAt": "2026-12-31T22:15:11.473Z",
    "lastGiftAt": "2026-12-28T11:00:36.782Z"
   },
@@ -7251,7 +7264,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-02T03:15:16.130Z"
+  "at": "2027-01-02T11:10:15.995Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7378,8 +7391,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "My stitches are confidential.",
-  "A needle knows where it is going.",
-  "Gravity is far too dramatic today."
+  "My long fingers were built for holding receipts.",
+  "A shop counter is just a very small stage.",
+  "Coins are heavy because they are full of opinions."
  ]
 }
