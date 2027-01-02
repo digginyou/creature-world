@@ -25,6 +25,9 @@
     .buy { margin-top:6px; font-size:13px; }
     .buy button { font:inherit; font-size:12.5px; color:var(--ink); background:rgba(24,17,11,.9); border:1px solid var(--edge); border-radius:8px; padding:6px 10px; cursor:pointer; margin:2px; }
     .buy button:hover { border-color:var(--flame); }
+    .claim { margin-top:6px; }
+    .claim button { font:inherit; font-size:12px; color:var(--dim); background:transparent; border:1px solid transparent; border-radius:8px; padding:4px 8px; cursor:pointer; }
+    .claim button:hover { color:var(--flame); border-color:var(--edge); }
     .back { margin-top:22px; display:inline-block; font:inherit; color:var(--ink); background:rgba(24,17,11,.78); border:1px solid var(--edge); border-radius:10px; padding:10px 14px; text-decoration:none; }
     .back:hover { border-color:var(--flame); }
     .note { width:min(560px,92vw); color:var(--dim); font-style:italic; text-align:center; margin-top:8px; }
@@ -59,6 +62,19 @@
     const userEl = document.getElementById('user');
     const gallery = document.getElementById('gallery');
     let currentUser = null;
+
+    const CLAIMS_KEY = 'noodle-card-claims';
+    function getClaims() {
+      try { return JSON.parse(localStorage.getItem(CLAIMS_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveClaim(cardId, userId) {
+      const claims = getClaims();
+      claims[cardId] = userId;
+      try { localStorage.setItem(CLAIMS_KEY, JSON.stringify(claims)); } catch {}
+    }
+    function claimedBy(cardId) {
+      return getClaims()[cardId] || null;
+    }
 
     async function refreshUser() {
       const { data } = await supabase.auth.getUser();
@@ -96,12 +112,20 @@
       return 'Still waiting on the shelf.';
     }
 
-    function canBuy(card) {
+    function ownsCard(card) {
       if (!currentUser) return false;
       if (card.visitorId) return card.visitorId === currentUser.id;
+      const claimed = claimedBy(card.id);
+      if (claimed) return claimed === currentUser.id;
       if (!card.visitorName) return false;
       const email = (currentUser.email || '').toLowerCase();
       return email && card.visitorName.toLowerCase().includes(email.split('@')[0]);
+    }
+
+    function canClaim(card) {
+      if (!currentUser || ownsCard(card) || card.purchased) return false;
+      if (card.visitorId) return false;
+      return true;
     }
 
     let allCards = [];
@@ -111,16 +135,28 @@
         return;
       }
       gallery.innerHTML = allCards.map(c => `
-        <div class="card">
+        <div class="card" data-id="${c.id}">
           ${c.image
             ? `<img src="${c.image}" alt="Noodle with ${c.giftName}">`
             : `<div class="placeholder">Art arriving soon<br><small>${c.giftName}</small></div>`}
           <h3>${c.giftName}</h3>
           <div class="reaction">${c.reaction || ''}</div>
           <div class="status">${statusLine(c)}</div>
-          ${canBuy(c) && !c.purchased ? `<div class="buy"><button>Download</button><button>Print & ship</button></div>` : ''}
+          ${ownsCard(c) && !c.purchased ? `<div class="buy"><button>Download</button><button>Print & ship</button></div>` : ''}
+          ${canClaim(c) ? `<div class="claim"><button data-claim="${c.id}">This was me</button></div>` : ''}
         </div>
       `).join('');
+
+      gallery.querySelectorAll('[data-claim]').forEach(btn => {
+        btn.onclick = () => {
+          if (!currentUser) return;
+          const id = btn.dataset.claim;
+          if (confirm('Claim this card as the one you left?')) {
+            saveClaim(id, currentUser.id);
+            renderCards();
+          }
+        };
+      });
     }
 
     fetch('./state/world.json')
