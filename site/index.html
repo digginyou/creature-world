@@ -13,6 +13,13 @@
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
     } }
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    window.supabase = window.supabase.createClient(
+      'https://wjbgpivtxwdbuczkziml.supabase.co',
+      'sb_publishable_-PJTAhhK2UdKusA_yo93aA_3h6e1_Ir'
+    );
+  </script>
 </head>
 <body>
   <canvas id="scene" aria-label="His 3D world. Follow Noodle, or explore on foot: click the ground to walk there, scroll to step, hold mouse to walk, drag to look, or walk with WASD/arrows or the joystick, tap him or his things."></canvas>
@@ -95,7 +102,7 @@
     <button id="closeGuests" aria-label="Close">✕</button>
     <h2>Leave Noodle a note or a small gift</h2>
     <p>He checks his mailbox every few minutes, puts gifts in his world, and replies. Your name and note will be public on this page.</p>
-    <p style="font-style:italic;color:#c0ac8a;font-size:14px;">Sign in on the shop page first if you want this gift linked to your account so you can download or order the card later. <a href="shop.html" style="color:#ffbe66;">Go to the shop</a>.</p>
+    <p style="font-style:italic;color:#c0ac8a;font-size:14px;">Sign in on the shop page first so this gift is linked to your account. <a href="shop.html" style="color:#ffbe66;">Go to the shop to sign in</a>.</p>
     <label>Your name <input id="guestName" type="text" maxlength="28" autocomplete="name" placeholder="e.g. Maya"></label>
     <label>A small gift (optional) <input id="guestItem" type="text" maxlength="60" placeholder="e.g. a small teddy bear"></label>
     <label>Your message <textarea id="guestMessage" rows="3" maxlength="280" placeholder="Say hello. He reads everything."></textarea></label>
