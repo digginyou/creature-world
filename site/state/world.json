@@ -1,63 +1,63 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-02T00:00:37.678Z",
- "lastDecisionAt": "2027-01-02T00:00:37.678Z",
- "ticks": 725,
+ "updatedAt": "2027-01-02T00:50:29.130Z",
+ "lastDecisionAt": "2027-01-02T00:50:29.130Z",
+ "ticks": 726,
  "name": "Noodle",
- "energy": 49,
+ "energy": 46,
  "needs": {
-  "hunger": 46,
-  "happiness": 75,
-  "curiosity": 5
+  "hunger": 52,
+  "happiness": 73,
+  "curiosity": 1
  },
  "personality": {
   "traits": {
    "bravery": 41.1,
-   "tidiness": 74.49,
-   "pride": 70.62,
+   "tidiness": 74.54,
+   "pride": 70.66,
    "sentimentality": 74.99,
    "mischief": 46,
-   "sociability": 63.26
+   "sociability": 63.23
   },
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -85.8,
+    "strength": -86,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 47.6,
+    "strength": 47.5,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 41.1,
+    "strength": 41,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 33.2,
+    "strength": 33.1,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 20.3,
+    "strength": 20.2,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -11,
+    "strength": -10.9,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.7,
+    "strength": 4.6,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 3.2,
+    "strength": 3.1,
     "kind": "thing"
    }
   ],
@@ -95,18 +95,18 @@
   "alerts": [],
   "summary": "cloudy, -3°C (feels -7°C), wind 11 km/h",
   "seedSnowpack": 0.1034,
-  "fetchedAt": "2027-01-02T00:45:29.749Z",
+  "fetchedAt": "2027-01-02T00:50:30.409Z",
   "stale": false
  },
  "now": {
-  "location": "workbench",
-  "activity": "working on candle holder",
-  "thought": "I have devised an ingenious, foolproof method for centering my candle holder using purely gravitational stubbornness. It cannot possibly fail, provided gravity agrees to terms.",
-  "say": "Hello? ...I live here now, apparently.",
-  "mood": "proud",
+  "location": "home",
+  "activity": "using gift spinning top",
+  "thought": "I spun the porcelain top on the floorboards, watching my long, spindly arms cast shadows like knitting needles. It whirled with absolute determination, until it wobbled and collapsed.",
+  "say": "That top has more momentum than my entire left arm.",
+  "mood": "sentimental",
   "source": "gemini"
  },
- "nextCuriosity": "whether beeswax possesses a secret sense of humor",
+ "nextCuriosity": "why spinning objects eventually fall over",
  "books": [
   {
    "id": "book-2",
@@ -2571,14 +2571,6 @@
  ],
  "plants": [],
  "journal": [
-  {
-   "at": "2026-12-20T11:55:35.117Z",
-   "clock": "2026-12-20 06:55",
-   "location": "home",
-   "text": "I have spent forty-two minutes trying to convince a single wall stud that straightness is not a political suggestion. My glazed composure is wearing dangerously thin.",
-   "source": "gemini",
-   "weather": "clear, -5°C (feels -11°C), wind 18 km/h"
-  },
   {
    "at": "2026-12-20T12:45:19.975Z",
    "clock": "2026-12-20 07:45",
@@ -5800,6 +5792,14 @@
    "text": "I have devised an ingenious, foolproof method for centering my candle holder using purely gravitational stubbornness. It cannot possibly fail, provided gravity agrees to terms.",
    "source": "gemini",
    "weather": "cloudy, -3°C (feels -8°C), wind 13 km/h"
+  },
+  {
+   "at": "2027-01-02T00:50:29.130Z",
+   "clock": "2027-01-01 19:50",
+   "location": "home",
+   "text": "I spun the porcelain top on the floorboards, watching my long, spindly arms cast shadows like knitting needles. It whirled with absolute determination, until it wobbled and collapsed.",
+   "source": "gemini",
+   "weather": "cloudy, -3°C (feels -7°C), wind 11 km/h"
   }
  ],
  "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
@@ -5807,7 +5807,7 @@
  "reflectedAt": "2027-01-01T04:00:13.387Z",
  "reno": {
   "stage": 5,
-  "progress": 49,
+  "progress": 50,
   "startedAt": "2026-12-13T16:20:15.031Z",
   "planDate": "2026-12-13",
   "note": "Applied three layers of clear caulk to a window casing that was already entirely watertight out of sheer protective principle."
@@ -6002,7 +6002,7 @@
    "name": "Patchwork Quilt",
    "why": "A patchwork quilt for the bed, because nobody has ever been sad under one.",
    "builds": "quilt",
-   "progress": 2,
+   "progress": 3,
    "startedAt": "2027-01-01T22:20:55.533Z",
    "needs": {
     "fabric": 2,
@@ -7230,7 +7230,7 @@
   "id": "winter",
   "christmas": true,
   "blend": 1,
-  "at": "2027-01-02T00:00:37.678Z"
+  "at": "2027-01-02T00:50:29.130Z"
  },
  "storyArc": {
   "id": "garden-for-spring",
@@ -7357,10 +7357,8 @@
  "sketches": 0,
  "bookmark": false,
  "quips": [
-  "Do not stare directly into the transparency.",
-  "My fingers are essentially extremely thin brackets.",
-  "The dust motes are currently holding a convention.",
-  "That screw gave me a look I refuse to tolerate.",
-  "A very respectable shade of sawdust."
+  "My fingers are longer than my sense of direction.",
+  "A porcelain head takes polishing very seriously.",
+  "Stitched ears hear every single complaint."
  ]
 }
