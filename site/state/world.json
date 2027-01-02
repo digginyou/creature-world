@@ -1,13 +1,13 @@
 {
  "born": "2026-12-09T00:10:57.933Z",
- "updatedAt": "2027-01-02T03:15:16.130Z",
- "lastDecisionAt": "2027-01-02T03:15:16.130Z",
- "ticks": 729,
+ "updatedAt": "2027-01-02T04:00:23.956Z",
+ "lastDecisionAt": "2027-01-02T04:00:23.956Z",
+ "ticks": 730,
  "name": "Noodle",
- "energy": 37,
+ "energy": 46,
  "needs": {
-  "hunger": 70,
-  "happiness": 71,
+  "hunger": 72,
+  "happiness": 72,
   "curiosity": 0
  },
  "personality": {
@@ -22,42 +22,42 @@
   "likes": [
    {
     "thing": "reno dust on everything",
-    "strength": -86.3,
+    "strength": -86.2,
     "kind": "home"
    },
    {
     "thing": "making things by hand",
-    "strength": 47.2,
+    "strength": 47.1,
     "kind": "activity"
    },
    {
     "thing": "gifts and letters from visitors",
-    "strength": 40.7,
+    "strength": 40.6,
     "kind": "people"
    },
    {
     "thing": "hot soup on a cold day",
-    "strength": 32.8,
+    "strength": 32.7,
     "kind": "food"
    },
    {
     "thing": "the library",
-    "strength": 19.9,
+    "strength": 19.8,
     "kind": "place"
    },
    {
     "thing": "blizzards",
-    "strength": -10.6,
+    "strength": -10.5,
     "kind": "weather"
    },
    {
     "thing": "bakery windows",
-    "strength": 4.3,
+    "strength": 4.2,
     "kind": "food"
    },
    {
     "thing": "wrapped parcel gifts",
-    "strength": 2.8,
+    "strength": 2.7,
     "kind": "thing"
    }
   ],
@@ -80,10 +80,10 @@
   "lastSelfConceptAt": "2026-12-31T03:50:46.388Z"
  },
  "weather": {
-  "temp": -2.1,
-  "feels": -6.2,
-  "wind": 10.9,
-  "gust": 27,
+  "temp": -2,
+  "feels": -6.3,
+  "wind": 12.5,
+  "gust": 28.8,
   "visibility": 12200,
   "snowDepth": 0.0315,
   "snowfall": 0,
@@ -93,18 +93,18 @@
   "isDay": false,
   "sky": "cloudy",
   "alerts": [],
-  "summary": "cloudy, -2°C (feels -6°C), wind 11 km/h",
+  "summary": "cloudy, -2°C (feels -6°C), wind 13 km/h",
   "seedSnowpack": 0.1034,
-  "fetchedAt": "2027-01-02T03:45:13.822Z",
+  "fetchedAt": "2027-01-02T04:00:26.023Z",
   "stale": false
  },
  "now": {
   "location": "home",
-  "activity": "working on patchwork quilt",
-  "thought": "I asked my floorboards if the geometry of a quilt holds memories or merely traps dust, and the floorboards remained stubbornly level. My needles agree.",
-  "say": "Do threads dream of linear perfection or messy tangles?",
-  "mood": "content",
-  "source": "gemini"
+  "activity": "sleeping",
+  "thought": "zzz... my ears are dreaming separately...",
+  "say": "mmf... five more winters...",
+  "mood": "sleepy",
+  "source": "instinct"
  },
  "nextCuriosity": "the topology of sewn seams",
  "books": [
@@ -5778,11 +5778,19 @@
    "text": "I asked my floorboards if the geometry of a quilt holds memories or merely traps dust, and the floorboards remained stubbornly level. My needles agree.",
    "source": "gemini",
    "weather": "cloudy, -2°C (feels -6°C), wind 13 km/h"
+  },
+  {
+   "at": "2027-01-02T04:00:23.956Z",
+   "clock": "2027-01-01 23:00",
+   "location": "home",
+   "text": "zzz... my ears are dreaming separately...",
+   "source": "instinct",
+   "weather": "cloudy, -2°C (feels -6°C), wind 13 km/h"
   }
  ],
- "self": "I am Noodle, an entity forged from fine white ceramic and deep nocturnal concentration, now utterly consumed by the geometric satisfaction of joinery. Every screw in my possession is addressed by name, and my domestic sanctuary grows increasingly formidable against the Winnipeg frost. I find immense joy in applying beeswax to freshly sanded joints and arranging condiments with absolute mathematical dignity. Dust and uncalibrated angles remain my most persistent adversaries in this world.",
- "story": "I live in Winnipeg, spending my days studying mechanics at the grand library, walking through the nature park, and trading surplus treasures at local shops. I have collected frosted tokens and jagged ice-shards. At my workbench, I have completed a toolbox, candle stands, a three-legged stool, shelves, a pinwheel, a planter, hanging shelves, bookends, and a spice rack, alongside building an outdoor signpost, birdhouse, trail lamppost, feeding spot, pantry shelves, porch repairs, and home bookshelves. My active projects include a balancing cairn. Lately I have been reading deeply about physical forces, sorting out my remaining coins, and securing roof shingles against the cold air.",
- "reflectedAt": "2027-01-01T04:00:13.387Z",
+ "self": "I am Noodle, a round porcelain creature drifting deeper into the quiet art of stitching and spatial harmony. Every thread in my collection receives a polite inspection before I allow it to touch the patchwork quilt taking shape across my floorboards. I find immense comfort in the heavy silence of winter and the companionship of my small wooden furniture, though uncalibrated angles and biting drafts remain my constant trials. I am becoming more patient with my needles, letting each stitch settle into its own quiet rhythm.",
+ "story": "I live alone in Winnipeg, dividing my time between the grand library, my garden, local shops, and my home. I have read widely on physics and mechanics, including Hooke's law and terminal velocity. Over time, I have built a sturdy series of creations at my workbench: a toolbox, candle stands, a three-legged stool, shelves, a pinwheel, a planter, hanging shelves, bookends, a spice rack, an outdoor signpost, a birdhouse, a trail lamppost, a feeding spot, pantry shelves, home bookshelves, and a balancing cairn, alongside various porch repairs. I have gathered treasures like frosted tokens, jagged ice-shards, and stubborn birch twigs, and I am currently working on a patchwork quilt.",
+ "reflectedAt": "2027-01-02T04:00:23.956Z",
  "reno": {
   "stage": 5,
   "progress": 52,
