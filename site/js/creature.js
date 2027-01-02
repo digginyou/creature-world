@@ -1,10 +1,10 @@
 // Him. Porcelain head, big brown eyes, stitched round ears, dark vest, very long dark hands.
-import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js?v=20261231c';
-import { expressionFor } from './expression.js?v=20261231c';
-import { workGrip, contactToHips, hipsToWorld, raiseAboveBench, workToolOrientation, TOOL_TIP_LOCAL } from './buildStages.js?v=20261231c';
+import { THREE, add, ball, box, rbox, cyl, torus, group, std, TEX, canvasTexture, rand, between } from './kit.js?v=20270101a';
+import { expressionFor } from './expression.js?v=20270101a';
+import { workGrip, contactToHips, hipsToWorld, raiseAboveBench, workToolOrientation, TOOL_TIP_LOCAL } from './buildStages.js?v=20270101a';
 
-const porcelain = new THREE.MeshPhysicalMaterial({ color: 0xf0e9df, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.28, sheen: 0.35, sheenColor: new THREE.Color(0xe8c8b8) });
-const felt = std(0xa99c88, { map: TEX.weave, rough: 1, bump: 2.5 });
+const porcelain = new THREE.MeshPhysicalMaterial({ color: 0xebe8e3, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.28, sheen: 0.35, sheenColor: new THREE.Color(0xd9cfcf) });
+const felt = std(0x9a958a, { map: TEX.weave, rough: 1, bump: 2.5 });
 const vest = std(0x23241e, { map: TEX.weave, rough: 0.95, bump: 2.5, side: THREE.DoubleSide });
 const thread = std(0x4a3d30, { rough: 1 });
 const button = std(0x4a3826, { rough: 0.45, metal: 0.25 });
@@ -13,14 +13,14 @@ const mouthMat = std(0x3a2220, { rough: 0.6 });
 const armTexture = canvasTexture(16, 256, (g, w, h) => {
   // pale at the shoulder, inky by the wrist
   const grad = g.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0, '#c9c3b9');
-  grad.addColorStop(0.3, '#4c4742');
-  grad.addColorStop(0.6, '#211e1c');
+  grad.addColorStop(0, '#dedad3');
+  grad.addColorStop(0.3, '#8f8a84');
+  grad.addColorStop(0.62, '#2b2826');
   grad.addColorStop(1, '#1d1b19');
   g.fillStyle = grad;
   g.fillRect(0, 0, w, h);
 });
-const handMat = std(0x1b1917, { rough: 0.5 });
+const handMat = std(0x262321, { rough: 0.42, metal: 0.05 });
 
 const eyeTexture = canvasTexture(512, 256, (g, w, h) => {
   g.fillStyle = '#e8e2d8';
@@ -31,14 +31,14 @@ const eyeTexture = canvasTexture(512, 256, (g, w, h) => {
   const iris = g.createRadialGradient(cx, cy, 4, cx, cy, 58);
   iris.addColorStop(0, '#140b06');
   iris.addColorStop(0.45, '#2e1a0c');
-  iris.addColorStop(0.72, '#8a5a2c');
-  iris.addColorStop(0.92, '#4a2c14');
+  iris.addColorStop(0.72, '#5b3c22');
+  iris.addColorStop(0.92, '#3a2414');
   iris.addColorStop(1, '#1d1109');
   g.fillStyle = iris;
   g.beginPath();
   g.ellipse(cx, cy, 54, 58, 0, 0, Math.PI * 2);
   g.fill();
-  g.strokeStyle = 'rgba(220,170,100,.35)';
+  g.strokeStyle = 'rgba(190,150,110,.22)';
   for (let i = 0; i < 60; i += 1) {
     const a = rand() * Math.PI * 2;
     g.beginPath();
@@ -169,7 +169,7 @@ export function makeCreature() {
     lidHolder.scale.set(1.01, 1.05, 0.8);
     const upper = add(lidHolder, lidGeo, porcelain, [0, 0, 0], [-0.75, 0, 0], false);
     const lower = add(lidHolder, lidGeo, porcelain, [0, 0, 0], [Math.PI + 0.62, 0, 0], false);
-    torus(socket, 0.112, 0.018, porcelain, [0, -0.002, 0.012]).scale.set(1, 1.04, 0.8);
+    torus(socket, 0.112, 0.026, porcelain, [0, -0.002, 0.012]).scale.set(1, 1.04, 0.8);
     // catchlight, so the eyes always look alive
     const spark = add(socket, new THREE.SphereGeometry(0.017, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), [-0.032, 0.036, 0.083], [0, 0, 0], false);
     return { eyeball, upper, lower, spark };
@@ -179,7 +179,7 @@ export function makeCreature() {
   const mouth = ball(head, 0.024, mouthMat, [0.02, -0.25, 0.432], [1.35, 0.32, 0.4], 16);
   // expressive face (Dec 25): big brows, blush cheeks, grin/frown arc —
   // sized to read at Follow distance, driven by expression.js data
-  const browMat = std(0x9a7f68, { rough: 0.85 });
+  const browMat = std(0xb3a090, { rough: 0.85 });
   const brows = [-1, 1].map((side) => {
     const brow = group(head, [side * 0.215, 0.115, 0.452]);
     const bar = add(brow, new THREE.CapsuleGeometry(0.017, 0.13, 4, 10), browMat, [0, 0, 0], [0, side * 0.32, Math.PI / 2]);

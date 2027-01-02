@@ -8,7 +8,7 @@
 // mouth: [width, open, curve(-1 frown..1 grin), side smirk]
 // cheek: blush strength; tilt: extra head roll
 export const EXPRESSIONS = {
-  neutral:    { brow: [0, 0], lid: 0.05, eye: 1, gaze: [0, 0], mouth: [1, 0.35, 0.25, 0], cheek: 0.12, tilt: 0 },
+  neutral:    { brow: [0.2, -0.5], lid: 0.05, eye: 1, gaze: [0, 0], mouth: [0.7, 0.25, -0.02, 0], cheek: 0.12, tilt: 0.04 },
   delighted:  { brow: [0.8, -0.25], lid: 0.28, eye: 1.05, gaze: [0, -0.05], mouth: [1.9, 1.5, 1, 0], cheek: 0.85, tilt: 0.06 },
   curious:    { brow: [0.55, -0.4], lid: 0, eye: 1.16, gaze: [0.12, -0.1], mouth: [0.65, 0.85, 0.1, 0.25], cheek: 0.25, tilt: 0.14 },
   deepThought:{ brow: [-0.25, 0.75], lid: 0.32, eye: 0.92, gaze: [0.22, -0.2], mouth: [0.8, 0.18, -0.05, 0.55], cheek: 0.05, tilt: 0.18 },
