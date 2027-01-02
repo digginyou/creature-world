@@ -43,7 +43,7 @@ const THANK_YOU_LINES = [
   'Claimed by its original visitor. The gallery keeps the picture so everyone can still see it.',
 ];
 
-export function queueGiftCard(state, { gift, reaction, visitorName, issue }) {
+export function queueGiftCard(state, { gift, reaction, visitorName, visitorId, issue }) {
   if (!gift || !isSafeForImage(`${gift.name} ${reaction ?? ''}`)) return null;
 
   const id = `card-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
@@ -54,6 +54,7 @@ export function queueGiftCard(state, { gift, reaction, visitorName, issue }) {
     color: gift.color ?? null,
     reaction: cleanUntrusted(reaction ?? '', 200),
     visitorName: cleanUntrusted(visitorName ?? 'a visitor', 28),
+    visitorId: visitorId || null,
     issue: issue ?? null,
     prompt: buildCardPrompt(gift, reaction),
     status: 'pending', // pending | ready | failed
@@ -80,6 +81,7 @@ export function onGiftAccepted(state, mail, reply) {
     gift,
     reaction: reply?.note || reply?.reply || '',
     visitorName: mail.name,
+    visitorId: mail.visitorId || null,
     issue: mail.number,
   });
 }
