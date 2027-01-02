@@ -2,7 +2,7 @@
 import { THREE, MAT, TEX, std, add, box, rbox, cyl, ball, torus, group, rng, canvasTexture, glowTexture } from './kit.js?v=20270101b';
 import { BOOK_COLORS } from './house.js?v=20270101b';
 import { pot } from './outdoors.js?v=20270101b';
-import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js?v=20270101b';
+import { buildStructure, buildStructurePartial, buildBenchDressing, buildBenchProject } from './structures.js?v=20270102a';
 import { workCycle, benchWorkFor, BENCH_POS, BENCH_RY, benchLocalToWorld, benchDirToWorld, contactFromBounds, surfaceContactFromBoxes, pickSurfaceContact, pickFittingContact, creationPartBoxes, RENO_STAND, toolForReno } from './buildStages.js?v=20270101b';
 import { buildCabinet, buildInvention, makeFind, CABINET, SHELF_Y } from './collection.js?v=20270101b';
 import { buildGift } from './gifts.js?v=20270101b';
