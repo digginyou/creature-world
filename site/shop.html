@@ -35,7 +35,7 @@
   <p class="sign">Cards he has made. Anyone may look. Only the visitor who left the gift may take one home.</p>
 
   <div class="auth" id="auth">
-    <p class="hint">Sign in so gifts you leave are linked to your account and you can download or order the card later.</p>
+    <p class="hint">Sign in so the gifts you leave stay linked to you.</p>
     <button id="google">Sign in with Google</button>
     <button id="email">Sign in with email</button>
     <div class="user" id="user"></div>
@@ -45,7 +45,7 @@
     <div class="card"><div class="placeholder">Loading his cards…</div></div>
   </div>
 
-  <p class="note">Every card stays on the shelf whether or not it has been purchased. Sign in first, then leave a gift in his world — only you will be able to buy the card that comes from it.</p>
+  <p class="note">Every card stays on the shelf. If you left the gift and you are signed in, you may find a quiet option to keep the card.</p>
 
   <a class="back" href="./">← Back to Noodle's world</a>
 
@@ -98,7 +98,6 @@
 
     function canBuy(card) {
       if (!currentUser) return false;
-      // Prefer exact user id match when present; fall back to loose name match for older cards
       if (card.visitorId) return card.visitorId === currentUser.id;
       if (!card.visitorName) return false;
       const email = (currentUser.email || '').toLowerCase();
@@ -120,7 +119,6 @@
           <div class="reaction">${c.reaction || ''}</div>
           <div class="status">${statusLine(c)}</div>
           ${canBuy(c) && !c.purchased ? `<div class="buy"><button>Download</button><button>Print & ship</button></div>` : ''}
-          ${!currentUser && !c.purchased ? '<div class="status" style="color:var(--dim)">Sign in to see if this card is yours</div>' : ''}
         </div>
       `).join('');
     }
