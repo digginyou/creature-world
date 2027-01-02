@@ -26,9 +26,20 @@ jobs:
     outputs:
       changed: ${{ steps.remember.outputs.changed }}
     steps:
+      # Noodle's own app identity: the ruleset bypass actor for his state pushes.
+      # GITHUB_TOKEN cannot be on a ruleset bypass list.
+      - name: Mint Noodle bot token
+        id: app-token
+        if: github.event_name != 'push'
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.NOODLE_BOT_APP_ID }}
+          private-key: ${{ secrets.NOODLE_BOT_PRIVATE_KEY }}
+          permission-contents: write
       - uses: actions/checkout@v7
         with:
           ref: main
+          token: ${{ steps.app-token.outputs.token || github.token }}
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -86,7 +97,7 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git commit -m "Time passes"
+          git commit -m "Time passes [skip ci]"
           git pull --rebase origin main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
